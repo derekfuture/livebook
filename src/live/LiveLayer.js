@@ -577,9 +577,7 @@ export class LiveLayer {
 function panelOffsetY(folded, portraitBottomInset = 0) {
   if (innerWidth > 760) return 0;
   if (folded) return innerHeight * 0.05;
-  // 竖屏手机上，底部步骤栏在笔记本上沿、压住桌面前半截：有步骤栏的活页一律给它让出位置（反馈 2026-11-25：手机上粗盐提纯的药匙、玻璃棒被步骤栏盖住，拿不到）
-  const bar = document.querySelector('.lbar.do') ? 110 : 0;
-  const inset = innerHeight >= innerWidth ? Math.max(portraitBottomInset || 0, bar) : 0;
+  const inset = innerHeight >= innerWidth ? portraitBottomInset : 0;
   return innerHeight * 0.26 + inset / 2;
 }
 
