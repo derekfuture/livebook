@@ -76,8 +76,7 @@ export function think({ title = '想一想', q, ctx = '', options, ok, wrong = [
   const el = h('div', { class: 'think', hidden: true }, h('div', { class: 'think-t' }, title), ctxEl, h('p', { class: 'think-q', html: q }), btns.el);
   const api = {
     el,
-    open() { const c = typeof ctx === 'function' ? ctx() : ctx; ctxEl.innerHTML = c || ''; ctxEl.hidden = !c; el.hidden = false;
-      requestAnimationFrame(() => el.scrollIntoView?.({ block: 'nearest', behavior: 'smooth' })); },          // 矮屏上题卡常在面板下面看不到（反馈 2026-11-25：“在哪里作答”）：打开时滚到眼前
+    open() { const c = typeof ctx === 'function' ? ctx() : ctx; ctxEl.innerHTML = c || ''; ctxEl.hidden = !c; el.hidden = false; },
     close() { el.hidden = true; },
     get isOpen() { return !el.hidden; },
   };
