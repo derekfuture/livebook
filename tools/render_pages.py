@@ -301,6 +301,15 @@ BOOKS = {
         "first_body_index": 7,
         "page_offset": 6,
     },
+    "yingyu-9s": {
+        "title": "英语 九年级上册",
+        "publisher": "人民教育出版社",
+        "pdf": pdf_path("yingyu-9s"),
+        "page_offset": 8,
+        # 新版英语没有平台目录树：每单元 10 页（单元首页、Section A 4 页、Section B 4 页、Project），按课本目录页写
+        "units": [("Unit 1 The Changing World", 1), ("Unit 2 Inspiring People", 11), ("Unit 3 Smart Learning", 21), ("Unit 4 Our Memory", 31),
+                  ("Unit 5 Power of Ideas", 41), ("Unit 6 Beyond Earth", 51), ("Unit 7 Feel the Rhythm", 61), ("Unit 8 More than a Game", 71)],
+    },
 }
 
 HI_HEIGHT = 2048
@@ -392,7 +401,11 @@ def main(book_id):
         print(f"\r渲染 {i + 1}/{doc.page_count}", end="", flush=True)
     print()
 
-    chapters = apply_verified(build_toc(doc, cfg["toc"], cfg["first_body_index"]), cfg["code"], cfg["page_offset"])
+    if "units" in cfg:          # 英语：按单元，每单元 Section A、Section B、Project
+        off = cfg["page_offset"]
+        chapters = [{"title": t, "page": p + off, "sections": [{"title": "Section A", "page": p + 1 + off}, {"title": "Section B", "page": p + 5 + off}, {"title": "Project", "page": p + 9 + off}]} for t, p in cfg["units"]]
+    else:
+        chapters = apply_verified(build_toc(doc, cfg["toc"], cfg["first_body_index"]), cfg["code"], cfg["page_offset"])
     if "exclude_chapters" in cfg:
         chapters = [c for c in chapters if c["title"] not in cfg["exclude_chapters"]]
     for c in chapters:          # 平台目录里另附的“全章复习”不在课本里

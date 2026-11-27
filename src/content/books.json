@@ -4810,5 +4810,48 @@
     "label": "问题 · 翻开活页"
    }
   ]
+ },
+ "yingyu-9s": {
+  "id": "yingyu-9s",
+  "title": "英语 九年级上册",
+  "base": "/books/yingyu-9s/",
+  "lessons": {
+   "spacenews": {
+    "title": "听新闻：谁在动",
+    "fig": "Section A",
+    "sec": "Unit 6 Beyond Earth",
+    "cap": "Section A"
+   },
+   "starreach": {
+    "title": "星星有多远",
+    "fig": "Section B",
+    "sec": "Unit 6 Beyond Earth",
+    "cap": "Section B"
+   }
+  },
+  "spots": [
+   {
+    "lesson": "spacenews",
+    "page": 60,
+    "bbox": [
+     30,
+     110,
+     470,
+     320
+    ],
+    "label": "Section A · 翻开活页"
+   },
+   {
+    "lesson": "starreach",
+    "page": 64,
+    "bbox": [
+     36,
+     364,
+     174,
+     550
+    ],
+    "label": "Section B · 翻开活页"
+   }
+  ]
  }
 }
