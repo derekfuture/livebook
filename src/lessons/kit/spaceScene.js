@@ -26,9 +26,11 @@ export const PLANETS = [
 ];
 export const ecl = (lon, lat, r) => { const a = THREE.MathUtils.degToRad(lon), b = THREE.MathUtils.degToRad(lat); return new THREE.Vector3(Math.cos(b) * Math.cos(a) * r, Math.sin(b) * r, -Math.cos(b) * Math.sin(a) * r); };
 export const POS = {};
+export let MOON_YAW = 0;
 for (const p of PLANETS) POS[p.k] = new THREE.Vector3(Math.cos(p.ang) * p.a * AU, 0, -Math.sin(p.ang) * p.a * AU);
 POS.sun = new THREE.Vector3();
-POS.moon = POS.earth.clone().add(new THREE.Vector3(-0.55, 0.12, -0.83).normalize().multiplyScalar(384400));
+POS.moon = POS.earth.clone().add(POS.earth.clone().normalize().add(new THREE.Vector3(0, 0.08, 0)).normalize().multiplyScalar(384400));          // 满月：月球在地球背着太阳的那一边，朝地球的一面被照亮
+{ const d = POS.earth.clone().sub(POS.moon); MOON_YAW = Math.atan2(-d.z, d.x); }          // 月球被潮汐锁定：贴图经度 0（正面）朝着地球
 POS.voyager = ecl(260, 35, 2.5e10);
 POS.proxima = ecl(239, -44, 4.0e13);
 POS.vega = ecl(285, 62, 25 * LY);
@@ -107,7 +109,7 @@ export function buildSpace(W, { voyagerFix = [Math.PI / 2, 0, 0] } = {}) {
     group.add(mesh, marker); bodies[k] = { mesh, marker, r, pos: POS[k], px, color }; return bodies[k];
   };
   addBody('earth', sphere(litMat(tex(reliefUrl), sunDir, { night: tex(nightUrl), atmo: 0x4f8cff })), 0x7fb0ff, 11);
-  addBody('moon', sphere(litMat(tex(moonUrl), sunDir)), 0xdedbd2, 13);
+  addBody('moon', sphere(litMat(tex(moonUrl), sunDir)), 0xdedbd2, 13); bodies.moon.mesh.rotation.y = MOON_YAW;
   for (const p of PLANETS) if (p.k !== 'earth') addBody(p.k, sphere(litMat(tex(`${ASSET}${p.k}.jpg`), sunDir, { atmo: p.k === 'venus' ? 0xffe2a8 : p.k === 'mars' ? 0xff9a6a : p.k === 'uranus' || p.k === 'neptune' ? 0x9fd0ff : null })), p.c, p.k === 'jupiter' || p.k === 'saturn' ? 11 : 9);
   { // 土星环：沿半径取贴图
     const g = new T.RingGeometry(1.24, 2.27, 128, 1); const uv = g.attributes.uv, pos = g.attributes.position;
@@ -230,7 +232,10 @@ export function buildSpace(W, { voyagerFix = [Math.PI / 2, 0, 0] } = {}) {
       // 光晕：太阳在画面里、离得不算太远时才有
       const sp = tmp.clone().project(camera), on = sp.z < 1 && Math.abs(sp.x) < 1.1 && Math.abs(sp.y) < 1.1 && rig.S < 2e9;
       const sx = (sp.x * 0.5 + 0.5) * innerWidth, sy = (-sp.y * 0.5 + 0.5) * innerHeight, cx = innerWidth / 2, cy = innerHeight / 2;
-      const a = on ? Math.min(1, 1.2 - Math.hypot(sp.x, sp.y) * 0.5) : 0;
+      // 太阳被地球挡住时没有光晕（从地球夜面看过去）
+      place(POS.earth, q); const toS = tmp.clone().sub(camera.position), toE = q.clone().sub(camera.position), rE = RAD.earth / rig.S;
+      const along = toE.dot(toS.clone().normalize()), hidden = along > 0 && along < toS.length() && toE.lengthSq() - along * along < rE * rE;
+      const a = on && !hidden ? Math.min(1, 1.2 - Math.hypot(sp.x, sp.y) * 0.5) : 0;
       for (const g of ghosts) { g.e.style.opacity = a.toFixed(2); g.e.style.transform = `translate(${sx + (cx - sx) * g.k * 2}px,${sy + (cy - sy) * g.k * 2}px)`; }
     }
     for (const o of orbits) {
@@ -253,6 +258,18 @@ export function buildSpace(W, { voyagerFix = [Math.PI / 2, 0, 0] } = {}) {
       d.s.position.copy(tmp); d.s.scale.setScalar(pxWorld(tmp.distanceTo(camera.position)) * d.px);
       d.s.material.opacity += ((vis.dots.has(k) ? 1 : 0) - d.s.material.opacity) * Math.min(1, dt * 4); d.s.visible = d.s.material.opacity > 0.01;
       if (tags[k]) { tags[k]._p.copy(tmp); tags[k].hidden = !vis.labels.has(k); }
+    }
+    // 名字挤在一起时只留一个：vis.labels 里先加的优先（框的大小用上一帧量到的）
+    const boxes = [];
+    for (const k of vis.labels) {
+      const tg = tags[k]; if (!tg || tg.hidden) continue;
+      q.copy(tg._p).project(camera); if (q.z > 1) continue;
+      if (tg.el.style.display !== 'none') { const r = tg.el.firstChild.getBoundingClientRect(); if (r.width) { tg.bw = r.width; tg.bh = r.height; } }
+      const w = tg.bw || 120, hh = tg.bh || 32, ax = (q.x * 0.5 + 0.5) * innerWidth + (tg.dx || 0), ay = (-q.y * 0.5 + 0.5) * innerHeight + (tg.dy || 0);
+      const x0 = tg.side === 'l' ? ax - 14 - w : tg.side === 'c' || tg.side === 'u' ? ax - w / 2 : ax + 14;
+      const y0 = tg.side === 'c' ? ay + 14 : tg.side === 'u' ? ay - 14 - hh : ay - hh / 2;
+      if (boxes.some((b) => x0 < b[2] && x0 + w > b[0] && y0 < b[3] && y0 + hh > b[1])) { tg.hidden = true; continue; }
+      boxes.push([x0 - 6, y0 - 4, x0 + w + 6, y0 + hh + 4]);
     }
   });
   return S;
