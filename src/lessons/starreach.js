@@ -271,7 +271,7 @@ export default {
 
         // ── 一步一步
         let mapEl = null;
-        const reset = () => { stopZoom(); sp.vis.labels = new Set(); sp.vis.dots = new Set(); sp.vis.orbits = 0; sp.vis.voyager = 1; for (const o of sp.lines) if (!o.orbit) o.on = false; choice?.remove(); choice = null; recPanel?.remove(); recPanel = null; if (recHit) { W.untag(recHit); recHit = null; } S.sailAt = null; S.extra = null; read.style.opacity = 0; for (const l of lines) l.classList.remove('hl'); };
+        const reset = () => { ask?.remove(); ask = null; stopZoom(); sp.vis.labels = new Set(); sp.vis.dots = new Set(); sp.vis.orbits = 0; sp.vis.voyager = 1; for (const o of sp.lines) if (!o.orbit) o.on = false; choice?.remove(); choice = null; recPanel?.remove(); recPanel = null; if (recHit) { W.untag(recHit); recHit = null; } S.sailAt = null; S.extra = null; read.style.opacity = 0; for (const l of lines) l.classList.remove('hl'); };
         W.tick((dt, t) => { if (S.extra) S.extra(dt, t); });
         const labels = (...k) => { for (const x of k) sp.vis.labels.add(x); };
         const intoSky = () => new Promise((done) => {
@@ -285,12 +285,26 @@ export default {
         const voyagerView = () => { const ax = sp.vgAxes(); return { tgt: POS.voyager, S: 0.0022, dir: ax.z.clone().multiplyScalar(0.62).add(ax.x.clone().multiplyScalar(0.7)).add(ax.y.clone().multiplyScalar(0.28)).normalize(), dist: 9.5, fov: 40, up: ax.y }; };
         const marsTrip = (q) => { clean(); paintingOn(false); sp.vis.orbits = 1; hohLine.on = true; sp.vis.dots.add('craft'); labels('earth', 'mars', 'sun', 'craft'); const t0 = performance.now(); let shown = -1; S.extra = () => { const k = Math.min(1, Math.max(0, (performance.now() - t0 - 1800) / 6500)); craft.km.copy(hoh[Math.floor(k * (hoh.length - 1))]); const m = Math.floor(k * 8.5); if (m !== shown) { shown = m; sp.tags.craft.el.firstChild.innerHTML = `month ${m}<small>第 ${m} 个月</small>${q ? `<span style="display:block;font:italic 15px Georgia;color:#ffd59a;margin-top:4px">${q}</span>` : ''}`; } }; sp.fly({ tgt: POS.sun, S: (1.9 * AU) / 6, dir: new THREE.Vector3(0.0, 0.85, 0.52), dist: 12, fov: 45 }, 2.6); };
         const starView = () => lineView(POS.sun, POS.proxima);
+        const innerSolar = { tgt: POS.sun, S: (1.75 * AU) / 6, dir: new THREE.Vector3(0.1, 0.62, 0.78).normalize(), dist: 13, fov: 45 };
+        const moonOrbit = sp.line(Array.from({ length: 181 }, (_, i) => { const a = (i / 180) * Math.PI * 2; return md.clone().multiplyScalar(Math.cos(a) * 384400).add(mside.clone().multiplyScalar(Math.sin(a) * 384400)).add(POS.earth); }), POS.earth, { color: 0xbfd2ff, width: 1.4, opacity: 0.6 });
+        let ask = null;
+        const showAsk = () => { ask?.remove(); ask = el('sr-ask', '<div class="q">Can we visit the stars one day?</div><div class="zh">我们有一天能去星星那里吗？</div>'); ask.style.top = '30%'; };
+        const LB = [
+          () => { clean(); resetPainting(1.08); paintingOn(true); camera.clearViewOffset(); Object.assign(cam, { tx: 0, ty: 0, ts: 1.0 }); },
+          () => { clean(); paintingOn(true); Object.assign(cam, { tx: 0, ty: 3, ts: 1.05 }); lines[3].classList.add('hl'); lines[1].classList.add('hl'); },
+        ];
+        const ORBITS = [
+          async () => { clean(); const my = beat; if (pt.style.opacity !== '0') { paintingOn(true); await intoSky(); if (beat !== my || dead) return; } paintingOn(false); setTimeout(() => resetPainting(1), 1300); sp.jump({ tgt: POS.sun, S: 3e14, dir: new THREE.Vector3(0.1, 0.62, 0.78).normalize(), dist: 13, fov: 45 }); sp.vis.orbits = 1; labels('sun', 'earth', 'mars', 'venus', 'mercury'); sp.fly(innerSolar, 4.2); },
+          () => { clean(); paintingOn(false); moonOrbit.on = true; tgOrbit.on = true; labels('earth', 'moon', 'tiangong', 'xuntian', 'change6'); sp.vis.dots = new Set(['tiangong', 'xuntian', 'change6']); sp.fly(earthMoonView, 3.6); },
+          () => { clean(); paintingOn(false); sp.vis.orbits = 1; labels('mars', 'zhurong', 'earth', 'sun'); sp.vis.dots = new Set(['zhurong']); const n = sp.dots.zhurong.km.clone().sub(POS.mars).normalize(); sp.fly({ tgt: POS.mars, S: RAD.mars / 2.0, dir: n.add(new THREE.Vector3(0, 0.15, 0)).normalize(), dist: 10, fov: 45 }, 3.6); },
+        ];
         const SC = {
           p1: [
-            () => { clean(); resetPainting(1.08); paintingOn(true); Object.assign(cam, { tx: 0, ty: 0, ts: 1.0 }); },
-            () => { clean(); paintingOn(true); Object.assign(cam, { tx: 0, ty: 3, ts: 1.05 }); lines[3].classList.add('hl'); },
-            async () => { clean(); paintingOn(true); const my = P; await intoSky(); if (P !== my || dead) return; paintingOn(false); sp.jump({ tgt: POS.vega, S: RAD.vega / 0.3, dir: new THREE.Vector3(0.3, 0.2, 1), dist: 10, fov: 45 }); labels('vega'); W.bloomPass.strength = 1.4; const t0 = performance.now(); const off = W.tick(() => { const k = Math.min(1, (performance.now() - t0) / 1500); W.bloomPass.strength = 1.4 - 0.7 * k; if (k >= 1) off(); }); sp.fly({ S: RAD.vega / 0.75 }, 2.6); setTimeout(() => resetPainting(1), 1300); },
+            () => { clean(); paintingOn(false); sp.vis.orbits = 1; labels('sun', 'earth', 'mars', 'venus', 'mercury'); sp.fly(innerSolar, 2.6); },
+            () => { clean(); paintingOn(false); sp.fly({ tgt: POS.sun, S: 3e15, dir: new THREE.Vector3(-0.35, 0.25, 1).normalize(), dist: 14, fov: 55 }, 3.4); },
+            () => { clean(); paintingOn(false); labels('vega'); sp.fly({ tgt: POS.vega, S: RAD.vega / 0.75, dir: new THREE.Vector3(0.3, 0.2, 1), dist: 10, fov: 45 }, 4.2); },
             () => { clean(); paintingOn(false); labels('vega', 'sun'); drawRead(25 * LY, 'Vega · 织女星离我们 25 光年'); sp.fly(lineView(POS.sun, POS.vega), 3.6); },
+            () => { clean(); paintingOn(false); labels('vega', 'sun'); sp.fly(lineView(POS.sun, POS.vega), 1.2); showAsk(); },
           ],
           p2: [
             () => { clean(); paintingOn(false); labels('voyager'); sp.vis.voyager = 0; readText('<div class="n">Voyager 1</div><div class="z">飞得离地球最远的人造物体</div>'); sp.fly(voyagerView(), 3.6); },
@@ -331,7 +345,7 @@ export default {
           ],
         };
         // 每一句对应哪个画面（句子的顺序就是课文的顺序）
-        const SENT = { p1: [0, 1, 2, 3, 3], p2: [0, 1, 2, 2, 3, 4], p3: [0, 1, 2, 2, 3, 4, 5, 5], p4: [0, 1, 2, 3, 4, 5] };
+        const SENT = { p1: [0, 1, 2, 3, 4], p2: [0, 1, 2, 2, 3, 4], p3: [0, 1, 2, 2, 3, 4, 5, 5], p4: [0, 1, 2, 3, 4, 5] };
         const paraBeat = (def) => ({
           para: def,
           enter: () => { P = { def, scenes: SC[def.k], sent2scene: SENT[def.k], scene: 0 }; para.classList.remove('mini'); para.querySelector('.min').textContent = '▾'; showPara(def); lift(true); SC[def.k][0](); },
@@ -352,23 +366,10 @@ export default {
           let k = 0;
           return { enter: () => { k = 0; list[0](); }, step: (d) => { const n = k + d; if (n < 0 || n >= list.length) return false; k = n; list[k](); return true; }, cap: null };
         };
-        let ask = null, p1Audio = null;
         const BEATS = [
-          sceneBeat([SC.p1[0], SC.p1[1]]),          // 李白仰望星空；古人以为那是神灵和神秘的世界（恐惊天上人）
-          sceneBeat([SC.p1[2], SC.p1[3]]),          // 科学让人知道了真相：星星是真实的太阳，比想象的远
-          { // 真正的问题（第 1 段最后一句），从这里开始每段有朗读
-            enter: () => {
-              paintingOn(false); labels('vega', 'sun'); sp.fly(lineView(POS.sun, POS.vega), 1.2);
-              ask = el('sr-ask', '<div class="q">Can we visit the stars one day?</div><div class="zh">我们有一天能去星星那里吗？</div><button>▶ 听第 1 段</button>');
-              ask.querySelector('button').onclick = (e) => { if (p1Audio && !p1Audio.paused) { p1Audio.pause(); e.target.textContent = '▶ 听第 1 段'; return; } p1Audio = new Audio('/audio/yingyu-9s/u6/local/p1.m4a'); p1Audio.onended = () => { e.target.textContent = '▶ 再听一遍'; }; p1Audio.play().catch(() => {}); e.target.textContent = '❚❚ 暂停'; };
-            },
-            leave: () => { ask?.remove(); ask = null; p1Audio?.pause(); p1Audio = null; },
-            cap: null,
-          },
-          { // 往外飞：Section A 学过的天宫、巡天、嫦娥六号、祝融号，各在各的轨道上
-            enter: () => { paintingOn(false); startZoom(); },
-            cap: null,
-          },
+          sceneBeat(LB),          // 古人的想象和向往：李白仰望星空（不放课文）
+          sceneBeat(ORBITS),      // 从李白的星空进入真正的太空：太阳、地球、月球、火星和它们的轨道；Section A 的天宫、巡天、嫦娥六号、祝融号
+          paraBeat(PARAS[0]),     // 第 1 段：课文在下面，朗读；最后引出 Can we visit the stars one day?
           paraBeat(PARAS[1]),
           paraBeat(PARAS[2]),
           paraBeat(PARAS[3]),
