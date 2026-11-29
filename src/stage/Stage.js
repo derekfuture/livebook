@@ -248,6 +248,7 @@ export class Stage {
       else if (this.camera.view?.enabled) this.camera.clearViewOffset();
 
       for (const fn of this.updaters) { try { fn(dt, this.timer.getElapsed()); } catch (err) { rememberRuntimeError(err, 'frame'); } }          // 一个更新出错，别的照常（活页照样收回、书照样翻）
+      if (this.hold) return;          // 活页自己占满整屏、用自己的渲染器时（英语的 3D 舞台），书桌这一层先不画，省下显卡
       try {
         if (this.post) this.post.render(dt); else this.renderer.render(this.scene, this.camera);
         if (this.cssScene.children.length) this.css.render(this.cssScene, this.camera);

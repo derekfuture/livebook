@@ -4822,14 +4822,8 @@
     "sec": "Unit 6 Beyond Earth",
     "cap": "Unit 6"
    },
-   "tiangong": {
-    "title": "天宫课堂：你听懂了，舱里才活过来",
-    "fig": "Section A 2b",
-    "sec": "Unit 6 Beyond Earth",
-    "cap": "Section A 2b"
-   },
    "starreach": {
-    "title": "Reaching for the Stars：你读懂了，星图才活过来",
+    "title": "Reaching for the Stars：真实比例的飞行",
     "fig": "Section B 1b",
     "sec": "Unit 6 Beyond Earth",
     "cap": "Section B 1b"
@@ -4846,17 +4840,6 @@
      600
     ],
     "label": "Unit 6 · 翻开活页"
-   },
-   {
-    "lesson": "tiangong",
-    "page": 61,
-    "bbox": [
-     90,
-     120,
-     505,
-     640
-    ],
-    "label": "Section A 2b · 翻开活页"
    },
    {
     "lesson": "starreach",
