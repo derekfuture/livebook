@@ -17,11 +17,13 @@ import * as THREE from 'three';
 import { englishWorld } from './kit/englishWorld.js';
 import { buildSpace, SPACE_CSS, POS, RAD, AU, LY, MOON_YAW } from './kit/spaceScene.js';
 import { enNum, zhNum } from './kit/distanceRail.js';
+import { createSfx } from './kit/sfx.js';
 
 const ART = '/english/space/';
 const AUD = '/audio/yingyu-9s/u6/local/';
 let VOICE = true;          // 朗读开着：进一段就读，读完一句接下一句；暂停以后 ▶ 就是老师自己一句一句推
 let SUBL = 0;              // 字幕：0 整段 + 这一句的中文，1 只留这一句的关键词，2 不显示
+let SFX_ON = true;         // 音效（克制的环境声和动作音）
 const SUBS = ['整段', '关键词', '不显示'];
 
 // 课文（我们自己排的字）：[ ] 里是关键词，那一句亮起来时是金色；“关键词”那一档只显示它们
@@ -147,10 +149,10 @@ ${SPACE_CSS}
 .sr-title{position:absolute;left:6vw;top:15vh;z-index:4;pointer-events:none;transition:opacity 1s}
 .sr-title b{display:block;font:600 clamp(34px,3.8vw,64px)/1.15 Georgia,serif;color:#fff;text-shadow:0 2px 26px rgba(0,0,0,.8)}
 .sr-title small{display:block;font:500 clamp(14px,1.2vw,19px)/1.6 "PingFang SC",sans-serif;color:rgba(255,236,210,.82);margin-top:8px}
-.sr-st{transform:translate(0,calc(-100% - 12px));width:30vh;pointer-events:auto;transition:opacity .9s;box-sizing:border-box;padding-right:14px}
-.sr-st b{display:block;font:600 clamp(22px,3.2vh,34px)/1.15 Georgia,serif;color:#ffcf86;text-shadow:0 2px 16px rgba(0,0,0,.8)}
-.sr-st i{display:block;font:normal 600 11px/1.6 "PingFang SC",sans-serif;letter-spacing:.14em;color:rgba(255,236,210,.66);text-transform:uppercase;margin:2px 0 6px}
-.sr-st p{margin:0 0 6px;font:clamp(14px,1.9vh,18px)/1.5 Georgia,serif;color:rgba(255,255,255,.9);text-shadow:0 1px 10px rgba(0,0,0,.9);white-space:normal}
+.sr-st{transform:translate(0,calc(-100% - 12px));width:30vh;white-space:normal;pointer-events:auto;transition:opacity .9s;box-sizing:border-box;padding-right:14px}
+.sr-st b{display:block;font:600 clamp(28px,4.6vh,52px)/1.1 Georgia,serif;color:#ffcf86;text-shadow:0 2px 16px rgba(0,0,0,.8)}
+.sr-st i{display:block;font:normal 600 clamp(11px,1.45vh,15px)/1.6 "PingFang SC",sans-serif;letter-spacing:.12em;color:rgba(255,236,210,.7);text-transform:uppercase;margin:2px 0 8px}
+.sr-st p{margin:0 0 8px;font:clamp(18px,2.6vh,30px)/1.4 Georgia,serif;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.9);white-space:normal}
 .sr-st u{text-decoration:none;display:inline-block;min-width:3.6em;border-bottom:2px solid rgba(255,213,154,.8);text-align:center;color:transparent;cursor:pointer;transition:color .4s;line-height:1.2}
 .sr-st u.on{color:#ffd59a}
 .sr-goal{transform:translate(calc(-100% - 30px),-50%);text-align:right;white-space:nowrap;transition:opacity 1s}
@@ -185,6 +187,8 @@ export default {
         const now = () => performance.now();
         el('sr-credit', '银河、行星贴图：Solar System Scope（CC BY 4.0）· 旅行者 1 号模型：NASA · 剪影：AI 生成');
         const sp = buildSpace(W);
+        const sfx = createSfx(); if (!SFX_ON) sfx.setMuted(true);
+        const wakeAudio = () => sfx.resume(); addEventListener('pointerdown', wakeAudio, true); addEventListener('keydown', wakeAudio, true);
 
         // ── 李白仰望星空：真实的银河（同一张全景，后面太空里也是它）+ 山顶高楼和诗人的剪影
         const pt = el('pt', `<div class="lay sky"><img src="${ART}sky-ground.jpg" alt=""></div><canvas></canvas><div class="glow"></div><div class="lay tower"><img src="${ART}tower-sil.png" alt=""></div><div class="lay poet"><img src="${ART}libai-sil.png" alt=""></div><div class="bloom"></div>`, root.querySelector('.ew-labels'));
@@ -204,10 +208,10 @@ export default {
         });
         const poem = el('lb-poem', '<div class="cols"><span>危楼高百尺，</span><span>手可摘星辰。</span><span>不敢高声语，</span><span>恐惊天上人。</span></div><div class="ti">夜宿山寺 · 李白</div>');
         const lines = [...poem.querySelectorAll('.cols span')];
-        const paintingOn = (on) => { pt.style.opacity = on ? '1' : '0'; poem.style.opacity = on ? '1' : '0'; sp.group.visible = !on; };
+        const paintingOn = (on) => { pt.style.opacity = on ? '1' : '0'; poem.style.opacity = on ? '1' : '0'; sp.group.visible = !on; sfx.ambience(on ? 'night' : 'space'); };
         const intoSky = () => new Promise((done) => {
           bloom.style.setProperty('--sx', '52%'); bloom.style.setProperty('--sy', '34%');
-          cam.sp = 1.1; cam.ts = 2.2; cam.ty = 10;
+          cam.sp = 1.1; cam.ts = 2.2; cam.ty = 10; sfx.swell(2.4);
           const t0 = now();
           const off = W.tick(() => { const k = Math.min(1, (now() - t0) / 2300), e = k * k * k; bloom.style.setProperty('--a', Math.min(1, e * 1.2).toFixed(3)); bloom.style.setProperty('--r', (e * 70).toFixed(2)); if (k >= 1) { off(); done(); } });
         });
@@ -250,7 +254,8 @@ export default {
         const sailDot = sp.dot('sail', POS.sun, { color: 0xbfe0ff, px: 30, label: 'a much faster spacecraft<small>快得多的飞船（设想）</small>', cls: 'u' });
         W.tick((dt) => { if (S.sailAt == null || !sp.group.visible) return; S.sailAt = Math.min(0.8, S.sailAt + dt * (S.sailV ?? 0) * 0.18); sailDot.km.copy(POS.proxima).multiplyScalar(S.sailAt); });
 
-        // ── 几个常用的镜头
+        // ── 几个常用的镜头；镜头飞的时候有风声，飞得越远（比例变化越大）声音越大
+        const fly = (view, dur = 2.6) => { const fromS = sp.rig.S, toS = view.S ?? fromS, dz = Math.abs(Math.log10(toS / fromS)), dm = view.tgt ? view.tgt.distanceTo(sp.rig.tgt) / Math.max(fromS, toS) : 0; const k = Math.min(1, dz / 9 + Math.min(0.35, dm / 40)); if (sp.group.visible && k > 0.05) sfx.whoosh(dur, 0.25 + 0.75 * k); return sp.fly(view, dur); };
         const lineView = (a, b, frac = 10.5) => { const Lv = b.clone().sub(a).normalize(), Y = new V3(0, 1, 0), upv = Y.clone().sub(Lv.clone().multiplyScalar(Y.dot(Lv))).normalize(); let dir = new V3().crossVectors(upv, Lv).add(upv.clone().multiplyScalar(0.3)).normalize(); if (new V3().crossVectors(dir.clone().negate(), upv).dot(Lv) < 0) dir = new V3().crossVectors(Lv, upv).add(upv.clone().multiplyScalar(0.3)).normalize(); return { tgt: a.clone().lerp(b, 0.5), S: a.distanceTo(b) / frac, dir, dist: 14, fov: 45, up: upv }; };
         const earthMoonView = (() => { const Sx = 12742; const tgt = POS.earth.clone().add(md.clone().multiplyScalar(384400 * 0.18)).add(new V3(0, -0.32 * Sx, 0)); const c = POS.earth.clone().add(md.clone().multiplyScalar(-3.07 * Sx)).add(new V3(0, 0.66 * Sx, 0)).add(mside.clone().multiplyScalar(2.18 * Sx)); const d = c.clone().sub(tgt); return { tgt, S: Sx, dir: d.clone().normalize(), dist: d.length() / Sx, fov: 48 }; })();
         const innerSolar = { tgt: POS.sun, S: (1.75 * AU) / 6, dir: new V3(0.1, 0.62, 0.78).normalize(), dist: 13, fov: 45 };
@@ -260,6 +265,10 @@ export default {
         const starView = () => lineView(POS.sun, POS.proxima);
         const voyagerView = () => { const ax = sp.vgAxes(); return { tgt: POS.voyager.clone().addScaledVector(ax.y, 0.0022 * 1.1), S: 0.0022, dir: ax.z.clone().multiplyScalar(0.62).add(ax.x.clone().multiplyScalar(0.7)).add(ax.y.clone().multiplyScalar(0.28)).normalize(), dist: 11.5, fov: 40, up: ax.y }; };
         const nightEarth = (() => { const R = RAD.earth, toSun = POS.sun.clone().sub(POS.earth).normalize(), up = new V3(0, 1, 0), side = new V3().crossVectors(toSun, up).normalize(); const off = toSun.clone().multiplyScalar(-2.9 * R).addScaledVector(up, -0.55 * R).addScaledVector(side, 0.3 * R); return { tgt: POS.earth.clone().addScaledVector(up, 1.15 * R), S: R / 3, dir: off.clone().normalize(), dist: off.length() / (R / 3), fov: 50 }; })();
+        const E = { yaw: 0, base: 0, t0: 0, w: 0.02 };
+        const faceEarth = (lonDeg, view) => { const cam = view.tgt.clone().addScaledVector(view.dir.clone().normalize(), view.dist * view.S).sub(POS.earth); E.base = Math.atan2(-cam.z, cam.x) - THREE.MathUtils.degToRad(lonDeg) - 0.08; E.t0 = now() / 1000; };          // 贴图上经度 lon 那一面转向镜头
+        W.tick((dt) => { const want = E.base + E.w * (now() / 1000 - E.t0); const d = Math.atan2(Math.sin(want - E.yaw), Math.cos(want - E.yaw)); E.yaw += d * Math.min(1, dt * 2.5); sp.bodies.earth.mesh.rotation.y = E.yaw; });          // 地球一直在慢慢自转
+        const nationsView = { tgt: POS.earth, S: RAD.earth / 2.4, dir: POS.sun.clone().sub(POS.earth).normalize().add(new V3(0.35, 0.42, 0)).normalize(), dist: 10, fov: 45 };
         const marsView = () => { const n = sp.dots.zhurong.km.clone().sub(POS.mars).normalize(); return { tgt: POS.mars, S: RAD.mars / 2.1, dir: n.add(new V3(0, 0.15, 0)).normalize(), dist: 10, fov: 45 }; };
 
         // ── 旅行者 1 号近景：细小的尘埃从前面迎过来，看得出它在飞
@@ -380,7 +389,7 @@ export default {
           if (!helloAudio.paused) return;
           const was = !!narr?.playing, my = SID;
           if (was) narr.pause();
-          REC.hint = false; REC.spinV = 3.2; hello.style.opacity = 1;
+          REC.hint = false; REC.spinV = 3.2; hello.style.opacity = 1; sfx.crackle(3.6);
           helloAudio.currentTime = 0; helloAudio.play().catch(() => {});
           helloAudio.onended = () => { REC.spinV = 0; setTimeout(() => { hello.style.opacity = 0; }, 900); if (was && my === SID && VOICE && narr) narr.play(); };
         };
@@ -407,7 +416,7 @@ export default {
           const c = p.clone().project(camera), cx = (c.x * 0.5 + 0.5) * innerWidth, cy = (-c.y * 0.5 + 0.5) * innerHeight, r = (8.5 / (2 * 24 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)))) * innerHeight * 0.42;
           Object.assign(vf.style, { left: `${cx - r * 1.25}px`, top: `${cy - r * 0.75}px`, width: `${r * 2.5}px`, height: `${r * 1.5}px` });
         });
-        const snapPhoto = () => { flash.animate([{ opacity: 0.8 }, { opacity: 0 }], { duration: 650, easing: 'ease-out' }); vf.style.opacity = 1; setTimeout(() => { vf.style.opacity = 0; }, 1400); };
+        const snapPhoto = () => { sfx.shutter(); flash.animate([{ opacity: 0.8 }, { opacity: 0 }], { duration: 650, easing: 'ease-out' }); vf.style.opacity = 1; setTimeout(() => { vf.style.opacity = 0; }, 1400); };
 
         // ── 结尾的台阶：四块发光的台阶一级一级升起来，通向一颗亮星
         const stairs = (() => {
@@ -418,13 +427,13 @@ export default {
             fragmentShader: `uniform vec3 uHalf; uniform float uA; varying vec3 vP; varying vec3 vNl;
               void main(){ vec3 d = uHalf - abs(vP); vec3 an = abs(vNl);
                 float e = an.x > 0.5 ? min(d.y, d.z) : an.y > 0.5 ? min(d.x, d.z) : min(d.x, d.y);
-                float edge = 1.0 - smoothstep(0.0, 0.05, e);
+                float edge = 1.0 - smoothstep(0.0, 0.09, e);
                 float top = vNl.y > 0.5 ? 1.0 : 0.0, front = vNl.z > 0.5 ? 1.0 : 0.0;
                 vec3 gold = vec3(1.0, 0.78, 0.45), blue = vec3(0.36, 0.48, 0.95);
-                vec3 c = blue * (0.02 + 0.025 * front) + gold * (edge * 1.7 + top * 0.12);
+                vec3 c = blue * (0.025 + 0.025 * front) + gold * (edge * 1.05 + top * 0.1);
                 gl_FragColor = vec4(c * uA, 1.0); }`,
           }));
-          const steps = STEPS.map((_, i) => { const w = 4.0, top = -3.48 + i * 1.39, h = top + 4.6, d = 1.5, m = mk(w, h, d); m.userData = { w, h, d, x: -6.15 + i * 4.1, y: -4.6 + h / 2 }; m.position.set(m.userData.x, m.userData.y - 1.4, 0); g.add(m); return { m, a: 0, on: false }; });
+          const steps = STEPS.map((_, i) => { const w = 4.0, top = -3.71 + i * 1.044, h = top + 4.6, d = 1.5, m = mk(w, h, d); m.userData = { w, h, d, x: -6.15 + i * 4.1, y: -4.6 + h / 2 }; m.position.set(m.userData.x, m.userData.y - 1.4, 0); g.add(m); return { m, a: 0, on: false }; });
           const glowC = document.createElement('canvas'); glowC.width = glowC.height = 128; { const x = glowC.getContext('2d'), r = x.createRadialGradient(64, 64, 0, 64, 64, 64); r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(0.12, 'rgba(255,250,235,.85)'); r.addColorStop(0.35, 'rgba(255,230,190,.2)'); r.addColorStop(1, 'rgba(255,230,190,0)'); x.fillStyle = r; x.fillRect(0, 0, 128, 128); x.globalCompositeOperation = 'lighter'; for (const [w, hh] of [[128, 2.5], [2.5, 128]]) { const l = x.createLinearGradient(64 - w / 2, 64 - hh / 2, 64 + w / 2, 64 + hh / 2); l.addColorStop(0, 'rgba(255,255,255,0)'); l.addColorStop(0.5, 'rgba(255,255,255,.8)'); l.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = l; x.fillRect(64 - w / 2, 64 - hh / 2, w, hh); } }
           const star = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(glowC), color: 0xfff1d8, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0 })); star.position.set(6.4, 4.35, -2); star.scale.setScalar(2.4); g.add(star);
           return { g, steps, star, starOn: false };
@@ -433,7 +442,7 @@ export default {
           const d = STEPS[i];
           const t = W.tag(`<div class="sr-st"><b>${d.w}</b><i>Paragraph ${i + 1} · ${d.b}</i>${d.p.map((x) => `<p>${x.replace(/\[([^\]]+)\]/g, '<u>$1</u>')}</p>`).join('')}</div>`, () => s.m.localToWorld(new V3(-s.m.userData.w / 2 + 0.12, s.m.userData.h / 2, -s.m.userData.d / 2)));          // 字立在台阶面的后沿上
           t.el.style.pointerEvents = 'auto'; t.hidden = true;
-          t.el.addEventListener('click', (e) => { const b = e.target.closest('u'); if (b) b.classList.toggle('on'); });
+          t.el.addEventListener('click', (e) => { const b = e.target.closest('u'); if (!b) return; b.classList.toggle('on'); if (b.classList.contains('on')) sfx.chime(); });
           return t;
         });
         const goalTag = W.tag('<div class="sr-goal"><b>Can we visit the stars one day?</b></div>', () => stairs.star.getWorldPosition(new V3())); goalTag.hidden = true;
@@ -445,13 +454,13 @@ export default {
             s.m.position.y = s.m.userData.y - (1 - s.a) * 1.4; s.m.material.uniforms.uA.value = s.a;
             stairTags[i].hidden = s.a < 0.05; stairTags[i].el.style.opacity = clamp01((s.a - 0.3) / 0.7).toFixed(2);
           });
-          stairs.steps.forEach((s, i) => { const u = s.m.userData, a = s.m.localToWorld(new V3(-u.w / 2, u.h / 2, u.d / 2)).project(camera), b = s.m.localToWorld(new V3(u.w / 2, u.h / 2, u.d / 2)).project(camera); const px = Math.round((b.x - a.x) * 0.5 * innerWidth * 0.86); const e = stairTags[i].el.firstChild; if (e && e._w !== px) { e._w = px; e.style.width = `${px}px`; } });          // 字的宽度跟台阶一样宽
+          stairs.steps.forEach((s, i) => { const u = s.m.userData, a = s.m.localToWorld(new V3(-u.w / 2, u.h / 2, u.d / 2)).project(camera), b = s.m.localToWorld(new V3(u.w / 2, u.h / 2, u.d / 2)).project(camera); const px = Math.round((b.x - a.x) * 0.5 * innerWidth * 0.93); const e = stairTags[i].el.firstChild; if (e && e._w !== px) { e._w = px; e.style.width = `${px}px`; } });          // 字的宽度跟台阶一样宽
           const m = stairs.star.material; m.opacity += ((stairs.starOn ? 1 : 0) - m.opacity) * Math.min(1, dt * 1.5);
           goalTag.hidden = m.opacity < 0.05; goalTag.el.style.opacity = m.opacity.toFixed(2);
         });
         const STAIRS_VIEW = (() => { const look = GC.clone().addScaledVector(GN, -0.3).normalize(), up = GN.clone().sub(look.clone().multiplyScalar(GN.dot(look))).normalize(); return { tgt: POS.sun.clone().addScaledVector(look, 1e16), S: 1e14, dir: look.clone().negate(), dist: 14 * Math.max(1, 1.55 / (innerWidth / innerHeight)), fov: 45, up }; })();
         const stairsOn = (on) => {
-          stairs.g.visible = on; stTitle.style.opacity = on ? 1 : 0;
+          stairs.g.visible = on; stTitle.style.opacity = on ? 1 : 0; W.bloomPass.strength = on ? 0.42 : 0.7;
           if (!on) { stairs.steps.forEach((s, i) => { s.on = false; s.a = 0; stairTags[i].hidden = true; stairTags[i].el.querySelectorAll('u').forEach((b) => b.classList.remove('on')); }); stairs.starOn = false; stairs.star.material.opacity = 0; goalTag.hidden = true; return; }
           const m4 = new THREE.Matrix4().lookAt(STAIRS_VIEW.dir.clone().multiplyScalar(STAIRS_VIEW.dist), new V3(), STAIRS_VIEW.up);
           stairs.g.quaternion.setFromRotationMatrix(m4).multiply(_q.setFromEuler(_e.set(0.2, 0, 0)));
@@ -459,11 +468,11 @@ export default {
 
         // ── 每个画面开始前先把上一个画面的东西收掉
         let ask = null, qs = null;
-        const showAsk = (q, zh, top = '30%') => { ask?.remove(); ask = el('sr-ask', `<div class="q">${q}</div>${zh ? `<div class="zh">${zh}</div>` : ''}`); ask.style.top = top; };
-        const addQ = (i) => { if (!qs) qs = el('sr-qs'); if (qs.querySelector(`[data-i="${i}"]`)) return; const d = document.createElement('div'); d.dataset.i = i; d.innerHTML = i === 0 ? 'What will the astronauts eat and drink?<small>宇航员吃什么、喝什么？</small>' : 'And how about their health and safety?<small>他们的健康和安全怎么办？</small>'; qs.append(d); };
+        const showAsk = (q, zh, top = '30%') => { ask?.remove(); ask = el('sr-ask', `<div class="q">${q}</div>${zh ? `<div class="zh">${zh}</div>` : ''}`); ask.style.top = top; sfx.hit(); };
+        const addQ = (i) => { if (!qs) qs = el('sr-qs'); if (qs.querySelector(`[data-i="${i}"]`)) return; const d = document.createElement('div'); d.dataset.i = i; d.innerHTML = i === 0 ? 'What will the astronauts eat and drink?<small>宇航员吃什么、喝什么？</small>' : 'And how about their health and safety?<small>他们的健康和安全怎么办？</small>'; qs.append(d); sfx.hit(0.6); };
         const clean = () => {
           ask?.remove(); ask = null; qs?.remove(); qs = null;
-          S.dustOn = false; S.extra = null; S.sailAt = null; S.xs = 0; S.liftK = null;
+          S.dustOn = false; S.extra = null; S.sailAt = null; S.xs = 0; S.liftK = null; S.lastMark = -1;
           sp.vis.labels = new Set(); sp.vis.dots = new Set(); sp.vis.orbits = 0; sp.vis.voyager = 1;
           for (const o of sp.lines) if (!o.orbit) o.on = false;
           REC.target = 0; REC.turnT = 0; REC.glowA = REC.glowB = 0; REC.hint = false;
@@ -474,40 +483,40 @@ export default {
         W.tick((dt, t) => { if (S.extra) S.extra(dt, t); });
 
         // ── 画面（每个画面一个函数：stale() 为真说明老师已经往前或往后走了，别再动画面；seq 为真说明上一个画面还在，接着加就行）
-        const LB0 = () => { clean(); resetPainting(1.08); paintingOn(true); Object.assign(cam, { tx: 0, ty: 0, ts: 1.0 }); };
+        const LB0 = (stale) => { clean(); resetPainting(1.08); paintingOn(true); Object.assign(cam, { tx: 0, ty: 0, ts: 1.0 }); setTimeout(() => { if (!stale()) sfx.bell(); }, 900); };
         const LB1 = () => { clean(); paintingOn(true); Object.assign(cam, { tx: 0, ty: 3, ts: 1.05 }); lines[1].classList.add('hl'); lines[3].classList.add('hl'); };
-        const OR0 = async (stale) => { clean(); if (pt.style.opacity !== '0') { paintingOn(true); await intoSky(); if (stale()) return; } paintingOn(false); setTimeout(() => resetPainting(1), 1300); sp.jump({ tgt: POS.sun, S: 3e14, dir: innerSolar.dir, dist: 13, fov: 45 }); sp.vis.orbits = 1; labels('sun', 'earth', 'mars', 'venus', 'mercury'); sp.fly(innerSolar, 4.2); };
-        const OR1 = () => { clean(); paintingOn(false); moonOrbit.on = true; tgOrbit.on = true; labels('tiangong', 'xuntian', 'change6', 'moon', 'earth'); sp.vis.dots = new Set(['tiangong', 'xuntian', 'change6']); sp.fly(earthMoonView, 3.6); };
-        const OR2 = () => { clean(); paintingOn(false); sp.vis.orbits = 1; labels('zhurong', 'mars', 'earth', 'sun'); sp.vis.dots = new Set(['zhurong']); sp.fly(marsView(), 3.6); };
+        const OR0 = async (stale) => { clean(); if (pt.style.opacity !== '0') { paintingOn(true); await intoSky(); if (stale()) return; } paintingOn(false); setTimeout(() => resetPainting(1), 1300); sp.jump({ tgt: POS.sun, S: 3e14, dir: innerSolar.dir, dist: 13, fov: 45 }); sp.vis.orbits = 1; labels('sun', 'earth', 'mars', 'venus', 'mercury'); fly(innerSolar, 4.2); };
+        const OR1 = () => { clean(); paintingOn(false); faceEarth(105, earthMoonView); moonOrbit.on = true; tgOrbit.on = true; labels('tiangong', 'xuntian', 'change6', 'moon', 'earth'); sp.vis.dots = new Set(['tiangong', 'xuntian', 'change6']); fly(earthMoonView, 3.6); };
+        const OR2 = () => { clean(); paintingOn(false); sp.vis.orbits = 1; labels('zhurong', 'mars', 'earth', 'sun'); sp.vis.dots = new Set(['zhurong']); fly(marsView(), 3.6); };
 
         // 第 1 段：人们仰望星空（地球的夜面，城市的灯）→ 古人以为那些光点是神灵（织女星）→ 科学：它是一颗真实的太阳 → 比想象的远 → 问题
         const P1 = [
-          () => { clean(); paintingOn(false); labels('earth'); setTag('earth', 'Earth<small>地球 · 夜里的这一面</small>'); sp.fly(nightEarth, 3.4); },
-          () => { clean(); paintingOn(false); labels('vega'); setTag('vega', '织女星<small>古人眼里：天上的织女</small>'); sp.fly(vegaPoint, 3.6); },
-          () => { clean(); paintingOn(false); labels('vega'); setTag('vega', 'Vega · 织女星<small>一颗真实的太阳</small>'); sp.fly({ tgt: POS.vega, S: RAD.vega / 0.75, dir: new V3(0.3, 0.2, 1), dist: 10, fov: 45 }, 4.0); },
-          () => { clean(); paintingOn(false); labels('vega', 'sun'); setTag('vega', 'Vega · 织女星<small>25 光年</small>'); drawRead(25 * LY, '织女星离我们 25 光年'); sp.fly(lineView(POS.sun, POS.vega), 3.6); },
-          (st, seq) => { if (!seq) { clean(); paintingOn(false); labels('vega', 'sun'); sp.fly(lineView(POS.sun, POS.vega), 1.2); } if (!VOICE) showAsk('Can we visit the stars one day?', '我们有一天能去星星那里吗？'); },
+          () => { clean(); paintingOn(false); faceEarth(118, nightEarth); labels('earth'); setTag('earth', 'Earth<small>地球 · 夜里的这一面</small>'); fly(nightEarth, 3.4); },
+          () => { clean(); paintingOn(false); labels('vega'); setTag('vega', '织女星<small>古人眼里：天上的织女</small>'); fly(vegaPoint, 3.6); },
+          () => { clean(); paintingOn(false); labels('vega'); setTag('vega', 'Vega · 织女星<small>一颗真实的太阳</small>'); fly({ tgt: POS.vega, S: RAD.vega / 0.75, dir: new V3(0.3, 0.2, 1), dist: 10, fov: 45 }, 4.0); },
+          () => { clean(); paintingOn(false); labels('vega', 'sun'); setTag('vega', 'Vega · 织女星<small>25 光年</small>'); drawRead(25 * LY, '织女星离我们 25 光年'); fly(lineView(POS.sun, POS.vega), 3.6); },
+          (st, seq) => { if (!seq) { clean(); paintingOn(false); labels('vega', 'sun'); fly(lineView(POS.sun, POS.vega), 1.2); } if (!VOICE) showAsk('Can we visit the stars one day?', '我们有一天能去星星那里吗？'); },
         ];
 
         // 第 2 段：旅行者 1 号 → 1977 发射 → 金唱片 → 学生猜它现在在哪 → 250 亿千米，离比邻星还远得很 → 光年
-        const vgClose = () => { clean(); paintingOn(false); labels('voyager'); sp.vis.voyager = 0; S.dustOn = true; S.liftK = 0.16; lift(); sp.fly(voyagerView(), 3.6); };
+        const vgClose = () => { clean(); paintingOn(false); labels('voyager'); sp.vis.voyager = 0; S.dustOn = true; S.liftK = 0.16; lift(); fly(voyagerView(), 3.6); };
         const launch = () => {
-          clean(); paintingOn(false); sp.vis.orbits = 1; sp.vis.voyager = 0; labels('vgmove', 'jupiter', 'saturn', 'earth', 'sun'); sp.vis.dots.add('vgmove'); trail.on = true;
+          clean(); paintingOn(false); sp.vis.orbits = 1; sp.vis.voyager = 0; labels('vgmove', 'jupiter', 'saturn', 'earth', 'sun'); sp.vis.dots.add('vgmove'); trail.on = true; setTimeout(() => sfx.rumble(2.4, 0.8), 500);
           const t0 = now(); let last = -1;
           S.extra = () => {
             const k = clamp01((now() - t0 - 700) / 3600), n = Math.round((1 - (1 - k) ** 2) * iSat); setTrail(trail, n); vgMover.km.copy(GP[n]);
             const yr = Math.floor(yearAt(n)), what = n < 14 ? '从地球出发' : Math.abs(n - iJup) < 14 ? '飞过木星' : n > iSat - 14 ? '飞过土星' : '', key = yr + what; if (key !== last) { last = key; sp.tags.vgmove.el.firstChild.innerHTML = `Voyager 1 · ${yr}${what ? `<small>${what}</small>` : ''}`; }
           };
-          sp.fly({ tgt: POS.sun, S: 3.2e8, dir: new V3(0.1, 0.8, 0.6).normalize(), dist: 13, fov: 45 }, 2.6);
+          fly({ tgt: POS.sun, S: 3.2e8, dir: new V3(0.1, 0.8, 0.6).normalize(), dist: 13, fov: 45 }, 2.6);
         };
-        const recOut = () => { clean(); paintingOn(false); sp.vis.voyager = 0; S.dustOn = true; S.xs = -0.17; S.liftK = 0.16; lift(); REC.target = 1; REC.hint = true; sp.fly(voyagerView(), 1.6); };
+        const recOut = () => { clean(); paintingOn(false); sp.vis.voyager = 0; S.dustOn = true; S.xs = -0.17; S.liftK = 0.16; lift(); REC.target = 1; REC.hint = true; sfx.shimmer(); fly(voyagerView(), 1.6); };
         const recShow = (st, seq) => { if (!seq) recOut(); REC.turnT = 1; REC.glowA = 1; REC.glowB = 1; };
         const guess = () => {
           clean(); paintingOn(false); sp.vis.orbits = 1; sp.vis.voyager = 0; labels('guess', 'neptune', 'saturn', 'sun'); setTag('neptune', 'Neptune · 海王星<small>最远的行星 · 离太阳约 45 亿千米</small>');
           trail.on = true; setTrail(trail, iSat); gTrail.on = true; G.on = true;
           const n = G.g >= 0 ? G.g : iSat; guessDot.km.copy(GP[n]); setTrail(gTrail, n); sp.vis.dots.add('guess');
           showAsk('Where is Voyager 1 now?', '旅行者 1 号现在在哪？拖着它往外走，放到你觉得的位置', '17%');
-          sp.fly(guessView(), 2.8);
+          fly(guessView(), 2.8);
         };
         const reveal = (stale) => {
           clean(); paintingOn(false); sp.vis.orbits = 1; sp.vis.voyager = 0; const hadGuess = G.g >= 0;
@@ -515,62 +524,62 @@ export default {
           trail.on = true; setTrail(trail, iSat);
           if (hadGuess) { gTrail.on = true; setTrail(gTrail, G.g); guessDot.km.copy(GP[G.g]); sp.vis.dots.add('guess'); setTag('guess', '你的猜测<small>' + (GP[G.g].distanceTo(POS.earth) / 1e9).toFixed(0) + ' billion km</small>'); }
           setTag('voyager', 'Voyager 1 · 2025<small>over 25 billion km · 超过 250 亿千米</small>');
-          const t0 = now(); let pulled = false;
+          const t0 = now(); let pulled = false; sfx.swell(1.9, 0.55);
           S.extra = () => {
             const k = clamp01((now() - t0 - 300) / 1700); setTrail(trail, Math.round(iSat + (iVoy - iSat) * (1 - (1 - k) ** 2)));
-            if (k >= 1 && !sp.vis.voyager) { sp.vis.voyager = 1; sp.vis.labels = new Set(['voyager', ...sp.vis.labels]); drawRead(2.5e10, 'Voyager 1 · 2025 年离地球'); }
+            if (k >= 1 && !sp.vis.voyager) { sp.vis.voyager = 1; sfx.ping(); sp.vis.labels = new Set(['voyager', ...sp.vis.labels]); drawRead(2.5e10, 'Voyager 1 · 2025 年离地球'); }
             if (!pulled && now() - t0 > 4300) {
               pulled = true; if (stale()) return;
               starLine.on = true; sp.vis.labels = new Set(['proxima', 'sun']); setTag('sun', 'the Sun · Voyager 1<small>飞了 48 年，还在太阳边上</small>');
               readText('<div class="n">25 billion <small>km</small></div><div class="z">比邻星：40 万亿千米</div><div class="w">旅行者 1 号走了还不到这段路的 1/1600</div>');
-              sp.fly(lineView(POS.sun, POS.proxima), 3.8);
+              fly(lineView(POS.sun, POS.proxima), 3.8);
             }
           };
-          if (!hadGuess || sp.rig.S > 1e11) sp.fly(guessView(), 1.4);
+          if (!hadGuess || sp.rig.S > 1e11) fly(guessView(), 1.4);
         };
         const lightYear = () => {
           clean(); paintingOn(false); starLine.on = true; labels('light', 'proxima', 'sun'); sp.vis.dots.add('light');
           const marks = [[1.496e8, '到地球 8 分钟'], [2.5e10, '到旅行者 1 号约 23 小时'], [4.0e13, '到比邻星 4.2 年']];
           const t0 = now();
-          S.extra = () => { const k = ((now() - t0) / 9000) % 1, km = Math.exp(Math.log(1e7) + (Math.log(4.0e13) - Math.log(1e7)) * k); lightDot.km.copy(POS.proxima.clone().normalize().multiplyScalar(km)); const m = marks.filter(([d]) => km >= d).pop(); readText(`<div class="n">1 <small>light year</small></div><div class="z">光走一年的距离 ≈ 9.46 万亿千米</div><div class="w">光每秒走 30 万千米${m ? ` · ${m[1]}` : ''}<br>比邻星：4.2 光年 ≈ 40 万亿千米</div>`); };
-          sp.fly(starView(), 3.6);
+          S.extra = () => { const k = ((now() - t0) / 9000) % 1, km = Math.exp(Math.log(1e7) + (Math.log(4.0e13) - Math.log(1e7)) * k); lightDot.km.copy(POS.proxima.clone().normalize().multiplyScalar(km)); const m = marks.filter(([d]) => km >= d).pop(), mi = marks.filter(([d]) => km >= d).length - 1; if (mi !== S.lastMark) { if (mi > (S.lastMark ?? -1) && mi >= 0) sfx.blip(0.8); S.lastMark = mi; } readText(`<div class="n">1 <small>light year</small></div><div class="z">光走一年的距离 ≈ 9.46 万亿千米</div><div class="w">光每秒走 30 万千米${m ? ` · ${m[1]}` : ''}<br>比邻星：4.2 光年 ≈ 40 万亿千米</div>`); };
+          fly(starView(), 3.6);
         };
 
         // 第 3 段：地球和月球 → 阿波罗 13 号 40 万千米 → 去火星六到九个月 → 吃喝？健康安全？ → 去另一颗恒星，几十万年
-        const emView = () => { clean(); paintingOn(false); labels('moon', 'earth'); sp.fly(earthMoonView, 3.6); };
+        const emView = () => { clean(); paintingOn(false); faceEarth(105, earthMoonView); labels('moon', 'earth'); fly(earthMoonView, 3.6); };
         const apolloShot = (st, seq) => { if (!seq) emView(); apollo.on = true; labels('apollo'); drawRead(400000, '人类到过的最远处'); };
         const marsTrip = () => {
           clean(); paintingOn(false); sp.vis.orbits = 1; hohLine.on = true; sp.vis.dots.add('craft'); labels('craft', 'mars', 'earth', 'sun'); S.xs = 0.2; lift();
           const t0 = now(); let shown = -1;
-          S.extra = () => { const k = clamp01((now() - t0 - 1200) / 13000); craft.km.copy(hoh[Math.floor(k * (hoh.length - 1))]); const m = Math.floor(k * 8.5); if (m !== shown) { shown = m; sp.tags.craft.el.firstChild.innerHTML = `month ${m}<small>第 ${m} 个月</small>`; } };
-          sp.fly({ tgt: POS.sun, S: (2.25 * AU) / 6, dir: new V3(0.0, 0.85, 0.52), dist: 12, fov: 45 }, 2.6);
+          S.extra = () => { const k = clamp01((now() - t0 - 1200) / 13000); craft.km.copy(hoh[Math.floor(k * (hoh.length - 1))]); const m = Math.floor(k * 8.5); if (m !== shown) { if (shown >= 0) sfx.tick(0.15 + m * 0.05); shown = m; sp.tags.craft.el.firstChild.innerHTML = `month ${m}<small>第 ${m} 个月</small>`; } };
+          fly({ tgt: POS.sun, S: (2.25 * AU) / 6, dir: new V3(0.0, 0.85, 0.52), dist: 12, fov: 45 }, 2.6);
         };
-        const grow = () => { clean(); paintingOn(false); starLine.on = true; labels('proxima', 'sun'); sp.fly(starView(), 3.4); };
+        const grow = () => { clean(); paintingOn(false); starLine.on = true; labels('proxima', 'sun'); fly(starView(), 3.4); };
         const years = (st, seq) => { if (!seq) grow(); const t0 = now(); S.extra = () => { const k = clamp01((now() - t0 - 400) / 5200); const y = Math.pow(10, 1 + k * 4); readText(`<div class="n">${y >= 100000 ? '100,000+' : Math.round(y).toLocaleString('en-US')} <small>years</small></div><div class="z">飞了这么多年，还在路上</div>`); }; };
 
         // 第 4 段：不是空想 → 在路上睡觉 → 快得多的飞船 → 各国合作（白天的地球）→ 拍到别的星系、登上月球、火星车 → 回到李白
-        const dream = () => { clean(); paintingOn(false); starLine.on = true; labels('proxima', 'sun'); sp.fly(starView(), 2.4); };
+        const dream = () => { clean(); paintingOn(false); starLine.on = true; labels('proxima', 'sun'); fly(starView(), 2.4); };
         const sleep = (st, seq) => { if (!seq) dream(); sp.vis.dots.add('craft'); craft.km.copy(POS.proxima).multiplyScalar(0.18); labels('craft'); sp.tags.craft.el.firstChild.innerHTML = 'the crew sleep<small>宇航员一路睡着</small>'; };
-        const faster = () => { clean(); paintingOn(false); starLine.on = true; labels('sail', 'proxima', 'sun'); sp.vis.dots.add('sail'); S.sailAt = 0; S.sailV = 1; readText('<div class="n">about 21 <small>years</small></div><div class="z">如果飞船能达到光速的 20%</div>'); sp.fly(starView(), 1.2); };
-        const nations = () => { clean(); paintingOn(false); labels('earth'); sp.fly({ tgt: POS.earth, S: RAD.earth / 2.4, dir: POS.sun.clone().sub(POS.earth).normalize().add(new V3(0.35, 0.3, 0)).normalize(), dist: 10, fov: 45 }, 3.0); };
+        const faster = () => { clean(); paintingOn(false); starLine.on = true; labels('sail', 'proxima', 'sun'); sp.vis.dots.add('sail'); S.sailAt = 0; S.sailV = 1; sfx.whoosh(3.2, 0.7); readText('<div class="n">about 21 <small>years</small></div><div class="z">如果飞船能达到光速的 20%</div>'); fly(starView(), 1.2); };
+        const nations = () => { clean(); paintingOn(false); faceEarth(78, nationsView); labels('earth'); fly(nationsView, 3.0); };
         const achieve = async (stale) => {
           clean(); paintingOn(false);
-          sp.fly(skyView, 1.6); galaxy.on = true; setTimeout(() => { if (!stale()) snapPhoto(); }, 1100);
+          fly(skyView, 1.6); galaxy.on = true; setTimeout(() => { if (!stale()) snapPhoto(); }, 1100);
           await new Promise((r) => setTimeout(r, 2700)); if (stale()) return;
           galaxy.on = false; sp.vis.labels = new Set(['apollo11']); sp.vis.dots = new Set(['apollo11']);
           const n = sp.dots.apollo11.km.clone().sub(POS.moon).normalize();
-          await sp.fly({ tgt: POS.moon, S: RAD.moon / 2.2, dir: n.add(new V3(0, 0.12, 0)).normalize(), dist: 10, fov: 45 }, 2.0); if (stale()) return;
+          await fly({ tgt: POS.moon, S: RAD.moon / 2.2, dir: n.add(new V3(0, 0.12, 0)).normalize(), dist: 10, fov: 45 }, 2.0); if (stale()) return;
           await new Promise((r) => setTimeout(r, 700)); if (stale()) return;
-          sp.vis.labels = new Set(['zhurong']); sp.vis.dots = new Set(['zhurong']); sp.fly(marsView(), 2.0);
+          sp.vis.labels = new Set(['zhurong']); sp.vis.dots = new Set(['zhurong']); fly(marsView(), 2.0);
         };
         const backToLibai = () => { clean(); resetPainting(1.06); paintingOn(true); Object.assign(cam, { tx: 0, ty: 1, ts: 1.0 }); lines[1].classList.add('hl'); };
 
         // 结尾：台阶
         const stairShot = (n) => (st, seq) => {
           if (!seq) { clean(); paintingOn(false); sp.jump(STAIRS_VIEW); stairsOn(true); }
-          stairs.steps.forEach((s, i) => { s.on = i < n; }); stairs.starOn = n >= 4;
+          stairs.steps.forEach((s, i) => { const on = i < n; if (on && !s.on) setTimeout(() => sfx.step(i), 120); s.on = on; }); if (n >= 4 && !stairs.starOn) setTimeout(() => sfx.shimmer(1.2), 600); stairs.starOn = n >= 4;
         };
-        const revealAll = (st, seq) => { stairShot(4)(st, seq); stairTags.forEach((t) => t.el.querySelectorAll('u').forEach((b) => b.classList.add('on'))); };
+        const revealAll = (st, seq) => { stairShot(4)(st, seq); let k = 0; stairTags.forEach((t) => t.el.querySelectorAll('u').forEach((b) => { if (!b.classList.contains('on')) setTimeout(() => sfx.chime(), 90 * k++); b.classList.add('on'); })); };
 
         // ── 整部片子：章节 → 画面。s 是这个画面对应课文的第几句（朗读到那一句时换到这个画面）；hold 的画面没有句子，朗读停在这里等学生
         const CH = [
@@ -687,12 +696,13 @@ export default {
           if (wasPlaying && !narr.playing && narr.t >= narr.dur - 0.2 && si === ch.shots.length - 1) { ended = true; ch.done?.(); updCtl(); }
           wasPlaying = narr.playing;
         });
+        W.tick(() => { const pl = !!narr?.playing; if (pl !== S.ducked) { S.ducked = pl; sfx.duck(pl); } });
 
         // ── 控制：章节（上面一排）+ ◀ 朗读 下一步 ▶ 字幕（右下）；鼠标不动几秒就隐去
         const chap = el('sr-chap', CH.map((c, i) => `<button data-i="${i}">${c.name}</button>`).join(''));
         chap.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) enterChapter(+b.dataset.i); });
-        const ctl = el('sr-ctl', '<button class="pv" title="上一句（← / PageUp）">◀</button><button class="vo" title="暂停 / 接着读（空格）"></button><button class="nx" title="下一句（→ / PageDown）">下一步 ▶</button><button class="sb" title="字幕三档：整段 / 只留关键词 / 不显示"></button>');
-        const [bPrev, bVoice, bNext, bSub] = ['.pv', '.vo', '.nx', '.sb'].map((q) => ctl.querySelector(q));
+        const ctl = el('sr-ctl', '<button class="pv" title="上一句（← / PageUp）">◀</button><button class="vo" title="暂停 / 接着读（空格）"></button><button class="nx" title="下一句（→ / PageDown）">下一步 ▶</button><button class="sb" title="字幕三档：整段 / 只留关键词 / 不显示"></button><button class="fx" title="音效 开 / 关"></button>');
+        const [bPrev, bVoice, bNext, bSub, bFx] = ['.pv', '.vo', '.nx', '.sb', '.fx'].map((q) => ctl.querySelector(q));
         function updCtl() {
           const ch = CH[ci], last = ci === CH.length - 1 && si === ch.shots.length - 1;
           bPrev.disabled = ci === 0 && si === 0; bNext.disabled = last;
@@ -700,8 +710,9 @@ export default {
           const waiting = !!narr && !narr.playing && (ch.shots[si].hold || ended);
           bNext.classList.toggle('wait', waiting); bNext.textContent = ended && si === ch.shots.length - 1 && ci < CH.length - 1 ? '下一段 ▶' : waiting ? '接着来 ▶' : '下一步 ▶';
           bSub.textContent = `字幕：${SUBS[SUBL]}`; bSub.hidden = !ch.audio;
+          bFx.innerHTML = `<svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px"><path d="M3 8h3l4-3.5v11L6 12H3z" fill="currentColor" stroke="none"/>${SFX_ON ? '<path d="M13 7.2a4 4 0 0 1 0 5.6M15.4 5a7 7 0 0 1 0 10"/>' : '<path d="M13.5 7.5l4 5M17.5 7.5l-4 5"/>'}</svg>`; bFx.style.opacity = SFX_ON ? '1' : '.55';
         }
-        bPrev.onclick = prev; bNext.onclick = next; bVoice.onclick = toggleVoice;
+        bPrev.onclick = prev; bNext.onclick = next; bVoice.onclick = toggleVoice; bFx.onclick = () => { SFX_ON = !SFX_ON; sfx.setMuted(!SFX_ON); updCtl(); };
         bSub.onclick = () => { SUBL = (SUBL + 1) % 3; subLevel(); lift(); updCtl(); };
         const onKey = (e) => {
           if (e.target?.closest?.('input,textarea,[contenteditable]')) return;
@@ -717,7 +728,7 @@ export default {
         // ── 拖旅行者 1 号 / 点金唱片
         const ray = new THREE.Raycaster();
         const nearestOnPath = (x, y) => { let b = -1, bd = Infinity; for (let i = iSat; i < GP.length; i += 2) { const s = sp.screenOf(GP[i]); if (!s.front) continue; const d = (s.x - x) ** 2 + (s.y - y) ** 2; if (d < bd) { bd = d; b = i; } } return { i: b, d: Math.sqrt(bd) }; };
-        const setGuess = (i) => { G.g = Math.max(iSat, i); guessDot.km.copy(GP[G.g]); setTrail(gTrail, G.g); setTag('guess', 'Voyager 1 · 2025 ?<small>你觉得它在这里</small>'); };
+        const setGuess = (i) => { G.g = Math.max(iSat, i); if (Math.abs(G.g - (G.tk ?? -99)) >= 8) { G.tk = G.g; sfx.tick((G.g - iSat) / (GP.length - iSat)); } guessDot.km.copy(GP[G.g]); setTrail(gTrail, G.g); setTag('guess', 'Voyager 1 · 2025 ?<small>你觉得它在这里</small>'); };
         const onDown = (e) => {
           if (e.target.closest('.sr-ctl,.sr-chap,.ew-top,.sr-sub .s,.sr-st')) return;
           if (G.on) { const r = nearestOnPath(e.clientX, e.clientY); if (r.i >= 0 && r.d < 90) { G.drag = true; setGuess(r.i); } return; }
@@ -730,7 +741,7 @@ export default {
         root.addEventListener('pointerdown', onDown); addEventListener('pointermove', onMove); addEventListener('pointerup', onUp);
 
         S.jumpTo = (c, s = 0) => enterChapter(c, s);
-        S.cleanup = () => { removeEventListener('keydown', onKey); removeEventListener('pointermove', wake); removeEventListener('pointermove', onMove); removeEventListener('pointerup', onUp); clearTimeout(idleT); narr?.stop(); helloAudio.pause(); };
+        S.cleanup = () => { removeEventListener('pointerdown', wakeAudio, true); removeEventListener('keydown', wakeAudio, true); sfx.dispose(); removeEventListener('keydown', onKey); removeEventListener('pointermove', wake); removeEventListener('pointermove', onMove); removeEventListener('pointerup', onUp); clearTimeout(idleT); narr?.stop(); helloAudio.pause(); };
         S.state = () => ({ ci, si, playing: !!narr?.playing, t: narr?.t ?? 0 });
         S.dbg = { trail, gTrail, sp, G, REC, GP, iSat, camera };
         enterChapter(0);
