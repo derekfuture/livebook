@@ -56,6 +56,26 @@ ${RAIL_CSS}
 .sr-choice{position:absolute;left:50%;bottom:clamp(250px,31vh,300px);transform:translateX(-50%);z-index:5;display:flex;gap:12px}
 .sr-choice button{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.26);padding:10px 18px;font-size:15px}
 .sr-choice button.on{background:rgba(224,145,58,.85);border-color:rgba(255,200,130,.9)}
+.sr-para{position:absolute;right:24px;bottom:86px;width:min(780px,54vw);z-index:5;padding:12px 16px 14px;border-radius:16px;background:rgba(250,246,236,.96);box-shadow:0 14px 44px rgba(0,0,0,.45);transition:opacity .5s,transform .5s}
+.sr-para.off{opacity:0;pointer-events:none;transform:translateY(16px)}
+.sr-para .hd{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.sr-para .hd b{font:600 13px/1.4 "PingFang SC",sans-serif;letter-spacing:.14em;color:#9a6a2c;text-transform:uppercase}
+.sr-para .hd .sp{flex:1}
+.sr-para .hd button{font:600 14px "PingFang SC",sans-serif;border:0;border-radius:18px;padding:7px 16px;cursor:pointer;background:#e0913a;color:#fff}
+.sr-para .hd button.min{background:none;color:#8a7a62;padding:7px 8px}
+.sr-para .crop{width:100%;background-repeat:no-repeat;border-radius:6px}
+.sr-para .crop + .crop{margin-top:2px}
+.sr-para .bar{height:3px;border-radius:2px;background:#eadfcb;margin-top:8px;overflow:hidden}
+.sr-para .bar i{display:block;height:100%;width:0;background:#e0913a}
+.sr-para.mini .crop,.sr-para.mini .bar{display:none}
+.sr-map{position:absolute;inset:0;z-index:5;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr auto 1fr;gap:18px 26px;padding:96px 6vw 110px;box-sizing:border-box}
+.sr-map .c{grid-column:1/3;justify-self:center;align-self:center;font:600 clamp(24px,2.4vw,40px)/1.25 Georgia,serif;color:#fff;text-align:center;padding:14px 28px;border-radius:40px;border:1px solid rgba(255,213,154,.6);background:rgba(10,14,26,.7)}
+.sr-map .br{padding:14px 18px;border-radius:14px;background:rgba(10,14,26,.78);border:1px solid rgba(255,255,255,.16);color:#fff;backdrop-filter:blur(8px)}
+.sr-map .br h4{margin:0 0 8px;font:600 clamp(17px,1.4vw,22px) Georgia,serif;color:#ffcf86}
+.sr-map .br p{margin:6px 0;font:clamp(15px,1.25vw,19px)/1.5 Georgia,serif}
+.sr-map .bl{display:inline-block;min-width:4.5em;border-bottom:2px solid rgba(255,213,154,.8);text-align:center;color:transparent;cursor:pointer;transition:color .4s}
+.sr-map .bl.on{color:#ffd59a}
+.sr-map .tip{grid-column:1/3;justify-self:center;font:13px "PingFang SC",sans-serif;color:rgba(255,255,255,.6)}
 .sr-credit{position:absolute;left:24px;bottom:12px;z-index:4;font:11px "PingFang SC",sans-serif;color:rgba(255,255,255,.34);pointer-events:none}
 `;
 
@@ -127,9 +147,8 @@ export default {
           { S: 6761 / 2.2, km: 390, cap: { head: 'Section A · 我们学过的', en: 'The <span class="k">Tiangong</span> space station was completed in 2022.', keys: ['Tiangong', 'Xuntian'], zh: '天宫空间站离地面约 390 千米；巡天望远镜将和它在同一条轨道上。' }, what: 'Tiangong · 天宫离地面的高度', labels: ['earth', 'tiangong', 'xuntian'], tgo: true },
           { S: 384400 / 4.2, km: 384400, cap: { head: 'Section A · 我们学过的', en: "<span class=\"k\">Chang'e-6</span> collected 1,935.3 grams of moon samples.", keys: ["Chang'e-6", '1,935.3 grams'], zh: '嫦娥六号在月球背面取样带回地球。月球离地球约 38 万千米。' }, what: "the Moon · 月球（嫦娥六号）", labels: ['earth', 'moon', 'change6'] },
           { S: 2.6e8 / 5, km: 2.28e8, cap: { head: 'Section A · 我们学过的', en: 'The <span class="k">Zhurong</span> rover successfully landed on Mars.', keys: ['Zhurong', 'landed on Mars'], zh: '祝融号 2021 年在火星着陆。火星离太阳约 2.28 亿千米。' }, what: 'Mars · 火星（祝融号）', labels: ['earth', 'mars', 'sun', 'zhurong'] },
-          { S: 2.5e10 / 5, km: 2.5e10, cap: { head: 'Paragraph 2 · Achievement', en: 'By 2025, <span class="k">Voyager 1</span> was over <span class="k">25 billion kilometres</span> from Earth', keys: ['Voyager 1', '25 billion kilometres'], zh: '旅行者 1 号是飞得最远的人造物体：2025 年，它离地球已经超过 250 亿千米，在海王星外很远的地方。' }, what: 'Voyager 1 · 旅行者 1 号', labels: ['sun', 'neptune', 'voyager', 'saturn'] },
         ];
-        const Z = { on: false, log: 0, target: 0, min: Math.log10(6761 / 2.2), max: Math.log10(2.5e10 / 5), stop: -1 };
+        const Z = { on: false, log: 0, target: 0, min: Math.log10(6761 / 2.2), max: Math.log10(2.6e8 / 5), stop: -1 };
         const sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
         let zoomRail = null, hint = null;
         const hideHint = () => { if (hint) { const hEl = hint; hint = null; hEl.style.opacity = '0'; setTimeout(() => hEl.remove(), 800); } };
@@ -206,7 +225,48 @@ export default {
         const lineView = (a, b, frac = 10.5) => { const Lv = b.clone().sub(a).normalize(), Y = new THREE.Vector3(0, 1, 0), upv = Y.clone().sub(Lv.clone().multiplyScalar(Y.dot(Lv))).normalize(); let dir = new THREE.Vector3().crossVectors(upv, Lv).add(upv.clone().multiplyScalar(0.3)).normalize(); if (new THREE.Vector3().crossVectors(dir.clone().negate(), upv).dot(Lv) < 0) dir = new THREE.Vector3().crossVectors(Lv, upv).add(upv.clone().multiplyScalar(0.3)).normalize(); return { tgt: a.clone().lerp(b, 0.5), S: a.distanceTo(b) / frac, dir, dist: 14, fov: 45, up: upv }; };
         const earthMoonView = (() => { const Sx = 12742; const tgt = POS.earth.clone().add(md.clone().multiplyScalar(384400 * 0.18)).add(new THREE.Vector3(0, -0.32 * Sx, 0)); const c = POS.earth.clone().add(md.clone().multiplyScalar(-3.07 * Sx)).add(new THREE.Vector3(0, 0.66 * Sx, 0)).add(mside.clone().multiplyScalar(2.18 * Sx)); const d = c.clone().sub(tgt); return { tgt, S: Sx, dir: d.clone().normalize(), dist: d.length() / Sx, fov: 48 }; })();
 
+        // ── 课文：每段一整段（取自本机课本那一页），点一下听这一段；画面跟着这段一句一句走
+        const PAGE = (i) => `/books/yingyu-9s/hi/${String(i).padStart(3, '0')}.jpg`;
+        const PW = 521.575, PH = 737.008;          // 课本这一页的大小（PDF 点）
+        const PARAS = [
+          { k: 'p1', head: 'Paragraph 1 · Imagination', crops: [[64, 64, 256, 458, 361]] },
+          { k: 'p2', head: 'Paragraph 2 · Achievement', crops: [[64, 64, 359, 458, 510]] },
+          { k: 'p3', head: 'Paragraph 3 · Challenge', crops: [[64, 64, 508, 458, 644]] },
+          { k: 'p4', head: 'Paragraph 4 · Expectation', crops: [[64, 64, 642, 458, 698], [65, 92, 49, 486, 121]] },
+        ];
+        let CUES = null; fetch('/audio/yingyu-9s/u6/local/cues.json').then((r) => (r.ok ? r.json() : null)).then((j) => { CUES = j; }).catch(() => {});
+        const para = el('sr-para off', '<div class="hd"><b></b><span class="sp"></span><button class="play">▶ 听这一段</button><button class="min" title="收起 / 展开课文">▾</button></div><div class="crops"></div><div class="bar"><i></i></div>');
+        const paraHead = para.querySelector('b'), paraPlay = para.querySelector('.play'), paraCrops = para.querySelector('.crops'), paraBar = para.querySelector('.bar i');
+        para.querySelector('.min').onclick = (e) => { para.classList.toggle('mini'); e.target.textContent = para.classList.contains('mini') ? '▴' : '▾'; };
+        let audio = null, P = null;          // 正在讲的这一段：{ def, scene, sent2scene, at }
+        const showPara = (def) => {
+          paraHead.textContent = def.head; para.classList.remove('off');
+          const w = Math.min(780, innerWidth * 0.54) - 32;
+          paraCrops.innerHTML = def.crops.map(([pg, x0, y0, x1, y1]) => { const sc = w / (x1 - x0), bw = PW * sc, bh = PH * sc; return `<div class="crop" style="height:${Math.round((y1 - y0) * sc)}px;background-image:url(${PAGE(pg)});background-size:${bw}px ${bh}px;background-position:${-x0 * sc}px ${-y0 * sc}px"></div>`; }).join('');
+          paraPlay.textContent = '▶ 听这一段'; paraBar.style.width = '0';
+        };
+        const hidePara = () => { para.classList.add('off'); stopAudio(); };
+        const stopAudio = () => { if (audio) { audio.pause(); audio = null; } paraPlay.textContent = '▶ 听这一段'; };
+        paraPlay.onclick = () => {
+          if (!P) return;
+          if (audio && !audio.paused) { audio.pause(); paraPlay.textContent = '▶ 继续听'; return; }
+          if (!audio) { audio = new Audio(`/audio/yingyu-9s/u6/local/${P.def.k}.m4a`); audio.onended = () => { paraPlay.textContent = '↺ 再听一遍'; audio = null; }; const cue = CUES?.[P.def.k]; if (cue && P.scene > 0) audio.currentTime = cue[P.sent2scene.indexOf(P.scene)] ?? 0; }
+          audio.play().catch(() => {}); paraPlay.textContent = '❚❚ 暂停';
+        };
+        // 跟着朗读走：读到第几句，画面就换到那一句的样子
+        W.tick(() => {
+          if (!P || !audio) return;
+          const cue = CUES?.[P.def.k]; if (!cue) return;
+          const t = audio.currentTime; let k = 0; for (let i = 0; i < cue.length; i++) if (t >= cue[i] - 0.05) k = i;
+          paraBar.style.width = `${Math.min(100, (t / (audio.duration || 1)) * 100)}%`;
+          const sc = P.sent2scene[k]; if (sc != null && sc !== P.scene) { P.scene = sc; P.scenes[sc](); }
+        });
+        // 段落在画面上占了下面一块：太空和画都往上挪一点，把主角留在上面
+        const lift = (on) => { const hh = innerHeight, ww = innerWidth; if (on) camera.setViewOffset(ww, hh, ww * 0.14, hh * 0.1, ww, hh); else camera.clearViewOffset(); pt.style.transform = on ? 'translateY(-4%)' : ''; };          // 课文在右下：太空往左上挪，画只略微上提（李白在左下要露出来）
+        W.onResize.add(() => { if (P) lift(true); });
+
         // ── 一步一步
+        let mapEl = null;
         const reset = () => { stopZoom(); sp.vis.labels = new Set(); sp.vis.dots = new Set(); sp.vis.orbits = 0; sp.vis.voyager = 1; for (const o of sp.lines) if (!o.orbit) o.on = false; choice?.remove(); choice = null; recPanel?.remove(); recPanel = null; if (recHit) { W.untag(recHit); recHit = null; } S.sailAt = null; S.extra = null; read.style.opacity = 0; for (const l of lines) l.classList.remove('hl'); };
         W.tick((dt, t) => { if (S.extra) S.extra(dt, t); });
         const labels = (...k) => { for (const x of k) sp.vis.labels.add(x); };
@@ -217,91 +277,103 @@ export default {
           const off = W.tick(() => { const k = Math.min(1, (performance.now() - t0) / 2300), e = k * k * k; bloom.style.setProperty('--a', Math.min(1, e * 1.2).toFixed(3)); bloom.style.setProperty('--r', (e * 70).toFixed(2)); if (k >= 1) { off(); done(); } });
         });
         const resetPainting = (s0 = 1) => { cam.sp = 0.45; bloom.style.setProperty('--a', 0); cam.s = s0; };
-        const BEATS = [
-          { // 0 古人的想象：李白仰望星空
-            enter: (back) => { resetPainting(back ? 1 : 1.1); paintingOn(true); Object.assign(cam, { tx: 0, ty: 0, ts: 1.0 }); },
-            cap: { head: 'Paragraph 1 · Imagination', en: 'people have <span class="k">looked up at the stars</span> and <span class="k">wondered</span> what they were like', keys: ['looked up at the stars', 'wondered'], zh: '自古以来，人们就抬头看星星，想知道它们是什么样子。' },
-          },
-          { // 1 古人以为那是神灵和神秘的世界
-            enter: () => { resetPainting(1); paintingOn(true); Object.assign(cam, { tx: 0, ty: 3, ts: 1.05 }); lines[3].classList.add('hl'); },
-            cap: { head: 'Paragraph 1 · Imagination', en: 'these points of light were from <span class="k">gods</span> or other <span class="k">mysterious worlds</span>', keys: ['gods', 'mysterious worlds'], zh: '许多古代文化认为，这些光点来自神灵或别的神秘世界——就像李白怕惊动“天上人”。' },
-          },
-          { // 2 现代人知道了真相：飞进星空，星星是真实的太阳
-            enter: async (back) => {
-              if (back) { paintingOn(false); sp.jump({ tgt: POS.vega, S: RAD.vega / 0.75, dir: new THREE.Vector3(0.3, 0.2, 1), dist: 10, fov: 45 }); labels('vega'); return; }
-              paintingOn(true); const my = beat;
-              await intoSky(); if (beat !== my || dead) return;
-              paintingOn(false); sp.jump({ tgt: POS.vega, S: RAD.vega / 0.3, dir: new THREE.Vector3(0.3, 0.2, 1), dist: 10, fov: 45 }); labels('vega');
-              W.bloomPass.strength = 1.5; const t0 = performance.now(); const off = W.tick(() => { const k = Math.min(1, (performance.now() - t0) / 1600); W.bloomPass.strength = 1.5 - 0.8 * k; if (k >= 1) off(); });
-              sp.fly({ S: RAD.vega / 0.75 }, 2.8); setTimeout(() => resetPainting(1), 1300);
-            },
-            cap: { head: 'Paragraph 1 · Imagination', en: 'as science and technology developed, we <span class="k">learnt the truth</span>: they are <span class="k">real places like our own sun</span>', keys: ['learnt the truth about stars', 'real places like our own sun'], zh: '随着科学技术发展，人们知道了真相：星星是真实存在的地方，就像我们的太阳（这是织女星）。' },
-          },
-          { // 3 比想象的远得多：真正的问题
-            enter: () => { paintingOn(false); labels('vega', 'sun'); drawRead(25 * LY, 'Vega · 织女星离我们'); return sp.fly(lineView(POS.sun, POS.vega), 4.2); },
-            cap: { head: 'Paragraph 1 · Imagination', en: 'farther away than anyone imagined … <span class="k">Can we visit the stars one day?</span>', keys: ['farther away than anyone imagined', 'Can we visit the stars one day?'], zh: '它们比任何人想象的都远。这就引出一个问题：我们有一天能去星星那里吗？' },
-          },
-          { // 4 往外飞：天宫、巡天 → 嫦娥六号 → 祝融号 → 旅行者 1 号
-            enter: () => { paintingOn(false); startZoom(); },
-            cap: { head: 'Section A · 我们学过的', en: 'The <span class="k">Tiangong</span> space station was completed in 2022.', keys: ['Tiangong', 'Xuntian'], zh: '先看我们学过的：天宫、巡天绕着地球。滚轮或往上拖，往外飞。' },
-          },
-          { // 5 旅行者 1 号：1977 年发射，带着金唱片
-            enter: (back) => {
-              paintingOn(false); labels('voyager'); sp.vis.voyager = 0; const ax = sp.vgAxes(); drawRead(2.5e10, 'Voyager 1 · 2025 年离地球');
-              recHit = W.tag('<div class="sr-rec"></div>', () => sp.place(POS.voyager, new THREE.Vector3()), { click: openRecord });
-              return sp.fly({ tgt: POS.voyager, S: 0.0022, dir: ax.z.clone().multiplyScalar(0.62).add(ax.x.clone().multiplyScalar(0.7)).add(ax.y.clone().multiplyScalar(0.28)).normalize(), dist: 9.5, fov: 40, up: ax.y }, back ? 1.8 : 4.0);
-            },
-            cap: { head: 'Paragraph 2 · Achievement', en: 'launched in <span class="k">1977</span> … a <span class="k">special record</span> with sounds and pictures from Earth', keys: ['launched in 1977', 'a special record', 'in case it is found by alien life'], zh: '旅行者 1 号 1977 年发射，带着一张唱片，录着地球上的声音和图片，以防被外星生命发现。点一下飞船，打开唱片。' },
-          },
-          { // 6 比邻星：4.2 光年。一光年是光走一年的距离
-            enter: () => {
-              paintingOn(false); starLine.on = true; labels('sun', 'proxima', 'light'); sp.vis.dots.add('light');
+        const clean = () => { reset(); };          // 每个画面开始前先把上一个画面的东西收掉
+        const voyagerView = () => { const ax = sp.vgAxes(); return { tgt: POS.voyager, S: 0.0022, dir: ax.z.clone().multiplyScalar(0.62).add(ax.x.clone().multiplyScalar(0.7)).add(ax.y.clone().multiplyScalar(0.28)).normalize(), dist: 9.5, fov: 40, up: ax.y }; };
+        const marsTrip = (q) => { clean(); paintingOn(false); sp.vis.orbits = 1; hohLine.on = true; sp.vis.dots.add('craft'); labels('earth', 'mars', 'sun', 'craft'); const t0 = performance.now(); let shown = -1; S.extra = () => { const k = Math.min(1, Math.max(0, (performance.now() - t0 - 1800) / 6500)); craft.km.copy(hoh[Math.floor(k * (hoh.length - 1))]); const m = Math.floor(k * 8.5); if (m !== shown) { shown = m; sp.tags.craft.el.firstChild.innerHTML = `month ${m}<small>第 ${m} 个月</small>${q ? `<span style="display:block;font:italic 15px Georgia;color:#ffd59a;margin-top:4px">${q}</span>` : ''}`; } }; sp.fly({ tgt: POS.sun, S: (1.9 * AU) / 6, dir: new THREE.Vector3(0.0, 0.85, 0.52), dist: 12, fov: 45 }, 2.6); };
+        const starView = () => lineView(POS.sun, POS.proxima);
+        const SC = {
+          p1: [
+            () => { clean(); resetPainting(1.08); paintingOn(true); Object.assign(cam, { tx: 0, ty: 0, ts: 1.0 }); },
+            () => { clean(); paintingOn(true); Object.assign(cam, { tx: 0, ty: 3, ts: 1.05 }); lines[3].classList.add('hl'); },
+            async () => { clean(); paintingOn(true); const my = P; await intoSky(); if (P !== my || dead) return; paintingOn(false); sp.jump({ tgt: POS.vega, S: RAD.vega / 0.3, dir: new THREE.Vector3(0.3, 0.2, 1), dist: 10, fov: 45 }); labels('vega'); W.bloomPass.strength = 1.4; const t0 = performance.now(); const off = W.tick(() => { const k = Math.min(1, (performance.now() - t0) / 1500); W.bloomPass.strength = 1.4 - 0.7 * k; if (k >= 1) off(); }); sp.fly({ S: RAD.vega / 0.75 }, 2.6); setTimeout(() => resetPainting(1), 1300); },
+            () => { clean(); paintingOn(false); labels('vega', 'sun'); drawRead(25 * LY, 'Vega · 织女星离我们 25 光年'); sp.fly(lineView(POS.sun, POS.vega), 3.6); },
+          ],
+          p2: [
+            () => { clean(); paintingOn(false); labels('voyager'); sp.vis.voyager = 0; readText('<div class="n">Voyager 1</div><div class="z">飞得离地球最远的人造物体</div>'); sp.fly(voyagerView(), 3.6); },
+            () => { clean(); paintingOn(false); labels('voyager'); sp.vis.voyager = 0; readText('<div class="n">1977</div><div class="z">launched in 1977 · 1977 年发射</div>'); sp.fly(voyagerView(), 1.2); },
+            () => { clean(); paintingOn(false); sp.vis.voyager = 0; sp.fly(voyagerView(), 1.2); openRecord(); recPanel.style.top = '34%'; },
+            () => { clean(); paintingOn(false); sp.vis.orbits = 1; labels('sun', 'neptune', 'saturn', 'voyager'); drawRead(2.5e10, 'Voyager 1 · 2025 年离地球'); sp.fly({ tgt: POS.sun, S: 2.5e10 / 5, dir: new THREE.Vector3(0.1, 0.78, 0.62), dist: 14, fov: 45 }, 3.6); },
+            () => {
+              clean(); paintingOn(false); starLine.on = true; labels('sun', 'proxima', 'light'); sp.vis.dots.add('light');
               const marks = [[1.496e8, '8 minutes to Earth · 到地球 8 分钟'], [2.5e10, 'about 23 hours to Voyager 1 · 到旅行者 1 号约 23 小时'], [4.0e13, '4.2 years to Proxima Centauri · 到比邻星 4.2 年']];
               const t0 = performance.now();
-              S.extra = () => {
-                const k = ((performance.now() - t0) / 9000) % 1, km = Math.exp(Math.log(1e7) + (Math.log(4.0e13) - Math.log(1e7)) * k);
-                lightDot.km.copy(POS.proxima.clone().normalize().multiplyScalar(km));
-                const m = marks.filter(([d]) => km >= d).pop();
-                readText(`<div class="n">1 <small>light year</small></div><div class="z">= 光走一年的距离 ≈ 9.46 万亿千米</div><div class="w">light: 300,000 km a second · 光每秒走 30 万千米${m ? `<br>${m[1]}` : ''}</div>`);
-              };
-              return sp.fly(lineView(POS.sun, POS.proxima), 4.0);
+              S.extra = () => { const k = ((performance.now() - t0) / 9000) % 1, km = Math.exp(Math.log(1e7) + (Math.log(4.0e13) - Math.log(1e7)) * k); lightDot.km.copy(POS.proxima.clone().normalize().multiplyScalar(km)); const m = marks.filter(([d]) => km >= d).pop(); readText(`<div class="n">1 <small>light year</small></div><div class="z">= 光走一年的距离 ≈ 9.46 万亿千米</div><div class="w">light: 300,000 km a second · 光每秒走 30 万千米${m ? `<br>${m[1]}` : ''}<br>Proxima Centauri: 4.2 light years ≈ 40 trillion km = 40 万亿千米</div>`); };
+              sp.fly(starView(), 3.6);
             },
-            cap: { head: 'Paragraph 2 · Achievement', en: 'Proxima Centauri … <span class="k">4.2 light years</span> away—about <span class="k">40 trillion kilometres</span>!', keys: ['4.2 light years', '40 trillion kilometres'], zh: '比邻星是离地球第二近的恒星（最近的是太阳），在 4.2 光年外：光要走 4.2 年，大约 40 万亿千米。' },
-          },
-          { // 7 挑战：人类只到过 40 万千米
-            enter: () => { paintingOn(false); apollo.on = true; labels('earth', 'moon', 'apollo'); drawRead(400000, 'the farthest any human has been · 人类到过的最远处'); return sp.fly(earthMoonView, 4.2); },
-            cap: { head: 'Paragraph 3 · Challenge', en: 'The farthest that any human has travelled … only about <span class="k">400,000 kilometres</span>', keys: ['only about 400,000 kilometres', 'the far side of the moon'], zh: '挑战首先是时间和距离：人类亲自到过的最远处，只有大约 40 万千米，在月球背面。' },
-          },
-          { // 8 去火星也要六到九个月：吃喝怎么办？健康呢？
-            enter: () => {
-              paintingOn(false); sp.vis.orbits = 1; hohLine.on = true; sp.vis.dots.add('craft'); labels('earth', 'mars', 'sun', 'craft');
-              const t0 = performance.now(); let shown = -1;
-              S.extra = () => { const k = Math.min(1, Math.max(0, (performance.now() - t0 - 2200) / 7000)); craft.km.copy(hoh[Math.floor(k * (hoh.length - 1))]); const m = Math.floor(k * 8.5); if (m !== shown) { shown = m; const q = m >= 5 ? 'How about their health and safety?' : m >= 2 ? 'What will they eat and drink?' : ''; sp.tags.craft.el.firstChild.innerHTML = `month ${m}<small>第 ${m} 个月</small>${q ? `<span style="display:block;font:italic 15px Georgia;color:#ffd59a;margin-top:4px">${q}</span>` : ''}`; } };
-              return sp.fly({ tgt: POS.sun, S: (1.9 * AU) / 6, dir: new THREE.Vector3(0.0, 0.85, 0.52), dist: 12, fov: 45 }, 3.0);
+          ],
+          p3: [
+            () => { clean(); paintingOn(false); labels('earth', 'moon'); sp.fly(earthMoonView, 3.6); },
+            () => { clean(); paintingOn(false); apollo.on = true; labels('earth', 'moon', 'apollo'); drawRead(400000, 'the farthest any human has been · 人类到过的最远处'); sp.fly(earthMoonView, 1.2); },
+            () => marsTrip(''),
+            () => marsTrip('What will they eat and drink?'),
+            () => marsTrip('How about their health and safety?'),
+            () => { clean(); paintingOn(false); starLine.on = true; labels('proxima', 'sun'); const t0 = performance.now(); S.extra = () => { const k = Math.min(1, Math.max(0, (performance.now() - t0 - 1200) / 6000)); const yrs = Math.pow(10, 1 + k * 4); readText(`<div class="n">${yrs >= 100000 ? '100,000+' : Math.round(yrs).toLocaleString('en-US')} <small>years</small></div><div class="z">飞了这么多年，还在路上</div>`); }; sp.fly(starView(), 3.4); },
+          ],
+          p4: [
+            () => { clean(); paintingOn(false); starLine.on = true; labels('proxima', 'sun'); sp.fly(starView(), 2.4); },
+            () => { clean(); paintingOn(false); starLine.on = true; labels('proxima', 'sun'); readText(`<div class="n">about 75,000 <small>years</small></div><div class="z">按旅行者 1 号的速度到比邻星</div><div class="w">the crew sleep through it, like some animals do in winter · 宇航员一路睡着</div>`); sp.fly(starView(), 1.2); },
+            () => { clean(); paintingOn(false); starLine.on = true; labels('proxima', 'sun', 'sail'); sp.vis.dots.add('sail'); S.sailAt = 0; S.sailV = 1; readText(`<div class="n">about 21 <small>years</small></div><div class="z">如果飞船达到光速的 20%</div>`); sp.fly(starView(), 1.2); },
+            () => { clean(); paintingOn(false); labels('earth'); readText('<div class="n" style="font-size:28px">nations and scientists</div><div class="z">各国和科学家一起合作</div>'); sp.fly({ tgt: POS.earth, S: RAD.earth / 2.4, dir: POS.sun.clone().sub(POS.earth).normalize().negate().add(new THREE.Vector3(0.6, 0.25, 0)).normalize(), dist: 10, fov: 45 }, 3.0); },
+            async () => {
+              clean(); paintingOn(false); const my = P;
+              sp.vis.galaxy = 1; labels('galaxy'); const perp = new THREE.Vector3().crossVectors(galaxyDir, new THREE.Vector3(0, 1, 0)).normalize();
+              await sp.fly({ tgt: POS.sun, S: 3e15, dir: galaxyDir.clone().negate().add(perp.multiplyScalar(0.32)).normalize(), dist: 14, fov: 50 }, 2.2); if (P !== my) return;
+              await new Promise((r) => setTimeout(r, 900)); if (P !== my) return;
+              sp.vis.galaxy = 0; sp.vis.labels = new Set(['moon']); await sp.fly({ tgt: POS.moon, S: RAD.moon / 2.2, dir: POS.sun.clone().sub(POS.moon).normalize().add(new THREE.Vector3(0, 0.2, 0.3)).normalize(), dist: 10, fov: 45 }, 2.2); if (P !== my) return;
+              await new Promise((r) => setTimeout(r, 900)); if (P !== my) return;
+              sp.vis.labels = new Set(['zhurong', 'mars']); sp.vis.dots = new Set(['zhurong']); const n = sp.dots.zhurong.km.clone().sub(POS.mars).normalize(); sp.fly({ tgt: POS.mars, S: RAD.mars / 2.2, dir: n.add(new THREE.Vector3(0, 0.15, 0)).normalize(), dist: 10, fov: 45 }, 2.2);
             },
-            cap: { head: 'Paragraph 3 · Challenge', en: 'even a journey to the planet Mars will take around <span class="k">six to nine months</span>', keys: ['six to nine months', 'eat and drink', 'health and safety'], zh: '就连去火星也要六到九个月：路上吃什么、喝什么？身体和安全怎么办？这些问题，我们接下来讨论。' },
+            () => { clean(); resetPainting(1.06); paintingOn(true); Object.assign(cam, { tx: 0, ty: 1, ts: 1.0 }); lines[1].classList.add('hl'); },
+          ],
+        };
+        // 每一句对应哪个画面（句子的顺序就是课文的顺序）
+        const SENT = { p1: [0, 1, 2, 3, 3], p2: [0, 1, 2, 2, 3, 4], p3: [0, 1, 2, 2, 3, 4, 5, 5], p4: [0, 1, 2, 3, 4, 5] };
+        const paraBeat = (def) => ({
+          para: def,
+          enter: () => { P = { def, scenes: SC[def.k], sent2scene: SENT[def.k], scene: 0 }; showPara(def); lift(true); SC[def.k][0](); },
+          leave: () => { P = null; hidePara(); lift(false); },
+          step: (d) => { const n = SC[def.k].length, next = P.scene + d; if (next < 0 || next >= n) return false; P.scene = next; SC[def.k][next](); if (audio && CUES?.[def.k]) audio.currentTime = CUES[def.k][SENT[def.k].indexOf(next)] ?? audio.currentTime; return true; },
+        });
+        const mindMap = () => {
+          mapEl = el('sr-map', `
+            <div class="br"><h4>Imagination</h4><p>Humans looked up at the stars and <span class="bl">wondered</span> what they were like.</p><p>People learnt the <span class="bl">truth</span> about stars as science and technology developed.</p></div>
+            <div class="br"><h4>Achievement</h4><p>Voyager 1 was launched in <span class="bl">1977</span>.</p><p>Voyager 1 carried a special <span class="bl">record</span>.</p></div>
+            <div class="c">Can we visit the stars one day?</div>
+            <div class="br"><h4>Challenge</h4><p>Even a journey to the planet Mars will take around <span class="bl">six to nine</span> months.</p><p>Astronauts may face health and <span class="bl">safety</span> problems.</p></div>
+            <div class="br"><h4>Expectation</h4><p>Astronauts can <span class="bl">sleep</span> during their journey.</p><p>We can <span class="bl">develop</span> much faster spacecraft.</p></div>
+            <div class="tip">课本 1d · 先让学生说，点空格出答案；按“下一步”全部出来</div>`);
+          mapEl.querySelectorAll('.bl').forEach((b) => { b.onclick = () => b.classList.toggle('on'); });
+        };
+        const BEATS = [
+          paraBeat(PARAS[0]),
+          { // 往外飞：Section A 学过的天宫、巡天、嫦娥六号、祝融号
+            enter: () => { paintingOn(false); startZoom(); },
+            cap: { head: 'Section A · 我们学过的', en: 'The <span class="k">Tiangong</span> space station was completed in 2022.', keys: ['Tiangong', 'Xuntian'], zh: '先看我们学过的：天宫、巡天、嫦娥六号、祝融号，它们都在哪里？滚轮或往上拖，往外飞。' },
           },
-          { // 9 期待：在路上睡觉 / 更快的飞船
-            enter: () => { paintingOn(false); starLine.on = true; labels('proxima', 'sun'); choiceUI(); return sp.fly(lineView(POS.sun, POS.proxima), 3.0); },
-            cap: { head: 'Paragraph 4 · Expectation', en: 'not a completely wild dream … <span class="k">sleep during their journey</span> … <span class="k">much faster spacecraft</span>', keys: ['sleep during their journey', 'much faster spacecraft'], zh: '这不完全是空想：让宇航员在路上睡觉，或者造出快得多的飞船。选一选，看到比邻星要多少年。' },
-          },
-          { // 10 回到李白：一千多年前的“手可摘星辰”，今天的旅行者 1 号，总有一天
-            enter: () => { resetPainting(1.08); paintingOn(true); Object.assign(cam, { tx: 0, ty: 1, ts: 1.0 }); lines[1].classList.add('hl'); },
-            cap: { head: 'Unit 6 · BIG Question', en: 'It seems likely that one day we will reach the stars. <span class="k">What does it take to explore space?</span>', keys: ['one day we will reach the stars', 'What does it take to explore space?'], zh: '从李白的“手可摘星辰”到今天的旅行者 1 号。“探索和发现新事物、新地方，是人之所以为人的一部分。”探索太空，需要什么？' },
+          paraBeat(PARAS[1]),
+          paraBeat(PARAS[2]),
+          paraBeat(PARAS[3]),
+          { // 课本 1d 的思维导图
+            enter: () => { paintingOn(false); sp.vis.labels = new Set(); sp.fly({ tgt: POS.sun, S: 4e13 / 8, dir: new THREE.Vector3(0.2, 0.5, 1), dist: 14, fov: 45 }, 2); mindMap(); },
+            leave: () => { mapEl?.remove(); mapEl = null; },
+            step: () => { const hidden = mapEl ? [...mapEl.querySelectorAll('.bl:not(.on)')] : []; if (!hidden.length) return false; hidden.forEach((b) => b.classList.add('on')); return true; },
+            cap: null,
           },
         ];
 
+        let cur = null;
         const go = async (i, back = false) => {
           if (i < 0 || i >= BEATS.length) return;
-          beat = i; reset();
-          W.caption(BEATS[i].cap);
+          cur?.leave?.(); reset();
+          beat = i; cur = BEATS[i];
+          W.caption(cur.cap ?? null);
           W.nav({
-            onPrev: () => { if (Z.on && prevStop()) return; go(beat - 1, true); },
-            onNext: () => { if (Z.on && nextStop()) return; go(beat + 1); },
-            canPrev: i > 0, canNext: i < BEATS.length - 1, nextText: i === BEATS.length - 1 ? '读完了' : '下一步 ▶',
+            onPrev: () => { if (Z.on && prevStop()) return; if (cur.step?.(-1)) return; go(beat - 1, true); },
+            onNext: () => { if (Z.on && nextStop()) return; if (cur.step?.(1)) return; go(beat + 1); },
+            canPrev: i > 0, canNext: true, nextText: i === BEATS.length - 1 ? '出答案 ▶' : '下一步 ▶',
           });
           W.bloomPass.strength = 0.7;
-          await BEATS[i].enter(back);
+          await cur.enter(back);
         };
         S.go = go;
         S.cleanup = () => { W.canvas.removeEventListener('wheel', onWheel); root.removeEventListener('pointerdown', onDown); removeEventListener('pointermove', onMove); removeEventListener('pointerup', onUp); };

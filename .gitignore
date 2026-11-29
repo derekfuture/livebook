@@ -28,3 +28,6 @@ public/offline.html
 public/offline.zip
 public/offline-*.html
 public/offline-*.zip
+
+# 英语：用本机课本 PDF 生成的分段朗读（课文有版权，只留在本机，不提交、不上线）
+public/audio/yingyu-9s/u6/local/
