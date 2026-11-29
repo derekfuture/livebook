@@ -150,9 +150,9 @@ ${SPACE_CSS}
 .sr-title b{display:block;font:600 clamp(34px,3.8vw,64px)/1.15 Georgia,serif;color:#fff;text-shadow:0 2px 26px rgba(0,0,0,.8)}
 .sr-title small{display:block;font:500 clamp(14px,1.2vw,19px)/1.6 "PingFang SC",sans-serif;color:rgba(255,236,210,.82);margin-top:8px}
 .sr-st{transform:translate(0,calc(-100% - 12px));width:30vh;white-space:normal;pointer-events:auto;transition:opacity .9s;box-sizing:border-box;padding-right:14px}
-.sr-st b{display:block;font:600 clamp(28px,4.6vh,52px)/1.1 Georgia,serif;color:#ffcf86;text-shadow:0 2px 16px rgba(0,0,0,.8)}
+.sr-st b{display:block;font:600 clamp(26px,4.2vh,48px)/1.1 Georgia,serif;color:#ffcf86;text-shadow:0 2px 16px rgba(0,0,0,.8)}
 .sr-st i{display:block;font:normal 600 clamp(11px,1.45vh,15px)/1.6 "PingFang SC",sans-serif;letter-spacing:.12em;color:rgba(255,236,210,.7);text-transform:uppercase;margin:2px 0 8px}
-.sr-st p{margin:0 0 8px;font:clamp(18px,2.6vh,30px)/1.4 Georgia,serif;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.9);white-space:normal}
+.sr-st p{margin:0 0 9px;font:clamp(17px,2.4vh,28px)/1.38 Georgia,serif;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.9);white-space:normal}
 .sr-st u{text-decoration:none;display:inline-block;min-width:3.6em;border-bottom:2px solid rgba(255,213,154,.8);text-align:center;color:transparent;cursor:pointer;transition:color .4s;line-height:1.2}
 .sr-st u.on{color:#ffd59a}
 .sr-goal{transform:translate(calc(-100% - 30px),-50%);text-align:right;white-space:nowrap;transition:opacity 1s}
@@ -440,7 +440,7 @@ export default {
         })();
         const stairTags = stairs.steps.map((s, i) => {
           const d = STEPS[i];
-          const t = W.tag(`<div class="sr-st"><b>${d.w}</b><i>Paragraph ${i + 1} · ${d.b}</i>${d.p.map((x) => `<p>${x.replace(/\[([^\]]+)\]/g, '<u>$1</u>')}</p>`).join('')}</div>`, () => s.m.localToWorld(new V3(-s.m.userData.w / 2 + 0.12, s.m.userData.h / 2, -s.m.userData.d / 2)));          // 字立在台阶面的后沿上
+          const t = W.tag(`<div class="sr-st"><b>${d.w}</b><i>Paragraph ${i + 1} · ${d.b}</i>${d.p.map((x) => `<p>${x.replace(/\[([^\]]+)\]/g, '<u>$1</u>')}</p>`).join('')}</div>`, () => s.m.localToWorld(new V3(-s.m.userData.w / 2 + 0.3, s.m.userData.h / 2, -s.m.userData.d / 2)));          // 字立在台阶面的后沿上
           t.el.style.pointerEvents = 'auto'; t.hidden = true;
           t.el.addEventListener('click', (e) => { const b = e.target.closest('u'); if (!b) return; b.classList.toggle('on'); if (b.classList.contains('on')) sfx.chime(); });
           return t;
@@ -454,7 +454,7 @@ export default {
             s.m.position.y = s.m.userData.y - (1 - s.a) * 1.4; s.m.material.uniforms.uA.value = s.a;
             stairTags[i].hidden = s.a < 0.05; stairTags[i].el.style.opacity = clamp01((s.a - 0.3) / 0.7).toFixed(2);
           });
-          stairs.steps.forEach((s, i) => { const u = s.m.userData, a = s.m.localToWorld(new V3(-u.w / 2, u.h / 2, u.d / 2)).project(camera), b = s.m.localToWorld(new V3(u.w / 2, u.h / 2, u.d / 2)).project(camera); const px = Math.round((b.x - a.x) * 0.5 * innerWidth * 0.93); const e = stairTags[i].el.firstChild; if (e && e._w !== px) { e._w = px; e.style.width = `${px}px`; } });          // 字的宽度跟台阶一样宽
+          stairs.steps.forEach((s, i) => { const u = s.m.userData, a = s.m.localToWorld(new V3(-u.w / 2, u.h / 2, u.d / 2)).project(camera), b = s.m.localToWorld(new V3(u.w / 2, u.h / 2, u.d / 2)).project(camera); const px = Math.round((b.x - a.x) * 0.5 * innerWidth * 0.78); const e = stairTags[i].el.firstChild; if (e && e._w !== px) { e._w = px; e.style.width = `${px}px`; } });          // 字的宽度跟台阶一样宽
           const m = stairs.star.material; m.opacity += ((stairs.starOn ? 1 : 0) - m.opacity) * Math.min(1, dt * 1.5);
           goalTag.hidden = m.opacity < 0.05; goalTag.el.style.opacity = m.opacity.toFixed(2);
         });
