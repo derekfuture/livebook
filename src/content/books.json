@@ -4816,41 +4816,58 @@
   "title": "英语 九年级上册",
   "base": "/books/yingyu-9s/",
   "lessons": {
-   "spacenews": {
-    "title": "听新闻：谁在动",
-    "fig": "Section A",
+   "u6open": {
+    "title": "Beyond Earth · 单元首页",
+    "fig": "Unit 6",
     "sec": "Unit 6 Beyond Earth",
-    "cap": "Section A"
+    "cap": "Unit 6"
+   },
+   "tiangong": {
+    "title": "天宫课堂：你听懂了，舱里才活过来",
+    "fig": "Section A 2b",
+    "sec": "Unit 6 Beyond Earth",
+    "cap": "Section A 2b"
    },
    "starreach": {
-    "title": "星星有多远",
-    "fig": "Section B",
+    "title": "Reaching for the Stars：你读懂了，星图才活过来",
+    "fig": "Section B 1b",
     "sec": "Unit 6 Beyond Earth",
-    "cap": "Section B"
+    "cap": "Section B 1b"
    }
   },
   "spots": [
    {
-    "lesson": "spacenews",
-    "page": 60,
+    "lesson": "u6open",
+    "page": 59,
     "bbox": [
-     30,
-     110,
-     470,
-     320
+     40,
+     40,
+     480,
+     600
     ],
-    "label": "Section A · 翻开活页"
+    "label": "Unit 6 · 翻开活页"
+   },
+   {
+    "lesson": "tiangong",
+    "page": 61,
+    "bbox": [
+     90,
+     120,
+     505,
+     640
+    ],
+    "label": "Section A 2b · 翻开活页"
    },
    {
     "lesson": "starreach",
     "page": 64,
     "bbox": [
-     36,
-     364,
-     174,
-     550
+     60,
+     195,
+     505,
+     360
     ],
-    "label": "Section B · 翻开活页"
+    "label": "Section B 1b · 翻开活页"
    }
   ]
  }

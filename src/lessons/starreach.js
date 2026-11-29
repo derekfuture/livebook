@@ -1,308 +1,198 @@
-// 英语 九年级上册 Unit 6 Beyond Earth · Section B 读写页：Reaching for the Stars（课本第 56–57 页，PDF 第 64–65 页）。
-// 读写页的活法：世界缺着，课文是唯一的来源；学生照课文把世界摆出来，摆错了回到原句。
-// 这一篇：课文给了三个距离——人类到过的最远处（约 400,000 km，月球背面）、旅行者 1 号（2025 年超过 25 billion km）、
-// 比邻星（4.2 光年，约 40 trillion km）。书上铺开一条量天尺，每格乘 10：上面一排是英文的数法（每三格换一个词：
-// thousand → million → billion → trillion），下面一排是中文的数法（每四格换一个词：万 → 亿 → 万亿）。
-// 学生照课文把三样东西拖到各自的位置；把 billion 当成“亿”的，旅行者就停在土星和天王星之间（25 亿千米），
-// 尺子上的英文读数会说出 2.5 billion，和课文的 25 billion 对不上。三样都摆对以后，把尺子换成真实比例：
-// 人类到过的地方、旅行者飞了 48 年的路，全挤在地球这一头——课文那句 farther away than anyone imagined。
-// 数据：月球平均距离 384,400 km；行星到太阳的平均距离（木星 7.78 亿、土星 14.3 亿、天王星 28.7 亿、海王星 45 亿 km，
-// 尺子上当作“离地球大约多远”，写明约数）；旅行者 1 号、比邻星、400,000 km 都照课文。
+// 英语 九年级上册 Unit 6 Beyond Earth · Section B 1a–1e 阅读 Reaching for the Stars（课本第 56–57 页，PDF 第 64–65 页）。
+// 抓手：你读懂了，课本才活过来。整篇课文读学生手里的书；屏幕只在决定点上引出那一句原句，画面是一张睡着的铅笔星图。
+// 一页的骨架：
+//   读第 3 段：人类到过多远？→ 读懂了，地球和月亮活过来（约 400,000 km）
+//   读第 2 段：旅行者 1 号在哪？25 billion km——billion 当成“亿”的，画面还睡着；读懂了，镜头拉远，它在海王星外五倍远
+//   比邻星 40 trillion km，是旅行者的多少倍？→ 读懂了，整个太阳系缩成一个点，比邻星在尽头（真实比例）
+//   → 课本 1c：四段的段意（想象、成就、挑战、期待）→ 一段没读过的同难度材料（新视野号）→ 回到单元大问题。
+// 距离：月球平均 384,400 km；行星按到太阳的平均距离（约数）；旅行者 1 号、比邻星、人类最远处照课文；新视野号 2015 年飞越冥王星时距地球约 48 亿千米（约 5 billion）。
 import * as THREE from 'three';
-import { draggable } from './kit/interact.js';
-import { sfx } from './kit/audio.js';
-import earthUrl from './data/earth_relief.jpg';
-import moonUrl from './data/moon.jpg';
+import { englishStage } from './kit/englishStage.js';
 
-const Y = 0.004;                                  // 尺子面高
-const X0 = -0.185, K = 0.0405;                    // 尺子上 10^5 km 的位置、每一格（乘 10）的长度
-const LOG0 = 5;                                   // 尺子从 10^5 km（100 thousand）开始
-const XL = X0 + 9 * K;                            // 尺子末端（10^14 km）
-const EARTH_X = X0 - 0.022;
-const xOf = (km) => X0 + (Math.log10(km) - LOG0) * K;
-const kmOf = (x) => 10 ** ((x - X0) / K + LOG0);
-const LIN_L = XL - EARTH_X - 0.01;                // 真实比例时：从地球到 40 trillion 的长度
-const xLin = (km) => EARTH_X + (km / 4e13) * LIN_L;
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-const smooth = (t) => t * t * (3 - 2 * t);
-
-// 读数：英文、中文两种数法（两位有效数字）
-function sig2(v) { const p = 10 ** (Math.floor(Math.log10(v)) - 1); return Math.round(v / p) * p; }
-function trim(v) { return (Math.round(v * 10) / 10).toString(); }
-export function enWords(km) {
-  const v = sig2(km);
-  if (v >= 1e12) return `${trim(v / 1e12)} trillion`;
-  if (v >= 1e9) return `${trim(v / 1e9)} billion`;
-  if (v >= 1e6) return `${trim(v / 1e6)} million`;
-  if (v >= 1e3) return `${trim(v / 1e3)} thousand`;
-  return trim(v);
-}
-export function zhWords(km) {
-  const v = sig2(km);
-  if (v >= 1e12) return `${trim(v / 1e12)} 万亿`;
-  if (v >= 1e8) return `${trim(v / 1e8)} 亿`;
-  if (v >= 1e4) return `${trim(v / 1e4)} 万`;
-  return trim(v);
-}
-
-const BEATS = [
-  { key: 'crew', km: 4e5, tol: 0.18, en: '400,000', quote: 'The farthest that any human has travelled in space is only about <b>400,000 kilometres</b>, to the far side of the moon.', ask: '人类到过的最远处：把载人飞船拖到课文说的地方。' },
-  { key: 'voyager', km: 2.5e10, tol: 0.12, en: '25 billion', quote: 'By 2025, Voyager 1 was over <b>25 billion kilometres</b> from Earth.', ask: '旅行者 1 号：照课文的数，把它拖过去。' },
-  { key: 'proxima', km: 4e13, tol: 0.12, en: '40 trillion', quote: 'That star is 4.2 light years away—about <b>40 trillion kilometres</b>!', ask: '比邻星：照课文的数，把它摆上去。' },
+const ease = (t) => 1 - (1 - t) ** 3;
+const BODIES = [
+  { name: 'the Moon', km: 384400, r: 4, c: '#c9c6bf' },
+  { name: 'Mars', km: 2.28e8, r: 3.5, c: '#d06b45' },
+  { name: 'Jupiter', km: 7.78e8, r: 6, c: '#d9b88f' },
+  { name: 'Saturn', km: 1.43e9, r: 5, c: '#e6cf98' },
+  { name: 'Uranus', km: 2.87e9, r: 4, c: '#9fd3d8' },
+  { name: 'Neptune', km: 4.5e9, r: 4, c: '#5c80d6' },
 ];
-const PLANETS = [
-  { name: 'Mars', zh: '火星', km: 2.28e8, r: 0.0026, color: 0xc1603a, h: 0.016 },
-  { name: 'Jupiter', zh: '木星', km: 7.78e8, r: 0.0046, color: 0xd2b08a, h: 0.016 },
-  { name: 'Saturn', zh: '土星', km: 1.43e9, r: 0.004, color: 0xe2c98f, ring: true, h: 0.03 },
-  { name: 'Uranus', zh: '天王星', km: 2.87e9, r: 0.0032, color: 0x9fd3d8, h: 0.016 },
-  { name: 'Neptune', zh: '海王星', km: 4.5e9, r: 0.0031, color: 0x5476c9, h: 0.03 },
-];
+const VIEW = { moon: 384400 / 0.42, solar: 2.5e10 / 0.72, star: 4e13 / 0.76 };          // 整个画面宽度对应多少千米
+const QUOTE = {
+  human: 'The farthest that any human has travelled in space is only about <span class="k">400,000 kilometres</span>, to the far side of the moon.',
+  voyager: 'By 2025, Voyager 1 was over <span class="k">25 billion kilometres</span> from Earth.',
+  proxima: 'That star is 4.2 light years away—about <span class="k">40 trillion kilometres</span>!',
+};
+function words(km) {
+  if (km >= 1e12) return `${Math.round(km / 1e12)} trillion km`;
+  if (km >= 1e9) return `${Math.round(km / 1e9)} billion km`;
+  if (km >= 1e6) return `${Math.round(km / 1e6)} million km`;
+  return `${Math.round(km / 1e3)} thousand km`;
+}
 
 export default {
   id: 'starreach',
-  fig: 'Section B',
-  title: '星星有多远',
+  fig: 'Section B 1b',
+  title: 'Reaching for the Stars：你读懂了，星图才活过来',
   flow: 'explore',
-  ask: '课文说，星星比任何人想象的都远（farther away than anyone imagined）。<br>到底有多远？照课文把它们摆出来。',
-  need: '照课文里的数，把载人飞船、旅行者 1 号、比邻星拖到尺子上。',
-  conclusion: {
-    crops: [{ page: 64, rect: [60, 255, 505, 360] }, { page: 64, rect: [60, 640, 505, 700] }],
-    quote: 'Since the beginning of human history, people have looked up at the stars and wondered what they were like. … They are real places like our own sun, and they are farther away than anyone imagined. This raises the question: Can we visit the stars one day?',
-    why: '英文按“千”分组：thousand、million、billion、trillion，每个词比上一个大 1000 倍；中文按“万”分组：万、亿、万亿，每个词比上一个大 10000 倍。所以 billion 是十亿，25 billion 是 250 亿，不是 25 亿；40 trillion 是 40 万亿。<br><br>换成真实比例：如果地球到月球是 1 厘米，旅行者 1 号在约 650 米外，比邻星在约 1,040 千米外，差不多是北京到上海的直线距离。人类亲自到过的地方，只到月球背面。这就是课文第三段说的挑战：去火星要六到九个月，去别的恒星可能要几十万年；第四段的期待：让宇航员在路上“冬眠”，造快得多的飞船——难，但不完全是空想。',
-    src: '课本 · Unit 6 Section B “Reaching for the Stars”；行星距离为到太阳的平均距离（约数），月球平均距离 384,400 km',
-  },
+  ask: 'Can we visit the stars one day?',
+  need: '读懂课文里的距离，星图才活过来。',
+  conclusion: { crops: [{ page: 64, rect: [60, 255, 505, 360] }, { page: 64, rect: [60, 640, 505, 700] }], quote: 'They are real places like our own sun, and they are farther away than anyone imagined.', src: '课本 · Unit 6 Section B Reaching for the Stars' },
 
-  create({ tag, aim }) {
-    const root = new THREE.Group(), group = new THREE.Group(); root.add(group);
-    const T0 = performance.now(), now = () => (performance.now() - T0) / 1000;
-    let ui = null, dead = false, last = now();
-    const S = { beat: 0, placed: {}, real: 0, realTo: 0, realAt: -9, misread: false, done: false, hint: 0, beatAt: 0 };
-    const tex = (w, h, draw) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
-    const lit = (o) => new THREE.MeshStandardMaterial({ roughness: 0.7, metalness: 0, ...o });
-    const quiet = (m) => { m.raycast = () => {}; return m; };          // 点不中（取景照样算它）
-    const EN = '#b8621c', ZH = '#5d6b78', INK = '#2b2620';
+  create() {
+    const group = new THREE.Group();
+    let st = null, dead = false, cv = null, g = null, raf = 0;
+    // 活过来的范围 = 读懂了的距离（千米，真实比例）：镜头拉远时它跟着缩小，看得出人类和探测器到过的地方有多小
+    const V = { s: VIEW.moon, from: VIEW.moon, to: VIEW.moon, t0: 0, dur: 1, km: 0, kmFrom: 0, kmTo: 0, kt0: 0, kdur: 1.8 };
+    const show = { human: false, voyager: false, proxima: false, nh: false };
+    const later = (ms, fn) => setTimeout(() => { if (!dead) fn(); }, ms);
+    let stars = [];
 
-    // ================= 量天尺：一条纸带，每格乘 10；斜着铺，从近处的地球伸向远处 =================
-    const ANG = 0.42;          // 纸带的方向：往右、往里
-    const axis = new THREE.Group(); axis.rotation.y = ANG; axis.position.set(0.012, 0, 0.004); group.add(axis);
-    const W = XL - (EARTH_X - 0.014), D = 0.08, XC = (XL + EARTH_X - 0.014) / 2;
-    const px = (x) => ((x - (EARTH_X - 0.014)) / W);          // 尺子坐标 → 贴图横向比例
-    const drawLog = (g, w, h) => {
-      g.fillStyle = '#f6efdf'; g.fillRect(0, 0, w, h);
-      g.fillStyle = 'rgba(120,96,60,0.06)'; for (let i = 0; i < 1400; i++) g.fillRect(Math.random() * w, Math.random() * h, 3, 2);
-      const yMid = h * 0.5;
-      g.strokeStyle = INK; g.lineWidth = 4; g.beginPath(); g.moveTo(px(X0) * w, yMid); g.lineTo(w * 0.995, yMid); g.stroke();
-      const EN_W = [['100', 'thousand'], ['1', 'million'], ['10', 'million'], ['100', 'million'], ['1', 'billion'], ['10', 'billion'], ['100', 'billion'], ['1', 'trillion'], ['10', 'trillion'], ['100', 'trillion']];
-      const ZH_W = ['10 万', '100 万', '1000 万', '1 亿', '10 亿', '100 亿', '1000 亿', '1 万亿', '10 万亿', '100 万亿'];
-      for (let i = 0; i <= 9; i++) {
-        const x = px(X0 + i * K) * w;
-        const enBig = i % 3 === 1, zhBig = i % 4 === 3;          // 英文每三格换一个词（million、billion、trillion）；中文每四格（亿、万亿）
-        g.strokeStyle = INK; g.lineWidth = enBig || zhBig ? 5 : 3;
-        g.beginPath(); g.moveTo(x, yMid - (enBig ? 70 : 38)); g.lineTo(x, yMid + (zhBig ? 70 : 38)); g.stroke();
-        g.textAlign = 'center';
-        g.fillStyle = EN; g.font = `700 ${enBig ? 84 : 72}px Georgia, "Times New Roman", serif`; g.fillText(EN_W[i][0], x, yMid - 168);
-        g.font = `${enBig ? 700 : 500} ${enBig ? 70 : 58}px Georgia, "Times New Roman", serif`; g.fillText(EN_W[i][1], x, yMid - 92);
-        g.fillStyle = ZH; g.font = `${zhBig ? 700 : 500} ${zhBig ? 74 : 62}px "Songti SC", "STSong", serif`; g.fillText(ZH_W[i], x, yMid + 140);
-        if (i < 9) for (let k = 2; k <= 9; k++) { const xm = px(X0 + (i + Math.log10(k)) * K) * w; g.lineWidth = 2; g.beginPath(); g.moveTo(xm, yMid - 16); g.lineTo(xm, yMid + 16); g.stroke(); }
+    const zoomTo = (k, dur = 2.6) => { V.from = V.s; V.to = VIEW[k]; V.t0 = performance.now() / 1000; V.dur = dur; };
+    const wake = (km, dur = 1.8) => { V.kmFrom = V.km; V.kmTo = km; V.kt0 = performance.now() / 1000; V.kdur = dur; };
+
+    const draw = () => {
+      raf = requestAnimationFrame(draw);
+      const t = performance.now() / 1000;
+      const W = cv.clientWidth, H = cv.clientHeight, dpr = Math.min(2, devicePixelRatio || 1);
+      if (!W || !H) return;
+      if (cv.width !== Math.round(W * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); stars = Array.from({ length: 260 }, () => [Math.random() * W, Math.random() * H, Math.random() * 1.3 + 0.2, Math.random()]); }
+      g.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const k = clamp((t - V.t0) / V.dur, 0, 1); V.s = Math.exp(Math.log(V.from) + (Math.log(V.to) - Math.log(V.from)) * ease(k));
+      const a = clamp((t - V.kt0) / V.kdur, 0, 1); V.km = V.kmFrom + (V.kmTo - V.kmFrom) * ease(a);
+      const ex = W * 0.1, ey = H * 0.55, kmpx = V.s / W;
+      const X = (km) => ex + km / kmpx;
+      const scene = (live) => {
+        if (live) { const gr = g.createLinearGradient(0, 0, W, H); gr.addColorStop(0, '#070b18'); gr.addColorStop(1, '#101a36'); g.fillStyle = gr; g.fillRect(0, 0, W, H); for (const [x, y, r, p] of stars) { g.globalAlpha = 0.4 + 0.5 * Math.abs(Math.sin(t * 0.7 + p * 6)); g.fillStyle = '#fff'; g.fillRect(x, y, r, r); } g.globalAlpha = 1; }
+        else { g.fillStyle = '#f3ece0'; g.fillRect(0, 0, W, H); g.strokeStyle = 'rgba(90,80,71,.08)'; g.lineWidth = 1; for (let y = 40; y < H; y += 34) { g.beginPath(); g.moveTo(0, y); g.lineTo(W, y); g.stroke(); } }
+        const ink = live ? 'rgba(255,255,255,.85)' : '#5a5047', faint = live ? 'rgba(255,255,255,.18)' : 'rgba(90,80,71,.35)';
+        g.setLineDash([6, 8]); g.strokeStyle = faint; g.lineWidth = 1.2; g.beginPath(); g.moveTo(ex, ey); g.lineTo(W, ey); g.stroke(); g.setLineDash([]);
+        const fs = Math.max(14, W * 0.012), fz = Math.max(12, W * 0.0095);
+        const label = (x, y, txt, sub, color) => { g.fillStyle = color || ink; g.font = `${live ? '' : 'italic '}600 ${fs}px Georgia, serif`; g.textAlign = 'center'; g.fillText(txt, x, y); if (sub) { g.font = `500 ${fz}px "PingFang SC", sans-serif`; g.fillStyle = live ? 'rgba(255,220,170,.9)' : '#8a7c6c'; g.fillText(sub, x, y + fz * 1.4); } };
+        const dot = (x, y, r, c) => { if (live) { const gl = g.createRadialGradient(x, y, 0, x, y, r * 3); gl.addColorStop(0, c); gl.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gl; g.beginPath(); g.arc(x, y, r * 3, 0, 7); g.fill(); g.fillStyle = c; g.beginPath(); g.arc(x, y, r, 0, 7); g.fill(); } else { g.strokeStyle = ink; g.lineWidth = 1.3; g.beginPath(); g.arc(x, y, r + 1, 0, 7); g.stroke(); } };
+        dot(ex, ey, 10, '#4f8fe0'); label(ex, ey + 40, 'Earth');
+        for (const b of BODIES) { const x = X(b.km); if (x >= ex + 6 && x <= W + 40) dot(x, ey, b.r, b.c); }
+        let lastX = W + 1e6;                    // 名字从最外面的往里写（挤的时候先保住海王星这样的参照）
+        for (const b of [...BODIES].reverse()) { const x = X(b.km); if (x < ex + 60 || x > W - 30 || lastX - x < 80) continue; label(x, ey - 22, b.name); lastX = x; }
+        if (show.human) { const x = X(384400); if (x - ex > 30) { g.strokeStyle = live ? '#ffb35a' : '#b8621c'; g.lineWidth = 2; g.setLineDash([3, 5]); g.beginPath(); g.moveTo(ex, ey - 14); g.quadraticCurveTo((ex + x) / 2, ey - 90, x, ey - 10); g.stroke(); g.setLineDash([]); label((ex + x) / 2, ey - 104, 'humans: about 400,000 km', '人类亲自到过的最远处', live ? '#ffcf8a' : '#8a4f12'); } else label(ex + 70, ey - 64, 'humans: only here', '人类到过的地方，全挤在地球旁边', live ? '#ffcf8a' : '#8a4f12'); }
+        if (show.nh) { const x = X(5e9); if (x > ex + 8 && x < W) { dot(x, ey, 3, '#e9e3d6'); label(x, ey + 46, 'New Horizons', '约 5 billion km'); } }
+        if (show.voyager) { const x = X(2.5e10); if (x > ex + 8 && x < W) { dot(x, ey, 3, '#ffffff'); g.fillStyle = '#ffd36b'; g.fillRect(x + 5, ey - 2, 4, 4); label(x, ey - 28, 'Voyager 1', '25 billion km = 250 亿千米'); } else if (x <= ex + 8) label(ex + 70, ey + 70, 'Voyager 1: here too', '旅行者 1 号也挤在这里'); }
+        if (show.proxima) { const x = X(4e13); if (x < W + 20) { dot(x, ey, 7, '#ff7a4a'); label(x, ey - 32, 'Proxima Centauri', '40 trillion km = 40 万亿千米'); } }
+        g.fillStyle = live ? 'rgba(255,255,255,.7)' : '#8a7c6c'; g.font = `500 ${fz}px "PingFang SC", sans-serif`; g.textAlign = 'left';
+        g.fillText(`画面宽度 ≈ ${words(V.s)}`, 22, H - 70);
+      };
+      scene(false);
+      const rpx = V.km / kmpx;
+      if (rpx > 0.5) {
+        g.save(); g.beginPath(); g.arc(ex, ey, rpx, 0, 7); g.clip(); scene(true); g.restore();
+        g.strokeStyle = 'rgba(255,179,90,.55)'; g.lineWidth = 2; g.beginPath(); g.arc(ex, ey, rpx, 0, 7); g.stroke();      // 读懂了的边界
       }
-      g.fillStyle = 'rgba(43,38,32,0.6)'; g.font = '500 50px "PingFang SC", sans-serif'; g.textAlign = 'left';
-      g.fillText('每一格 × 10（千米）', px(X0) * w, h - 34);
+      st.paper(rpx < Math.hypot(ex, ey));
     };
-    const drawLin = (g, w, h) => {
-      g.fillStyle = '#f6efdf'; g.fillRect(0, 0, w, h);
-      const yMid = h * 0.5;
-      g.strokeStyle = INK; g.lineWidth = 4; g.beginPath(); g.moveTo(px(EARTH_X) * w, yMid); g.lineTo(w * 0.995, yMid); g.stroke();
-      for (let i = 0; i <= 4; i++) {
-        const x = px(xLin(i * 1e13)) * w;
-        g.lineWidth = 4; g.beginPath(); g.moveTo(x, yMid - 50); g.lineTo(x, yMid + 50); g.stroke();
-        g.textAlign = 'center'; g.fillStyle = EN; g.font = '700 76px Georgia, serif'; g.fillText(i ? `${i * 10} trillion` : '0', x, yMid - 100);
-        g.fillStyle = ZH; g.font = '500 66px "Songti SC", serif'; g.fillText(i ? `${i * 10} 万亿` : '0', x, yMid + 140);
+
+    const step = (n) => st.steps(7, n);
+    const intro = () => {
+      step(0); wake(0);
+      st.card(`<div style="font:600 14px PingFang SC;color:#9a8a76;letter-spacing:.08em">先读课本第 56 页第 1 段</div>
+        <div style="font:22px/1.6 Georgia,serif;margin-top:10px">“… they are farther away than anyone imagined. This raises the question: <b>Can we visit the stars one day?</b>”</div>
+        <div style="margin-top:12px;font:15px/1.6 PingFang SC;color:#7a6f63">这张星图现在还睡着。读懂课文里的距离，它才一段段活过来。</div>`);
+      st.buttons([{ id: 'go', text: '读第 3 段 →', main: true, onClick: qHuman }]);
+    };
+    const ask = (en, zh, options, right, onRight, wrongTip) => {
+      st.card(null); st.subtitle(null); st.question(en, zh);
+      st.options(options, (k) => { if (k !== right) { st.tip(wrongTip, 3600); return false; } later(300, () => { st.hideOptions(); st.question(null); onRight(); }); return true; });
+    };
+    const qHuman = () => {
+      step(1); st.buttons([]);
+      ask('How far have humans travelled in space?', '读第 3 段第 2 句。全班先判断，举 A、B、C。', [
+        { key: 'mars', label: 'All the way to Mars.' },
+        { key: 'moon', label: 'About 400,000 km, to the far side of the moon.' },
+        { key: 'out', label: 'Beyond the solar system.' },
+      ], 'moon', () => {
+        show.human = true; wake(384400 * 1.3);
+        st.subtitle(QUOTE.human, '人类亲自到过的最远处，只有约 40 万千米——月球背面。');
+        st.buttons([{ id: 'go', text: '读第 2 段 →', main: true, onClick: qVoyager }]);
+      }, '还没读懂，星图还睡着。再读一遍第 3 段：The farthest that any human has travelled …');
+    };
+    const qVoyager = () => {
+      step(2); st.subtitle(null); zoomTo('solar', 2.8); st.buttons([]);
+      later(1200, () => ask('Voyager 1 was over 25 billion kilometres from Earth. Where is it on our map?', '读第 2 段。地图上已经画出了行星。', [
+        { key: 'mid', label: 'Between Saturn and Uranus.' },
+        { key: 'far', label: 'Beyond Neptune — about five times as far.' },
+        { key: 'star', label: 'Almost at Proxima Centauri.' },
+      ], 'far', () => {
+        show.voyager = true; wake(2.5e10 * 1.2);
+        st.subtitle(QUOTE.voyager, '250 亿千米。billion 是“十亿”：英文每 1000 倍换一个词（thousand、million、billion、trillion），中文每 10000 倍换一个（万、亿、万亿）。');
+        st.buttons([{ id: 'go', text: '比邻星 →', main: true, onClick: qProxima }]);
+      }, '土星和天王星之间，是 25 亿千米。billion 是十亿，25 billion 是 250 亿。再读一遍这句。'));
+    };
+    const qProxima = () => {
+      step(3); st.subtitle(null); zoomTo('star', 3.2); st.buttons([]);
+      later(1500, () => ask('Proxima Centauri is about 40 trillion kilometres away. Compared with Voyager 1, it is about ___ times as far.', '40 trillion 和 25 billion 比一比。', [
+        { key: '2', label: 'about 2 times' },
+        { key: '16', label: 'about 16 times' },
+        { key: '1600', label: 'about 1,600 times' },
+      ], '1600', () => {
+        show.proxima = true; wake(4e13 * 1.2);
+        st.subtitle(QUOTE.proxima, '40 万亿千米，是旅行者 1 号的约 1,600 倍。如果地球到月球是 1 厘米，旅行者 1 号在约 650 米外，比邻星在约 1,040 千米外——差不多是北京到上海。');
+        st.buttons([{ id: 'go', text: '对上课本 1c →', main: true, onClick: ideas }]);
+      }, '1 trillion = 1000 billion。40 trillion 是 40,000 billion，再和 25 billion 比一比。'));
+    };
+    const ideas = () => {
+      step(4); st.subtitle(null);
+      const right = { 1: 'B', 2: 'D', 3: 'A', 4: 'C' };
+      const card = st.card(`<div style="font:600 14px PingFang SC;color:#9a8a76;letter-spacing:.08em">课本 1c · 每段的段意</div>
+        <div style="font:17px/1.7 Georgia,serif;margin:8px 0 12px;color:#5a5047">A. Long distance space travel is difficult for humans.<br>B. Humans have long been curious about the stars.<br>C. In the future, it may be possible to visit a star.<br>D. No spacecraft has travelled close to a star.</div>
+        <div class="sr-rows"></div><div class="sr-path" style="margin-top:14px;font:600 18px Georgia;color:#b8621c"></div>`);
+      const rows = card.querySelector('.sr-rows'), path = card.querySelector('.sr-path');
+      const names = { B: 'imagination', D: 'achievement', A: 'challenge', C: 'expectation' };
+      let ok = 0;
+      for (let p = 1; p <= 4; p++) {
+        const row = document.createElement('div'); row.style.cssText = 'display:flex;gap:10px;align-items:center;padding:6px 0';
+        row.innerHTML = `<b style="font:700 18px Georgia;width:132px;white-space:nowrap">Paragraph ${p}</b>`;
+        for (const L of 'ABCD') {
+          const b = document.createElement('button'); b.textContent = L; b.style.cssText = 'width:44px;height:38px;border-radius:10px;border:1px solid #d8cdb9;background:#fff;font:700 17px Georgia;cursor:pointer';
+          b.onclick = () => { if (row.dataset.done) return; if (L === right[p]) { b.style.background = '#ffe2b8'; b.style.borderColor = '#d8892c'; row.dataset.done = '1'; ok++; path.textContent = [1, 2, 3, 4].filter((q) => rows.children[q - 1]?.dataset.done).map((q) => names[right[q]]).join('  →  '); if (ok === 4) st.button('go').disabled = false; } else { b.style.opacity = '.35'; } };
+          row.append(b);
+        }
+        rows.append(row);
       }
-      g.fillStyle = 'rgba(43,38,32,0.6)'; g.font = '500 50px "PingFang SC", sans-serif'; g.textAlign = 'left';
-      g.fillText('真实比例：每一段一样长', px(EARTH_X) * w, h - 34);
+      st.buttons([{ id: 'go', text: '换一段新材料 →', main: true, onClick: transfer }]); st.button('go').disabled = true;
     };
-    const TEXH = Math.round(4096 * D / W);          // 贴图的长宽比和纸带一样，字才不会被拉扁
-    const logTex = tex(4096, TEXH, drawLog), linTex = tex(4096, TEXH, drawLin);
-    const tapeMat = new THREE.MeshStandardMaterial({ map: logTex, roughness: 0.95 });
-    const tapeLin = new THREE.MeshStandardMaterial({ map: linTex, roughness: 0.95, transparent: true, opacity: 0 });
-    const tapeGeo = new THREE.PlaneGeometry(W, D).rotateX(-Math.PI / 2);
-    const tape = quiet(new THREE.Mesh(tapeGeo, tapeMat)); tape.position.set(XC, Y, 0); tape.receiveShadow = true; axis.add(tape);
-    const tape2 = quiet(new THREE.Mesh(tapeGeo, tapeLin)); tape2.position.set(XC, Y + 0.0004, 0); axis.add(tape2);
-    // 纸带的厚度和卷起来的一头
-    { const edge = quiet(new THREE.Mesh(new THREE.BoxGeometry(W, 0.0015, D), lit({ color: 0xe8dcc0 }))); edge.position.set(XC, Y - 0.0008, 0); edge.castShadow = true; axis.add(edge);
-      const roll = quiet(new THREE.Mesh(new THREE.CylinderGeometry(0.009, 0.009, D * 1.02, 32), lit({ color: 0xeee3c8, roughness: 0.9 }))); roll.rotation.x = Math.PI / 2; roll.position.set(XL + 0.012, Y + 0.008, 0); roll.castShadow = true; axis.add(roll); }
-
-    // ================= 天体和器物：钉在尺子上的小模型 =================
-    const pinMat = lit({ color: 0xb08d57, metalness: 0.6, roughness: 0.35 });
-    const onPin = (obj, h) => { const g = new THREE.Group(); const pin = quiet(new THREE.Mesh(new THREE.CylinderGeometry(0.0006, 0.0006, h, 8), pinMat)); pin.position.y = h / 2; g.add(pin, obj); obj.position.y = h; g.userData.h = h; return g; };
-    const L = new THREE.TextureLoader();
-    // 地球
-    const earthMat = lit({ color: 0xffffff, roughness: 0.8 });
-    L.load(earthUrl, (t) => { if (dead) return; t.colorSpace = THREE.SRGBColorSpace; earthMat.map = t; earthMat.needsUpdate = true; });
-    const earth = new THREE.Mesh(new THREE.SphereGeometry(0.0078, 48, 32), earthMat); earth.castShadow = true; quiet(earth);
-    const earthPin = onPin(earth, 0.022); earthPin.position.set(EARTH_X, Y, 0); axis.add(earthPin);
-    // 月球
-    const moonMat = lit({ color: 0xd8d4cc, roughness: 0.95 });
-    L.load(moonUrl, (t) => { if (dead) return; t.colorSpace = THREE.SRGBColorSpace; moonMat.map = t; moonMat.needsUpdate = true; });
-    const moon = quiet(new THREE.Mesh(new THREE.SphereGeometry(0.0024, 32, 24), moonMat)); moon.castShadow = true;
-    const moonPin = onPin(moon, 0.016); moonPin.position.set(xOf(384400), Y, 0); axis.add(moonPin);
-    // 行星：照“离太阳的平均距离”立在尺子上，当作参照
-    const planetPins = PLANETS.map((p) => {
-      const m = quiet(new THREE.Mesh(new THREE.SphereGeometry(p.r, 32, 24), lit({ color: p.color, roughness: 0.75 }))); m.castShadow = true;
-      if (p.ring) { const ring = quiet(new THREE.Mesh(new THREE.RingGeometry(p.r * 1.35, p.r * 2.1, 48), new THREE.MeshStandardMaterial({ color: 0xd9c49a, side: THREE.DoubleSide, transparent: true, opacity: 0.85 }))); ring.rotation.x = -Math.PI / 2 + 0.45; m.add(ring); }
-      const g = onPin(m, p.h); g.position.set(xOf(p.km), Y, 0); axis.add(g);          // 挨得近的几颗高低错开，名字不叠
-      const t = tag(`${p.name}<small>${p.zh}</small>`, 'sr-planet'); t.loc(g, 0, p.h + p.r + 0.006, 0);
-      return { ...p, g, t };
-    });
-    const moonTag = tag('the Moon<small>月球</small>', 'sr-planet'); moonTag.loc(moonPin, 0, 0.024, 0);
-    const earthTag = tag('Earth<small>地球</small>', 'sr-planet'); earthTag.loc(earthPin, 0, 0.036, 0);
-
-    // 载人飞船（小小的返回舱）
-    const crew = new THREE.Group();
-    { const cap = new THREE.Mesh(new THREE.ConeGeometry(0.0042, 0.0058, 24, 1, true), lit({ color: 0xece8de, roughness: 0.5, side: THREE.DoubleSide })); cap.position.y = 0.0029; crew.add(cap);
-      const heat = new THREE.Mesh(new THREE.CircleGeometry(0.0042, 24).rotateX(Math.PI / 2), lit({ color: 0x6b5a48 })); crew.add(heat);
-      const flag = new THREE.Mesh(new THREE.PlaneGeometry(0.0018, 0.0012), new THREE.MeshBasicMaterial({ color: 0xd8322b, side: THREE.DoubleSide })); flag.position.set(0, 0.0032, 0.0034); crew.add(flag); }
-    // 旅行者 1 号：碟形天线、仪器舱、长杆、金唱片
-    const voyager = new THREE.Group();
-    { const dish = new THREE.Mesh(new THREE.SphereGeometry(0.0046, 32, 8, 0, Math.PI * 2, 0, 0.55), lit({ color: 0xf1efe9, roughness: 0.4, side: THREE.DoubleSide })); dish.rotation.x = Math.PI; dish.position.y = 0.0055; voyager.add(dish);
-      const bus = new THREE.Mesh(new THREE.CylinderGeometry(0.0028, 0.0028, 0.0018, 10), lit({ color: 0x9a8c6a, metalness: 0.5, roughness: 0.4 })); bus.position.y = 0.0022; voyager.add(bus);
-      const rec = new THREE.Mesh(new THREE.CylinderGeometry(0.0013, 0.0013, 0.0003, 24), lit({ color: 0xe0b23a, metalness: 0.9, roughness: 0.25, emissive: 0x3a2a05 })); rec.rotation.z = Math.PI / 2; rec.position.set(0.003, 0.0022, 0); voyager.add(rec);
-      const boom = new THREE.Mesh(new THREE.CylinderGeometry(0.00025, 0.00025, 0.016, 6), lit({ color: 0x4a4a4a })); boom.rotation.z = Math.PI / 2.4; boom.position.set(-0.006, 0.004, 0); voyager.add(boom); }
-    // 比邻星：一颗红矮星
-    const proxima = new THREE.Group();
-    { const star = new THREE.Mesh(new THREE.SphereGeometry(0.0045, 32, 24), new THREE.MeshBasicMaterial({ color: 0xff7a4a })); star.position.y = 0.0045; proxima.add(star);
-      const glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex(128, 128, (g, w, h) => { const r = g.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2); r.addColorStop(0, 'rgba(255,150,90,0.9)'); r.addColorStop(1, 'rgba(255,120,60,0)'); g.fillStyle = r; g.fillRect(0, 0, w, h); }), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending })); glow.scale.setScalar(0.022); glow.position.y = 0.0045; proxima.add(glow); }
-    const movers = {
-      crew: { obj: crew, home: [EARTH_X + 0.022, 0.05], h: 0.02 },          // 先停在纸带前面，拖上去
-      voyager: { obj: voyager, home: [EARTH_X + 0.06, 0.055], h: 0.022 },
-      proxima: { obj: proxima, home: [EARTH_X + 0.1, 0.055], h: 0.02 },
+    const transfer = () => {
+      step(5); st.card(null); wake(0, 1.2); zoomTo('solar', 2.4); st.buttons([]);
+      later(1200, () => {
+        st.card(`<div style="font:600 14px PingFang SC;color:#9a8a76;letter-spacing:.08em">一段没读过的材料</div>
+          <div style="font:24px/1.6 Georgia,serif;margin-top:10px">New Horizons was launched in 2006. In 2015, it flew past Pluto, about 5 billion kilometres from Earth.</div>`);
+        st.question('Where does New Horizons go on our map?', '读这两句，全班先判断。');
+        st.options([{ key: 'moon', label: 'Near the Moon.' }, { key: 'nep', label: 'A little beyond Neptune.' }, { key: 'far', label: 'Far beyond Voyager 1.' }], (k) => {
+          if (k !== 'nep') { st.tip('5 billion 是 50 亿千米，比海王星（约 45 亿）远一点。', 3200); return false; }
+          later(300, () => { st.hideOptions(); st.question(null); st.card(null); show.nh = true; wake(5e9 * 1.45); st.subtitle('New Horizons flew past Pluto, about <span class="k">5 billion kilometres</span> from Earth.', '约 50 亿千米：在海王星外面一点，离旅行者 1 号还远着。'); st.buttons([{ id: 'go', text: '回到单元大问题 →', main: true, onClick: big }]); });
+          return true;
+        });
+      });
     };
-    const MOV = {};
-    for (const [k, m] of Object.entries(movers)) {
-      const pin = quiet(new THREE.Mesh(new THREE.CylinderGeometry(0.0006, 0.0006, m.h, 8), pinMat)); pin.position.y = m.h / 2;
-      const g = new THREE.Group(); g.add(pin, m.obj); m.obj.position.y = m.h; m.obj.traverse((o) => { if (o.isMesh) { o.castShadow = true; } });
-      const pick = new THREE.Mesh(new THREE.BoxGeometry(0.02, m.h + 0.014, 0.02), new THREE.MeshBasicMaterial({ visible: false })); pick.position.y = (m.h + 0.014) / 2; g.add(pick);
-      g.position.set(m.home[0], Y, m.home[1]); axis.add(g);
-      const read = tag('', 'sr-read'); read.loc(g, 0, m.h + 0.018, 0); read.show(false);
-      MOV[k] = { ...m, g, pick, read, x: m.home[0], on: false, at: null };
-    }
-    const nameTags = { crew: tag('载人飞船', 'sr-planet'), voyager: tag('Voyager 1<small>旅行者 1 号</small>', 'sr-planet'), proxima: tag('Proxima Centauri<small>比邻星</small>', 'sr-planet') };
-    for (const [k, t] of Object.entries(nameTags)) t.loc(MOV[k].g, 0, -0.008, 0.014);
-
-    // ================= 此刻那一句（课文原句）和读数 =================
-    const css = document.createElement('style');
-    css.textContent = `.tag3d.sr-planet{font:600 11px/1.1 Georgia,serif;color:#3a3128;text-align:center;background:none;border:none;box-shadow:none;padding:0;pointer-events:none;text-shadow:0 0 3px #fff,0 0 6px #fff}
-      .tag3d.sr-planet small{display:block;font:500 10px/1.15 "Songti SC",serif;color:#6d655c}
-      .tag3d.sr-read{font:700 14px/1.2 Georgia,serif;color:${EN};background:rgba(255,252,244,.94);border:1px solid #e3d5b8;border-radius:6px;padding:4px 8px;white-space:nowrap;pointer-events:none}
-      .tag3d.sr-read small{display:block;font:500 12px/1.3 "Songti SC",serif;color:${ZH}}
-      .tag3d.sr-read.bad{color:#b33b2a;border-color:#e7b1a6}
-      .sr-quote{font:16px/1.55 Georgia,"Times New Roman",serif;color:#2b2620;background:#fbf6ea;border-left:3px solid ${EN};padding:8px 12px;margin:8px 0}
-      .sr-quote b{color:${EN}}
-      .sr-ideas{display:grid;gap:6px;margin-top:10px}
-      .sr-ideas div{font:14px/1.4 Georgia,serif;color:#9a9188;border:1px dashed #d8ccb4;border-radius:6px;padding:6px 8px;transition:all .4s}
-      .sr-ideas div.on{color:#2b2620;border-style:solid;border-color:${EN};background:#fffaf0}
-      .sr-ideas div b{font-family:"PingFang SC",sans-serif;font-size:12px;color:${EN};margin-right:6px}
-      .sr-real{margin-top:10px}`;
-    document.head.appendChild(css);
-    const quoteEl = document.createElement('div'); quoteEl.className = 'sr-quote';
-    const realBtn = document.createElement('button'); realBtn.className = 'go sr-real'; realBtn.textContent = '换成真实比例 →'; realBtn.hidden = true;
-    const ideas = document.createElement('div'); ideas.className = 'sr-ideas';
-    const IDEAS = [['P1', 'Humans have long been curious about the stars.'], ['P2', 'No spacecraft has travelled close to a star.'], ['P3', 'Long distance space travel is difficult for humans.'], ['P4', 'In the future, it may be possible to visit a star.']];
-    const ideaEls = IDEAS.map(([p, t]) => { const d = document.createElement('div'); d.innerHTML = `<b>${p}</b>${t}`; ideas.append(d); return d; });
-
-    const say = (msg) => ui?.status?.(msg);
-    const beat = () => BEATS[S.beat];
-    const showBeat = () => {
-      const b = beat();
-      if (!b) return;
-      quoteEl.innerHTML = b.quote;
-      say(b.ask);
-      for (const [k, m] of Object.entries(MOV)) m.read.show(k === b.key);
-      S.beatAt = now(); S.hint = 0;
+    const big = () => {
+      step(6); st.subtitle(null); zoomTo('star', 2.4); wake(4e13 * 1.2, 2.4);
+      st.card(`<div style="font:600 14px PingFang SC;color:#9a8a76;letter-spacing:.08em">Unit 6 · BIG Question</div>
+        <div style="font:600 34px/1.3 Georgia,serif;margin-top:8px">What does it take to explore space?</div>
+        <div style="font:17px/1.7 PingFang SC;color:#5a5047;margin-top:12px">去火星要六到九个月，去比邻星可能要几十万年。课文最后一段说：Scientists believe that visiting the stars is <i>not a completely wild dream</i>.<br>你觉得还需要什么？用一句英语说说。</div>
+        <div style="margin-top:14px;font:15px/1.6 PingFang SC;color:#7a6f63">对照课本：第 56–57 页，1c 段意、1d 思维导图。</div>`);
+      st.buttons([{ id: 'back', text: '回到单元首页', main: true, onClick: () => { st.root.querySelector('.es-back').click(); setTimeout(() => { location.hash = '#live=u6open'; }, 600); } }]);
     };
-    const finish = () => {
-      S.done = true; quoteEl.innerHTML = 'They are real places like our own sun, and they are <b>farther away than anyone imagined</b>.';
-      say('三样都摆好了。再看一眼真实比例——课文那句话就在这里。');
-      ideaEls[2].classList.add('on'); ideaEls[3].classList.add('on');
-      ui?.unlock?.();
-    };
-
-    // ================= 拖：沿着尺子走 =================
-    const placeAt = (k, x) => {
-      const m = MOV[k]; m.x = clamp(x, X0 - 0.004, XL); m.on = true;
-      m.g.position.set(m.x, Y, 0.045);
-      const km = kmOf(m.x), b = beat();
-      m.read.text(`${enWords(km)} km<small>${zhWords(km)} 千米</small>`);
-      const bad = k === 'voyager' && Math.abs(Math.log10(km) - Math.log10(2.5e9)) < 0.08;          // 停在 25 亿（2.5 billion）附近：把 billion 当成了亿
-      m.read.el.classList.toggle('bad', bad);
-      return { km, b };
-    };
-    const tryDrop = (k) => {
-      const m = MOV[k], b = beat();
-      if (!b || b.key !== k) return;
-      const km = kmOf(m.x);
-      if (Math.abs(Math.log10(km) - Math.log10(b.km)) <= b.tol) {
-        placeAt(k, xOf(b.km)); S.placed[k] = true; sfx.clink?.({ freq: 1320, gain: 0.04 });
-        m.read.text(`${b.en} km<small>${zhWords(b.km)} 千米</small>`); m.read.el.classList.remove('bad');
-        if (k === 'crew') { ideaEls[0].classList.add('on'); say('对：人类亲自到过的最远处，就在月球那里。'); }
-        if (k === 'voyager') say(S.misread ? '对了：billion 是十亿，25 billion 是 250 亿千米，早就飞过了所有行星。' : '对：25 billion 是 250 亿千米，比海王星还远五倍多。');
-        if (k === 'proxima') { ideaEls[1].classList.add('on'); say('比邻星在 40 trillion，也就是 40 万亿千米。旅行者飞了 48 年，还差得远。'); }
-        setTimeout(() => { if (dead) return; S.beat++; if (S.beat < BEATS.length) showBeat(); else { realBtn.hidden = false; say('三样都摆好了。这条尺子每一格乘 10。换成真实比例看看？'); } }, 1400);
-      } else if (k === 'voyager' && Math.abs(Math.log10(km) - Math.log10(2.5e9)) < 0.1) {
-        S.misread = true; say('停在这里，读数是 2.5 billion——课文说的是 25 billion。billion 是“十亿”，不是“亿”：英文每 1000 倍换一个词。');
-      } else {
-        say(`读数是 ${enWords(km)}，课文说的是 ${b.en}。`);
-      }
-    };
-    const drags = Object.entries(MOV).map(([k, m]) => ({
-      obj: m.pick, plane: 'xz', offset: Y, keepOffset: true,
-      enabled: () => !S.done && beat()?.key === k && !S.placed[k],
-      hint: () => '沿着尺子拖',
-      onDrag: (p) => { const q = axis.worldToLocal(root.localToWorld(p.clone())); placeAt(k, q.x); m.read.show(true); },          // 鼠标落在桌面上的点，换成纸带上的位置
-      onEnd: (moved) => { if (moved) tryDrop(k); },
-    }));
-    const drag = draggable(root, drags, { highlight: true });
-
-    realBtn.onclick = () => { S.realTo = S.realTo ? 0 : 1; S.realAt = now(); realBtn.textContent = S.realTo ? '回到每格 × 10' : '换成真实比例 →'; if (S.realTo && !S.done) setTimeout(() => { if (!dead) finish(); }, 2600); };
 
     return {
-      group: root, card: false, place: 'spread', scale: 0.98,
-      size: { w: 0.44, d: 0.2, h: 0.08 },
-      view: { elev: 46, azim: 0, lookY: 0.2, frameMargin: 1.04 },
-      pointer: drag,
+      group, card: false, place: 'spread', size: { w: 0.1, d: 0.1, h: 0.05 },
       mount(u) {
-        ui = u; u.controls?.append(quoteEl, realBtn, ideas);
-        ui.go?.(1); showBeat();
-        requestAnimationFrame(() => aim?.([0, 0.72, 0.69]));
+        st = englishStage(u, { crumb: '人教版 英语 九年级上册 · Unit 6 Beyond Earth · Section B', title: 'Reaching for the Stars' });
+        cv = document.createElement('canvas'); cv.className = 'es-canvas'; st.scene.append(cv); g = cv.getContext('2d');
+        draw(); intro();
       },
-      dispose() { dead = true; drag.dispose?.(); css.remove(); for (const t of [...planetPins.map((p) => p.t), moonTag, earthTag, ...Object.values(nameTags), ...Object.values(MOV).map((m) => m.read)]) t.remove(); },
-      update() {
-        const t = now(), dt = Math.min(0.05, t - last); last = t;
-        // 换成真实比例：每样东西从对数位置滑到真实位置
-        const target = S.realTo, k0 = clamp((t - S.realAt) / 2.4, 0, 1), e = smooth(k0);
-        S.real = target ? e : 1 - e;
-        const r = S.real;
-        tapeMat.opacity = 1; tapeLin.opacity = r;
-        moonPin.position.x = THREE.MathUtils.lerp(xOf(384400), xLin(384400), r);
-        for (const p of planetPins) { p.g.position.x = THREE.MathUtils.lerp(xOf(p.km), xLin(p.km), r); p.t.show(r < 0.35); }
-        for (const [k, m] of Object.entries(MOV)) if (S.placed[k]) { const b = BEATS.find((x) => x.key === k); m.g.position.x = THREE.MathUtils.lerp(xOf(b.km), xLin(b.km), r); }
-        moonTag.show(r < 0.35); nameTags.crew.show(r < 0.35);
-        earth.rotation.y += dt * 0.15;
-        // 卡住很久，才一级一级给提示
-        const b = beat();
-        if (b && !S.done && S.hint < 1 && t - S.beatAt > 18) { S.hint = 1; if (b.key === 'voyager') say('提示：英文每 1000 倍换一个词。1 billion = 1000 million，看尺子上面那一排。'); else say(`提示：在尺子上面那一排找 ${b.en}。`); }
-        drag.update?.(dt);
-      },
-      debug: {
-        get S() { return S; }, enWords, zhWords, xOf, kmOf,
-        qa: [
-          { name: '载人飞船拖到月球', run: () => { placeAt('crew', xOf(4e5)); tryDrop('crew'); }, wait: 1.8 },
-          { name: '旅行者：先放到 25 亿（读错）', run: () => { placeAt('voyager', xOf(2.5e9)); tryDrop('voyager'); }, wait: 0.8 },
-          { name: '旅行者：放到 25 billion', run: () => { placeAt('voyager', xOf(2.5e10)); tryDrop('voyager'); }, wait: 1.8 },
-          { name: '比邻星放到 40 trillion', run: () => { placeAt('proxima', xOf(4e13)); tryDrop('proxima'); }, wait: 1.8 },
-          { name: '换成真实比例', run: () => realBtn.click(), wait: 3.2 },
-        ],
-      },
+      dispose() { dead = true; cancelAnimationFrame(raf); st?.dispose(); },
+      update() {},
+      debug: { get show() { return show; }, qa: [{ name: '开始读', run: () => qHuman(), wait: 0.6 }] },
     };
   },
 };
