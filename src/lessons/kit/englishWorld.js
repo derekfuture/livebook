@@ -74,6 +74,7 @@ export function englishWorld(ui, opts = {}) {
   const head = h('div'); head.append(crumbBtn, h('div', 'ew-title', title));
   const back = h('button', 'ew-back', '返回课本');
   top.append(head, back);
+  if (globalThis.__LB_EXPORT) { back.hidden = true; crumbBtn.style.cursor = 'default'; crumbBtn.title = ''; }          // 单独导出的一课：没有课本和单元首页可回
   const labels = h('div', 'ew-labels');
   const cap = h('div', 'ew-cap'); cap.hidden = true;
   const ctl = h('div', 'ew-ctl'); ctl.hidden = !director;
@@ -219,7 +220,7 @@ export function englishWorld(ui, opts = {}) {
   next.onclick = () => S._onNext?.();
   subBtn.onclick = () => { subLevel = (subLevel + 1) % 3; subBtn.textContent = `字幕：${SUBS[subLevel]}`; S.caption(S._cap); };
   back.onclick = () => panel?.querySelector('.p-close')?.click();
-  crumbBtn.onclick = () => { if (unit) S.go(unit); };
+  crumbBtn.onclick = () => { if (unit && !globalThis.__LB_EXPORT) S.go(unit); };
   addEventListener('resize', resize);
   resize();
   raf = requestAnimationFrame(loop);

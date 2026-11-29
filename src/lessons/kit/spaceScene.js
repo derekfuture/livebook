@@ -10,6 +10,7 @@ import { LineMaterial } from 'three/examples/jsm/lines/LineMaterial.js';
 import reliefUrl from '../data/earth_relief.jpg';
 import nightUrl from '../data/earth_night.jpg';
 import moonUrl from '../data/moon.jpg';
+import { assetUrl } from './assetUrl.js';
 
 export const AU = 1.496e8;
 export const LY = 9.461e12;
@@ -88,7 +89,7 @@ export function buildSpace(W, { voyagerFix = [Math.PI / 2, 0, 0] } = {}) {
   const group = new T.Group(); group.visible = false; scene.add(group);
   const glow = glowTex(false), spark = glowTex(true);
   const loader = new T.TextureLoader();
-  const tex = (url) => { const t = loader.load(url); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; return t; };
+  const tex = (url) => { const t = loader.load(assetUrl(url)); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; return t; };
 
   // 背景：银河全景（无限远，跟着镜头）+ 一些亮一点的星
   const sky = new T.Mesh(new T.SphereGeometry(9500, 64, 32), new T.MeshBasicMaterial({ map: tex(`${ASSET}milkyway.jpg`), side: T.BackSide, depthWrite: false, color: new T.Color(0.55, 0.55, 0.6) }));
@@ -129,7 +130,7 @@ export function buildSpace(W, { voyagerFix = [Math.PI / 2, 0, 0] } = {}) {
   const vg = { group: new T.Group(), model: null, record: new T.Object3D() };
   vg.group.add(vg.record); group.add(vg.group);
   vg.group.lookAt(new T.Vector3(0, 0, 0).sub(POS.voyager).normalize());          // +z 朝着地球
-  new GLTFLoader().load(`${ASSET}voyager.glb`, (gltf) => {
+  new GLTFLoader().load(assetUrl(`${ASSET}voyager.glb`), (gltf) => {
     const m = gltf.scene; const box = new T.Box3().setFromObject(m); const size = box.getSize(new T.Vector3());
     const c = box.getCenter(new T.Vector3());
     const k = 13 / Math.max(size.x, size.y, size.z);          // 最长的磁力计杆约 13 米

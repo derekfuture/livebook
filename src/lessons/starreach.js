@@ -18,6 +18,7 @@ import { englishWorld } from './kit/englishWorld.js';
 import { buildSpace, SPACE_CSS, POS, RAD, AU, LY, MOON_YAW } from './kit/spaceScene.js';
 import { enNum, zhNum } from './kit/distanceRail.js';
 import { createSfx } from './kit/sfx.js';
+import { assetUrl } from './kit/assetUrl.js';
 
 const ART = '/english/space/';
 const AUD = '/audio/yingyu-9s/u6/local/';
@@ -191,7 +192,7 @@ export default {
         const wakeAudio = () => sfx.resume(); addEventListener('pointerdown', wakeAudio, true); addEventListener('keydown', wakeAudio, true);
 
         // ── 李白仰望星空：真实的银河（同一张全景，后面太空里也是它）+ 山顶高楼和诗人的剪影
-        const pt = el('pt', `<div class="lay sky"><img src="${ART}sky-ground.jpg" alt=""></div><canvas></canvas><div class="glow"></div><div class="lay tower"><img src="${ART}tower-sil.png" alt=""></div><div class="lay poet"><img src="${ART}libai-sil.png" alt=""></div><div class="bloom"></div>`, root.querySelector('.ew-labels'));
+        const pt = el('pt', `<div class="lay sky"><img src="${assetUrl(`${ART}sky-ground.jpg`)}" alt=""></div><canvas></canvas><div class="glow"></div><div class="lay tower"><img src="${assetUrl(`${ART}tower-sil.png`)}" alt=""></div><div class="lay poet"><img src="${assetUrl(`${ART}libai-sil.png`)}" alt=""></div><div class="bloom"></div>`, root.querySelector('.ew-labels'));
         const [laySky, layTower, layPoet] = ['.sky', '.tower', '.poet'].map((q) => pt.querySelector(q));
         const bloom = pt.querySelector('.bloom'), tw = pt.querySelector('canvas');
         const cam = { x: 0, y: 0, s: 1, tx: 0, ty: 0, ts: 1, sp: 0.45 };
@@ -360,7 +361,7 @@ export default {
         const rtWhere = W.tag('<div class="sr-rt">where we are from<small>14 颗脉冲星标出太阳在银河里的位置</small></div>', () => REC.holder.localToWorld(new V3(-0.36, -0.2, 0.02)));
         const rtWho = W.tag('<div class="sr-rt">who we are<small>地球上的声音和图片，55 种语言的问候</small></div>', () => REC.holder.localToWorld(new V3(-0.4, 0.2, 0.02)));
         rtWhere.hidden = rtWho.hidden = true;
-        const helloAudio = new Audio('/audio/yingyu-9s/u6/hello-earth.m4a'); helloAudio.preload = 'auto';
+        const helloAudio = new Audio(assetUrl('/audio/yingyu-9s/u6/hello-earth.m4a')); helloAudio.preload = 'auto';
         const _q = new THREE.Quaternion(), _e = new THREE.Euler();
         W.tick((dt) => {
           REC.a += (REC.target - REC.a) * Math.min(1, dt * (REC.target ? 2.2 : 7));
@@ -622,10 +623,10 @@ export default {
         W.onResize.add(() => lift());
 
         // ── 朗读：一段一个音频，cues.json 给出每一句从第几秒开始；没有音频文件就按估计的时间无声地走
-        let CUES = null; fetch(`${AUD}cues.json`).then((r) => (r.ok ? r.json() : null)).then((j) => { CUES = j; }).catch(() => {});
+        let CUES = null; fetch(assetUrl(`${AUD}cues.json`)).then((r) => (r.ok ? r.json() : null)).then((j) => { CUES = j; }).catch(() => {});
         const estCues = (k) => { let t = 0; return TEXT[k].map(([en]) => { const c = t; t += 0.9 + en.length * 0.062; return c; }).concat([t]); };
         const narrator = (k) => {
-          const est = estCues(k), a = new Audio(`${AUD}${k}.m4a`); a.preload = 'auto';
+          const est = estCues(k), a = new Audio(assetUrl(`${AUD}${k}.m4a`)); a.preload = 'auto';
           let ok = true, ft = 0, fplay = false;
           a.onerror = () => { ok = false; };
           const N = {
