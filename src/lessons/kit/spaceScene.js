@@ -190,7 +190,7 @@ export function buildSpace(W, { voyagerFix = [Math.PI / 2, 0, 0] } = {}) {
 
   W.tick((dt, t) => {
     flare.style.display = group.visible ? '' : 'none';
-    if (!group.visible) return;
+    if (!group.visible) { for (const t of Object.values(tags)) t.hidden = true; return; }          // 太空不在画面上时，它的标签也都收起来
     if (anim) {
       anim.t = Math.min(anim.dur, anim.t + dt); const k = anim.t / anim.dur, e = k < 0.5 ? 4 * k * k * k : 1 - (-2 * k + 2) ** 3 / 2;
       const ls0 = Math.log(anim.from.S), ls1 = Math.log(anim.to.S);
