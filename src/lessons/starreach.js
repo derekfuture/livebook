@@ -56,8 +56,8 @@ ${RAIL_CSS}
 .sr-choice{position:absolute;left:50%;bottom:clamp(250px,31vh,300px);transform:translateX(-50%);z-index:5;display:flex;gap:12px}
 .sr-choice button{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.26);padding:10px 18px;font-size:15px}
 .sr-choice button.on{background:rgba(224,145,58,.85);border-color:rgba(255,200,130,.9)}
-.sr-para{position:absolute;right:24px;bottom:86px;width:min(780px,54vw);z-index:5;padding:12px 16px 14px;border-radius:16px;background:rgba(250,246,236,.96);box-shadow:0 14px 44px rgba(0,0,0,.45);transition:opacity .5s,transform .5s}
-.sr-para.off{opacity:0;pointer-events:none;transform:translateY(16px)}
+.sr-para{position:absolute;left:50%;bottom:84px;transform:translateX(-50%);width:min(960px,66vw);z-index:5;padding:12px 16px 14px;border-radius:16px;background:rgba(250,246,236,.96);box-shadow:0 14px 44px rgba(0,0,0,.45);transition:opacity .5s,transform .5s}
+.sr-para.off{opacity:0;pointer-events:none;transform:translate(-50%,16px)}
 .sr-para .hd{display:flex;align-items:center;gap:12px;margin-bottom:8px}
 .sr-para .hd b{font:600 13px/1.4 "PingFang SC",sans-serif;letter-spacing:.14em;color:#9a6a2c;text-transform:uppercase}
 .sr-para .hd .sp{flex:1}
@@ -76,6 +76,10 @@ ${RAIL_CSS}
 .sr-map .bl{display:inline-block;min-width:4.5em;border-bottom:2px solid rgba(255,213,154,.8);text-align:center;color:transparent;cursor:pointer;transition:color .4s}
 .sr-map .bl.on{color:#ffd59a}
 .sr-map .tip{grid-column:1/3;justify-self:center;font:13px "PingFang SC",sans-serif;color:rgba(255,255,255,.6)}
+.sr-ask{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%);z-index:5;text-align:center;transition:opacity .8s}
+.sr-ask .q{font:600 clamp(30px,3.4vw,58px)/1.25 Georgia,serif;color:#fff;text-shadow:0 2px 26px rgba(0,0,0,.85)}
+.sr-ask .zh{font:500 clamp(15px,1.25vw,20px)/1.6 "PingFang SC",sans-serif;color:rgba(255,236,210,.85);margin-top:10px}
+.sr-ask button{margin-top:18px;font:600 15px "PingFang SC",sans-serif;border:1px solid rgba(255,213,154,.7);border-radius:20px;padding:9px 18px;cursor:pointer;background:rgba(224,145,58,.25);color:#fff}
 .sr-credit{position:absolute;left:24px;bottom:12px;z-index:4;font:11px "PingFang SC",sans-serif;color:rgba(255,255,255,.34);pointer-events:none}
 `;
 
@@ -174,7 +178,7 @@ export default {
           const base = ['earth', ...(L < 4.6 ? ['tiangong', 'xuntian'] : []), ...(L > 4.4 && L < 6.3 ? ['moon', 'change6'] : []), ...(L > 6.3 ? ['sun'] : []), ...(L > 7.3 && L < 9.4 ? ['mars', 'zhurong'] : []), ...(L > 8.4 && L < 10.8 ? ['saturn', 'neptune'] : []), ...(L > 8.9 ? ['voyager'] : [])];
           sp.vis.labels = new Set(base); sp.vis.dots = new Set(base.filter((k) => ['tiangong', 'xuntian', 'change6', 'zhurong'].includes(k)));
           const camKm = Sx * 6;
-          if (best >= 0) { if (Z.stop !== best) { Z.stop = best; W.caption(STOPS[best].cap); } drawRead(STOPS[best].km, STOPS[best].what); }
+          if (best >= 0) { if (Z.stop !== best) Z.stop = best; drawRead(STOPS[best].km, STOPS[best].what); }
           else drawRead(camKm, 'the edge of the view · 画面边缘离地球的距离');
           if (zoomRail && !zoomRail.el.matches(':active')) zoomRail.set(Math.max(1e4, best >= 0 ? STOPS[best].km : camKm));
         });
@@ -241,7 +245,7 @@ export default {
         let audio = null, P = null;          // 正在讲的这一段：{ def, scene, sent2scene, at }
         const showPara = (def) => {
           paraHead.textContent = def.head; para.classList.remove('off');
-          const w = Math.min(780, innerWidth * 0.54) - 32;
+          const w = Math.min(960, innerWidth * 0.66) - 32;
           paraCrops.innerHTML = def.crops.map(([pg, x0, y0, x1, y1]) => { const sc = w / (x1 - x0), bw = PW * sc, bh = PH * sc; return `<div class="crop" style="height:${Math.round((y1 - y0) * sc)}px;background-image:url(${PAGE(pg)});background-size:${bw}px ${bh}px;background-position:${-x0 * sc}px ${-y0 * sc}px"></div>`; }).join('');
           paraPlay.textContent = '▶ 听这一段'; paraBar.style.width = '0';
         };
@@ -262,7 +266,7 @@ export default {
           const sc = P.sent2scene[k]; if (sc != null && sc !== P.scene) { P.scene = sc; P.scenes[sc](); }
         });
         // 段落在画面上占了下面一块：太空和画都往上挪一点，把主角留在上面
-        const lift = (on) => { const hh = innerHeight, ww = innerWidth; if (on) camera.setViewOffset(ww, hh, ww * 0.14, hh * 0.1, ww, hh); else camera.clearViewOffset(); pt.style.transform = on ? 'translateY(-4%)' : ''; };          // 课文在右下：太空往左上挪，画只略微上提（李白在左下要露出来）
+        const lift = (on) => { const hh = innerHeight, ww = innerWidth; if (on) camera.setViewOffset(ww, hh, 0, hh * 0.18, ww, hh); else camera.clearViewOffset(); };          // 课文在下面：太空往上挪，主角留在上半屏
         W.onResize.add(() => { if (P) lift(true); });
 
         // ── 一步一步
@@ -323,14 +327,14 @@ export default {
               await new Promise((r) => setTimeout(r, 900)); if (P !== my) return;
               sp.vis.labels = new Set(['zhurong', 'mars']); sp.vis.dots = new Set(['zhurong']); const n = sp.dots.zhurong.km.clone().sub(POS.mars).normalize(); sp.fly({ tgt: POS.mars, S: RAD.mars / 2.2, dir: n.add(new THREE.Vector3(0, 0.15, 0)).normalize(), dist: 10, fov: 45 }, 2.2);
             },
-            () => { clean(); resetPainting(1.06); paintingOn(true); Object.assign(cam, { tx: 0, ty: 1, ts: 1.0 }); lines[1].classList.add('hl'); },
+            () => { clean(); resetPainting(1.06); paintingOn(true); camera.clearViewOffset(); Object.assign(cam, { tx: 0, ty: 1, ts: 1.0 }); lines[1].classList.add('hl'); para.classList.add('mini'); },
           ],
         };
         // 每一句对应哪个画面（句子的顺序就是课文的顺序）
         const SENT = { p1: [0, 1, 2, 3, 3], p2: [0, 1, 2, 2, 3, 4], p3: [0, 1, 2, 2, 3, 4, 5, 5], p4: [0, 1, 2, 3, 4, 5] };
         const paraBeat = (def) => ({
           para: def,
-          enter: () => { P = { def, scenes: SC[def.k], sent2scene: SENT[def.k], scene: 0 }; showPara(def); lift(true); SC[def.k][0](); },
+          enter: () => { P = { def, scenes: SC[def.k], sent2scene: SENT[def.k], scene: 0 }; para.classList.remove('mini'); para.querySelector('.min').textContent = '▾'; showPara(def); lift(true); SC[def.k][0](); },
           leave: () => { P = null; hidePara(); lift(false); },
           step: (d) => { const n = SC[def.k].length, next = P.scene + d; if (next < 0 || next >= n) return false; P.scene = next; SC[def.k][next](); if (audio && CUES?.[def.k]) audio.currentTime = CUES[def.k][SENT[def.k].indexOf(next)] ?? audio.currentTime; return true; },
         });
@@ -344,11 +348,26 @@ export default {
             <div class="tip">课本 1d · 先让学生说，点空格出答案；按“下一步”全部出来</div>`);
           mapEl.querySelectorAll('.bl').forEach((b) => { b.onclick = () => b.classList.toggle('on'); });
         };
+        const sceneBeat = (list) => {          // 不放课文的几步：画面一步一步推
+          let k = 0;
+          return { enter: () => { k = 0; list[0](); }, step: (d) => { const n = k + d; if (n < 0 || n >= list.length) return false; k = n; list[k](); return true; }, cap: null };
+        };
+        let ask = null, p1Audio = null;
         const BEATS = [
-          paraBeat(PARAS[0]),
-          { // 往外飞：Section A 学过的天宫、巡天、嫦娥六号、祝融号
+          sceneBeat([SC.p1[0], SC.p1[1]]),          // 李白仰望星空；古人以为那是神灵和神秘的世界（恐惊天上人）
+          sceneBeat([SC.p1[2], SC.p1[3]]),          // 科学让人知道了真相：星星是真实的太阳，比想象的远
+          { // 真正的问题（第 1 段最后一句），从这里开始每段有朗读
+            enter: () => {
+              paintingOn(false); labels('vega', 'sun'); sp.fly(lineView(POS.sun, POS.vega), 1.2);
+              ask = el('sr-ask', '<div class="q">Can we visit the stars one day?</div><div class="zh">我们有一天能去星星那里吗？</div><button>▶ 听第 1 段</button>');
+              ask.querySelector('button').onclick = (e) => { if (p1Audio && !p1Audio.paused) { p1Audio.pause(); e.target.textContent = '▶ 听第 1 段'; return; } p1Audio = new Audio('/audio/yingyu-9s/u6/local/p1.m4a'); p1Audio.onended = () => { e.target.textContent = '▶ 再听一遍'; }; p1Audio.play().catch(() => {}); e.target.textContent = '❚❚ 暂停'; };
+            },
+            leave: () => { ask?.remove(); ask = null; p1Audio?.pause(); p1Audio = null; },
+            cap: null,
+          },
+          { // 往外飞：Section A 学过的天宫、巡天、嫦娥六号、祝融号，各在各的轨道上
             enter: () => { paintingOn(false); startZoom(); },
-            cap: { head: 'Section A · 我们学过的', en: 'The <span class="k">Tiangong</span> space station was completed in 2022.', keys: ['Tiangong', 'Xuntian'], zh: '先看我们学过的：天宫、巡天、嫦娥六号、祝融号，它们都在哪里？滚轮或往上拖，往外飞。' },
+            cap: null,
           },
           paraBeat(PARAS[1]),
           paraBeat(PARAS[2]),
