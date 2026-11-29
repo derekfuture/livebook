@@ -53,11 +53,11 @@ const litMat = (map, sunDir, { night = null, atmo = null } = {}) => new THREE.Sh
   vertexShader: 'varying vec2 vUv; varying vec3 vN; varying vec3 vV; void main(){ vUv = uv; vN = normalize(mat3(modelMatrix) * normal); vec4 w = modelMatrix * vec4(position, 1.0); vV = normalize(cameraPosition - w.xyz); gl_Position = projectionMatrix * viewMatrix * w; }',
   fragmentShader: `uniform sampler2D map; uniform sampler2D night; uniform vec3 uSun; uniform vec3 uAtmo; varying vec2 vUv; varying vec3 vN; varying vec3 vV;
     void main(){ vec3 n = normalize(vN); float l = dot(n, normalize(uSun)); vec3 day = pow(texture2D(map, vUv).rgb, vec3(2.2));
-      vec3 c = day * (smoothstep(-0.08, 0.4, l) * 1.55 + 0.008);
+      vec3 c = day * (smoothstep(-0.08, 0.4, l) * 1.55 + 0.045);
       #ifdef HAS_NIGHT
-      vec3 nl = pow(texture2D(night, vUv).rrr, vec3(2.2)) * vec3(1.0, 0.78, 0.46) * 2.2; c += nl * (1.0 - smoothstep(-0.15, 0.08, l));
+      vec3 nl = pow(texture2D(night, vUv).rrr, vec3(2.2)) * vec3(1.0, 0.78, 0.46) * 3.2; c += nl * (1.0 - smoothstep(-0.15, 0.08, l));
       #endif
-      float rim = pow(1.0 - max(dot(n, vV), 0.0), 3.0); c += uAtmo * rim * smoothstep(-0.25, 0.45, l);
+      float rim = pow(1.0 - max(dot(n, vV), 0.0), 3.0); c += uAtmo * rim * (0.35 + 0.65 * smoothstep(-0.25, 0.45, l));
       gl_FragColor = vec4(c, 1.0); }`,
 });
 

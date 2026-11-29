@@ -80,6 +80,14 @@ ${RAIL_CSS}
 .sr-ask .q{font:600 clamp(30px,3.4vw,58px)/1.25 Georgia,serif;color:#fff;text-shadow:0 2px 26px rgba(0,0,0,.85)}
 .sr-ask .zh{font:500 clamp(15px,1.25vw,20px)/1.6 "PingFang SC",sans-serif;color:rgba(255,236,210,.85);margin-top:10px}
 .sr-ask button{margin-top:18px;font:600 15px "PingFang SC",sans-serif;border:1px solid rgba(255,213,154,.7);border-radius:20px;padding:9px 18px;cursor:pointer;background:rgba(224,145,58,.25);color:#fff}
+.sr-steps{position:absolute;inset:0;z-index:5;pointer-events:none}
+.sr-steps h2{position:absolute;left:50%;top:13%;transform:translateX(-50%);margin:0;font:600 clamp(30px,3.4vw,56px)/1.2 Georgia,serif;color:#fff;text-shadow:0 2px 26px rgba(0,0,0,.8);white-space:nowrap}
+.sr-steps h2 small{display:block;text-align:center;font:500 clamp(14px,1.2vw,18px)/1.6 "PingFang SC",sans-serif;color:rgba(255,236,210,.8);margin-top:6px}
+.sr-steps .st{position:absolute;width:21vw;padding:16px 18px 18px;box-sizing:border-box;border-radius:12px 12px 0 0;background:linear-gradient(180deg,rgba(255,214,150,.20),rgba(20,24,40,.85) 38%);border:1px solid rgba(255,213,154,.45);border-bottom:0;color:#fff;opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}
+.sr-steps .st.on{opacity:1;transform:none}
+.sr-steps .st b{display:block;font:600 clamp(20px,1.8vw,30px)/1.2 Georgia,serif;color:#ffcf86}
+.sr-steps .st i{display:block;font:normal 600 12px/1.6 "PingFang SC",sans-serif;letter-spacing:.14em;color:rgba(255,236,210,.7);text-transform:uppercase;margin-top:2px}
+.sr-steps .st span{display:block;font:clamp(14px,1.15vw,17px)/1.5 Georgia,serif;color:rgba(255,255,255,.85);margin-top:8px}
 .sr-credit{position:absolute;left:24px;bottom:12px;z-index:4;font:11px "PingFang SC",sans-serif;color:rgba(255,255,255,.34);pointer-events:none}
 `;
 
@@ -143,7 +151,7 @@ export default {
         sp.dot('zhurong', onSurface(POS.mars, RAD.mars * 1.02, 25.1, 109.9), { color: 0xffd28a, px: 12, label: 'Zhurong · 祝融号<small>2021 · 在火星着陆</small>' });
         W.tick((dt, t) => { if (!sp.group.visible) return; const a = t * 0.9; const p = (ph) => new THREE.Vector3(Math.cos(a + ph) * 6761, Math.sin(a + ph) * 6761 * 0.35, -Math.sin(a + ph) * 6761).add(POS.earth); tg.km.copy(p(0)); xt.km.copy(p(-0.35)); });
         const md = POS.moon.clone().sub(POS.earth).normalize(), mside = new THREE.Vector3().crossVectors(md, new THREE.Vector3(0, 1, 0)).normalize();
-        const apollo = sp.line(Array.from({ length: 201 }, (_, i) => { const a = (i / 200) * Math.PI * 2; return md.clone().multiplyScalar((1 - Math.cos(a)) * 0.5 * (384400 + 14700)).add(mside.clone().multiplyScalar(Math.sin(a * 2) * 26000)).add(POS.earth); }), POS.earth, { color: 0xffc27a, width: 2 });
+        const apollo = sp.line(Array.from({ length: 201 }, (_, i) => { const a = (i / 200) * Math.PI * 2, R0 = RAD.earth + 190; return md.clone().multiplyScalar(R0 + (1 - Math.cos(a)) * 0.5 * (384400 + 14700 - R0)).add(mside.clone().multiplyScalar(Math.sin(a) * 21000)).add(POS.earth); }), POS.earth, { color: 0xffc27a, width: 2 });
         sp.dot('apollo', POS.earth.clone().add(md.clone().multiplyScalar(399100)), { color: 0xffd28a, px: 0, label: 'Apollo 13, 1970<small>人类到过的最远处 · 400,171 km</small>' }); sp.tags.apollo.dy = 26;
 
         // ── 往外飞：滚轮或在画面上往上拖；“下一步”跳到下一站
@@ -271,7 +279,7 @@ export default {
 
         // ── 一步一步
         let mapEl = null;
-        const reset = () => { ask?.remove(); ask = null; stopZoom(); sp.vis.labels = new Set(); sp.vis.dots = new Set(); sp.vis.orbits = 0; sp.vis.voyager = 1; for (const o of sp.lines) if (!o.orbit) o.on = false; choice?.remove(); choice = null; recPanel?.remove(); recPanel = null; if (recHit) { W.untag(recHit); recHit = null; } S.sailAt = null; S.extra = null; read.style.opacity = 0; for (const l of lines) l.classList.remove('hl'); };
+        const reset = () => { ask?.remove(); ask = null; S.dustOn = false; stopZoom(); sp.vis.labels = new Set(); sp.vis.dots = new Set(); sp.vis.orbits = 0; sp.vis.voyager = 1; for (const o of sp.lines) if (!o.orbit) o.on = false; choice?.remove(); choice = null; recPanel?.remove(); recPanel = null; if (recHit) { W.untag(recHit); recHit = null; } S.sailAt = null; S.extra = null; read.style.opacity = 0; for (const l of lines) l.classList.remove('hl'); };
         W.tick((dt, t) => { if (S.extra) S.extra(dt, t); });
         const labels = (...k) => { for (const x of k) sp.vis.labels.add(x); };
         const intoSky = () => new Promise((done) => {
@@ -285,6 +293,24 @@ export default {
         const voyagerView = () => { const ax = sp.vgAxes(); return { tgt: POS.voyager, S: 0.0022, dir: ax.z.clone().multiplyScalar(0.62).add(ax.x.clone().multiplyScalar(0.7)).add(ax.y.clone().multiplyScalar(0.28)).normalize(), dist: 9.5, fov: 40, up: ax.y }; };
         const marsTrip = (q) => { clean(); paintingOn(false); sp.vis.orbits = 1; hohLine.on = true; sp.vis.dots.add('craft'); labels('earth', 'mars', 'sun', 'craft'); const t0 = performance.now(); let shown = -1; S.extra = () => { const k = Math.min(1, Math.max(0, (performance.now() - t0 - 1800) / 6500)); craft.km.copy(hoh[Math.floor(k * (hoh.length - 1))]); const m = Math.floor(k * 8.5); if (m !== shown) { shown = m; sp.tags.craft.el.firstChild.innerHTML = `month ${m}<small>第 ${m} 个月</small>${q ? `<span style="display:block;font:italic 15px Georgia;color:#ffd59a;margin-top:4px">${q}</span>` : ''}`; } }; sp.fly({ tgt: POS.sun, S: (1.9 * AU) / 6, dir: new THREE.Vector3(0.0, 0.85, 0.52), dist: 12, fov: 45 }, 2.6); };
         const starView = () => lineView(POS.sun, POS.proxima);
+        const dust = (() => {          // 飞船近景：细小的尘埃从前面迎过来，看得出它在飞
+          const n = 260, pos = new Float32Array(n * 3); for (let i = 0; i < n; i++) pos.set([(Math.random() - 0.5) * 60, (Math.random() - 0.5) * 40, (Math.random() - 0.5) * 120], i * 3);
+          const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+          const pts = new THREE.Points(g, new THREE.PointsMaterial({ color: 0xcfd8ff, size: 1.6, sizeAttenuation: false, transparent: true, opacity: 0.55, depthWrite: false })); pts.frustumCulled = false; pts.visible = false; sp.group.add(pts); return pts;
+        })();
+        const vgPath = (() => {          // 1977 从地球出发，1979 飞过木星，1980 飞过土星，然后离开行星所在的平面，一直往外
+          const c = new THREE.CatmullRomCurve3([POS.earth.clone(), POS.earth.clone().lerp(POS.jupiter, 0.5).add(new THREE.Vector3(0, 0, 0.6 * AU)), POS.jupiter.clone(), POS.saturn.clone(), POS.saturn.clone().lerp(POS.voyager, 0.25), POS.voyager.clone()], false, 'centripetal');
+          return { curve: c, line: sp.line(c.getPoints(240), POS.sun, { color: 0xffe3a6, width: 1.8, opacity: 0.85 }) };
+        })();
+        const vgMover = sp.dot('vgmove', POS.earth, { color: 0xffe3a6, px: 20, label: '', cls: 'u' }); sp.tags.vgmove.dy = -8;
+        W.tick((dt) => {
+          dust.visible = sp.group.visible && !!S.dustOn;
+          if (dust.visible) {
+            const a = dust.geometry.attributes.position, ax = sp.vgAxes(), m = 0.001 / sp.rig.S;
+            for (let i = 0; i < a.count; i++) { let z = a.getZ(i) + dt * 26; if (z > 60) z -= 120; a.setZ(i, z); }
+            a.needsUpdate = true; dust.position.copy(sp.place(POS.voyager, new THREE.Vector3())); dust.quaternion.copy(sp.vg.group.quaternion); dust.scale.setScalar(m);
+          }
+        });
         const innerSolar = { tgt: POS.sun, S: (1.75 * AU) / 6, dir: new THREE.Vector3(0.1, 0.62, 0.78).normalize(), dist: 13, fov: 45 };
         const moonOrbit = sp.line(Array.from({ length: 181 }, (_, i) => { const a = (i / 180) * Math.PI * 2; return md.clone().multiplyScalar(Math.cos(a) * 384400).add(mside.clone().multiplyScalar(Math.sin(a) * 384400)).add(POS.earth); }), POS.earth, { color: 0xbfd2ff, width: 1.4, opacity: 0.6 });
         let ask = null;
@@ -307,10 +333,20 @@ export default {
             () => { clean(); paintingOn(false); labels('vega', 'sun'); sp.fly(lineView(POS.sun, POS.vega), 1.2); showAsk(); },
           ],
           p2: [
-            () => { clean(); paintingOn(false); labels('voyager'); sp.vis.voyager = 0; readText('<div class="n">Voyager 1</div><div class="z">飞得离地球最远的人造物体</div>'); sp.fly(voyagerView(), 3.6); },
-            () => { clean(); paintingOn(false); labels('voyager'); sp.vis.voyager = 0; readText('<div class="n">1977</div><div class="z">launched in 1977 · 1977 年发射</div>'); sp.fly(voyagerView(), 1.2); },
-            () => { clean(); paintingOn(false); sp.vis.voyager = 0; sp.fly(voyagerView(), 1.2); openRecord(); recPanel.style.top = '34%'; },
-            () => { clean(); paintingOn(false); sp.vis.orbits = 1; labels('sun', 'neptune', 'saturn', 'voyager'); drawRead(2.5e10, 'Voyager 1 · 2025 年离地球'); sp.fly({ tgt: POS.sun, S: 2.5e10 / 5, dir: new THREE.Vector3(0.1, 0.78, 0.62), dist: 14, fov: 45 }, 3.6); },
+            () => { clean(); paintingOn(false); labels('voyager'); sp.vis.voyager = 0; S.dustOn = true; readText('<div class="n">Voyager 1</div><div class="z">飞得离地球最远的人造物体</div>'); sp.fly(voyagerView(), 3.6); },
+            () => { clean(); paintingOn(false); labels('voyager'); sp.vis.voyager = 0; S.dustOn = true; readText('<div class="n">1977</div><div class="z">launched in 1977 · 1977 年发射</div>'); sp.fly(voyagerView(), 1.2); },
+            () => { clean(); paintingOn(false); sp.vis.voyager = 0; S.dustOn = true; sp.fly(voyagerView(), 1.2); openRecord(); recPanel.style.top = '34%'; },
+            () => {
+              clean(); paintingOn(false); sp.vis.orbits = 1; sp.vis.voyager = 0; labels('sun', 'neptune', 'saturn', 'jupiter', 'vgmove'); vgPath.line.on = true; sp.vis.dots.add('vgmove');
+              const t0 = performance.now(), len = vgPath.curve.getLength();
+              S.extra = () => {
+                const k = Math.min(1, Math.max(0, (performance.now() - t0 - 1500) / 7000)), e = 1 - (1 - k) ** 2;
+                const p = vgPath.curve.getPointAt(e); vgMover.km.copy(p); const yr = Math.round(1977 + 48 * e); const d = p.distanceTo(POS.earth);
+                sp.tags.vgmove.el.firstChild.innerHTML = `Voyager 1 · ${yr}<small>${(d / 1e9).toFixed(d < 1e10 ? 1 : 0)} billion km</small>`;
+                drawRead(Math.max(1e6, d), k >= 1 ? 'Voyager 1 · 2025 年离地球' : `Voyager 1 · ${yr} 年`);
+              };
+              sp.fly({ tgt: POS.sun.clone().lerp(POS.voyager, 0.35), S: 2.5e10 / 4.6, dir: new THREE.Vector3(0.12, 0.72, 0.68), dist: 14, fov: 45 }, 2.8);
+            },
             () => {
               clean(); paintingOn(false); starLine.on = true; labels('sun', 'proxima', 'light'); sp.vis.dots.add('light');
               const marks = [[1.496e8, '8 minutes to Earth · 到地球 8 分钟'], [2.5e10, 'about 23 hours to Voyager 1 · 到旅行者 1 号约 23 小时'], [4.0e13, '4.2 years to Proxima Centauri · 到比邻星 4.2 年']];
@@ -331,7 +367,7 @@ export default {
             () => { clean(); paintingOn(false); starLine.on = true; labels('proxima', 'sun'); sp.fly(starView(), 2.4); },
             () => { clean(); paintingOn(false); starLine.on = true; labels('proxima', 'sun'); readText(`<div class="n">about 75,000 <small>years</small></div><div class="z">按旅行者 1 号的速度到比邻星</div><div class="w">the crew sleep through it, like some animals do in winter · 宇航员一路睡着</div>`); sp.fly(starView(), 1.2); },
             () => { clean(); paintingOn(false); starLine.on = true; labels('proxima', 'sun', 'sail'); sp.vis.dots.add('sail'); S.sailAt = 0; S.sailV = 1; readText(`<div class="n">about 21 <small>years</small></div><div class="z">如果飞船达到光速的 20%</div>`); sp.fly(starView(), 1.2); },
-            () => { clean(); paintingOn(false); labels('earth'); readText('<div class="n" style="font-size:28px">nations and scientists</div><div class="z">各国和科学家一起合作</div>'); sp.fly({ tgt: POS.earth, S: RAD.earth / 2.4, dir: POS.sun.clone().sub(POS.earth).normalize().negate().add(new THREE.Vector3(0.6, 0.25, 0)).normalize(), dist: 10, fov: 45 }, 3.0); },
+            () => { clean(); paintingOn(false); labels('earth'); readText('<div class="n" style="font-size:28px">nations and scientists</div><div class="z">各国和科学家一起合作</div>'); sp.fly({ tgt: POS.earth, S: RAD.earth / 2.4, dir: POS.sun.clone().sub(POS.earth).normalize().add(new THREE.Vector3(0.35, 0.3, 0)).normalize(), dist: 10, fov: 45 }, 3.0); },
             async () => {
               clean(); paintingOn(false); const my = P;
               sp.vis.galaxy = 1; labels('galaxy'); const perp = new THREE.Vector3().crossVectors(galaxyDir, new THREE.Vector3(0, 1, 0)).normalize();
@@ -366,6 +402,12 @@ export default {
           let k = 0;
           return { enter: () => { k = 0; list[0](); }, step: (d) => { const n = k + d; if (n < 0 || n >= list.length) return false; k = n; list[k](); return true; }, cap: null };
         };
+        let stepsEl = null;
+        const staircase = () => {
+          const S4 = [['Curiosity', 'Paragraph 1', 'looked up at the stars and wondered'], ['Experiment', 'Paragraph 2', 'Voyager 1 · 1977 · 25 billion km'], ['Challenge', 'Paragraph 3', '400,000 km · six to nine months · health and safety'], ['Expectation', 'Paragraph 4', 'sleep on the way · much faster spacecraft · one day']];
+          stepsEl = el('sr-steps', `<h2>Every step counts.<small>每一步都算数：从好奇，到尝试，到挑战，到期待</small></h2>${S4.map(([a, p2, d], i) => `<div class="st" style="left:${7 + i * 21.8}vw;bottom:96px;height:${18 + i * 10}vh"><b>${a}</b><i>${p2}</i><span>${d}</span></div>`).join('')}`);
+          [...stepsEl.querySelectorAll('.st')].forEach((d, i) => setTimeout(() => d.classList.add('on'), 400 + i * 700));
+        };
         const BEATS = [
           sceneBeat(LB),          // 古人的想象和向往：李白仰望星空（不放课文）
           sceneBeat(ORBITS),      // 从李白的星空进入真正的太空：太阳、地球、月球、火星和它们的轨道；Section A 的天宫、巡天、嫦娥六号、祝融号
@@ -379,6 +421,11 @@ export default {
             step: () => { const hidden = mapEl ? [...mapEl.querySelectorAll('.bl:not(.on)')] : []; if (!hidden.length) return false; hidden.forEach((b) => b.classList.add('on')); return true; },
             cap: null,
           },
+          { // 总结：一级一级往上的台阶
+            enter: () => { paintingOn(false); sp.vis.labels = new Set(); sp.fly({ tgt: POS.sun, S: 3e15, dir: new THREE.Vector3(-0.35, 0.25, 1).normalize(), dist: 14, fov: 55 }, 2.4); staircase(); },
+            leave: () => { stepsEl?.remove(); stepsEl = null; },
+            cap: null,
+          },
         ];
 
         let cur = null;
@@ -390,7 +437,7 @@ export default {
           W.nav({
             onPrev: () => { if (Z.on && prevStop()) return; if (cur.step?.(-1)) return; go(beat - 1, true); },
             onNext: () => { if (Z.on && nextStop()) return; if (cur.step?.(1)) return; go(beat + 1); },
-            canPrev: i > 0, canNext: true, nextText: i === BEATS.length - 1 ? '出答案 ▶' : '下一步 ▶',
+            canPrev: i > 0, canNext: i < BEATS.length - 1, nextText: i === BEATS.length - 2 ? '出答案 ▶' : '下一步 ▶',
           });
           W.bloomPass.strength = 0.7;
           await cur.enter(back);
