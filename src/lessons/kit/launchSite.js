@@ -11,7 +11,7 @@ float fbm(vec2 p){ float v = 0.0, a = 0.5; for (int i = 0; i < 5; i++){ v += a *
 `;
 
 // 天空：黄昏（地平线橙、往上青蓝、天顶深蓝）→ 夜（深蓝 + 银河），低处有被夕阳照亮的云
-const skyMat = () => new THREE.ShaderMaterial({
+export const skyMat = () => new THREE.ShaderMaterial({
   side: THREE.BackSide, depthWrite: false, fog: false,
   uniforms: { uTime: { value: 0 }, uNight: { value: 0 }, uSun: { value: new THREE.Vector3(-0.83, -0.06, -0.55).normalize() } },
   vertexShader: `varying vec3 vDir; void main(){ vDir = position; vec4 p = modelViewMatrix * vec4(position, 1.0); gl_Position = projectionMatrix * p; }`,
@@ -53,7 +53,7 @@ const skyMat = () => new THREE.ShaderMaterial({
     }`,
 });
 
-function starField(count, radius) {
+export function starField(count, radius) {
   const pos = new Float32Array(count * 3), mag = new Float32Array(count), col = new Float32Array(count * 3), ph = new Float32Array(count);
   const g = new THREE.Vector3(0.42, 0.62, -0.66).normalize(), axis = new THREE.Vector3().crossVectors(g, new THREE.Vector3(0.9, 0.1, 0.3)).normalize();
   let i = 0;
@@ -89,7 +89,7 @@ function starField(count, radius) {
 }
 
 // 远山：三层山脊，越远越淡（和地平线的颜色混在一起）
-function ridges() {
+export function ridges() {
   const g = new THREE.Group();
   const layers = [
     { r: 4200, hMin: 120, hMax: 420, seed: 3.1, dusk: 0x7b6f86, night: 0x0d1220 },

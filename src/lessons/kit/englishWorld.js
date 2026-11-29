@@ -8,6 +8,7 @@ import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer
 import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js';
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
+import { ShaderPass } from 'three/examples/jsm/postprocessing/ShaderPass.js';
 
 const CSS = `
 .ew-root{position:fixed;inset:0;z-index:60;background:#05070d;color:#f4efe6;font-family:"PingFang SC","Hiragino Sans GB",sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none}
@@ -96,10 +97,23 @@ export function englishWorld(ui, opts = {}) {
   renderer.toneMappingExposure = exposure;
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(45, 1, 0.5, 2e5);
-  const composer = new EffectComposer(renderer);
+  // 后期也要抗锯齿：渲染目标开 4 倍多重采样（WebGL2），不然线和边全是锯齿
+  const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: 4 }));
   composer.addPass(new RenderPass(scene, camera));
   const bloomPass = new UnrealBloomPass(new THREE.Vector2(512, 512), bloom.strength ?? 0.9, bloom.radius ?? 0.55, bloom.threshold ?? 0.72);
   composer.addPass(bloomPass);
+  // 镜头感：四角轻轻压暗，一点点胶片颗粒（不是 CG 的“干净”）
+  const lens = new ShaderPass({
+    uniforms: { tDiffuse: { value: null }, uTime: { value: 0 }, uVig: { value: opts.vignette ?? 0.32 }, uGrain: { value: opts.grain ?? 0.018 } },
+    vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+    fragmentShader: `uniform sampler2D tDiffuse; uniform float uTime; uniform float uVig; uniform float uGrain; varying vec2 vUv;
+      void main(){ vec4 c = texture2D(tDiffuse, vUv); vec2 q = vUv - 0.5; float v = smoothstep(0.82, 0.22, length(q * vec2(1.0, 0.86)));
+        c.rgb *= mix(1.0 - uVig, 1.0, v);
+        float n = fract(sin(dot(floor(vUv * vec2(1600.0, 1000.0)) + floor(uTime * 24.0) * 7.31, vec2(12.9898, 78.233))) * 43758.5453);
+        c.rgb += (n - 0.5) * uGrain * (0.4 + dot(c.rgb, vec3(0.3)));
+        gl_FragColor = c; }`,
+  });
+  composer.addPass(lens);
   composer.addPass(new OutputPass());
 
   const resize = () => {
@@ -140,6 +154,7 @@ export function englishWorld(ui, opts = {}) {
     raf = requestAnimationFrame(loop);
     const dt = Math.min(clock.getDelta(), 1 / 20), t = clock.elapsedTime;
     for (const f of S.updaters) { try { f(dt, t); } catch (err) { console.error(err); } }
+    lens.uniforms.uTime.value = t;
     composer.render(dt);
     placeTags();
     if (++frames === 3) liftCurtain();
@@ -149,7 +164,7 @@ export function englishWorld(ui, opts = {}) {
   const liftCurtain = () => { const c = document.getElementById('ew-curtain'); if (c?.classList.contains('on')) { curtainOn(c, false); clearTimeout(c._safety); } };
 
   const S = {
-    THREE, scene, camera, renderer, composer, bloomPass, root, canvas, pointer, pointerPx,
+    THREE, scene, camera, renderer, composer, bloomPass, lens, root, canvas, pointer, pointerPx,
     updaters: new Set(), onResize: new Set(),
     /** 每帧调用 f(dt, t) */
     tick(f) { S.updaters.add(f); return () => S.updaters.delete(f); },
