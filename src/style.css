@@ -41,6 +41,21 @@ button { font: inherit; color: inherit; cursor: pointer; }
 .chip-live { border-color: rgba(255,106,61,.5); }
 .chip-live em { font-style: normal; color: #ffb38f; margin-left: 4px; }
 
+/* ---------- 中日双语：语言切换 + 对照排版 ---------- */
+.lang-seg { display: flex; border: 1px solid rgba(255,255,255,.16); border-radius: 999px; overflow: hidden; background: rgba(30, 23, 18, .55); backdrop-filter: blur(8px); }
+.lang-seg button { border: 0; background: none; color: #cbbca4; padding: 7px 11px; font: 600 13px/1 var(--sans); letter-spacing: .02em; min-height: 30px; cursor: pointer; }
+.lang-seg button + button { border-left: 1px solid rgba(255,255,255,.12); }
+.lang-seg button:hover { color: #f4ead8; }
+.lang-seg button[aria-pressed="true"] { background: var(--seal); color: #fffdf8; }
+/* 对照模式里，日文跟在中文后面，缩一行、颜色稍淡（QUALITY：同一张纸上的两种字要分得清） */
+.t-ja { display: block; color: #43506d; font-size: .9em; line-height: 1.55; margin-top: .12em; }
+.t-ja::before { content: ""; display: inline-block; width: 3px; height: .9em; border-radius: 2px; background: #43506d; opacity: .3; margin-right: .45em; transform: translateY(1px); }
+.t-du { display: block; }
+.t-du .t-zh { display: block; }
+.q .t-ja, .note .t-ja, .status .t-ja, .why .t-ja { margin-top: .25em; }
+button .t-ja { display: block; margin-top: .06em; }
+.seg button .t-ja, .opt .t-ja, .go .t-ja { font-size: .82em; }
+
 #hud-pager { position: fixed; left: 50%; bottom: max(18px, env(safe-area-inset-bottom)); transform: translateX(-50%); display: flex; align-items: center; gap: 12px; z-index: 5;
   background: rgba(30, 23, 18, .55); backdrop-filter: blur(8px); border: 1px solid rgba(255,255,255,.12); border-radius: 999px; padding: 5px 6px; color: #f4ead8; transition: opacity .4s, transform .4s; }
 #page-label { min-width: 110px; text-align: center; font: 14px/1 var(--song); letter-spacing: .05em; }

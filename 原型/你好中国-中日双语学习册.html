@@ -1,0 +1,1326 @@
+<!doctype html>
+<html lang="zh-CN" data-zcode-design data-mode="bi" data-py="1" data-kana="1">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>你好，中国 · 中日双语学习册｜こんにちは、中国</title>
+<meta name="description" content="写给住在日本的中国孩子：用中文和日文对照，认识山河、文明、课本知识和两种语言。" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect x=%222%22 y=%222%22 width=%2228%22 height=%2228%22 rx=%224%22 fill=%22%23c8341f%22/%3E%3Ctext x=%2216%22 y=%2217%22 font-size=%2214%22 font-family=%22serif%22 font-weight=%22700%22 fill=%22%23fffdf8%22 text-anchor=%22middle%22 dominant-baseline=%22central%22%3E中%3C/text%3E%3C/svg%3E" />
+<style>
+/* ============ 设计令牌：取自活页课本项目（纸、墨、印章红、课本蓝、活页橙） ============ */
+:root{
+  --paper:#fffdf8;
+  --paper-2:#f8f2e4;
+  --paper-3:#f2eada;
+  --card:#fffefb;
+  --ink:#23293a;
+  --ink-2:#525b70;
+  --jp-ink:#3e4c6b;          /* 日文文本的专用墨色 */
+  --pep-deep:#17538c;        /* 课本蓝的深色： soft 底上的文字用 */
+  --live-text:#b5340c;       /* 活页橙的文字用色（橙只做图形提示） */
+  --faint:#6e6753;           /* 出处注一类的弱文字 */
+  --hint:#6b6149;            /* 卡片角标等提示文字 */
+  --seal:#c8341f;            /* 印章红：章节、品牌 */
+  --seal-deep:#9d2715;
+  --pep:#1f6fb8;             /* 课本蓝：知识、对照 */
+  --pep-soft:#e3eef9;
+  --live:#ff6a3d;            /* 活页橙：能动手的地方 */
+  --live-deep:#e04e1e;
+  --gold:#b08a4a;
+  --line:#e8dec8;
+  --line-2:#d9cdae;
+  --wood-1:#3a2d24;
+  --wood-2:#211913;
+  --ok:#2e7d4f;
+  --song:"Songti SC","STSong","Noto Serif SC","Source Han Serif SC","Yu Mincho","Hiragino Mincho ProN","MS Mincho","SimSun",serif;
+  --sans:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Yu Gothic UI","Meiryo","Segoe UI",system-ui,sans-serif;
+  --r:12px;
+  --shadow:0 18px 44px rgba(35,25,15,.14);
+}
+
+/* ============ 基础 ============ */
+*{box-sizing:border-box}
+html{scroll-behavior:auto}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.75 var(--sans);-webkit-font-smoothing:antialiased;text-size-adjust:100%}
+h1,h2,h3,h4{font-family:var(--song);font-weight:700;margin:0;text-wrap:balance}
+.h2-jp{display:block}
+p{margin:0 0 .9em}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
+a{color:var(--pep)}
+ruby{ruby-align:center}
+ruby rt{font-family:var(--sans);color:var(--ink-2);letter-spacing:.02em}
+.rt-py{font-size:.75em;transform:translateY(1px)}
+:focus-visible{outline:2.5px solid var(--live-deep);outline-offset:2px;border-radius:4px}
+.skip{position:absolute;left:-9999px;top:0;background:var(--seal);color:#fff;padding:10px 16px;border-radius:0 0 8px 0;z-index:99}
+.skip:focus{left:0}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* ============ 双语体系：zh / jp 对，模式切换 ============ */
+.jp{color:var(--jp-ink)}
+body[data-mode="zh"] .jp{display:none}
+body[data-mode="jp"] .zh{display:none}
+html[data-py="0"] .rt-py{display:none}
+html[data-kana="0"] .rt-kn{display:none}
+
+/* 双语块：中文为主行，日文为对照行 */
+p > .jp, li > .jp, .djp{display:block;font-size:.92em;line-height:1.65;margin-top:.15em}
+.djp::before{display:none}
+.jp::before{content:"";display:inline-block;width:3px;height:.95em;border-radius:2px;background:var(--jp-ink);opacity:.28;margin-right:.5em;transform:translateY(1.5px)}
+.jp.inline::before{display:none}
+/* 行内短语对照（按钮、标签里）：两语并排 */
+.pair-row{display:flex;flex-wrap:wrap;gap:.35em .9em;align-items:baseline}
+/* SVG 里的地名：双语各占一处，随语言模式切换（避免叠字） */
+svg text.jp{display:none}
+body[data-mode="jp"] svg text.jp{display:block}
+body[data-mode="jp"] svg text.zh{display:none}
+
+/* ============ 顶栏 ============ */
+#bar{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+  padding:10px 24px 10px 24px;
+  background:rgba(255,253,248,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:9px;font:700 17px/1 var(--song);letter-spacing:.08em}
+.brand .seal-mini{width:30px;height:30px;border-radius:7px;background:var(--seal);color:#fffdf8;display:grid;place-items:center;font-size:15px;letter-spacing:0;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.35)}
+.brand .jp-name{font-size:12.5px;color:var(--ink-2);letter-spacing:.03em;font-weight:400}
+#nav{display:flex;gap:4px;flex-wrap:wrap}
+#nav a{padding:8px 13px;border-radius:999px;font:600 14px/1 var(--sans);letter-spacing:.02em;color:var(--ink-2);border:1.5px solid transparent;min-height:34px;text-decoration:none}
+#nav a:hover{background:var(--paper-2)}
+#nav a.on{color:var(--seal);border-color:var(--seal);background:rgba(200,52,31,.06)}
+#ctrls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-left:auto}
+.seg{display:flex;background:var(--paper-3);border-radius:999px;padding:3px;gap:2px}
+.seg button{padding:7px 12px;border-radius:999px;font:600 13px/1 var(--sans);color:var(--ink-2);min-height:30px}
+.seg button[aria-pressed="true"]{background:var(--card);color:var(--seal);box-shadow:0 1px 4px rgba(60,40,20,.16)}
+.tgl{display:flex;align-items:center;gap:7px;font:600 13px/1 var(--sans);color:var(--ink-2);padding:6px 10px;border-radius:999px;border:1.5px solid var(--line);min-height:32px;background:#fffdf8}
+.tgl[aria-pressed="true"]{border-color:var(--pep);color:var(--pep-deep);background:var(--pep-soft)}
+.tgl i{width:26px;height:14px;border-radius:7px;background:#cfc4a8;position:relative;flex:none;transition:background .2s}
+.tgl i::after{content:"";position:absolute;left:2px;top:2px;width:10px;height:10px;border-radius:50%;background:#fff;transition:left .2s}
+.tgl[aria-pressed="true"] i{background:var(--pep)}
+.tgl[aria-pressed="true"] i::after{left:14px}
+
+/* ============ 封面 ============ */
+.cover{position:relative;overflow:hidden;background:
+  radial-gradient(120% 100% at 50% 0%,var(--wood-1) 0%,var(--wood-2) 72%);
+  color:#f4ead8;padding:72px 20px 128px}
+.cover::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(60% 50% at 50% 120%,rgba(255,214,140,.13),transparent 70%)}
+.cover-in{position:relative;max-width:980px;margin:0 auto}
+.cover-card{background:var(--paper);color:var(--ink);border-radius:6px 14px 14px 6px;box-shadow:0 30px 80px rgba(0,0,0,.5),inset 0 0 0 1px rgba(120,90,40,.12);
+  padding:56px 56px 44px;position:relative}
+.cover-card::before{content:"";position:absolute;left:14px;top:0;bottom:0;width:1px;background:var(--line-2)}
+.eyebrow{display:flex;align-items:center;gap:10px;font:600 13px/1 var(--sans);letter-spacing:.14em;color:var(--seal);margin-bottom:22px}
+.eyebrow::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--seal),transparent)}
+.cover h1{font-size:clamp(40px,7vw,58px);line-height:1.14;letter-spacing:.06em}
+.cover .h1-jp{display:block;font-size:.42em;font-weight:600;letter-spacing:.3em;color:var(--jp-ink);margin-top:14px}
+.cover .h1-jp::before{display:none}
+.cover-lede{max-width:56ch;margin:26px 0 0;font-size:16.5px;color:var(--ink)}
+.vjp{position:absolute;right:26px;top:52px;bottom:52px;writing-mode:vertical-rl;font:600 15px/1 var(--song);letter-spacing:.42em;color:var(--jp-ink);opacity:.8;border-left:1px solid var(--line);padding-left:16px}
+.cover-seal{position:absolute;right:54px;bottom:120px;width:86px;height:86px;background:var(--seal);color:#fffdf8;border-radius:10px;display:grid;place-items:center;text-align:center;
+  font:700 22px/1.5 var(--song);letter-spacing:.1em;transform:rotate(-6deg);box-shadow:0 10px 26px rgba(157,39,21,.4),inset 0 0 0 2.5px rgba(255,253,248,.55),inset 0 0 0 6px var(--seal)}
+.how{margin:30px 0 0;padding:20px 22px;background:var(--paper-2);border-radius:var(--r);border:1px solid var(--line)}
+.how h2{font-size:17px;letter-spacing:.06em;margin-bottom:8px;color:var(--seal)}
+.how ol{margin:0;padding-left:1.5em}
+.how li{margin:.35em 0;font-size:14.5px;line-height:1.7;color:var(--ink-2)}
+.how li b{color:var(--ink);font-weight:600}
+.jump{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.jump a{display:flex;flex-direction:column;gap:3px;align-items:flex-start;padding:13px 18px;border:1.5px solid var(--line-2);border-radius:10px;background:var(--card);min-width:150px;text-align:left;transition:border-color .2s,transform .15s;text-decoration:none;color:var(--ink)}
+.jump a:hover{border-color:var(--seal);transform:translateY(-2px)}
+.jump a b{font:700 16px/1 var(--song);letter-spacing:.05em}
+.jump a span{font:12.5px/1.4 var(--sans);color:var(--ink-2)}
+.jump a i{font-style:normal;color:var(--live-text);font-size:12px;letter-spacing:.1em}
+.scroll-cue{position:absolute;left:50%;bottom:24px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:4px;font-size:12.5px;letter-spacing:.2em;color:rgba(244,234,216,.65);pointer-events:none}
+.scroll-cue svg{animation:cue 1.8s ease-in-out infinite}
+@keyframes cue{0%,100%{transform:translateY(0);opacity:.7}50%{transform:translateY(6px);opacity:1}}
+
+/* ============ 章节骨架 ============ */
+.chap{max-width:1020px;margin:0 auto;padding:88px 20px 40px}
+.chap-head{display:flex;gap:18px;align-items:flex-start;margin-bottom:10px}
+.chap-seal{flex:none;width:56px;height:56px;border-radius:9px;background:var(--seal);color:#fffdf8;display:grid;place-items:center;
+  font:700 26px/1 var(--song);box-shadow:0 8px 20px rgba(157,39,21,.32),inset 0 0 0 2px rgba(255,253,248,.5),inset 0 0 0 5px var(--seal)}
+.chap-head .eyebrow{margin-bottom:8px}
+.chap-head h2{font-size:clamp(26px,4.4vw,34px);letter-spacing:.05em;line-height:1.25}
+.chap-head .h2-jp{display:block;font-size:15px;font-weight:600;letter-spacing:.16em;color:var(--jp-ink);margin-top:6px;line-height:1.5}
+.chap-head .h2-jp::before{display:none}
+.ask{margin:20px 0 6px;padding:14px 18px;border-radius:10px;background:var(--pep-soft);color:#1c4a78;font:17px/1.65 var(--song)}
+.ask .jp{display:block;font:14px/1.6 var(--sans);color:#3e608c;margin-top:4px}
+.ask .jp::before{display:none}
+.ask .ask-tag{display:inline-grid;place-items:center;min-width:54px;height:24px;padding:0 9px;border-radius:99px;background:var(--pep);color:#fff;font:600 12px/1 var(--sans);letter-spacing:.12em;margin-right:10px;vertical-align:2px}
+.chap-lede{max-width:58ch;color:var(--ink-2);font-size:15.5px}
+
+/* 数读中国 */
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:26px 0 8px}
+.fact{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px 13px}
+.fact b{display:block;font:600 24px/1.2 var(--sans);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.fact b i{font-style:normal;font-size:13px;font-weight:500;color:var(--ink-2);margin-left:3px}
+.fact span{display:block;font-size:13px;color:var(--ink-2);letter-spacing:.02em;margin-top:2px}
+.fact .fjp{font-size:12.5px;color:var(--jp-ink);display:block;margin-top:1px}
+.fact .fjp::before{display:none}
+.src-note{font-size:12.5px;color:var(--faint);letter-spacing:.02em;margin-top:6px}
+.fineline{font-size:14px;color:var(--ink-2);margin:0 0 10px}
+
+/* ============ 第一章：山河长卷 ============ */
+.pan-wrap{margin:26px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(180deg,#eef3f7 0%,#f7f4ec 55%,#f2ecdc 100%);box-shadow:var(--shadow)}
+.pan-title{display:flex;align-items:baseline;gap:12px;padding:16px 22px 0}
+.pan-title h3{font-size:19px;letter-spacing:.05em}
+.pan-title .jp{font-size:12.5px}
+.pan-title .jp::before{display:none}
+.pan-scroll{overflow-x:auto;overscroll-behavior-x:contain;cursor:grab;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.pan-scroll.grabbing{cursor:grabbing}
+.pan-stage{position:relative;width:1500px;height:440px}
+.pan-stage svg{position:absolute;left:0;top:40px;width:100%;height:400px;display:block}
+.flag{position:absolute;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;gap:0;transition:transform .18s;z-index:2}
+.flag .f-body{display:grid;place-items:center;width:40px;height:40px;border-radius:50% 50% 50% 4px;transform:rotate(45deg);background:var(--live);box-shadow:0 6px 14px rgba(200,60,20,.35),inset 0 0 0 2px rgba(255,255,255,.4);border:0}
+.flag .f-body::after{content:"";width:8px;height:8px;border-radius:50%;background:#fffdf8;transform:rotate(-45deg)}
+.flag .f-name{margin-top:9px;padding:3px 9px;border-radius:99px;background:rgba(255,253,248,.92);border:1px solid var(--line-2);font:600 12px/1.3 var(--song);letter-spacing:.04em;color:var(--ink);white-space:nowrap}
+.flag:hover,.flag.on{transform:translate(-50%,-100%) scale(1.14)}
+.flag.on .f-name{background:var(--seal);color:#fffdf8;border-color:var(--seal)}
+.pan-card{margin:0 22px 22px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;min-height:120px}
+.pan-card h4{font-size:18px;letter-spacing:.04em;margin-bottom:2px}
+.pan-card h4 small{font:600 12px/1 var(--sans);color:var(--ink-2);letter-spacing:.05em;margin-left:10px}
+.pan-card .djp{font-size:13.5px}
+.pan-card .hint-yet{color:var(--ink-2);font-size:14px;display:flex;align-items:center;gap:8px}
+.pan-card .hint-yet svg{flex:none}
+.pan-hint{display:flex;gap:8px;align-items:center;padding:0 22px 14px;font-size:14px;color:var(--ink-2);letter-spacing:.03em}
+.pan-hint svg{flex:none}
+/* 三级阶梯注释 */
+.steps-note{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.step-chip{background:var(--paper-2);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.step-chip b{display:block;font:700 14px/1.35 var(--song);letter-spacing:.04em;color:var(--pep-deep)}
+.step-chip span{font-size:14px;color:var(--ink-2);line-height:1.6;display:block;margin-top:3px}
+.step-chip .sjp{font-size:13.5px;color:var(--jp-ink);display:block;margin-top:2px}
+.step-chip .sjp::before{display:none}
+
+/* ============ 第二章：文明 ============ */
+.inv-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:26px 0 6px}
+.inv{perspective:1000px;height:250px}
+.inv-in{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,.7,.25,1)}
+.inv.flip .inv-in{transform:rotateY(180deg)}
+.inv-face{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;border:1px solid var(--line-2);background:var(--card);padding:18px 16px;display:flex;flex-direction:column}
+.inv-face.zh-face{box-shadow:0 8px 22px rgba(60,40,20,.08)}
+.inv-face.jp-face{transform:rotateY(180deg);background:var(--pep-soft);border-color:#c3d8ec;visibility:hidden;transition:visibility 0s .35s}
+.inv.flip .inv-face.jp-face{visibility:visible;transition:visibility 0s 0s}
+.inv-face h3{font-size:19px;letter-spacing:.08em}
+.inv-face .sub{font-size:12px;color:var(--ink-2);letter-spacing:.06em;margin-top:2px}
+.inv-face svg{margin:14px auto 10px;color:var(--seal)}
+.inv-face p{font-size:14px;line-height:1.65;color:var(--ink-2);margin:auto 0 0}
+.inv-face .era{font:600 12px/1.5 var(--sans);letter-spacing:.06em;color:var(--seal)}
+.inv-face .face-hint{position:absolute;top:12px;right:14px;font:600 12px/1 var(--sans);color:var(--hint);letter-spacing:.05em}
+.inv-face .face-hint svg{margin:0 4px -2px 0}
+.hanzi-box{display:grid;grid-template-columns:280px 1fr;gap:26px;margin:30px 0 0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px 28px;box-shadow:var(--shadow)}
+.hz-stage{position:relative;width:220px;height:220px;margin:0 auto;background:radial-gradient(80% 80% at 50% 42%,#fdfbf4,#f1e9d6);border:1px solid var(--line-2);border-radius:14px;overflow:hidden}
+.hz-stage .st{position:absolute;inset:0;display:grid;place-items:center;opacity:0;visibility:hidden;transition:opacity .8s ease,visibility 0s .8s}
+.hz-stage .st.show{opacity:1;visibility:visible;transition:opacity .8s ease}
+.hz-stage .st.glyph span{font:700 130px/1 var(--song)}
+.hz-lab{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px;padding:0 4px;gap:12px}
+.hz-lab b{font:700 14px/1.5 var(--song);letter-spacing:.06em;color:var(--seal);white-space:nowrap;flex:none}
+.hz-lab span{font-size:12.5px;color:var(--ink-2);text-align:right}
+.hz-ctl{display:flex;gap:10px;align-items:center;margin-top:14px}
+.hz-pick{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.hz-pick button{width:44px;height:44px;border-radius:10px;border:1.5px solid var(--line-2);background:var(--card);font:700 22px/1 var(--song);color:var(--ink)}
+.hz-pick button.on{border-color:var(--seal);color:var(--seal);background:rgba(200,52,31,.07)}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:10px;background:var(--pep);color:#fff;font:600 14px/1 var(--sans);letter-spacing:.04em;min-height:40px}
+.btn:hover{background:#1a5f9e}
+.btn .jp{color:#fff}
+.btn.ghost{background:var(--card);color:var(--pep);border:1.5px solid var(--pep)}
+.btn.ghost .jp{color:var(--jp-ink)}
+.hz-story{font-size:14.5px;color:var(--ink-2);line-height:1.8}
+.hz-story b{color:var(--ink)}
+.kana-bridge{margin-top:14px;padding:14px 16px;border-radius:10px;background:var(--paper-2);border:1px dashed var(--line-2);font-size:14px;line-height:1.75;color:var(--ink-2)}
+.kana-bridge b{color:var(--seal)}
+
+/* 节日年轮 */
+.wheel-zone{display:grid;grid-template-columns:340px 1fr;gap:30px;align-items:center;margin:30px 0 0}
+.wheel-holder{position:relative;width:340px;height:340px;margin:0 auto}
+.wheel-holder svg{width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+.wheel-holder.grabbing svg{cursor:grabbing}
+.w-seg{transition:opacity .3s}
+.w-name{font:700 15px/1.1 var(--song);fill:var(--ink);letter-spacing:1px}
+.w-name.jp2{font:500 12px/1.2 var(--sans);fill:var(--hint);letter-spacing:1px}
+.w-num{font:700 13px/1 var(--song);fill:#fffdf8}
+.w-hub{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:172px;height:172px;border-radius:50%;background:var(--card);border:1px solid var(--line-2);box-shadow:0 10px 30px rgba(60,40,20,.18);padding:12px;display:grid;place-content:center;text-align:center;gap:2px}
+.w-hub h4{font-size:18px;letter-spacing:.08em;color:var(--seal)}
+.w-hub .date{font:600 12px/1.3 var(--sans);color:var(--ink-2);letter-spacing:.02em}
+.w-hub .dzh{font:11.5px/1.5 var(--sans);color:var(--ink-2);margin-top:2px}
+.w-nav{display:flex;gap:8px;justify-content:center;margin-top:12px}
+.w-desc{font-size:14.5px;color:var(--ink);margin-top:12px}
+.w-desc .jp{margin-top:.3em}
+.w-nav button{width:42px;height:42px;border-radius:50%;border:1.5px solid var(--line-2);background:var(--card);font-size:18px;display:grid;place-items:center;color:var(--ink-2)}
+.w-nav button:hover{border-color:var(--seal);color:var(--seal)}
+
+/* ============ 第三章：课堂 ============ */
+.subj-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 14px}
+.subj-tabs button{display:flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;border:1.5px solid var(--line-2);background:var(--card);font:700 15px/1 var(--song);letter-spacing:.06em;color:var(--ink-2);min-height:42px}
+.subj-tabs button .jp2{font:500 12px/1 var(--sans);letter-spacing:.03em;color:var(--hint)}
+.subj-tabs button.on{border-color:var(--pep);color:var(--pep-deep);background:var(--pep-soft)}
+.subj-tabs button.on .jp2{color:#44628a}
+.gloss{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+.g-row{display:grid;grid-template-columns:200px 1fr;gap:0;border-top:1px solid var(--line)}
+.g-row:first-child{border-top:0}
+.g-row:nth-child(odd){background:#fbf7ee}
+.g-term{display:flex;flex-direction:column;justify-content:center;gap:1px;padding:13px 8px 13px 18px}
+.g-term .t-zh{font:700 18px/1.3 var(--song);letter-spacing:.03em}
+.g-term .t-jp{font:600 12.5px/1.5 var(--sans);color:var(--jp-ink);letter-spacing:.02em}
+.g-term .t-jp::before{display:none}
+.g-def{padding:12px 18px 12px 10px;display:flex;align-items:center;gap:10px}
+.g-def > div:first-child{flex:1}
+.g-def .d-zh{font-size:14.5px;color:var(--ink-2);line-height:1.6}
+.g-def .d-jp{font-size:13.5px;color:var(--jp-ink);line-height:1.55;display:block}
+.g-def .d-jp::before{display:none}
+.g-def .same-tag{flex:none;font:600 10.5px/1 var(--sans);letter-spacing:.06em;padding:5px 8px;border-radius:6px}
+.same-tag.kanji{background:rgba(31,111,184,.1);color:var(--pep-deep);border:1px solid rgba(31,111,184,.3)}
+.same-tag.word{background:rgba(176,138,74,.13);color:#6f521a;border:1px solid rgba(176,138,74,.35)}
+.spk{flex:none;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--line-2);background:var(--card);display:grid;place-items:center;color:var(--ink-2);transition:border-color .2s,color .2s}
+.spk:hover{border-color:var(--pep);color:var(--pep)}
+.spk.speaking{border-color:var(--live-deep);color:var(--live-deep)}
+.school{margin-top:30px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 26px}
+.school h3{font-size:19px;letter-spacing:.06em}
+.school .h3-jp{display:block;font-size:12.5px;color:var(--jp-ink);font-weight:500;letter-spacing:.06em;margin-top:2px}
+.school .h3-jp::before{display:none}
+.sch-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+.sch{background:var(--paper-2);border:1px solid var(--line);border-radius:10px;padding:13px 15px}
+.sch b{display:block;font:700 14px/1.4 var(--song);letter-spacing:.03em}
+.sch span{display:block;font-size:14px;color:var(--ink-2);line-height:1.6;margin-top:3px}
+.sch .sjp{display:block;font-size:13.5px;color:var(--jp-ink);margin-top:1px}
+.sch .sjp::before{display:none}
+.sch-note{margin-top:14px;font-size:14px;color:var(--ink-2);line-height:1.7}
+.sch-note b{color:var(--seal)}
+.num-share{margin-top:14px;padding:13px 16px;border-radius:10px;background:var(--pep-soft);font-size:14px;line-height:1.7;color:#1c4a78}
+
+/* ============ 第四章：语言桥 ============ */
+.game-wrap{margin:26px 0 0;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 26px;box-shadow:var(--shadow)}
+.game-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.game-head h3{font-size:19px;letter-spacing:.05em}
+.game-head .jp2{font:500 12.5px/1.5 var(--sans);color:var(--jp-ink);letter-spacing:.04em}
+.gm-score{font:600 13px/1 var(--sans);color:var(--ink-2);font-variant-numeric:tabular-nums}
+.gm-cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.gm-col{display:flex;flex-direction:column;gap:8px}
+.gm-col h4{font:600 12px/1 var(--sans);letter-spacing:.1em;color:var(--ink-2);margin:0 0 2px 2px}
+.tile{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;padding:11px 14px;border-radius:10px;border:1.5px solid var(--line-2);background:var(--paper-2);font:700 17px/1.3 var(--song);letter-spacing:.04em;min-height:46px;text-align:left;transition:border-color .15s,background .15s,transform .15s}
+.tile .tsub{font:500 12px/1 var(--sans);color:var(--hint);letter-spacing:.03em}
+.tile.sel{border-color:var(--live-deep);background:#fff1ea;box-shadow:0 0 0 1.5px var(--live-deep) inset}
+.tile.ok{border-color:var(--ok);background:#e9f4ee;color:var(--ok);pointer-events:none}
+.tile.ok .tsub{color:var(--ok)}
+.tile.bad{animation:shake .35s ease;border-color:var(--seal)}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.gm-mean{margin-top:16px;min-height:64px;background:var(--paper-2);border:1px dashed var(--line-2);border-radius:10px;padding:13px 16px;font-size:14.5px;line-height:1.7;color:var(--ink-2)}
+.gm-mean b{color:var(--seal);font-family:var(--song);font-size:15px;letter-spacing:.04em}
+.gm-mean .mjp{display:block;font-size:13.5px;color:var(--jp-ink)}
+.gm-mean .mjp::before{display:none}
+.gm-done{text-align:center;padding:8px 0 0}
+.gm-done b{font:700 18px/1.4 var(--song);color:var(--ok);letter-spacing:.06em}
+.easteregg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+.egg{background:var(--paper-2);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.egg .pair-big{display:flex;align-items:baseline;gap:10px;font:700 24px/1.2 var(--song);letter-spacing:.06em}
+.egg .pair-big .jp2{font:600 17px/1.2 var(--song);color:var(--jp-ink)}
+.egg p{font-size:14px;color:var(--ink-2);line-height:1.65;margin:8px 0 0}
+.egg .ejp{display:block;font-size:13.5px;color:var(--jp-ink);margin-top:3px}
+.egg .ejp::before{display:none}
+.phrases{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+.phrase{background:var(--card);border:1px solid var(--line-2);border-radius:12px;padding:15px 17px}
+.phrase .p-zh{font:700 19px/1.3 var(--song);letter-spacing:.05em}
+.phrase .p-py{font:12.5px/1.4 var(--sans);color:var(--ink-2);letter-spacing:.02em;margin-top:1px}
+.phrase .p-jp{font:600 15px/1.4 var(--song);color:var(--jp-ink);margin-top:7px}
+.phrase .p-kn{font:12px/1.4 var(--sans);color:#5e6b88;letter-spacing:.02em;margin-top:1px}
+.phrase button{margin-top:10px}
+
+/* ============ 卷尾 ============ */
+.colophon{max-width:1020px;margin:0 auto;padding:60px 20px 80px;text-align:center}
+.colophon .stamp-row{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-bottom:26px}
+.colophon p{max-width:52ch;margin:0 auto 10px;color:var(--ink-2);font-size:14.5px}
+.colophon .credit{font-size:14px;color:var(--faint);line-height:1.8;max-width:72ch;margin-top:26px}
+.colophon .credit a{color:var(--faint)}
+
+/* ============ 盖章按钮 ============ */
+.stamp-zone{display:flex;align-items:center;gap:16px;margin:34px 0 0;padding-top:22px;border-top:1px dashed var(--line-2)}
+.stamp-btn{position:relative;flex:none;width:74px;height:74px;border-radius:12px;border:2px dashed var(--line-2);display:grid;place-content:center;gap:3px;text-align:center;
+  font:600 12px/1.3 var(--sans);color:var(--hint);letter-spacing:.08em;transition:border-color .2s,color .2s;background:repeating-linear-gradient(-45deg,transparent 0 8px,rgba(200,52,31,.03) 8px 16px)}
+.stamp-btn svg{color:#8a7f68;margin:0 auto}
+.stamp-btn:hover{border-color:var(--seal);color:var(--seal)}
+.stamp-btn .sv{position:absolute;inset:0;display:grid;place-content:center;gap:2px;text-align:center;font:700 15px/1.25 var(--song);letter-spacing:.14em;color:var(--seal);background:var(--seal);border-radius:12px;color:#fffdf8;
+  box-shadow:0 8px 20px rgba(157,39,21,.35),inset 0 0 0 2px rgba(255,253,248,.5),inset 0 0 0 5px var(--seal);opacity:0;transform:scale(1.7) rotate(-14deg);pointer-events:none;transition:transform .5s cubic-bezier(.2,1.4,.4,1),opacity .4s}
+.stamp-zone .smsg{font-size:14px;color:var(--ink-2)}
+.stamp-zone .smsg .sjp{display:block;font-size:13.5px;color:var(--jp-ink);margin-top:2px}
+.stamp-zone .smsg .sjp::before{display:none}
+.stamp-btn.stamped .sv{opacity:1;transform:scale(1) rotate(-7deg)}
+.stamp-btn.stamped{border-color:transparent;background:none}
+
+/* ============ 响应式 ============ */
+@media (max-width:920px){
+  .cover-card{padding:44px 40px 38px}
+  .vjp{display:none}
+  .inv-grid{grid-template-columns:repeat(2,1fr)}
+  .wheel-zone{grid-template-columns:1fr;justify-items:center}
+  .hanzi-box{grid-template-columns:1fr}
+  .g-row{grid-template-columns:170px 1fr}
+  .facts{grid-template-columns:repeat(3,1fr)}
+  .phrases{grid-template-columns:repeat(2,1fr)}
+  .easteregg{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+  body{font-size:15px}
+  .chap{padding-top:64px}
+  #bar{gap:8px;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+  #nav a{padding:7px 11px;font-size:13px}
+  #ctrls{width:100%;margin-left:0}
+  .wheel-holder{width:340px;height:340px}
+  .seg button{padding:6px 10px}
+  .cover{padding:44px 14px 70px}
+  .cover-card{padding:34px 24px 30px}
+  .cover-seal{right:18px;bottom:-24px;width:66px;height:66px;font-size:17px}
+  .facts{grid-template-columns:repeat(2,1fr)}
+  .facts .fact:nth-child(6){grid-column:1/-1}
+  .steps-note{grid-template-columns:1fr}
+  .inv-grid{grid-template-columns:1fr}
+  .inv{height:230px}
+  .pan-card{margin:0 12px 12px;padding:15px 16px}
+  .g-row{grid-template-columns:1fr;gap:0}
+  .g-term{flex-direction:row;align-items:baseline;gap:12px;padding:12px 18px 4px}
+  .g-term .t-zh{white-space:nowrap}
+  .g-term .t-jp{margin-left:auto}
+  .g-def{padding:2px 18px 12px}
+  .gm-cols{grid-template-columns:1fr}
+  .sch-grid{grid-template-columns:1fr}
+  .easteregg{grid-template-columns:1fr}
+  .phrases{grid-template-columns:1fr}
+  .w-hub{width:150px;height:150px}
+  .hz-stage{width:200px;height:200px}
+  .hz-stage .st.glyph span{font-size:112px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文 / 本文へ</a>
+
+<header id="bar">
+  <div class="brand"><span class="seal-mini">中</span><b>你好，中国</b><span class="jp-name jp inline">こんにちは、中国</span></div>
+  <nav id="nav" aria-label="章节 / しょうせつ">
+    <a href="#shanhe">一 · 山河</a>
+    <a href="#wenming">二 · 文明</a>
+    <a href="#ketang">三 · 课堂</a>
+    <a href="#yuyan">四 · 语言桥</a>
+  </nav>
+  <div id="ctrls">
+    <div class="seg" role="group" aria-label="语言显示方式 / 表示言語">
+      <button data-mode="zh" aria-pressed="false">中文</button>
+      <button data-mode="bi" aria-pressed="true">对照</button>
+      <button data-mode="jp" aria-pressed="false">日本語</button>
+    </div>
+    <button class="tgl" data-tgl="py" aria-pressed="true" title="拼音：帮助读汉字"><i></i>拼音</button>
+    <button class="tgl" data-tgl="kana" aria-pressed="true" title="ふりがな：漢字の読み方"><i></i>ふりがな</button>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ================= 封面 ================= -->
+  <section class="cover" id="top">
+    <div class="cover-in">
+      <div class="cover-card">
+        <p class="eyebrow">中日双语 · 祖国学习手册</p>
+        <h1>你好，中国<span class="h1-jp">こんにちは、中国！</span></h1>
+        <p class="cover-lede">这一册写给住在日本的中国孩子<span class="jp">この学習帳は、日本に暮らす中国の子どものために作りました。</span></p>
+        <p class="cover-lede">书页上有四章：山河、文明、课堂、语言桥。<b class="zh">用中文和日文对照着读，把祖国讲给自己听。</b><span class="jp">「山河」「文明」「教室」「言葉の橋」の四章です。中国語と日本語を並べて、ふるさとのことをもう一度知りましょう。</span></p>
+        <div class="how">
+          <h2>这册怎么用<span class="jp inline">・この学習帳の使い方</span></h2>
+          <ol>
+            <li>顶栏可以切换 <b>中文 / 对照 / 日本語</b>，也能开关拼音和假名注音。<span class="jp">上のバーで「中国語のみ・両方・日本語のみ」を切り替えられます。ピンインとふりがなの表示もON/OFFできます。</span></li>
+            <li><b style="color:var(--live-text)">橙色发光的地方</b>都能点、能拖：小旗、卡片、年轮、游戏。<span class="jp">オレンジ色の場所はタップやドラッグができます。</span></li>
+            <li>一章读完，按一下右下的方框，<b>盖一枚印章</b>。<span class="jp">章を読みおえたら、押印ボタンを押しましょう。</span></li>
+          </ol>
+        </div>
+        <div class="jump">
+          <a href="#shanhe"><i>第一章</i><b>山河</b><span>从世界屋脊到大海</span></a>
+          <a href="#wenming"><i>第二章</i><b>文明</b><span>四大发明与汉字</span></a>
+          <a href="#ketang"><i>第三章</i><b>课堂</b><span>课本知识中日对照</span></a>
+          <a href="#yuyan"><i>第四章</i><b>语言桥</b><span>同形词的小陷阱</span></a>
+        </div>
+        <div class="cover-seal"><span>你好<br/>中国</span></div>
+      </div>
+      <span class="vjp" aria-hidden="true">祖国とは、ふるさとの中国のこと</span>
+    </div>
+    <div class="scroll-cue" aria-hidden="true"><span>往下翻开</span><svg width="18" height="22" viewBox="0 0 18 22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 2v14m0 0l-6-6m6 6l6-6"/></svg></div>
+  </section>
+
+  <!-- ================= 第一章 山河 ================= -->
+  <section class="chap" id="shanhe">
+    <div class="chap-head">
+      <div class="chap-seal" aria-hidden="true">一</div>
+      <div>
+        <p class="eyebrow">第一章 · 认识脚下的土地</p>
+        <h2>山河<span class="h2-jp">さんが － 世界の屋根から海へ</span></h2>
+      </div>
+    </div>
+    <p class="ask"><span class="ask-tag">想一想</span>从上海往西走，一直走到世界最高峰，地面会升高多少米？<span class="jp">上海から西へ歩きつづけると、地面はどのくらい高くなるでしょう？</span></p>
+    <p class="chap-lede">中国的地势像三级台阶，从西边的青藏高原一路降到东边的大海。<span class="jp">中国の地形は三级の階段のように、西のチベット高原から東の海へと低くなっています。</span>点一点长卷上的橙色小旗，看看每一站。</p>
+
+    <div class="pan-wrap">
+      <div class="pan-title">
+        <h3>中国地势长卷</h3>
+        <span class="jp inline">中国の地形を西から東へ（イメージ図）</span>
+      </div>
+      <div class="pan-scroll" id="panScroll" tabindex="0" aria-label="中国地势长卷，左右拖动查看。可点小旗看说明。">
+        <div class="pan-stage">
+          <svg viewBox="0 0 1500 400" preserveAspectRatio="xMidYMid slice" role="img" aria-label="从青藏高原到东海的地势示意：珠穆朗玛峰、长城、黄河、长江、桂林、上海">
+            <defs>
+              <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#e9f0f6"/><stop offset="1" stop-color="#f7f4ec"/>
+              </linearGradient>
+              <linearGradient id="plateau" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#9fb0c2"/><stop offset="1" stop-color="#b8c4d4"/>
+              </linearGradient>
+              <linearGradient id="hills" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#c6b98f"/><stop offset="1" stop-color="#d8cda9"/>
+              </linearGradient>
+              <linearGradient id="plain" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#e7dfc8"/><stop offset="1" stop-color="#efe9d6"/>
+              </linearGradient>
+              <radialGradient id="sun"><stop offset="0" stop-color="#ff6a3d" stop-opacity=".8"/><stop offset="1" stop-color="#ff6a3d" stop-opacity="0"/></radialGradient>
+            </defs>
+            <rect width="1500" height="400" fill="url(#sky)"/>
+            <circle cx="1368" cy="74" r="46" fill="url(#sun)"/>
+            <circle cx="1368" cy="74" r="17" fill="#ff6a3d" opacity=".55"/>
+            <!-- 远山 -->
+            <path d="M340,128 L420,88 L500,120 L580,84 L660,118 L760,92 L860,124 L980,104 L1120,126 L1280,108 L1500,120 L1500,188 L340,188 Z" fill="#cbd5df" opacity=".5"/>
+            <!-- 高度参考线 -->
+            <g stroke="#8fa0b3" stroke-dasharray="3 7" opacity=".5">
+              <line x1="0" y1="50" x2="1500" y2="50"/>
+              <line x1="0" y1="100" x2="1500" y2="100"/>
+              <line x1="0" y1="160" x2="1500" y2="160"/>
+              <line x1="0" y1="235" x2="1500" y2="235"/>
+              <line x1="0" y1="292" x2="1500" y2="292"/>
+            </g>
+            <g font-size="12" fill="#4d5a6e" font-family="sans-serif">
+              <text x="6" y="46">8848.86 m</text>
+              <text x="6" y="96">≈4000 m</text>
+              <text x="6" y="156">1000–2000 m</text>
+              <text x="6" y="231">≤ 500 m</text>
+              <text x="6" y="288">0 m 海平面・海面</text>
+            </g>
+            <!-- 青藏高原 -->
+            <path d="M0,96 L45,88 L95,99 L150,90 L200,50 L232,96 L300,103 L330,100 C342,100 344,148 362,160 L330,168 L240,150 L120,140 L0,146 Z" fill="url(#plateau)"/>
+            <path d="M0,146 L120,140 L240,150 L332,166 L300,176 L150,170 L0,176 Z" fill="#a5b3c4" opacity=".7"/>
+            <!-- 黄土高原 -->
+            <path d="M362,160 L430,148 L490,164 L550,150 L620,166 L690,156 L740,166 C760,200 790,226 830,232 L830,260 L560,252 L400,240 L350,220 Z" fill="url(#hills)"/>
+            <!-- 华北・长江中下游平原 -->
+            <path d="M830,232 C900,238 980,240 1050,240 L1120,241 L1200,241 L1340,243 L1420,245 L1500,246 L1500,400 L830,400 Z" fill="url(#plain)"/>
+            <!-- 桂林喀斯特 -->
+            <g fill="#8ca39b" opacity=".9">
+              <path d="M1140,241 Q1158,148 1178,241 Z"/>
+              <path d="M1180,241 Q1204,120 1230,241 Z"/>
+              <path d="M1224,241 Q1240,158 1258,241 Z"/>
+              <path d="M1258,241 Q1282,132 1306,241 Z"/>
+              <path d="M1300,241 Q1314,168 1330,241 Z"/>
+            </g>
+            <!-- 黄河 -->
+            <path d="M348,152 C430,140 500,172 570,184 C650,198 720,214 800,226 C920,244 1120,250 1290,266 C1380,275 1430,284 1458,291" fill="none" stroke="#e3c065" stroke-width="7" stroke-linecap="round" opacity=".95"/>
+            <!-- 长江 -->
+            <path d="M636,210 C760,228 880,240 1010,248 C1140,256 1300,272 1462,294" fill="none" stroke="#7fa8c9" stroke-width="8" stroke-linecap="round"/>
+            <!-- 长城 -->
+            <g stroke="#b25a3c" stroke-width="3" fill="none" stroke-linecap="round">
+              <path d="M472,162 L508,148 L546,158 L584,142 L622,154 L660,140 L700,152 L744,144 L796,152"/>
+            </g>
+            <g fill="#b25a3c">
+              <rect x="504" y="132" width="9" height="18" rx="1.5"/>
+              <rect x="656" y="124" width="9" height="18" rx="1.5"/>
+              <rect x="740" y="128" width="9" height="18" rx="1.5"/>
+            </g>
+            <!-- 上海 -->
+            <g fill="#6d7f95">
+              <rect x="1388" y="224" width="10" height="22"/>
+              <rect x="1402" y="206" width="12" height="40"/>
+              <rect x="1418" y="228" width="9" height="18"/>
+              <rect x="1431" y="212" width="12" height="34"/>
+              <line x1="1408" y1="206" x2="1408" y2="192" stroke="#6d7f95" stroke-width="3"/>
+              <circle cx="1408" cy="189" r="4"/>
+            </g>
+            <!-- 东海 -->
+            <path d="M1444,292 Q1466,287 1488,292 T1500,292 L1500,400 L1444,400 Z" fill="#9fc0d4" opacity=".65"/>
+            <g stroke="#7fa8c9" stroke-width="2" fill="none" opacity=".8">
+              <path d="M1448,306 q8,-4 16,0 t16,0"/>
+              <path d="M1460,320 q8,-4 16,0 t16,0"/>
+              <path d="M1452,336 q8,-4 16,0 t16,0"/>
+            </g>
+            <!-- 地名 -->
+            <g font-size="12.5" fill="#4d5a6e" font-family="sans-serif" letter-spacing="2">
+              <text class="zh" x="96" y="126">青藏高原</text>
+              <text class="jp" x="96" y="126">チベット高原</text>
+              <text class="zh" x="500" y="196">黄土高原</text>
+              <text class="jp" x="490" y="196">黄土高原（おどこうげん）</text>
+              <text class="zh" x="900" y="262">华北平原</text>
+              <text class="jp" x="890" y="262">華北平原</text>
+              <text class="zh" x="1180" y="212">桂林山水</text>
+              <text class="jp" x="1168" y="212">桂林の山水</text>
+              <text x="1452" y="318" fill="#4d6b84" font-size="12">东海</text>
+              <text class="zh" x="24" y="20">← 西</text>
+              <text class="jp" x="24" y="20">← 西</text>
+              <text class="zh" x="1436" y="20">东 →</text>
+              <text class="jp" x="1436" y="20">東 →</text>
+            </g>
+          </svg>
+          <!-- 小旗（JS 填充位置，点击开卡片） -->
+          <div id="flagLayer" style="position:absolute;inset:0"></div>
+        </div>
+      </div>
+      <div class="pan-hint">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M5 3H2v3M11 13h3v-3M2 6a7 7 0 0 1 12-2M14 10a7 7 0 0 1-12 2"/></svg>
+        <span class="zh">按住长卷左右拖动；点橙色小旗看每一站的介绍。</span>
+        <span class="jp inline">長巻を左右にドラッグ。オレンジの旗をタップすると説明が出ます。</span>
+      </div>
+      <div class="pan-card" id="panCard" aria-live="polite"></div>
+    </div>
+
+    <div class="steps-note">
+      <div class="step-chip"><b>第一级 · 高原山地</b><span>青藏高原平均海拔4000米以上，被称为"世界屋脊"。<span class="sjp">チベット高原は平均標高4000m以上、「世界の屋根」と呼ばれます。</span></span></div>
+      <div class="step-chip"><b>第二级 · 高原和盆地</b><span>黄土高原、内蒙古高原、塔里木盆地、四川盆地都在这一级。<span class="sjp">黄土高原、内蒙古高原、タリム盆地、四川盆地など。</span></span></div>
+      <div class="step-chip"><b>第三级 · 平原丘陵</b><span>东北平原、华北平原、长江中下游平原，人口和城市大多在这里。<span class="sjp">東北平原、華北平原、長江中下流平原。人口と都市の多くはここに。</span></span></div>
+    </div>
+
+    <div class="facts">
+      <div class="fact"><b>960<i>万km²</i></b><span>陆地面积（约）</span><span class="fjp">陸地面積</span></div>
+      <div class="fact"><b>34<i>个</i></b><span>省级行政区</span><span class="fjp">省級行政区</span></div>
+      <div class="fact"><b>14.08<i>亿</i></b><span>人口（2024年末，国家统计局）</span><span class="fjp">人口（2024年末）</span></div>
+      <div class="fact"><b>8848.86<i>m</i></b><span>珠穆朗玛峰（2020年测）</span><span class="fjp">チョモランマ</span></div>
+      <div class="fact"><b>6300<i>km</i></b><span>长江，中国第一长河</span><span class="fjp">長江・中国最長の川</span></div>
+      <div class="fact"><b>4.8<i>万km</i></b><span>高铁营业里程（2024年末）</span><span class="fjp">高速鉄道の営業キロ</span></div>
+    </div>
+    <p class="src-note">数据出处：国家统计局2024年统计公报；国家铁路局2024年铁道统计公报；2020年珠峰高程测量。</p>
+
+    <div class="stamp-zone">
+      <button class="stamp-btn" data-stamp="shanhe" aria-pressed="false">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="2.5" width="15" height="15" rx="3"/><path d="M7 10h6M10 7v6"/></svg>
+        <span class="sv">山河<br/>读完</span>
+      </button>
+      <p class="smsg">读完第一章，盖一枚"山河"章。<span class="sjp">第一章を読んだら、押印。</span></p>
+    </div>
+  </section>
+
+  <!-- ================= 第二章 文明 ================= -->
+  <section class="chap" id="wenming">
+    <div class="chap-head">
+      <div class="chap-seal" aria-hidden="true">二</div>
+      <div>
+        <p class="eyebrow">第二章 · 古人的大发明，你天天在用</p>
+        <h2>文明<span class="h2-jp">ぶんめい － 四大発明と漢字</span></h2>
+      </div>
+    </div>
+    <p class="ask"><span class="ask-tag">想一想</span>如果没有纸，一本书要抄在哪里？<span class="jp">紙がなかったら、本はどこに書いていたでしょう？</span></p>
+    <p class="chap-lede">造纸术、印刷术、指南针、火药——这四样发明改变过全世界。<span class="jp">製紙法、印刷術、羅針盤、火薬。この四大発明は世界を変えました。</span>点一下卡片，翻到日文面看看名字。</p>
+
+    <div class="inv-grid" id="invGrid">
+      <div class="inv">
+        <div class="inv-in">
+          <div class="inv-face zh-face">
+            <h3>造纸术</h3><p class="sub">古代四大发明之一</p>
+            <svg width="52" height="52" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8h16l8 8v24H16z"/><path d="M32 8v8h8"/><path d="M21 24h12M21 30h12"/></svg>
+            <p>东汉蔡伦改进造纸术（公元105年），书变轻了、变便宜了，知识才能传到今天。<span class="era">东汉 · 公元105年</span></p>
+            <span class="face-hint"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 6a4 4 0 0 1 7-2.5M10 6a4 4 0 0 1-7 2.5"/><path d="M9 1v2.5H6.5M3 11V8.5h2.5"/></svg>翻一翻</span>
+          </div>
+          <div class="inv-face jp-face">
+            <h3>紙（かみ）</h3><p class="sub">世界四大発明の一つ</p>
+            <svg width="52" height="52" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8h16l8 8v24H16z"/><path d="M32 8v8h8"/><path d="M21 24h12M21 30h12"/></svg>
+            <p>105年、後漢の蔡倫（さいりん）が製紙法を改良。本が軽く安くなり、知識が遠くまで伝わるようになりました。<span class="era">後漢・105年</span></p>
+            <span class="face-hint"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 6a4 4 0 0 1 7-2.5M10 6a4 4 0 0 1-7 2.5"/><path d="M9 1v2.5H6.5M3 11V8.5h2.5"/></svg>裏へ</span>
+          </div>
+        </div>
+      </div>
+      <div class="inv">
+        <div class="inv-in">
+          <div class="inv-face zh-face">
+            <h3>印刷术</h3><p class="sub">一本书可以印很多本</p>
+            <svg width="52" height="52" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="8" y="8" width="14" height="14" rx="2"/><rect x="26" y="8" width="14" height="14" rx="2"/><rect x="8" y="26" width="14" height="14" rx="2"/><rect x="26" y="26" width="14" height="14" rx="2"/><rect x="12" y="12" width="6" height="6" fill="currentColor" stroke="none"/><rect x="30" y="30" width="6" height="6" fill="currentColor" stroke="none"/></svg>
+            <p>北宋毕昇发明活字印刷：一个字一个"印章"，排好版印完还能拆开重用。<span class="era">北宋 · 约1048年</span></p>
+            <span class="face-hint"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 6a4 4 0 0 1 7-2.5M10 6a4 4 0 0 1-7 2.5"/><path d="M9 1v2.5H6.5M3 11V8.5h2.5"/></svg>翻一翻</span>
+          </div>
+          <div class="inv-face jp-face">
+            <h3>印刷（いんさつ）</h3><p class="sub">本をたくさん作れる</p>
+            <svg width="52" height="52" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"><rect x="8" y="8" width="14" height="14" rx="2"/><rect x="26" y="8" width="14" height="14" rx="2"/><rect x="8" y="26" width="14" height="14" rx="2"/><rect x="26" y="26" width="14" height="14" rx="2"/><rect x="12" y="12" width="6" height="6" fill="currentColor" stroke="none"/><rect x="30" y="30" width="6" height="6" fill="currentColor" stroke="none"/></svg>
+            <p>北宋の畢昇（ひつしょう）が膠泥活字を発明。一文字ずつの「印章」を並べて版を作り、印刷のあと組み直せました。<span class="era">北宋・1048年ごろ</span></p>
+            <span class="face-hint"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 6a4 4 0 0 1 7-2.5M10 6a4 4 0 0 1-7 2.5"/><path d="M9 1v2.5H6.5M3 11V8.5h2.5"/></svg>裏へ</span>
+          </div>
+        </div>
+      </div>
+      <div class="inv">
+        <div class="inv-in">
+          <div class="inv-face zh-face">
+            <h3>指南针</h3><p class="sub">航海靠它认方向</p>
+            <svg width="52" height="52" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="17"/><path d="M24 12l4 12-12 4z" fill="currentColor" stroke="none"/><path d="M24 36l-4-12 12-4z"/><path d="M24 4v3M24 41v3M4 24h3M41 24h3"/></svg>
+            <p>战国的"司南"是它的祖先。宋代把它装上船，中国船队远航到非洲。<span class="era">战国司南 · 宋代用于航海</span></p>
+            <span class="face-hint"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 6a4 4 0 0 1 7-2.5M10 6a4 4 0 0 1-7 2.5"/><path d="M9 1v2.5H6.5M3 11V8.5h2.5"/></svg>翻一翻</span>
+          </div>
+          <div class="inv-face jp-face">
+            <h3>羅針盤（らしんばん）</h3><p class="sub">海で方角を知る道具</p>
+            <svg width="52" height="52" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="24" r="17"/><path d="M24 12l4 12-12 4z" fill="currentColor" stroke="none"/><path d="M24 36l-4-12 12-4z"/><path d="M24 4v3M24 41v3M4 24h3M41 24h3"/></svg>
+            <p>戦国時代の「司南（しなん）」が原型です。宋の時代に船に積まれ、中国の船団はアフリカまで航海しました。<span class="era">司南は戦国・航海には宋</span></p>
+            <span class="face-hint"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 6a4 4 0 0 1 7-2.5M10 6a4 4 0 0 1-7 2.5"/><path d="M9 1v2.5H6.5M3 11V8.5h2.5"/></svg>裏へ</span>
+          </div>
+        </div>
+      </div>
+      <div class="inv">
+        <div class="inv-in">
+          <div class="inv-face zh-face">
+            <h3>火药</h3><p class="sub">节日的烟花也是它</p>
+            <svg width="52" height="52" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="17" y="16" width="14" height="26" rx="3"/><path d="M24 16c0-6 8-4 8-10"/><path d="M36 4l2-2M40 9l3-1M34 9l-1-3"/></svg>
+            <p>唐代炼丹家在找"长生药"时发现了火药，后来用在烟花上，也用在军事上。<span class="era">唐代发现</span></p>
+            <span class="face-hint"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 6a4 4 0 0 1 7-2.5M10 6a4 4 0 0 1-7 2.5"/><path d="M9 1v2.5H6.5M3 11V8.5h2.5"/></svg>翻一翻</span>
+          </div>
+          <div class="inv-face jp-face">
+            <h3>火薬（かやく）</h3><p class="sub">お祭りの花火もこれ</p>
+            <svg width="52" height="52" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="17" y="16" width="14" height="26" rx="3"/><path d="M24 16c0-6 8-4 8-10"/><path d="M36 4l2-2M40 9l3-1M34 9l-1-3"/></svg>
+            <p>唐の時代、不老不死の薬を探す中で発見されました。のちに花火として楽しまれ、軍事にも使われます。<span class="era">唐代に発見</span></p>
+            <span class="face-hint"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 6a4 4 0 0 1 7-2.5M10 6a4 4 0 0 1-7 2.5"/><path d="M9 1v2.5H6.5M3 11V8.5h2.5"/></svg>裏へ</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hanzi-box">
+      <div>
+        <h3 style="font-size:19px;letter-spacing:.05em">汉字之旅<span class="h2-jp" style="font-size:12.5px;letter-spacing:.08em;margin-top:2px">漢字の旅 － 字形はどう変わった？</span></h3>
+        <div class="hz-pick" id="hzPick" style="margin-top:14px"></div>
+        <div class="hz-stage" id="hzStage"></div>
+        <div class="hz-lab"><b id="hzStageName">甲骨文</b><span id="hzStageNote">约3300年前，商朝人刻在龟甲上 / 甲骨文字・商の時代</span></div>
+        <div class="hz-ctl">
+          <button class="btn" id="hzPlay"><svg width="14" height="14" viewBox="0 0 14 14" fill="currentColor"><path d="M3 2l9 5-9 5z"/></svg><span class="zh">放一遍演变</span><span class="jp inline">変化を見る</span></button>
+        </div>
+      </div>
+      <div>
+        <div class="hz-story">
+          <p>大约三千三百年前，商朝人在龟甲和兽骨上刻字，这就是<b>甲骨文</b>。后来字刻在青铜器上，写在小篆、隶书里，慢慢变成今天的样子。<span class="jp">今から約3300年前、商（殷）の時代に亀の甲や獣の骨に刻まれた文字が「甲骨文字」です。金文、篆書、隷書をへて、今日の形になりました。</span></p>
+          <p><b>你写的汉字，和日本同学写的汉字，是同一套字。</b>大约1500年前汉字传到日本；日本人又用汉字的草书创造了平假名，取汉字的偏旁创造了片假名。<span class="jp">あなたが書く漢字と、日本の友だちが書く漢字は、同じ文字です。約1500年前に日本へ伝わり、日本では草書から「平仮名」、漢字の一部から「片仮名」が生まれました。</span></p>
+        </div>
+        <div class="kana-bridge"><b>同一个字，两种读法：</b>山，中文读 <b>shān</b>，日文读 <b>さん／やま</b>。看见汉字先想想——它在中文里怎么念？<span class="jp">同じ字でも読み方がちがう：山は中国語で shān、日本語で さん／やま。漢字を見たら、中国語の読み方を考えてみましょう。</span></div>
+      </div>
+    </div>
+
+    <div class="wheel-zone">
+      <div class="wheel-holder">
+        <svg id="wheelSvg" viewBox="0 0 340 340" role="group" aria-label="节日年轮：拖动选择节日，或用旁边的按钮切换"></svg>
+        <div class="w-hub" aria-live="polite">
+          <h4 id="whName">春节</h4>
+          <p class="date" id="whDate">农历正月初一</p>
+        </div>
+      </div>
+      <div>
+        <h3 style="font-size:19px;letter-spacing:.05em">节日年轮<span class="h2-jp" style="display:block;font-size:12.5px;letter-spacing:.08em;margin-top:2px;color:var(--jp-ink)">一年转一圈 － 伝統行事の年輪</span></h3>
+        <p style="margin-top:12px;color:var(--ink-2);font-size:14.5px">中国的传统节日按农历转圈，一年转回来一次。<span class="jp">中国の伝統行事は旧暦（農暦）で一年を一周します。</span>拖一拖年轮，看看每个节日吃什么、做什么——有好几个，日本也有亲戚。</p>
+        <p class="w-desc" id="whDesc" aria-live="polite"></p>
+        <div class="w-nav">
+          <button id="wPrev" aria-label="上一个节日">‹</button>
+          <button id="wNext" aria-label="下一个节日">›</button>
+        </div>
+        <div class="kana-bridge" style="margin-top:18px">端午、七夕、中秋——这三个节日传到日本，变成了<b>こどもの日（5月5日）</b>、<b>たなばた（7月7日）</b>、<b>月見（十五夜）</b>。<span class="jp">端午・七夕・中秋は日本に渡って、こどもの日・たなばた・月見になりました。もとをたどると同じ祭りです。</span></div>
+      </div>
+    </div>
+
+    <div class="stamp-zone">
+      <button class="stamp-btn" data-stamp="wenming" aria-pressed="false">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="2.5" width="15" height="15" rx="3"/><path d="M7 10h6M10 7v6"/></svg>
+        <span class="sv">文明<br/>读完</span>
+      </button>
+      <p class="smsg">读完第二章，盖一枚"文明"章。<span class="sjp">第二章を読んだら、押印。</span></p>
+    </div>
+  </section>
+  <!-- ================= 第三章 课堂 ================= -->
+  <section class="chap" id="ketang">
+    <div class="chap-head">
+      <div class="chap-seal" aria-hidden="true">三</div>
+      <div>
+        <p class="eyebrow">第三章 · 同一个知识，两种课本</p>
+        <h2>课堂<span class="h2-jp">じゅぎょう － 中国の教科書と日本の教科書</span></h2>
+      </div>
+    </div>
+    <p class="ask"><span class="ask-tag">想一想</span>中文课本说"磁体"，日本课本管它叫什么？<span class="jp">中国の教科書の「磁体」、日本の教科書ではなんていう？</span></p>
+    <p class="chap-lede">这一章把人教版课本里的核心词和日本课本的叫法并排放。大部分词两边写法一样，有几个词完全不同——把它们挑出来记住，两边课堂都不怕。<span class="jp">人教版教科書の大切な言葉を、日本の教科書の言い方と並べて比べます。同じ字のものも、ちがうことばのものも。</span></p>
+
+    <div class="subj-tabs" id="subjTabs" role="tablist" aria-label="科目">
+      <button role="tab" data-subj="wl" class="on" aria-selected="true">物理<span class="jp2">物理（ぶつり）</span></button>
+      <button role="tab" data-subj="hx" aria-selected="false">化学<span class="jp2">化学（かがく）</span></button>
+      <button role="tab" data-subj="sx" aria-selected="false">数学<span class="jp2">数学（すうがく）</span></button>
+      <button role="tab" data-subj="dl" aria-selected="false">地理<span class="jp2">地理（ちり）</span></button>
+    </div>
+    <p class="fineline">顺带发现了吗：这四个科目的名字，中日汉字写法一模一样，读法不同。<span class="jp">この四つの教科の名前は、中国語も日本語も同じ漢字。読み方がちがうだけです。</span></p>
+    <div class="gloss" id="gloss"></div>
+
+    <div class="school">
+      <h3>学校对照表<span class="h3-jp">がっこうの対応 － 中国と日本、科目の呼び方</span></h3>
+      <div class="sch-grid">
+        <div class="sch"><b>语文 ↔ 国語</b><span>语文是中国课，国語是日本课，内容像"亲戚"。<span class="sjp">中国の「语文」＝日本の「国語」。</span></span></div>
+        <div class="sch"><b>数学 ↔ 算数 · 数学</b><span>日本小学叫算数，中学起叫数学；中国一直叫数学。<span class="sjp">日本は小学校で算数、中学校から数学。</span></span></div>
+        <div class="sch"><b>物理·化学·生物 ↔ 理科</b><span>日本中学把物理、化学、生物合在一起叫理科，上高中才分开。<span class="sjp">日本の中学校では物理・化学・生物をまとめて「理科」。</span></span></div>
+        <div class="sch"><b>历史·地理 ↔ 社会</b><span>日本中学的地理、历史是"社会"科目的一部分。<span class="sjp">日本では地理・歴史は「社会」の一分野。</span></span></div>
+        <div class="sch"><b>英语 ↔ 英語</b><span>两边都从小学高年级或初中开始学。<span class="sjp">英語はどちらも中学校で本格的に。</span></span></div>
+        <div class="sch"><b>体育 ↔ 保健体育</b><span>日本叫保健体育，"保健"是其中一门课。<span class="sjp">日本は「保健体育」。</span></span></div>
+      </div>
+      <p class="sch-note">年级对照：学制两边都是<b>小学6年 + 中学3年 + 高中3年</b>。中国的"初三"＝日本的"中3"；<b>中考</b>≈高校受験，<b>高考</b>≈大学受験。<span class="jp">学年のくくり方はほぼ同じ。中国の「中考」は日本の高校受験、「高考」は大学受験にあたります。</span></p>
+      <p class="num-share">数和公式全世界通用：阿拉伯数字、+ − × ÷、x、y，中文课本和日本课本写法一模一样。公式也一样——勾股定理 a² + b² = c²，在日本叫三平方の定理，写的还是同一个式子。<span class="jp">数字と式は世界共通。三平方の定理も a² + b² = c² と、どちらの教科書でも同じように書きます。</span></p>
+    </div>
+
+    <div class="stamp-zone">
+      <button class="stamp-btn" data-stamp="ketang" aria-pressed="false">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="2.5" width="15" height="15" rx="3"/><path d="M7 10h6M10 7v6"/></svg>
+        <span class="sv">课堂<br/>读完</span>
+      </button>
+      <p class="smsg">读完第三章，盖一枚"课堂"章。<span class="sjp">第三章を読んだら、押印。</span></p>
+    </div>
+  </section>
+
+  <!-- ================= 第四章 语言桥 ================= -->
+  <section class="chap" id="yuyan">
+    <div class="chap-head">
+      <div class="chap-seal" aria-hidden="true">四</div>
+      <div>
+        <p class="eyebrow">第四章 · 长得一样的词，意思未必一样</p>
+        <h2>语言桥<span class="h2-jp">ことばのはし － 同形語にご注意</span></h2>
+      </div>
+    </div>
+    <p class="ask"><span class="ask-tag">想一想</span>在日本，同学递给你一张"手紙"，你敢用吗？<span class="jp">日本で友だちに「手紙」を渡されたら、使えますか？</span></p>
+    <p class="chap-lede">中日两种语言共用一套汉字，大多数同形词意思也相同，但有几个"长相一样、意思两样"的词——它们最容易闹笑话。来配对试试，看你能躲开几个坑。<span class="jp">中国語と日本語は同じ漢字を使いますが、形が同じでも意味がちがう言葉があります。ゲームでペアを当ててみましょう。</span></p>
+
+    <div class="game-wrap">
+      <div class="game-head">
+        <div>
+          <h3>配对小游戏</h3>
+          <span class="jp2">左の中国語ことばと、右の日本語ことば、同じ漢字のペアを合わせよう</span>
+        </div>
+        <div style="display:flex;gap:10px;align-items:center">
+          <span class="gm-score" id="gmScore">配对 0 / 6</span>
+          <button class="btn ghost" id="gmReset" style="padding:8px 14px;min-height:34px">重玩<span class="jp inline">・もう一度</span></button>
+        </div>
+      </div>
+      <div class="gm-cols">
+        <div class="gm-col"><h4>中文</h4><div id="gmLeft"></div></div>
+        <div class="gm-col"><h4>日本語</h4><div id="gmRight"></div></div>
+      </div>
+      <div class="gm-mean" id="gmMean" aria-live="polite">点左边一个中文词，再点右边对应的日文词。<span class="mjp">左の中国語をひとつ選び、右の日本語を合わせよう。</span></div>
+    </div>
+
+    <div class="easteregg">
+      <div class="egg">
+        <div class="pair-big"><span>走</span><span class="jp2">走る（はしる）</span></div>
+        <p>今天中文的"走"是步行，日文"走る"却是跑。其实三千年前中文的"走"就是跑——成语"奔走相告"里还在跑。<span class="ejp">いまの中国語の「走」あるく。日本語の「走る」ははしる。昔の中国語では「走」＝走る、日本語は古い意味を残しています。</span></p>
+      </div>
+      <div class="egg">
+        <div class="pair-big"><span>大丈夫</span><span class="jp2">だいじょうぶ</span></div>
+        <p>中文的"大丈夫"是有志气的男子汉；日文"大丈夫（だいじょうぶ）"是"没关系"。同一句古汉语，两边走向了不同的意思。<span class="ejp">中国語の「大丈夫」＝りっぱな男。日本語の「だいじょうぶ」＝大丈夫（問題ない）。</span></p>
+      </div>
+      <div class="egg">
+        <div class="pair-big"><span>床</span><span class="jp2">床（ゆか）</span></div>
+        <p>中文的"床"是睡觉的家具；日文"床（ゆか）"是房间的地板。所以"床屋"不是卖床的，是理发店。<span class="ejp">中国語の「床」＝ベッド。日本語の「床」＝ゆか（床）。「床屋」は理髪店のこと。</span></p>
+      </div>
+    </div>
+
+    <h3 style="font-size:19px;letter-spacing:.05em;margin-top:36px">开口说<span class="h2-jp" style="display:block;font-size:12.5px;letter-spacing:.08em;margin-top:2px">点小喇叭，听一听发音 － はなしてみよう</span></h3>
+    <div class="phrases" id="phrases"></div>
+
+    <div class="stamp-zone">
+      <button class="stamp-btn" data-stamp="yuyan" aria-pressed="false">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="2.5" width="15" height="15" rx="3"/><path d="M7 10h6M10 7v6"/></svg>
+        <span class="sv">语言桥<br/>读完</span>
+      </button>
+      <p class="smsg">读完第四章，盖一枚"语言桥"章。<span class="sjp">第四章を読んだら、押印。</span></p>
+    </div>
+  </section>
+</main>
+
+<footer class="colophon" id="end">
+  <p class="eyebrow" style="justify-content:center">卷尾</p>
+  <h2 style="font-size:26px;letter-spacing:.08em">把祖国讲给自己听<span class="h2-jp" style="display:block;font-size:13px;font-weight:600;letter-spacing:.14em;color:var(--jp-ink);margin-top:6px">ふるさとのことを、自分の言葉で</span></h2>
+  <p style="margin-top:18px">四章都盖章了吗？下一次中文课、或者回家吃年夜饭的时候，试着把今天学到的讲给家里人听。<span class="jp">四章、ぜんぶ押印できたかな？次の機会に、きょう知ったことを家族に話してみましょう。</span></p>
+  <p>想亲手做真正的实验——打点计时器、中和滴定、会动的地球——去书桌上的<b>活页课本</b>。这一册的课本知识，和它同根同源。<span class="jp">本物の実験を自分の手でやってみたいときは、「活頁课本（ライフブック）」へ。この学習帳の教科書知識と、もとは同じです。</span></p>
+  <p style="margin-top:14px"><a href="https://livebook.derekfuture.club" target="_blank" rel="noopener">livebook.derekfuture.club ↗</a></p>
+  <p class="credit">知识依据：人民教育出版社《物理》《化学》《数学》《地理》（义务教育教科书2024年版 / 普通高中教科书2019年版），与"活页课本"项目使用同一套教材。数据出处：国家统计局《2024年国民经济和社会发展统计公报》；国家铁路局《2024年铁道统计公报》；国家文物局长城资源调查（2012年公布）；2020年中尼联合珠峰高程测量。汉字字形演变图为教学示意，非文物原样。本册为个人学习用途制作。</p>
+</footer>
+
+<script>
+(function () {
+  'use strict';
+  var $ = function (s) { return document.querySelector(s); };
+
+  /* ---------- 语言模式 / 注音开关 ---------- */
+  var segBtns = document.querySelectorAll('.seg button');
+  segBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.body.setAttribute('data-mode', b.getAttribute('data-mode'));
+      segBtns.forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+    });
+  });
+  document.querySelectorAll('.tgl').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var key = b.getAttribute('data-tgl');
+      var root = document.documentElement;
+      var on = root.getAttribute('data-' + key) === '1';
+      root.setAttribute('data-' + key, on ? '0' : '1');
+      b.setAttribute('aria-pressed', on ? 'false' : 'true');
+    });
+  });
+
+  /* ---------- 导航（锚点 + 滚动高亮） ---------- */
+  var secs = ['shanhe', 'wenming', 'ketang', 'yuyan'];
+  var smooth = window.matchMedia && !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('#nav a, .jump a').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var el = document.getElementById(a.getAttribute('href').slice(1));
+      if (!el) return;
+      e.preventDefault();
+      el.scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' });
+      history.replaceState(null, '', a.getAttribute('href'));
+    });
+  });
+  if ('IntersectionObserver' in window) {
+    var navBtns = document.querySelectorAll('#nav a');
+    var spy = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var id = e.target.id;
+        navBtns.forEach(function (n) { n.classList.toggle('on', n.getAttribute('href') === '#' + id); });
+      });
+    }, { rootMargin: '-30% 0px -55% 0px' });
+    secs.forEach(function (id) { spy.observe(document.getElementById(id)); });
+  }
+
+  /* ---------- 发音（系统语音合成，点一下听一听） ---------- */
+  function say(text, lang, btn) {
+    try {
+      if (!('speechSynthesis' in window) || !text) return;
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = lang; u.rate = 0.88;
+      if (btn) {
+        btn.classList.add('speaking');
+        u.onend = u.onerror = function () { btn.classList.remove('speaking'); };
+      }
+      window.speechSynthesis.speak(u);
+    } catch (e) {}
+  }
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest('.spk');
+    if (b) say(b.getAttribute('data-say'), b.getAttribute('data-lang') || 'zh-CN', b);
+  });
+
+  function spkSvg() {
+    return '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6h3l4-3.5v11L5 10H2z" fill="currentColor" stroke="none"/><path d="M11.5 5.5a3.5 3.5 0 0 1 0 5M13.5 3.5a6 6 0 0 1 0 9"/></svg>';
+  }
+  function spk(text, lang, label) {
+    return '<button class="spk" data-say="' + text.replace(/"/g, '') + '" data-lang="' + lang + '" title="' + label + '" aria-label="' + label + '">' + spkSvg() + '</button>';
+  }
+
+  /* ---------- 第一章：山河长卷 ---------- */
+  var LANDMARKS = [
+    { id: 'zhufeng', x: 13.3, y: 20.5, name: '珠穆朗玛峰', jp: 'チョモランマ',
+      dzh: '海拔 8848.86 米（2020年中国、尼泊尔共同宣布），在中国和尼泊尔的边境上。日本最高的富士山是 3776 米——珠峰比它高出两倍还多。',
+      djp: '標高8848.86m（2020年、中国とネパールの共同測量）。中国とネパールの国境にあります。日本の富士山（3776m）の2倍以上。' },
+    { id: 'huanghe', x: 40, y: 51.1, name: '黄河', jp: 'こうが',
+      dzh: '全长约 5464 千米，流经黄土高原，把泥沙一路带到下游——"黄河"的名字就来自黄色的泥沙。中华文明在它的两岸生长。',
+      djp: '全長約5464km。黄土高原から黄土を運ぶので水は黄色。「黄河」の名はここから。中国文明はこの両岸で育ちました。' },
+    { id: 'changcheng', x: 52, y: 43.6, name: '长城', jp: '万里の長城',
+      dzh: '从两千多年前开始，许多朝代接力修建，历代长城加起来超过两万公里（2012年国家文物局公布）。它不在国境上，而是古人的防线。',
+      djp: '約2000年以上前から歴代の王朝が修築を続け、歴代長城の総延長は2万km超（2012年、国家文物局）。国境ではなく、昔の防衛線です。' },
+    { id: 'changjiang', x: 70, y: 63.6, name: '长江', jp: 'ちょうこう',
+      dzh: '全长约 6300 千米，中国第一长河。上游水急发电，中下游江宽行船，课本里叫它"黄金水道"。',
+      djp: '全長約6300km、中国最長の川。上流で発電、下流では船が行き来し、「黄金水道」と呼ばれます。' },
+    { id: 'guilin', x: 82.7, y: 43.2, name: '桂林山水', jp: '桂林の山水',
+      dzh: '石灰岩被水一点点溶蚀，长出一座座像竹笋的山，这叫喀斯特地貌。"桂林山水甲天下"。',
+      djp: '石灰岩が水に溶かされて、筍のような山が並ぶカルスト地形。「桂林の山水は天下一」といわれます。' },
+    { id: 'shanghai', x: 93.9, y: 59.5, name: '上海', jp: 'シャンハイ',
+      dzh: '长江在这里汇入东海。上海是中国最大的城市之一，也是世界最大的港口城市之一。',
+      djp: '長江はここで東シナ海に注ぎます。上海は中国最大級の都市で、世界有数の港湾都市です。' }
+  ];
+  var panCard = $('#panCard'), flagLayer = $('#flagLayer'), panScroll = $('#panScroll');
+  var didDrag = false;
+  var panDefault = '<div class="hint-yet"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="#e04e1e" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="9" r="7"/><path d="M9 5v4l3 2"/></svg><span>先拖一拖长卷，再点一面橙色小旗。<span class="jp inline">まずドラッグして、旗をタップしてみて。</span></span></div>';
+  panCard.innerHTML = panDefault;
+  LANDMARKS.forEach(function (m, i) {
+    var f = document.createElement('button');
+    f.className = 'flag'; f.style.left = m.x + '%'; f.style.top = m.y + '%';
+    f.setAttribute('aria-label', m.name + '（' + m.jp + '）');
+    f.innerHTML = '<span class="f-body"></span><span class="f-name">' + m.name + '</span>';
+    f.addEventListener('click', function () {
+      if (didDrag) return;
+      document.querySelectorAll('.flag').forEach(function (x) { x.classList.remove('on'); });
+      f.classList.add('on');
+      panCard.innerHTML = '<h4>' + m.name + '<small>' + m.jp + '</small></h4><p class="dzh" style="margin:6px 0 0;font-size:14.5px;color:var(--ink)">' + m.dzh + '</p><p class="djp">' + m.djp + '</p>';
+    });
+    flagLayer.appendChild(f);
+  });
+  (function () {
+    var down = false, sx = 0, ss = 0;
+    panScroll.addEventListener('pointerdown', function (e) {
+      down = true; sx = e.clientX; ss = panScroll.scrollLeft; didDrag = false;
+      panScroll.classList.add('grabbing');
+    });
+    window.addEventListener('pointermove', function (e) {
+      if (!down) return;
+      var dx = e.clientX - sx;
+      if (Math.abs(dx) > 6) didDrag = true;
+      panScroll.scrollLeft = ss - dx;
+    });
+    window.addEventListener('pointerup', function () { down = false; panScroll.classList.remove('grabbing'); });
+    panScroll.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { panScroll.scrollLeft += 120; e.preventDefault(); }
+      if (e.key === 'ArrowLeft') { panScroll.scrollLeft -= 120; e.preventDefault(); }
+    });
+  })();
+  panScroll.scrollLeft = 0;
+
+  /* ---------- 第二章：四大发明翻卡 ---------- */
+  document.querySelectorAll('.inv').forEach(function (card) {
+    card.addEventListener('click', function () { card.classList.toggle('flip'); });
+  });
+
+  /* ---------- 第二章：汉字之旅 ---------- */
+  var HANZI = {
+    '山': {
+      py: 'shān', kn: 'さん・やま',
+      st: [
+        '<svg viewBox="0 0 220 220" fill="none" stroke="#2c3444" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"><path d="M30 185 H195"/><path d="M45 185 L70 102 L95 185"/><path d="M85 185 L110 70 L135 185"/><path d="M135 185 L160 108 L185 185"/></svg>',
+        '<svg viewBox="0 0 220 220" fill="none" stroke="#2c3444" stroke-width="10" stroke-linecap="round"><path d="M30 190 Q110 206 190 190"/><path d="M55 188 Q68 92 84 188"/><path d="M85 188 Q110 66 135 188"/><path d="M136 188 Q152 100 168 188"/></svg>',
+        'glyph'
+      ]
+    },
+    '水': {
+      py: 'shuǐ', kn: 'すい・みず',
+      st: [
+        '<svg viewBox="0 0 220 220" fill="none" stroke="#2c3444" stroke-width="11" stroke-linecap="round"><path d="M110 45 C88 85 132 120 110 160 C98 182 118 193 110 203"/><path d="M72 76 C64 96 72 112 64 130"/><path d="M148 76 C156 96 148 112 156 130"/><path d="M50 116 C44 134 50 146 44 160"/><path d="M170 116 C176 134 170 146 176 160"/></svg>',
+        '<svg viewBox="0 0 220 220" fill="none" stroke="#2c3444" stroke-width="10" stroke-linecap="round"><path d="M110 42 C70 95 150 145 110 206"/><path d="M76 70 C58 110 86 132 70 172"/><path d="M144 70 C162 110 134 132 150 172"/></svg>',
+        'glyph'
+      ]
+    },
+    '木': {
+      py: 'mù', kn: 'ぼく・もく・き',
+      st: [
+        '<svg viewBox="0 0 220 220" fill="none" stroke="#2c3444" stroke-width="11" stroke-linecap="round"><path d="M110 40 V198"/><path d="M110 82 L62 48 M110 82 L158 48"/><path d="M110 160 L64 196 M110 160 L156 196"/></svg>',
+        '<svg viewBox="0 0 220 220" fill="none" stroke="#2c3444" stroke-width="10" stroke-linecap="round"><path d="M110 38 V200"/><path d="M110 80 Q66 52 48 66 M110 80 Q154 52 172 66"/><path d="M110 158 Q68 190 50 178 M110 158 Q152 190 170 178"/></svg>',
+        'glyph'
+      ]
+    },
+    '火': {
+      py: 'huǒ', kn: 'か・ひ',
+      st: [
+        '<svg viewBox="0 0 220 220" fill="none" stroke="#2c3444" stroke-width="11" stroke-linecap="round"><path d="M110 195 C92 150 96 118 110 92 C124 118 128 150 110 195"/><path d="M64 168 C58 148 64 136 74 128"/><path d="M156 168 C162 148 156 136 146 128"/></svg>',
+        '<svg viewBox="0 0 220 220" fill="none" stroke="#2c3444" stroke-width="10" stroke-linecap="round"><path d="M110 200 C94 150 100 112 110 88 C120 112 126 150 110 200"/><path d="M78 160 C60 130 70 108 84 98"/><path d="M142 160 C160 130 150 108 136 98"/></svg>',
+        'glyph'
+      ]
+    },
+    '日': {
+      py: 'rì', kn: 'じつ・にち・ひ',
+      st: [
+        '<svg viewBox="0 0 220 220" fill="none" stroke="#2c3444" stroke-width="11" stroke-linecap="round"><circle cx="110" cy="125" r="52"/><path d="M88 125 H132"/></svg>',
+        '<svg viewBox="0 0 220 220" fill="none" stroke="#2c3444" stroke-width="10" stroke-linecap="round"><ellipse cx="110" cy="122" rx="42" ry="62"/><path d="M84 122 H136"/></svg>',
+        'glyph'
+      ]
+    }
+  };
+  var STAGE_META = [
+    { t: '甲骨文', n: '约3300年前，商朝人刻在龟甲上 / 甲骨文字' },
+    { t: '小篆', n: '秦朝统一文字 / 篆書・秦の統一文字' },
+    { t: '楷书', n: '今天通用的写法 / 楷書・いまの形' }
+  ];
+  var hzPick = $('#hzPick'), hzStage = $('#hzStage'), hzStageName = $('#hzStageName'), hzStageNote = $('#hzStageNote');
+  var hzChar = '山', hzTimer = null;
+  function hzBuildStage() {
+    var d = HANZI[hzChar];
+    hzStage.innerHTML = d.st.map(function (s, i) {
+      if (s === 'glyph') return '<div class="st glyph" data-i="' + i + '"><span>' + hzChar + '</span></div>';
+      return '<div class="st" data-i="' + i + '">' + s.replace('<svg ', '<svg width="100%" height="100%" ') + '</div>';
+    }).join('');
+    hzShow(0);
+  }
+  function hzShow(i) {
+    hzStage.querySelectorAll('.st').forEach(function (el, k) { el.classList.toggle('show', k === i); });
+    hzStageName.textContent = STAGE_META[i].t;
+    hzStageNote.textContent = STAGE_META[i].n + ' ／ ' + hzChar + ' ' + HANZI[hzChar].py + '・' + HANZI[hzChar].kn;
+  }
+  Object.keys(HANZI).forEach(function (ch) {
+    var b = document.createElement('button');
+    b.textContent = ch;
+    b.addEventListener('click', function () {
+      hzChar = ch;
+      hzPick.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x.textContent === ch); });
+      hzBuildStage(); hzPlaySeq();
+    });
+    hzPick.appendChild(b);
+  });
+  hzPick.firstChild.classList.add('on');
+  hzBuildStage();
+  function hzPlaySeq() {
+    clearInterval(hzTimer);
+    var i = 0; hzShow(0);
+    hzTimer = setInterval(function () {
+      i += 1;
+      if (i > 2) { clearInterval(hzTimer); return; }
+      hzShow(i);
+    }, 1150);
+  }
+  $('#hzPlay').addEventListener('click', hzPlaySeq);
+
+  /* ---------- 第二章：节日年轮 ---------- */
+  var FESTS = [
+    { cn: '除夕', py: 'chúxī', jp: '大みそか', date: '农历一年的最后一天', djp: '旧暦の大みそか',
+      dzh: '年夜饭、守岁、放烟花，全家围在一起等新年。', djp2: '家族そろって新年を待ちます。' },
+    { cn: '春节', py: 'chūnjié', jp: '旧正月', date: '农历正月初一', djp: '旧暦1月1日',
+      dzh: '中国一年中最热闹的节日：贴春联、吃饺子、拜年、收红包。', djp2: '春聯を貼り、ギョーザを食べ、お年玉（紅包）をもらう、いちばんのにぎやかな祝日。' },
+    { cn: '元宵节', py: 'yuánxiāojié', jp: '元宵節', date: '农历正月十五', djp: '旧暦1月15日',
+      dzh: '看花灯、猜灯谜，吃圆圆的元宵（汤圆）。', djp2: '灯籠を飾って謎かけ、丸い団子を食べる。日本にはない行事。' },
+    { cn: '清明节', py: 'qīngmíngjié', jp: '清明節', date: '阳历4月4日前后', djp: '4月4日ごろ',
+      dzh: '扫墓、踏青，在春天里想念先人。', djp2: 'お墓参りと春のお出かけ。日本の「お彼岸」に似ています。' },
+    { cn: '端午节', py: 'duānwǔjié', jp: '端午の節句', date: '农历五月初五', djp: '旧暦5月5日',
+      dzh: '赛龙舟、吃粽子，门口挂艾草。', djp2: 'ボートレースとちまき。日本のこどもの日（5月5日）のもと。' },
+    { cn: '七夕', py: 'qīxī', jp: '七夕', date: '农历七月初七', djp: '旧暦7月7日',
+      dzh: '牛郎织女鹊桥相会的故事，对着星空许愿。', djp2: '牽牛織女の伝説。日本のたなばたの由来です。' },
+    { cn: '中秋节', py: 'zhōngqiūjié', jp: '中秋節', date: '农历八月十五', djp: '旧暦8月15日',
+      dzh: '全家一起赏月、分月饼。', djp2: 'お月見と月餅。日本の「十五夜」に似ています。' },
+    { cn: '重阳节', py: 'chóngyángjié', jp: '重陽節', date: '农历九月初九', djp: '旧暦9月9日',
+      dzh: '登高望远，陪陪家里的老人。', djp2: '高いところに登り、お年寄りを敬う日。' }
+  ];
+  var CX = 170, CY = 170, R1 = 152, R2 = 66, SEG = 360 / FESTS.length;
+  var wheelSvg = $('#wheelSvg'), wDisc, wRot = -45, wActive = 1;
+  function arc(a, r) { var t = a * Math.PI / 180; return (CX + r * Math.cos(t)).toFixed(1) + ' ' + (CY + r * Math.sin(t)).toFixed(1); }
+  function wedge(i, fill, stroke) {
+    var a0 = i * SEG - 90 - SEG / 2 + 2.2, a1 = i * SEG - 90 + SEG / 2 - 2.2;
+    return '<path class="w-seg" d="M' + arc(a0, R1) + ' A' + R1 + ' ' + R1 + ' 0 0 1 ' + arc(a1, R1) +
+      ' L' + arc(a1, R2) + ' A' + R2 + ' ' + R2 + ' 0 0 0 ' + arc(a0, R2) + ' Z" fill="' + fill + '" stroke="' + stroke + '" stroke-width="1.5" data-i="' + i + '"/>';
+  }
+  (function buildWheel() {
+    var s = '<g id="wDisc">';
+    FESTS.forEach(function (f, i) { s += wedge(i, i % 2 ? '#f6efdd' : '#fbf6ea', '#e3d8bd'); });
+    s += '</g><g id="wLabels">';
+    FESTS.forEach(function (f) {
+      s += '<text class="w-name" text-anchor="middle">' + f.cn + '</text>';
+      s += '<text class="w-name jp2" text-anchor="middle">' + f.jp + '</text>';
+    });
+    s += '</g>';
+    wheelSvg.innerHTML = s;
+    wDisc = $('#wDisc');
+    wDisc.style.transformOrigin = '170px 170px';
+    wDisc.style.transition = 'transform .45s cubic-bezier(.3,.7,.3,1)';
+    applyWheel();
+  })();
+  function layoutLabels() {
+    var texts = wheelSvg.querySelectorAll('#wLabels text');
+    FESTS.forEach(function (f, i) {
+      var a = (i * SEG + wRot - 90) * Math.PI / 180;
+      var px = CX + 104 * Math.cos(a), py = CY + 104 * Math.sin(a);
+      texts[i * 2].setAttribute('x', px.toFixed(0)); texts[i * 2].setAttribute('y', (py - 11).toFixed(0));
+      texts[i * 2 + 1].setAttribute('x', px.toFixed(0)); texts[i * 2 + 1].setAttribute('y', (py + 17).toFixed(0));
+    });
+  }
+  function applyWheel() {
+    wDisc.style.transform = 'rotate(' + wRot + 'deg)';
+    layoutLabels();
+    var on = FESTS[wActive];
+    $('#whName').textContent = on.cn;
+    $('#whDate').textContent = on.date;
+    $('#whDesc').innerHTML = on.dzh + '<span class="jp">' + on.djp2 + '</span>';
+    wheelSvg.querySelectorAll('.w-seg').forEach(function (p) {
+      var i = +p.getAttribute('data-i');
+      p.setAttribute('fill', i === wActive ? '#fbe3dc' : (i % 2 ? '#f6efdd' : '#fbf6ea'));
+      p.setAttribute('stroke', i === wActive ? '#c8341f' : '#e3d8bd');
+    });
+  }
+  function setFest(i, animate) {
+    i = ((i % 8) + 8) % 8;
+    wActive = i; wRot = -i * SEG;
+    if (!animate) wDisc.style.transition = 'none';
+    applyWheel();
+    if (!animate) requestAnimationFrame(function () { wDisc.style.transition = 'transform .45s cubic-bezier(.3,.7,.3,1)'; });
+  }
+  $('#wPrev').addEventListener('click', function () { setFest(wActive - 1, true); });
+  $('#wNext').addEventListener('click', function () { setFest(wActive + 1, true); });
+  (function wheelDrag() {
+    var dragging = false, a0 = 0, r0 = 0;
+    function ang(e) {
+      var b = wheelSvg.getBoundingClientRect();
+      return Math.atan2(e.clientY - (b.top + b.height / 2), e.clientX - (b.left + b.width / 2)) * 180 / Math.PI;
+    }
+    wheelSvg.addEventListener('pointerdown', function (e) {
+      dragging = true; a0 = ang(e); r0 = wRot;
+      wDisc.style.transition = 'none';
+      wheelSvg.parentElement.classList.add('grabbing');
+      wheelSvg.setPointerCapture(e.pointerId);
+    });
+    wheelSvg.addEventListener('pointermove', function (e) {
+      if (!dragging) return;
+      var a = ang(e), d = a - a0;
+      if (d > 180) d -= 360; if (d < -180) d += 360;
+      wRot = r0 + d;
+      wDisc.style.transform = 'rotate(' + wRot + 'deg)';
+      layoutLabels();
+    });
+    function endDrag() {
+      if (!dragging) return;
+      dragging = false;
+      wheelSvg.parentElement.classList.remove('grabbing');
+      var i = Math.round(-wRot / SEG) % 8;
+      setFest(i, true);
+    }
+    wheelSvg.addEventListener('pointerup', endDrag);
+    wheelSvg.addEventListener('pointercancel', endDrag);
+  })();
+
+  /* ---------- 第三章：课堂对照 ---------- */
+  var SUBJECTS = {
+    wl: [
+      { zh: '力', py: 'lì', jp: '力', kn: 'ちから', dz: '物体对物体的推、拉、提、压，都叫力。', dj: '物を押す・引くはたらき。' },
+      { zh: '重力', py: 'zhònglì', jp: '重力', kn: 'じゅうりょく', dz: '地球把物体往下拉的力。', dj: '地球が物を引く力。' },
+      { zh: '摩擦力', py: 'mócālì', jp: '摩擦力', kn: 'まさつりょく', dz: '阻碍相对滑动的力，鞋底的花纹靠它防滑。', dj: 'すべりをじゃまする力。靴の底の模さんはこの力のおかげ。' },
+      { zh: '惯性', py: 'guànxìng', jp: '慣性', kn: 'かんせい', dz: '物体想保持原来的运动状态——急刹车时人向前倾。', dj: '物がもとの運動を続けようとする性質。', diff: 1 },
+      { zh: '浮力', py: 'fúlì', jp: '浮力', kn: 'ふりょく', dz: '液体和气体给物体的向上的托力。', dj: '液体や気体が物を上へ押し上げる力。' },
+      { zh: '光的折射', py: 'zhéshè', jp: '光の屈折', kn: 'くっせつ', dz: '光从空气进水里会拐弯，筷子看着"折断"了。', dj: '光が水面で曲がる現象。', diff: 1 },
+      { zh: '电路', py: 'diànlù', jp: '電気回路', kn: 'でんきかいろ', dz: '电流走的圈：电源、导线、用电器。', dj: '電流が流れる道すじ。', diff: 1 },
+      { zh: '磁体 · 磁极', py: 'cítǐ', jp: '磁石 · 磁極', kn: 'じしゃく', dz: '能吸铁的物体叫磁体，两端磁性最强，是磁极。', dj: '鉄を引きつける物は日本語で「磁石」。', diff: 1 }
+    ],
+    hx: [
+      { zh: '分子', py: 'fēnzǐ', jp: '分子', kn: 'ぶんし', dz: '保持物质化学性质的最小微粒。', dj: '物質の性質を保つ最小のかたまり。' },
+      { zh: '原子', py: 'yuánzǐ', jp: '原子', kn: 'げんし', dz: '化学变化里的最小微粒。', dj: '化学変化のもとになる最小の粒。' },
+      { zh: '离子', py: 'lízǐ', jp: 'イオン', kn: 'イオン', dz: '带电的原子或原子团。中文用汉字，日文用片假名。', dj: '電気を帯びた原子。日本語ではカタカナ。', diff: 1 },
+      { zh: '元素', py: 'yuánsù', jp: '元素', kn: 'げんそ', dz: '质子数相同的一类原子的总称。', dj: '原子番号で分類した種類。' },
+      { zh: '燃烧', py: 'ránshāo', jp: '燃焼', kn: 'ねんしょう', dz: '可燃物与氧气发生的发光、放热的剧烈氧化反应。', dj: '酸素との激しい化合で、光と熱を出す。' },
+      { zh: '氧气', py: 'yǎngqì', jp: '酸素', kn: 'さんそ', dz: '支持燃烧、供给呼吸的气体，约占空气的21%。', dj: '空気の約21%をしめる気体。中国語では「氧气」。', diff: 1 },
+      { zh: '二氧化碳', py: 'èryǎnghuàtàn', jp: '二酸化炭素', kn: 'にさんかたんそ', dz: '植物光合作用的原料，能让澄清石灰水变浑浊。', dj: '光合成の原料。石灰水を白くにごらせる。', diff: 1 },
+      { zh: '酸和碱', py: 'suān hé jiǎn', jp: '酸と塩基', kn: 'さんとえんき', dz: '酸使石蕊变红，碱使石蕊变蓝。中文"碱"，日文"塩基"。', dj: '日本語では「塩基」。リトマス紙で見分ける。', diff: 1 }
+    ],
+    sx: [
+      { zh: '有理数', py: 'yǒulǐshù', jp: '有理数', kn: 'ゆうりすう', dz: '整数和分数统称有理数。', dj: '整数と分数をまとめた呼び方。' },
+      { zh: '勾股定理', py: 'gōugǔ dìnglǐ', jp: '三平方の定理', kn: 'さんへいほうのていり', dz: '直角三角形两直角边的平方和等于斜边的平方：a²+b²=c²。中国古书里记作"勾三股四弦五"。', dj: '日本では「三平方の定理」またはピタゴラスの定理。', diff: 1 },
+      { zh: '一次函数', py: 'yīcìhánshù', jp: '一次関数', kn: 'いちじかんすう', dz: 'y = kx + b 这样的式子，图像是一条直线。', dj: 'y = kx + b。グラフは直線。' },
+      { zh: '反比例函数', py: 'fǎnbǐlì hánshù', jp: '反比例', kn: 'はんぴれい', dz: 'xy = k，图像是双曲线。', dj: 'xy = k。グラフは双曲線。', diff: 1 },
+      { zh: '展开图', py: 'zhǎnkāitú', jp: '展開図', kn: 'てんかいず', dz: '立体盒子剪开摊平后的图形。', dj: '箱を切り開いて平らにした図。' },
+      { zh: '轴对称', py: 'zhóuduìchèn', jp: '線対称', kn: 'せんたいしょう', dz: '沿一条直线对折，两边能完全重合。', dj: '一本の直線で折ると重なる対称。日本語は「線対称」。', diff: 1 },
+      { zh: '圆周角', py: 'yuánzhōujiǎo', jp: '円周角', kn: 'えんしゅうかく', dz: '顶点在圆周上的角，同弧所对的圆周角相等。', dj: '円周上の点を頂点とする角。' },
+      { zh: '抛物线', py: 'pāowùxiàn', jp: '放物線', kn: 'ほうぶつせん', dz: 'y = x² 的图像，投篮的球走的就是这条线。', dj: 'y = x² のグラフ。バスケットのシュートの軌道。', diff: 1 }
+    ],
+    dl: [
+      { zh: '季风', py: 'jìfēng', jp: '季節風', kn: 'きせつふう', dz: '随季节换方向的风：冬天从陆地吹向海洋，夏天相反。', dj: '季節で向きが変わる風。モンスーンとも。', diff: 1 },
+      { zh: '气候', py: 'qìhòu', jp: '気候', kn: 'きこう', dz: '一个地方多年的天气平均状况。', dj: 'その土地の長年の天気のならい。' },
+      { zh: '高原', py: 'gāoyuán', jp: '高原', kn: 'こうげん', dz: '海拔较高、地面开阔的高地。', dj: '高い平らな土地。' },
+      { zh: '盆地', py: 'péndì', jp: '盆地', kn: 'ぼんち', dz: '四周高、中间低的盆状地形，四川盆地最有名。', dj: '周りが高く、なかが低い地形。' },
+      { zh: '平原', py: 'píngyuán', jp: '平野', kn: 'へいや', dz: '宽广低平的土地，城市和农田多在这里。中文"平原"，日文"平野"。', dj: '日本語では「平野」。', diff: 1 },
+      { zh: '山脉', py: 'shānmài', jp: '山脈', kn: 'さんみゃく', dz: '连绵成排的山，像喜马拉雅山脉。', dj: '連なる山のすじ。ヒマラヤ山脈など。' },
+      { zh: '气压带', py: 'qìyādài', jp: '気圧帯', kn: 'きあつたい', dz: '绕地球一圈的高气压、低气压带，风从高压吹向低压。', dj: '地球をとりまく高・低気圧の帯。' },
+      { zh: '板块构造', py: 'bǎnkuài gòuzào', jp: 'プレートテクトニクス', kn: 'プレート', dz: '地球表面由大板块拼成，板块移动造成地震和火山。', dj: '地球の表面はプレートの組み合わせ。', diff: 1 }
+    ]
+  };
+  var gloss = $('#gloss');
+  function termCol(zh, py, jp, kn, diff) {
+    var jpFull = (kn && kn !== jp) ? jp + '（' + kn + '）' : jp;
+    return '<div class="g-term"><span class="t-zh"><ruby>' + zh + '<rt class="rt-py">' + py + '</rt></ruby></span>' +
+      '<span class="t-jp">' + (diff ? '<span class="same-tag word">说法不同</span> ' : '') + jpFull + '</span></div>';
+  }
+  function renderSubj(key) {
+    var rows = SUBJECTS[key].map(function (r) {
+      return '<div class="g-row">' + termCol(r.zh, r.py, r.jp, r.kn, r.diff) +
+        '<div class="g-def"><div><span class="d-zh">' + r.dz + '</span><span class="d-jp">' + r.dj + '</span></div>' +
+        '<div style="display:flex;gap:6px;flex:none">' + spk(r.zh, 'zh-CN', '听中文发音') + spk(r.jp, 'ja-JP', '日本語の発音を聞く') + '</div></div></div>';
+    }).join('');
+    gloss.innerHTML = rows;
+  }
+  var tabs = document.querySelectorAll('#subjTabs button');
+  tabs.forEach(function (t) {
+    t.addEventListener('click', function () {
+      tabs.forEach(function (x) { x.classList.toggle('on', x === t); x.setAttribute('aria-selected', x === t ? 'true' : 'false'); });
+      renderSubj(t.getAttribute('data-subj'));
+    });
+  });
+  renderSubj('wl');
+
+  /* ---------- 第四章：同形词配对 ---------- */
+  var PAIRS = [
+    { zh: '手纸', jp: '手紙', kn: 'てがみ', mean: '<b>手纸 / 手紙</b>——中文的"手纸"是厕所用的纸；日文的"手紙（てがみ）"是<b>信</b>。同学说给你一张手紙，别想歪。', mjp: '中国語「手纸」＝トイレットペーパー。日本語「手紙」＝letter。' },
+    { zh: '汽车', jp: '汽車', kn: 'きしゃ', mean: '<b>汽车 / 汽車</b>——中文的"汽车"是马路上跑的小汽车；日文的"汽車（きしゃ）"是<b>蒸汽火车</b>。中文的火车，日语说汽車或列車。', mjp: '中国語「汽车」＝自動車。日本語「汽車」＝蒸気機関車・列車。' },
+    { zh: '娘', jp: '娘', kn: 'むすめ', mean: '<b>娘 / 娘</b>——中文的"娘"是妈妈（古时也指年轻姑娘）；日文的"娘（むすめ）"是<b>女儿</b>。', mjp: '中国語「娘」＝お母さん（古い言い方）。日本語「娘」＝むすめ。' },
+    { zh: '勉强', jp: '勉強', kn: 'べんきょう', mean: '<b>勉强 / 勉強</b>——中文的"勉强"是不情愿、将就着做；日文的"勉強（べんきょう）"是<b>学习</b>。在日本要好好勉強哦。', mjp: '中国語「勉强」＝しかたなく。日本語「勉強」＝勉学。' },
+    { zh: '新闻', jp: '新聞', kn: 'しんぶん', mean: '<b>新闻 / 新聞</b>——中文的"新闻"是新闻报道；日文的"新聞（しんぶん）"是<b>报纸</b>。日语的新闻节目叫ニュース。', mjp: '中国語「新闻」＝ニュース。日本語「新聞」＝新聞紙。' },
+    { zh: '汤', jp: '湯', kn: 'ゆ', mean: '<b>汤 / 湯</b>——中文的"汤"是喝的汤；日文的"湯（ゆ）"是<b>热水</b>，温泉也叫湯。日文的味噌汁才是喝的汤。', mjp: '中国語「汤」＝スープ。日本語「湯」＝お湯・温泉。' }
+  ];
+  var gmLeft = $('#gmLeft'), gmRight = $('#gmRight'), gmMean = $('#gmMean'), gmScore = $('#gmScore');
+  var gmMatched = 0, selL = null, selR = null;
+  function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function buildGame() {
+    gmMatched = 0; selL = null; selR = null;
+    gmScore.textContent = '配对 0 / 6';
+    gmMean.innerHTML = '点左边一个中文词，再点右边对应的日文词。<span class="mjp">左の中国語をひとつ選び、右の日本語を合わせよう。</span>';
+    var idx = shuffle([0, 1, 2, 3, 4, 5]);
+    gmLeft.innerHTML = ''; gmRight.innerHTML = '';
+    idx.forEach(function (i) {
+      var p = PAIRS[i], b = document.createElement('button');
+      b.className = 'tile'; b.setAttribute('data-p', i);
+      b.innerHTML = '<span class="zh">' + p.zh + '</span>';
+      b.addEventListener('click', function () { pick(b, 'l', i); });
+      gmLeft.appendChild(b);
+    });
+    shuffle(idx.slice()).forEach(function (i) {
+      var p = PAIRS[i], b = document.createElement('button');
+      b.className = 'tile'; b.setAttribute('data-p', i);
+      b.innerHTML = '<span class="jp inline">' + p.jp + '</span><span class="tsub">' + p.kn + '</span>';
+      b.addEventListener('click', function () { pick(b, 'r', i); });
+      gmRight.appendChild(b);
+    });
+  }
+  function pick(btn, side, i) {
+    if (btn.classList.contains('ok')) return;
+    if (side === 'l') {
+      if (selL) selL.classList.remove('sel');
+      selL = btn; btn.classList.add('sel');
+      if (selR) tryMatch();
+    } else {
+      if (selR) selR.classList.remove('sel');
+      selR = btn; btn.classList.add('sel');
+      if (selL) tryMatch();
+    }
+  }
+  function tryMatch() {
+    var a = +selL.getAttribute('data-p'), b = +selR.getAttribute('data-p');
+    if (a === b) {
+      selL.classList.remove('sel'); selR.classList.remove('sel');
+      selL.classList.add('ok'); selR.classList.add('ok');
+      gmMatched += 1;
+      gmScore.textContent = '配对 ' + gmMatched + ' / 6';
+      gmMean.innerHTML = PAIRS[a].mean + '<span class="mjp">' + PAIRS[a].mjp + '</span>';
+      selL = null; selR = null;
+      if (gmMatched === 6) gmMean.innerHTML = '<b style="color:var(--ok);font-family:var(--song);font-size:16px">六个坑全躲开了！</b><span class="mjp">ぜんぶ正解！同じ漢字でも意味がちがう言葉、これで大丈夫。</span>';
+    } else {
+      var wrong = selR;
+      wrong.classList.add('bad');
+      gmMean.innerHTML = '不对哦——这两个词长得一样，意思可不一样，再试试。<span class="mjp">ちがうよ。もう一度考えてみて。</span>';
+      setTimeout(function () { wrong.classList.remove('bad', 'sel'); if (selR === wrong) selR = null; }, 420);
+    }
+  }
+  $('#gmReset').addEventListener('click', buildGame);
+  buildGame();
+
+  /* ---------- 第四章：开口说 ---------- */
+  var PHRASES = [
+    { zh: '你好', py: 'nǐ hǎo', jp: 'こんにちは', kn: 'konnichiwa' },
+    { zh: '谢谢', py: 'xièxie', jp: 'ありがとう', kn: 'arigatō' },
+    { zh: '对不起', py: 'duìbuqǐ', jp: 'ごめんなさい', kn: 'gomen nasai' },
+    { zh: '再见', py: 'zàijiàn', jp: 'さようなら', kn: 'sayōnara' },
+    { zh: '我是中国人', py: 'wǒ shì Zhōngguórén', jp: '私は中国人です', kn: 'わたしは ちゅうごくじんです' },
+    { zh: '新年好！', py: 'xīnnián hǎo', jp: 'あけましておめでとう', kn: 'akemashite omedetō' }
+  ];
+  $('#phrases').innerHTML = PHRASES.map(function (p) {
+    return '<div class="phrase"><p class="p-zh">' + p.zh + '</p><p class="p-py">' + p.py + '</p>' +
+      '<p class="p-jp jp inline">' + p.jp + '</p>' + (p.kn ? '<p class="p-kn">' + p.kn + '</p>' : '') +
+      '<div style="display:flex;gap:8px">' + spk(p.zh, 'zh-CN', '听中文') + spk(p.jp, 'ja-JP', '日本語を聞く') + '</div></div>';
+  }).join('');
+
+  /* ---------- 盖章 ---------- */
+  var STAMP_KEY = 'nihao-zg-stamps';
+  var saved = [];
+  try { saved = JSON.parse(localStorage.getItem(STAMP_KEY) || '[]'); } catch (e) {}
+  document.querySelectorAll('.stamp-btn').forEach(function (b) {
+    var id = b.getAttribute('data-stamp');
+    if (saved.indexOf(id) >= 0) { b.classList.add('stamped'); b.setAttribute('aria-pressed', 'true'); }
+    b.addEventListener('click', function () {
+      var on = b.classList.toggle('stamped');
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      var set = saved.slice();
+      if (on && set.indexOf(id) < 0) set.push(id);
+      if (!on) set = set.filter(function (x) { return x !== id; });
+      saved = set;
+      try { localStorage.setItem(STAMP_KEY, JSON.stringify(set)); } catch (e) {}
+    });
+  });
+})();
+</script>
+</body>
+<!--§P3-->
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+ "__comment": "翻译键表：strings 是完整字面量（精确匹配），frags 是模板串静态块（运行时碎片替换）。保留 HTML 标签与空格原样。",
+ "files": {
+  "src/lessons/data/plates_height.js": [
+   "按缓存坐标重建，原请求地址未保存"
+  ]
+ },
+ "frags": []
+}

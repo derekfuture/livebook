@@ -1,5 +1,6 @@
 // 实验面板里常用的控件。每个函数返回 { el, ... }，el 直接 append 到 ui.controls / ui.data 里。
 import { h } from '../../ui/Panel.js';
+import { T, tHTML, tTag } from '../../i18n/i18n.js';
 
 export { h };
 
@@ -56,9 +57,9 @@ export function buttons(items) {
  */
 export function readout(items) {
   const cells = {};
-  const peekBtn = (key) => h('button', { class: 'peek', title: '先自己读，实在读不出再看', onclick: () => { api.reveal(key); } }, '偷看');
+  const peekBtn = (key) => h('button', { class: 'peek', title: T('先自己读，实在读不出再看'), onclick: () => { api.reveal(key); } }, T('偷看'));
   const el = h('div', { class: 'readout' }, items.map((it) => {
-    const c = cells[it.key] = { b: h('b'), unit: it.unit || '', secret: !!it.secret, hint: typeof it.secret === 'string' ? it.secret : '看器材读', open: !it.secret, shownAt: null, last: null };
+    const c = cells[it.key] = { b: h('b'), unit: it.unit || '', secret: !!it.secret, hint: typeof it.secret === 'string' ? it.secret : T('看器材读'), open: !it.secret, shownAt: null, last: null };
     c.peek = it.secret ? peekBtn(it.key) : null;
     c.label = h('span', { html: it.label }, c.peek);
     return h('div', { style: it.span ? 'grid-column: span 2' : '' }, c.label, c.b);
@@ -72,7 +73,7 @@ export function readout(items) {
       // 学生要自己读的量：只在读对 / 偷看的那一刻打开；器材一变（读数变了），就又藏起来
       if (c.secret && c.open && c.shownAt !== null && !same(v, c.shownAt)) { c.open = false; c.shownAt = null; if (!c.peek.parentNode) c.label.append(c.peek); }
       let html;
-      if (!c.open) html = `<small class="readself">${c.hint}</small>`;
+      if (!c.open) html = `<small class="readself">${tHTML(c.hint)}</small>`;
       else {
         const text = typeof v === 'number' ? (Number.isFinite(v) ? v.toFixed(digits) : '—') : (v ?? '—');
         html = c.unit && typeof v === 'number' && Number.isFinite(v) ? `${text}<i>${c.unit}</i>` : text;
@@ -122,7 +123,7 @@ function fmtNum(x) {
 export function chart({ x, y, series = [], height = 170, fit = false, legend, preserveAspect = false } = {}) {
   // 画布按 2 倍再放大 2 倍画（共 4 倍），点一下图表可以放大看（投屏、手机上都看得清）
   const SC = 2;
-  const canvas = h('canvas', { class: 'chart', width: 680 * SC, height: height * 2 * SC, title: '点一下放大' });
+  const canvas = h('canvas', { class: 'chart', width: 680 * SC, height: height * 2 * SC, title: T('点一下放大') });
   canvas.style.height = preserveAspect ? 'auto' : `${height}px`;
   canvas.addEventListener('click', () => zoomChart(canvas, preserveAspect ? null : height));
   const api = {
@@ -181,9 +182,9 @@ export function chart({ x, y, series = [], height = 170, fit = false, legend, pr
       g.strokeStyle = '#5d6577'; g.lineWidth = 2.5;
       g.beginPath(); g.moveTo(L, T - 10); g.lineTo(L, H - B); g.lineTo(W - R + 8, H - B); g.stroke();
       g.textAlign = 'left'; g.font = 'italic 22px "Times New Roman", serif';
-      g.fillText(api.y.label || '', L + 8, T - 4);    // 纵轴名写在轴的右边，不和最上面的刻度数字挤在一起
+      g.fillText(tTag(api.y.label || ''), L + 8, T - 4);    // 纵轴名写在轴的右边，不和最上面的刻度数字挤在一起
       g.textAlign = 'right';
-      g.fillText(api.x.label || '', W - 6, H - 8);
+      g.fillText(tTag(api.x.label || ''), W - 6, H - 8);
       g.textAlign = 'left';
       for (const s of api.series) {
         if (!s.points.length) continue;
@@ -211,7 +212,7 @@ function zoomChart(canvas, height) {
   const open = document.querySelector('.chart-zoom');
   if (open) { open.click(); return; }
   const home = canvas.parentNode, next = canvas.nextSibling;
-  const wrap = h('div', { class: 'chart-zoom' }, h('div', { class: 'chart-zoom-paper' }, canvas, h('small', {}, '点一下放回去')));
+  const wrap = h('div', { class: 'chart-zoom' }, h('div', { class: 'chart-zoom-paper' }, canvas, h('small', {}, T('点一下放回去'))));
   canvas.style.height = '';
   if (height === null) wrap.firstElementChild.style.width = `min(1100px, 92vw, calc((100vh - 100px) * ${canvas.width / canvas.height}))`;
   wrap.addEventListener('click', () => { canvas.style.height = height === null ? 'auto' : `${height}px`; home.insertBefore(canvas, next); wrap.remove(); });

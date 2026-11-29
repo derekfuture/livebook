@@ -4,6 +4,7 @@
 //   剖面上的字——写在切开的那一面上：faceLabel
 //   示意说明——角上一个小“示意”，鼠标移上去才展开：noteBadge（在 tag 上加一个 class，见 style.css）
 import * as THREE from 'three';
+import { tTag, T } from '../../i18n/i18n.js';
 
 const cache = new Map();
 // 字前面的小图标（24×24 的线稿，和字同色、同一圈白边）：一眼看出是哪种过程
@@ -33,7 +34,8 @@ export const ICONS = {
   moon: 'M15.5 3.5a8.5 8.5 0 1 0 5 12.8 7 7 0 0 1-5-12.8z',          // 月亮
 };
 /** 一张写着字的透明贴图（2 倍清晰度）；返回贴图和宽高比。icon：字前面加一个小图标（ICONS 里的名字） */
-export function textTex(text, { color = '#24304a', stroke = 'rgba(255,255,255,0.9)', weight = 600, px = 64, font = '"PingFang SC", "Songti SC", sans-serif', strokeW = 10, icon = null } = {}) {
+export function textTex(rawText, { color = '#24304a', stroke = 'rgba(255,255,255,0.9)', weight = 600, px = 64, font = '"PingFang SC", "Songti SC", sans-serif', strokeW = 10, icon = null } = {}) {
+  const text = tTag(rawText);
   const key = [text, color, stroke, weight, px, font, strokeW, icon].join('|');
   if (cache.has(key)) return cache.get(key);
   const c = document.createElement('canvas'), g = c.getContext('2d'); g.font = `${weight} ${px}px ${font}`;
@@ -76,4 +78,4 @@ export function airLabel(parent, text, { x = 0, y = 0, z = 0, h = 0.0075, color 
   return s;
 }
 /** 角上的“示意”：tag 的元素上挂完整的说明，鼠标移上去才展开 */
-export function noteBadge(tagFn, full) { const t = tagFn('示意', 'pill note-badge'); t.el.dataset.full = full; t.el.title = full; return t; }
+export function noteBadge(tagFn, full) { const t = tagFn(T('示意'), 'pill note-badge'); t.el.dataset.full = full; t.el.title = full; return t; }

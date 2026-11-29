@@ -1,0 +1,217 @@
+[
+ {
+  "batch": "book-dili-xb1",
+  "keys": 898,
+  "chars": 19104
+ },
+ {
+  "batch": "book-huaxue-hs1-b",
+  "keys": 1082,
+  "chars": 16890
+ },
+ {
+  "batch": "book-wuli-hs3",
+  "keys": 1210,
+  "chars": 16810
+ },
+ {
+  "batch": "book-huaxue-hs1-a",
+  "keys": 883,
+  "chars": 16268
+ },
+ {
+  "batch": "book-huaxue-9x-a",
+  "keys": 1065,
+  "chars": 15791
+ },
+ {
+  "batch": "book-huaxue-hs2-b",
+  "keys": 969,
+  "chars": 15779
+ },
+ {
+  "batch": "book-huaxue-hs2-a",
+  "keys": 933,
+  "chars": 15488
+ },
+ {
+  "batch": "book-wuli-8x",
+  "keys": 997,
+  "chars": 15340
+ },
+ {
+  "batch": "book-wuli-8s",
+  "keys": 1055,
+  "chars": 14514
+ },
+ {
+  "batch": "book-huaxue-9s-b-b",
+  "keys": 879,
+  "chars": 14274
+ },
+ {
+  "batch": "book-huaxue-9s-a-b",
+  "keys": 889,
+  "chars": 14244
+ },
+ {
+  "batch": "book-wuli-hsx2",
+  "keys": 1021,
+  "chars": 14027
+ },
+ {
+  "batch": "book-huaxue-9s-b-a",
+  "keys": 873,
+  "chars": 13900
+ },
+ {
+  "batch": "book-wuli-9-b",
+  "keys": 892,
+  "chars": 13669
+ },
+ {
+  "batch": "book-wuli-9-a",
+  "keys": 828,
+  "chars": 12670
+ },
+ {
+  "batch": "misc",
+  "keys": 1790,
+  "chars": 12635
+ },
+ {
+  "batch": "book-wuli-hs1",
+  "keys": 943,
+  "chars": 12632
+ },
+ {
+  "batch": "book-huaxue-9x-b",
+  "keys": 938,
+  "chars": 12050
+ },
+ {
+  "batch": "book-dili-7s",
+  "keys": 674,
+  "chars": 11771
+ },
+ {
+  "batch": "book-wuli-hsx1-a",
+  "keys": 874,
+  "chars": 11724
+ },
+ {
+  "batch": "book-huaxue-9s-a-a",
+  "keys": 802,
+  "chars": 11686
+ },
+ {
+  "batch": "books-toc",
+  "keys": 1506,
+  "chars": 11277
+ },
+ {
+  "batch": "book-huaxue-hsx1",
+  "keys": 882,
+  "chars": 10864
+ },
+ {
+  "batch": "book-wuli-hsx1-b",
+  "keys": 527,
+  "chars": 9972
+ },
+ {
+  "batch": "book-shuxue-9s",
+  "keys": 612,
+  "chars": 8417
+ },
+ {
+  "batch": "kit-mid",
+  "keys": 721,
+  "chars": 8006
+ },
+ {
+  "batch": "book-wuli-hs2",
+  "keys": 526,
+  "chars": 6935
+ },
+ {
+  "batch": "book-dili-bx1",
+  "keys": 307,
+  "chars": 6472
+ },
+ {
+  "batch": "book-dili-8s",
+  "keys": 268,
+  "chars": 6363
+ },
+ {
+  "batch": "kit-small",
+  "keys": 833,
+  "chars": 6037
+ },
+ {
+  "batch": "book-wuli-hsx3",
+  "keys": 343,
+  "chars": 5457
+ },
+ {
+  "batch": "book-shuxue-8x",
+  "keys": 303,
+  "chars": 4464
+ },
+ {
+  "batch": "book-dili-8x",
+  "keys": 164,
+  "chars": 3632
+ },
+ {
+  "batch": "book-shuxue-7s",
+  "keys": 191,
+  "chars": 3490
+ },
+ {
+  "batch": "kit-big",
+  "keys": 266,
+  "chars": 3428
+ },
+ {
+  "batch": "book-huaxue-hsx3",
+  "keys": 273,
+  "chars": 2935
+ },
+ {
+  "batch": "book-dili-xb2",
+  "keys": 112,
+  "chars": 2655
+ },
+ {
+  "batch": "book-dili-bx2",
+  "keys": 107,
+  "chars": 2433
+ },
+ {
+  "batch": "book-shuxue-7x",
+  "keys": 84,
+  "chars": 1210
+ },
+ {
+  "batch": "book-shuxue-8s",
+  "keys": 107,
+  "chars": 1108
+ },
+ {
+  "batch": "book-huaxue-hsx2",
+  "keys": 76,
+  "chars": 867
+ },
+ {
+  "batch": "ui",
+  "keys": 28,
+  "chars": 143
+ },
+ {
+  "batch": "data",
+  "keys": 1,
+  "chars": 16
+ }
+]

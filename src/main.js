@@ -15,6 +15,39 @@ import { getBook, bookList, bookHref, shelfHref, currentBookId, getManifest, fil
 import { bootHome } from './home/Home.js';
 import { bookmark, rememberLast } from './home/progress.js';
 import { bootGeoWorld } from './world/GeoWorld.js';
+import { getLang, setLang, T, tHTML, registerDict } from './i18n/i18n.js';
+import UI_JA from './i18n/ui-ja.js';
+import DATA from './i18n/data/all.js';
+
+// 双语字典：活页/目录的译文批次在前，界面固定文字在后（优先）
+for (const d of Object.values(DATA)) registerDict(d);
+registerDict(UI_JA);
+
+// 语言切换器（右上角）：存偏好后刷新，整页按新语言重画
+addEventListener('DOMContentLoaded', () => {
+  const seg = document.getElementById('lang-seg');
+  if (!seg) return;
+  for (const b of seg.querySelectorAll('button')) {
+    b.setAttribute('aria-pressed', String(getLang() === b.dataset.lang));
+    b.addEventListener('click', () => setLang(b.dataset.lang));
+  }
+  const hint = document.getElementById('hint');
+  if (hint) hint.innerHTML = tHTML(hint.textContent.trim());
+  const copy = document.getElementById('copy');
+  if (copy) copy.innerHTML = tHTML(copy.textContent.trim());
+  // 顶栏静态文案（写在 index.html 里的按钮、品牌）：逐个文本节点翻译
+  const cjk = (t) => /[一-鿿]/.test(t);
+  const walk = (el) => {
+    for (const n of [...el.childNodes]) {
+      if (n.nodeType === 3) { if (cjk(n.textContent)) n.textContent = T(n.textContent); }
+      else if (n.nodeType === 1 && n.id !== 'stamp-count') walk(n);
+    }
+  };
+  for (const sel of ['#hud-top .brand', '#btn-shelf', '#btn-globe', '#btn-toc', '#btn-live']) {
+    const el = document.querySelector(sel);
+    if (el) walk(el);
+  }
+});
 import { helpButton, firstLesson, firstStamp } from './ui/tips.js';
 
 const $ = (s) => document.querySelector(s);
@@ -49,7 +82,7 @@ const BOOK_ID = currentBookId();
 async function bootBook(id, { stage = null, handoff = null } = {}) {
   const content = getBook(id);
   const manifest = await getManifest(content.id);
-  $('#book-title').textContent = content.full;
+  $('#book-title').textContent = T(content.full);
   document.title = `活页课本 · ${content.full}`;
 
   stage ||= new Stage($('#c'));
@@ -118,15 +151,15 @@ async function bootBook(id, { stage = null, handoff = null } = {}) {
   // ---------- 界面 ----------
   const pageLabel = () => {
     const [l, r] = book.spread, off = manifest.pageOffset;
-    const name = (i) => (i == null ? null : i === 0 ? '封面' : i === manifest.pageCount - 1 ? '封底' : i - off >= 1 ? `第 ${i - off} 页` : '前言·目录');
-    if (book.current === 0) return '封面';
-    if (book.current === book.leafCount) return '封底';
+    const name = (i) => (i == null ? null : i === 0 ? T('封面') : i === manifest.pageCount - 1 ? T('封底') : i - off >= 1 ? `${T('第 ')}${i - off}${T(' 页')}` : T('前言·目录'));
+    if (book.current === 0) return T('封面');
+    if (book.current === book.leafCount) return T('封底');
     const a = name(l), b = name(r);
-    if (l != null && r != null && l - off >= 1) return `第 ${l - off}–${r - off} 页`;
+    if (l != null && r != null && l - off >= 1) return `${T('第 ')}${l - off}–${r - off}${T(' 页')}`;
     return b || a;
   };
   const updateUI = () => {
-    $('#page-label').textContent = pageLabel();
+    $('#page-label').textContent = T(pageLabel());
     $('#btn-prev').disabled = book.current === 0;
     $('#btn-next').disabled = book.current === book.leafCount;
     const ids = Object.keys(content.lessons);
@@ -180,7 +213,7 @@ async function bootBook(id, { stage = null, handoff = null } = {}) {
     body.innerHTML = '';
     const off = manifest.pageOffset;
     if (kind === 'toc') {
-      $('#drawer-title').textContent = '目录';
+      $('#drawer-title').textContent = T('目录');
       const livePages = new Map(content.spots.map((s) => [s.page, s]));
       for (const ch of manifest.chapters) {
         body.append(h('div', { class: 'toc-ch', onclick: () => { gotoPage(ch.page); drawer.hidden = true; } }, ch.title, h('span', {}, ch.page == null || ch.page - off < 1 ? '' : ch.page - off)));
@@ -192,7 +225,7 @@ async function bootBook(id, { stage = null, handoff = null } = {}) {
         });
       }
     } else if (kind === 'shelf') {
-      $('#drawer-title').textContent = '书架';
+      $('#drawer-title').textContent = T('书架');
       for (const b of bookList()) {
         const c = getBook(b.id);
         const done = Object.keys(c.lessons).filter((id) => stamps.has(id)).length;
@@ -201,7 +234,7 @@ async function bootBook(id, { stage = null, handoff = null } = {}) {
           h('div', {}, h('h4', {}, b.full), h('p', {}, `活页 ${Object.keys(c.lessons).length} 张 · 已盖章 ${done}`))));
       }
     } else {
-      $('#drawer-title').textContent = '这本书的活页';
+      $('#drawer-title').textContent = T('这本书的活页');
       const seen = new Set();
       for (const s of content.spots) {
         if (seen.has(s.lesson)) continue;

@@ -1,4 +1,5 @@
 import { viewport } from './viewport.js';
+import { tTag, T } from '../i18n/i18n.js';
 import * as THREE from 'three';
 
 // 钉在 3D 位置上的 HTML 小标签（字比贴图清楚，也方便用课本字体）。
@@ -10,7 +11,7 @@ addEventListener('pointermove', (e) => { mouse.x = e.clientX; mouse.y = e.client
 export function tag(text, cls = '', onClick) {
   const el = document.createElement('div');
   el.className = `tag3d ${cls}${onClick ? ' btn' : ''}`;
-  el.innerHTML = text;
+  el.innerHTML = tTag(text);
   if (onClick) el.addEventListener('click', (e) => { e.stopPropagation(); onClick(); });
   document.body.appendChild(el);
   const t = {
@@ -19,7 +20,7 @@ export function tag(text, cls = '', onClick) {
     follow(obj, offset = new THREE.Vector3()) { this.obj = obj; this.offset = offset; return this; },
     /** 钉在 obj 的局部坐标 (x, y, z) 上，每帧跟着 obj 走。 */
     loc(obj, x, y, z) { this.obj = obj; (this.offset ||= new THREE.Vector3()).set(x, y, z); return this; },
-    text(s) { if (el._t !== s) { el.innerHTML = s; el._t = s; } return this; },
+    text(s) { if (el._t !== s) { el.innerHTML = tTag(s); el._t = s; } return this; },
     show(on) { this.visible = on; return this; },
     remove() { el.remove(); tags.delete(t); },
   };
