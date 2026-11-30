@@ -1,11 +1,12 @@
 // 长难句拆开（英语阅读用；只给英语用）。真 3D：句子在自己的一层 WebGL 里（盖在变暗、虚化的课文画面上）。
 // 句子从字幕的位置升起来排成一行 → 拆开：主干留在最前面一层，修饰一层一层退到后面、往下挂，光线连回它说明的那个词，
 // 每一层后面有一张淡淡的玻璃片，镜头转到侧前方，一眼看出前后几层 → 再一步，每一块上方出它回答的问题
-// （What kind of record? 什么样的唱片？），不用语法术语 → 再一步换成中文语序，说明“什么样的”那几块挪到名词前面，每块下面出中文。
+// （What kind of record? 什么样的唱片？），不用语法术语 → 最后一步顺着读：各块按英语原来的顺序排回一行，每块下面按这个顺序出中文意思，
+// 让学生看到不用倒过来也能读懂（课标要的是按意群顺读；倒成中文语序会练成边读边翻译，难句也倒不动）。
 // 没有按钮和滑块：老师用翻页笔一步一步推；在画面上拖动可以把整个结构转过来看。
 // 进场从字幕里那一句原来的位置升起来、背后的画面退虚；退场时各块飞回字幕那一行、画面回焦（像显微镜推近看语言，再退回来看世界）。
 // 术语（定语从句、被动语态……）默认不出，老师要收口讲考点时打开，每一块下面淡淡一行；不给逐词标词性。
-// data: { nodes: [{ id, t, kind: 'trunk' | 'mod' | 'clause', head, q, qz, g, gl }], en: 英文顺序, zh: 中文顺序（没有就不做这一步） }
+// data: { nodes: [{ id, t, kind: 'trunk' | 'mod' | 'clause', head, q, qz, g: 顺读的中文意思, gl: 术语 }], en: 英文顺序 }
 import * as THREE from 'three';
 import { Line2 } from 'three/examples/jsm/lines/Line2.js';
 import { LineGeometry } from 'three/examples/jsm/lines/LineGeometry.js';
@@ -144,7 +145,7 @@ export function sentenceAnatomy({ root, tick, sfx = null }) {
     state = s; t0 = performance.now();
     if (s === 0) { layoutLine(D.en); view.tyaw = 0; view.tpitch = 0; }
     if (s === 1 || s === 2) { layoutTree(); view.tyaw = s === 1 ? -0.4 : -0.2; view.tpitch = -0.17; if (s === 1) { sfx?.whoosh(1.3, 0.55); nodes.forEach((n, i) => { if (n.kind !== 'trunk') setTimeout(() => { if (state === s) sfx?.tick(0.25 + 0.12 * (n.lv || 1)); }, 420 + i * 110); }); } }
-    if (s === 3) { layoutLine(D.zh); view.tyaw = 0; view.tpitch = 0; sfx?.chime(); }
+    if (s === 3) { layoutLine(D.en); view.tyaw = 0; view.tpitch = 0; sfx?.chime(); }
     view.user = 0; view.userP = 0;
   };
 
@@ -205,7 +206,7 @@ export function sentenceAnatomy({ root, tick, sfx = null }) {
 
   return {
     get on() { return wrap.classList.contains('on'); },
-    get steps() { return D?.zh ? 3 : 2; },
+    get steps() { return D?.nodes.some((n) => n.g) ? 3 : 2; },
     get stepNo() { return state === 0 ? 1 : state; },
     get terms() { return terms; },
     setTerms(on) { terms = !!on; },
@@ -219,7 +220,7 @@ export function sentenceAnatomy({ root, tick, sfx = null }) {
     },
     step(d) {
       const s = state === 0 ? 1 : state, n = s + d;
-      if (n < 1 || n > (D.zh ? 3 : 2)) { this.close(); return false; }
+      if (n < 1 || n > this.steps) { this.close(); return false; }
       setState(n); return true;
     },
     close() {          // 各块飞回字幕那一行，画面回焦

@@ -97,35 +97,35 @@ const NODES = [
   { c: 4, s: 5, x: 0.8, y: 0.42, t: 'reach the stars' },
 ];
 
-// 长难句拆开（第几段:第几句）：主干、修饰挂在哪个词上、每一块回答什么问题、中文怎么排
+// 长难句拆开（第几段:第几句）：主干、修饰挂在哪个词上、每一块回答什么问题、顺着英语的顺序每一块是什么意思（g）、术语（gl）
 const ANAT = {
   'p2:0': {
     nodes: [
-      { id: 'obj', t: 'The man-made object', kind: 'trunk', g: '人造物体', gl: '主语' },
-      { id: 'which', t: 'which has travelled farthest from Earth', kind: 'mod', head: 'obj', q: 'Which object?', qz: '哪一个物体？', g: '离地球最远的', gl: '定语从句' },
+      { id: 'obj', t: 'The man-made object', kind: 'trunk', g: '这个人造物体', gl: '主语' },
+      { id: 'which', t: 'which has travelled farthest from Earth', kind: 'mod', head: 'obj', q: 'Which object?', qz: '哪一个物体？', g: '它飞得离地球最远', gl: '定语从句' },
       { id: 'is', t: 'is', kind: 'trunk', g: '是', gl: '系动词' },
       { id: 'v1', t: 'Voyager 1.', kind: 'trunk', g: '旅行者 1 号。', gl: '表语' },
     ],
-    en: ['obj', 'which', 'is', 'v1'], zh: ['which', 'obj', 'is', 'v1'],
+    en: ['obj', 'which', 'is', 'v1'],
   },
   'p2:2': {
     nodes: [
       { id: 'cond', t: 'In case Voyager 1 is found by alien life,', kind: 'clause', head: 'carried', q: 'In what case?', qz: '什么情况下用得上？', g: '万一旅行者 1 号被外星生命发现，', gl: '条件状语从句 · 被动' },
-      { id: 'rec', t: 'a special record', kind: 'trunk', g: '特别唱片', gl: '主语' },
-      { id: 'with', t: 'with sounds and pictures', kind: 'mod', head: 'rec', q: 'What kind of record?', qz: '什么样的唱片？', g: '载有……声音和图片的', gl: '介词短语 · 后置定语' },
-      { id: 'from', t: 'from Earth', kind: 'mod', head: 'with', q: 'From where?', qz: '从哪里来的？', g: '来自地球的', gl: '介词短语 · 后置定语' },
+      { id: 'rec', t: 'a special record', kind: 'trunk', g: '一张特别的唱片', gl: '主语' },
+      { id: 'with', t: 'with sounds and pictures', kind: 'mod', head: 'rec', q: 'What kind of record?', qz: '什么样的唱片？', g: '载有声音和图片', gl: '介词短语 · 后置定语' },
+      { id: 'from', t: 'from Earth', kind: 'mod', head: 'with', q: 'From where?', qz: '从哪里来的？', g: '来自地球', gl: '介词短语 · 后置定语' },
       { id: 'carried', t: 'is carried on board.', kind: 'trunk', g: '被带上了飞船。', gl: '谓语 · 被动语态' },
     ],
-    en: ['cond', 'rec', 'with', 'from', 'carried'], zh: ['cond', 'from', 'with', 'rec', 'carried'],
+    en: ['cond', 'rec', 'with', 'from', 'carried'],
   },
   'p4:3': {
     nodes: [
       { id: 'while', t: 'While this is not possible right now,', kind: 'clause', head: 'hope', q: 'Although…', qz: '虽然……', g: '虽然现在还做不到，', gl: '让步状语从句' },
       { id: 'with', t: 'with nations and scientists cooperating with one another,', kind: 'mod', head: 'hope', q: 'On what condition?', qz: '靠什么？', g: '只要各国和科学家们相互合作，', gl: 'with 复合结构 · 状语' },
-      { id: 'hope', t: 'there is hope', kind: 'trunk', g: '这样的希望是有的。', gl: 'there be 句型 · 主干' },
-      { id: 'that', t: 'that the necessary technology will be developed.', kind: 'mod', head: 'hope', q: 'Hope for what?', qz: '希望什么？', g: '需要的技术会被研发出来——', gl: '同位语从句 · 被动' },
+      { id: 'hope', t: 'there is hope', kind: 'trunk', g: '就有希望', gl: 'there be 句型 · 主干' },
+      { id: 'that', t: 'that the necessary technology will be developed.', kind: 'mod', head: 'hope', q: 'Hope for what?', qz: '希望什么？', g: '需要的技术会被研发出来。', gl: '同位语从句 · 被动' },
     ],
-    en: ['while', 'with', 'hope', 'that'], zh: ['while', 'with', 'that', 'hope'],
+    en: ['while', 'with', 'hope', 'that'],
   },
 };
 
