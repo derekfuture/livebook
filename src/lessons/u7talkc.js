@@ -177,7 +177,7 @@ export default {
                 vec3 col = c.rgb * lit + uRim * edge * 0.55 * (0.6 + 0.4 * max(dot(normalize(n.xy + 1e-4), normalize(-uKeyDir.xy + 1e-4)), 0.0));
                 float g = dot(col, vec3(0.3, 0.59, 0.11)); col = mix(col, vec3(g), uGrey);
                 float waist = smoothstep(0.02, 0.24, vUv.y);          // 腰下面那一刀淡进暗处，不留一条硬边
-                gl_FragColor = vec4(col * waist, waist); }`,
+                gl_FragColor = vec4(col, waist); }`,
           });
           normalFrom(tex).then((n) => { m.uniforms.nmap.value = n; });
           return m;

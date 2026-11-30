@@ -194,7 +194,7 @@ export default {
                 float edge = pow(clamp(1.0 - n.z, 0.0, 1.0), 1.6);
                 vec3 col = c.rgb * lit + uRim * edge * 0.55;
                 float waist = smoothstep(0.0, 0.16, vUv.y) * uFade;
-                gl_FragColor = vec4(col * waist, waist); }`,
+                gl_FragColor = vec4(col, waist); }`,
           });
           normalFrom(tex).then((n) => { m.uniforms.nmap.value = n; });
           return m;
