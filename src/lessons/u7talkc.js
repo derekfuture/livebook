@@ -48,6 +48,8 @@ const PEOPLE = {
 
 const CSS = `
 .c-sub{position:absolute;left:0;right:0;bottom:0;z-index:4;pointer-events:none;padding:17vh 8vw 6.5vh;text-align:center;background:linear-gradient(to top,rgba(6,5,4,.96) 0%,rgba(6,5,4,.86) 30%,rgba(6,5,4,.45) 62%,rgba(6,5,4,0) 100%);transition:opacity .5s}
+.c-sub.solid{background:linear-gradient(to top,rgba(6,5,4,.99) 0%,rgba(6,5,4,.97) 48%,rgba(6,5,4,.6) 75%,rgba(6,5,4,0) 100%)}
+.c-scrim{position:absolute;left:0;right:0;bottom:0;height:30vh;z-index:3;pointer-events:none;opacity:0;transition:opacity .6s;background:linear-gradient(to top,rgba(10,8,6,.96) 0%,rgba(10,8,6,.82) 40%,rgba(10,8,6,0) 100%)}
 .c-sub .en .rc{border-bottom:2px solid rgba(170,205,255,.6);padding-bottom:1px}
 .c-sub .who{font:600 clamp(12px,1vw,15px)/1.4 "PingFang SC",sans-serif;letter-spacing:.14em;color:rgba(255,220,170,.82);text-transform:uppercase;margin-bottom:6px}
 .c-sub .en{font:400 clamp(20px,1.85vw,32px)/1.45 Georgia,serif;color:#fff;text-shadow:0 1px 12px rgba(0,0,0,.8)}
@@ -59,14 +61,14 @@ const CSS = `
 .c-wipe{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;background:radial-gradient(circle at var(--x,50%) var(--y,60%),rgba(255,236,200,1) 0,rgba(255,214,150,.9) 14%,rgba(255,190,110,.35) 32%,rgba(255,190,110,0) 60%)}
 .c-q .gap{display:inline-block;min-width:4.2em;height:.16em;vertical-align:.12em;margin:0 .2em;border-radius:3px;background:linear-gradient(90deg,rgba(255,206,120,.2),rgba(255,206,120,.95),rgba(255,206,120,.2));box-shadow:0 0 16px rgba(255,190,110,.9)}
 .c-q{position:absolute;left:50%;top:12vh;transform:translateX(-50%);z-index:4;pointer-events:none;text-align:center;font:600 clamp(26px,2.8vw,48px)/1.25 Georgia,serif;color:#fff;text-shadow:0 2px 22px rgba(0,0,0,.9);transition:opacity .6s;width:max-content;max-width:86vw}
-.c-ends{position:absolute;left:0;right:0;bottom:0;z-index:5;padding:14vh 5vw 5.5vh;text-align:center;pointer-events:none;opacity:0;transition:opacity .5s;background:linear-gradient(to top,rgba(6,5,4,.95) 0%,rgba(6,5,4,.8) 40%,rgba(6,5,4,0) 100%);font:400 clamp(20px,1.9vw,34px)/1.7 Georgia,serif;color:rgba(255,255,255,.82)}
+.c-ends{position:absolute;left:0;right:0;bottom:0;z-index:5;padding:12vh 4vw 5vh;text-align:center;pointer-events:none;opacity:0;transition:opacity .5s;background:linear-gradient(to top,rgba(6,5,4,.96) 0%,rgba(6,5,4,.86) 45%,rgba(6,5,4,0) 100%);font:400 clamp(24px,2.35vw,40px)/1.6 Georgia,serif;color:rgba(255,255,255,.94)}
 .c-ends.on{opacity:1}
 .c-ends b{display:none}
-.c-ends span{display:inline-block;margin:0 .7em;pointer-events:auto;cursor:pointer;border-bottom:2px solid rgba(255,206,120,.35);transition:color .4s,border-color .4s}
+.c-ends span{display:inline-block;margin:0 .55em;pointer-events:auto;cursor:pointer;border-bottom:2px solid rgba(255,206,120,.4);transition:color .4s,border-color .4s;text-shadow:0 1px 10px rgba(0,0,0,.9)}
 .c-ends span:hover{color:#fff}
 .c-ends span.on{color:#ffcf7a;border-color:#ffcf7a}
 .c-qdim{position:absolute;left:0;right:0;top:0;height:34vh;z-index:3;pointer-events:none;opacity:0;transition:opacity .6s;background:linear-gradient(to bottom,rgba(6,5,4,.92),rgba(6,5,4,.7) 55%,rgba(6,5,4,0))}
-.c-tag{transform:translate(-50%,-100%);font:italic 600 clamp(18px,1.5vw,26px)/1 Georgia,serif;color:#3d2415;white-space:nowrap;padding:4px 10px;border-radius:6px;background:rgba(250,244,230,.82)}
+.c-tag{transform:translate(-50%,-100%);font:italic 600 clamp(18px,1.5vw,26px)/1 Georgia,serif;color:#3d2415;white-space:nowrap;text-shadow:0 0 6px rgba(255,250,236,.9)}
 .c-ctl{position:absolute;right:24px;bottom:22px;z-index:6;display:flex;gap:2px;padding:5px;border-radius:30px;background:rgba(10,8,6,.5);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:opacity .6s}
 .c-ctl button{height:40px;min-width:40px;padding:0 13px;border-radius:20px;border:0;background:none;color:rgba(255,255,255,.88);font:500 14px "PingFang SC",sans-serif;cursor:pointer;white-space:nowrap}
 .c-ctl button:hover{background:rgba(255,255,255,.1)}
@@ -96,7 +98,7 @@ export default {
     return {
       group, card: false, place: 'spread', size: { w: 0.1, d: 0.1, h: 0.05 },
       mount(u) {
-        W = englishWorld(u, { crumb: '人教版 英语 九年级上册 · Unit 7 Feel the Rhythm', title: 'What do you like about music? · Section A 1a–1d（版本 C）', unit: '', director: false, exposure: 1.0, bloom: { strength: 0.22, radius: 0.45, threshold: 0.93 }, vignette: 0.4 });
+        W = englishWorld(u, { crumb: '人教版 英语 九年级上册 · Unit 7 Feel the Rhythm', title: 'What do you like about music? · Section A 1a–1d（版本 C）', unit: '', director: false, exposure: 1.0, bloom: { strength: 0.15, radius: 0.45, threshold: 0.94 }, vignette: 0.4 });
         style = document.createElement('style'); style.textContent = CSS; document.head.appendChild(style);
         const { camera, scene, root } = W;
         const V3 = THREE.Vector3;
@@ -170,7 +172,7 @@ export default {
             fragmentShader: `uniform sampler2D map; uniform sampler2D nmap; uniform vec3 uAmb; uniform vec3 uKey; uniform vec3 uKeyDir; uniform vec3 uRim; uniform float uSpot; uniform vec2 uSpotC; uniform float uSpotR; uniform float uGrey; varying vec2 vUv;
               void main(){ vec4 c = texture2D(map, vUv); if (c.a < 0.5) discard;
                 vec3 n = texture2D(nmap, vUv).xyz * 2.0 - 1.0; n = normalize(n + vec3(0.0, 0.0, 0.0001));
-                float nl = max(dot(n, uKeyDir), 0.0) * 0.75 + 0.25;
+                float nl = max(dot(n, uKeyDir), 0.0) * 0.6 + 0.4;
                 float sp = 1.0 - smoothstep(uSpotR * 0.55, uSpotR * 1.25, distance(vec2(vUv.x, vUv.y * 1.35), vec2(uSpotC.x, uSpotC.y * 1.35)));
                 vec3 lit = uAmb + uKey * nl * mix(1.0, sp, uSpot);
                 float edge = pow(clamp(1.0 - n.z, 0.0, 1.0), 1.6);
@@ -220,6 +222,13 @@ export default {
           SL[key] = { key, p, g, pv, pg, beams, spot, dust, pool, mic, handle, micYou, poses, cur: null, mode: 'off', genreA: 0, beamA: 0, spotA: 0, frozen: false, beat: 0, H, view: () => ({ tgt: g.position.clone().add(new V3(0, H * 0.62, 0)), pos: g.position.clone().add(new V3(0, H * 0.72, 4.7)) }) };
         });
         const pose = (s, name) => { if (s.cur === name) return; for (const [k, m] of Object.entries(s.poses)) m.visible = k === name; s.cur = name; };
+        // Debbie 说不喜欢说唱的时候，Jack 从左边探半个身子进来，蔫了（从版本 B 搬过来）
+        const peek = (() => {
+          const f = FIG.jack_slump, kpx = SL.deb.H / FIG.jack_talk.h, w = f.w * kpx, h = f.h * kpx, mat = personMat(loadTex(`${IMG}ch/jack_slump.webp`));
+          const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat); m.position.set(-1.55, h / 2 - 0.02, 0.45); m.visible = false; SL.deb.g.add(m);
+          return { m, x: -1.95, xTo: -1.95 };
+        })();
+        W.tick((dt) => { peek.x += (peek.xTo - peek.x) * Math.min(1, dt * 5); peek.m.position.x = peek.x; peek.m.visible = peek.x > -1.9; });
         // 现场的三种光：听（柔和的冷暖光）、停住（顶光一束，其余都暗下去）、揭晓（这种音乐的光和背景）
         const LOOK = {
           listen: { amb: [0.55, 0.53, 0.55], key: [0.95, 0.9, 0.82], spot: 0, plate: 0.34, genre: 0, beams: 0, top: 0, rim: 0, vig: 0.4 },          // 听：远处是走廊，暗暗的、暖的
@@ -254,7 +263,7 @@ export default {
         let actOn = null;
         mus.onBeat((i) => {
           const s = actOn; if (!s || s.mode !== 'reveal') return;
-          s.beat = 1; R.shake = s.p.genre === 'rock' ? 0.8 : s.p.genre === 'rap' ? 0.6 : 0.25;
+          s.beat = 1; R.shake = (s.p.genre === 'rock' ? 0.8 : s.p.genre === 'rap' ? 0.6 : 0.25) * (active === LUA ? 0.5 : 1);
           const acts = s.p.act; pose(s, acts[i % acts.length]);
           const m = s.poses[s.cur]; if (m) { m.scale.y = 0.975; setTimeout(() => { m.scale.y = 1; }, 90); }
         });
@@ -265,6 +274,7 @@ export default {
         const fmt = (s, shown) => s.replace(/⟨([^⟩]+)⟩/g, (m, w) => (shown ? `<span class="rc">${w}</span>` : w)).replace(/\{([^}]+)\}/g, (m, w) => (shown ? `<span class="k">${w}</span>` : '<span class="gap"></span>'));          // 揭晓以后，that 引出的那半句下面一道细线（这一单元的定语从句）
         const showLine = (id, { shown = false, first = false } = {}) => { const L = LINES[id]; sub.querySelector('.who').textContent = WHO[L.who]; sub.querySelector('.en').innerHTML = fmt(first && L.b ? L.b : L.en, shown); sub.querySelector('.zh').textContent = L.zh; sub.classList.toggle('off', SUBL === 2); sub.classList.toggle('nozh', SUBL !== 1); sub.dataset.id = id; };
         const hideSub = () => sub.classList.add('off');
+        const solidSub = (on) => sub.classList.toggle('solid', on);          // 镜头在书上时字幕底下是实的，不压书上的印刷字
         let CUES = CUE0; fetch(assetUrl(`${AUD}cues.json`)).then((r) => (r.ok ? r.json() : null)).then((j) => { if (j) CUES = j; }).catch(() => {});
         let voice = null;
         const say = (id, { onKey, onEnd } = {}) => {
@@ -317,7 +327,7 @@ export default {
             await new Promise((x) => setTimeout(x, 800)); if (st()) return false;
           }
           await flash(fromBook ? 720 : 520); if (st()) return false;
-          active = s; setLook(s, look); pose(s, poseName); s.frozen = false; R.orbitTo = 0; R.pushTo = 0; R.orbit = 0; R.push = 0;
+          solidSub(false); active = s; setLook(s, look); pose(s, poseName); s.frozen = false; R.orbitTo = 0; R.pushTo = 0; R.orbit = 0; R.push = 0;
           const v = s.view(); cut({ tgt: v.tgt, pos: v.pos.clone().add(new V3(0, -0.05, -0.6)) }); fly(v, 1.4);
           return true;
         };
@@ -331,7 +341,7 @@ export default {
           setLook(s, 'reveal'); s.frozen = false; R.orbitTo = -0.04; R.pushTo = -0.04; actOn = s;
           sub.querySelector('.en').innerHTML = fmt(LINES[sub.dataset.id]?.en || '', true);
           if (s.key === 'deb' && SHOT_NAME() === 'd1') {          // 不怎么喜欢说唱：说唱的冷光一亮就灭，她委婉地摆手
-            actOn = null; pose(s, 'no'); s.pg.material.map = PLATE.rap; mus.play('rap'); setTimeout(() => { if (active === s) { mus.cut(); setLook(s, 'listen'); pose(s, 'no'); sfx.hit?.(0.4); } }, 1400);          // 说唱的冷光一亮就灭，她还摆着手
+            actOn = null; pose(s, 'no'); s.pg.material.map = PLATE.rap; mus.play('rap'); setTimeout(() => { if (active === s) { mus.cut(); setLook(s, 'listen'); pose(s, 'no'); sfx.hit?.(0.4); peek.xTo = -1.45; } }, 1400);          // 说唱的冷光一亮就灭，她还摆着手
             return;
           }
           s.pg.material.map = PLATE[s.p.genre]; mus.play(s.p.genre); sfx.swell?.(0.8, 0.35);
@@ -346,7 +356,7 @@ export default {
         const V1D = () => bookView([150, 1620, 1320, 1900], { fill: 0.9, el: 70 });
         const qdim = el('c-qdim'); const q = el('c-q'); q.style.opacity = 0;
         const ask = (html) => { q.innerHTML = html; q.style.opacity = html ? 1 : 0; qdim.style.opacity = html ? 1 : 0; };          // 问题下面压暗一层，不压在书上的字上
-        const base = () => { for (const o of Object.values(SL)) { o.micYou.userData.on = false; o.mic.visible = o.handle.visible = true; } stopVoice(); hideSub(); ask(''); R.orbitTo = 0; R.pushTo = 0; for (const s of Object.values(SL)) { s.frozen = false; setLook(s, 'listen'); } };
+        const base = () => { peek.xTo = -1.95; luReset(); solidSub(false); for (const o of Object.values(SL)) { o.micYou.userData.on = false; o.mic.visible = o.handle.visible = true; } stopVoice(); hideSub(); ask(''); R.orbitTo = 0; R.pushTo = 0; for (const s of Object.values(SL)) { s.frozen = false; setLook(s, 'listen'); } };
         const atBook = (view, flyIt = true) => { active = null; actOn = null; R.orbit = R.orbitTo = 0; R.push = R.pushTo = 0; if (flyIt) fly(view, 1.2); else cut(view); };
         const ONE_A = ['pingtan', 'opera', 'xintianyou'];
         const lineShot = (id, key, extra = {}) => ({ name: id, run: async (st) => {
@@ -356,7 +366,7 @@ export default {
           say(id, { onKey: extra.first ? null : () => { if (!st()) freeze(s); }, onEnd: () => { if (!st() && extra.auto) S.next(); } });
         } });
         const hanShot = (id, key, extra = {}) => ({ name: id, run: async (st) => {          // Han Lin（就是我们）问下一个人：镜头在书上这一行
-          base(); clearMarks((k) => !k.startsWith('row-')); doneUpTo(extra.done ?? 0);
+          base(); solidSub(true); clearMarks((k) => !k.startsWith('row-')); doneUpTo(extra.done ?? 0);
           const r = PG.rows[PEOPLE[key].k]; atBook(bookView([PG.table[0], r[0] - 60, PG.table[2], r[1] + 60], { fill: 0.9, el: 72 }));
           showLine(id); say(id, { onEnd: () => { if (!st() && extra.auto) S.next(); } });
         } });
@@ -368,14 +378,40 @@ export default {
           setTimeout(() => { if (!st() && key !== 'deb') S.next(); }, 1900);          // 答案写好，接着 Han 问下一个人，不用老师多按一下
         } });
         let SHOT = null; const SHOT_NAME = () => SHOT?.name;
+        const LU = (() => {          // 1d：四个人站成一排看着全班（远处是走廊）；选到谁，谁往前一步，背后亮起他（她）的音乐世界
+          const g = new THREE.Group(); g.position.set(320, 0, 0); scene.add(g);
+          const plateGeo = new THREE.PlaneGeometry(16, 9);
+          const hallM = new THREE.Mesh(plateGeo, new THREE.MeshBasicMaterial({ map: PLATE.hall, depthWrite: false, fog: false })); hallM.position.set(0, 1.2, -6); hallM.renderOrder = -2; hallM.material.color.setScalar(0.5); g.add(hallM);
+          const gen = new THREE.Mesh(plateGeo, new THREE.MeshBasicMaterial({ map: PLATE.folk, transparent: true, opacity: 0, depthWrite: false, fog: false })); gen.position.set(0, 1.2, -5.99); gen.renderOrder = -1; g.add(gen);
+          const people = {};
+          ['teng', 'clar', 'jack', 'deb'].forEach((key, i) => {
+            const p = PEOPLE[key], pg = new THREE.Group(); g.add(pg); const kpx = 1.45 / FIG[`${p.k}_talk`].h, poses = {};
+            for (const name of p.poses) { const f = FIG[`${p.k}_${name}`]; if (!f) continue; const w = f.w * kpx, h = f.h * kpx, mat = personMat(loadTex(`${IMG}ch/${p.k}_${name}.webp`)); mat.uniforms.uAmb.value.setRGB(0.6, 0.57, 0.56); const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat); m.position.set((0.5 - f.waist) * w, h / 2 - 0.02, 0); m.visible = false; pg.add(m); poses[name] = m; }
+            const home = new V3(-1.5 + i * 1.0, 0, -0.9);
+            people[key] = { key, p, g: pg, poses, cur: null, mode: 'listen', beat: 0, home, z: home.z, zTo: home.z, sc: 0.95, scTo: 0.95, H: 1.45 };
+          });
+          const view = { tgt: new V3(320, 1.45 * 0.78, -0.9), pos: new V3(320, 1.45 * 0.86, 5.5) };
+          return { g, gen, genA: 0, genTo: 0, people, view, chosen: null };
+        })();
+        const IDLE = { teng: 'listen', clar: 'listen', jack: 'talk', deb: 'listen' };
+        const luReset = () => { LU.chosen = null; LU.genTo = 0; for (const o of Object.values(LU.people)) { pose(o, IDLE[o.key]); o.zTo = o.home.z; o.scTo = 0.95; o.mode = 'listen'; for (const m of Object.values(o.poses)) m.material.uniforms.uRim.value.setRGB(0, 0, 0); } };
+        W.tick((dt, t) => {
+          LU.genA += (LU.genTo - LU.genA) * Math.min(1, dt * 3); LU.gen.material.opacity = LU.genA;
+          for (const o of Object.values(LU.people)) { o.z += (o.zTo - o.z) * Math.min(1, dt * 4); o.sc += (o.scTo - o.sc) * Math.min(1, dt * 4); o.g.position.set(o.home.x, Math.sin(t * 1.6 + o.home.x) * 0.004, o.z); o.g.scale.setScalar(o.sc); o.beat *= Math.exp(-dt * 5); if (o === LU.chosen) for (const m of Object.values(o.poses)) m.material.uniforms.uRim.value.setHex(o.p.col).multiplyScalar(0.45 + 0.35 * o.beat); }
+          scrimC.style.opacity = active === LUA ? 1 : 0;
+        });
+        const LUA = { key: 'lineup' };          // 镜头在这一排人前面时的 active
+        const scrimC = el('c-scrim');
         // 1d：全班说出自己的 I like music that …；老师点学生说的那一种（或者用翻页笔一种一种往下推），那个人的世界打开、他（她）的音乐响起
         const ENDS = [['tells a story', 'teng', 'sway'], ['I can dance to', 'clar', 'dance1'], ['has a strong rhythm', 'jack', 'nod1'], ['I can sing along to', 'deb', 'sing'], ['has beautiful lyrics', 'deb', 'sing']];
         const ends = el('c-ends', `<b>I like music that</b>${ENDS.map(([t], i) => `<span data-i="${i}">${t}</span>`).join('')}`);
-        const playEnd = async (i, st) => {
-          const [, key, poseName] = ENDS[i]; const s = SL[key]; ask(''); for (const o of Object.values(SL)) { o.micYou.userData.on = false; o.mic.visible = o.handle.visible = true; }
+        const toLineup = async (st, flashIt = true) => { if (active !== LUA) { if (flashIt) { await flash(520); if (st()) return false; } solidSub(false); active = LUA; R.orbit = R.orbitTo = 0; R.push = R.pushTo = 0; cut({ tgt: LU.view.tgt.clone(), pos: LU.view.pos.clone().add(new V3(0, 0, 0.5)) }); fly(LU.view, 1.2); } return true; };
+        const playEnd = async (i, st) => {          // 学生说了哪一种：那个人往前一步，背后亮起他（她）的音乐世界，跟着拍子动
+          const [, key, poseName] = ENDS[i]; ask('');
           ends.classList.add('on'); ends.querySelectorAll('span').forEach((x, j) => x.classList.toggle('on', j === i));
-          if (!(await enterSlice(key, st, { fromBook: false, poseName }))) return;
-          s.pg.material.map = PLATE[s.p.genre]; setLook(s, 'reveal'); actOn = s; mus.play(s.p.genre); sfx.swell?.(0.8, 0.35);
+          if (!(await toLineup(st))) return;
+          luReset(); const o = LU.people[key]; LU.chosen = o; o.zTo = o.home.z + 0.75; o.scTo = 1.06; o.mode = 'reveal'; pose(o, poseName);
+          LU.gen.material.map = PLATE[o.p.genre]; LU.genTo = 0.62; actOn = o; mus.play(o.p.genre); sfx.swell?.(0.8, 0.35);
         };
         ends.addEventListener('click', (e) => { const x = e.target.closest('span'); if (!x) return; const i = +x.dataset.i; const j = CH[ci].shots.findIndex((sh) => sh.name === `end${i}`); if (j >= 0) go(ci, j); });
         const CH = [
@@ -383,7 +419,7 @@ export default {
           { k: '1a', name: '1a', shots: [
             ...ONE_A.flatMap((m, i) => [
               { name: `1a${i}`, run: () => { base(); atBook(V1A()); veils.forEach((v, j) => { v.userData.to = j < i ? 0 : 0.98; }); picTags.forEach((t, j) => { t.hidden = j >= i; }); mus.play(m, { muffle: true }); } },
-              { name: `1a${i}r`, run: () => { veils[i].userData.to = 0; picTags[i].hidden = false; mus.play(m, { muffle: false }); sfx.chime?.(); } },
+              { name: `1a${i}r`, run: (st, seq) => { if (!seq) CH[1].shots[i * 2].run(st); veils[i].userData.to = 0; picTags[i].hidden = false; mus.play(m, { muffle: false }); sfx.chime?.(); } },
             ]),
             { name: '1aq', run: () => { base(); mus.stop(0.8); veils.forEach((v) => { v.userData.to = 0; }); picTags.forEach((t) => { t.hidden = false; }); atBook(V1A()); ask('What other kinds of music do you know?'); } },
           ], leave: () => { picTags.forEach((t) => { t.hidden = true; }); mus.stop(0.4); } },
@@ -404,9 +440,8 @@ export default {
           ] },
           { k: '1d', name: '1d', leave: () => { ends.classList.remove('on'); }, shots: [
             { name: 'q1', run: async (st) => { base(); if (!(await enterSlice('clar', st, { fromBook: false, poseName: 'talk' }))) return; showLine('q1'); say('q1', { onEnd: () => { if (!st()) pose(SL.clar, 'listen'); } }); } },
-            { name: '1dk', run: async (st, seq) => {          // 话筒转向全班：Clarice 看着你，话筒对着你，I like music that ____ . 等全班开口
-              const s = SL.clar; if (!seq || active !== s) { base(); if (!(await enterSlice('clar', st, { fromBook: false, poseName: 'listen' }))) return; }
-              stopVoice(); hideSub(); pose(s, 'listen'); s.micYou.userData.on = true; s.mic.visible = s.handle.visible = false; R.pushTo = 0.06;
+            { name: '1dk', run: async (st) => {          // 话筒转向全班：四个同学站成一排看着你，I like music that ____ . 等全班开口
+              base(); stopVoice(); hideSub(); if (!(await toLineup(st))) return; luReset(); mus.stop(0.5);
               ask('I like music that <span class="gap"></span> .');
               ends.classList.add('on'); ends.querySelectorAll('span').forEach((x) => x.classList.remove('on'));
             } },

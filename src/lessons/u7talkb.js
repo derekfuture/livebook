@@ -56,15 +56,15 @@ const CSS = `
 .c-wipe{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;background:radial-gradient(circle at var(--x,50%) var(--y,60%),rgba(255,236,200,1) 0,rgba(255,214,150,.9) 14%,rgba(255,190,110,.35) 32%,rgba(255,190,110,0) 60%)}
 .c-q .gap{display:inline-block;min-width:4.2em;height:.16em;vertical-align:.12em;margin:0 .2em;border-radius:3px;background:linear-gradient(90deg,rgba(255,206,120,.2),rgba(255,206,120,.95),rgba(255,206,120,.2));box-shadow:0 0 16px rgba(255,190,110,.9)}
 .c-q{position:absolute;left:50%;top:12vh;transform:translateX(-50%);z-index:4;pointer-events:none;text-align:center;font:600 clamp(26px,2.8vw,48px)/1.25 Georgia,serif;color:#fff;text-shadow:0 2px 22px rgba(0,0,0,.9);transition:opacity .6s;width:max-content;max-width:86vw}
-.c-ends{position:absolute;left:0;right:0;bottom:0;z-index:5;padding:14vh 5vw 5.5vh;text-align:center;pointer-events:none;opacity:0;transition:opacity .5s;background:linear-gradient(to top,rgba(6,5,4,.95) 0%,rgba(6,5,4,.8) 40%,rgba(6,5,4,0) 100%);font:400 clamp(20px,1.9vw,34px)/1.7 Georgia,serif;color:rgba(255,255,255,.82)}
+.c-ends{position:absolute;left:0;right:0;bottom:0;z-index:5;padding:12vh 4vw 5vh;text-align:center;pointer-events:none;opacity:0;transition:opacity .5s;background:linear-gradient(to top,rgba(6,5,4,.96) 0%,rgba(6,5,4,.86) 45%,rgba(6,5,4,0) 100%);font:400 clamp(24px,2.35vw,40px)/1.6 Georgia,serif;color:rgba(255,255,255,.94)}
 .c-ends.on{opacity:1}
 .c-ends b{display:none}
-.c-ends span{display:inline-block;margin:0 .7em;pointer-events:auto;cursor:pointer;border-bottom:2px solid rgba(255,206,120,.35);transition:color .4s,border-color .4s}
+.c-ends span{display:inline-block;margin:0 .55em;pointer-events:auto;cursor:pointer;border-bottom:2px solid rgba(255,206,120,.4);transition:color .4s,border-color .4s;text-shadow:0 1px 10px rgba(0,0,0,.9)}
 .c-ends span:hover{color:#fff}
 .c-ends span.on{color:#ffcf7a;border-color:#ffcf7a}
 .c-scrim{position:absolute;left:0;right:0;bottom:0;height:30vh;z-index:3;pointer-events:none;opacity:0;transition:opacity .6s;background:linear-gradient(to top,rgba(10,8,6,.96) 0%,rgba(10,8,6,.82) 40%,rgba(10,8,6,0) 100%)}
 .c-qdim{position:absolute;left:0;right:0;top:0;height:34vh;z-index:3;pointer-events:none;opacity:0;transition:opacity .6s;background:linear-gradient(to bottom,rgba(6,5,4,.92),rgba(6,5,4,.7) 55%,rgba(6,5,4,0))}
-.c-tag{transform:translate(-50%,-100%);font:italic 600 clamp(18px,1.5vw,26px)/1 Georgia,serif;color:#3d2415;white-space:nowrap;padding:4px 10px;border-radius:6px;background:rgba(250,244,230,.82)}
+.c-tag{transform:translate(-50%,-100%);font:italic 600 clamp(18px,1.5vw,26px)/1 Georgia,serif;color:#3d2415;white-space:nowrap;text-shadow:0 0 6px rgba(255,250,236,.9)}
 .c-ctl{position:absolute;right:24px;bottom:22px;z-index:6;display:flex;gap:2px;padding:5px;border-radius:30px;background:rgba(10,8,6,.5);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:opacity .6s}
 .c-ctl button{height:40px;min-width:40px;padding:0 13px;border-radius:20px;border:0;background:none;color:rgba(255,255,255,.88);font:500 14px "PingFang SC",sans-serif;cursor:pointer;white-space:nowrap}
 .c-ctl button:hover{background:rgba(255,255,255,.1)}
@@ -188,7 +188,7 @@ export default {
             fragmentShader: `uniform sampler2D map; uniform sampler2D nmap; uniform vec3 uAmb; uniform vec3 uKey; uniform vec3 uKeyDir; uniform vec3 uRim; uniform float uSpot; uniform vec2 uSpotC; uniform float uSpotR; uniform float uFade; varying vec2 vUv;
               void main(){ vec4 c = texture2D(map, vUv); if (c.a < 0.5) discard;
                 vec3 n = texture2D(nmap, vUv).xyz * 2.0 - 1.0; n = normalize(n + vec3(0.0, 0.0, 0.0001));
-                float nl = max(dot(n, uKeyDir), 0.0) * 0.75 + 0.25;
+                float nl = max(dot(n, uKeyDir), 0.0) * 0.6 + 0.4;
                 float sp = 1.0 - smoothstep(uSpotR * 0.55, uSpotR * 1.25, distance(vec2(vUv.x, vUv.y * 1.35), vec2(uSpotC.x, uSpotC.y * 1.35)));
                 vec3 lit = uAmb + uKey * nl * mix(1.0, sp, uSpot);
                 float edge = pow(clamp(1.0 - n.z, 0.0, 1.0), 1.6);
@@ -205,6 +205,9 @@ export default {
         const micTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d'); x.filter = 'blur(7px)'; const r = x.createRadialGradient(110, 100, 10, 128, 128, 100); r.addColorStop(0, '#5f5a53'); r.addColorStop(0.6, '#2c2925'); r.addColorStop(1, '#151311'); x.fillStyle = r; x.beginPath(); x.arc(128, 128, 96, 0, 7); x.fill(); x.lineWidth = 7; x.strokeStyle = 'rgba(255,226,180,.55)'; x.beginPath(); x.arc(128, 128, 92, Math.PI * 1.05, Math.PI * 1.7); x.stroke(); x.lineWidth = 2; x.strokeStyle = 'rgba(255,255,255,.12)'; for (let i = -4; i <= 4; i++) { x.beginPath(); x.moveTo(60, 128 + i * 15); x.lineTo(196, 128 + i * 15); x.stroke(); } x.filter = 'none'; const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
         const hall = new THREE.Mesh(new THREE.PlaneGeometry(18, 10.1), new THREE.MeshBasicMaterial({ map: loadTex(IMG + 'pl/hall.webp'), depthWrite: false, fog: false })); hall.position.set(0, 1.2, -7); hall.renderOrder = -2; scene.add(hall);
         const wash = new THREE.Mesh(new THREE.PlaneGeometry(18, 10.1), new THREE.MeshBasicMaterial({ map: washTex, color: 0xffffff, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, fog: false })); wash.position.set(0, 1.2, -6.9); wash.renderOrder = -1; scene.add(wash);          // 音乐的光从窗那边漫进来
+        const GPL = { folk: loadTex(IMG + 'pl/folk.webp'), rock: loadTex(IMG + 'pl/rock.webp'), rap: loadTex(IMG + 'pl/rap.webp'), pop: loadTex(IMG + 'pl/pop.webp') };
+        const gplate = new THREE.Mesh(new THREE.PlaneGeometry(18, 10.1), new THREE.MeshBasicMaterial({ map: GPL.folk, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, fog: false })); gplate.position.set(0, 1.2, -6.95); gplate.renderOrder = -1; scene.add(gplate);          // 揭晓：这种音乐自己的光（民乐金雾、摇滚逆光、说唱灯柱、流行光点）透进走廊
+        let gplateTo = 0;
         const spotBeam = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 5), new THREE.MeshBasicMaterial({ map: beamTex, color: 0xfff0d8, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending })); spotBeam.geometry.translate(0, -2.5, 0); spotBeam.position.set(0, 4.3, -0.5); scene.add(spotBeam);
         const n = 90, dpos = new Float32Array(n * 3); for (let k = 0; k < n; k++) dpos.set([(Math.random() - 0.5) * 1.6, 0.3 + Math.random() * 2.4, -0.4 + Math.random() * 1.2], k * 3);
         const dg = new THREE.BufferGeometry(); dg.setAttribute('position', new THREE.BufferAttribute(dpos, 3));
@@ -242,7 +245,7 @@ export default {
           reveal: { amb: [0.62, 0.56, 0.54], key: [1.05, 0.96, 0.86], spot: 0, hall: 0.62, wash: 0.55, top: 0, rim: 0.9 },
         };
         let mode = 'listen', look = LOOK.listen, washCol = new THREE.Color(0xffffff), beat = 0, frozen = false, dimmed = 0, dimTo = 0;
-        const setLook = (name, col = 0xffffff) => { mode = name; look = LOOK[name]; washCol = new THREE.Color(col); };
+        const setLook = (name, col = 0xffffff, genre = null) => { mode = name; look = LOOK[name]; washCol = new THREE.Color(col); if (genre) { gplate.material.map = GPL[genre]; gplateTo = 0.7; } else if (name !== 'reveal') gplateTo = 0; };
         function dimPeople(on) { dimTo = on ? 1 : 0; }          // 举起课本看的时候，后面的人暗下去
         W.tick((dt, t) => {
           const k = Math.min(1, dt * (mode === 'freeze' ? 5 : 3));
@@ -261,6 +264,7 @@ export default {
             }
           }
           hall.material.color.setScalar(hall.material.color.r + (look.hall * (1 - dimmed * 0.5) - hall.material.color.r) * k);
+          gplate.material.opacity += ((mode === 'reveal' ? gplateTo * (0.85 + 0.3 * beat) : 0) - gplate.material.opacity) * Math.min(1, dt * 3.5);
           wash.material.color.lerp(washCol, k); wash.material.opacity += (look.wash * (0.75 + 0.5 * beat) - wash.material.opacity) * Math.min(1, dt * 4);
           spotBeam.material.opacity += (look.top - spotBeam.material.opacity) * k;
           dust.material.opacity += ((mode === 'freeze' ? 0.7 : 0.15) - dust.material.opacity) * k;
@@ -311,6 +315,7 @@ export default {
           const c = BK.group.worldToLocal(BK.center('left', r)), w = ((r[2] - r[0]) / BK.imgW) * BK.pageW, h = ((r[3] - r[1]) / BK.imgH) * BK.pageH;
           m.scale.set(w * 1.02, h * 1.04, 1); m.rotation.x = -Math.PI / 2; m.position.copy(c).add(new V3(0, 0.012, 0)); m.renderOrder = 4; BK.group.add(m); m.userData.a = 0.98; m.userData.to = 0.98; return m;
         });
+        W.tick(() => { for (const t of picTags) if (!BH.up) t.hidden = true; });
         W.tick((dt) => { for (const v of veils) { v.userData.a += (v.userData.to - v.userData.a) * Math.min(1, dt * 2.5); v.material.opacity = v.userData.a; v.visible = v.userData.a > 0.01; } });
         const picTags = PG.pics.map((r, i) => { const t = W.tag(`<div class="c-tag">${['Suzhou pingtan', 'Beijing opera', 'Northern Shaanxi folk music'][i]}</div>`, () => BK.at('left', (r[0] + r[2]) / 2, r[1] - 10, 0.02)); t.hidden = true; return t; });
         const MK = new Map();
@@ -327,10 +332,10 @@ export default {
         const hearAgain = (s, id) => { const my = SID; setTimeout(() => { if (my !== SID || front !== s) return; mus.duck(true); showLine(id, { shown: true }); say(id, { onEnd: () => { if (my === SID) mus.duck(false); } }); }, 2200); };          // 揭晓以后：音乐压低，这一整句再听一遍
         const reveal = (s) => {
           hearAgain(s, sub.dataset.id);
-          setLook('reveal', s.p.col); frozen = false; R.orbitTo = -0.03; R.pushTo = -0.03; actOn = s;
+          setLook('reveal', s.p.col, s.p.genre); frozen = false; R.orbitTo = -0.03; R.pushTo = -0.03; actOn = s;
           sub.querySelector('.en').innerHTML = fmt(LINES[sub.dataset.id]?.en || '', true);
           if (s.key === 'deb' && SHOT_NAME() === 'd1') {          // 不怎么喜欢说唱：说唱的冷光一亮就灭，她委婉地摆手，Jack 从旁边探进来、蔫了
-            actOn = null; pose(s, 'no'); setLook('reveal', PEOPLE.jack.col); mus.play('rap');
+            actOn = null; pose(s, 'no'); setLook('reveal', PEOPLE.jack.col, 'rap'); mus.play('rap');
             setTimeout(() => { if (front !== s) return; mus.cut(); setLook('listen'); sfx.hit?.(0.4); const j = PEEPS.jack; pose(j, 'slump'); place(j, -1.75, 0.35, 1, 0, true); place(j, -1.45, 0.35, 1, 1); }, 1400);
             return;
           }
@@ -366,7 +371,7 @@ export default {
           const [, key, poseName] = ENDS[i], s = PEEPS[key];
           ends.classList.add('on'); ends.querySelectorAll('span').forEach((x, j) => x.classList.toggle('on', j === i));
           lineup(); fly(LINEUP, 0.6); place(s, s.xTo, -0.2, 1.08, 1); pose(s, poseName); front = s;
-          setLook('reveal', s.p.col); actOn = s; mus.play(s.p.genre); sfx.swell?.(0.8, 0.35);
+          setLook('reveal', s.p.col, s.p.genre); actOn = s; mus.play(s.p.genre); sfx.swell?.(0.8, 0.35);
         };
         ends.addEventListener('click', (e) => { const x = e.target.closest('span'); if (!x) return; const i = +x.dataset.i; const j = CH[ci].shots.findIndex((sh) => sh.name === `end${i}`); if (j >= 0) go(ci, j); });
         const CH = [
@@ -374,7 +379,7 @@ export default {
           { k: '1a', name: '1a', shots: [
             ...ONE_A.flatMap((m, i) => [
               { name: `1a${i}`, run: () => { base(); bookUp(RECT.a); veils.forEach((v, j) => { v.userData.to = j < i ? 0 : 0.98; }); picTags.forEach((t, j) => { t.hidden = j >= i; }); mus.play(m, { muffle: true }); } },
-              { name: `1a${i}r`, run: () => { veils[i].userData.to = 0; picTags[i].hidden = false; mus.play(m, { muffle: false }); sfx.chime?.(); } },
+              { name: `1a${i}r`, run: (st, seq) => { if (!seq) CH[1].shots[i * 2].run(st); veils[i].userData.to = 0; picTags[i].hidden = false; mus.play(m, { muffle: false }); sfx.chime?.(); } },
             ]),
             { name: '1aq', run: () => { base(); mus.stop(0.8); veils.forEach((v) => { v.userData.to = 0; }); picTags.forEach((t) => { t.hidden = false; }); bookUp(RECT.a); ask('What other kinds of music do you know?'); } },
           ], leave: () => { picTags.forEach((t) => { t.hidden = true; }); mus.stop(0.4); } },
