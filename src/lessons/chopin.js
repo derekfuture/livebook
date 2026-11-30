@@ -433,6 +433,7 @@ export default {
         // ── 读前：标题；1b 人物档案（左边全文，右边档案，点空格出答案，课文里出处跟着亮）
         const title = W.root.appendChild(Object.assign(document.createElement('div'), { className: 'cp-title', innerHTML: '<b>Chopin: A Great Inspiration</b><i>What is the power of music?</i>' })); title.style.opacity = 0;
         let page = null;
+        const fadeOut = (e, ms = 450) => { if (!e) return; e.style.pointerEvents = 'none'; const a = e.animate([{ opacity: getComputedStyle(e).opacity }, { opacity: 0 }], { duration: ms, fill: 'forwards' }); a.onfinish = () => e.remove(); };          // 收起亮的纸面时淡出，不一下子黑掉
         const MARK = { birth: ['p2', 0, '1810'], death: ['p2', 0, '1849'], job: ['p4', 0, 'a respected piano teacher'], works: ['p2', 2, 'more than 200 musical works'], advice: ['p4', 2, 'This is advice that is still followed by musicians today'], folk: ['p5', 2, 'His use of Polish folk music'], nation: ['p6', 0, 'helped build a nation which was divided up by other countries'] };
         const pageHtml = () => {
           const paras = ['p1', 'p2', 'p3', 'p4', 'p5', 'p6', 'p7'].map((k) => TEXT[k].map(([en], i) => { let t = plainOf(en); for (const [m, [mk, ms, ph]] of Object.entries(MARK)) if (mk === k && ms === i) t = t.replace(ph, `<mark data-m="${m}">${ph}</mark>`); return t; }).join(' '));
@@ -450,7 +451,7 @@ export default {
           page.addEventListener('click', (e) => { const b = e.target.closest('u[data-m]'); if (!b) return; const on = b.classList.toggle('on'); page.querySelector(`mark[data-m="${b.dataset.m}"]`)?.classList.toggle('on', on); if (on) sfx.chime(); });
         };
         const revealPage = () => { if (!page) openPage(); page.querySelectorAll('u[data-m]').forEach((b, i) => { if (!b.classList.contains('on')) setTimeout(() => sfx.chime(), 80 * i); b.classList.add('on'); page.querySelector(`mark[data-m="${b.dataset.m}"]`)?.classList.add('on'); }); };
-        const closePage = () => { page?.remove(); page = null; };
+        const closePage = () => { fadeOut(page); page = null; };
 
         // ── 大意（1c）
         let mainEl = null, tipEl = null, dimEl = null;
@@ -465,7 +466,7 @@ export default {
           }).join(''));
           mainEl.addEventListener('click', (e) => { const m = e.target.closest('.mi'); if (m) { m.classList.toggle('on'); if (m.classList.contains('on')) sfx.chime(); } });
         };
-        const closeMain = () => { mainEl?.remove(); tipEl?.remove(); dimEl?.remove(); mainEl = tipEl = dimEl = null; };
+        const closeMain = () => { fadeOut(mainEl); fadeOut(tipEl); fadeOut(dimEl); mainEl = tipEl = dimEl = null; };
 
         // ── 判断（1d）
         let tfEl = null;
@@ -478,7 +479,7 @@ export default {
 
         // ── 每个画面开始前先把上一个画面的东西收掉
         const clean = () => {
-          film.clearAsk(); closePage(); closeMain(); tfEl?.remove(); tfEl = null; framesEl?.remove(); framesEl = null; framesDim?.remove(); framesDim = null;
+          film.clearAsk(); closePage(); closeMain(); fadeOut(tfEl, 300); tfEl = null; fadeOut(framesEl); framesEl = null; fadeOut(framesDim); framesDim = null;
           for (const off of ticks) off(); ticks.clear();
           title.style.opacity = 0; big.hidden = true; ageTag.hidden = true; years();
           lightFlames(false); sheets.on = false; for (const T of threads) { T.to = 0; T.k = 0; } poland.g.visible = false; poland.to = 0; crowd.on = false;
