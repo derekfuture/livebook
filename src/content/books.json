@@ -4851,6 +4851,12 @@
     "fig": "Section A 1a",
     "sec": "Unit 7 Feel the Rhythm",
     "cap": "Section A 1a · 版本 B"
+   },
+   "u7talkd": {
+    "title": "Feel the Rhythm：先听见，再看见（版本 D）",
+    "fig": "Section A 1a",
+    "sec": "Unit 7 Feel the Rhythm",
+    "cap": "Section A 1a · 版本 D"
    }
   },
   "spots": [
@@ -4919,6 +4925,17 @@
      600
     ],
     "label": "Section A 1a · 版本 B"
+   },
+   {
+    "lesson": "u7talkd",
+    "page": 70,
+    "bbox": [
+     40,
+     380,
+     480,
+     600
+    ],
+    "label": "Section A 1a · 版本 D"
    }
   ]
  }

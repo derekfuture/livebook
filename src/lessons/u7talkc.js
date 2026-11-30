@@ -59,6 +59,7 @@ const PEOPLE = {
 
 const CSS = `
 .c-sub{position:absolute;left:0;right:0;bottom:0;z-index:4;pointer-events:none;padding:17vh 8vw 6.5vh;text-align:center;background:linear-gradient(to top,rgba(6,5,4,.96) 0%,rgba(6,5,4,.86) 30%,rgba(6,5,4,.45) 62%,rgba(6,5,4,0) 100%);transition:opacity .5s}
+.c-sub.blind .en,.c-sub.blind .zh{opacity:0}
 .c-sub.solid{background:linear-gradient(to top,rgba(6,5,4,.99) 0%,rgba(6,5,4,.97) 48%,rgba(6,5,4,.6) 75%,rgba(6,5,4,0) 100%)}
 .c-kw{transform:translate(-50%,-100%);font:italic 600 clamp(15px,1.25vw,22px)/1.2 Georgia,serif;color:rgba(255,226,180,.78);white-space:nowrap;text-shadow:0 1px 10px rgba(0,0,0,.95);transition:color .4s}
 .c-kw.on{color:#ffcf7a;font-size:clamp(18px,1.5vw,26px)}
@@ -105,14 +106,15 @@ export default {
   need: '课本是中枢，每个人一段现场。',
   conclusion: { crops: [{ page: 70, rect: [60, 360, 470, 570] }], quote: 'I like music that I can dance to.', src: '课本 · Unit 7 Section A' },
 
-  create() {
+  create(opts = {}) {
     const group = new THREE.Group();
     let W = null, style = null, gone = false;
     const S = {};
+    const BLIND = !!opts.blind, VER = BLIND ? 'D' : 'C';          // 版本 D：先听见，再看见（听的时候人不出现）
     return {
       group, card: false, place: 'spread', size: { w: 0.1, d: 0.1, h: 0.05 },
       mount(u) {
-        W = englishWorld(u, { crumb: '人教版 英语 九年级上册 · Unit 7 Feel the Rhythm', title: 'What do you like about music? · Section A 1a–1d（版本 C）', unit: '', director: false, exposure: 1.0, bloom: { strength: 0.15, radius: 0.45, threshold: 0.94 }, vignette: 0.4 });
+        W = englishWorld(u, { crumb: '人教版 英语 九年级上册 · Unit 7 Feel the Rhythm', title: `What do you like about music? · Section A 1a–1d（版本 ${VER}）`, unit: '', director: false, exposure: 1.0, bloom: { strength: 0.15, radius: 0.45, threshold: 0.94 }, vignette: 0.4 });
         style = document.createElement('style'); style.textContent = CSS; document.head.appendChild(style);
         const { camera, scene, root } = W;
         const V3 = THREE.Vector3;
@@ -180,10 +182,10 @@ export default {
         });
         const personMat = (tex) => {
           const m = new THREE.ShaderMaterial({
-            uniforms: { map: { value: tex }, nmap: { value: null }, uAmb: { value: new THREE.Color(0.55, 0.55, 0.6) }, uKey: { value: new THREE.Color(0.9, 0.86, 0.8) }, uKeyDir: { value: new V3(-0.4, 0.5, 0.8).normalize() }, uRim: { value: new THREE.Color(0, 0, 0) }, uSpot: { value: 0 }, uSpotC: { value: new THREE.Vector2(0.5, 0.85) }, uSpotR: { value: 0.22 }, uGrey: { value: 0 } },
-            transparent: true,
+            uniforms: { map: { value: tex }, nmap: { value: null }, uAmb: { value: new THREE.Color(0.55, 0.55, 0.6) }, uKey: { value: new THREE.Color(0.9, 0.86, 0.8) }, uKeyDir: { value: new V3(-0.4, 0.5, 0.8).normalize() }, uRim: { value: new THREE.Color(0, 0, 0) }, uSpot: { value: 0 }, uSpotC: { value: new THREE.Vector2(0.5, 0.85) }, uSpotR: { value: 0.22 }, uGrey: { value: 0 }, uShow: { value: 1 }, uFlash: { value: new THREE.Color(0, 0, 0) } },
+            transparent: true, depthWrite: false,          // 腰下淡出的那一段不挡住脚下那圈光（不然那圈光上留一道人形的硬边）
             vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
-            fragmentShader: `uniform sampler2D map; uniform sampler2D nmap; uniform vec3 uAmb; uniform vec3 uKey; uniform vec3 uKeyDir; uniform vec3 uRim; uniform float uSpot; uniform vec2 uSpotC; uniform float uSpotR; uniform float uGrey; varying vec2 vUv;
+            fragmentShader: `uniform sampler2D map; uniform sampler2D nmap; uniform vec3 uAmb; uniform vec3 uKey; uniform vec3 uKeyDir; uniform vec3 uRim; uniform float uSpot; uniform vec2 uSpotC; uniform float uSpotR; uniform float uGrey; uniform float uShow; uniform vec3 uFlash; varying vec2 vUv;
               void main(){ vec4 c = texture2D(map, vUv); if (c.a < 0.5) discard;
                 vec3 n = texture2D(nmap, vUv).xyz * 2.0 - 1.0; n = normalize(n + vec3(0.0, 0.0, 0.0001));
                 float nl = max(dot(n, uKeyDir), 0.0) * 0.6 + 0.4;
@@ -192,8 +194,10 @@ export default {
                 float edge = pow(clamp(1.0 - n.z, 0.0, 1.0), 1.6);
                 vec3 col = c.rgb * lit + uRim * edge * 0.55 * (0.6 + 0.4 * max(dot(normalize(n.xy + 1e-4), normalize(-uKeyDir.xy + 1e-4)), 0.0));
                 float g = dot(col, vec3(0.3, 0.59, 0.11)); col = mix(col, vec3(g), uGrey);
-                float waist = smoothstep(0.02, 0.24, vUv.y);          // 腰下面那一刀淡进暗处，不留一条硬边
-                gl_FragColor = vec4(col, waist); }`,
+                float waist = smoothstep(0.05, 0.32, vUv.y);          // 腰下面那一刀淡进暗处，不留一条硬边
+                float nz = fract(sin(dot(floor(vUv * vec2(150.0, 210.0)), vec2(12.9898, 78.233))) * 43758.5453);
+                float vis = smoothstep(nz - 0.06, nz + 0.06, uShow * 1.12 - 0.06); if (vis < 0.01) discard;
+                gl_FragColor = vec4(col + uFlash, waist * vis); }`,
           });
           normalFrom(tex).then((n) => { m.uniforms.nmap.value = n; });
           return m;
@@ -202,6 +206,62 @@ export default {
         const dotTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 64; const x = c.getContext('2d'), r = x.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(0.3, 'rgba(255,240,220,.5)'); r.addColorStop(1, 'rgba(255,240,220,0)'); x.fillStyle = r; x.fillRect(0, 0, 64, 64); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
         const micTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d'); x.filter = 'blur(7px)'; const r = x.createRadialGradient(110, 100, 10, 128, 128, 100); r.addColorStop(0, '#5f5a53'); r.addColorStop(0.6, '#2c2925'); r.addColorStop(1, '#151311'); x.fillStyle = r; x.beginPath(); x.arc(128, 128, 96, 0, 7); x.fill(); x.lineWidth = 7; x.strokeStyle = 'rgba(255,226,180,.55)'; x.beginPath(); x.arc(128, 128, 92, Math.PI * 1.05, Math.PI * 1.7); x.stroke(); x.lineWidth = 2; x.strokeStyle = 'rgba(255,255,255,.12)'; for (let i = -4; i <= 4; i++) { x.beginPath(); x.moveTo(60, 128 + i * 15); x.lineTo(196, 128 + i * 15); x.stroke(); } x.filter = 'none'; const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();          // 虚焦的话筒头：网罩上一道受光的边，认得出是话筒
         const PLATE = { hall: loadTex(IMG + 'pl/hall.webp'), void: loadTex(IMG + 'pl/void.webp'), folk: loadTex(IMG + 'pl/folk.webp'), rock: loadTex(IMG + 'pl/rock.webp'), rap: loadTex(IMG + 'pl/rap.webp'), pop: loadTex(IMG + 'pl/pop.webp') };
+        // 版本 D：说话的人还没出现时，他（她）的声音是站在那里的一团暖光尘，跟着音节一胀一缩；揭晓时光尘聚成这个人
+        const MOTE_N = 1100;
+        const makeMotes = (s) => {
+          const g = new THREE.BufferGeometry(), home = new Float32Array(MOTE_N * 3), seed = new Float32Array(MOTE_N * 4), pos = new Float32Array(MOTE_N * 3);
+          for (let k = 0; k < MOTE_N; k++) {          // 先用一个大致的人形（头 + 上身），图载入以后换成这个人真实的轮廓
+            if (Math.random() < 0.22) { const a = Math.random() * 6.283, r = Math.sqrt(Math.random()) * 0.17; home.set([Math.cos(a) * r, 1.24 + Math.sin(a) * r * 1.2, 0], k * 3); }
+            else { const y = 0.12 + Math.random() * 0.92, hw = 0.44 - (y - 0.12) * 0.14; home.set([(Math.random() * 2 - 1) * hw, y, 0], k * 3); }
+            seed.set([Math.random(), Math.random(), Math.random(), Math.random()], k * 4);
+          }
+          g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('home', new THREE.BufferAttribute(home, 3)); g.setAttribute('seed', new THREE.BufferAttribute(seed, 4));
+          const mat = new THREE.ShaderMaterial({
+            uniforms: { uT: { value: 0 }, uAmp: { value: 0 }, uConv: { value: 0 }, uA: { value: 0 }, uCol: { value: new THREE.Color(s.p.col) }, uMap: { value: dotTex }, uScale: { value: 400 } },
+            transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+            vertexShader: `attribute vec3 home; attribute vec4 seed; uniform float uT; uniform float uAmp; uniform float uConv; uniform float uScale; varying float vB; varying float vBig;
+              void main(){ float ph = seed.x * 6.2831;
+                vec3 c = vec3(home.x * 0.6, home.y, 0.0);
+                float r = 0.12 + 0.3 * seed.y + uAmp * 0.34 * seed.z;
+                c.x += sin(uT * (0.3 + 0.45 * seed.z) + ph) * r; c.z += cos(uT * (0.25 + 0.4 * seed.y) + ph) * r * 0.7;
+                c.y += sin(uT * 0.45 + ph * 1.7) * 0.1 + (fract(seed.w + uT * 0.025) - 0.5) * 0.28 + uAmp * 0.06 * (seed.y - 0.5);
+                vec3 p = mix(c, home, smoothstep(0.0, 1.0, uConv));
+                vec4 mv = modelViewMatrix * vec4(p, 1.0); gl_Position = projectionMatrix * mv;
+                float tw = 0.6 + 0.4 * sin(uT * (1.6 + 3.0 * seed.y) + ph);
+                vBig = step(0.86, seed.w) * (1.0 - uConv);          // 一部分是失焦的大光斑，像光柱里的尘
+                vB = tw * (0.5 + 1.1 * uAmp * (0.4 + seed.z) + 0.5 * uConv) * mix(1.0, 0.28, vBig);
+                gl_PointSize = mix(0.026 + 0.05 * seed.y * seed.y, 0.13 + 0.1 * seed.z, vBig) * (1.0 + 0.6 * uAmp) * uScale / -mv.z; }`,
+            fragmentShader: `uniform sampler2D uMap; uniform vec3 uCol; uniform float uA; varying float vB; varying float vBig;
+              void main(){ vec4 t = texture2D(uMap, gl_PointCoord); gl_FragColor = vec4(mix(uCol, vec3(1.0, 0.93, 0.82), mix(0.45, 0.15, vBig)) * vB, t.a * uA); }`,
+          });
+          const pts = new THREE.Points(g, mat); pts.frustumCulled = false; pts.position.z = 0.05; pts.renderOrder = 3; s.g.add(pts);
+          const glow = new THREE.Mesh(new THREE.PlaneGeometry(2.6, 2.6), new THREE.MeshBasicMaterial({ map: dotTex, color: s.p.col, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending })); glow.position.set(0, 0.95, -0.05); glow.renderOrder = 2; s.g.add(glow);          // 胸口高度一团柔光，跟着声音一胀一缩
+          // 图载入以后，按这个人说话那张图的轮廓重新撒光尘的落点
+          const fit = () => {
+            const m = s.poses.talk, img = m?.material.uniforms.map.value?.image; if (!img || !img.width) return false;
+            try {
+              const cw = 80, chh = Math.round((cw * img.height) / img.width), cv = document.createElement('canvas'); cv.width = cw; cv.height = chh;
+              const x = cv.getContext('2d'); x.drawImage(img, 0, 0, cw, chh); const d = x.getImageData(0, 0, cw, chh).data, inside = [];
+              for (let j = 0; j < chh * 0.84; j++) for (let i = 0; i < cw; i++) if (d[(j * cw + i) * 4 + 3] > 140) inside.push([i / cw, j / chh]);
+              if (inside.length < 50) return true;
+              const w = m.geometry.parameters.width, h = m.geometry.parameters.height;
+              for (let k = 0; k < MOTE_N; k++) { const [u, v] = inside[(Math.random() * inside.length) | 0]; home.set([m.position.x + (u - 0.5) * w + (Math.random() - 0.5) * 0.012, m.position.y + (0.5 - v) * h, (Math.random() - 0.5) * 0.04], k * 3); }
+              g.attributes.home.needsUpdate = true;
+            } catch { /* file:// 下取不到像素：留着大致的人形 */ }
+            return true;
+          };
+          return { pts, mat, glow, fit, fitted: false, t: 0, amp: 0, conv: 0, a: 0, aTo: 0 };
+        };
+        const ENV = {};          // 每句话的响度包络（每秒 60 个点），从同一个录音文件解出来；取不到就用一个像说话的起伏
+        const envOf = (id) => {
+          if (ENV[id]) return ENV[id]; const o = (ENV[id] = { e: null });
+          fetch(assetUrl(`${AUD}${id}.m4a`)).then((r) => (r.ok ? r.arrayBuffer() : Promise.reject())).then((b) => new (window.OfflineAudioContext || window.webkitOfflineAudioContext)(1, 1, 24000).decodeAudioData(b)).then((ab) => {
+            const d = ab.getChannelData(0), hop = Math.round(ab.sampleRate / 60), n = Math.floor(d.length / hop), e = new Float32Array(n); let mx = 1e-4;
+            for (let i = 0; i < n; i++) { let q = 0; for (let j = 0; j < hop; j++) { const v = d[i * hop + j]; q += v * v; } e[i] = Math.sqrt(q / hop); if (e[i] > mx) mx = e[i]; }
+            for (let i = 0; i < n; i++) e[i] = Math.min(1, e[i] / (mx * 0.75)); o.e = e;
+          }).catch(() => {});
+          return o;
+        };
         const SL = {};
         Object.entries(PEOPLE).forEach(([key, p], i) => {
           const g = new THREE.Group(); g.position.set(60 + i * 40, 0, 0); scene.add(g);
@@ -233,8 +293,9 @@ export default {
           const mic = new THREE.Mesh(new THREE.PlaneGeometry(0.34, 0.34), new THREE.MeshBasicMaterial({ map: micTex, transparent: true, depthWrite: false })); mic.position.set(0.27, 0.5, 2.6); g.add(mic);
           const micYou = new THREE.Mesh(new THREE.PlaneGeometry(0.62, 0.62), new THREE.MeshBasicMaterial({ map: micTex, transparent: true, depthWrite: false, opacity: 0 })); micYou.position.set(0, 0.5, 3.15); g.add(micYou);          // 1d：话筒转过来对着你（全班）
           const handle = new THREE.Mesh(new THREE.PlaneGeometry(0.07, 0.5), new THREE.MeshBasicMaterial({ color: 0x15130f })); handle.position.set(0.3, 0.24, 2.62); handle.rotation.z = -0.15; g.add(handle);
-          SL[key] = { key, p, g, pv, pg, beams, spot, dust, pool, mic, handle, micYou, poses, cur: null, mode: 'off', genreA: 0, beamA: 0, spotA: 0, frozen: false, beat: 0, H, view: () => ({ tgt: g.position.clone().add(new V3(0, H * 0.62, 0)), pos: g.position.clone().add(new V3(0, H * 0.72, 4.7)) }) };
+          SL[key] = { key, p, g, pv, pg, beams, spot, dust, pool, mic, handle, micYou, poses, cur: null, mode: 'off', genreA: 0, beamA: 0, spotA: 0, frozen: false, beat: 0, H, show: 1, mat: null, view: () => ({ tgt: g.position.clone().add(new V3(0, H * 0.62, 0)), pos: g.position.clone().add(new V3(0, H * 0.72, 4.7)) }) };
         });
+        if (BLIND) for (const s of Object.values(SL)) s.motes = makeMotes(s);
         const pose = (s, name) => { if (s.cur === name) return; for (const [k, m] of Object.entries(s.poses)) m.visible = k === name; s.cur = name; };
         // Debbie 说不喜欢说唱的时候，Jack 从左边探半个身子进来，蔫了（从版本 B 搬过来）
         const peek = (() => {
@@ -273,6 +334,34 @@ export default {
             if (!s.frozen) { const a = s.dust.geometry.attributes.position; for (let i = 0; i < a.count; i++) { let y = a.getY(i) + dt * 0.05; if (y > 3.2) y = 0; a.setY(i, y); } a.needsUpdate = true; }
           }
         });
+        if (BLIND) W.tick((dt) => {
+          const scale = W.renderer.domElement.height / 2;
+          for (const s of Object.values(SL)) {
+            const M = s.motes; if (!M) continue;
+            if (!M.fitted) M.fitted = M.fit();
+            // 这个人正在说的那句话有多响
+            let amp = 0; const a = voice, L = a && LINES[a.lid];
+            if (s === active && L && L.who === s.key && s.show < 1) {
+              const t = a.failed ? (now() - a.t0) / 1000 : a.currentTime, E = ENV[a.lid]?.e, dur = (CUES[a.lid] || CUE0[a.lid] || { dur: 3 }).dur;
+              if (!a.paused || a.failed) amp = E ? E[Math.min(E.length - 1, Math.floor(t * 60))] || 0 : t < dur - 0.25 ? Math.max(0, Math.sin(t * 9.5) * Math.sin(t * 2.3 + 1)) : 0;
+            }
+            M.amp += (amp - M.amp) * Math.min(1, dt * 22);
+            if (!s.frozen) M.t += dt * (1 + M.amp * 1.4);
+            if (s.mat) {          // 揭晓：光尘往人形里收（0.55 秒），人从光尘里显出来，带一下暖光
+              s.mat.t += dt; const q = s.mat.t;
+              M.conv = Math.min(1, q / 0.55); s.show = Math.min(1, Math.max(0, (q - 0.38) / 0.5)); M.a = q < 0.6 ? 0.95 + q : Math.max(0, 1.55 - (q - 0.6) * 2.2);
+              const f = (1 - s.show) * (s.show > 0 ? 1 : 0); for (const m of Object.values(s.poses)) m.material.uniforms.uFlash.value.setHex(s.p.col).lerp(new THREE.Color(0xfff2dc), 0.5).multiplyScalar(f * 0.75);
+              if (q > 1.4) { s.mat = null; M.a = M.aTo = 0; }
+            } else { M.a += (M.aTo - M.a) * Math.min(1, dt * 4); }
+            for (const m of Object.values(s.poses)) m.material.uniforms.uShow.value = s.show;
+            const U = M.mat.uniforms; U.uT.value = M.t; U.uAmp.value = s.frozen ? 0 : M.amp; U.uConv.value = M.conv; U.uA.value = M.a * (s === active ? 1 : 0); U.uScale.value = scale;
+            M.pts.visible = U.uA.value > 0.003;
+            M.glow.visible = M.pts.visible; M.glow.material.opacity = U.uA.value * (s.frozen ? 0.1 : 0.13 + M.amp * 0.3) * (1 - M.conv * 0.6); M.glow.scale.setScalar(0.9 + M.amp * 0.25);
+            if (s === active && s.show < 1 && !s.mat) s.pool.material.opacity = Math.max(s.pool.material.opacity, 0.2 + M.amp * 0.35);          // 脚下那圈光也跟着声音亮一下
+          }
+        });
+        const hideFor = (s) => { if (!BLIND || !s.motes) return; s.show = 0; s.mat = null; s.motes.conv = 0; s.motes.aTo = 0.9; s.motes.a = Math.max(s.motes.a, 0.3); for (const m of Object.values(s.poses)) m.material.uniforms.uFlash.value.setRGB(0, 0, 0); };
+        const showFor = (s) => { if (!s.motes) return; s.show = 1; s.mat = null; s.motes.aTo = 0; s.motes.a = 0; for (const m of Object.values(s.poses)) m.material.uniforms.uFlash.value.setRGB(0, 0, 0); };
         // 揭晓以后人跟着拍子动：换姿势 + 轻轻一压
         let actOn = null;
         mus.onBeat((i) => {
@@ -292,8 +381,8 @@ export default {
         let CUES = CUE0; fetch(assetUrl(`${AUD}cues.json`)).then((r) => (r.ok ? r.json() : null)).then((j) => { if (j) CUES = j; }).catch(() => {});
         let voice = null;
         const say = (id, { onKey, onEnd } = {}) => {
-          voice?.pause(); const a = new Audio(assetUrl(`${AUD}${id}.m4a`)); voice = a;
-          const c = CUES[id] || CUE0[id] || { dur: 3 }; let keyDone = !onKey, ended = false, t0 = now();
+          voice?.pause(); const a = new Audio(assetUrl(`${AUD}${id}.m4a`)); voice = a; a.lid = id; if (BLIND) envOf(id);
+          const c = CUES[id] || CUE0[id] || { dur: 3 }; let keyDone = !onKey, ended = false, t0 = now(); a.t0 = t0;
           const fin = () => { if (ended) return; ended = true; onEnd?.(); };
           a.onended = fin; a.onerror = () => { a.failed = true; };
           a.play().catch(() => { a.failed = true; });
@@ -338,7 +427,7 @@ export default {
         const rowAt = (k) => { const r = PG.rows[k], nc = PG.name[k]; const v = BK.at('left', (nc[0] + nc[2] + 30) / 2, (r[0] + r[1]) / 2, 0.02).project(camera); return [(v.x * 0.5 + 0.5) * 100, (-v.y * 0.5 + 0.5) * 100]; };
         let active = null;
         const enterSlice = async (key, st, { look = 'listen', poseName = 'talk', fromBook = true } = {}) => {
-          const s = SL[key];
+          const s = SL[key], stay = !fromBook && active === s && s.show === 1;          // 同一个人接着说：已经出现了就不再消失
           if (fromBook) {
             const r = PG.rows[s.p.k]; const row = [PG.table[0], r[0], PG.table[2], r[1]];
             fly(bookView(row, { fill: 0.92, el: 74 }), 0.9); sfx.whoosh?.(0.9, 0.3);
@@ -349,15 +438,17 @@ export default {
           }
           await flash(fromBook ? 820 : 520, fromBook ? rowAt(s.p.k) : null); if (st()) return false;
           solidSub(false); active = s; setLook(s, look); pose(s, poseName); s.frozen = false; R.orbitTo = 0; R.pushTo = 0; R.orbit = 0; R.push = 0;
+          if (stay) { /* 留着 */ } else if (BLIND && ['1b', '1c'].includes(CH[ci]?.k)) hideFor(s); else showFor(s);
           const v = s.view(); cut({ tgt: v.tgt, pos: v.pos.clone().add(new V3(0, -0.05, -0.6)) }); fly(v, 1.4);
           return true;
         };
         const backToBook = async (st, view) => { await flash(600, null, true); if (st()) return; active = null; actOn = null; mus.stop(0.6); R.orbit = R.orbitTo = 0; R.push = R.pushTo = 0; const near = { tgt: view.tgt.clone(), pos: view.tgt.clone().lerp(view.pos, 0.55) }; cut(near); fly(view, 0.9); };          // 从那一行里退出来
 
         // ── 停住和揭晓
-        const freeze = (s) => { setLook(s, 'freeze'); s.frozen = true; R.orbitTo = 0.12; R.pushTo = 0.08; mus.setMuffle(true); sfx.rumble?.(0.6, 0.35); };
+        const freeze = (s) => { sub.classList.remove('blind'); setLook(s, 'freeze'); s.frozen = true; R.orbitTo = 0.12; R.pushTo = 0.08; mus.setMuffle(true); sfx.rumble?.(0.6, 0.35); };
         const hearAgain = (s, id) => { const my = SID; setTimeout(() => { if (my !== SID || active !== s) return; mus.duck(true); showLine(id, { shown: true }); say(id, { onEnd: () => { if (my === SID) mus.duck(false); } }); }, 2200); };          // 揭晓以后：音乐压低，把这一整句清清楚楚再听一遍（可以跟读）
         const reveal = (s) => {
+          sub.classList.remove('blind'); if (s.show < 1 && s.motes) { s.mat = { t: 0 }; sfx.swell?.(0.5, 0.25); }
           hearAgain(s, sub.dataset.id);
           setLook(s, 'reveal'); s.frozen = false; R.orbitTo = -0.04; R.pushTo = -0.04; actOn = s;
           sub.querySelector('.en').innerHTML = fmt(LINES[sub.dataset.id]?.en || '', true);
@@ -377,13 +468,13 @@ export default {
         const V1D = () => bookView([150, 1620, 1320, 1900], { fill: 0.9, el: 70 });
         const qdim = el('c-qdim'); const q = el('c-q'); q.style.opacity = 0;
         const ask = (html) => { q.innerHTML = html; q.style.opacity = html ? 1 : 0; qdim.style.opacity = html ? 1 : 0; };          // 问题下面压暗一层，不压在书上的字上
-        const base = () => { if (CH[ci]?.k !== '1a') veils.forEach((v) => { v.userData.to = 0; }); peek.xTo = -1.95; luReset(); solidSub(false); for (const o of Object.values(SL)) { o.micYou.userData.on = false; o.mic.visible = o.handle.visible = true; } stopVoice(); hideSub(); ask(''); R.orbitTo = 0; R.pushTo = 0; for (const s of Object.values(SL)) { s.frozen = false; setLook(s, 'listen'); } };
+        const base = () => { sub.classList.remove('blind'); if (CH[ci]?.k !== '1a') veils.forEach((v) => { v.userData.to = 0; }); peek.xTo = -1.95; luReset(); solidSub(false); for (const o of Object.values(SL)) { o.micYou.userData.on = false; o.mic.visible = o.handle.visible = true; } stopVoice(); hideSub(); ask(''); R.orbitTo = 0; R.pushTo = 0; for (const s of Object.values(SL)) { s.frozen = false; setLook(s, 'listen'); } };
         const atBook = (view, flyIt = true) => { active = null; actOn = null; R.orbit = R.orbitTo = 0; R.push = R.pushTo = 0; if (flyIt) fly(view, 1.2); else cut(view); };
         const ONE_A = ['pingtan', 'opera', 'xintianyou'];
         const lineShot = (id, key, extra = {}) => ({ name: id, run: async (st) => {
           base(); const s = SL[key];
           if (!(await enterSlice(key, st, { fromBook: !extra.cont }))) return;
-          showLine(id, { first: extra.first }); mus.stop(0.3); mus.setMuffle(false);
+          showLine(id, { first: extra.first }); mus.stop(0.3); mus.setMuffle(false); sub.classList.toggle('blind', BLIND && s.show < 1 && LINES[id].who === key);
           say(id, { onKey: extra.first ? null : () => { if (!st()) freeze(s); }, onEnd: () => { if (!st() && extra.auto) S.next(); } });
         } });
         const hanShot = (id, key, extra = {}) => ({ name: id, run: async (st) => {          // Han Lin（就是我们）问下一个人：镜头在书上这一行
@@ -391,7 +482,7 @@ export default {
           const r = PG.rows[PEOPLE[key].k]; atBook(bookView([PG.table[0], r[0] - 60, PG.table[2], r[1] + 60], { fill: 0.9, el: 72 }));
           showLine(id); say(id, { onEnd: () => { if (!st() && extra.auto) S.next(); } });
         } });
-        const revealShot = (key, id) => ({ name: id, run: (st, seq) => { const s = SL[key]; if (!seq || active !== s) { base(); active = s; cut(s.view()); showLine(id); } reveal(s); } });
+        const revealShot = (key, id) => ({ name: id, run: (st, seq) => { const s = SL[key]; if (!seq || active !== s) { base(); active = s; cut(s.view()); showLine(id); if (BLIND) { hideFor(s); s.motes.a = 0.9; } } reveal(s); } });
         const writeShot = (key, n) => ({ name: `w${key}`, run: async (st) => {
           stopVoice(); hideSub();
           await backToBook(st, bookView([PG.table[0], PG.rows[PEOPLE[key].k][0] - 40, PG.table[2], PG.rows[PEOPLE[key].k][1] + 40], { fill: 0.92, el: 74 }));
@@ -515,7 +606,7 @@ export default {
         addEventListener('keydown', onKey);
         let idleT = 0; const wake = () => { root.classList.remove('c-idle'); clearTimeout(idleT); idleT = setTimeout(() => root.classList.add('c-idle'), 2600); };
         addEventListener('pointermove', wake);
-        el('c-credit', '音乐：Kevin MacLeod、Mseq、张培建、梅兰芳、魏钰卿等（见 CREDITS）· 人物和背景：AI 生成 · 版本 C 试做');
+        el('c-credit', `音乐：Kevin MacLeod、Mseq、张培建、梅兰芳、魏钰卿等（见 CREDITS）· 人物和背景：AI 生成 · 版本 ${VER} 试做`);
         S.cleanup = () => { removeEventListener('keydown', onKey); removeEventListener('pointermove', wake); removeEventListener('pointerdown', wakeAudio, true); removeEventListener('keydown', wakeAudio, true); clearTimeout(idleT); stopVoice(); mus.dispose(); sfx.dispose(); };
         S.go = go; S.SL = SL; S.R = R; S.BK = BK; S.state = () => ({ ci, si, name: SHOT?.name });
         BK.ready.then(() => { if (!gone) go(0, 0); });
