@@ -14,8 +14,8 @@ Unit 7 Section A 1a–1d 听说活页（u7talk）用到的音乐，都是节选�
 
 ## 图（pop/）
 
-- 立体书的画：走廊后墙（back）、左墙的窗（left）、右墙的三间教室（right）、门（door）、四个同学各四个姿势（clarice / jack / debbie / tengfei）、1a 的三组演员（perf）、拿话筒的手（hands）：AI 生成（codex，按作者定下的立体书概念图的画风），绿幕抠图，留白色纸边，存成 WebP。
-- 书页：老师自己导入的课本第 62、63 页（/books/yingyu-9s/hi/070.jpg、071.jpg，不随网站分发）；1b、1c、1d 那一块是我们自己排的字。
+- 四个同学各四个姿势（clarice / jack / debbie / tengfei，不带纸边）、1a 的三组艺人（perf）、拿话筒的手（mic_side / mic_you）：AI 生成（codex，按作者定下的概念图画风），绿幕抠图，存成 WebP。
+- 书页：老师自己导入的课本第 62、63 页（/books/yingyu-9s/hi/070.jpg、071.jpg，不随网站分发）；答案是手写一层叠在书页上。
 
 ## 声音
 
