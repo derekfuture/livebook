@@ -54,6 +54,7 @@ const CSS = `
 .c-sub.nozh .zh{display:none}
 .c-sub.off{opacity:0}
 .c-wipe{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;background:radial-gradient(circle at var(--x,50%) var(--y,60%),rgba(255,236,200,1) 0,rgba(255,214,150,.9) 14%,rgba(255,190,110,.35) 32%,rgba(255,190,110,0) 60%)}
+.c-q .k{color:#ffcf7a}
 .c-q .gap{display:inline-block;min-width:4.2em;height:.16em;vertical-align:.12em;margin:0 .2em;border-radius:3px;background:linear-gradient(90deg,rgba(255,206,120,.2),rgba(255,206,120,.95),rgba(255,206,120,.2));box-shadow:0 0 16px rgba(255,190,110,.9)}
 .c-q{position:absolute;left:50%;top:12vh;transform:translateX(-50%);z-index:4;pointer-events:none;text-align:center;font:600 clamp(26px,2.8vw,48px)/1.25 Georgia,serif;color:#fff;text-shadow:0 2px 22px rgba(0,0,0,.9);transition:opacity .6s;width:max-content;max-width:86vw}
 .c-ends{position:absolute;left:0;right:0;bottom:0;z-index:5;padding:12vh 4vw 5vh;text-align:center;pointer-events:none;opacity:0;transition:opacity .5s;background:linear-gradient(to top,rgba(6,5,4,.96) 0%,rgba(6,5,4,.86) 45%,rgba(6,5,4,0) 100%);font:400 clamp(24px,2.35vw,40px)/1.6 Georgia,serif;color:rgba(255,255,255,.94)}
@@ -368,7 +369,7 @@ export default {
         const ENDS = [['tells a story', 'teng', 'sway'], ['I can dance to', 'clar', 'dance1'], ['has a strong rhythm', 'jack', 'nod1'], ['I can sing along to', 'deb', 'sing'], ['has beautiful lyrics', 'deb', 'sing']];
         const ends = el('c-ends', `<b>I like music that</b>${ENDS.map(([t], i) => `<span data-i="${i}">${t}</span>`).join('')}`);
         const playEnd = (i) => {          // 学生说了哪一种，那个人往前一步、他（她）的音乐响起来，旁边的人跟着晃
-          const [, key, poseName] = ENDS[i], s = PEEPS[key];
+          const [text, key, poseName] = ENDS[i], s = PEEPS[key]; ask(`I like music that <span class="k">${text}</span>.`);
           ends.classList.add('on'); ends.querySelectorAll('span').forEach((x, j) => x.classList.toggle('on', j === i));
           lineup(); fly(LINEUP, 0.6); place(s, s.xTo, -0.2, 1.08, 1); pose(s, poseName); front = s;
           setLook('reveal', s.p.col, s.p.genre); actOn = s; mus.play(s.p.genre); sfx.swell?.(0.8, 0.35);
@@ -401,7 +402,7 @@ export default {
           { k: '1d', name: '1d', leave: () => { ends.classList.remove('on'); }, shots: [
             { name: 'q1', run: (st) => { base(); face('clar', 'talk'); showLine('q1'); say('q1', { onEnd: () => { if (!st()) pose(PEEPS.clar, 'listen'); } }); } },
             { name: '1dk', run: () => { base(); bookDown(); lineup(); fly(LINEUP, 1.2); ask('I like music that <span class="gap"></span> .'); ends.classList.add('on'); ends.querySelectorAll('span').forEach((x) => x.classList.remove('on')); } },          // 话筒转向全班：四个人站成一排，看着你等你说
-            ...ENDS.map((e, i) => ({ name: `end${i}`, run: () => { base(); playEnd(i); } })),
+            ...ENDS.map((e, i) => ({ name: `end${i}`, run: () => { base(); playEnd(i); } })),          // playEnd 里自己补全上面那句
           ] },
           { k: 'q', name: 'Why?', shots: [
             { name: 'w1', run: () => { base(); ends.classList.remove('on'); bookUp(RECT.over); clearMarks(); doneUpTo(4); mark('h', () => BK.highlight('left', [396, 106, 1086, 178], { color: 0xffd27a })); ask('What do you like about music?'); } },

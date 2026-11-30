@@ -59,6 +59,7 @@ const CSS = `
 .c-sub.nozh .zh{display:none}
 .c-sub.off{opacity:0}
 .c-wipe{position:absolute;inset:0;z-index:3;pointer-events:none;opacity:0;background:radial-gradient(circle at var(--x,50%) var(--y,60%),rgba(255,236,200,1) 0,rgba(255,214,150,.9) 14%,rgba(255,190,110,.35) 32%,rgba(255,190,110,0) 60%)}
+.c-q .k{color:#ffcf7a}
 .c-q .gap{display:inline-block;min-width:4.2em;height:.16em;vertical-align:.12em;margin:0 .2em;border-radius:3px;background:linear-gradient(90deg,rgba(255,206,120,.2),rgba(255,206,120,.95),rgba(255,206,120,.2));box-shadow:0 0 16px rgba(255,190,110,.9)}
 .c-q{position:absolute;left:50%;top:12vh;transform:translateX(-50%);z-index:4;pointer-events:none;text-align:center;font:600 clamp(26px,2.8vw,48px)/1.25 Georgia,serif;color:#fff;text-shadow:0 2px 22px rgba(0,0,0,.9);transition:opacity .6s;width:max-content;max-width:86vw}
 .c-ends{position:absolute;left:0;right:0;bottom:0;z-index:5;padding:12vh 4vw 5vh;text-align:center;pointer-events:none;opacity:0;transition:opacity .5s;background:linear-gradient(to top,rgba(6,5,4,.96) 0%,rgba(6,5,4,.86) 45%,rgba(6,5,4,0) 100%);font:400 clamp(24px,2.35vw,40px)/1.6 Georgia,serif;color:rgba(255,255,255,.94)}
@@ -407,11 +408,11 @@ export default {
         const ends = el('c-ends', `<b>I like music that</b>${ENDS.map(([t], i) => `<span data-i="${i}">${t}</span>`).join('')}`);
         const toLineup = async (st, flashIt = true) => { if (active !== LUA) { if (flashIt) { await flash(520); if (st()) return false; } solidSub(false); active = LUA; R.orbit = R.orbitTo = 0; R.push = R.pushTo = 0; cut({ tgt: LU.view.tgt.clone(), pos: LU.view.pos.clone().add(new V3(0, 0, 0.5)) }); fly(LU.view, 1.2); } return true; };
         const playEnd = async (i, st) => {          // 学生说了哪一种：那个人往前一步，背后亮起他（她）的音乐世界，跟着拍子动
-          const [, key, poseName] = ENDS[i]; ask('');
+          const [text, key, poseName] = ENDS[i]; ask(`I like music that <span class="k">${text}</span>.`);          // 选好以后上面这句补全，全班对着整句说
           ends.classList.add('on'); ends.querySelectorAll('span').forEach((x, j) => x.classList.toggle('on', j === i));
           if (!(await toLineup(st))) return;
           luReset(); const o = LU.people[key]; LU.chosen = o; o.zTo = o.home.z + 0.75; o.scTo = 1.06; o.mode = 'reveal'; pose(o, poseName);
-          LU.gen.material.map = PLATE[o.p.genre]; LU.genTo = 0.62; actOn = o; mus.play(o.p.genre); sfx.swell?.(0.8, 0.35);
+          LU.gen.material.map = PLATE[o.p.genre]; LU.genTo = 0.92; actOn = o; mus.play(o.p.genre); sfx.swell?.(0.8, 0.35);
         };
         ends.addEventListener('click', (e) => { const x = e.target.closest('span'); if (!x) return; const i = +x.dataset.i; const j = CH[ci].shots.findIndex((sh) => sh.name === `end${i}`); if (j >= 0) go(ci, j); });
         const CH = [
