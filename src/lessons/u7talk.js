@@ -5,7 +5,8 @@
 //   1a：课本自己的看图配名称。A、B、C 三张图先盖着，只听音乐；说出是哪种，翻盖掀开，艺人从那张图上站起来，一束光打在上面。
 //   1b：镜头平视四个人，整段采访听一遍（字幕盖住音乐种类）；听完低头看书上 1b，勾在书上。
 //   1c：再听，说到关键词时子弹时间：时间停（浮尘、动作冻住）、桌面和环境光暗下去、一束追光锁住说话的人、镜头绕着他慢慢转、音乐抽空，答案只在声音里；
-//       老师按揭晓：光放开变暖、那种音乐涌进来、那个人换姿势跟着拍子动（Debbie 说不时说唱戛然而止），一道细金光从他身上落进书上的 1c 表格，写出答案。
+//       老师按揭晓：光放开变暖、那种音乐涌进来、那个人换姿势跟着拍子动（Debbie 说不时说唱戛然而止）；两秒多以后音乐压低，这一整句再听一遍（跟读），定语从句下面一道淡蓝的线；
+//       老师再按一下：一道细金光从他身上落进书上的 1c 表格，写出答案，然后自己接着往下（Han 问下一个人，那个人说到关键词停住）。每人只按两下：揭晓、写。
 //   1d：话筒转过来对着全班，四个人看着镜头等；脚下是今天听到的 music that…，点谁，谁的音乐响起来、他回应。最后回到这一节的问题和单元大问题。
 //   镜头把人和书分开：听的时候平视人（人占上面三分之二，字幕在最下面的暗处），核对答案时低头看书（字写在书上，透明一层，不贴白块）。
 // 渲染：不走后期合成、不开辉光、不开多重采样浮点目标；一盏半球光 + 一盏聚光（影子 1024）。
@@ -27,14 +28,14 @@ const WHO = { han: 'Han Lin', teng: 'Teng Fei', clar: 'Clarice', jack: 'Jack', d
 // 听力原文（课本第 101 页，我们自己排的字）：{ } 里是只在声音里给的词（揭晓前字幕上只留一道光）；b 是 1b 第一遍时的样子（只盖音乐种类）
 const LINES = {
   h1: { who: 'han', en: 'Hey, everyone! The New Year School Concert is around the corner. We want to find out what kind of music everyone likes. How about you, Teng Fei?', zh: '大家好！新年校园音乐会快到了。我们想了解一下大家都喜欢什么样的音乐。你呢，滕飞？' },
-  t1: { who: 'teng', en: 'I love traditional music that {tells a story}, for example, {folk music}.', zh: '我喜欢讲故事的传统音乐，比如民间音乐。', b: 'I love traditional music that tells a story, for example, {folk} music.' },
+  t1: { who: 'teng', en: 'I love traditional ⟨music that {tells a story}⟩, for example, {folk music}.', zh: '我喜欢讲故事的传统音乐，比如民间音乐。', b: 'I love traditional music that tells a story, for example, {folk} music.' },
   h2: { who: 'han', en: 'Folk music is great. What’s your favourite, Clarice?', zh: '民间音乐很棒。你最喜欢什么，克拉丽斯？', b: '{Folk} music is great. What’s your favourite, Clarice?' },
-  c1: { who: 'clar', en: 'Of course it’s {rock}. I like music that I can dance to.', zh: '当然是摇滚。我喜欢能跟着跳舞的音乐。', b: 'Of course it’s {rock}. I like music that I can dance to.' },
+  c1: { who: 'clar', en: 'Of course it’s {rock}. I like ⟨music that I can dance to⟩.', zh: '当然是摇滚。我喜欢能跟着跳舞的音乐。', b: 'Of course it’s {rock}. I like music that I can dance to.' },
   h3: { who: 'han', en: 'What about you, Jack?', zh: '你呢，杰克？' },
-  j1: { who: 'jack', en: 'Well, I need something that has a strong {rhythm}, like {rap}. Wouldn’t you agree, Debbie?', zh: '嗯，我需要节奏感强的，比如说唱。你不同意吗，黛比？', b: 'Well, I need something that has a strong rhythm, like {rap}. Wouldn’t you agree, Debbie?' },
+  j1: { who: 'jack', en: 'Well, I need ⟨something that has a strong {rhythm}⟩, like {rap}. Wouldn’t you agree, Debbie?', zh: '嗯，我需要节奏感强的，比如说唱。你不同意吗，黛比？', b: 'Well, I need something that has a strong rhythm, like {rap}. Wouldn’t you agree, Debbie?' },
   d1: { who: 'deb', en: 'Hmm … I’m not that into {rap}.', zh: '嗯……我不怎么喜欢说唱。', b: 'Hmm … I’m not that into {rap}.' },
   h4: { who: 'han', en: 'Then what kind of music do you like?', zh: '那你喜欢什么样的音乐？' },
-  d2: { who: 'deb', en: 'I prefer music that I can sing along to, so it’s {pop} for me.', zh: '我更喜欢能跟着唱的音乐，所以我选流行音乐。', b: 'I prefer music that I can sing along to, so it’s {pop} for me.' },
+  d2: { who: 'deb', en: 'I prefer ⟨music that I can sing along to⟩, so it’s {pop} for me.', zh: '我更喜欢能跟着唱的音乐，所以我选流行音乐。', b: 'I prefer music that I can sing along to, so it’s {pop} for me.' },
   q1: { who: 'clar', en: 'What kind of music do you like?', zh: '你喜欢什么样的音乐？' },
 };
 const FALLBACK = { h1: { dur: 9.62 }, t1: { dur: 6.04, key: 2.1 }, h2: { dur: 3.37 }, c1: { dur: 4.37, key: 1.1 }, h3: { dur: 2.0 }, j1: { dur: 6.0, key: 2.36 }, d1: { dur: 2.97, key: 1.46 }, h4: { dur: 2.57 }, d2: { dur: 4.59, key: 2.92 }, q1: { dur: 2.6 } };
@@ -57,6 +58,8 @@ const CSS = `
 .tk-sub .en .m::after{content:"";position:absolute;left:4%;right:4%;bottom:.16em;height:3px;border-radius:2px;background:#ffd59a;box-shadow:0 0 10px rgba(255,200,120,.9);transition:opacity .6s}
 .tk-sub .en .m.on{color:#ffcf86;text-shadow:0 2px 14px rgba(0,0,0,.8)}
 .tk-sub .en .m.on::after{opacity:0}
+.tk-sub .en .rc{transition:border-color .8s;border-bottom:2px solid transparent;padding-bottom:1px}
+.tk-sub .en .rc.on{border-bottom-color:rgba(170,205,255,.6)}
 .tk-sub .zh{font:500 clamp(14px,1.1vw,18px)/1.6 "PingFang SC",sans-serif;color:rgba(244,239,230,.88);margin-top:8px}
 .tk-sub:not(.zhon) .zh{display:none}
 .tk-sub .fr{font:400 clamp(24px,2.3vw,40px)/1.5 Georgia,serif;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.8)}
@@ -236,10 +239,10 @@ export default {
         const [subWho, subEn, subZh] = ['.who', '.en', '.zh'].map((q) => sub.querySelector(q));
         let SUBL = 0; const SUBS = ['英文', '英文+中文', '不显示'];
         const subLevel = () => { sub.classList.toggle('zhon', SUBL === 1); sub.style.visibility = SUBL === 2 ? 'hidden' : ''; };
-        const fmt = (s) => s.replace(/\{([^}]+)\}/g, '<span class="m">$1</span>');
+        const fmt = (s) => s.replace(/⟨([^⟩]+)⟩/g, '<span class="rc">$1</span>').replace(/\{([^}]+)\}/g, '<span class="m">$1</span>');          // ⟨ ⟩ 是定语从句：揭晓以后下面一道淡蓝的线
         const showLine = (id, variant = 'en') => { const Ln = LINES[id]; sub.classList.remove('off'); scrim.classList.remove('off'); subWho.textContent = WHO[Ln.who]; subEn.innerHTML = fmt(variant === 'b' ? (Ln.b || Ln.en) : Ln.en); subEn.dataset.id = id; subZh.textContent = Ln.zh; subLevel(); };
         const showFrame = (html, zh = '') => { sub.classList.remove('off'); scrim.classList.remove('off'); subWho.textContent = ''; subEn.innerHTML = `<div class="fr">${html}</div>`; subEn.dataset.id = ''; subZh.textContent = zh; subLevel(); };
-        const unmask = () => subEn.querySelectorAll('.m').forEach((m) => m.classList.add('on'));
+        const unmask = () => subEn.querySelectorAll('.m,.rc').forEach((m) => m.classList.add('on'));
         const hideSub = () => { sub.classList.add('off'); scrim.classList.add('off'); };
         subEn.addEventListener('click', () => { const id = subEn.dataset.id; if (id && LINES[id]) replay(); });
         let askEl = null;
@@ -283,17 +286,17 @@ export default {
         }
         // ── 揭晓：光放开变暖、那种音乐涌进来、那个人换姿势；一道金光落进书上的表格，写出答案
         let revealSeq = 0;
-        const reveal = (k, kind, a, { write = true, my } = {}) => {
+        const reveal = (k, kind, a, { line, my } = {}) => {
           freeze(false); unmask(); light.reveal(chest(k)); mus.setMuffle(false);
           if (kind) mus.play(kind); else mus.stop(0.3);
           act(k, a);
-          if (!write) return;
-          const seq = ++revealSeq, y = FAV_Y[k], to = St.page(460, y - 22, 0.01);
-          setTimeout(() => {
-            if (seq !== revealSeq || my?.()) return;
-            BOOK(1380, 2.0, 40); hideSub(); mic(0);          // 镜头跟着金光低头看书上的表格（这时字幕收起，不压在书上）
-            St.goldLine(chest(k), to, 1.3).then(() => { if (seq === revealSeq) writeFav(k); });
-          }, 2600);
+          // 再听一遍：两秒多以后，音乐压低，这一整句原话再放一遍（跟读的机会），字幕是揭晓后的整句
+          if (line) setTimeout(() => { if (my?.()) return; showLine(line); unmask(); say(line, { onEnd: () => { if (!my?.()) mus.duck(false); } }); mus.duck(true); }, 2200);
+        };
+        // 写进书里：一道金光从这个人身上落进书上的 1c 表格，镜头跟着低头，写出答案
+        const writeShot = (k) => (st) => {
+          hideSub(); mic(0); BOOK(1380, 1.8, 40);
+          St.goldLine(chest(k), St.page(460, FAV_Y[k] - 22, 0.01), 1.3).then(() => { if (!st()) writeFav(k); });
         };
 
         // ── 放映：章节 → 镜头（shot）；line 的镜头说完自己接下一个，wait 的镜头等老师
@@ -310,6 +313,7 @@ export default {
               onEnd: () => { if (my !== SID) return; if (sh.wait || sh.freeze) { waiting = true; updCtl(); } else if (si < ch.shots.length - 1) setTimeout(() => { if (my === SID) gotoShot(si + 1, { seq: true }); }, sh.gap ?? 450); else { waiting = true; updCtl(); } },
             });
           } else { stopVoice(); waiting = !!sh.wait; }
+          if (sh.auto) setTimeout(() => { if (my === SID && si < ch.shots.length - 1) gotoShot(si + 1, { seq: true }); }, sh.auto);          // 写完答案自己接下去
           updCtl();
         };
         const enterChapter = (i, at = 0) => {
@@ -370,18 +374,22 @@ export default {
             shots: [
               { line: 'h1', run: () => { base(); listenSetup(); GROUP(2); mus.stop(0.4); light.normal(); } },
               { line: 't1', freeze: 'tengfei', run: () => { base(); ON('tengfei'); mus.stop(0.4); light.normal(); } },
-              { wait: true, run: (st, seq) => { if (!seq) { showLine('t1'); ON('tengfei', 0.1); } reveal('tengfei', 'folk', 'sway', { my: st }); } },
+              { wait: true, run: (st, seq) => { if (!seq) { showLine('t1'); ON('tengfei', 0.1); } reveal('tengfei', 'folk', 'sway', { line: 't1', my: st }); } },
+              { auto: 3800, run: (st) => writeShot('tengfei')(st) },
               { line: 'h2', run: () => { listenSetup(); GROUP(1.6); mus.stop(1.6); light.normal(); act('tengfei', 'idle'); } },
-              { line: 'c1', freeze: 'clarice', run: () => { ON('clarice'); mus.stop(0.4); calm(); light.normal(); } },
-              { wait: true, run: (st, seq) => { if (!seq) { showLine('c1'); ON('clarice', 0.1); } reveal('clarice', 'rock', 'dance', { my: st }); act('jack', 'beat'); } },
+              { line: 'c1', freeze: 'clarice', run: () => { listenSetup(); ON('clarice'); mus.stop(0.4); calm(); light.normal(); } },
+              { wait: true, run: (st, seq) => { if (!seq) { showLine('c1'); ON('clarice', 0.1); } reveal('clarice', 'rock', 'dance', { line: 'c1', my: st }); act('jack', 'beat'); } },
+              { auto: 3800, run: (st) => writeShot('clarice')(st) },
               { line: 'h3', run: () => { listenSetup(); GROUP(1.6); mus.stop(1.4); calm(); light.normal(); } },
-              { line: 'j1', freeze: 'jack', run: () => { ON('jack'); mus.stop(0.4); calm(); light.normal(); } },
-              { wait: true, run: (st, seq) => { if (!seq) { showLine('j1'); ON('jack', 0.1); } reveal('jack', 'rap', 'nod', { my: st }); act('clarice', 'beat'); act('tengfei', 'beat'); } },
-              { line: 'd1', freeze: 'debbie', run: (st, seq) => { listenSetup(); ON('debbie'); light.normal(); if (!seq) { mus.play('rap'); act('jack', 'nod'); } } },
-              { wait: true, run: (st, seq) => { if (!seq) { showLine('d1'); ON('debbie', 0.1); } reveal('debbie', null, 'no', { write: false }); mus.cut(); sfx.crackle?.(0.4); act('jack', 'slump'); act('clarice', 'idle'); act('tengfei', 'idle'); } },
-              { line: 'h4', run: () => { act('jack', 'idle'); act('debbie', 'idle'); light.normal(); } },
+              { line: 'j1', freeze: 'jack', run: () => { listenSetup(); ON('jack'); mus.stop(0.4); calm(); light.normal(); } },
+              { wait: true, run: (st, seq) => { if (!seq) { showLine('j1'); ON('jack', 0.1); } reveal('jack', 'rap', 'nod', { line: 'j1', my: st }); act('clarice', 'beat'); act('tengfei', 'beat'); } },
+              { auto: 3800, run: (st) => writeShot('jack')(st) },
+              { line: 'd1', freeze: 'debbie', run: (st, seq) => { listenSetup(); ON('debbie'); light.normal(); if (!seq || mus.kind !== 'rap') { mus.play('rap'); act('jack', 'nod'); } } },
+              { wait: true, run: (st, seq) => { if (!seq) { showLine('d1'); ON('debbie', 0.1); } reveal('debbie', null, 'no', { line: 'd1', my: st }); mus.cut(); sfx.crackle?.(0.4); act('jack', 'slump'); act('clarice', 'idle'); act('tengfei', 'idle'); } },
+              { line: 'h4', run: () => { listenSetup(); act('jack', 'idle'); act('debbie', 'idle'); light.normal(); } },
               { line: 'd2', freeze: 'debbie', run: () => { listenSetup(); ON('debbie'); calm(); light.normal(); } },
-              { wait: true, run: (st, seq) => { if (!seq) { showLine('d2'); ON('debbie', 0.1); } reveal('debbie', 'pop', 'sing', { my: st }); act('clarice', 'bounce'); act('tengfei', 'sway'); act('jack', 'beat'); } },
+              { wait: true, run: (st, seq) => { if (!seq) { showLine('d2'); ON('debbie', 0.1); } reveal('debbie', 'pop', 'sing', { line: 'd2', my: st }); act('clarice', 'bounce'); act('tengfei', 'sway'); act('jack', 'beat'); } },
+              { wait: true, run: (st) => writeShot('debbie')(st) },
               { wait: true, run: () => { hideSub(); BOOK(1380, 1.8, 40); mic(0); light.normal(); mus.stop(1.5); calm(); PK.forEach((k, i) => writeFav(k, i * 0.2)); } },
             ],
           },
@@ -456,9 +464,10 @@ export default {
           { name: '1a 翻盖掀开', run: () => S.go(0, 2), wait: 3 },
           { name: '1b 第一遍', run: () => S.go(1, 0), wait: 3 },
           { name: '1b 打勾', run: () => S.go(1, 10), wait: 3 },
-          { name: '1c 子弹时间', run: () => { S.go(2, 4); setTimeout(() => S.freeze(true, 'clarice'), 200); }, wait: 3 },
-          { name: '1c 揭晓', run: () => S.go(2, 5), wait: 5 },
-          { name: '1c 摆手说不', run: () => S.go(2, 10), wait: 3 },
+          { name: '1c 子弹时间', run: () => { S.go(2, 5); setTimeout(() => S.freeze(true, 'clarice'), 200); }, wait: 3 },
+          { name: '1c 揭晓', run: () => S.go(2, 6), wait: 5 },
+          { name: '1c 写进表格', run: () => S.go(2, 7), wait: 3 },
+          { name: '1c 摆手说不', run: () => S.go(2, 13), wait: 3 },
           { name: '1d 话筒给你', run: () => S.go(3, 1), wait: 3 },
           { name: '大问题', run: () => S.go(4, 0), wait: 3 },
         ],
