@@ -518,7 +518,7 @@ export default {
         const wide = { el: 40, az: 0, dist: 52, v: 0.4, light: 30 };
         const P2a = (st) => { clean(); life(); music(null); show('village', 'vienna', 'madeleine', PARIS); years(1810, 1849); sc.lit(sOfYear(1810), sOfYear(1849), 1); go(25, wide, 3.2, 0); sc.playTo(sOfYear(1810), 0); setTimeout(() => { if (!st()) sc.playTo(sOfYear(1849), 4); }, 600); };
         const P2b = (st, seq) => { if (!seq) P2a(st); };
-        const P2hold = (st, seq) => { if (!seq) P2a(st); film.ask('He only gave around ____ concerts.', '他一生只开过大约多少场音乐会？', '16%'); };
+        const P2hold = (st, seq) => { if (!seq) P2a(st); years(1810); film.ask('He only gave around ____ concerts.', '他一生只开过大约多少场音乐会？', '16%'); };
         const P2flames = (st, seq) => { if (!seq) P2a(st); film.clearAsk(); lightFlames(true, 110, st); during(() => { if (st()) return false; setBig(`${S.count || 0}`, 'concerts in his lifetime', sc.at(25, 0.3, 2.4)); return S.count < 30; }); };
         const P2works = (st, seq) => { if (!seq) P2a(st); lightFlames(true); big.hidden = true; sheets.on = true; sheets.t0 = now(); setTimeout(() => { if (!st()) { setBig('200+', 'musical works', sc.at(25, 0.3, 3.6)); sfx.shimmer(0.8); } }, 2400); };
 
