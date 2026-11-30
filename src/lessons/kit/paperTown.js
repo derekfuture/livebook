@@ -104,14 +104,15 @@ function column(r, h, x, z, y0 = 0) { const c = solid(new THREE.CylinderGeometry
 // ── 纸剪的树：两片交叉的纸，墨线画的树冠
 const treeTex = () => paint('tree', 256, 384, (g, w, h) => {
   g.clearRect(0, 0, w, h);
-  g.fillStyle = PAPER; g.beginPath();
-  const blobs = Array.from({ length: 9 }, () => [w * (0.22 + rnd() * 0.56), h * (0.12 + rnd() * 0.45), w * (0.16 + rnd() * 0.12)]);
-  for (const [x, y, r] of blobs) { g.moveTo(x + r, y); g.arc(x, y, r, 0, 7); }
-  g.fill(); g.fillRect(w * 0.46, h * 0.5, w * 0.08, h * 0.5);
-  g.save(); g.globalCompositeOperation = 'source-atop'; wash(g, 0, 0, w, h * 0.72, '#7f9a5a', 0.55); wash(g, w * 0.4, h * 0.5, w * 0.2, h * 0.5, '#6b4a2e', 0.5);
-  for (let i = 0; i < 160; i++) { const x = w * (0.2 + rnd() * 0.6), y = h * (0.08 + rnd() * 0.52); line(g, x, y, x + 3, y + 5, 0.8, 0.45); }
+  const blobs = Array.from({ length: 11 }, () => [w * (0.22 + rnd() * 0.56), h * (0.1 + rnd() * 0.46), w * (0.13 + rnd() * 0.11)]);
+  const shape = (pad) => { g.beginPath(); for (const [x, y, r] of blobs) { g.moveTo(x + r + pad, y); g.arc(x, y, r + pad, 0, 7); } g.rect(w * 0.46 - pad, h * 0.5, w * 0.08 + pad * 2, h * 0.5); g.fill(); };
+  g.fillStyle = INK; shape(2.4);          // 先用墨色铺一层大一点的，再用纸色盖上：只留外轮廓一圈墨线
+  g.fillStyle = PAPER; shape(0);
+  g.save(); g.globalCompositeOperation = 'source-atop';
+  wash(g, 0, 0, w, h * 0.74, '#7f9a5a', 0.55); wash(g, w * 0.4, h * 0.52, w * 0.2, h * 0.48, '#6b4a2e', 0.5);
+  for (let i = 0; i < 220; i++) { const x = w * (0.2 + rnd() * 0.6), y = h * (0.06 + rnd() * 0.56); line(g, x, y, x + 4, y + 6, 0.8, 0.35); }          // 叶子的排线
+  for (let i = 0; i < 6; i++) { const x = w * (0.47 + rnd() * 0.06); line(g, x, h * 0.55, x + (rnd() - 0.5) * 6, h, 0.9, 0.4); }
   g.restore();
-  g.strokeStyle = INK; g.lineWidth = 2; g.globalAlpha = 0.85; for (const [x, y, r] of blobs) { g.beginPath(); g.arc(x, y, r, 0, 7); g.stroke(); }
 });
 function tree(h) {
   const t = treeTex(); const m = new THREE.MeshStandardMaterial({ map: t, roughness: 0.95, alphaTest: 0.5, side: THREE.DoubleSide });
