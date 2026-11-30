@@ -17,6 +17,7 @@ import { buildScoreScroll, sOfYear, PW, LIFE_END, TOTAL } from './kit/scoreScrol
 import { village, school, vienna, parisRow, notreDame, pantheon, madeleine, popup, silhouette, topHat } from './kit/paperTown.js';
 import { readingFilm, FILM_CSS, plainOf } from './kit/readingFilm.js';
 import { createSfx } from './kit/sfx.js';
+import { openBook } from './kit/openBook.js';
 
 const MUS = '/english/chopin/';
 const AUD = '/audio/yingyu-9s/u7/local/';
@@ -99,6 +100,8 @@ const ANAT = {
     en: ['pfm', 'was', 'that', 'time', 'seen'],
   },
 };
+// 课本第 66–67 页上各处的位置（课本页图的像素，1450 × 2048；从老师导入的那本 PDF 里量出来）：1a 问题、证据句、1b 空格、1c 每段的首尾句和关键词、配对题、1d 的 T/F、1e 的问题
+const BKR = {"left":{"q1a":[[185,239,1224,291]],"q1b":[[185,327,825,379]]},"right":{"profile":[278,439,1257,884]},"ev":{"birth":[[676,749,875,803]],"death":[[676,749,875,803]],"job":[[830,1241,1203,1295]],"works":[[914,927,1254,981],[379,972,479,1026]],"advice":[[184,1330,964,1384]],"folk":[[827,1487,1254,1541],[184,1532,823,1586]],"nation":[[184,1600,1254,1654]]},"para":{"1":{"kind":"key","page":"left","boxes":[[724,592,987,646],[964,637,1090,691]]},"2":{"kind":"first","page":"left","boxes":[[417,749,1254,803],[420,794,864,848]]},"3":{"kind":"key","page":"left","boxes":[[791,1040,907,1094],[221,1129,328,1183],[337,1173,425,1227]]},"4":{"kind":"first","page":"left","boxes":[[184,1241,1203,1295]]},"5":{"kind":"last","page":"left","boxes":[[827,1487,1254,1541],[184,1532,823,1586]]},"6":{"kind":"first","page":"left","boxes":[[184,1600,1254,1654]]},"7":{"kind":"key","page":"right","boxes":[[414,124,485,178],[669,169,789,223],[793,169,898,223]]}},"blank":{"birth":[531,548,662,587,"1810"],"death":[531,595,662,634,"1849"],"job":[789,642,1037,681,"piano teacher"],"works":[816,689,943,728,"200"],"advice":[606,737,732,776,"advice"],"folk":[696,784,822,823,"Polish folk music"],"nation":[870,831,1131,870,"a nation"]},"c1":{"para":[[440,1063],[440,1113],[440,1163],[440,1213],[440,1263],[440,1313],[440,1363]],"idea":[[459,1063,1018],[459,1113,983],[459,1163,840],[459,1213,845],[459,1263,1004],[459,1313,951],[459,1363,805]],"match":[2,1,4,6,0,5,3],"tip":[1079,1090,1365,1421],"q":[[264,977,1070,1029]]},"tf":[{"line":[[307,1486,944,1538]],"T":[1208,1512],"F":[1315,1512]},{"line":[[307,1530,904,1583]],"T":[1208,1557],"F":[1315,1557]},{"line":[[307,1575,979,1627]],"T":[1208,1601],"F":[1315,1601]},{"line":[[307,1619,1151,1672]],"T":[1208,1646],"F":[1315,1646]},{"line":[[307,1664,1019,1716]],"T":[1208,1690],"F":[1315,1690]}],"tfq":[[264,1421,697,1473]],"e":[[[307,1787,1141,1839]],[[307,1831,1213,1884]]]};
 // 课本 1c：每段的大意，大意从哪里来（段首句 / 段尾句 / 自己用关键词概括），概括时抓的关键词
 const MAIN = [
   { t: 'A comment from Schumann', from: 'key', keys: ['Robert Schumann', 'he said'] },
@@ -167,6 +170,9 @@ ${FILM_CSS}
 .cp-frames p{margin:0}
 .cp-frames u{text-decoration:none;display:inline-block;min-width:3.4em;border-bottom:2px solid rgba(255,213,154,.7)}
 .cp-frames .kw{color:#ffcf86}
+.cp-cap{position:absolute;left:0;right:0;bottom:0;z-index:4;text-align:center;pointer-events:none;font:400 clamp(19px,1.75vw,30px)/1.45 Georgia,serif;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.8);transition:opacity .6s;padding:6vh 7vw 6.5vh;background:linear-gradient(to top,rgba(10,7,4,.9),rgba(10,7,4,.78) 62%,rgba(10,7,4,0))}
+.cp-cap b{font-weight:600;color:#ffd27a}
+.cp-cap small{display:block;font:500 clamp(13px,1vw,16px)/1.6 "PingFang SC",sans-serif;color:rgba(255,236,210,.8);margin-top:4px}
 .cp-node{transform:translate(-50%,calc(-100% - 14px));text-align:center;font:600 clamp(14px,1.15vw,19px)/1.25 Georgia,serif;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.95);white-space:nowrap;pointer-events:auto;cursor:pointer}
 .cp-node small{display:block;font:500 11px/1.5 "PingFang SC",sans-serif;color:rgba(255,224,180,.85)}
 .cp-node:hover{color:#ffcf86}
@@ -186,7 +192,7 @@ export default {
 
   create() {
     const group = new THREE.Group();
-    let W = null, style = null;
+    let W = null, style = null, gone = false;
     const S = {};
     return {
       group, card: false, place: 'spread', size: { w: 0.1, d: 0.1, h: 0.05 },
@@ -224,6 +230,7 @@ export default {
           } else { R.pos.copy(v.pos); R.tgt.copy(v.tgt); }
           camera.position.copy(R.pos); camera.lookAt(R.tgt);
           sc.aimKey(R.tgt, R.o.light ?? 3.2); sc.dustAt(R.tgt);
+          sc.spot.intensity += ((R.o.fixed ? 1.15 : 2.6) - sc.spot.intensity) * Math.min(1, dt * 3);          // 看书的时候灯暗一点：白纸不能晃眼
           const dd = R.pos.distanceTo(R.tgt); scene.fog.density += (Math.min(0.028, 0.12 / Math.max(4, dd)) - scene.fog.density) * Math.min(1, dt * 2);          // 远景时雾淡一些，整卷看得清
         });
 
@@ -479,7 +486,7 @@ export default {
 
         // ── 每个画面开始前先把上一个画面的东西收掉
         const clean = () => {
-          film.clearAsk(); closePage(); closeMain(); fadeOut(tfEl, 300); tfEl = null; fadeOut(framesEl); framesEl = null; fadeOut(framesDim); framesDim = null;
+          film.clearAsk(); cap(null); closePage(); closeMain(); fadeOut(tfEl, 300); tfEl = null; fadeOut(framesEl); framesEl = null; fadeOut(framesDim); framesDim = null;
           for (const off of ticks) off(); ticks.clear();
           title.style.opacity = 0; big.hidden = true; ageTag.hidden = true; years();
           lightFlames(false); sheets.on = false; for (const T of threads) { T.to = 0; T.k = 0; } poland.g.visible = false; poland.to = 0; crowd.on = false;
@@ -598,8 +605,124 @@ export default {
           else { rollTo(ROLL_LIFE); INK.to = sOfYear(1849) + 0.1; show(PARIS, 'madeleine'); crowd.on = true; crowd.t0 = now() - 12000; go(sOfYear(1849), { el: 34, az: -16, dist: 16, h: 0.3, light: 8 }, 2.4, 0.02); }
         };
 
-        const CH = [
-          { k: 'pre', name: '读前', leave: closePage, shots: [{ run: preOpen }, { run: pre1a }, { run: pre1b }, { run: pre1bAll }] },
+
+        // ── 课本：老师导入的那本，第 66–67 页摊在桌上，就在卷轴的起点——这卷手稿是从书里展开出去的。做题的时候回到书上，在书上原来的位置做
+        const BK = openBook(W, { left: '/books/yingyu-9s/hi/074.jpg', right: '/books/yingyu-9s/hi/075.jpg', pageH: 2.6 });
+        { const p0 = sc.at(0); BK.group.rotation.y = -Math.PI / 2; BK.group.position.set(p0.x - BK.pageH / 2 - 0.25, p0.y - 0.09, p0.z); BK.group.visible = false; scene.add(BK.group); }
+        // 镜头像展台：从读书的人那一边斜着往下看书上的一块（r 是书页像素；'spread' 时 r 的 x0 在左页、x1 在右页）
+        const bookView = (side, r, { fill = 0.84, el = 56 } = {}) => {
+          let c, wW, hW;
+          if (side === 'spread') { const a = BK.at('left', r[0], (r[1] + r[3]) / 2), b = BK.at('right', r[2], (r[1] + r[3]) / 2); c = a.clone().lerp(b, 0.5); wW = a.distanceTo(b); hW = ((r[3] - r[1]) / BK.imgH) * BK.pageH; }
+          else { c = BK.center(side, r); wW = ((r[2] - r[0]) / BK.imgW) * BK.pageW; hW = ((r[3] - r[1]) / BK.imgH) * BK.pageH; }
+          const tf = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)), e = THREE.MathUtils.degToRad(el);
+          const d = Math.max(wW / fill / (2 * tf * camera.aspect), (hW * Math.sin(e)) / fill / (2 * tf));
+          const reader = new V3(0, 0, 1).applyQuaternion(BK.group.quaternion);          // 读书的人坐在书页下边那一侧
+          const pos = c.clone().addScaledVector(reader, Math.cos(e) * d).add(new V3(0, Math.sin(e) * d, 0));
+          return { tgt: c, pos, light: Math.max(1.6, wW * 0.85) };
+        };
+        const goBook = (v, dur = 2.4) => go(0, { fixed: { tgt: v.tgt, pos: v.pos }, light: v.light }, dur, 0);
+        const placeBook = (v) => { R.from = null; R.o = { fixed: { tgt: v.tgt, pos: v.pos }, light: v.light }; R.drift = 0; R.pos.copy(v.pos); R.tgt.copy(v.tgt); };
+        // 书上画的东西：每个画面说清这一刻书上该有哪些（key 一样的留着，新的画出来，多的收掉）
+        const MK = new Map();
+        const paint = (specs, animate = true) => {
+          const want = new Set(specs.map((x) => x.key));
+          for (const [k, h] of MK) if (!want.has(k)) { h.remove(); MK.delete(k); }
+          for (const x of specs) {
+            let h = MK.get(x.key);
+            if (!h) {
+              const o = { delay: animate ? x.delay ?? 0 : 0, color: x.color };
+              h = x.type === 'hl' ? BK.highlight(x.side, x.r, o) : x.type === 'write' ? BK.write(x.side, x.r, x.text, o) : BK.circle(x.side, x.cx, x.cy, x.rad ?? 30, o);
+              if (!animate) { h.p = 1; h.delay = 0; }
+              MK.set(x.key, h);
+            }
+            h.aTo = x.faded ? 0.38 : 1;
+          }
+        };
+        const capEl = W.root.appendChild(Object.assign(document.createElement('div'), { className: 'cp-cap' })); capEl.style.opacity = 0;
+        const cap = (html) => { if (html) capEl.innerHTML = html; capEl.style.opacity = html ? 1 : 0; };
+        const bookThreads = new Map();
+        const bookThread = (key, a, b) => { if (!bookThreads.has(key)) { const m1 = a.clone().lerp(b, 0.33).add(new V3(0, 0.45, 0)), m2 = a.clone().lerp(b, 0.66).add(new V3(0, 0.45, 0)); const T = thread([a, m1, m2, b], 0xffc27a, 1.1); T.speed = 0.9; bookThreads.set(key, T); } return bookThreads.get(key); };
+        const bookBase = () => { clean(); show(); sc.playOff(); film.view.liftK = 0; };
+        const OPEN_VIEW = () => bookView('left', [90, 30, 1360, 700], { fill: 0.92, el: 68 });
+        const WIDE_VIEW = () => bookView('spread', [60, -300, 1390, 2048], { fill: 0.9, el: 62 });          // 书顶上那一卷纸也在画面里
+
+        // 读前（书上）：书上 1a 那句被划出来，夜曲响起——这就是在问：你听过肖邦的音乐吗？下一步，卷轴从书里展开出去，镜头跟着进到他的一生
+        const bookOpen = () => { bookBase(); RL.s = 0.4; RL.to = 0.4; sc.setRoll(0.4); INK.to = 1e9; placeBook(WIDE_VIEW()); goBook(OPEN_VIEW(), 3.6); music('nocturne', 0, 0.9); paint([{ key: 'q1a', type: 'hl', side: 'left', r: BKR.left.q1a[0], delay: 3.4 }], true); };          // 先看到桌上摊开的书和书顶上那一卷纸，再推近到 1a
+        const bookUnroll = (st, seq) => {
+          if (!seq) { bookBase(); RL.s = 0.4; RL.to = 0.4; sc.setRoll(0.4); INK.to = 1e9; placeBook(OPEN_VIEW()); music('nocturne', 8, 0.9); }
+          paint([{ key: 'q1a', type: 'hl', side: 'left', r: BKR.left.q1a[0] }], false);
+          rollTo(ROLL_LIFE, 2.4); sfx.swell(2.2, 0.4);
+          go(0.6, { el: 22, az: -30, dist: 5.6, h: 0.25 }, 3.4, 2.3);          // 镜头从书上抬起来，跟着展开的那一头走
+          setTimeout(() => { if (!st()) title.style.opacity = 1; }, 3600);
+          setTimeout(() => { if (!st()) R.drift = 0.15; }, 17000);
+        };
+        // 1b 人物档案（书上第 67 页）：空格里写上答案，左页课文里证据那一句划出来，一道金线从证据连到空格，下面一行大字是那一句
+        const PROF = [['birth', 'death'], ['job'], ['works'], ['advice'], ['folk'], ['nation']];
+        const EVC = { birth: 'Frédéric Chopin (<b>1810</b>–<b>1849</b>) is considered one of the greatest musicians in history.', job: 'Chopin was not only a great pianist, but also <b>a respected piano teacher</b>.', works: 'He was also a gifted composer who left behind <b>more than 200 musical works</b>.', advice: 'This is <b>advice</b> that is still followed by musicians today.', folk: 'His use of <b>Polish folk music</b> caused people to see it as a valuable art form.', nation: 'His music also helped build <b>a nation</b> which was divided up by other countries.' };
+        const ANS = (keys) => keys.map((k) => { const b = BKR.blank[k]; return { key: `a-${k}`, type: 'write', side: 'right', r: b.slice(0, 4), text: b[4], delay: 0.2 }; });
+        const b1View = (i = 0) => (i >= 4 ? bookView('spread', [380, 430, 1330, 1960], { fill: 0.96, el: 66 }) : bookView('spread', [380, 230, 1330, 1700], { fill: 0.96, el: 66 }));          // 后两条的证据在左页下面：镜头往下挪，证据不被下面的字幕挡住
+        const b1Marks = (upto) => {          // upto：做到第几组（-1 只有题目）
+          const L = [{ key: 'q1b', type: 'hl', side: 'left', r: BKR.left.q1b[0], faded: upto >= 0 }];
+          PROF.forEach((keys, i) => {
+            if (i > upto) return;
+            L.push(...ANS(keys));
+            BKR.ev[keys[0]].forEach((r, j) => L.push({ key: `e-${keys[0]}-${j}`, type: 'hl', side: 'left', r, faded: i !== upto, delay: 0.7 + j * 0.45 }));
+          });
+          return L;
+        };
+        const b1Base = (st, seq) => { bookBase(); life(); music(null); if (seq) goBook(b1View(), 2.8); else placeBook(b1View()); paint(b1Marks(-1), true); };
+        const b1Fill = (i) => (st, seq) => {
+          if (!seq) { bookBase(); life(); music(null); placeBook(b1View(i)); paint(b1Marks(i - 1), false); } else { clean(); film.view.liftK = 0; if (i === 4) goBook(b1View(4), 1.6); }
+          paint(b1Marks(i), true);
+          const k = PROF[i][0], ev = BKR.ev[k], evr = ev[ev.length - 1], b = BKR.blank[PROF[i][PROF[i].length - 1]];
+          const T = bookThread(k, BK.at('left', evr[2], (evr[1] + evr[3]) / 2, 0.01), BK.at('right', b[0] - 8, (b[1] + b[3]) / 2, 0.01)); T.k = 0; T.mesh.material.opacity = 0.9; setTimeout(() => { if (!st()) T.to = 1; }, 1100);
+          const tf0 = now(); during(() => { if (st()) return false; const e = (now() - tf0) / 1000; if (e > 3.4) { T.mesh.material.opacity = Math.max(0, 0.9 * (1 - (e - 3.4) / 0.8)); if (e > 4.2) return false; } return true; });          // 金线从证据连到空格，看清了就淡掉，不一直压在字上
+          cap(EVC[k]); sfx.chime();
+        };
+        const DONE1B = ANS(PROF.flat());          // 1b 的答案写在书上以后一直留着
+        // 1c 段落大意（书上）：先划出题目和课本旁边那条方法（大意常在段首或段尾）；再一段一段：这一段的首句 / 尾句 / 关键词划出来，配对题里它的大意划出来、后面写上段号
+        const c1View = () => bookView('spread', [160, 560, 1250, 1720], { fill: 0.95, el: 66 });
+        const c1Marks = (upto) => {
+          const L = [...DONE1B, { key: 'cq', type: 'hl', side: 'right', r: BKR.c1.q[0], faded: upto >= 1 }, { key: 'tip', type: 'hl', side: 'right', r: BKR.c1.tip, color: 0xffe9a8, faded: upto >= 1, delay: 0.6 }];
+          for (let n = 1; n <= upto; n++) {
+            const cur = n === upto, P = BKR.para[n], m = BKR.c1.match[n - 1], [ix0, iy, ix1] = BKR.c1.idea[m], py = BKR.c1.para[n - 1][1];
+            P.boxes.forEach((r, j) => L.push({ key: `p${n}-${j}`, type: 'hl', side: P.page, r, faded: !cur, delay: 0.2 + j * 0.35 }));
+            L.push({ key: `lab${n}`, type: 'hl', side: 'right', r: [262, py - 24, 444, py + 24], color: 0xbfe3ff, faded: !cur, delay: 0.9 });
+            L.push({ key: `idea${n}`, type: 'hl', side: 'right', r: [ix0, iy - 24, ix1, iy + 24], color: 0xbfe3ff, faded: !cur, delay: 1.2 });
+            L.push({ key: `num${n}`, type: 'write', side: 'right', r: [ix1 + 24, iy - 22, ix1 + 70, iy + 22], text: String(n), delay: 1.6 });
+          }
+          return L;
+        };
+        const KIND = { first: 'the first sentence', last: 'the last sentence', key: 'key words' };
+        const c1Base = () => { bookBase(); life(); music(null); goBook(c1View(), 2.8); paint(c1Marks(0), true); cap('Main ideas are often found in the <b>first</b> or <b>last</b> sentence of a paragraph.<small>Sometimes you need to summarize them based on key words.</small>'); };
+        const c1Para = (n) => (st, seq) => {
+          if (!seq) { bookBase(); life(); music(null); placeBook(c1View()); paint(c1Marks(n - 1), false); } else { clean(); film.view.liftK = 0; }
+          paint(c1Marks(n), true); sfx.chime();
+          cap(`Paragraph ${n} · <b>${MAIN[n - 1].t}</b><small>${KIND[MAIN[n - 1].from]}</small>`);
+        };
+        // 1d 判断（书上）：这一句划出来，大家判断；下一步在书上圈出 T 或 F，再飞进卷轴里它说的那一幕看证据
+        const d1View = () => bookView('right', [250, 1400, 1400, 1740], { fill: 0.86, el: 66 });
+        const d1Marks = (i, circled) => {
+          const L = [...DONE1B, { key: 'tfq', type: 'hl', side: 'right', r: BKR.tfq[0], faded: true }];
+          for (let j = 0; j <= i; j++) {
+            const t = BKR.tf[j], c = TF[j].a === 'T' ? t.T : t.F;
+            L.push({ key: `tf${j}`, type: 'hl', side: 'right', r: t.line[0], faded: j < i, delay: 0.4 });
+            if (j < i || circled) L.push({ key: `tc${j}`, type: 'circle', side: 'right', cx: c[0], cy: c[1], rad: 30, delay: 0.15 });
+          }
+          return L;
+        };
+        const tfBook = (i) => () => { bookBase(); life(); music(null); goBook(d1View(), 2.6); paint(d1Marks(i, false), true); };
+        const tfProof = (i) => (st, seq) => {
+          if (!seq) { bookBase(); life(); music(null); placeBook(d1View()); }
+          paint(d1Marks(i, true), true); sfx.chime();
+          setTimeout(() => { if (st()) return; tfScene(i); cap(`${TF[i].a === 'T' ? 'True' : 'False'} · <b>${TF[i].ev}</b>`); }, 1800);
+        };
+        // 1e 讨论（书上）：课本上的问题划出来，再到卷轴上它说的地方讨论
+        const e1View = () => bookView('right', [250, 1740, 1300, 1900], { fill: 0.8, el: 66 });
+        const eBook = (k) => () => { bookBase(); life(); music(null); goBook(e1View(), 2.6); paint([...DONE1B, { key: 'e0', type: 'hl', side: 'right', r: BKR.e[0][0], faded: k > 0 }, ...(k > 0 ? [{ key: 'e1', type: 'hl', side: 'right', r: BKR.e[1][0] }] : [])], true); };
+
+        const chaptersFor = (book) => [
+          book ? { k: 'pre', name: '读前', leave: () => cap(null), shots: [{ run: bookOpen }, { run: bookUnroll }, { run: b1Base }, ...PROF.map((_, i) => ({ run: b1Fill(i) }))] } : { k: 'pre', name: '读前', leave: closePage, shots: [{ run: preOpen }, { run: pre1a }, { run: pre1b }, { run: pre1bAll }] },
           { k: 'p1', name: '第1段', audio: true, shots: [{ s: 0, run: P1a }] },
           { k: 'p2', name: '第2段', audio: true, shots: [{ s: 0, run: P2a }, { s: 1, run: P2b }, { hold: true, lit: [1], run: P2hold }, { lit: [1], run: P2flames }, { s: 2, run: P2works }] },
           { k: 'p3', name: '第3段', audio: true, shots: [{ s: 0, run: P3a }, { s: 1, run: P3b }, { s: 2, run: P3c }, { hold: true, lit: [2], run: P3hold }, { lit: [2], run: P3age }, { s: 3, run: P3d }] },
@@ -607,21 +730,26 @@ export default {
           { k: 'p5', name: '第5段', audio: true, shots: [{ s: 0, run: P5a }, { s: 1, run: P5b }, { s: 2, run: P5c }] },
           { k: 'p6', name: '第6段', audio: true, shots: [{ s: 0, run: P6a }, { s: 1, run: P6b }, { s: 2, run: P6c }, { s: 3, run: P6d }] },
           { k: 'p7', name: '第7段', audio: true, shots: [{ s: 0, run: P7a }, { hold: true, lit: [0], run: P7hold }, { lit: [0], run: P7crowd }, { s: 1, run: P7b }, { s: 2, run: P7c }] },
-          { k: 'main', name: '大意', leave: closeMain, shots: [{ run: () => { clean(); life(); show(); music(null); film.view.liftK = 0; go(25, wide, 2.4, 0); openMain(false, false); } }, { run: () => { clean(); life(); film.view.liftK = 0; go(25, wide, 0.1, 0); openMain(true, false); } }, { run: () => { clean(); life(); film.view.liftK = 0; go(25, wide, 0.1, 0); openMain(true, true); } }] },
-          { k: 'tf', name: '判断', shots: TF.flatMap((d, i) => [{ run: () => { tfScene(i); tfShow(i, false); } }, { run: (st, seq) => { if (!seq) tfScene(i); tfShow(i, true); } }]) },
-          { k: 'talk', name: '讨论', shots: [{ run: T1 }, { run: T2 }, { run: T2f(1) }, { run: T2f(2) }] },
+          book ? { k: 'main', name: '大意', leave: () => cap(null), shots: [{ run: c1Base }, ...[1, 2, 3, 4, 5, 6, 7].map((n) => ({ run: c1Para(n) }))] } : { k: 'main', name: '大意', leave: closeMain, shots: [{ run: () => { clean(); life(); show(); music(null); film.view.liftK = 0; go(25, wide, 2.4, 0); openMain(false, false); } }, { run: () => { clean(); life(); film.view.liftK = 0; go(25, wide, 0.1, 0); openMain(true, false); } }, { run: () => { clean(); life(); film.view.liftK = 0; go(25, wide, 0.1, 0); openMain(true, true); } }] },
+          book ? { k: 'tf', name: '判断', leave: () => cap(null), shots: TF.flatMap((d, i) => [{ run: tfBook(i) }, { run: tfProof(i) }]) } : { k: 'tf', name: '判断', shots: TF.flatMap((d, i) => [{ run: () => { tfScene(i); tfShow(i, false); } }, { run: (st, seq) => { if (!seq) tfScene(i); tfShow(i, true); } }]) },
+          book ? { k: 'talk', name: '讨论', shots: [{ run: eBook(0) }, { run: T1 }, { run: eBook(1) }, { run: T2 }, { run: T2f(1) }, { run: T2f(2) }] } : { k: 'talk', name: '讨论', shots: [{ run: T1 }, { run: T2 }, { run: T2f(1) }, { run: T2f(2) }] },
           { k: 'retell', name: '复述', leave: () => nodes.forEach((t) => { t.hidden = true; }), shots: [{ run: retellShot }] },
         ];
 
-        const film = readingFilm(W, { TEXT, REFS, ANAT, audio: AUD, sfx, chapters: CH, retellBack: '回到卷轴' });
-        film.setRetellChapter('retell');
-        film.el('rf-credit', '纸：肖邦《英雄》波兰舞曲 Op. 53 亲笔手稿（公有领域）· 录音：Frank Levy、Luke Faulkner 等（公有领域 / CC0）· 剪影：AI 生成');
-
-        S.film = film; S.sc = sc; S.ITEMS = ITEMS; S.go = go; S.viewOf = viewOf; S.sOfYear = sOfYear; S.R = R; S.poland = poland; S.crowd = crowd; S.RL = RL;
-        S.jumpTo = (c, s = 0) => film.enter(c, s);
-        film.start();
+        // 课本页图读到了就用书上的版本；没有导入课本（读不到）就退回自己排版的那一版
+        let CH = null, film = null;
+        BK.ready.then((book) => {
+          if (gone) return;
+          CH = chaptersFor(book);
+          film = readingFilm(W, { TEXT, REFS, ANAT, audio: AUD, sfx, chapters: CH, retellBack: '回到卷轴' });
+          film.setRetellChapter('retell');
+          film.el('rf-credit', '纸：肖邦《英雄》波兰舞曲 Op. 53 亲笔手稿（公有领域）· 录音：Frank Levy、Luke Faulkner 等（公有领域 / CC0）· 剪影：AI 生成');
+          S.film = film; S.jumpTo = (c, s2 = 0) => film.enter(c, s2);
+          film.start();
+        });
+        S.sc = sc; S.ITEMS = ITEMS; S.go = go; S.viewOf = viewOf; S.sOfYear = sOfYear; S.R = R; S.poland = poland; S.crowd = crowd; S.RL = RL; S.BK = BK;
       },
-      dispose() { S.film?.dispose(); W?.dispose(); style?.remove(); },
+      dispose() { gone = true; S.film?.dispose(); W?.dispose(); style?.remove(); },
       update() {},
       debug: { get S() { return S; }, get at() { return S.film?.state(); }, go: (c, s) => S.jumpTo?.(c, s), view: (s, o) => { S.R.from = null; S.R.s = s; S.R.o = o || {}; S.R.drift = 0; }, qa: [{ name: '读前', run: () => {}, wait: 3 }, { name: '第 3 段', run: () => S.jumpTo(3, 0), wait: 4 }, { name: '第 7 段', run: () => S.jumpTo(7, 2), wait: 6 }] },
     };
