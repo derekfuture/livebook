@@ -1,66 +1,106 @@
 {
   "schema_version": "mimosa-task-review/v2",
-  "run_id": "20261130T112139161Z-34596-f6e4592fed58",
+  "run_id": "20261130T124814443Z-50612-25962839fc4e",
   "run_status": "inconclusive",
   "errors": [
     {
       "stage": "candidate-select",
-      "target": "scratch/fix-keys.py",
-      "reason": "changed_file_unreadable: observed changed file no longer exists or cannot be read"
-    },
-    {
-      "stage": "candidate-select",
-      "target": "scratch/findkey.py",
-      "reason": "changed_file_unreadable: observed changed file no longer exists or cannot be read"
-    },
-    {
-      "stage": "candidate-select",
-      "target": "scratch/dbg-keys.py",
-      "reason": "changed_file_unreadable: observed changed file no longer exists or cannot be read"
-    },
-    {
-      "stage": "candidate-select",
-      "target": "scratch/fix-keys2.py",
-      "reason": "changed_file_unreadable: observed changed file no longer exists or cannot be read"
-    },
-    {
-      "stage": "candidate-select",
-      "target": "scratch/insp-frag.py",
-      "reason": "changed_file_unreadable: observed changed file no longer exists or cannot be read"
-    },
-    {
-      "stage": "candidate-select",
-      "target": "scratch/fix-note.py",
-      "reason": "changed_file_unreadable: observed changed file no longer exists or cannot be read"
+      "target": "src/i18n/data/book-huaxue-hsx3.js",
+      "reason": "candidate_limit_exceeded: 1 changed reviewable file(s) were not scanned because the limit is 20"
     },
     {
       "stage": "baseline-read",
-      "target": "src/i18n/data/book-huaxue-hs1-b.js",
+      "target": "src/i18n/data/book-dili-7s.js",
       "reason": "baseline_snapshot_unreadable: file is missing from task baseline"
     },
     {
       "stage": "baseline-read",
-      "target": "src/i18n/data/book-huaxue-hs2-a.js",
+      "target": "src/i18n/data/book-dili-8s.js",
       "reason": "baseline_snapshot_unreadable: file is missing from task baseline"
     },
     {
       "stage": "baseline-read",
-      "target": "src/i18n/data/book-huaxue-hs2-b.js",
+      "target": "src/i18n/data/book-dili-8x.js",
+      "reason": "baseline_snapshot_unreadable: file is missing from task baseline"
+    },
+    {
+      "stage": "baseline-read",
+      "target": "src/i18n/data/book-dili-bx1.js",
+      "reason": "baseline_snapshot_unreadable: file is missing from task baseline"
+    },
+    {
+      "stage": "baseline-read",
+      "target": "src/i18n/data/book-dili-bx2.js",
+      "reason": "baseline_snapshot_unreadable: file is missing from task baseline"
+    },
+    {
+      "stage": "baseline-read",
+      "target": "src/i18n/data/book-dili-xb1.js",
+      "reason": "baseline_snapshot_unreadable: file is missing from task baseline"
+    },
+    {
+      "stage": "baseline-read",
+      "target": "src/i18n/data/book-dili-xb2.js",
+      "reason": "baseline_snapshot_unreadable: file is missing from task baseline"
+    },
+    {
+      "stage": "baseline-read",
+      "target": "src/i18n/data/book-huaxue-hsx1.js",
+      "reason": "baseline_snapshot_unreadable: file is missing from task baseline"
+    },
+    {
+      "stage": "baseline-read",
+      "target": "src/i18n/data/book-huaxue-hsx2.js",
       "reason": "baseline_snapshot_unreadable: file is missing from task baseline"
     },
     {
       "stage": "scan",
-      "target": "i18n/manual/book-huaxue-hs1-b.js",
+      "target": "i18n/manual/book-huaxue-hsx1.js",
       "reason": "scanner_failed: spawnSync C:\\Dev\\nodejs\\node.exe ETIMEDOUT"
     },
     {
       "stage": "scan",
-      "target": "i18n/manual/book-huaxue-hs2-a.js",
+      "target": "i18n/manual/book-dili-7s.js",
       "reason": "scanner_failed: spawnSync C:\\Dev\\nodejs\\node.exe ETIMEDOUT"
     },
     {
       "stage": "scan",
-      "target": "i18n/manual/book-huaxue-hs2-b.js",
+      "target": "i18n/manual/book-dili-8s.js",
+      "reason": "scanner_failed: spawnSync C:\\Dev\\nodejs\\node.exe ETIMEDOUT"
+    },
+    {
+      "stage": "scan",
+      "target": "i18n/manual/book-dili-8x.js",
+      "reason": "scanner_failed: spawnSync C:\\Dev\\nodejs\\node.exe ETIMEDOUT"
+    },
+    {
+      "stage": "scan",
+      "target": "i18n/manual/book-dili-bx1.js",
+      "reason": "scanner_failed: spawnSync C:\\Dev\\nodejs\\node.exe ETIMEDOUT"
+    },
+    {
+      "stage": "scan",
+      "target": "i18n/manual/book-dili-bx2.js",
+      "reason": "scanner_failed: spawnSync C:\\Dev\\nodejs\\node.exe ETIMEDOUT"
+    },
+    {
+      "stage": "scan",
+      "target": "i18n/manual/book-dili-xb1.js",
+      "reason": "scanner_failed: spawnSync C:\\Dev\\nodejs\\node.exe ETIMEDOUT"
+    },
+    {
+      "stage": "scan",
+      "target": "i18n/manual/book-dili-xb2.js",
+      "reason": "scanner_failed: spawnSync C:\\Dev\\nodejs\\node.exe ETIMEDOUT"
+    },
+    {
+      "stage": "scan",
+      "target": "i18n/manual/book-huaxue-hsx2.js",
+      "reason": "scanner_failed: spawnSync C:\\Dev\\nodejs\\node.exe ETIMEDOUT"
+    },
+    {
+      "stage": "scan",
+      "target": "i18n/manual/book-huaxue-hsx3.js",
       "reason": "scanner_failed: spawnSync C:\\Dev\\nodejs\\node.exe ETIMEDOUT"
     },
     {
@@ -70,27 +110,47 @@
     },
     {
       "stage": "scan",
-      "target": "src/i18n/data/book-huaxue-hs1-a.js",
+      "target": "src/i18n/data/book-dili-7s.js",
       "reason": "scanner_failed: spawnSync C:\\Dev\\nodejs\\node.exe ETIMEDOUT"
     },
     {
       "stage": "scan",
-      "target": "src/i18n/data/book-huaxue-hs1-b.js",
+      "target": "src/i18n/data/book-dili-8s.js",
       "reason": "scanner_failed: spawnSync C:\\Dev\\nodejs\\node.exe ETIMEDOUT"
     },
     {
       "stage": "scan",
-      "target": "src/i18n/data/book-huaxue-hs2-a.js",
+      "target": "src/i18n/data/book-dili-8x.js",
       "reason": "scanner_failed: spawnSync C:\\Dev\\nodejs\\node.exe ETIMEDOUT"
     },
     {
       "stage": "scan",
-      "target": "src/i18n/data/book-huaxue-hs2-b.js",
+      "target": "src/i18n/data/book-dili-bx1.js",
       "reason": "scanner_failed: spawnSync C:\\Dev\\nodejs\\node.exe ETIMEDOUT"
     },
     {
       "stage": "scan",
-      "target": "i18n/manual/book-huaxue-hs1-a.js",
+      "target": "src/i18n/data/book-dili-bx2.js",
+      "reason": "scanner_failed: spawnSync C:\\Dev\\nodejs\\node.exe ETIMEDOUT"
+    },
+    {
+      "stage": "scan",
+      "target": "src/i18n/data/book-dili-xb1.js",
+      "reason": "scanner_failed: spawnSync C:\\Dev\\nodejs\\node.exe ETIMEDOUT"
+    },
+    {
+      "stage": "scan",
+      "target": "src/i18n/data/book-dili-xb2.js",
+      "reason": "scanner_failed: spawnSync C:\\Dev\\nodejs\\node.exe ETIMEDOUT"
+    },
+    {
+      "stage": "scan",
+      "target": "src/i18n/data/book-huaxue-hsx1.js",
+      "reason": "scanner_failed: spawnSync C:\\Dev\\nodejs\\node.exe ETIMEDOUT"
+    },
+    {
+      "stage": "scan",
+      "target": "src/i18n/data/book-huaxue-hsx2.js",
       "reason": "scanner_failed: spawnSync C:\\Dev\\nodejs\\node.exe ETIMEDOUT"
     }
   ],
@@ -100,33 +160,33 @@
     "scope": "hook_observed_diff",
     "baseline": {
       "complete": true,
-      "captured_files": 728,
+      "captured_files": 735,
       "candidate_limit": 5000,
       "truncated": false,
       "enumeration_error_count": 0,
       "snapshot_error_count": 0,
-      "compensated_target_count": 6
+      "compensated_target_count": 11
     },
     "change_tracking": {
-      "touched_observed": 9,
-      "touched_retained": 9,
+      "touched_observed": 10,
+      "touched_retained": 10,
       "truncated": false,
       "bash_mutation": true,
-      "bash_discovered": 9,
+      "bash_discovered": 21,
       "bash_discovery_limit": 80,
       "bash_discovery_truncated": false
     },
     "candidates": {
-      "eligible_files": 9,
-      "selected_files": 9,
+      "eligible_files": 21,
+      "selected_files": 20,
       "limit": 20,
-      "truncated": false
+      "truncated": true
     },
     "scanning": {
-      "required_files": 9,
+      "required_files": 20,
       "scanned_files": 0,
       "skipped_files": 0,
-      "failed_files": 9,
+      "failed_files": 20,
       "project_checks_required": 0,
       "project_checks_completed": 0
     },
@@ -137,93 +197,149 @@
       "truncated": false
     },
     "reason_counts": {
-      "changed_file_unreadable": 6,
-      "baseline_snapshot_unreadable": 3,
-      "scanner_failed": 9,
-      "project_check_failed": 18
+      "candidate_limit_exceeded": 1,
+      "baseline_snapshot_unreadable": 9,
+      "scanner_failed": 20,
+      "project_check_failed": 30
     },
     "reasons": [
       {
-        "code": "changed_file_unreadable",
+        "code": "candidate_limit_exceeded",
         "stage": "candidate-select",
-        "target": "scratch/fix-keys.py",
-        "detail": "observed changed file no longer exists or cannot be read",
-        "affects_completion": true
-      },
-      {
-        "code": "changed_file_unreadable",
-        "stage": "candidate-select",
-        "target": "scratch/findkey.py",
-        "detail": "observed changed file no longer exists or cannot be read",
-        "affects_completion": true
-      },
-      {
-        "code": "changed_file_unreadable",
-        "stage": "candidate-select",
-        "target": "scratch/dbg-keys.py",
-        "detail": "observed changed file no longer exists or cannot be read",
-        "affects_completion": true
-      },
-      {
-        "code": "changed_file_unreadable",
-        "stage": "candidate-select",
-        "target": "scratch/fix-keys2.py",
-        "detail": "observed changed file no longer exists or cannot be read",
-        "affects_completion": true
-      },
-      {
-        "code": "changed_file_unreadable",
-        "stage": "candidate-select",
-        "target": "scratch/insp-frag.py",
-        "detail": "observed changed file no longer exists or cannot be read",
-        "affects_completion": true
-      },
-      {
-        "code": "changed_file_unreadable",
-        "stage": "candidate-select",
-        "target": "scratch/fix-note.py",
-        "detail": "observed changed file no longer exists or cannot be read",
+        "target": "src/i18n/data/book-huaxue-hsx3.js",
+        "detail": "1 changed reviewable file(s) were not scanned because the limit is 20",
         "affects_completion": true
       },
       {
         "code": "baseline_snapshot_unreadable",
         "stage": "baseline-read",
-        "target": "src/i18n/data/book-huaxue-hs1-b.js",
+        "target": "src/i18n/data/book-dili-7s.js",
         "detail": "file is missing from task baseline",
         "affects_completion": true
       },
       {
         "code": "baseline_snapshot_unreadable",
         "stage": "baseline-read",
-        "target": "src/i18n/data/book-huaxue-hs2-a.js",
+        "target": "src/i18n/data/book-dili-8s.js",
         "detail": "file is missing from task baseline",
         "affects_completion": true
       },
       {
         "code": "baseline_snapshot_unreadable",
         "stage": "baseline-read",
-        "target": "src/i18n/data/book-huaxue-hs2-b.js",
+        "target": "src/i18n/data/book-dili-8x.js",
+        "detail": "file is missing from task baseline",
+        "affects_completion": true
+      },
+      {
+        "code": "baseline_snapshot_unreadable",
+        "stage": "baseline-read",
+        "target": "src/i18n/data/book-dili-bx1.js",
+        "detail": "file is missing from task baseline",
+        "affects_completion": true
+      },
+      {
+        "code": "baseline_snapshot_unreadable",
+        "stage": "baseline-read",
+        "target": "src/i18n/data/book-dili-bx2.js",
+        "detail": "file is missing from task baseline",
+        "affects_completion": true
+      },
+      {
+        "code": "baseline_snapshot_unreadable",
+        "stage": "baseline-read",
+        "target": "src/i18n/data/book-dili-xb1.js",
+        "detail": "file is missing from task baseline",
+        "affects_completion": true
+      },
+      {
+        "code": "baseline_snapshot_unreadable",
+        "stage": "baseline-read",
+        "target": "src/i18n/data/book-dili-xb2.js",
+        "detail": "file is missing from task baseline",
+        "affects_completion": true
+      },
+      {
+        "code": "baseline_snapshot_unreadable",
+        "stage": "baseline-read",
+        "target": "src/i18n/data/book-huaxue-hsx1.js",
+        "detail": "file is missing from task baseline",
+        "affects_completion": true
+      },
+      {
+        "code": "baseline_snapshot_unreadable",
+        "stage": "baseline-read",
+        "target": "src/i18n/data/book-huaxue-hsx2.js",
         "detail": "file is missing from task baseline",
         "affects_completion": true
       },
       {
         "code": "scanner_failed",
         "stage": "scan",
-        "target": "i18n/manual/book-huaxue-hs1-b.js",
+        "target": "i18n/manual/book-huaxue-hsx1.js",
         "detail": "spawnSync C:\\Dev\\nodejs\\node.exe ETIMEDOUT",
         "affects_completion": true
       },
       {
         "code": "scanner_failed",
         "stage": "scan",
-        "target": "i18n/manual/book-huaxue-hs2-a.js",
+        "target": "i18n/manual/book-dili-7s.js",
         "detail": "spawnSync C:\\Dev\\nodejs\\node.exe ETIMEDOUT",
         "affects_completion": true
       },
       {
         "code": "scanner_failed",
         "stage": "scan",
-        "target": "i18n/manual/book-huaxue-hs2-b.js",
+        "target": "i18n/manual/book-dili-8s.js",
+        "detail": "spawnSync C:\\Dev\\nodejs\\node.exe ETIMEDOUT",
+        "affects_completion": true
+      },
+      {
+        "code": "scanner_failed",
+        "stage": "scan",
+        "target": "i18n/manual/book-dili-8x.js",
+        "detail": "spawnSync C:\\Dev\\nodejs\\node.exe ETIMEDOUT",
+        "affects_completion": true
+      },
+      {
+        "code": "scanner_failed",
+        "stage": "scan",
+        "target": "i18n/manual/book-dili-bx1.js",
+        "detail": "spawnSync C:\\Dev\\nodejs\\node.exe ETIMEDOUT",
+        "affects_completion": true
+      },
+      {
+        "code": "scanner_failed",
+        "stage": "scan",
+        "target": "i18n/manual/book-dili-bx2.js",
+        "detail": "spawnSync C:\\Dev\\nodejs\\node.exe ETIMEDOUT",
+        "affects_completion": true
+      },
+      {
+        "code": "scanner_failed",
+        "stage": "scan",
+        "target": "i18n/manual/book-dili-xb1.js",
+        "detail": "spawnSync C:\\Dev\\nodejs\\node.exe ETIMEDOUT",
+        "affects_completion": true
+      },
+      {
+        "code": "scanner_failed",
+        "stage": "scan",
+        "target": "i18n/manual/book-dili-xb2.js",
+        "detail": "spawnSync C:\\Dev\\nodejs\\node.exe ETIMEDOUT",
+        "affects_completion": true
+      },
+      {
+        "code": "scanner_failed",
+        "stage": "scan",
+        "target": "i18n/manual/book-huaxue-hsx2.js",
+        "detail": "spawnSync C:\\Dev\\nodejs\\node.exe ETIMEDOUT",
+        "affects_completion": true
+      },
+      {
+        "code": "scanner_failed",
+        "stage": "scan",
+        "target": "i18n/manual/book-huaxue-hsx3.js",
         "detail": "spawnSync C:\\Dev\\nodejs\\node.exe ETIMEDOUT",
         "affects_completion": true
       },
@@ -237,119 +353,203 @@
       {
         "code": "scanner_failed",
         "stage": "scan",
-        "target": "src/i18n/data/book-huaxue-hs1-a.js",
+        "target": "src/i18n/data/book-dili-7s.js",
         "detail": "spawnSync C:\\Dev\\nodejs\\node.exe ETIMEDOUT",
         "affects_completion": true
       },
       {
         "code": "scanner_failed",
         "stage": "scan",
-        "target": "src/i18n/data/book-huaxue-hs1-b.js",
+        "target": "src/i18n/data/book-dili-8s.js",
         "detail": "spawnSync C:\\Dev\\nodejs\\node.exe ETIMEDOUT",
         "affects_completion": true
       },
       {
         "code": "scanner_failed",
         "stage": "scan",
-        "target": "src/i18n/data/book-huaxue-hs2-a.js",
+        "target": "src/i18n/data/book-dili-8x.js",
         "detail": "spawnSync C:\\Dev\\nodejs\\node.exe ETIMEDOUT",
         "affects_completion": true
       },
       {
         "code": "scanner_failed",
         "stage": "scan",
-        "target": "src/i18n/data/book-huaxue-hs2-b.js",
+        "target": "src/i18n/data/book-dili-bx1.js",
         "detail": "spawnSync C:\\Dev\\nodejs\\node.exe ETIMEDOUT",
         "affects_completion": true
       },
       {
         "code": "scanner_failed",
         "stage": "scan",
-        "target": "i18n/manual/book-huaxue-hs1-a.js",
+        "target": "src/i18n/data/book-dili-bx2.js",
+        "detail": "spawnSync C:\\Dev\\nodejs\\node.exe ETIMEDOUT",
+        "affects_completion": true
+      },
+      {
+        "code": "scanner_failed",
+        "stage": "scan",
+        "target": "src/i18n/data/book-dili-xb1.js",
+        "detail": "spawnSync C:\\Dev\\nodejs\\node.exe ETIMEDOUT",
+        "affects_completion": true
+      },
+      {
+        "code": "scanner_failed",
+        "stage": "scan",
+        "target": "src/i18n/data/book-dili-xb2.js",
+        "detail": "spawnSync C:\\Dev\\nodejs\\node.exe ETIMEDOUT",
+        "affects_completion": true
+      },
+      {
+        "code": "scanner_failed",
+        "stage": "scan",
+        "target": "src/i18n/data/book-huaxue-hsx1.js",
+        "detail": "spawnSync C:\\Dev\\nodejs\\node.exe ETIMEDOUT",
+        "affects_completion": true
+      },
+      {
+        "code": "scanner_failed",
+        "stage": "scan",
+        "target": "src/i18n/data/book-huaxue-hsx2.js",
         "detail": "spawnSync C:\\Dev\\nodejs\\node.exe ETIMEDOUT",
         "affects_completion": true
       },
       {
         "code": "project_check_failed",
         "stage": "candidate-select",
-        "target": "scratch/fix-keys.py",
-        "detail": "changed_file_unreadable: observed changed file no longer exists or cannot be read",
-        "affects_completion": true
-      },
-      {
-        "code": "project_check_failed",
-        "stage": "candidate-select",
-        "target": "scratch/findkey.py",
-        "detail": "changed_file_unreadable: observed changed file no longer exists or cannot be read",
-        "affects_completion": true
-      },
-      {
-        "code": "project_check_failed",
-        "stage": "candidate-select",
-        "target": "scratch/dbg-keys.py",
-        "detail": "changed_file_unreadable: observed changed file no longer exists or cannot be read",
-        "affects_completion": true
-      },
-      {
-        "code": "project_check_failed",
-        "stage": "candidate-select",
-        "target": "scratch/fix-keys2.py",
-        "detail": "changed_file_unreadable: observed changed file no longer exists or cannot be read",
-        "affects_completion": true
-      },
-      {
-        "code": "project_check_failed",
-        "stage": "candidate-select",
-        "target": "scratch/insp-frag.py",
-        "detail": "changed_file_unreadable: observed changed file no longer exists or cannot be read",
-        "affects_completion": true
-      },
-      {
-        "code": "project_check_failed",
-        "stage": "candidate-select",
-        "target": "scratch/fix-note.py",
-        "detail": "changed_file_unreadable: observed changed file no longer exists or cannot be read",
+        "target": "src/i18n/data/book-huaxue-hsx3.js",
+        "detail": "candidate_limit_exceeded: 1 changed reviewable file(s) were not scanned because the limit is 20",
         "affects_completion": true
       },
       {
         "code": "project_check_failed",
         "stage": "baseline-read",
-        "target": "src/i18n/data/book-huaxue-hs1-b.js",
+        "target": "src/i18n/data/book-dili-7s.js",
         "detail": "baseline_snapshot_unreadable: file is missing from task baseline",
         "affects_completion": true
       },
       {
         "code": "project_check_failed",
         "stage": "baseline-read",
-        "target": "src/i18n/data/book-huaxue-hs2-a.js",
+        "target": "src/i18n/data/book-dili-8s.js",
         "detail": "baseline_snapshot_unreadable: file is missing from task baseline",
         "affects_completion": true
       },
       {
         "code": "project_check_failed",
         "stage": "baseline-read",
-        "target": "src/i18n/data/book-huaxue-hs2-b.js",
+        "target": "src/i18n/data/book-dili-8x.js",
+        "detail": "baseline_snapshot_unreadable: file is missing from task baseline",
+        "affects_completion": true
+      },
+      {
+        "code": "project_check_failed",
+        "stage": "baseline-read",
+        "target": "src/i18n/data/book-dili-bx1.js",
+        "detail": "baseline_snapshot_unreadable: file is missing from task baseline",
+        "affects_completion": true
+      },
+      {
+        "code": "project_check_failed",
+        "stage": "baseline-read",
+        "target": "src/i18n/data/book-dili-bx2.js",
+        "detail": "baseline_snapshot_unreadable: file is missing from task baseline",
+        "affects_completion": true
+      },
+      {
+        "code": "project_check_failed",
+        "stage": "baseline-read",
+        "target": "src/i18n/data/book-dili-xb1.js",
+        "detail": "baseline_snapshot_unreadable: file is missing from task baseline",
+        "affects_completion": true
+      },
+      {
+        "code": "project_check_failed",
+        "stage": "baseline-read",
+        "target": "src/i18n/data/book-dili-xb2.js",
+        "detail": "baseline_snapshot_unreadable: file is missing from task baseline",
+        "affects_completion": true
+      },
+      {
+        "code": "project_check_failed",
+        "stage": "baseline-read",
+        "target": "src/i18n/data/book-huaxue-hsx1.js",
+        "detail": "baseline_snapshot_unreadable: file is missing from task baseline",
+        "affects_completion": true
+      },
+      {
+        "code": "project_check_failed",
+        "stage": "baseline-read",
+        "target": "src/i18n/data/book-huaxue-hsx2.js",
         "detail": "baseline_snapshot_unreadable: file is missing from task baseline",
         "affects_completion": true
       },
       {
         "code": "project_check_failed",
         "stage": "scan",
-        "target": "i18n/manual/book-huaxue-hs1-b.js",
+        "target": "i18n/manual/book-huaxue-hsx1.js",
         "detail": "scanner_failed: spawnSync C:\\Dev\\nodejs\\node.exe ETIMEDOUT",
         "affects_completion": true
       },
       {
         "code": "project_check_failed",
         "stage": "scan",
-        "target": "i18n/manual/book-huaxue-hs2-a.js",
+        "target": "i18n/manual/book-dili-7s.js",
         "detail": "scanner_failed: spawnSync C:\\Dev\\nodejs\\node.exe ETIMEDOUT",
         "affects_completion": true
       },
       {
         "code": "project_check_failed",
         "stage": "scan",
-        "target": "i18n/manual/book-huaxue-hs2-b.js",
+        "target": "i18n/manual/book-dili-8s.js",
+        "detail": "scanner_failed: spawnSync C:\\Dev\\nodejs\\node.exe ETIMEDOUT",
+        "affects_completion": true
+      },
+      {
+        "code": "project_check_failed",
+        "stage": "scan",
+        "target": "i18n/manual/book-dili-8x.js",
+        "detail": "scanner_failed: spawnSync C:\\Dev\\nodejs\\node.exe ETIMEDOUT",
+        "affects_completion": true
+      },
+      {
+        "code": "project_check_failed",
+        "stage": "scan",
+        "target": "i18n/manual/book-dili-bx1.js",
+        "detail": "scanner_failed: spawnSync C:\\Dev\\nodejs\\node.exe ETIMEDOUT",
+        "affects_completion": true
+      },
+      {
+        "code": "project_check_failed",
+        "stage": "scan",
+        "target": "i18n/manual/book-dili-bx2.js",
+        "detail": "scanner_failed: spawnSync C:\\Dev\\nodejs\\node.exe ETIMEDOUT",
+        "affects_completion": true
+      },
+      {
+        "code": "project_check_failed",
+        "stage": "scan",
+        "target": "i18n/manual/book-dili-xb1.js",
+        "detail": "scanner_failed: spawnSync C:\\Dev\\nodejs\\node.exe ETIMEDOUT",
+        "affects_completion": true
+      },
+      {
+        "code": "project_check_failed",
+        "stage": "scan",
+        "target": "i18n/manual/book-dili-xb2.js",
+        "detail": "scanner_failed: spawnSync C:\\Dev\\nodejs\\node.exe ETIMEDOUT",
+        "affects_completion": true
+      },
+      {
+        "code": "project_check_failed",
+        "stage": "scan",
+        "target": "i18n/manual/book-huaxue-hsx2.js",
+        "detail": "scanner_failed: spawnSync C:\\Dev\\nodejs\\node.exe ETIMEDOUT",
+        "affects_completion": true
+      },
+      {
+        "code": "project_check_failed",
+        "stage": "scan",
+        "target": "i18n/manual/book-huaxue-hsx3.js",
         "detail": "scanner_failed: spawnSync C:\\Dev\\nodejs\\node.exe ETIMEDOUT",
         "affects_completion": true
       },
@@ -363,228 +563,309 @@
       {
         "code": "project_check_failed",
         "stage": "scan",
-        "target": "src/i18n/data/book-huaxue-hs1-a.js",
+        "target": "src/i18n/data/book-dili-7s.js",
         "detail": "scanner_failed: spawnSync C:\\Dev\\nodejs\\node.exe ETIMEDOUT",
         "affects_completion": true
       },
       {
         "code": "project_check_failed",
         "stage": "scan",
-        "target": "src/i18n/data/book-huaxue-hs1-b.js",
+        "target": "src/i18n/data/book-dili-8s.js",
         "detail": "scanner_failed: spawnSync C:\\Dev\\nodejs\\node.exe ETIMEDOUT",
         "affects_completion": true
       },
       {
         "code": "project_check_failed",
         "stage": "scan",
-        "target": "src/i18n/data/book-huaxue-hs2-a.js",
+        "target": "src/i18n/data/book-dili-8x.js",
         "detail": "scanner_failed: spawnSync C:\\Dev\\nodejs\\node.exe ETIMEDOUT",
         "affects_completion": true
       },
       {
         "code": "project_check_failed",
         "stage": "scan",
-        "target": "src/i18n/data/book-huaxue-hs2-b.js",
+        "target": "src/i18n/data/book-dili-bx1.js",
         "detail": "scanner_failed: spawnSync C:\\Dev\\nodejs\\node.exe ETIMEDOUT",
         "affects_completion": true
       },
       {
         "code": "project_check_failed",
         "stage": "scan",
-        "target": "i18n/manual/book-huaxue-hs1-a.js",
+        "target": "src/i18n/data/book-dili-bx2.js",
+        "detail": "scanner_failed: spawnSync C:\\Dev\\nodejs\\node.exe ETIMEDOUT",
+        "affects_completion": true
+      },
+      {
+        "code": "project_check_failed",
+        "stage": "scan",
+        "target": "src/i18n/data/book-dili-xb1.js",
+        "detail": "scanner_failed: spawnSync C:\\Dev\\nodejs\\node.exe ETIMEDOUT",
+        "affects_completion": true
+      },
+      {
+        "code": "project_check_failed",
+        "stage": "scan",
+        "target": "src/i18n/data/book-dili-xb2.js",
+        "detail": "scanner_failed: spawnSync C:\\Dev\\nodejs\\node.exe ETIMEDOUT",
+        "affects_completion": true
+      },
+      {
+        "code": "project_check_failed",
+        "stage": "scan",
+        "target": "src/i18n/data/book-huaxue-hsx1.js",
+        "detail": "scanner_failed: spawnSync C:\\Dev\\nodejs\\node.exe ETIMEDOUT",
+        "affects_completion": true
+      },
+      {
+        "code": "project_check_failed",
+        "stage": "scan",
+        "target": "src/i18n/data/book-huaxue-hsx2.js",
         "detail": "scanner_failed: spawnSync C:\\Dev\\nodejs\\node.exe ETIMEDOUT",
         "affects_completion": true
       }
     ],
     "reasons_truncated": false
   },
-  "generated_at": "2026-11-30T11:21:39.161Z",
+  "generated_at": "2026-11-30T12:48:14.443Z",
   "session_id": "sess_c3ba3ecb-242c-4905-91ae-797b518dcf0c",
   "target": ".",
-  "revision": "dbde943793a5be29efa6cc3b66107ee53f06aa6f",
+  "revision": "62480992a900040c0f6658bb46a600a558fce9a5",
   "rules_version": "unavailable",
-  "diff_hash": "2bcd3b3e5a8ad1156d8986bf709f8f323fb22c83739163a19d65f0e2a739554a",
+  "diff_hash": "ad0297987b5d7ffc0f87048904cef7862277d11c3fabd10d490919e686f5727a",
   "diff": {
     "algorithm": "sha256",
-    "changed_file_count": 9,
+    "changed_file_count": 20,
     "changed_files": [
       {
-        "file": "i18n/manual/book-huaxue-hs1-a.js",
-        "ranges": [
-          {
-            "start": 50,
-            "end": 50
-          },
-          {
-            "start": 53,
-            "end": 53
-          },
-          {
-            "start": 140,
-            "end": 140
-          },
-          {
-            "start": 143,
-            "end": 143
-          },
-          {
-            "start": 168,
-            "end": 168
-          },
-          {
-            "start": 175,
-            "end": 175
-          },
-          {
-            "start": 578,
-            "end": 578
-          },
-          {
-            "start": 592,
-            "end": 592
-          },
-          {
-            "start": 820,
-            "end": 825
-          }
-        ],
-        "before_hash": "491df43fccc6f24816a8cab73a8216a559a6bbfa931fffc255b6ab91d7c56d72",
-        "after_hash": "e88aa98750e24715dcbdb7f6af7cf97550c59aa1f759cca819baad98acc08acf"
-      },
-      {
-        "file": "i18n/manual/book-huaxue-hs1-b.js",
+        "file": "i18n/manual/book-dili-7s.js",
         "ranges": [
           {
             "start": 1,
-            "end": 823
+            "end": 621
           }
         ],
         "before_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "after_hash": "81f12b1bd5395ee6659b353563f8f2e54b30afdd074b12ad84706d6031929cd9"
+        "after_hash": "dafaebd4039232107cc3220cd4c99cab023d543a5090b1bb90a6593c0725434f"
       },
       {
-        "file": "i18n/manual/book-huaxue-hs2-a.js",
+        "file": "i18n/manual/book-dili-8s.js",
         "ranges": [
           {
             "start": 1,
-            "end": 887
+            "end": 263
           }
         ],
         "before_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "after_hash": "a0983fa79f03659a91f1ba430d80eb2d37f142ede4734ae548fa3d594bd50146"
+        "after_hash": "331139973c80aef3db60a6a120cfa7641e2e70237380464f340f669d572e676b"
       },
       {
-        "file": "i18n/manual/book-huaxue-hs2-b.js",
+        "file": "i18n/manual/book-dili-8x.js",
         "ranges": [
           {
             "start": 1,
-            "end": 737
+            "end": 162
           }
         ],
         "before_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "after_hash": "62f28c7643c524a0487f81366869bef7774063d2f4fcc4cbdfbc17a2910c079f"
+        "after_hash": "c1ead1a7b856506a4e38088966bd9d852b8f97759fae87f3eaf84da76247efc6"
+      },
+      {
+        "file": "i18n/manual/book-dili-bx1.js",
+        "ranges": [
+          {
+            "start": 1,
+            "end": 299
+          }
+        ],
+        "before_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "after_hash": "33268992a1598b3c17da7ae953101faed12d9b53ba483d7bd96ad5b9a4ca543c"
+      },
+      {
+        "file": "i18n/manual/book-dili-bx2.js",
+        "ranges": [
+          {
+            "start": 1,
+            "end": 108
+          }
+        ],
+        "before_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "after_hash": "3c701d1efc7aead1b47f42f4e5f60914ef36b0a5e525a949499223e43b5b98d8"
+      },
+      {
+        "file": "i18n/manual/book-dili-xb1.js",
+        "ranges": [
+          {
+            "start": 1,
+            "end": 857
+          }
+        ],
+        "before_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "after_hash": "d9cdd7e0352e40841cddd5abecc02d29ff240a2eab4c807794ce1307796b286d"
+      },
+      {
+        "file": "i18n/manual/book-dili-xb2.js",
+        "ranges": [
+          {
+            "start": 1,
+            "end": 114
+          }
+        ],
+        "before_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "after_hash": "b2a05c1420daf8a0e23eed9ab708854cd657861214a4ab834a8faa30d38517d6"
+      },
+      {
+        "file": "i18n/manual/book-huaxue-hsx1.js",
+        "ranges": [
+          {
+            "start": 1,
+            "end": 792
+          }
+        ],
+        "before_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "after_hash": "afe5c5e12356d4fad862262ac559062cea11ed6c0df89587be2e1c39eaf18d73"
+      },
+      {
+        "file": "i18n/manual/book-huaxue-hsx2.js",
+        "ranges": [
+          {
+            "start": 1,
+            "end": 79
+          }
+        ],
+        "before_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "after_hash": "2d25f1faafcaf729272f9469f821e1d053f3d00bda63e0e6a9dc6cdfbd143630"
+      },
+      {
+        "file": "i18n/manual/book-huaxue-hsx3.js",
+        "ranges": [
+          {
+            "start": 1,
+            "end": 266
+          }
+        ],
+        "before_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "after_hash": "1c30fa97903fb1ebe8700fe328bf14ebe9cb34a89f763ca37aecf8ebdaa1905c"
       },
       {
         "file": "src/i18n/data/all.js",
         "ranges": [
           {
-            "start": 8,
-            "end": 34
+            "start": 2,
+            "end": 44
           },
           {
-            "start": 42,
-            "end": 68
+            "start": 46,
+            "end": 88
           }
         ],
-        "before_hash": "c951506468b5d4260c8a767a83bed8bab1babd5ba87e3cd28a65efc8e2a5eb1f",
-        "after_hash": "8bd33e9f630d21e7462fff24363640f72b9ccf67ffb9a2bf0453bee87de0d244"
+        "before_hash": "8bd33e9f630d21e7462fff24363640f72b9ccf67ffb9a2bf0453bee87de0d244",
+        "after_hash": "a2e5d8c82f08fe55bc7da01e33c17a0db6571f07c1aa950eb8f015a6759971a8"
       },
       {
-        "file": "src/i18n/data/book-huaxue-hs1-a.js",
-        "ranges": [
-          {
-            "start": 50,
-            "end": 50
-          },
-          {
-            "start": 53,
-            "end": 53
-          },
-          {
-            "start": 140,
-            "end": 140
-          },
-          {
-            "start": 143,
-            "end": 143
-          },
-          {
-            "start": 168,
-            "end": 168
-          },
-          {
-            "start": 175,
-            "end": 175
-          },
-          {
-            "start": 556,
-            "end": 556
-          },
-          {
-            "start": 579,
-            "end": 579
-          },
-          {
-            "start": 593,
-            "end": 593
-          },
-          {
-            "start": 689,
-            "end": 690
-          }
-        ],
-        "before_hash": "8e99e294940458129d4cf75e2021fbda31d16d0da042bc3dc1c98498bc392eeb",
-        "after_hash": "a2e5171bcd6ac75fd2406f17c8573bc85517e79fb769b888bce9062df11efef4"
-      },
-      {
-        "file": "src/i18n/data/book-huaxue-hs1-b.js",
+        "file": "src/i18n/data/book-dili-7s.js",
         "ranges": [
           {
             "start": 1,
-            "end": 1037
+            "end": 621
           }
         ],
         "before_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "after_hash": "426ced0e89ea3b013c4497987319f6854fc1c1477e1a3ab1ddaa6a14c731a3bd"
+        "after_hash": "5147dfaf5f39ca8af9f7a5362d4e31b96832f0b123e3f9ebbf6674b54266925f"
       },
       {
-        "file": "src/i18n/data/book-huaxue-hs2-a.js",
+        "file": "src/i18n/data/book-dili-8s.js",
         "ranges": [
           {
             "start": 1,
-            "end": 885
+            "end": 263
           }
         ],
         "before_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "after_hash": "d65201c11331ae207345dad8ebb696fc08be9c566f0e39c175f1d4dca6b85faa"
+        "after_hash": "7c7befdf7950db2f563a4ae029a1d1edfaeabb7c65afbf980ec4e625fadc7c1d"
       },
       {
-        "file": "src/i18n/data/book-huaxue-hs2-b.js",
+        "file": "src/i18n/data/book-dili-8x.js",
         "ranges": [
           {
             "start": 1,
-            "end": 907
+            "end": 162
           }
         ],
         "before_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "after_hash": "e153e7a33f465c4310ef7947a9d1f78d67bd648d7d13b2f96a4926a0b43903f0"
+        "after_hash": "98ef0f9b673d813b83a51a23999a258a67dbf214a4a17871c5807c94d3f52d2d"
+      },
+      {
+        "file": "src/i18n/data/book-dili-bx1.js",
+        "ranges": [
+          {
+            "start": 1,
+            "end": 297
+          }
+        ],
+        "before_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "after_hash": "c584cc6b417400c831cd3b85b62e28ba8237d704d51d1c8e2300e46148ca1df0"
+      },
+      {
+        "file": "src/i18n/data/book-dili-bx2.js",
+        "ranges": [
+          {
+            "start": 1,
+            "end": 108
+          }
+        ],
+        "before_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "after_hash": "482cec5fcbe4349eba1010615fb9bfc25269d0f80817cc5c23c89dd385befbfc"
+      },
+      {
+        "file": "src/i18n/data/book-dili-xb1.js",
+        "ranges": [
+          {
+            "start": 1,
+            "end": 856
+          }
+        ],
+        "before_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "after_hash": "2e0a42f541ae0c173013fd0f4a9a918c9d3f0e70ed444b3526efc033f4cb94a2"
+      },
+      {
+        "file": "src/i18n/data/book-dili-xb2.js",
+        "ranges": [
+          {
+            "start": 1,
+            "end": 114
+          }
+        ],
+        "before_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "after_hash": "b502306751adc47bfeef029ff38800965c01c9131745c5aeae071692207dcb99"
+      },
+      {
+        "file": "src/i18n/data/book-huaxue-hsx1.js",
+        "ranges": [
+          {
+            "start": 1,
+            "end": 792
+          }
+        ],
+        "before_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "after_hash": "a1983274b2ba18ac5f828f6d831d24a9d117a6aa0f914b4ff349bf9b079a08cd"
+      },
+      {
+        "file": "src/i18n/data/book-huaxue-hsx2.js",
+        "ranges": [
+          {
+            "start": 1,
+            "end": 79
+          }
+        ],
+        "before_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "after_hash": "7ad80cef523fa8fc519699423f75b8f7bce2089a52b952dd00b42efb90fdfbc6"
       }
     ]
   },
   "timing": {
-    "started_at": "2026-11-30T11:21:35.665Z",
-    "completed_at": "2026-11-30T11:21:39.161Z",
-    "duration_ms": 3496,
+    "started_at": "2026-11-30T12:48:10.174Z",
+    "completed_at": "2026-11-30T12:48:14.443Z",
+    "duration_ms": 4269,
     "measurement": "hook_wall_clock"
   },
   "tokens": {
@@ -599,8 +880,8 @@
     "profile": "gate",
     "operation": "Stop",
     "outcome": "partial/INCONCLUSIVE",
-    "latencyMs": 3496,
-    "peakMemoryBytes": 110133248,
+    "latencyMs": 4269,
+    "peakMemoryBytes": 109641728,
     "memoryMeasurement": "max-observed-process-rss",
     "scannedFiles": 0,
     "cache": {
@@ -627,8 +908,8 @@
   "finding_events": [],
   "findings": [],
   "artifacts": {
-    "immutable_report": ".mimosa/reports/task-review-sess_c3ba3ecb-242c-4905-91ae-797b518dcf0c-20261130T112139161Z-34596-f6e4592fed58.json",
+    "immutable_report": ".mimosa/reports/task-review-sess_c3ba3ecb-242c-4905-91ae-797b518dcf0c-20261130T124814443Z-50612-25962839fc4e.json",
     "latest_report": ".mimosa/reports/task-review-sess_c3ba3ecb-242c-4905-91ae-797b518dcf0c.json",
-    "history_summary": ".mimosa/history/run-20261130T112139161Z-34596-f6e4592fed58.json"
+    "history_summary": ".mimosa/history/run-20261130T124814443Z-50612-25962839fc4e.json"
   }
 }
