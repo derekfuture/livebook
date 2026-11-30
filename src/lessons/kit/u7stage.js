@@ -46,7 +46,16 @@ export function buildStage(W, { left, right }) {
     const v = x.createLinearGradient(0, 0, 0, h); v.addColorStop(0, 'rgba(13,8,5,.9)'); v.addColorStop(0.35, 'rgba(13,8,5,0)'); v.addColorStop(0.8, 'rgba(13,8,5,0)'); v.addColorStop(1, 'rgba(13,8,5,1)'); x.fillStyle = v; x.fillRect(0, 0, w, h);
   })));
   const backMat = keep(new THREE.MeshBasicMaterial({ map: bokeh, fog: false, depthWrite: false, color: 0xffffff }));
-  const back = new THREE.Mesh(keep(new THREE.PlaneGeometry(12, 6)), backMat); back.position.set(-0.6, 1.0, -5.2); back.renderOrder = -2; scene.add(back);
+  const back = new THREE.Mesh(keep(new THREE.PlaneGeometry(12, 6.75)), backMat); back.position.set(-0.6, 1.25, -5.2); back.renderOrder = -2; scene.add(back);
+  // 背景板：书桌后面远处、完全虚掉的音乐厅（画好的一张图，加载到了就换上）
+  new THREE.TextureLoader().load(assetUrl('/english/u7a/pop/bg.webp'), (t) => { t.colorSpace = THREE.SRGBColorSpace; keep(t); backMat.map = t; backMat.needsUpdate = true; });
+  // 中景的几颗大光斑（离镜头近一些，镜头动时和背景板错开，看得出前后）
+  const discT = keep(ctex(cv(128, 128, (x) => { const g = x.createRadialGradient(64, 64, 0, 64, 64, 64); g.addColorStop(0, 'rgba(255,214,150,.9)'); g.addColorStop(0.72, 'rgba(255,196,120,.55)'); g.addColorStop(0.86, 'rgba(255,190,110,.75)'); g.addColorStop(1, 'rgba(255,180,100,0)'); x.fillStyle = g; x.fillRect(0, 0, 128, 128); })));
+  const discs = [];
+  for (let i = 0; i < 9; i++) {
+    const m = new THREE.Sprite(keep(new THREE.SpriteMaterial({ map: discT, transparent: true, depthWrite: false, fog: false, blending: THREE.AdditiveBlending, opacity: 0.06 + rnd() * 0.08, color: rnd() > 0.75 ? 0xff9a7a : 0xffd8a0 })));
+    const sz = 0.25 + rnd() * 0.45; m.scale.set(sz, sz, 1); m.position.set(-2.6 + rnd() * 3.6, 0.45 + rnd() * 1.4, -2.6 - rnd() * 1.6); m.renderOrder = -1; m.userData.a = m.material.opacity; scene.add(m); discs.push(m);
+  }
 
   // ── 光：一盏半球光（环境）+ 一盏聚光（主光 / 追光），影子 1024
   const hemi = new THREE.HemisphereLight(0xffe2c2, 0x3a2414, 1.0); scene.add(hemi);
@@ -70,13 +79,13 @@ export function buildStage(W, { left, right }) {
     hemi.intensity = L.hemi; spot.intensity = L.sp; spot.angle = L.ang; spot.penumbra = L.pen;
     spot.color.copy(cCold).lerp(cWarm, Math.min(1, L.warm)); if (L.warm > 1) spot.color.offsetHSL(-0.01 * (L.warm - 1), 0.1 * (L.warm - 1), 0);
     spot.position.copy(L.pos); spot.target.position.copy(L.tgt);
-    backMat.color.setScalar(0.35 + 0.65 * Math.min(1, L.hemi));
+    backMat.color.setRGB(0.31, 0.29, 0.28).multiplyScalar(0.35 + 0.65 * Math.min(1, L.hemi));          // 背景板压暗、压一点饱和：只当景深，不抢人 for (const d of discs) d.material.opacity = d.userData.a * (0.3 + 0.7 * Math.min(1, L.hemi));
   });
 
   // ── 斜着照进来的两道暖光、空气里的浮尘（时间停时浮尘也停）
   const shaftT = keep(ctex(cv(64, 256, (x, w, h) => { const g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, 'rgba(255,214,160,0)'); g.addColorStop(0.15, 'rgba(255,214,160,1)'); g.addColorStop(1, 'rgba(255,214,160,0)'); x.fillStyle = g; x.fillRect(0, 0, w, h); x.globalCompositeOperation = 'destination-in'; const s = x.createLinearGradient(0, 0, w, 0); s.addColorStop(0, 'rgba(0,0,0,0)'); s.addColorStop(0.5, 'rgba(0,0,0,1)'); s.addColorStop(1, 'rgba(0,0,0,0)'); x.fillStyle = s; x.fillRect(0, 0, w, h); })));
   const shafts = [];
-  for (const [x, z, w, a] of [[-1.55, -1.5, 0.5, 0.06], [-0.55, -1.7, 0.36, 0.045]]) {
+  for (const [x, z, w, a] of [[-1.55, -1.5, 0.5, 0.1], [-0.55, -1.7, 0.36, 0.075]]) {
     const m = new THREE.Mesh(keep(new THREE.PlaneGeometry(w, 4.2)), keep(new THREE.MeshBasicMaterial({ map: shaftT, transparent: true, opacity: a, blending: THREE.AdditiveBlending, depthWrite: false, fog: false, side: THREE.DoubleSide })));
     m.position.set(x, 1.6, z); m.rotation.set(0, 0.35, -0.5); m.userData.a = a; scene.add(m); shafts.push(m);
   }

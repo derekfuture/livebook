@@ -22,7 +22,7 @@ const POP = '/english/u7a/pop/';
 const AUD = '/audio/yingyu-9s/u7a/local/';
 const PAGE_L = '/books/yingyu-9s/hi/070.jpg', PAGE_R = '/books/yingyu-9s/hi/071.jpg';          // 老师自己导入的课本第 62、63 页
 // 立牌贴图：一条图里几个姿势（抠图时量出来的：每段的位置、脚的中心、身高）
-const META = {"clarice":{"W":1262,"H":760,"foot":756.4,"bodyH":[732.5,723.9,649.2,752.6],"frames":[{"x":0.0,"w":239.4,"cx":125.0},{"x":239.4,"w":307.4,"cx":136.0},{"x":546.7,"w":368.6,"cx":102.9},{"x":915.4,"w":346.6,"cx":116.8}]},"jack":{"W":1013,"H":760,"foot":756.3,"bodyH":[751.2,701.4,740.9,736.6],"frames":[{"x":0.0,"w":243.8,"cx":121.5},{"x":243.8,"w":260.1,"cx":135.2},{"x":503.9,"w":288.4,"cx":145.9},{"x":792.4,"w":220.6,"cx":109.0}]},"debbie":{"W":1117,"H":760,"foot":756.6,"bodyH":[750.3,750.3,752.1,750.3],"frames":[{"x":0.0,"w":186.5,"cx":96.8},{"x":186.5,"w":213.4,"cx":110.7},{"x":399.8,"w":209.8,"cx":111.2},{"x":609.6,"w":507.4,"cx":244.3}]},"tengfei":{"W":1140,"H":760,"foot":756.5,"bodyH":[753.8,748.6,752.1,751.2],"frames":[{"x":0.0,"w":207.6,"cx":97.2},{"x":207.6,"w":292.0,"cx":98.5},{"x":499.6,"w":345.7,"cx":157.0},{"x":845.3,"w":294.7,"cx":145.1}]},"mic_side":{"W":727,"H":700,"foot":699.2,"bodyH":[695.8],"frames":[{"x":0.0,"w":727.0,"cx":551.8}]},"mic_you":{"W":726,"H":700,"foot":699.5,"bodyH":[696.4],"frames":[{"x":0.0,"w":726.0,"cx":591.8}]},"perf":{"W":1290,"H":720,"foot":716.4,"bodyH":[661.7,582.9,712.7],"frames":[{"x":0.0,"w":316.9,"cx":143.2},{"x":316.9,"w":532.9,"cx":265.5},{"x":849.8,"w":440.2,"cx":245.6}]}};
+const META = {"clarice":{"W":1262,"H":760,"foot":756.4,"bodyH":[732.5,723.9,649.2,752.6],"frames":[{"x":0.0,"w":239.4,"cx":125.0},{"x":239.4,"w":307.4,"cx":136.0},{"x":546.7,"w":368.6,"cx":102.9},{"x":915.4,"w":346.6,"cx":116.8}]},"jack":{"W":1013,"H":760,"foot":756.3,"bodyH":[751.2,701.4,740.9,736.6],"frames":[{"x":0.0,"w":243.8,"cx":121.5},{"x":243.8,"w":260.1,"cx":135.2},{"x":503.9,"w":288.4,"cx":145.9},{"x":792.4,"w":220.6,"cx":109.0}]},"debbie":{"W":1117,"H":760,"foot":756.6,"bodyH":[750.3,750.3,752.1,750.3],"frames":[{"x":0.0,"w":186.5,"cx":96.8},{"x":186.5,"w":213.4,"cx":110.7},{"x":399.8,"w":209.8,"cx":111.2},{"x":609.6,"w":507.4,"cx":244.3}]},"tengfei":{"W":1140,"H":760,"foot":756.5,"bodyH":[753.8,748.6,752.1,751.2],"frames":[{"x":0.0,"w":207.6,"cx":97.2},{"x":207.6,"w":292.0,"cx":98.5},{"x":499.6,"w":345.7,"cx":157.0},{"x":845.3,"w":294.7,"cx":145.1}]},"mic_side":{"W":727,"H":700,"foot":699.2,"bodyH":[695.8],"frames":[{"x":0.0,"w":727.0,"cx":551.8}]},"mic_you":{"W":511,"H":452,"foot":451.0,"bodyH":[447.0],"frames":[{"x":0.0,"w":511.0,"cx":416.5}]},"perf":{"W":1266,"H":720,"foot":716.4,"bodyH":[661.4,579.0,712.6],"frames":[{"x":0.0,"w":306.1,"cx":138.4},{"x":306.1,"w":525.9,"cx":263.0},{"x":832.0,"w":434.0,"cx":241.6}]}};
 const WHO = { han: 'Han Lin', teng: 'Teng Fei', clar: 'Clarice', jack: 'Jack', deb: 'Debbie' };
 // 听力原文（课本第 101 页，我们自己排的字）：{ } 里是只在声音里给的词（揭晓前字幕上只留一道光）；b 是 1b 第一遍时的样子（只盖音乐种类）
 const LINES = {
@@ -63,13 +63,13 @@ const CSS = `
 .tk-sub .fr u{text-decoration:none;display:inline-block;min-width:5em;border-bottom:3px solid rgba(255,213,154,.9);margin:0 .15em}
 .tk-scrim{position:absolute;left:0;right:0;bottom:0;height:30vh;z-index:3;pointer-events:none;background:linear-gradient(to top,rgba(10,6,3,1),rgba(10,6,3,.97) 48%,rgba(10,6,3,.6) 78%,rgba(10,6,3,0));transition:opacity .6s}
 .tk-scrim.off{opacity:0}
-.tk-ask{position:absolute;left:50%;top:9%;transform:translateX(-50%);z-index:4;text-align:center;pointer-events:none;width:max-content;max-width:86vw;animation:tk-in 1.1s ease-out both}
+.tk-ask{position:absolute;left:50%;top:6%;transform:translateX(-50%);z-index:4;text-align:center;pointer-events:none;width:max-content;max-width:86vw;animation:tk-in 1.1s ease-out both}
 .tk-ask .q{font:600 clamp(28px,3vw,52px)/1.25 Georgia,serif;color:#fff;text-shadow:0 2px 26px rgba(0,0,0,.85)}
 .tk-ask .zh{font:500 clamp(14px,1.15vw,19px)/1.6 "PingFang SC",sans-serif;color:rgba(255,236,210,.9);margin-top:8px}
 @keyframes tk-in{from{opacity:0;transform:translate(-50%,14px)}}
 .tk-name{transform:translate(-50%,-100%);text-align:center;font:italic 600 clamp(20px,1.8vw,30px)/1.2 Georgia,serif;color:#ffe9c8;text-shadow:0 1px 3px rgba(0,0,0,.9),0 2px 18px rgba(0,0,0,.9);white-space:nowrap;animation:tk-fade 1s ease-out both;pointer-events:none}
-.tk-foot{transform:translate(-50%,-100%);text-align:center;font:italic 500 clamp(16px,1.35vw,23px)/1.25 Georgia,serif;color:#fff3df;white-space:nowrap;padding:.35em .8em;border-radius:40px;background:radial-gradient(ellipse,rgba(10,6,3,.62),rgba(10,6,3,0) 75%);text-shadow:0 1px 3px rgba(0,0,0,.9);animation:tk-fade 1s ease-out both}
-.tk-foot b{display:block;font:600 clamp(10px,.78vw,13px)/1.5 "PingFang SC",sans-serif;font-style:normal;letter-spacing:.14em;color:rgba(255,220,170,.8);text-transform:uppercase}
+.tk-foot{transform:translate(-50%,-100%);text-align:center;font:italic 600 clamp(20px,1.95vw,32px)/1.18 Georgia,serif;color:#fff3df;white-space:normal;width:9em;padding:.35em .8em;border-radius:40px;background:radial-gradient(ellipse,rgba(10,6,3,.62),rgba(10,6,3,0) 75%);text-shadow:0 1px 3px rgba(0,0,0,.9);animation:tk-fade 1s ease-out both}
+.tk-foot b{display:block;font:600 clamp(12px,1vw,15px)/1.6 "PingFang SC",sans-serif;font-style:normal;letter-spacing:.14em;color:rgba(255,220,170,.8);text-transform:uppercase}
 .tk-foot.click{pointer-events:auto;cursor:pointer}
 .tk-foot.click:hover,.tk-foot.on{color:#ffcf86}
 @keyframes tk-fade{from{opacity:0}}
@@ -181,7 +181,7 @@ export default {
             m.visible = k > 0.01; m.material.opacity = Math.min(1, k * 2); m.material.color.setScalar(0.32 + 0.6 * Math.min(1, St.spot.parent ? St.hemi.intensity : 1));
           };
           place(micA, MIC.side * (1 - MIC.you), 0.46, 0.6, 0.9);
-          place(micB, MIC.you, 0.5, 0.3, 0.9);
+          place(micB, MIC.you, 0.42, 0.3, 0.9); micB.position.y += hh * 0.16 * MIC.you;          // 抬到字幕带上面
         });
         const mic = (side, you = 0) => { MIC.sideTo = side; MIC.youTo = you; };
 
@@ -197,8 +197,8 @@ export default {
         CAM.pos.copy(cur.pos); CAM.tgt.copy(cur.tgt);
         const shoot = (pos, tgt, fov = 40, dur = 2.0) => { CAM.from = { pos: cur.pos.clone(), tgt: cur.tgt.clone(), fov: cur.fov }; CAM.pos.copy(pos); CAM.tgt.copy(tgt); CAM.fov = fov; CAM.t0 = performance.now(); CAM.dur = Math.max(0.05, dur) * 1000; };
         const ZP = P.clarice.base.z;          // 人站的那条线
-        const GROUP = (dur) => shoot(new V3(-0.9, 0.4, ZP + 1.75), new V3(-0.9, 0.3, ZP), 40, dur);          // 平视四个人
-        const ON = (k, dur = 1.6) => { const h = head(k); shoot(new V3(-0.9 + (h.x + 0.9) * 0.55, 0.4, ZP + 1.3), new V3(h.x, 0.3, ZP), 38, dur); };
+        const GROUP = (dur) => shoot(new V3(-0.9, 0.27, ZP + 1.8), new V3(-0.9, 0.3, ZP), 40, dur);          // 几乎平视：书页上沿压成一条细线，不成一道横带          // 平视四个人
+        const ON = (k, dur = 1.6) => { const h = head(k); shoot(new V3(-0.9 + (h.x + 0.9) * 0.55, 0.27, ZP + 1.35), new V3(h.x, 0.3, ZP), 38, dur); };
         const BOOK = (py, dur = 1.8, fov = 38) => { const a = St.page(725, py); shoot(new V3(a.x, a.y + 1.35, a.z + 0.95), a, fov, dur); };          // 低头看书上的一块
         const OPEN = (dur) => shoot(new V3(-0.92, 2.1, 2.2), new V3(-0.92, 0, -0.05), 40, dur);          // 整本书
         const SLOT = (i, dur = 1.8) => { const F = St.flaps[i]; const a = F.at; shoot(new V3(a.x * 0.8 - 0.18, a.y + 0.75, a.z + 1.15), new V3(a.x, a.y + 0.2, a.z - 0.05), 38, dur); };
@@ -398,7 +398,7 @@ export default {
           {
             k: 'why', name: 'Why do we need music?', enter: () => { listenSetup(); mic(0); mus.stop(0.6); light.normal(); },
             shots: [
-              { wait: true, run: () => { base(); mic(0); hideSub(); shoot(new V3(-0.9, 0.62, ZP + 2.1), new V3(-0.9, 0.3, ZP), 42, 2.4); ask('What do you like about music?', '你喜欢音乐的什么？');
+              { wait: true, run: () => { base(); mic(0); hideSub(); shoot(new V3(-0.9, 0.42, ZP + 2.3), new V3(-0.9, 0.46, ZP), 42, 2.4); ask('What do you like about music?', '你喜欢音乐的什么？');
                 setTimeout(() => PK.forEach((k) => feet(k, `<b>music that</b>${CHOICES[k][0]}`)), 1200); } },
               { wait: true, run: () => { base(); mic(0); hideSub(); OPEN(3); ask('Why do we need music?', '我们为什么需要音乐？'); } },
             ],
