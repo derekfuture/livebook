@@ -4827,6 +4827,18 @@
     "fig": "Section B 1b",
     "sec": "Unit 6 Beyond Earth",
     "cap": "Section B 1b"
+   },
+   "chopin": {
+    "title": "Chopin: A Great Inspiration：一卷乐谱里的一生",
+    "fig": "Section B 1b",
+    "sec": "Unit 7 Feel the Rhythm",
+    "cap": "Section B 1b"
+   },
+   "u7talk": {
+    "title": "Feel the Rhythm：话筒在你手里",
+    "fig": "Section A 1a",
+    "sec": "Unit 7 Feel the Rhythm",
+    "cap": "Section A 1a"
    }
   },
   "spots": [
@@ -4851,6 +4863,28 @@
      360
     ],
     "label": "Section B 1b · 翻开活页"
+   },
+   {
+    "lesson": "chopin",
+    "page": 74,
+    "bbox": [
+     60,
+     160,
+     505,
+     700
+    ],
+    "label": "Section B 1b · 翻开活页"
+   },
+   {
+    "lesson": "u7talk",
+    "page": 70,
+    "bbox": [
+     40,
+     40,
+     480,
+     600
+    ],
+    "label": "Section A 1a · 翻开活页"
    }
   ]
  }
