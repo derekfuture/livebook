@@ -101,40 +101,40 @@ const NODES = [
 const ANAT = {
   'p2:0': {
     nodes: [
-      { id: 'obj', t: 'The man-made object', kind: 'trunk', g: '人造物体' },
-      { id: 'which', t: 'which has travelled farthest from Earth', kind: 'mod', head: 'obj', q: 'Which object?', qz: '哪一个物体？', g: '离地球最远的' },
-      { id: 'is', t: 'is', kind: 'trunk', g: '是' },
-      { id: 'v1', t: 'Voyager 1.', kind: 'trunk', g: '旅行者 1 号。' },
+      { id: 'obj', t: 'The man-made object', kind: 'trunk', g: '人造物体', gl: '主语' },
+      { id: 'which', t: 'which has travelled farthest from Earth', kind: 'mod', head: 'obj', q: 'Which object?', qz: '哪一个物体？', g: '离地球最远的', gl: '定语从句' },
+      { id: 'is', t: 'is', kind: 'trunk', g: '是', gl: '系动词' },
+      { id: 'v1', t: 'Voyager 1.', kind: 'trunk', g: '旅行者 1 号。', gl: '表语' },
     ],
     en: ['obj', 'which', 'is', 'v1'], zh: ['which', 'obj', 'is', 'v1'],
   },
   'p2:2': {
     nodes: [
-      { id: 'cond', t: 'In case Voyager 1 is found by alien life,', kind: 'clause', head: 'carried', q: 'In what case?', qz: '什么情况下用得上？', g: '万一旅行者 1 号被外星生命发现，' },
-      { id: 'rec', t: 'a special record', kind: 'trunk', g: '特别唱片' },
-      { id: 'with', t: 'with sounds and pictures', kind: 'mod', head: 'rec', q: 'What kind of record?', qz: '什么样的唱片？', g: '载有……声音和图片的' },
-      { id: 'from', t: 'from Earth', kind: 'mod', head: 'with', q: 'From where?', qz: '从哪里来的？', g: '来自地球的' },
-      { id: 'carried', t: 'is carried on board.', kind: 'trunk', g: '被带上了飞船。' },
+      { id: 'cond', t: 'In case Voyager 1 is found by alien life,', kind: 'clause', head: 'carried', q: 'In what case?', qz: '什么情况下用得上？', g: '万一旅行者 1 号被外星生命发现，', gl: '条件状语从句 · 被动' },
+      { id: 'rec', t: 'a special record', kind: 'trunk', g: '特别唱片', gl: '主语' },
+      { id: 'with', t: 'with sounds and pictures', kind: 'mod', head: 'rec', q: 'What kind of record?', qz: '什么样的唱片？', g: '载有……声音和图片的', gl: '介词短语 · 后置定语' },
+      { id: 'from', t: 'from Earth', kind: 'mod', head: 'with', q: 'From where?', qz: '从哪里来的？', g: '来自地球的', gl: '介词短语 · 后置定语' },
+      { id: 'carried', t: 'is carried on board.', kind: 'trunk', g: '被带上了飞船。', gl: '谓语 · 被动语态' },
     ],
     en: ['cond', 'rec', 'with', 'from', 'carried'], zh: ['cond', 'from', 'with', 'rec', 'carried'],
   },
   'p4:3': {
     nodes: [
-      { id: 'while', t: 'While this is not possible right now,', kind: 'clause', head: 'hope', q: 'Although…', qz: '虽然……', g: '虽然现在还做不到，' },
-      { id: 'with', t: 'with nations and scientists cooperating with one another,', kind: 'mod', head: 'hope', q: 'On what condition?', qz: '靠什么？', g: '只要各国和科学家们相互合作，' },
-      { id: 'hope', t: 'there is hope', kind: 'trunk', g: '就有希望' },
-      { id: 'that', t: 'that the necessary technology will be developed.', kind: 'mod', head: 'hope', q: 'Hope for what?', qz: '希望什么？', g: '需要的技术会被研发出来' },
+      { id: 'while', t: 'While this is not possible right now,', kind: 'clause', head: 'hope', q: 'Although…', qz: '虽然……', g: '虽然现在还做不到，', gl: '让步状语从句' },
+      { id: 'with', t: 'with nations and scientists cooperating with one another,', kind: 'mod', head: 'hope', q: 'On what condition?', qz: '靠什么？', g: '只要各国和科学家们相互合作，', gl: 'with 复合结构 · 状语' },
+      { id: 'hope', t: 'there is hope', kind: 'trunk', g: '这样的希望是有的。', gl: 'there be 句型 · 主干' },
+      { id: 'that', t: 'that the necessary technology will be developed.', kind: 'mod', head: 'hope', q: 'Hope for what?', qz: '希望什么？', g: '需要的技术会被研发出来——', gl: '同位语从句 · 被动' },
     ],
-    en: ['while', 'with', 'hope', 'that'], zh: null,
+    en: ['while', 'with', 'hope', 'that'], zh: ['while', 'with', 'that', 'hope'],
   },
 };
 
 const CSS = `
 ${SPACE_CSS}
 ${ANATOMY_CSS}
-.sr-sub .ana{pointer-events:auto;cursor:pointer;color:#ffcf86;font-size:.8em;margin:0 .3em 0 .15em;opacity:.75;vertical-align:.12em;transition:opacity .3s}
-.sr-sub .ana:hover{opacity:1}
-.sr-sub.lv1 .ana{display:none}
+.sr-sub .ana{pointer-events:auto;cursor:pointer;color:#ffd59a;font-size:1.05em;margin:0 .3em 0 .2em;vertical-align:.04em;text-shadow:0 0 12px rgba(255,200,120,.85),0 0 2px rgba(255,220,170,.9);animation:sr-ana 2.4s ease-in-out infinite}
+@keyframes sr-ana{50%{text-shadow:0 0 20px rgba(255,200,120,1),0 0 4px rgba(255,230,190,1)}}
+.sr-sub .ana:hover{color:#fff}
 .pt{position:absolute;inset:0;overflow:hidden;z-index:1;background:#02040a;transition:opacity 1.2s ease,transform .8s ease;pointer-events:none}
 .pt .lay{position:absolute;left:-4%;top:-4%;width:108%;height:108%;will-change:transform}
 .pt .lay img{position:absolute;display:block}
@@ -725,9 +725,9 @@ export default {
           const first = idx.length ? Math.min(...idx) : (ch.shots.slice(si + 1).find((x) => x.s != null)?.s ?? TEXT[ch.k].length);
           spans.forEach((x, i) => { x.classList.toggle('on', idx.includes(i)); x.classList.toggle('past', !idx.includes(i) && i < first); });
           subZh.textContent = idx.map((i) => TEXT[ch.k][i][1]).join(' ');
-          subKy.innerHTML = idx.flatMap((i) => keysOf(TEXT[ch.k][i][0])).map((x) => `<span>${x}</span>`).join('');
+          subKy.innerHTML = idx.flatMap((i) => keysOf(TEXT[ch.k][i][0])).map((x) => `<span>${x}</span>`).join('') + idx.filter((i) => ANAT[`${ch.k}:${i}`]).map((i) => `<i class="ana" data-a="${ch.k}:${i}" title="拆开这一句">✦</i>`).join('');
         };
-        subTx.addEventListener('click', (e) => { const an = e.target.closest('.ana'); if (an) { openAna(an.dataset.a); return; } const x = e.target.closest('.s'); if (!x) return; const j = CH[ci].shots.findIndex((sh) => sh.s === +x.dataset.i); if (j >= 0) gotoShot(j, { seq: j === si + 1 }); });
+        sub.addEventListener('click', (e) => { const an = e.target.closest('.ana'); if (an) { openAna(an.dataset.a); return; } const x = e.target.closest('.s'); if (!x) return; const j = CH[ci].shots.findIndex((sh) => sh.s === +x.dataset.i); if (j >= 0) gotoShot(j, { seq: j === si + 1 }); });
         // 字幕占了下面一块：太空往上挪，主角留在上面（画也往上提）
         function lift() {
           const w = innerWidth, hh = innerHeight, on = !!CH[ci]?.audio && !sub.classList.contains('off') && SUBL !== 2;
@@ -783,13 +783,13 @@ export default {
           lift();
         };
         const next = () => {
-          if (ANA?.on) { if (!ANA.step(1)) afterAna(); return; }
+          if (ANA?.on) { if (!ANA.step(1)) afterAna(); else updCtl(); return; }
           const ch = CH[ci];
           if (si < ch.shots.length - 1) gotoShot(si + 1, { seq: true });
           else if (ci < CH.length - 1) enterChapter(ci + 1);
         };
         const prev = () => {
-          if (ANA?.on) { if (!ANA.step(-1)) afterAna(); return; }
+          if (ANA?.on) { if (!ANA.step(-1)) afterAna(); else updCtl(); return; }
           const ch = CH[ci], sh = ch.shots[si];
           if (narr?.playing && sh.s != null && narr.t - narr.cues[sh.s] > 1.6) { narr.seek(narr.cues[sh.s]); return; }          // 正读到一半：从这一句的开头再读
           if (si > 0) gotoShot(si - 1, { play: VOICE && !!narr?.playing });
@@ -820,8 +820,8 @@ export default {
         // ── 控制：章节（上面一排）+ ◀ 朗读 下一步 ▶ 字幕（右下）；鼠标不动几秒就隐去
         const chap = el('sr-chap', CH.map((c, i) => `<button data-i="${i}">${c.name}</button>`).join(''));
         chap.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { MUTE_NARR = false; enterChapter(+b.dataset.i); } });
-        const ctl = el('sr-ctl', '<button class="pv" title="上一句（← / PageUp）">◀</button><button class="vo" title="暂停 / 接着读（空格）"></button><button class="nx" title="下一句（→ / PageDown）">下一步 ▶</button><button class="sb" title="字幕三档：整段 / 只留关键词 / 不显示"></button><button class="fx" title="音效 开 / 关"></button>');
-        const [bPrev, bVoice, bNext, bSub, bFx] = ['.pv', '.vo', '.nx', '.sb', '.fx'].map((q) => ctl.querySelector(q));
+        const ctl = el('sr-ctl', '<button class="pv" title="上一句（← / PageUp）">◀</button><button class="vo" title="暂停 / 接着读（空格）"></button><button class="nx" title="下一句（→ / PageDown）">下一步 ▶</button><button class="sb" title="字幕三档：整段 / 只留关键词 / 不显示"></button><button class="fx" title="音效 开 / 关"></button><button class="tm" title="术语：定语从句、被动语态……（T）">术语</button>');
+        const [bPrev, bVoice, bNext, bSub, bFx, bTerm] = ['.pv', '.vo', '.nx', '.sb', '.fx', '.tm'].map((q) => ctl.querySelector(q));
         function updCtl() {
           const ch = CH[ci], last = ci === CH.length - 1 && si === ch.shots.length - 1;
           bPrev.disabled = ci === 0 && si === 0; bNext.disabled = last;
@@ -829,18 +829,22 @@ export default {
           const waiting = !!narr && !narr.playing && (ch.shots[si].hold || ended);
           bNext.classList.toggle('wait', waiting); bNext.textContent = ended && si === ch.shots.length - 1 && ci < CH.length - 1 ? '下一段 ▶' : waiting ? '接着来 ▶' : '下一步 ▶';
           bSub.textContent = `字幕：${SUBS[SUBL]}`; bSub.hidden = !ch.audio;
+          const ana = typeof ANA !== 'undefined' && ANA.on; bTerm.hidden = !ana; bTerm.style.opacity = ana && ANA.terms ? '1' : '.55';
+          if (ana) { bVoice.hidden = false; bVoice.disabled = true; bVoice.innerHTML = `拆句 ${ANA.stepNo}/${ANA.steps}`; bNext.classList.remove('wait'); bNext.textContent = ANA.stepNo >= ANA.steps ? '回到朗读 ▶' : '下一步 ▶'; bSub.hidden = true; } else bVoice.disabled = false;
           bFx.innerHTML = `<svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px"><path d="M3 8h3l4-3.5v11L6 12H3z" fill="currentColor" stroke="none"/>${SFX_ON ? '<path d="M13 7.2a4 4 0 0 1 0 5.6M15.4 5a7 7 0 0 1 0 10"/>' : '<path d="M13.5 7.5l4 5M17.5 7.5l-4 5"/>'}</svg>`; bFx.style.opacity = SFX_ON ? '1' : '.55';
         }
         bPrev.onclick = prev; bNext.onclick = next; bVoice.onclick = toggleVoice; bFx.onclick = () => { SFX_ON = !SFX_ON; sfx.setMuted(!SFX_ON); updCtl(); };
+        bTerm.onclick = () => { ANA.setTerms(!ANA.terms); updCtl(); };
         bSub.onclick = () => { SUBL = (SUBL + 1) % 3; subLevel(); lift(); updCtl(); };
         const ANA = sentenceAnatomy({ root, tick: W.tick, sfx });
         let anaResume = false;
-        const openAna = (id) => { if (!ANAT[id]) return; anaResume = !!narr?.playing; narr?.pause(); sub.style.opacity = '0'; ANA.open(ANAT[id]); updCtl(); };
+        const openAna = (id) => { if (!ANAT[id]) return; anaResume = !!narr?.playing; narr?.pause(); const sEl = subTx.querySelector(`.s[data-i="${id.split(':')[1]}"]`) || sub, r = sEl.getBoundingClientRect(); ANA.open(ANAT[id], { x: r.left + r.width / 2, y: r.top + r.height / 2 }); sub.style.opacity = '0'; updCtl(); };
         const afterAna = () => { sub.style.opacity = ''; if (anaResume && narr && VOICE) narr.play(); anaResume = false; updCtl(); };
         S.ana = openAna;
         const onKey = (e) => {
           if (e.target?.closest?.('input,textarea,[contenteditable]')) return;
           if (e.key === 'Escape' && ANA.on) { ANA.close(); afterAna(); return; }
+          if ((e.key === 't' || e.key === 'T') && ANA.on) { ANA.setTerms(!ANA.terms); updCtl(); return; }
           if (['ArrowRight', 'PageDown'].includes(e.key)) { e.preventDefault(); next(); }
           else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); prev(); }
           else if (e.key === ' ') { e.preventDefault(); if (ANA.on) next(); else if (narr) toggleVoice(); else next(); }
@@ -866,7 +870,7 @@ export default {
         root.addEventListener('pointerdown', onDown); addEventListener('pointermove', onMove); addEventListener('pointerup', onUp);
 
         S.jumpTo = (c, s = 0) => enterChapter(c, s);
-        S.cleanup = () => { removeEventListener('pointerdown', wakeAudio, true); removeEventListener('keydown', wakeAudio, true); sfx.dispose(); removeEventListener('keydown', onKey); removeEventListener('pointermove', wake); removeEventListener('pointermove', onMove); removeEventListener('pointerup', onUp); clearTimeout(idleT); narr?.stop(); helloAudio.pause(); };
+        S.cleanup = () => { ANA.dispose(); removeEventListener('pointerdown', wakeAudio, true); removeEventListener('keydown', wakeAudio, true); sfx.dispose(); removeEventListener('keydown', onKey); removeEventListener('pointermove', wake); removeEventListener('pointermove', onMove); removeEventListener('pointerup', onUp); clearTimeout(idleT); narr?.stop(); helloAudio.pause(); };
         S.state = () => ({ ci, si, playing: !!narr?.playing, t: narr?.t ?? 0 });
         S.dbg = { trail, gTrail, sp, G, REC, GP, iSat, camera };
         enterChapter(0);
