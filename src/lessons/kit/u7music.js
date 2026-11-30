@@ -1,5 +1,6 @@
-// Unit 7 Section A 的音乐占位（只给 u7talk 用）：真录音还没获准下载，先用 Web Audio 现场合成几段很短的循环，
-// 让画面里“音乐回来了”的那一刻有声音、有拍子。每一段都是占位，拿到录音以后换成 <audio>，拍子回调照用。
+// Unit 7 Section A 的音乐（只给 u7talk 用）：有录音的放录音（public/english/u7a/music，来源见同目录上一级 CREDITS.md），
+// 拍子回调按量好的速度推，跳舞、点头跟着真拍子走。陕北民歌没有可靠的公版录音，仍用下面 Web Audio 合成的旋律占位（页面上注明）。
+// 下面的合成段落：录音加载失败时也拿来顶上。
 //   rock 摇滚（120 拍）、rap 说唱（90 拍，重鼓）、folk 民乐（五声音阶、像拉弦的旋律）、pop 流行（能跟着唱的四和弦）、
 //   lyrics 抒情（钢琴分解和弦）；1a 三段：xintianyou 信天游（像人声的长音大跳）、pingtan 评弹（弹拨）、opera 京剧（胡琴 + 板鼓）。
 // 用法：const M = u7music(ctx, dest)；M.play('rock', { muffle: true })；M.stop()；M.onBeat((i, kind) => …)；M.setMuffle(false)
@@ -7,7 +8,7 @@
 const PENT = [0, 2, 4, 7, 9];
 const hz = (m) => 440 * 2 ** ((m - 69) / 12);
 
-export function u7music(ctx, dest) {
+export function u7music(ctx, dest, { rec = {} } = {}) {
   const out = ctx.createGain(); out.gain.value = 0;
   const lp = ctx.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 18000; lp.Q.value = 0.4;
   out.connect(lp); lp.connect(dest);
@@ -68,6 +69,27 @@ export function u7music(ctx, dest) {
   // 注意：K 里的 fn(s, t, b) 用到的 b 是“一拍”的长度
   for (const k of Object.values(K)) { const f = k.fn; k.fn = function (s, t, _x, b16) { return f.call(this, s, t, b16 * 4); }; }
 
+  // 真录音：先解码成 AudioBuffer，循环播放；拍子按量好的速度和第一拍的位置推（rec[k] = { url, bpm, beat0 }）
+  const bufs = {};
+  const loadRec = (k) => (bufs[k] ||= fetch(rec[k].url).then((r) => (r.ok ? r.arrayBuffer() : Promise.reject(r.status))).then((b) => ctx.decodeAudioData(b)).catch(() => null));
+  for (const k of Object.keys(rec)) loadRec(k);
+  let src = null, recT0 = 0, recTimer = 0;
+  const stopSrc = (fade) => { if (!src) return; const s = src; src = null; clearInterval(recTimer); try { s.stop(ctx.currentTime + fade + 0.05); } catch (e) { /* 已停 */ } };
+  const playRec = (k, my) => loadRec(k).then((buf) => {
+    if (my !== gen) return;
+    if (!buf) { if (K[k]) { step = 0; next = ctx.currentTime + 0.06; clearInterval(timer); timer = setInterval(sched, 25); sched(); } return; }          // 没加载到：有合成的就用合成的顶上
+    stopSrc(0.05);
+    const s = ctx.createBufferSource(); s.buffer = buf; s.loop = true; s.connect(out); s.start(); src = s; recT0 = ctx.currentTime;
+    const { bpm, beat0 = 0 } = rec[k]; if (!bpm) return;
+    let last = -1;
+    recTimer = setInterval(() => {
+      if (my !== gen) return;
+      const t = (ctx.currentTime - recT0) % buf.duration, i = Math.floor(((t - beat0) * bpm) / 60);
+      if (i !== last && i >= 0) { last = i; beats.forEach((f) => f(i, k)); }
+      if (i < last) last = i;
+    }, 20);
+  });
+
   const M = {
     kinds: Object.keys(K),
     get kind() { return kind; },
@@ -75,11 +97,13 @@ export function u7music(ctx, dest) {
       if (ctx.state === 'suspended') ctx.resume();
       M.setMuffle(muffle);
       if (kind === k) { out.gain.setTargetAtTime(vol, ctx.currentTime, 0.2); return; }
+      if (rec[k]) { gen++; kind = k; clearInterval(timer); out.gain.cancelScheduledValues(ctx.currentTime); out.gain.setTargetAtTime(vol, ctx.currentTime, 0.05); playRec(k, gen); return; }
+      stopSrc(0.05);
       gen++; kind = k; step = 0; next = ctx.currentTime + 0.06;
       out.gain.cancelScheduledValues(ctx.currentTime); out.gain.setTargetAtTime(vol, ctx.currentTime, 0.05);
       clearInterval(timer); timer = setInterval(sched, 25); sched();
     },
-    stop(fade = 0.5) { gen++; kind = null; clearInterval(timer); out.gain.cancelScheduledValues(ctx.currentTime); out.gain.setTargetAtTime(0, ctx.currentTime, fade / 4); },
+    stop(fade = 0.5) { gen++; kind = null; clearInterval(timer); stopSrc(fade); out.gain.cancelScheduledValues(ctx.currentTime); out.gain.setTargetAtTime(0, ctx.currentTime, fade / 4); },
     cut() { M.stop(0.04); },
     setMuffle(on) { lp.frequency.setTargetAtTime(on ? 650 : 18000, ctx.currentTime, 0.15); },
     duck(on) { out.gain.setTargetAtTime(kind ? (on ? 0.22 : 0.55) : 0, ctx.currentTime, 0.25); },

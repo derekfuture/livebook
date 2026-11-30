@@ -103,7 +103,7 @@ const CSS = `
 .ew-root .ew-top{transition:opacity .6s}
 .ew-root.tk-idle .ew-top,.ew-root.tk-idle .tk-ctl,.ew-root.tk-idle .tk-chap{opacity:0;pointer-events:none}
 .ew-root.tk-idle{cursor:none}
-.tk-note{position:absolute;left:24px;bottom:10px;z-index:4;font:11px "PingFang SC",sans-serif;color:rgba(255,255,255,.34);pointer-events:none}
+.tk-note{position:absolute;left:24px;bottom:10px;z-index:4;max-width:calc(100vw - 440px);font:11px/1.45 "PingFang SC",sans-serif;color:rgba(255,255,255,.34);pointer-events:none}
 `;
 
 export default {
@@ -131,7 +131,17 @@ export default {
         const C = buildCorridor(W);
         const sfx = createSfx();
         const ac = sfx.ctx || new (window.AudioContext || window.webkitAudioContext)();
-        const mus = u7music(ac, ac.destination);
+        // 录音片段（各 25 秒，见 public/english/u7a/CREDITS.md）；速度和第一拍是从片段里量出来的。江河水是散板，没有固定拍子，给它一个固定的钟（每分钟 100 下），滕飞每 2.4 秒换一下姿势，慢慢摇
+        const MUSIC = IMG + 'music/';
+        const mus = u7music(ac, ac.destination, { rec: {
+          rock: { url: assetUrl(MUSIC + 'rock.m4a'), bpm: 129.0, beat0: 0.081 },
+          rap: { url: assetUrl(MUSIC + 'rap.m4a'), bpm: 80.0, beat0: 0.708 },
+          pop: { url: assetUrl(MUSIC + 'pop.m4a'), bpm: 99.95, beat0: 0.557 },
+          lyrics: { url: assetUrl(MUSIC + 'pop.m4a'), bpm: 99.95, beat0: 0.557 },          // 1d 的 has beautiful lyrics：同一首有歌词的 Harmony
+          folk: { url: assetUrl(MUSIC + 'folk.m4a'), bpm: 100, beat0: 0 },
+          opera: { url: assetUrl(MUSIC + 'opera.m4a') },
+          pingtan: { url: assetUrl(MUSIC + 'pingtan.m4a') },
+        } });
         const el = (cls, html = '') => { const e = document.createElement('div'); e.className = cls; e.innerHTML = html; root.append(e); return e; };
 
         // ── 时间：子弹时间时世界停下（浮尘、人的动作），镜头还在慢慢绕
@@ -528,7 +538,7 @@ export default {
         const wake = (e) => { root.classList.remove('tk-idle'); clearTimeout(idleT); if (e?.target?.closest?.('.tk-ctl,.tk-chap,.ew-top')) return; idleT = setTimeout(() => root.classList.add('tk-idle'), 2600); };
         addEventListener('pointermove', wake);
         const wakeAudio = () => { sfx.resume(); if (ac.state === 'suspended') ac.resume(); }; addEventListener('pointerdown', wakeAudio, true); addEventListener('keydown', wakeAudio, true);
-        el('tk-note', '音乐为占位（合成），录音待获准下载 · 对话：Kokoro 合成（仅本机）· 剪影、窗外、窗花：AI 生成');
+        el('tk-note', '音乐：Kevin MacLeod《Cool Rock》《Chillin Hard》（CC BY 3.0）· Mseq《Harmony》，人声 Madam Snowflake（CC BY 3.0）· 《江河水》张培建演奏，David290 录音（CC BY-SA 4.0）· 梅兰芳《霸王别姬》1931 百代、魏钰卿《珍珠塔》1929 开明（公有领域）· 陕北民歌为合成占位 · 均为节选 · 对话：Kokoro 合成 · 剪影、窗外、窗花：AI 生成');
 
         S.dispose = () => { dead = true; stopVoice(); mus.dispose(); sfx.dispose?.(); removeEventListener('keydown', onKey); removeEventListener('pointermove', wake); removeEventListener('pointerdown', wakeAudio, true); removeEventListener('keydown', wakeAudio, true); clearTimeout(idleT); };
         S.state = () => ({ ci, si, ch: CH[ci].k, waiting, voice: V.id, t: +vt().toFixed(2), frozen: T.to < 0.5, music: mus.kind });
