@@ -1,42 +1,22 @@
 {
   "schema_version": "mimosa-task-review/v2",
-  "run_id": "20261129T134342851Z-34588-4edcb3096a22",
+  "run_id": "20261130T021537378Z-45152-0001e79e7e14",
   "run_status": "inconclusive",
   "errors": [
     {
       "stage": "baseline-read",
-      "target": "src/i18n/data/book-wuli-9-a.js",
+      "target": "src/i18n/data/book-huaxue-9s-a-a.js",
       "reason": "baseline_snapshot_unreadable: file is missing from task baseline"
     },
     {
       "stage": "baseline-read",
-      "target": "src/i18n/data/book-wuli-9-b.js",
+      "target": "src/i18n/data/book-huaxue-9s-a-b.js",
       "reason": "baseline_snapshot_unreadable: file is missing from task baseline"
     },
     {
-      "stage": "scan",
-      "target": "i18n/manual/book-wuli-9-a.js",
-      "reason": "scanner_failed: spawnSync C:\\Dev\\nodejs\\node.exe ETIMEDOUT"
-    },
-    {
-      "stage": "scan",
-      "target": "i18n/manual/book-wuli-9-b.js",
-      "reason": "scanner_failed: spawnSync C:\\Dev\\nodejs\\node.exe ETIMEDOUT"
-    },
-    {
-      "stage": "scan",
-      "target": "src/i18n/data/all.js",
-      "reason": "scanner_failed: spawnSync C:\\Dev\\nodejs\\node.exe ETIMEDOUT"
-    },
-    {
-      "stage": "scan",
-      "target": "src/i18n/data/book-wuli-9-a.js",
-      "reason": "scanner_failed: spawnSync C:\\Dev\\nodejs\\node.exe ETIMEDOUT"
-    },
-    {
-      "stage": "scan",
-      "target": "src/i18n/data/book-wuli-9-b.js",
-      "reason": "scanner_failed: spawnSync C:\\Dev\\nodejs\\node.exe ETIMEDOUT"
+      "stage": "baseline-read",
+      "target": "src/i18n/data/book-huaxue-9s-b-a.js",
+      "reason": "baseline_snapshot_unreadable: file is missing from task baseline"
     }
   ],
   "coverage": {
@@ -45,33 +25,33 @@
     "scope": "hook_observed_diff",
     "baseline": {
       "complete": true,
-      "captured_files": 689,
+      "captured_files": 708,
       "candidate_limit": 5000,
       "truncated": false,
       "enumeration_error_count": 0,
       "snapshot_error_count": 0,
-      "compensated_target_count": 3
+      "compensated_target_count": 4
     },
     "change_tracking": {
-      "touched_observed": 2,
-      "touched_retained": 2,
+      "touched_observed": 3,
+      "touched_retained": 3,
       "truncated": false,
       "bash_mutation": true,
-      "bash_discovered": 5,
+      "bash_discovered": 7,
       "bash_discovery_limit": 80,
       "bash_discovery_truncated": false
     },
     "candidates": {
-      "eligible_files": 5,
-      "selected_files": 5,
+      "eligible_files": 7,
+      "selected_files": 7,
       "limit": 20,
       "truncated": false
     },
     "scanning": {
-      "required_files": 5,
-      "scanned_files": 0,
+      "required_files": 7,
+      "scanned_files": 7,
       "skipped_files": 0,
-      "failed_files": 5,
+      "failed_files": 0,
       "project_checks_required": 0,
       "project_checks_completed": 0
     },
@@ -82,187 +62,152 @@
       "truncated": false
     },
     "reason_counts": {
-      "baseline_snapshot_unreadable": 2,
-      "scanner_failed": 5,
-      "project_check_failed": 7
+      "baseline_snapshot_unreadable": 3,
+      "project_check_failed": 3
     },
     "reasons": [
       {
         "code": "baseline_snapshot_unreadable",
         "stage": "baseline-read",
-        "target": "src/i18n/data/book-wuli-9-a.js",
+        "target": "src/i18n/data/book-huaxue-9s-a-a.js",
         "detail": "file is missing from task baseline",
         "affects_completion": true
       },
       {
         "code": "baseline_snapshot_unreadable",
         "stage": "baseline-read",
-        "target": "src/i18n/data/book-wuli-9-b.js",
+        "target": "src/i18n/data/book-huaxue-9s-a-b.js",
         "detail": "file is missing from task baseline",
         "affects_completion": true
       },
       {
-        "code": "scanner_failed",
-        "stage": "scan",
-        "target": "i18n/manual/book-wuli-9-a.js",
-        "detail": "spawnSync C:\\Dev\\nodejs\\node.exe ETIMEDOUT",
-        "affects_completion": true
-      },
-      {
-        "code": "scanner_failed",
-        "stage": "scan",
-        "target": "i18n/manual/book-wuli-9-b.js",
-        "detail": "spawnSync C:\\Dev\\nodejs\\node.exe ETIMEDOUT",
-        "affects_completion": true
-      },
-      {
-        "code": "scanner_failed",
-        "stage": "scan",
-        "target": "src/i18n/data/all.js",
-        "detail": "spawnSync C:\\Dev\\nodejs\\node.exe ETIMEDOUT",
-        "affects_completion": true
-      },
-      {
-        "code": "scanner_failed",
-        "stage": "scan",
-        "target": "src/i18n/data/book-wuli-9-a.js",
-        "detail": "spawnSync C:\\Dev\\nodejs\\node.exe ETIMEDOUT",
-        "affects_completion": true
-      },
-      {
-        "code": "scanner_failed",
-        "stage": "scan",
-        "target": "src/i18n/data/book-wuli-9-b.js",
-        "detail": "spawnSync C:\\Dev\\nodejs\\node.exe ETIMEDOUT",
+        "code": "baseline_snapshot_unreadable",
+        "stage": "baseline-read",
+        "target": "src/i18n/data/book-huaxue-9s-b-a.js",
+        "detail": "file is missing from task baseline",
         "affects_completion": true
       },
       {
         "code": "project_check_failed",
         "stage": "baseline-read",
-        "target": "src/i18n/data/book-wuli-9-a.js",
+        "target": "src/i18n/data/book-huaxue-9s-a-a.js",
         "detail": "baseline_snapshot_unreadable: file is missing from task baseline",
         "affects_completion": true
       },
       {
         "code": "project_check_failed",
         "stage": "baseline-read",
-        "target": "src/i18n/data/book-wuli-9-b.js",
+        "target": "src/i18n/data/book-huaxue-9s-a-b.js",
         "detail": "baseline_snapshot_unreadable: file is missing from task baseline",
         "affects_completion": true
       },
       {
         "code": "project_check_failed",
-        "stage": "scan",
-        "target": "i18n/manual/book-wuli-9-a.js",
-        "detail": "scanner_failed: spawnSync C:\\Dev\\nodejs\\node.exe ETIMEDOUT",
-        "affects_completion": true
-      },
-      {
-        "code": "project_check_failed",
-        "stage": "scan",
-        "target": "i18n/manual/book-wuli-9-b.js",
-        "detail": "scanner_failed: spawnSync C:\\Dev\\nodejs\\node.exe ETIMEDOUT",
-        "affects_completion": true
-      },
-      {
-        "code": "project_check_failed",
-        "stage": "scan",
-        "target": "src/i18n/data/all.js",
-        "detail": "scanner_failed: spawnSync C:\\Dev\\nodejs\\node.exe ETIMEDOUT",
-        "affects_completion": true
-      },
-      {
-        "code": "project_check_failed",
-        "stage": "scan",
-        "target": "src/i18n/data/book-wuli-9-a.js",
-        "detail": "scanner_failed: spawnSync C:\\Dev\\nodejs\\node.exe ETIMEDOUT",
-        "affects_completion": true
-      },
-      {
-        "code": "project_check_failed",
-        "stage": "scan",
-        "target": "src/i18n/data/book-wuli-9-b.js",
-        "detail": "scanner_failed: spawnSync C:\\Dev\\nodejs\\node.exe ETIMEDOUT",
+        "stage": "baseline-read",
+        "target": "src/i18n/data/book-huaxue-9s-b-a.js",
+        "detail": "baseline_snapshot_unreadable: file is missing from task baseline",
         "affects_completion": true
       }
     ],
     "reasons_truncated": false
   },
-  "generated_at": "2026-11-29T13:43:42.851Z",
+  "generated_at": "2026-11-30T02:15:37.378Z",
   "session_id": "sess_c3ba3ecb-242c-4905-91ae-797b518dcf0c",
   "target": ".",
-  "revision": "a89884b23d5671da0e1cac425fdc18c2ef06209f",
+  "revision": "f720348466535d443925e548d89d607f496531a8",
   "rules_version": "unavailable",
-  "diff_hash": "38a57811c0b990e4b387ec9c410ea78e5b699690cd6013bebc5be9215ff5b4a9",
+  "diff_hash": "0ffc5fe809e5ce1a8956dd251402258f0ad4b99e4ec7fb1dc474d7227a9a44f0",
   "diff": {
     "algorithm": "sha256",
-    "changed_file_count": 5,
+    "changed_file_count": 7,
     "changed_files": [
       {
-        "file": "i18n/manual/book-wuli-9-a.js",
+        "file": "i18n/manual/book-huaxue-9s-a-a.js",
         "ranges": [
           {
             "start": 1,
-            "end": 798
+            "end": 762
           }
         ],
         "before_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "after_hash": "d8beff91baedc9261850752b420e7e6665470c66400059216deb7fb8df1ddb16"
+        "after_hash": "63cf21c17d1a0b0aa6a1fe80ff0dd6e730b484e60e884bb88afbd453b54c1377"
       },
       {
-        "file": "i18n/manual/book-wuli-9-b.js",
+        "file": "i18n/manual/book-huaxue-9s-a-b.js",
         "ranges": [
           {
             "start": 1,
-            "end": 602
+            "end": 550
           }
         ],
         "before_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "after_hash": "e6b50af096f9742e696eea1ddcfc178f4b2a192430f52a8d3e09493af0e6afac"
+        "after_hash": "43b627d5dd944454466cef9843c0d1243574d03647d589e2a108c7d91b8f9a74"
+      },
+      {
+        "file": "i18n/manual/book-huaxue-9s-b-a.js",
+        "ranges": [
+          {
+            "start": 1,
+            "end": 580
+          }
+        ],
+        "before_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "after_hash": "47c0097655c3fe8222c25acb4136e1b8db78152331b3b858d88adf1594ea7338"
       },
       {
         "file": "src/i18n/data/all.js",
         "ranges": [
           {
-            "start": 9,
-            "end": 17
+            "start": 2,
+            "end": 27
           },
           {
-            "start": 26,
-            "end": 34
+            "start": 29,
+            "end": 54
           }
         ],
-        "before_hash": "9f4a4bff05252095df151d4013e29db7f229bbab74d76c08e1308b543c650492",
-        "after_hash": "c9370d50a9251d183312b6840a8202f2e07a5ce9951d0851dc56365a2db14d30"
+        "before_hash": "4955007c9c06ae0c9ea8ccd43dcb24f650b79a7dd56068545e62e302886cf842",
+        "after_hash": "e6cd0b061ed687f1130ce23f70b95ce80ba1c067fc3ba85dd2af120eea37cc4e"
       },
       {
-        "file": "src/i18n/data/book-wuli-9-a.js",
+        "file": "src/i18n/data/book-huaxue-9s-a-a.js",
         "ranges": [
           {
             "start": 1,
-            "end": 797
+            "end": 764
           }
         ],
         "before_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "after_hash": "7c94c75dc71ba173a11e1b19c8903f2ffce71a97e0d53caecfe3dda79b495fdc"
+        "after_hash": "d7097eba363b928b001bd8491a6ae35f614fdec6e79aea38df36b3387f12966d"
       },
       {
-        "file": "src/i18n/data/book-wuli-9-b.js",
+        "file": "src/i18n/data/book-huaxue-9s-a-b.js",
         "ranges": [
           {
             "start": 1,
-            "end": 829
+            "end": 836
           }
         ],
         "before_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
-        "after_hash": "5082ee2a8ea8f8a404ab21cf33966c7ed60dd255cbdae312c404ee17e8fe046e"
+        "after_hash": "ab4f2aec232d83b20f5769cec7de48ba919e787d47c64f782dbcd64c85b9d0b5"
+      },
+      {
+        "file": "src/i18n/data/book-huaxue-9s-b-a.js",
+        "ranges": [
+          {
+            "start": 1,
+            "end": 841
+          }
+        ],
+        "before_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "after_hash": "3ad94527d0dae0ad7fb073d2de202002b74e5cb4e82cbacb0d09b4b6c25e63c0"
       }
     ]
   },
   "timing": {
-    "started_at": "2026-11-29T13:43:38.905Z",
-    "completed_at": "2026-11-29T13:43:42.851Z",
-    "duration_ms": 3946,
+    "started_at": "2026-11-30T02:15:33.964Z",
+    "completed_at": "2026-11-30T02:15:37.378Z",
+    "duration_ms": 3414,
     "measurement": "hook_wall_clock"
   },
   "tokens": {
@@ -277,10 +222,10 @@
     "profile": "gate",
     "operation": "Stop",
     "outcome": "partial/INCONCLUSIVE",
-    "latencyMs": 3946,
-    "peakMemoryBytes": 104460288,
+    "latencyMs": 3414,
+    "peakMemoryBytes": 153927680,
     "memoryMeasurement": "max-observed-process-rss",
-    "scannedFiles": 0,
+    "scannedFiles": 7,
     "cache": {
       "hits": 0,
       "misses": 0,
@@ -305,8 +250,8 @@
   "finding_events": [],
   "findings": [],
   "artifacts": {
-    "immutable_report": ".mimosa/reports/task-review-sess_c3ba3ecb-242c-4905-91ae-797b518dcf0c-20261129T134342851Z-34588-4edcb3096a22.json",
+    "immutable_report": ".mimosa/reports/task-review-sess_c3ba3ecb-242c-4905-91ae-797b518dcf0c-20261130T021537378Z-45152-0001e79e7e14.json",
     "latest_report": ".mimosa/reports/task-review-sess_c3ba3ecb-242c-4905-91ae-797b518dcf0c.json",
-    "history_summary": ".mimosa/history/run-20261129T134342851Z-34588-4edcb3096a22.json"
+    "history_summary": ".mimosa/history/run-20261130T021537378Z-45152-0001e79e7e14.json"
   }
 }
