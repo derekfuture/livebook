@@ -33,8 +33,19 @@ const LINES = {
   h4: { who: 'han', en: 'Then what kind of music do you like?', zh: '那你喜欢什么样的音乐？' },
   d2: { who: 'deb', en: 'I prefer ⟨music that I can sing along to⟩, so it’s {pop} for me.', zh: '我更喜欢能跟着唱的音乐，所以我选流行音乐。' },
   q1: { who: 'clar', en: 'What kind of music do you like?', zh: '你喜欢什么样的音乐？' },
+  r_teng: { who: 'teng', en: 'Me too! I love ⟨music that tells a story⟩.', zh: '我也是！我喜欢讲故事的音乐。' },
+  r_clar: { who: 'clar', en: 'Oh, I agree! I like ⟨music that I can dance to⟩.', zh: '我同意！我喜欢能跟着跳舞的音乐。' },
+  r_jack: { who: 'jack', en: 'Me too! I need ⟨music that has a strong rhythm⟩.', zh: '我也是！我需要节奏感强的音乐。' },
+  r_deb: { who: 'deb', en: 'Me too! I like ⟨music that I can sing along to⟩.', zh: '我也是！我喜欢能跟着唱的音乐。' },
+  r_lyr: { who: 'deb', en: 'Oh, I agree! Songs with beautiful lyrics are the best.', zh: '我同意！歌词美的歌最好了。' },
+  a_prefer: { who: 'clar', en: 'Well, I prefer ⟨music that I can dance to⟩.', zh: '嗯，我更喜欢能跟着跳舞的音乐。' },
+  a_how: { who: 'clar', en: 'How about you?', zh: '你呢？' },
+  rt_teng: { who: 'han', en: 'Teng Fei likes {folk music}. He loves traditional ⟨music that {tells a story}⟩.', zh: '滕飞喜欢民间音乐。他喜欢讲故事的传统音乐。' },
+  rt_clar: { who: 'han', en: 'Clarice likes {rock}. She likes ⟨music that she can {dance to}⟩.', zh: '克拉丽斯喜欢摇滚。她喜欢能跟着跳舞的音乐。' },
+  rt_jack: { who: 'han', en: 'Jack likes {rap}. He needs ⟨music that has a strong {rhythm}⟩.', zh: '杰克喜欢说唱。他需要节奏感强的音乐。' },
+  rt_deb: { who: 'han', en: 'Debbie isn’t into {rap}. She prefers {pop}, ⟨music that she can {sing along to}⟩.', zh: '黛比不怎么喜欢说唱。她更喜欢流行音乐——能跟着唱的音乐。' },
 };
-const CUE0 = { h1: { dur: 9.62 }, t1: { dur: 6.04, key: 2.1 }, h2: { dur: 3.37 }, c1: { dur: 4.37, key: 1.1 }, h3: { dur: 2.0 }, j1: { dur: 6.0, key: 2.36 }, d1: { dur: 2.97, key: 1.46 }, h4: { dur: 2.57 }, d2: { dur: 4.59, key: 2.92 }, q1: { dur: 2.6 } };
+const CUE0 = { r_teng: { dur: 3.2 }, r_clar: { dur: 3.4 }, r_jack: { dur: 3.4 }, r_deb: { dur: 3.4 }, r_lyr: { dur: 3.6 }, a_prefer: { dur: 2.9 }, a_how: { dur: 1.3 }, rt_teng: { dur: 5.2 }, rt_clar: { dur: 4.4 }, rt_jack: { dur: 4.4 }, rt_deb: { dur: 5.4 }, h1: { dur: 9.62 }, t1: { dur: 6.04, key: 2.1 }, h2: { dur: 3.37 }, c1: { dur: 4.37, key: 1.1 }, h3: { dur: 2.0 }, j1: { dur: 6.0, key: 2.36 }, d1: { dur: 2.97, key: 1.46 }, h4: { dur: 2.57 }, d2: { dur: 4.59, key: 2.92 }, q1: { dur: 2.6 } };
 // 每个人：他（她）那一段现场的音乐和光、四个姿势、揭晓时写进表格的答案
 const PEOPLE = {
   teng: { k: 'tengfei', genre: 'folk', col: 0xffc47a, poses: ['talk', 'sway', 'listen', 'think'], act: ['sway'], fav: 'folk', com: 'tells a story' },
@@ -63,6 +74,8 @@ const CSS = `
 .c-ends span{display:inline-block;margin:0 .55em;pointer-events:auto;cursor:pointer;border-bottom:2px solid rgba(255,206,120,.4);transition:color .4s,border-color .4s;text-shadow:0 1px 10px rgba(0,0,0,.9)}
 .c-ends span:hover{color:#fff}
 .c-ends span.on{color:#ffcf7a;border-color:#ffcf7a}
+.c-kw{transform:translate(-50%,-100%);font:italic 600 clamp(15px,1.25vw,22px)/1.2 Georgia,serif;color:rgba(255,226,180,.78);white-space:nowrap;text-shadow:0 1px 10px rgba(0,0,0,.95);transition:color .4s}
+.c-kw.on{color:#ffcf7a;font-size:clamp(18px,1.5vw,26px)}
 .c-scrim{position:absolute;left:0;right:0;bottom:0;height:30vh;z-index:3;pointer-events:none;opacity:0;transition:opacity .6s;background:linear-gradient(to top,rgba(10,8,6,.96) 0%,rgba(10,8,6,.82) 40%,rgba(10,8,6,0) 100%)}
 .c-qdim{position:absolute;left:0;right:0;top:0;height:34vh;z-index:3;pointer-events:none;opacity:0;transition:opacity .6s;background:linear-gradient(to bottom,rgba(6,5,4,.92),rgba(6,5,4,.7) 55%,rgba(6,5,4,0))}
 .c-tag{transform:translate(-50%,-100%);font:italic 600 clamp(18px,1.5vw,26px)/1 Georgia,serif;color:#3d2415;white-space:nowrap;text-shadow:0 0 6px rgba(255,250,236,.9)}
@@ -239,6 +252,9 @@ export default {
           for (const o of Object.values(PEEPS)) if (o !== s && o.fadeTo > 0) place(o, o.x - 1.1, o.z - 0.3, 1, 0);
           place(s, 0.9, -0.2, 1, 0, true); place(s, 0, 0, 1, 1); front = s;
         };
+        // 转述时每个人头上一行 1c 表格里的关键词（提示，不是答案句）
+        const KW = { teng: 'folk · tells a story', clar: 'rock · dance to', jack: 'rap · strong rhythm', deb: 'not rap · pop · sing along to' };
+        const kwTags = ['teng', 'clar', 'jack', 'deb'].map((k) => { const o = PEEPS[k]; const t = W.tag(`<div class="c-kw">${KW[k]}</div>`, () => o.g.localToWorld(new V3(0, 1.62, 0))); t.hidden = true; return t; });
         const lineup = () => { front = null; LINE = true; ['teng', 'clar', 'jack', 'deb'].forEach((k, i) => { const s = PEEPS[k]; pose(s, 'listen'); place(s, -1.5 + i * 1.0, -0.9, 0.95, 1); }); };
         const LOOK = {
           listen: { amb: [0.62, 0.58, 0.55], key: [0.95, 0.88, 0.78], spot: 0, hall: 0.86, wash: 0, top: 0, rim: 0 },
@@ -276,7 +292,7 @@ export default {
         });
         let actOn = null;
         mus.onBeat((i) => {
-          beat = 1; const s = actOn; if (!s || mode !== 'reveal') return;
+          beat = 1; const s = actOn; if (!s || mode !== 'reveal' || s.talking) return;
           R.shake = s.p.genre === 'rock' ? 0.7 : s.p.genre === 'rap' ? 0.5 : 0.2;
           const acts = s.p.act; pose(s, acts[i % acts.length]);
           const m = s.poses[s.cur]; if (m) { m.scale.y = 0.975; setTimeout(() => { m.scale.y = 1; }, 90); }
@@ -347,7 +363,7 @@ export default {
         const RECT = { over: [150, 120, 1320, 1700], a: [150, 230, 1320, 800], b: [150, 780, 1320, 1000], c: [150, 1020, 1320, 1580], d: [150, 1620, 1320, 1900] };
         const qdim = el('c-qdim'); const q = el('c-q'); q.style.opacity = 0;
         const ask = (html) => { q.innerHTML = html; q.style.opacity = html ? 1 : 0; qdim.style.opacity = html ? 1 : 0; };
-        const base = () => { LINE = false; stopVoice(); hideSub(); ask(''); R.orbitTo = 0; R.pushTo = 0; frozen = false; setLook('listen'); actOn = null; for (const s of Object.values(PEEPS)) { s.g.rotation.z = 0; if (s.key === 'jack' && s.cur === 'slump' && front !== s) place(s, -1.75, 0.35, 1, 0); } };
+        const base = () => { for (const o of Object.values(PEEPS)) o.talking = false; LINE = false; stopVoice(); hideSub(); ask(''); R.orbitTo = 0; R.pushTo = 0; frozen = false; setLook('listen'); actOn = null; for (const s of Object.values(PEEPS)) { s.g.rotation.z = 0; if (s.key === 'jack' && s.cur === 'slump' && front !== s) place(s, -1.75, 0.35, 1, 0); } };
         const face = (key, poseName = 'talk', { look: lk = 'listen' } = {}) => { LINE = false; bookDown(); fly(FACE, 0.9); stepIn(key, poseName); setLook(lk); };
         const ONE_A = ['pingtan', 'opera', 'xintianyou'];
         const lineShot = (id, key, extra = {}) => ({ name: id, run: (st) => {
@@ -373,6 +389,13 @@ export default {
           ends.classList.add('on'); ends.querySelectorAll('span').forEach((x, j) => x.classList.toggle('on', j === i));
           lineup(); fly(LINEUP, 0.6); place(s, s.xTo, -0.2, 1.08, 1); pose(s, poseName); front = s;
           setLook('reveal', s.p.col, s.p.genre); actOn = s; mus.play(s.p.genre); sfx.swell?.(0.8, 0.35);
+          // 课本里的人回应：这个人说“我也是”，问话的 Clarice 照课本 1d 的样子接（Oh, I agree! / Well, I prefer …），最后 How about you? 把话交给下一个学生
+          const R1 = ['r_teng', 'r_clar', 'r_jack', 'r_deb', 'r_lyr'][i], my = SID;
+          const talk = (id, who, then) => { if (my !== SID) return; ends.classList.remove('on'); mus.duck(true); const L = PEEPS[who]; const was = L.cur; L.talking = true; pose(L, 'talk'); showLine(id, { shown: true }); say(id, { onEnd: () => { L.talking = false; if (my !== SID) return; pose(L, was === 'talk' ? 'listen' : was); then?.(); } }); };
+          setTimeout(() => talk(R1, key, () => {
+            const end = () => talk('a_how', 'clar', () => { hideSub(); mus.duck(false); ends.classList.add('on'); });
+            if (key === 'clar') end(); else talk('a_prefer', 'clar', end);
+          }), 2200);
         };
         ends.addEventListener('click', (e) => { const x = e.target.closest('span'); if (!x) return; const i = +x.dataset.i; const j = CH[ci].shots.findIndex((sh) => sh.name === `end${i}`); if (j >= 0) go(ci, j); });
         const CH = [
@@ -398,6 +421,13 @@ export default {
             lineShot('d1', 'deb'), revealShot('deb', 'd1'),
             hanShot('h4', 'deb', { auto: true }),
             lineShot('d2', 'deb'), revealShot('deb', 'd2'), writeShot('deb', 4),
+          ] },
+          { k: 'rt', name: '转述', leave: () => { kwTags.forEach((t) => { t.hidden = true; }); }, shots: [
+            { name: 'rt0', run: () => { base(); bookDown(); lineup(); fly(LINEUP, 1.2); kwTags.forEach((t) => { t.hidden = false; t.el.classList.remove('on'); }); ask('Who likes what? Why?'); } },
+            ...['teng', 'clar', 'jack', 'deb'].flatMap((k) => [
+              { name: `rt-${k}`, run: () => { base(); bookDown(); lineup(); fly(LINEUP, 0.8); kwTags.forEach((t, j) => { t.hidden = false; t.el.classList.toggle('on', ['teng', 'clar', 'jack', 'deb'][j] === k); }); const o = PEEPS[k]; place(o, o.xTo, -0.45, 1.02, 1); showLine(`rt_${k}`); } },          // 往前一步：全班先转述（字幕里关键处是空的）
+              { name: `rt-${k}m`, run: (st, seq) => { if (!seq) CH[CH.findIndex((x) => x.k === 'rt')].shots.find((x) => x.name === `rt-${k}`).run(st); showLine(`rt_${k}`, { shown: true }); say(`rt_${k}`); } },          // 再听一遍示范
+            ]),
           ] },
           { k: '1d', name: '1d', leave: () => { ends.classList.remove('on'); }, shots: [
             { name: 'q1', run: (st) => { base(); face('clar', 'talk'); showLine('q1'); say('q1', { onEnd: () => { if (!st()) pose(PEEPS.clar, 'listen'); } }); } },
