@@ -83,6 +83,9 @@ const CSS = `
 .tk-name{transform:translate(-50%,-100%);text-align:center;font:italic 600 clamp(22px,2vw,34px)/1.2 Georgia,serif;color:#ffe2b0;text-shadow:0 1px 3px rgba(0,0,0,.9),0 2px 18px rgba(0,0,0,.95),0 0 30px rgba(0,0,0,.7);white-space:nowrap;animation:tk-fade 1s ease-out both;pointer-events:none}
 .tk-name small{display:block;font:italic 400 clamp(15px,1.25vw,21px)/1.5 Georgia,serif;color:#fff8ee;text-align:center;margin-top:2px}
 .tk-why{transform:translate(-50%,-100%);font:italic 500 clamp(17px,1.4vw,24px)/1.3 Georgia,serif;color:#ffe2b0;text-shadow:0 1px 12px rgba(0,0,0,1),0 0 3px rgba(0,0,0,.9);white-space:nowrap;text-align:center;animation:tk-fade 1.2s ease-out both;pointer-events:none}
+.tk-why.tk-foot{transform:translate(-50%,6px);font-size:clamp(19px,1.75vw,30px);line-height:1.2;color:#fff3df;padding:.5em 1.4em;background:radial-gradient(ellipse at 50% 55%,rgba(8,5,2,.62),rgba(8,5,2,.35) 45%,rgba(8,5,2,0) 72%);text-shadow:0 0 2px rgba(0,0,0,.95),0 0 12px rgba(0,0,0,.9),0 0 26px rgba(0,0,0,.8),0 0 44px rgba(0,0,0,.6)}
+.tk-why.tk-foot b{color:rgba(255,226,176,.9)}
+.tk-why.tk-foot b{font-size:clamp(11px,.85vw,14px)}
 .tk-why b{display:block;font:600 11px/1.5 "PingFang SC",sans-serif;font-style:normal;letter-spacing:.12em;color:rgba(255,255,255,.6);text-transform:uppercase}
 @keyframes tk-fade{from{opacity:0}}
 .tk-ctl{position:absolute;right:24px;bottom:22px;z-index:6;display:flex;align-items:center;gap:2px;padding:5px;border-radius:30px;background:rgba(10,8,6,.5);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:opacity .6s}
@@ -156,6 +159,7 @@ export default {
           jack: C.person('jack', IMG + 'jack.png', META.jack, { x: 0.68, z: -3.15, h: 1.74 }),
           debbie: C.person('debbie', IMG + 'debbie.png', META.debbie, { x: 1.62, z: -2.95, h: 1.6 }),
         };
+        P.clarice.mat.userData.u.uRim.value = 0;          // 她的剪影边上那圈亮边像描了一道白线，去掉
         const PK = Object.keys(P);
         const head = (k) => new V3(P[k].g.position.x, 1.32, P[k].g.position.z);
         const showPeople = (on) => PK.forEach((k) => { P[k].g.visible = on; });
@@ -189,15 +193,15 @@ export default {
         const loadT = (u) => { const t = new THREE.TextureLoader().load(assetUrl(u)); t.colorSpace = THREE.SRGBColorSpace; return t; };
         const micM = new THREE.MeshBasicMaterial({ map: loadT(IMG + 'mic_fwd.png'), transparent: true, depthTest: false, depthWrite: false, fog: false, color: 0x9a8676 });
         const mic = new THREE.Mesh(new THREE.PlaneGeometry(1.05 * 0.2, 0.973 * 0.2), micM); mic.renderOrder = 10; camera.add(mic);
-        const youM = new THREE.MeshBasicMaterial({ map: loadT(IMG + 'mic_you.png'), transparent: true, depthTest: false, depthWrite: false, fog: false, color: 0x9a8676, opacity: 0 });
-        const you = new THREE.Mesh(new THREE.PlaneGeometry(0.756 * 0.21, 0.936 * 0.21), youM); you.renderOrder = 10; camera.add(you);
+        const youM = new THREE.MeshBasicMaterial({ map: loadT(IMG + 'mic_out.png'), transparent: true, depthTest: false, depthWrite: false, fog: false, color: 0x9a8676, opacity: 0 });
+        const you = new THREE.Mesh(new THREE.PlaneGeometry(0.7 * 0.27, 0.495 * 0.27), youM); you.renderOrder = 10; camera.add(you);          // 我们的手把话筒递出去，朝着全班
         const MIC = { aim: 0, aimTo: 0, you: 0, youTo: 0, low: 0, lowTo: 0 };
         W.tick((dt, t) => {
           MIC.aim += (MIC.aimTo - MIC.aim) * Math.min(1, dt * 2.4); MIC.you += (MIC.youTo - MIC.you) * Math.min(1, dt * 2.2); MIC.low += (MIC.lowTo - MIC.low) * Math.min(1, dt * 2.4);
           const ar = camera.aspect, hand = Math.sin(t * 0.9) * 0.004 * T.k, f = 1 - MIC.you;
           mic.position.set(-0.122 * ar + MIC.aim * 0.05, -0.1 - (1 - f) * 0.3 - MIC.low * 0.3 + hand, -0.5);
           mic.rotation.z = -MIC.aim * 0.22 + 0.04;
-          you.position.set(0.0, -0.32 + MIC.you * 0.22 + hand, -0.5); youM.opacity = Math.min(1, MIC.you * 1.6); micM.opacity = Math.min(1, f * 1.6);
+          const yk = MIC.you; you.position.set((0.2 - yk * 0.13) * ar * 0.62 + 0.02, -0.3 + yk * 0.2 + hand, -0.5); you.rotation.z = 0.12 - yk * 0.12; youM.opacity = Math.min(1, MIC.you * 1.6); micM.opacity = Math.min(1, f * 1.6);
         });
         const aimAt = (k) => { MIC.aimTo = k ? THREE.MathUtils.clamp(P[k].g.position.x / 1.6, -1, 0.35) : 0; };
 
@@ -478,8 +482,8 @@ export default {
             k: 'why', name: 'Why do we need music?', enter: () => { showPeople(true); mus.stop(0.6); cbUp(null, false); },
             leave: () => { clearTags(); },
             shots: [
-              { wait: true, run: () => { base(0); hideSub(); shoot(new V3(0.0, 1.62, 5.6), new V3(0, 1.3, -3.6), 46, 3); ask('What do you like about music?', '你喜欢音乐的什么？');
-                setTimeout(() => { [['tengfei', 'tells a story'], ['clarice', 'I can dance to'], ['jack', 'has a strong rhythm'], ['debbie', 'I can sing along to']].forEach(([k, w], i) => nameTag(`<b>music that</b>${w}`, () => new V3(P[k].g.position.x, i % 2 ? 2.45 : 2.0, P[k].g.position.z), 'tk-why')); }, 1400); } },
+              { wait: true, run: () => { base(0); hideSub(); shoot(new V3(0.05, 1.6, 2.2), new V3(0.05, 1.05, -3.0), 54, 3); MIC.lowTo = 1; ask('What do you like about music?', '你喜欢音乐的什么？');
+                setTimeout(() => { [['tengfei', 'tells a story'], ['clarice', 'I can dance to'], ['jack', 'has a strong rhythm'], ['debbie', 'I can sing along to']].forEach(([k, w], i) => nameTag(`<b>music that</b>${w}`, () => new V3(P[k].g.position.x, i % 2 ? -0.62 : -0.02, P[k].g.position.z), 'tk-why tk-foot')); }, 1400); } },          // 每个人脚下一行，两排错开，投屏上不挤
               { wait: true, run: () => { base(0); hideSub(); shoot(new V3(0.0, 1.7, 6.2), new V3(0, 1.4, -3.6), 48, 3); ask('Why do we need music?', '我们为什么需要音乐？'); } },
             ],
           },
