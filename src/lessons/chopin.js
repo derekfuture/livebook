@@ -1,7 +1,7 @@
 // 英语 九年级上册 Unit 7 Feel the Rhythm · Section B 1a–1e 阅读 Chopin: A Great Inspiration（课本第 66–67 页，PDF 第 74–75 页）。
 // 单元大问题 Why do we need music?，这一节的问题 What is the power of music?，对应单元目标 4（音乐的力量、伟大音乐家的影响）和目标 2（定语从句）。
 // 一卷肖邦的手稿在黑暗里展开（纸是他《英雄》波兰舞曲 Op. 53 的亲笔手稿）：卷轴的长度就是他的一生，1810 在开头，1849 在后面；
-// 纸上立起纸做的村子、维也纳、巴黎，人是 19 世纪铜版画上色风格的纸人（今天的人用现代淡彩）。开场先是课本第 66 页，推近后化开成这卷乐谱。读到哪一年，金光就沿着谱线走到哪。
+// 纸上立起纸做的村子、维也纳、巴黎，人是 19 世纪铜版画上色风格的纸人（今天的人用现代淡彩）。读到哪一年，金光就沿着谱线走到哪。
 //   读前：先听（夜曲 Op. 9 No. 2），卷轴展开，再问 1a；1b 快速读全文填人物档案，点空格出答案，课文里出处跟着亮。
 //   第 1–7 段：整段课文排成字幕，朗读到哪句，画面就是那句。三处先停住等学生（课本 1d 判断题考的地方）：
 //     only around 30 concerts（画面先不点灯）、1829 年他几岁（要拿 1810 去算：19 岁，不是孩子）、葬礼来了多少人（thousands）。
@@ -17,7 +17,6 @@ import { buildScoreScroll, sOfYear, PW, LIFE_END, TOTAL } from './kit/scoreScrol
 import { village, school, vienna, parisRow, notreDame, pantheon, madeleine, popup, figure } from './kit/paperTown.js';
 import { readingFilm, FILM_CSS, plainOf } from './kit/readingFilm.js';
 import { createSfx } from './kit/sfx.js';
-import { assetUrl } from './kit/assetUrl.js';
 
 const MUS = '/english/chopin/';
 const AUD = '/audio/yingyu-9s/u7/local/';
@@ -476,7 +475,7 @@ export default {
         const clean = () => {
           film.clearAsk(); closePage(); closeMain(); fadeOut(tfEl, 300); tfEl = null; fadeOut(framesEl); framesEl = null; fadeOut(framesDim); framesDim = null;
           for (const off of ticks) off(); ticks.clear();
-          title.style.opacity = 0; big.hidden = true; ageTag.hidden = true; years(); bookPage.on = false;
+          title.style.opacity = 0; big.hidden = true; ageTag.hidden = true; years();
           lightFlames(false); sheets.on = false; for (const T of threads) { T.to = 0; T.k = 0; } poland.g.visible = false; poland.to = 0; crowd.on = false;
           hatsOff(false); sc.lit(0, 0, 0); film.view.liftK = 0.42; film.view.xs = 0;
           ITEMS.lady.inner.userData.pose(0);
@@ -495,42 +494,13 @@ export default {
           });
         };
 
-        // ── 课本这一页（老师导入的自己那本课本，第 66 页）：开场先是这一页，书页底下那条淡淡的手稿花边推近、化开，变成这卷乐谱
-        const bookPage = (() => {
-          const m = new THREE.MeshBasicMaterial({ color: 0xc8bfae, transparent: true, opacity: 0, depthWrite: false, depthTest: false, fog: false });          // 压暗一点：白纸不能亮过辉光的门槛
-          const mesh = new THREE.Mesh(new THREE.PlaneGeometry(1450 / 2048, 1), m); mesh.renderOrder = 10; mesh.visible = false; scene.add(mesh);
-          const B = { mesh, ok: false, k: 0, t0: 0, on: false };
-          B.ready = new Promise((done) => {
-            setTimeout(() => done(B.ok), 2500);
-            new THREE.TextureLoader().load(assetUrl('/books/yingyu-9s/hi/074.jpg'), (t) => { t.colorSpace = THREE.SRGBColorSpace; m.map = t; m.needsUpdate = true; B.ok = true; done(true); }, undefined, () => done(false));          // 没有导入课本时就跳过这一页
-          });
-          W.tick(() => {
-            if (!B.on || !B.ok) { mesh.visible = false; return; }
-            const t = (now() - B.t0) / 1000, push = clamp01((t - 1.8) / 1.6), e = push * push * (3 - 2 * push);
-            const fwd = new V3(0, 0, -1).applyQuaternion(camera.quaternion), up = new V3(0, 1, 0).applyQuaternion(camera.quaternion);
-            const d = 1.25 - 0.85 * e, hgt = 2 * d * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * 0.92;
-            mesh.visible = true; mesh.quaternion.copy(camera.quaternion);
-            mesh.position.copy(camera.position).addScaledVector(fwd, d).addScaledVector(up, hgt * 0.36 * e);          // 推向书页下面那条手稿花边
-            mesh.scale.setScalar(hgt);
-            m.opacity = clamp01(t / 0.6) * (1 - clamp01((t - 2.6) / 0.9));
-            if (t > 3.6) B.on = false;
-          });
-          return B;
-        })();
-
         // ── 画面
-        // 读前：先是课本第 66 页，推近书页下面的手稿花边，化开成一卷纸，夜曲响起，纸放开；然后问 1a；1b 人物档案
+        // 读前：一卷纸在黑暗里，夜曲响起，纸放开；然后问 1a；1b 人物档案
         const preOpen = (st) => {
-          clean(); show(); sc.playOff(); RL.s = 0.4; sc.setRoll(0.4); INK.to = 1e9; film.view.liftK = 0;
-          cut(0.2, { el: 20, az: -26, dist: 5.4, h: 0.2 }, 0);
-          bookPage.ready.then((fromPage) => {
-            if (st()) return;
-            bookPage.on = fromPage; bookPage.t0 = now(); music('nocturne', 0, 0.9);
-            const lead = fromPage ? 3000 : 0;
-            setTimeout(() => { if (!st()) { rollTo(ROLL_LIFE, 2.4); R.drift = 2.3; } }, lead);
-            setTimeout(() => { if (!st()) title.style.opacity = 1; }, lead + 2600);
-            setTimeout(() => { if (!st()) R.drift = 0.15; }, lead + 17000);
-          });
+          clean(); show(); sc.playOff(); RL.s = 0.4; sc.setRoll(0.4); rollTo(ROLL_LIFE, 2.4); INK.to = 1e9; film.view.liftK = 0;
+          cut(0.2, { el: 20, az: -26, dist: 5.4, h: 0.2 }, 2.3); music('nocturne', 0, 0.9);
+          setTimeout(() => { if (!st()) title.style.opacity = 1; }, 2600);
+          setTimeout(() => { if (!st()) R.drift = 0.15; }, 17000);
         };
         const pre1a = (st, seq) => { if (!seq) { clean(); show(); life(); cut(24, { el: 30, az: -20, dist: 9.5 }, 0.15); music('nocturne', 20, 0.9); } film.view.liftK = 0; title.style.opacity = 0; film.ask('Have you ever heard the music of Chopin?<br>What do you know about him?', '你听过肖邦的音乐吗？你对他了解多少？', '22%'); };
         const pre1b = () => { clean(); show(); life(); music(null, 0, 0, 3); film.view.liftK = 0; go(22, { el: 40, az: -10, dist: 14 }, 2.4, 0.05); openPage(); };
