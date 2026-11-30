@@ -4845,6 +4845,12 @@
     "fig": "Section A 1a",
     "sec": "Unit 7 Feel the Rhythm",
     "cap": "Section A 1a · 版本 C"
+   },
+   "u7talkb": {
+    "title": "Feel the Rhythm：书在你手里（版本 B）",
+    "fig": "Section A 1a",
+    "sec": "Unit 7 Feel the Rhythm",
+    "cap": "Section A 1a · 版本 B"
    }
   },
   "spots": [
@@ -4902,6 +4908,17 @@
      600
     ],
     "label": "Section A 1a · 版本 C"
+   },
+   {
+    "lesson": "u7talkb",
+    "page": 70,
+    "bbox": [
+     40,
+     380,
+     480,
+     600
+    ],
+    "label": "Section A 1a · 版本 B"
    }
   ]
  }
