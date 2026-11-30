@@ -170,6 +170,7 @@ ${FILM_CSS}
 .cp-frames p{margin:0}
 .cp-frames u{text-decoration:none;display:inline-block;min-width:3.4em;border-bottom:2px solid rgba(255,213,154,.7)}
 .cp-frames .kw{color:#ffcf86}
+.cp-black{position:absolute;inset:0;z-index:3;background:#040302;pointer-events:none;transition:opacity 1.4s ease}
 .cp-cap{position:absolute;left:0;right:0;bottom:0;z-index:4;text-align:center;pointer-events:none;font:400 clamp(19px,1.75vw,30px)/1.45 Georgia,serif;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.8);transition:opacity .6s;padding:6vh 7vw 6.5vh;background:linear-gradient(to top,rgba(10,7,4,.9),rgba(10,7,4,.78) 62%,rgba(10,7,4,0))}
 .cp-cap b{font-weight:600;color:#ffd27a}
 .cp-cap small{display:block;font:500 clamp(13px,1vw,16px)/1.6 "PingFang SC",sans-serif;color:rgba(255,236,210,.8);margin-top:4px}
@@ -608,7 +609,14 @@ export default {
 
         // ── 课本：老师导入的那本，第 66–67 页摊在桌上，就在卷轴的起点——这卷手稿是从书里展开出去的。做题的时候回到书上，在书上原来的位置做
         const BK = openBook(W, { left: '/books/yingyu-9s/hi/074.jpg', right: '/books/yingyu-9s/hi/075.jpg', pageH: 2.6 });
-        { const p0 = sc.at(0); BK.group.rotation.y = -Math.PI / 2; BK.group.position.set(p0.x - BK.pageH / 2 - 0.25, p0.y - 0.09, p0.z); BK.group.visible = false; scene.add(BK.group); }
+        {          // 书顺着卷轴起头的方向摆：书的上边就是卷轴开始的地方，这卷纸像是从书里出去的
+          // 那一卷手稿平躺在书桌上、靠着书的上边（卷起来的那一点 s = 0.35；书桌就在纸的高度），纸开头的一小段压在书底下；展开时纸从书桌上抬起来、飘进黑暗里
+          const f0 = sc.frame(0.35), t = new V3(f0.t.x, 0, f0.t.z).normalize(), up = new V3(0, 1, 0), right = new V3().crossVectors(t, up).normalize();
+          BK.group.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(right, up, t.clone().negate()));
+          const deskY = sc.at(0.35).y;
+          BK.group.position.copy(sc.at(0.35)).addScaledVector(t, -(BK.pageH / 2 + 0.13)); BK.group.position.y = deskY + 0.074;
+          BK.group.visible = false; scene.add(BK.group); BK.group.updateMatrixWorld(true);
+        }
         // 镜头像展台：从读书的人那一边斜着往下看书上的一块（r 是书页像素；'spread' 时 r 的 x0 在左页、x1 在右页）
         const bookView = (side, r, { fill = 0.84, el = 56 } = {}) => {
           let c, wW, hW;
@@ -639,22 +647,28 @@ export default {
           }
         };
         const capEl = W.root.appendChild(Object.assign(document.createElement('div'), { className: 'cp-cap' })); capEl.style.opacity = 0;
+        const film0 = { el: (cls) => W.root.appendChild(Object.assign(document.createElement('div'), { className: cls })) };
         const cap = (html) => { if (html) capEl.innerHTML = html; capEl.style.opacity = html ? 1 : 0; };
         const bookThreads = new Map();
         const bookThread = (key, a, b) => { if (!bookThreads.has(key)) { const m1 = a.clone().lerp(b, 0.33).add(new V3(0, 0.45, 0)), m2 = a.clone().lerp(b, 0.66).add(new V3(0, 0.45, 0)); const T = thread([a, m1, m2, b], 0xffc27a, 1.1); T.speed = 0.9; bookThreads.set(key, T); } return bookThreads.get(key); };
-        const bookBase = () => { clean(); show(); sc.playOff(); film.view.liftK = 0; };
-        const OPEN_VIEW = () => bookView('left', [90, 30, 1360, 700], { fill: 0.92, el: 68 });
-        const WIDE_VIEW = () => bookView('spread', [60, -300, 1390, 2048], { fill: 0.9, el: 62 });          // 书顶上那一卷纸也在画面里
+        const bookBase = () => { clean(); show(); sc.playOff(); film.view.liftK = 0; sc.group.visible = true; BK.glowOff(); };
+        const WIDE_VIEW = () => bookView('spread', [40, -420, 1410, 2048], { fill: 0.92, el: 58 });          // 摊开的两页，书上边那一卷手稿也在画面里
+        const NEAR_VIEW = () => bookView('spread', [160, -330, 1290, 1720], { fill: 0.95, el: 55 });
 
-        // 读前（书上）：书上 1a 那句被划出来，夜曲响起——这就是在问：你听过肖邦的音乐吗？下一步，卷轴从书里展开出去，镜头跟着进到他的一生
-        const bookOpen = () => { bookBase(); RL.s = 0.4; RL.to = 0.4; sc.setRoll(0.4); INK.to = 1e9; placeBook(WIDE_VIEW()); goBook(OPEN_VIEW(), 3.6); music('nocturne', 0, 0.9); paint([{ key: 'q1a', type: 'hl', side: 'left', r: BKR.left.q1a[0], delay: 3.4 }], true); };          // 先看到桌上摊开的书和书顶上那一卷纸，再推近到 1a
-        const bookUnroll = (st, seq) => {
-          if (!seq) { bookBase(); RL.s = 0.4; RL.to = 0.4; sc.setRoll(0.4); INK.to = 1e9; placeBook(OPEN_VIEW()); music('nocturne', 8, 0.9); }
-          paint([{ key: 'q1a', type: 'hl', side: 'left', r: BKR.left.q1a[0] }], false);
-          rollTo(ROLL_LIFE, 2.4); sfx.swell(2.2, 0.4);
-          go(0.6, { el: 22, az: -30, dist: 5.6, h: 0.25 }, 3.4, 2.3);          // 镜头从书上抬起来，跟着展开的那一头走
-          setTimeout(() => { if (!st()) title.style.opacity = 1; }, 3600);
-          setTimeout(() => { if (!st()) R.drift = 0.15; }, 17000);
+        // 读前（书上）：桌上摊开老师的课本第 66–67 页，书上边卷着一卷手稿。夜曲响起，这两页版式里那份褪了色的五线谱跟着音乐从下往上亮起来，
+        // 光走到书的上边，流进那卷手稿，手稿从书里展开出去，金光沿着它的谱线往前走，镜头从书上飞过书头，跟着进到他的一生
+        const blackout = film0.el('cp-black');
+        const bookOpen = (st) => {
+          bookBase(); sc.group.visible = true; RL.s = 0.35; RL.to = 0.35; sc.setRoll(0.35); INK.to = 1e9; sc.playOff();
+          placeBook(WIDE_VIEW()); blackout.style.opacity = 0;
+          setTimeout(() => { if (st()) return; music('nocturne', 0, 0.9); goBook(NEAR_VIEW(), 4.6); BK.glowSweep(3.6); }, 700);
+          setTimeout(() => {
+            if (st()) return;
+            rollTo(ROLL_LIFE, 2.2); sfx.swell(2.4, 0.35); sc.play.s = 0.2; sc.play.to = 0.2; sc.playTo(9, 4.2);
+            go(1.4, { el: 22, az: -76, dist: 5.4, h: 0.2 }, 3.2, 0); setTimeout(() => { if (!st()) { R.drift = 1.9; BK.glowOff(); } }, 2600);
+          }, 4300);
+          setTimeout(() => { if (!st()) title.style.opacity = 1; }, 8600);
+          setTimeout(() => { if (!st()) R.drift = 0.15; }, 15000);
         };
         // 1b 人物档案（书上第 67 页）：空格里写上答案，左页课文里证据那一句划出来，一道金线从证据连到空格，下面一行大字是那一句
         const PROF = [['birth', 'death'], ['job'], ['works'], ['advice'], ['folk'], ['nation']];
@@ -722,7 +736,7 @@ export default {
         const eBook = (k) => () => { bookBase(); life(); music(null); goBook(e1View(), 2.6); paint([...DONE1B, { key: 'e0', type: 'hl', side: 'right', r: BKR.e[0][0], faded: k > 0 }, ...(k > 0 ? [{ key: 'e1', type: 'hl', side: 'right', r: BKR.e[1][0] }] : [])], true); };
 
         const chaptersFor = (book) => [
-          book ? { k: 'pre', name: '读前', leave: () => cap(null), shots: [{ run: bookOpen }, { run: bookUnroll }, { run: b1Base }, ...PROF.map((_, i) => ({ run: b1Fill(i) }))] } : { k: 'pre', name: '读前', leave: closePage, shots: [{ run: preOpen }, { run: pre1a }, { run: pre1b }, { run: pre1bAll }] },
+          book ? { k: 'pre', name: '读前', leave: () => cap(null), shots: [{ run: bookOpen }, { run: pre1a }, { run: b1Base }, ...PROF.map((_, i) => ({ run: b1Fill(i) }))] } : { k: 'pre', name: '读前', leave: closePage, shots: [{ run: preOpen }, { run: pre1a }, { run: pre1b }, { run: pre1bAll }] },
           { k: 'p1', name: '第1段', audio: true, shots: [{ s: 0, run: P1a }] },
           { k: 'p2', name: '第2段', audio: true, shots: [{ s: 0, run: P2a }, { s: 1, run: P2b }, { hold: true, lit: [1], run: P2hold }, { lit: [1], run: P2flames }, { s: 2, run: P2works }] },
           { k: 'p3', name: '第3段', audio: true, shots: [{ s: 0, run: P3a }, { s: 1, run: P3b }, { s: 2, run: P3c }, { hold: true, lit: [2], run: P3hold }, { lit: [2], run: P3age }, { s: 3, run: P3d }] },
@@ -736,11 +750,12 @@ export default {
           { k: 'retell', name: '复述', leave: () => nodes.forEach((t) => { t.hidden = true; }), shots: [{ run: retellShot }] },
         ];
 
-        // 课本页图读到了就用书上的版本；没有导入课本（读不到）就退回自己排版的那一版
+        // 进来先是黑的（不先闪一下卷轴）；课本页图读到了就用书上的版本，没有导入课本就退回自己排版的那一版
+        sc.group.visible = false; RL.s = 0.35; RL.to = 0.35; sc.setRoll(0.35); placeBook(WIDE_VIEW());
         let CH = null, film = null;
         BK.ready.then((book) => {
           if (gone) return;
-          CH = chaptersFor(book);
+          CH = chaptersFor(book); if (!book) { sc.group.visible = true; blackout.style.opacity = 0; }
           film = readingFilm(W, { TEXT, REFS, ANAT, audio: AUD, sfx, chapters: CH, retellBack: '回到卷轴' });
           film.setRetellChapter('retell');
           film.el('rf-credit', '纸：肖邦《英雄》波兰舞曲 Op. 53 亲笔手稿（公有领域）· 录音：Frank Levy、Luke Faulkner 等（公有领域 / CC0）· 剪影：AI 生成');

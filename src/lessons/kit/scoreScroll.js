@@ -35,7 +35,7 @@ function makeCurve() {
     const f = (want - acc[lo]) / Math.max(1e-9, acc[hi] - acc[lo]);
     return raw[lo].clone().lerp(raw[hi], THREE.MathUtils.clamp(f, 0, 1));
   };
-  const roll = (s) => 0.22 * Math.sin(0.15 * s + 0.6) + 0.1 * Math.sin(0.41 * s + 0.2) + 0.05 * Math.sin(0.9 * s);
+  const roll = (s) => (0.22 * Math.sin(0.15 * s + 0.6) + 0.1 * Math.sin(0.41 * s + 0.2) + 0.05 * Math.sin(0.9 * s)) * THREE.MathUtils.smoothstep(s, 0.5, 5);          // 开头那一段不歪：卷着的时候平躺在书桌上
   const frame = (s) => {
     const p = at(s), t = at(s + 0.02).sub(at(s - 0.02)).normalize();
     const up = new THREE.Vector3(0, 1, 0);
@@ -59,7 +59,7 @@ export function buildScoreScroll(W, { onReady } = {}) {
   // 共用的 uniform：卷起的位置和那里的坐标轴、金光的位置、整段亮起来的范围
   const U = {
     uRoll: { value: TOTAL }, uRP: { value: new THREE.Vector3() }, uRT: { value: new THREE.Vector3(1, 0, 0) }, uRN: { value: new THREE.Vector3(0, 1, 0) }, uRA: { value: new THREE.Vector3(0, 0, -1) },
-    uR: { value: 0.16 }, uThick: { value: 0.0022 },
+    uR: { value: 0.11 }, uThick: { value: 0.0014 },          // 卷起来的那一卷：细一点，像真的手稿卷
     uPlay: { value: S0 }, uPlayA: { value: 0 }, uPlayW: { value: 1.6 },
     uLitA: { value: 0 }, uLit0: { value: 0 }, uLit1: { value: 0 },
     uInkEnd: { value: 1e9 },          // 这一点以后谱上的墨迹淡下去（他去世以后，手停了）

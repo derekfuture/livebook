@@ -51,7 +51,51 @@ export function openBook(W, { left, right, pageH = 2.6, imgW = 1450, imgH = 2048
     m.rotation.x = -Math.PI / 2; m.position.y = -0.074; m.receiveShadow = true; m.renderOrder = -1; return m;
   })();
   group.add(desk);
-  B.ready = Promise.all([L.load, R.load]).then(([a, b]) => { B.ok = a && b; group.visible = B.ok; return B.ok; });
+  // ── 书上印着的淡淡的乐谱（这两页的版式底纹就是一份褪了色的五线谱）：在浏览器里从老师导入的页图里找出来，音乐一响，它们亮起来
+  //    从页图现算，不另存图（页图是老师自己导入的，派生出来的东西也只留在他的机器上）
+  const staffMask = (img) => {
+    const w = 725, h = 1024, c = document.createElement('canvas'); c.width = w; c.height = h;
+    const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(img, 0, 0, w, h);
+    const px = x.getImageData(0, 0, w, h).data, n = w * h;
+    const g = new Float32Array(n), sat = new Float32Array(n);
+    for (let i = 0; i < n; i++) { const r = px[i * 4], gg = px[i * 4 + 1], b = px[i * 4 + 2]; g[i] = (r + gg + b) / 765; sat[i] = (Math.max(r, gg, b) - Math.min(r, gg, b)) / 255; }
+    const boxH = (src, rad) => { const out = new Float32Array(n); for (let y = 0; y < h; y++) { let acc = 0; const o = y * w; for (let i = -rad; i <= rad; i++) acc += src[o + Math.min(w - 1, Math.max(0, i))]; for (let xx = 0; xx < w; xx++) { out[o + xx] = acc / (2 * rad + 1); acc += src[o + Math.min(w - 1, xx + rad + 1)] - src[o + Math.max(0, xx - rad)]; } } return out; };
+    const boxV = (src, rad) => { const out = new Float32Array(n); for (let xx = 0; xx < w; xx++) { let acc = 0; for (let i = -rad; i <= rad; i++) acc += src[Math.min(h - 1, Math.max(0, i)) * w + xx]; for (let y = 0; y < h; y++) { out[y * w + xx] = acc / (2 * rad + 1); acc += src[Math.min(h - 1, y + rad + 1) * w + xx] - src[Math.max(0, y - rad) * w + xx]; } } return out; };
+    let bg = g; for (let k = 0; k < 3; k++) bg = boxV(boxH(bg, 7), 7);          // 三遍方框模糊 ≈ 高斯：纸的底色
+    const faint = new Float32Array(n);
+    for (let i = 0; i < n; i++) { const d = bg[i] - g[i]; faint[i] = d > 0.03 && d < 0.32 && sat[i] < 0.12 ? 1 : 0; }          // 淡灰、不带颜色（框线是红棕色）、不是黑字
+    const run = boxH(faint, 30), ridge = boxV(run, 2), line = new Float32Array(n);
+    for (let i = 0; i < n; i++) line[i] = Math.min(1, Math.max(0, (run[i] - ridge[i] - 0.18) / 0.25)) * faint[i];          // 横着很长的细线
+    const out = x.createImageData(w, h);
+    for (let y = 0; y < h; y++) for (let xx = 0; xx < w; xx++) {
+      const i = y * w + xx; if (line[i] <= 0) continue;
+      let nb = 0; for (let dy = 3; dy <= 7 && nb < 0.3; dy++) nb = Math.max(nb, y - dy >= 0 ? line[i - dy * w] : 0, y + dy < h ? line[i + dy * w] : 0);          // 五线谱：上下几个像素还有一条平行的线
+      if (nb < 0.3) continue;
+      const v = Math.round(line[i] * 255), j = i * 4; out.data[j] = out.data[j + 1] = out.data[j + 2] = v; out.data[j + 3] = 255;          // 只亮线本身，不加粗
+    }
+    x.putImageData(out, 0, 0);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.NoColorSpace; return t;
+  };
+  const glow = { a: 0, aTo: 0, sweep: -0.2, from: -0.2, to: -0.2, t0: 0, dur: 1, mats: [] };
+  const addGlow = () => {
+    for (const [side, M] of [['left', L], ['right', R]]) {
+      let mask = null; try { mask = staffMask(M.m.map.image); } catch (e) { return; }
+      const mat = new THREE.ShaderMaterial({
+        uniforms: { uMask: { value: mask }, uSweep: { value: -0.2 }, uA: { value: 0 } },
+        vertexShader: 'varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
+        fragmentShader: `uniform sampler2D uMask; uniform float uSweep; uniform float uA; varying vec2 vUv;
+          void main(){ float m = texture2D(uMask, vUv).r; float dd = (vUv.y - uSweep) / 0.06; float band = exp(-dd * dd);
+            float trail = (1.0 - smoothstep(uSweep - 0.02, uSweep + 0.02, vUv.y)) * 0.42;
+            gl_FragColor = vec4(vec3(1.0, 0.62, 0.22) * m * (band * 1.25 + trail * 0.7) * uA, 1.0); }`,
+        transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, polygonOffset: true, polygonOffsetFactor: -4,
+      });
+      const mesh = new THREE.Mesh(pageGeo(side), mat); mesh.renderOrder = 3; group.add(mesh); glow.mats.push(mat);
+    }
+  };
+  B.ready = Promise.all([L.load, R.load]).then(([a, b]) => { B.ok = a && b; group.visible = B.ok; if (B.ok) addGlow(); return B.ok; });
+  /** 书上的乐谱从下往上亮过去（dur 秒），走过的地方留着淡淡的光 */
+  B.glowSweep = (dur = 3) => { glow.aTo = 1; glow.from = -0.15; glow.to = 1.12; glow.t0 = performance.now(); glow.dur = dur * 1000; };
+  B.glowOff = () => { glow.aTo = 0; };
 
   // ── 世界坐标
   B.at = (side, px, py, up = 0) => group.localToWorld(local(side, px, py, up));
@@ -131,6 +175,9 @@ export function openBook(W, { left, right, pageH = 2.6, imgW = 1450, imgH = 2048
   B.fade = (h, a = 0.35) => { h.aTo = a; };          // 旧的答案退到淡一点
   const t0 = performance.now();
   W.tick((dt) => {
+    glow.a += (glow.aTo - glow.a) * Math.min(1, dt * 2.5);
+    const gk = Math.min(1, (performance.now() - glow.t0) / glow.dur), ge = gk < 0.5 ? 2 * gk * gk : 1 - (-2 * gk + 2) ** 2 / 2; glow.sweep = glow.from + (glow.to - glow.from) * ge;
+    for (const m of glow.mats) { m.uniforms.uA.value = glow.a; m.uniforms.uSweep.value = glow.sweep; }
     for (const h of marks) {
       if (h.delay > 0) { h.delay -= dt; continue; }
       h.p = Math.min(1, h.p + dt * h.speed);
