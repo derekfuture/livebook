@@ -9,6 +9,7 @@ let lang = 'bi';
 try { const s = localStorage.getItem(KEY); if (LANGS.includes(s)) lang = s; } catch (e) {}
 
 const exact = new Map();   // 中文字符串 → 日文
+const values = new Set();  // 全部日文译文：tja 幂等用（T() 的结果再进 tNode 时不许二次替换）
 let frags = null;          // [中文碎片, 日文]，长的优先；懒构建（所有字典注册完才用）
 const cache = new Map();   // tja 结果缓存，动态文本每帧都来查
 
@@ -17,7 +18,7 @@ function charN(s) { return (s.match(/[\u4e00-\u9fff\u3000-\u30ff\uff00-\uffef]/g
 /** 注册一本字典（后注册的覆盖先注册的；ui-ja 最后注册所以优先级最高） */
 export function registerDict(dict) {
   for (const [k, v] of Object.entries(dict || {})) {
-    if (typeof v === 'string' && v && v !== k) exact.set(k, v);
+    if (typeof v === 'string' && v && v !== k) { exact.set(k, v); values.add(v); }
   }
   frags = null; cache.clear();
 }
@@ -31,6 +32,7 @@ export function tja(s) {
   if (typeof s !== 'string' || !s) return s;
   const hit = exact.get(s);
   if (hit !== undefined) return hit;
+  if (values.has(s)) return s;          // 已经是译文（T() 的结果又进了 h()/tNode）：原样返回，防止二次替换
   if (cache.has(s)) return cache.get(s);
   if (!frags) buildFrags();
   let out = s;

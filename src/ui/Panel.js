@@ -72,7 +72,7 @@ export class Panel {
     this.unlocked = false;
     if (def.index) {          // 目录类的页（地球目录）：只有标题、一句介绍、一块控件区；没有“动手→对照课本原文”的步骤，也不盖章
       this.explore = true; this.statusEl = h('p', { class: 'status' }); this.controlsEl = h('div'); this.dataEl = h('div'); this.nowEl = h('div', { class: 'now' }, this.statusEl);
-      el.append(h('div', { class: 'p-head' }, h('div', { class: 'p-fig' }, T(def.fig)), h('h2', { class: 'p-title' }, T(def.title)), h('div', { class: 'p-acts' }, h('button', { class: 'p-close', onclick: () => onClose() }, T(closeText)))),
+      el.append(h('div', { class: 'p-head' }, h('div', { class: 'p-fig' }, T(def.fig)), h('h2', { class: 'p-title' }, def.title), h('div', { class: 'p-acts' }, h('button', { class: 'p-close', onclick: () => onClose() }, T(closeText)))),
         h('div', { class: 'p-body' }, h('div', { class: 'p-step' }, h('p', { class: 'q ask', html: def.ask }), this.nowEl, this.controlsEl, this.dataEl)));
       const noop = () => {};
       return { controls: this.controlsEl, data: this.dataEl, status: (msg) => { this.statusEl.innerHTML = msg ? tHTML(msg) : ''; }, need: noop, unlock: noop, relock: noop, prediction: () => null, now: this.nowEl, el: this.el, go: noop };
@@ -145,11 +145,11 @@ export class Panel {
 
     this.steps = [s1, s2, s3];
     el.append(...[
-      foldable ? h('div', { class: 'p-spine', onclick: () => this.fold(false) }, T(def.title)) : null,
+      foldable ? h('div', { class: 'p-spine', onclick: () => this.fold(false) }, def.title) : null,
       h('div', { class: 'p-head' },
         foldable ? h('span', { class: 'p-tuck', title: '收起', onclick: () => this.fold(true) }, '‹') : null,
         h('div', { class: 'p-fig' }, figText || `${T(def.fig)} · ${T(pageLabel)}`),          // 地球主探索：子情境用自己那一页的图号、页码
-        h('h2', { class: 'p-title' }, T(def.title)),
+        h('h2', { class: 'p-title' }, def.title),          // 原文直接进 h()：由 tNode 统一翻译（bi 出中+日两行；先 T() 会把日文再翻一遍）
         crumb ? h('p', { class: 'p-from', html: crumb }) : null,          // 地球主探索：从地球上的哪里进来、进来的是什么
         links?.length ? h('div', { class: 'p-links' }, links.map((l) => h('button', { class: 'p-link', 'data-when': l.when ?? false, onclick: l.onClick }, l.text))) : null,          // 接着看：同一个地方、同一个问题的下一张活页
         h('div', { class: 'p-acts' },

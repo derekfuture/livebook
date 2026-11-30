@@ -10,7 +10,7 @@ const batch = process.argv[2];
 if (!batch) { console.error('用法：node tools/i18n_build_manual.mjs <批次名>'); process.exit(1); }
 
 // 批次间复用：同书内共享的碎片在先译的批次里已翻过，直接借来（后注册不覆盖已有键）
-const REUSE = { 'book-wuli-9-b': ['book-wuli-9-a'], 'book-huaxue-9s-a-b': ['book-huaxue-9s-a-a'], 'book-huaxue-9s-b-a': ['book-huaxue-9s-a-a', 'book-huaxue-9s-a-b'] };
+const REUSE = { 'book-wuli-9-b': ['book-wuli-9-a'], 'book-huaxue-9s-a-b': ['book-huaxue-9s-a-a'], 'book-huaxue-9s-b-a': ['book-huaxue-9s-a-a', 'book-huaxue-9s-a-b'], 'book-huaxue-9s-b-b': ['book-huaxue-9s-a-a', 'book-huaxue-9s-a-b', 'book-huaxue-9s-b-a'], 'book-huaxue-9x-b': ['book-huaxue-9x-a', 'book-huaxue-9s-a-a', 'book-huaxue-9s-a-b', 'book-huaxue-9s-b-a', 'book-huaxue-9s-b-b'] };
 
 const keys = JSON.parse(fs.readFileSync(path.join(root, 'i18n', 'keys', `${batch}.json`), 'utf8'));
 const manualPath = path.join(root, 'i18n', 'manual', `${batch}.js`);
