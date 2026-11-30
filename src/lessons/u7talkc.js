@@ -61,8 +61,8 @@ const CSS = `
 .c-sub{position:absolute;left:0;right:0;bottom:0;z-index:4;pointer-events:none;padding:17vh 8vw 6.5vh;text-align:center;background:linear-gradient(to top,rgba(6,5,4,.96) 0%,rgba(6,5,4,.86) 30%,rgba(6,5,4,.45) 62%,rgba(6,5,4,0) 100%);transition:opacity .5s}
 .c-sub.blind .en,.c-sub.blind .zh{opacity:0}
 .c-sub.solid{background:linear-gradient(to top,rgba(6,5,4,.99) 0%,rgba(6,5,4,.97) 48%,rgba(6,5,4,.6) 75%,rgba(6,5,4,0) 100%)}
-.c-kw{transform:translate(-50%,-100%);font:italic 600 clamp(15px,1.25vw,22px)/1.2 Georgia,serif;color:rgba(255,226,180,.78);white-space:nowrap;text-shadow:0 1px 10px rgba(0,0,0,.95);transition:color .4s}
-.c-kw.on{color:#ffcf7a;font-size:clamp(18px,1.5vw,26px)}
+.c-kw{transform:translate(-50%,-100%);font:italic 600 clamp(19px,1.56vw,28px)/1.2 Georgia,serif;color:rgba(255,230,190,.9);white-space:nowrap;text-align:center;text-shadow:0 1px 8px rgba(0,0,0,.9);padding:4px 14px 6px;border-radius:16px;background:radial-gradient(ellipse at center,rgba(12,9,6,.72) 0%,rgba(12,9,6,.5) 60%,rgba(12,9,6,0) 100%);transition:color .4s}
+.c-kw.on{color:#ffcf7a;font-size:clamp(22px,1.85vw,33px)}
 .c-scrim{position:absolute;left:0;right:0;bottom:0;height:30vh;z-index:3;pointer-events:none;opacity:0;transition:opacity .6s;background:linear-gradient(to top,rgba(10,8,6,.96) 0%,rgba(10,8,6,.82) 40%,rgba(10,8,6,0) 100%)}
 .c-sub .en .rc{border-bottom:2px solid rgba(170,205,255,.6);padding-bottom:1px}
 .c-sub .who{font:600 clamp(12px,1vw,15px)/1.4 "PingFang SC",sans-serif;letter-spacing:.14em;color:rgba(255,220,170,.82);text-transform:uppercase;margin-bottom:6px}
@@ -375,7 +375,7 @@ export default {
         const sub = el('c-sub off nozh', '<div class="who"></div><div class="en"></div><div class="zh"></div>');
         let SUBL = 0;
         const fmt = (s, shown) => s.replace(/⟨([^⟩]+)⟩/g, (m, w) => (shown ? `<span class="rc">${w}</span>` : w)).replace(/\{([^}]+)\}/g, (m, w) => (shown ? `<span class="k">${w}</span>` : '<span class="gap"></span>'));          // 揭晓以后，that 引出的那半句下面一道细线（这一单元的定语从句）
-        const showLine = (id, { shown = false, first = false } = {}) => { const L = LINES[id]; sub.querySelector('.who').textContent = WHO[L.who]; sub.querySelector('.en').innerHTML = fmt(first && L.b ? L.b : L.en, shown); sub.querySelector('.zh').textContent = L.zh; sub.classList.toggle('off', SUBL === 2); sub.classList.toggle('nozh', SUBL !== 1); sub.dataset.id = id; };
+        const showLine = (id, { shown = false, first = false } = {}) => { const L = LINES[id]; sub.querySelector('.who').textContent = WHO[L.who]; sub.querySelector('.en').innerHTML = fmt(first && L.b ? L.b : L.en, shown); sub.querySelector('.zh').textContent = L.zh; sub.classList.toggle('off', SUBL === 3); sub.classList.toggle('nozh', SUBL !== 2); sub.dataset.id = id; };
         const hideSub = () => sub.classList.add('off');
         const solidSub = (on) => sub.classList.toggle('solid', on);          // 镜头在书上时字幕底下是实的，不压书上的印刷字
         let CUES = CUE0; fetch(assetUrl(`${AUD}cues.json`)).then((r) => (r.ok ? r.json() : null)).then((j) => { if (j) CUES = j; }).catch(() => {});
@@ -474,7 +474,7 @@ export default {
         const lineShot = (id, key, extra = {}) => ({ name: id, run: async (st) => {
           base(); const s = SL[key];
           if (!(await enterSlice(key, st, { fromBook: !extra.cont }))) return;
-          showLine(id, { first: extra.first }); mus.stop(0.3); mus.setMuffle(false); sub.classList.toggle('blind', BLIND && s.show < 1 && LINES[id].who === key);
+          showLine(id, { first: extra.first }); mus.stop(0.3); mus.setMuffle(false); sub.classList.toggle('blind', LINES[id].who === key && ((BLIND && s.show < 1) || SUBL === 0));          // 先听后看：这四个人说话时屏幕上只有名字（Han 的话是全班自己的台词，照常显示）
           say(id, { onKey: extra.first ? null : () => { if (!st()) freeze(s); }, onEnd: () => { if (!st() && extra.auto) S.next(); } });
         } });
         const hanShot = (id, key, extra = {}) => ({ name: id, run: async (st) => {          // Han Lin（就是我们）问下一个人：镜头在书上这一行
@@ -515,7 +515,7 @@ export default {
         const LUA = { key: 'lineup' };          // 镜头在这一排人前面时的 active
         const scrimC = el('c-scrim');
         // 转述时每个人头上一行 1c 表格里的关键词（提示，不是答案句）
-        const KW = { teng: 'folk · tells a story', clar: 'rock · dance to', jack: 'rap · strong rhythm', deb: 'not rap · pop · sing along to' };
+        const KW = { teng: 'folk<br>tells a story', clar: 'rock<br>dance to', jack: 'rap<br>strong rhythm', deb: 'not rap · pop<br>sing along to' };
         const kwTags = ['teng', 'clar', 'jack', 'deb'].map((k) => { const o = LU.people[k]; const t = W.tag(`<div class="c-kw">${KW[k]}</div>`, () => o.g.localToWorld(new V3(0, 1.62, 0))); t.hidden = true; return t; });
         // 1d：全班说出自己的 I like music that …；老师点学生说的那一种（或者用翻页笔一种一种往下推），那个人的世界打开、他（她）的音乐响起
         const ENDS = [['tells a story', 'teng', 'sway'], ['I can dance to', 'clar', 'dance1'], ['has a strong rhythm', 'jack', 'nod1'], ['I can sing along to', 'deb', 'sing'], ['has beautiful lyrics', 'deb', 'sing']];
@@ -585,7 +585,7 @@ export default {
         // ── 放映和老师控制（翻页笔 ← →，空格也是下一步；R 重听这一句）
         let ci = 0, si = 0, SID = 0;
         const chap = el('c-chap', CH.map((c, i) => `<button data-i="${i}">${c.name}</button>`).join(''));
-        const ctl = el('c-ctl', '<button class="pv" title="上一步（←）">◀</button><button class="rp" title="重听这一句（R）">重听</button><button class="nx" title="下一步（→ / 空格）">下一步 ▶</button><button class="sb" title="字幕：英文 / 英文+中文 / 不显示">字幕：英文</button>');
+        const ctl = el('c-ctl', '<button class="pv" title="上一步（←）">◀</button><button class="rp" title="重听这一句（R）">重听</button><button class="nx" title="下一步（→ / 空格）">下一步 ▶</button><button class="sb" title="字幕：先听后看（听的时候不给字，停住才出带空的句子）/ 英文 / 英文+中文 / 不显示">字幕：先听后看</button>');
         const go = (c, s, seq = false) => {
           if (c !== ci) CH[ci]?.leave?.();
           ci = c; si = s; SHOT = CH[ci].shots[si]; const my = ++SID;
@@ -597,7 +597,7 @@ export default {
         const replay = () => { const id = sub.dataset.id; if (id && LINES[id]) { const s = active; if (s) { setLook(s, 'listen'); s.frozen = false; R.orbitTo = 0; R.pushTo = 0; pose(s, 'talk'); } say(id, { onKey: s && LINES[id].en.includes('{') ? () => freeze(s) : null }); } };
         chap.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) go(+b.dataset.i, 0); });
         ctl.querySelector('.pv').onclick = S.prev; ctl.querySelector('.nx').onclick = S.next; ctl.querySelector('.rp').onclick = replay;
-        const bSub = ctl.querySelector('.sb'); bSub.onclick = () => { SUBL = (SUBL + 1) % 3; bSub.textContent = `字幕：${['英文', '英文+中文', '不显示'][SUBL]}`; if (sub.dataset.id) { sub.classList.toggle('off', SUBL === 2); sub.classList.toggle('nozh', SUBL !== 1); } };
+        const bSub = ctl.querySelector('.sb'); bSub.onclick = () => { SUBL = (SUBL + 1) % 4; bSub.textContent = `字幕：${['先听后看', '英文', '英文+中文', '不显示'][SUBL]}`; if (sub.dataset.id) { sub.classList.toggle('off', SUBL === 3); sub.classList.toggle('nozh', SUBL !== 2); } if (SUBL !== 0 && !(BLIND && active?.show < 1)) sub.classList.remove('blind'); };
         const onKey = (e) => {
           if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); S.next(); }
           else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); S.prev(); }
