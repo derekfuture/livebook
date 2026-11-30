@@ -1,7 +1,7 @@
 // 英语 九年级上册 Unit 7 Feel the Rhythm · Section B 1a–1e 阅读 Chopin: A Great Inspiration（课本第 66–67 页，PDF 第 74–75 页）。
 // 单元大问题 Why do we need music?，这一节的问题 What is the power of music?，对应单元目标 4（音乐的力量、伟大音乐家的影响）和目标 2（定语从句）。
 // 一卷肖邦的手稿在黑暗里展开（纸是他《英雄》波兰舞曲 Op. 53 的亲笔手稿）：卷轴的长度就是他的一生，1810 在开头，1849 在后面；
-// 纸上立起纸做的村子、维也纳、巴黎，19 世纪的黑纸剪影是人。读到哪一年，金光就沿着谱线走到哪。
+// 纸上立起纸做的村子、维也纳、巴黎，人是 19 世纪铜版画上色风格的纸人（今天的人用现代淡彩）。开场先是课本第 66 页，推近后化开成这卷乐谱。读到哪一年，金光就沿着谱线走到哪。
 //   读前：先听（夜曲 Op. 9 No. 2），卷轴展开，再问 1a；1b 快速读全文填人物档案，点空格出答案，课文里出处跟着亮。
 //   第 1–7 段：整段课文排成字幕，朗读到哪句，画面就是那句。三处先停住等学生（课本 1d 判断题考的地方）：
 //     only around 30 concerts（画面先不点灯）、1829 年他几岁（要拿 1810 去算：19 岁，不是孩子）、葬礼来了多少人（thousands）。
@@ -14,13 +14,14 @@
 import * as THREE from 'three';
 import { englishWorld } from './kit/englishWorld.js';
 import { buildScoreScroll, sOfYear, PW, LIFE_END, TOTAL } from './kit/scoreScroll.js';
-import { village, school, vienna, parisRow, notreDame, pantheon, madeleine, popup, silhouette, topHat } from './kit/paperTown.js';
+import { village, school, vienna, parisRow, notreDame, pantheon, madeleine, popup, figure } from './kit/paperTown.js';
 import { readingFilm, FILM_CSS, plainOf } from './kit/readingFilm.js';
 import { createSfx } from './kit/sfx.js';
+import { assetUrl } from './kit/assetUrl.js';
 
 const MUS = '/english/chopin/';
 const AUD = '/audio/yingyu-9s/u7/local/';
-const SIL = { gent1: { w: 185, h: 481, head: 0.4405 }, gent2: { w: 145, h: 481, head: 0.5345 }, gent3: { w: 143, h: 487, head: 0.4336 }, gent4: { w: 154, h: 487, head: 0.4968 }, pianist: { w: 632, h: 471 }, reader: { w: 510, h: 472 }, lesson: { w: 637, h: 459 }, lady: { w: 355, h: 499 }, fiddler: { w: 292, h: 491 }, piper: { w: 201, h: 494 }, dancers: { w: 581, h: 492 }, walkers: { w: 625, h: 470 }, concert: { w: 626, h: 477 }, students: { w: 682, h: 377 }, listeners: { w: 527, h: 439 }, tv: { w: 553, h: 462 } };
+const FIG = { gentA: { w: 152, h: 500 }, gentB: { w: 160, h: 500 }, gentC: { w: 152, h: 500 }, gentD: { w: 164, h: 500 }, gentA2: { w: 180, h: 514 }, gentB2: { w: 180, h: 514 }, gentC2: { w: 184, h: 514 }, gentD2: { w: 188, h: 514 }, schumann: { w: 540, h: 448 }, pianist: { w: 660, h: 440 }, lesson: { w: 700, h: 524 }, lady: { w: 380, h: 544 }, lady2: { w: 316, h: 448 }, fiddler: { w: 300, h: 444 }, piper: { w: 248, h: 460 }, dancers: { w: 516, h: 460 }, walkers: { w: 572, h: 452 }, student: { w: 340, h: 468 }, concert: { w: 684, h: 496 }, students: { w: 788, h: 432 }, listeners: { w: 712, h: 476 }, tv: { w: 792, h: 452 } };          // 人物图的像素宽高（public/english/chopin/fig）
 
 // 课文（我们自己排的字）：[ ] 里是关键词
 const TEXT = {
@@ -128,16 +129,16 @@ ${FILM_CSS}
 .cp-title{position:absolute;left:6vw;top:14vh;z-index:4;pointer-events:none;transition:opacity 1.2s}
 .cp-title b{display:block;font:600 clamp(36px,4vw,68px)/1.12 Georgia,serif;color:#fff;text-shadow:0 2px 26px rgba(0,0,0,.8)}
 .cp-title i{display:block;font:italic 400 clamp(16px,1.4vw,24px)/1.5 Georgia,serif;color:#ffd59a;margin-top:10px;text-shadow:0 1px 12px rgba(0,0,0,.8)}
-.cp-page{position:absolute;left:50%;top:53%;transform:translate(-50%,-50%) perspective(1800px) rotateX(4deg);z-index:4;width:min(1240px,88vw);display:grid;grid-template-columns:1.55fr 1fr;gap:30px;padding:30px 36px 28px;border-radius:4px;background:linear-gradient(180deg,rgba(242,232,206,.97),rgba(226,212,178,.97));box-shadow:0 40px 90px rgba(0,0,0,.65);color:#2c2216;pointer-events:auto;animation:cp-page 1s ease-out both}
+.cp-page{position:absolute;left:50%;top:52%;transform:translate(-50%,-50%) perspective(1800px) rotateX(4deg);z-index:4;width:min(1400px,94vw);display:grid;grid-template-columns:1.55fr 1fr;gap:30px;padding:30px 36px 28px;border-radius:4px;background:linear-gradient(180deg,rgba(242,232,206,.97),rgba(226,212,178,.97));box-shadow:0 40px 90px rgba(0,0,0,.65);color:#2c2216;pointer-events:auto;animation:cp-page 1s ease-out both}
 @keyframes cp-page{from{opacity:0;transform:translate(-50%,-46%) perspective(1800px) rotateX(10deg)}}
 .cp-page h1{margin:0 0 10px;font:600 clamp(22px,2vw,34px)/1.15 Georgia,serif;color:#5a2f1c}
-.cp-page .tx{columns:2;column-gap:26px;font:clamp(11.5px,.9vw,15px)/1.5 Georgia,serif;text-align:justify}
+.cp-page .tx{columns:2;column-gap:26px;font:clamp(13px,1.06vw,17px)/1.48 Georgia,serif;text-align:justify}
 .cp-page .tx p{margin:0 0 .6em;break-inside:avoid-column}
 .cp-page mark{background:none;color:inherit;transition:background .6s,box-shadow .6s}
 .cp-page mark.on{background:rgba(255,196,90,.55);box-shadow:0 0 0 2px rgba(255,196,90,.55)}
 .cp-prof{border-left:1px solid rgba(90,47,28,.3);padding-left:26px}
 .cp-prof h2{margin:2px 0 12px;font:600 clamp(18px,1.5vw,24px)/1.2 Georgia,serif;color:#5a2f1c}
-.cp-prof dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:9px 14px;font:clamp(13px,1.05vw,17px)/1.45 Georgia,serif}
+.cp-prof dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:9px 14px;font:clamp(14px,1.2vw,20px)/1.45 Georgia,serif}
 .cp-prof dt{color:#7a5a3c}
 .cp-prof dd{margin:0}
 .cp-prof dd p{margin:0 0 6px}
@@ -244,7 +245,7 @@ export default {
           const P = popup(obj); if (flip) obj.scale.x *= -1;
           sc.put(P.root, s, v, h, yaw); scene.add(P.root); P.s = s; P.vel = 0; P.inner = obj; ITEMS[k] = P; return P;
         };
-        const sil = (name, h) => silhouette(name, h, SIL);
+        const fig = (names, h, o) => figure(names, h, FIG, o);
         add('village', village(), sOfYear(1810) + 0.6, 0.42);
         add('school', school(), sOfYear(1826), 0.45);
         add('vienna', vienna(), sOfYear(1829) + 0.9, 0.4);
@@ -255,23 +256,17 @@ export default {
         add('paris3', parisRow(6, 3), sOfYear(1846.5), 0.48);
         add('madeleine', madeleine(), sOfYear(1849) + 0.25, 0.42);
         const PARIS = ['paris1', 'notre', 'paris2', 'pantheon', 'paris3'];
-        // 第 1 段：舒曼坐着看那份谱，后面一排绅士（头上是高礼帽，读到 Hats off 一起摘下来）
-        add('reader', sil('reader', 0.52), 1.0, -0.05);
-        const GENTS = ['gent1', 'gent2', 'gent3', 'gent4', 'gent2', 'gent1'];
-        const hats = GENTS.map((g, i) => {
-          const fig = sil(g, 0.6); const m = SIL[g], w = fig.userData.w;
-          const hat = topHat(0.1); hat.position.set((m.head - 0.5) * w + 0.004, 0.6 - 0.006, 0.004); hat.rotation.z = -0.06; fig.add(hat);
-          add(`gent${i}`, fig, 1.9 + i * 0.34, 0.34 - (i % 2) * 0.08);
-          return { hat, base: hat.position.clone(), k: 0, to: 0, d: i * 0.12 };
-        });
+        // 第 1 段：舒曼坐着看那份谱，后面一排绅士戴着高礼帽，读到 Hats off 一个接一个把帽子举起来
+        add('reader', fig('schumann', 0.5), 1.0, -0.05);
+        const hats = ['gentA', 'gentB', 'gentC', 'gentD'].map((g, i) => { const f = fig([g, `${g}2`], 0.62); add(`gent${i}`, f, 1.95 + i * 0.42, 0.32 - (i % 2) * 0.08); return { f, d: i * 0.16, tm: 0 }; });
         const GENT_KEYS = hats.map((_, i) => `gent${i}`);
         // 第 4 段：巴黎，弹琴的他、教学生的他
-        add('pianist', sil('pianist', 0.5), sOfYear(1838.6), -0.12);
-        add('lesson', sil('lesson', 0.5), sOfYear(1839.6) + 0.5, -0.12);
+        add('pianist', fig('pianist', 0.5), sOfYear(1838.6), -0.12);
+        add('lesson', fig('lesson', 0.56), sOfYear(1839.6) + 0.5, -0.12);
         // 第 5 段：村子边上的民间乐手和跳舞的人；高处台子上的人往下看
-        add('fiddler', sil('fiddler', 0.46), sOfYear(1810) + 2.3, -0.2);
-        add('piper', sil('piper', 0.46), sOfYear(1810) + 2.75, -0.24);
-        add('dancers', sil('dancers', 0.46), sOfYear(1810) + 3.45, -0.18);
+        add('fiddler', fig('fiddler', 0.46), sOfYear(1810) + 2.3, -0.2);
+        add('piper', fig('piper', 0.47), sOfYear(1810) + 2.75, -0.24);
+        add('dancers', fig('dancers', 0.47), sOfYear(1810) + 3.45, -0.18);
         const balTex = (() => { const c = document.createElement('canvas'); c.width = 512; c.height = 96; const g = c.getContext('2d'); g.fillStyle = '#eadcc0'; g.fillRect(0, 0, 512, 96); g.strokeStyle = 'rgba(52,36,24,.85)'; g.lineWidth = 2.4; g.beginPath(); g.moveTo(0, 10); g.lineTo(512, 10); g.moveTo(0, 86); g.lineTo(512, 86); g.stroke(); g.lineWidth = 1.6; for (let x = 12; x < 512; x += 22) { g.beginPath(); g.moveTo(x, 14); g.bezierCurveTo(x - 7, 34, x + 7, 52, x, 82); g.stroke(); g.beginPath(); g.ellipse(x, 48, 4, 9, 0, 0, 7); g.stroke(); } const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();          // 栏杆：高处那一层是沙龙的阳台
         const stage = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.24, 0.42), [0, 0, 0, 0, 0, 0].map((_, i) => new THREE.MeshStandardMaterial({ color: 0xffffff, map: i === 4 || i === 0 || i === 1 ? balTex : null, roughness: 0.95 })));
         stage.material.forEach((m) => { if (!m.map) m.color.set(0xe6d8bc); });
@@ -279,14 +274,14 @@ export default {
         stage.add(new THREE.LineSegments(new THREE.EdgesGeometry(stage.geometry), new THREE.LineBasicMaterial({ color: 0x2b1e14, transparent: true, opacity: 0.7 })));
         const stageG = new THREE.Group(); stageG.add(stage);
         add('stage', stageG, sOfYear(1810) + 5.0, 0.12);
-        add('lady', sil('lady', 0.5), sOfYear(1810) + 4.8, 0.12, { h: 0.24, flip: true });
-        add('snob', sil('gent3', 0.52), sOfYear(1810) + 5.2, 0.12, { h: 0.24, flip: true });
-        add('walkers', sil('walkers', 0.44), sOfYear(1810) + 1.6, -0.35);
+        add('lady', fig(['lady', 'lady2'], 0.52, { flip: [false, true], each: true }), sOfYear(1810) + 5.0, 0.12, { h: 0.24 });          // 台上的贵妇：先是仰着下巴看不起，后来转过身来听得入神
+        add('walkers', fig('walkers', 0.44), sOfYear(1810) + 1.6, -0.35);
+        add('student', fig('student', 0.46), sOfYear(1826) - 0.45, -0.22);          // 16 岁进音乐学校的他
         // 第 7 段：今天（卷轴接着展开的那一段）
-        add('concert', sil('concert', 0.5), 53.6, 0.0);
-        add('students', sil('students', 0.42), 57.2, 0.05);
-        add('tv', sil('tv', 0.5), 61.0, 0.0);
-        add('listeners', sil('listeners', 0.46), 64.8, 0.0);
+        add('concert', fig('concert', 0.52), 53.6, 0.0);
+        add('students', fig('students', 0.44), 57.2, 0.05);
+        add('tv', fig('tv', 0.5), 61.0, 0.0);
+        add('listeners', fig('listeners', 0.5), 64.8, 0.0);
         // 剪影后面立一张纸当底（剪影要衬在亮的纸上才看得清；立体书里也都有这一层）
         const bdTex = (() => { const c = document.createElement('canvas'); c.width = 1024; c.height = 256; const g = c.getContext('2d'); g.fillStyle = '#ecdfc2'; g.fillRect(0, 0, 1024, 256); for (let i = 0; i < 2200; i++) { g.fillStyle = `rgba(${i % 2 ? '120,90,50' : '255,250,235'},${0.03 + ((i * 0.37) % 1) * 0.05})`; g.fillRect((i * 467) % 1024, (i * 211) % 256, 2, 2); } g.strokeStyle = 'rgba(92,64,40,.16)'; g.lineWidth = 1.2; for (const y0 of [40, 140]) for (let l = 0; l < 5; l++) { g.beginPath(); g.moveTo(0, y0 + l * 9); g.lineTo(1024, y0 + l * 9); g.stroke(); } const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = THREE.RepeatWrapping; return t; })();
         const backdrop = (k, s0, s1, v, h) => {
@@ -306,7 +301,7 @@ export default {
             P.k += P.vel * dt; if (P.to === 0 && P.k < 0.002 && Math.abs(P.vel) < 0.01) { P.k = 0; P.vel = 0; }
             P.apply();
           }
-          for (const h of hats) { h.k += ((h.to > 0 ? 1 : 0) - h.k) * Math.min(1, dt * 4); const e = clamp01(h.k); h.hat.position.set(h.base.x + 0.035 * e, h.base.y + 0.045 * Math.sin(e * Math.PI * 0.5), h.base.z + 0.03 * e); h.hat.rotation.z = -0.06 + 0.42 * e; h.hat.rotation.x = 0.25 * e; }
+          for (const P of Object.values(ITEMS)) if (P.inner && P.inner.scale.y < 1) P.inner.scale.y += (1 - P.inner.scale.y) * Math.min(1, dt * 12);
         });
         let shownKeys = new Set();
         const show = (...keys) => {          // 只留这些立着，别的倒下去；新立起来的一个接一个
@@ -319,7 +314,7 @@ export default {
           shownKeys = want;
         };
         const popNow = (k) => { if (ITEMS[k]) { ITEMS[k].to = 1; shownKeys.add(k); sfx.blip(0.6); } };
-        const hatsOff = (on) => hats.forEach((h) => { h.to = 0; if (on) setTimeout(() => { h.to = 1; }, h.d * 1000); });
+        const hatsOff = (on) => hats.forEach((h) => { clearTimeout(h.tm); if (!on) { h.f.userData.pose(0); return; } h.tm = setTimeout(() => { h.f.userData.pose(1); sfx.blip(0.3); }, h.d * 1000); });
 
         // ── 年份：写在纸的近边上；大字（数到 30、200+、thousands）
         const yearTag = (y, small = '') => { const t = W.tag(`<div class="cp-year">${y}${small ? `<small>${small}</small>` : ''}</div>`, sc.at(sOfYear(y), -PW / 2 - 0.02, 0)); t.hidden = true; return t; };
@@ -481,10 +476,10 @@ export default {
         const clean = () => {
           film.clearAsk(); closePage(); closeMain(); fadeOut(tfEl, 300); tfEl = null; fadeOut(framesEl); framesEl = null; fadeOut(framesDim); framesDim = null;
           for (const off of ticks) off(); ticks.clear();
-          title.style.opacity = 0; big.hidden = true; ageTag.hidden = true; years();
+          title.style.opacity = 0; big.hidden = true; ageTag.hidden = true; years(); bookPage.on = false;
           lightFlames(false); sheets.on = false; for (const T of threads) { T.to = 0; T.k = 0; } poland.g.visible = false; poland.to = 0; crowd.on = false;
           hatsOff(false); sc.lit(0, 0, 0); film.view.liftK = 0.42; film.view.xs = 0;
-          ITEMS.lady.inner.rotation.y = 0;
+          ITEMS.lady.inner.userData.pose(0);
         };
         const life = () => { rollTo(ROLL_LIFE, 4, Math.abs(RL.s - ROLL_LIFE) > 3); INK.to = 1e9; };          // 跳章节过来时卷轴直接是展开的样子
         const music = (name, at = 0, vol = 0.85, fade = 1.6) => (name ? film.music(`${MUS}${name}.m4a`, { at, vol, fade }) : film.musicStop(fade));
@@ -500,13 +495,42 @@ export default {
           });
         };
 
+        // ── 课本这一页（老师导入的自己那本课本，第 66 页）：开场先是这一页，书页底下那条淡淡的手稿花边推近、化开，变成这卷乐谱
+        const bookPage = (() => {
+          const m = new THREE.MeshBasicMaterial({ color: 0xc8bfae, transparent: true, opacity: 0, depthWrite: false, depthTest: false, fog: false });          // 压暗一点：白纸不能亮过辉光的门槛
+          const mesh = new THREE.Mesh(new THREE.PlaneGeometry(1450 / 2048, 1), m); mesh.renderOrder = 10; mesh.visible = false; scene.add(mesh);
+          const B = { mesh, ok: false, k: 0, t0: 0, on: false };
+          B.ready = new Promise((done) => {
+            setTimeout(() => done(B.ok), 2500);
+            new THREE.TextureLoader().load(assetUrl('/books/yingyu-9s/hi/074.jpg'), (t) => { t.colorSpace = THREE.SRGBColorSpace; m.map = t; m.needsUpdate = true; B.ok = true; done(true); }, undefined, () => done(false));          // 没有导入课本时就跳过这一页
+          });
+          W.tick(() => {
+            if (!B.on || !B.ok) { mesh.visible = false; return; }
+            const t = (now() - B.t0) / 1000, push = clamp01((t - 1.8) / 1.6), e = push * push * (3 - 2 * push);
+            const fwd = new V3(0, 0, -1).applyQuaternion(camera.quaternion), up = new V3(0, 1, 0).applyQuaternion(camera.quaternion);
+            const d = 1.25 - 0.85 * e, hgt = 2 * d * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * 0.92;
+            mesh.visible = true; mesh.quaternion.copy(camera.quaternion);
+            mesh.position.copy(camera.position).addScaledVector(fwd, d).addScaledVector(up, hgt * 0.36 * e);          // 推向书页下面那条手稿花边
+            mesh.scale.setScalar(hgt);
+            m.opacity = clamp01(t / 0.6) * (1 - clamp01((t - 2.6) / 0.9));
+            if (t > 3.6) B.on = false;
+          });
+          return B;
+        })();
+
         // ── 画面
-        // 读前：一卷纸在黑暗里，夜曲响起，纸放开；然后问 1a；1b 人物档案
+        // 读前：先是课本第 66 页，推近书页下面的手稿花边，化开成一卷纸，夜曲响起，纸放开；然后问 1a；1b 人物档案
         const preOpen = (st) => {
-          clean(); show(); sc.playOff(); RL.s = 0.4; sc.setRoll(0.4); rollTo(ROLL_LIFE, 2.4); INK.to = 1e9; film.view.liftK = 0;
-          cut(0.2, { el: 20, az: -26, dist: 5.4, h: 0.2 }, 2.3); music('nocturne', 0, 0.9);
-          setTimeout(() => { if (!st()) title.style.opacity = 1; }, 2600);
-          setTimeout(() => { if (!st()) R.drift = 0.15; }, 17000);
+          clean(); show(); sc.playOff(); RL.s = 0.4; sc.setRoll(0.4); INK.to = 1e9; film.view.liftK = 0;
+          cut(0.2, { el: 20, az: -26, dist: 5.4, h: 0.2 }, 0);
+          bookPage.ready.then((fromPage) => {
+            if (st()) return;
+            bookPage.on = fromPage; bookPage.t0 = now(); music('nocturne', 0, 0.9);
+            const lead = fromPage ? 3000 : 0;
+            setTimeout(() => { if (!st()) { rollTo(ROLL_LIFE, 2.4); R.drift = 2.3; } }, lead);
+            setTimeout(() => { if (!st()) title.style.opacity = 1; }, lead + 2600);
+            setTimeout(() => { if (!st()) R.drift = 0.15; }, lead + 17000);
+          });
         };
         const pre1a = (st, seq) => { if (!seq) { clean(); show(); life(); cut(24, { el: 30, az: -20, dist: 9.5 }, 0.15); music('nocturne', 20, 0.9); } film.view.liftK = 0; title.style.opacity = 0; film.ask('Have you ever heard the music of Chopin?<br>What do you know about him?', '你听过肖邦的音乐吗？你对他了解多少？', '22%'); };
         const pre1b = () => { clean(); show(); life(); music(null, 0, 0, 3); film.view.liftK = 0; go(22, { el: 40, az: -10, dist: 14 }, 2.4, 0.05); openPage(); };
@@ -527,7 +551,7 @@ export default {
         const counter = (st, to, label, done, dur) => { ageTag.hidden = false; const t0 = now(); during(() => { if (st()) return false; const a = Math.min(to, Math.floor(clamp01((now() - t0 - 400) / (dur * 1000)) * to)); ageTag.el.querySelector('b').textContent = a; ageTag.el.querySelector('i').textContent = a >= to ? done : label; if (a >= to) { sfx.chime(); return false; } return true; }); };
         const P3a = () => { clean(); life(); music(null); show('village'); years(1810); sc.playTo(sOfYear(1810), 1.2); go(sOfYear(1810) + 0.5, { el: 22, az: -10, dist: 3.8, h: 0.25 }, 2.8, 0.04); };
         const P3b = (st) => {
-          clean(); life(); show('village', 'school'); years(1810, 1826); sc.playTo(sOfYear(1810), 0); setTimeout(() => { if (!st()) sc.playTo(sOfYear(1826), 3.4); }, 200);
+          clean(); life(); show('village', 'school', 'student'); years(1810, 1826); sc.playTo(sOfYear(1810), 0); setTimeout(() => { if (!st()) sc.playTo(sOfYear(1826), 3.4); }, 200);
           counter(st, 16, 'age', 'music school', 3.4);
           go(sOfYear(1826) + 1.2, { el: 18, az: -12, dist: 5.2, h: 0.3 }, 3.4, 0.02);
           atFrac(st, 0.62, () => { tTeach.to = 1; tChopin.to = 1; }, 4);
@@ -549,10 +573,10 @@ export default {
         const P4c = () => { clean(); rollTo(ROLL_TODAY1, 3.4); INK.to = 1e9; show(PARIS, 'pianist', 'lesson', 'bd7', 'concert'); music('nocturne', 34, 0.6); sc.playTo(53.6, 5); tAdvice.to = 1; go(47.5, { el: 26, az: -10, dist: 15, h: 0.4, light: 9 }, 3.6, 0.2); };
 
         // 第 5 段：民间音乐（村边的乐手），台子上的人往下看 → 成了他音乐的特点（金线从村子流到巴黎）→ 有价值的艺术（台上的人转过身来）
-        const FOLK = ['village', 'bd5', 'fiddler', 'piper', 'dancers', 'stage', 'lady', 'snob'];
+        const FOLK = ['village', 'bd5', 'fiddler', 'piper', 'dancers', 'stage', 'lady'];
         const P5a = () => { clean(); life(); music(null); show(FOLK); go(sOfYear(1810) + 3.6, { el: 16, az: -10, dist: 4.4, h: 0.3 }, 2.8, 0.03); sc.playTo(sOfYear(1810) + 2.8, 1.2); };
         const P5b = () => { clean(); life(); music('polonaise', 0, 0.75); show(FOLK, PARIS, 'pianist'); tFolk.to = 1; go(sOfYear(1823), { el: 40, az: -8, dist: 22, light: 12 }, 3.6, 0.6); sc.playTo(sOfYear(1838.6), 6); };
-        const P5c = (st) => { clean(); life(); music('polonaise', 10, 0.75); show(FOLK); go(sOfYear(1810) + 3.8, { el: 18, az: -10, dist: 4.2, h: 0.3 }, 2.6, 0.02); sc.lit(sOfYear(1810) + 2, sOfYear(1810) + 4.2, 1); atFrac(st, 0.55, () => { ITEMS.lady.inner.rotation.y = Math.PI; sfx.chime(); }, 1.6); };
+        const P5c = (st) => { clean(); life(); music('polonaise', 10, 0.75); show(FOLK); go(sOfYear(1810) + 3.8, { el: 18, az: -10, dist: 4.2, h: 0.3 }, 2.6, 0.02); sc.lit(sOfYear(1810) + 2, sOfYear(1810) + 4.2, 1); atFrac(st, 0.55, () => { ITEMS.lady.inner.userData.pose(1); sfx.chime(); }, 1.6); };
 
         // 第 6 段：POLAND 被撕成三块 → 我们是我们自己的人民（金线连着三块）→ 撑过艰难的年月 → 今天，肖邦的国度（三块合上）
         const P6base = (apart = 1) => { clean(); life(); show('village', 'walkers'); poland.g.visible = true; poland.to = apart; };
@@ -615,7 +639,7 @@ export default {
 
         const film = readingFilm(W, { TEXT, REFS, ANAT, audio: AUD, sfx, chapters: CH, retellBack: '回到卷轴' });
         film.setRetellChapter('retell');
-        film.el('rf-credit', '纸：肖邦《英雄》波兰舞曲 Op. 53 亲笔手稿（公有领域）· 录音：Frank Levy、Luke Faulkner 等（公有领域 / CC0）· 剪影：AI 生成');
+        film.el('rf-credit', '纸：肖邦《英雄》波兰舞曲 Op. 53 亲笔手稿（公有领域）· 录音：Frank Levy、Luke Faulkner 等（公有领域 / CC0）· 人物：AI 生成');
 
         S.film = film; S.sc = sc; S.ITEMS = ITEMS; S.go = go; S.viewOf = viewOf; S.sOfYear = sOfYear; S.R = R; S.poland = poland; S.crowd = crowd; S.RL = RL;
         S.jumpTo = (c, s = 0) => film.enter(c, s);

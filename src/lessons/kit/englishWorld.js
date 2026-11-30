@@ -148,12 +148,30 @@ export function englishWorld(ui, opts = {}) {
     }
   };
 
+  // 自动轻量档：教室里常见核显电脑接投影，跑不动就一级一级降（好电脑上什么都不变）。
+  //   开头几十秒里，每 2 秒量一次帧率（刚打开时加载贴图、编译着色器的卡顿不算）；低于 40 帧降一级：
+  //   1 级：关多重采样、分辨率降到 1 倍；2 级：再关辉光和阴影、分辨率 0.85。只降不升，不来回跳。地址里 ?q=low 直接用 2 级。
+  const Q = { level: 0, n: 0, t0: 0 };
+  const setQuality = (lv) => {
+    if (lv <= Q.level) return; Q.level = Math.min(2, lv);
+    if (Q.level >= 1) { for (const rt of [composer.renderTarget1, composer.renderTarget2]) { rt.samples = 0; rt.dispose(); } renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1)); }
+    if (Q.level >= 2) { bloomPass.enabled = false; renderer.shadowMap.enabled = false; scene.traverse((o) => { const m = o.material; if (m) for (const x of Array.isArray(m) ? m : [m]) x.needsUpdate = true; }); renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 0.85)); }
+    resize(); root.dataset.q = Q.level;
+    for (const f of S.onQuality) { try { f(Q.level); } catch (err) { console.error(err); } }
+  };
+  const watchFps = (t) => {
+    if (Q.level >= 2 || t < 2.5 || t > 40) return;
+    if (!Q.t0) { Q.t0 = t; Q.n = 0; return; }
+    Q.n++;
+    if (t - Q.t0 >= 2) { const fps = Q.n / (t - Q.t0); Q.t0 = t; Q.n = 0; if (fps < 40) setQuality(Q.level + 1); }
+  };
   let raf = 0, dead = false, frames = 0;
   const clock = new THREE.Clock();
   const loop = () => {
     if (dead) return;
     raf = requestAnimationFrame(loop);
     const dt = Math.min(clock.getDelta(), 1 / 20), t = clock.elapsedTime;
+    watchFps(t);
     for (const f of S.updaters) { try { f(dt, t); } catch (err) { console.error(err); } }
     lens.uniforms.uTime.value = t;
     composer.render(dt);
@@ -166,7 +184,9 @@ export function englishWorld(ui, opts = {}) {
 
   const S = {
     THREE, scene, camera, renderer, composer, bloomPass, lens, root, canvas, pointer, pointerPx,
-    updaters: new Set(), onResize: new Set(),
+    updaters: new Set(), onResize: new Set(), onQuality: new Set(),
+    /** 现在是第几级轻量档（0 原样，1 关多重采样，2 再关辉光和阴影） */
+    get quality() { return Q.level; },
     /** 每帧调用 f(dt, t) */
     tick(f) { S.updaters.add(f); return () => S.updaters.delete(f); },
     /** 跟着 3D 位置走的标签：at 是 Vector3 或返回 Vector3 的函数；返回 { el, at, hidden, dx, dy, screen } */
@@ -223,6 +243,7 @@ export function englishWorld(ui, opts = {}) {
   crumbBtn.onclick = () => { if (unit && !globalThis.__LB_EXPORT) S.go(unit); };
   addEventListener('resize', resize);
   resize();
+  if (/[?&]q=low\b/.test(location.search)) setTimeout(() => setQuality(2), 0);
   raf = requestAnimationFrame(loop);
   return S;
 }

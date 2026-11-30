@@ -2,7 +2,7 @@
 // 像立体书：纸做的房子，墨线勾的门窗，淡淡一层水彩；每个都能从平躺在纸面上“立起来”。
 // 波兰的村子（木头小教堂、草顶的农舍、柳树）、音乐学校、维也纳（圣斯德望大教堂的尖塔、宫殿、绿铜圆顶）、
 // 1830–40 年代的巴黎（复斜屋顶的楼、圣母院、先贤祠；那时还没有埃菲尔铁塔）、玛德莲教堂（1849 年他的葬礼在这里）。
-// 剪影人物（19 世纪的剪纸剪影）也在这里立起来。
+// 人物是 19 世纪铜版画上色风格的纸人（AI 生成后抠图），也在这里立起来。
 import * as THREE from 'three';
 import { assetUrl } from './assetUrl.js';
 
@@ -215,22 +215,24 @@ export function madeleine() {
   return g;
 }
 
-// ── 剪影（黑纸剪的人，立在纸上）
-const silCache = new Map();
-export function silhouette(name, h, meta) {
-  const m = meta?.[name] || { w: 1, h: 1 };
-  if (!silCache.has(name)) { const t = new THREE.TextureLoader().load(assetUrl(`/english/chopin/sil/${name}.png`)); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; silCache.set(name, new THREE.MeshStandardMaterial({ map: t, color: 0xffffff, roughness: 0.8, alphaTest: 0.5, side: THREE.DoubleSide })); }
-  const w = (h * m.w) / m.h;
-  const p = new THREE.Mesh(new THREE.PlaneGeometry(w, h), silCache.get(name)); p.position.y = h / 2; p.castShadow = true;
-  p.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: silCache.get(name).map, alphaTest: 0.5 });
-  const g = new THREE.Group(); g.add(p); g.userData = { w, h, meta: m }; return g;
-}
-/** 一顶 19 世纪的高礼帽（剪影里的绅士脱帽致敬时用） */
-export function topHat(s = 0.1) {
-  const g = new THREE.Group(), m = new THREE.MeshStandardMaterial({ color: 0x14100d, roughness: 0.6 });
-  const crown = new THREE.Mesh(new THREE.CylinderGeometry(s * 0.36, s * 0.32, s * 0.78, 20), m); crown.position.y = s * 0.42;
-  const brim = new THREE.Mesh(new THREE.CylinderGeometry(s * 0.56, s * 0.56, s * 0.04, 24), m); brim.position.y = s * 0.03; brim.scale.z = 0.8;
-  g.add(crown, brim); return g;
+// ── 人物：19 世纪铜版画上色风格的纸人（今天的人是现代淡彩），立在纸上；一个人可以有几张图（姿势），换姿势就是换一张
+const figTex = new Map();
+const loadFig = (name) => { if (!figTex.has(name)) { const t = new THREE.TextureLoader().load(assetUrl(`/english/chopin/fig/${name}.webp`)); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; figTex.set(name, t); } return figTex.get(name); };
+/** names：一张或几张图的名字（第一张是平时的样子）；h：第一张在场景里的高度；meta：每张图的像素宽高；flip：哪几张左右翻过来 */
+export function figure(names, h, meta, { flip = [], each = false } = {}) {
+  names = [].concat(names);
+  const g = new THREE.Group(), k0 = h / (meta[names[0]]?.h || 1);          // 同一个人的几张图默认用同一个比例（举起帽子那张本来就高一点）；each：每张都按 h 那么高（两张画得大小不一时）
+  const planes = names.map((n, i) => {
+    const m = meta[n] || { w: 1, h: 1 }, k = each ? h / m.h : k0, ww = m.w * k, hh = m.h * k, tex = loadFig(n);
+    const mat = new THREE.MeshStandardMaterial({ map: tex, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: 0.32, roughness: 0.85, metalness: 0, alphaTest: 0.5, side: THREE.DoubleSide });          // 自己带一点亮：灯从上面打下来，竖着的纸人也看得清
+    const p = new THREE.Mesh(new THREE.PlaneGeometry(ww, hh), mat);
+    p.position.y = hh / 2; if (flip[i]) p.scale.x = -1;
+    p.castShadow = true; p.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: tex, alphaTest: 0.5 });
+    p.visible = i === 0; g.add(p); return p;
+  });
+  let cur = 0;
+  g.userData = { w: (meta[names[0]]?.w || 1) * k0, h, pose(i) { if (i === cur || !planes[i]) return; planes[cur].visible = false; planes[i].visible = true; cur = i; g.scale.y = 0.93; } };          // 换一张图时轻轻一压，像纸片翻过来
+  return g;
 }
 
 /** 立起来：把一组东西放在纸面一点上（框架 f：t 沿卷轴、n 朝上、z 朝镜头那边），k 从 0（平躺）到 1（站直） */

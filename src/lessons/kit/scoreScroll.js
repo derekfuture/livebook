@@ -165,6 +165,7 @@ export function buildScoreScroll(W, { onReady } = {}) {
   const aimKey = (tgt, r = 3.2) => { key.target.position.copy(tgt); key.position.copy(tgt).add(new THREE.Vector3(-5.5, 9, 6.5)); spot.target.position.copy(tgt); spot.position.copy(tgt).add(new THREE.Vector3(-3.2, 8.5, 4.2)); spot.angle = Math.atan(r / 10); };
   aimKey(curve.at(S0));
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  W.onQuality?.add((lv) => { if (lv >= 1 && spot.shadow.mapSize.x > 1024) { spot.shadow.mapSize.set(1024, 1024); spot.shadow.map?.dispose(); spot.shadow.map = null; } });          // 轻量档：阴影贴图减半
 
   // 金光的那一点（加一点辉光，像一支蜡烛沿着谱线走）
   const sparkTex = (() => { const c = document.createElement('canvas'); c.width = c.height = 128; const x = c.getContext('2d'), r = x.createRadialGradient(64, 64, 0, 64, 64, 64); r.addColorStop(0, 'rgba(255,250,235,1)'); r.addColorStop(0.15, 'rgba(255,214,150,.8)'); r.addColorStop(0.45, 'rgba(255,170,80,.18)'); r.addColorStop(1, 'rgba(255,170,80,0)'); x.fillStyle = r; x.fillRect(0, 0, 128, 128); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })();
