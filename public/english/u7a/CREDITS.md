@@ -12,9 +12,10 @@ Unit 7 Section A 1a–1d 听说活页（u7talk）用到的音乐，都是节选�
 - **pingtan.m4a**：苏州弹词《珍珠塔·后哭塔》，魏钰卿演唱；1929 年开明唱片。来源：Internet Archive “pihuangke_gmail_1929”，https://archive.org/details/pihuangke_gmail_1929 。公有领域：1929 年在中国出版的录音，保护期早已届满（上传者另标了 CC0）。节选 0:54–1:19。1a：Suzhou pingtan。
 - 1a 的 Northern Shaanxi folk music 没有找到来源可靠的公版录音，仍是页面里用 Web Audio 合成的一段旋律（kit/u7music.js 的 xintianyou），页面左下角注明是占位。
 
-## 图
+## 图（pop/）
 
-- 剪影（tengfei / clarice / jack / debbie / perf1a / story）、话筒和手（mic_fwd / mic_out）、窗外（window.jpg）、窗花（papercut.png）：AI 生成（codex），再按阈值抠图。
+- 立体书的画：走廊后墙（back）、左墙的窗（left）、右墙的三间教室（right）、门（door）、四个同学各四个姿势（clarice / jack / debbie / tengfei）、1a 的三组演员（perf）、拿话筒的手（hands）：AI 生成（codex，按作者定下的立体书概念图的画风），绿幕抠图，留白色纸边，存成 WebP。
+- 书页：老师自己导入的课本第 62、63 页（/books/yingyu-9s/hi/070.jpg、071.jpg，不随网站分发）；1b、1c、1d 那一块是我们自己排的字。
 
 ## 声音
 
