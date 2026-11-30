@@ -57,6 +57,39 @@ export function buildStage(W, { left, right }) {
     const sz = 0.25 + rnd() * 0.45; m.scale.set(sz, sz, 1); m.position.set(-2.6 + rnd() * 3.6, 0.45 + rnd() * 1.4, -2.6 - rnd() * 1.6); m.renderOrder = -1; m.userData.a = m.material.opacity; scene.add(m); discs.push(m);
   }
 
+  // ── 每种音乐一种光：揭晓时背景换成那种音乐的色温和光斑的动法
+  //   folk 暖金、慢慢飘；rock 琥珀红的逆光、跟着拍子一闪一闪；rap 冷青色、光斑横着扫；pop 暖粉、往上浮；dark 一下子黑掉（说唱戛然而止）
+  const MOODS = {
+    '': { plate: [0.31, 0.29, 0.28], wash: [0, 0, 0], disc: [1.0, 0.85, 0.62], a: 1 },
+    folk: { plate: [0.42, 0.33, 0.18], wash: [0.16, 0.11, 0.03], disc: [1.0, 0.82, 0.45], a: 1.2 },
+    rock: { plate: [0.5, 0.2, 0.1], wash: [0.2, 0.05, 0.0], disc: [1.0, 0.45, 0.22], a: 1.7 },
+    rap: { plate: [0.1, 0.24, 0.32], wash: [0.0, 0.13, 0.2], disc: [0.45, 0.9, 1.0], a: 1.6 },
+    pop: { plate: [0.42, 0.22, 0.32], wash: [0.2, 0.06, 0.13], disc: [1.0, 0.55, 0.8], a: 1.5 },
+    dark: { plate: [0.02, 0.02, 0.02], wash: [0, 0, 0], disc: [0.3, 0.3, 0.3], a: 0.05 },
+  };
+  const washMat = keep(new THREE.MeshBasicMaterial({ color: 0x000000, fog: false, depthWrite: false, transparent: true, blending: THREE.AdditiveBlending }));
+  const wash = new THREE.Mesh(keep(new THREE.PlaneGeometry(12, 6.75)), washMat); wash.position.set(-0.6, 1.25, -5.1); wash.renderOrder = -2; scene.add(wash);
+  const M = { name: '', plate: new THREE.Color(0.31, 0.29, 0.28), wash: new THREE.Color(0, 0, 0), disc: new THREE.Color(1, 0.85, 0.62), a: 1, k: 2, timer: 0 };
+  const mood = (name = '', k = 2) => { clearTimeout(M.timer); M.name = MOODS[name] ? name : ''; M.k = k; };
+  const blackout = (sec = 0.55) => { mood('dark', 14); M.timer = setTimeout(() => mood('', 2.5), sec * 1000); };
+  discs.forEach((d) => { d.userData.p0 = d.position.clone(); d.userData.ph = rnd() * 6.28; });
+  const _c = new THREE.Color();
+  W.tick((dt, t) => {
+    const m = MOODS[M.name], a = Math.min(1, dt * M.k);
+    M.plate.lerp(_c.setRGB(...m.plate), a); M.wash.lerp(_c.setRGB(...m.wash), a); M.disc.lerp(_c.setRGB(...m.disc), a); M.a += (m.a - M.a) * a;
+    const lit = 0.35 + 0.65 * Math.min(1, L.hemi), tk = T.k;
+    backMat.color.copy(M.plate).multiplyScalar(lit); washMat.color.copy(M.wash).multiplyScalar(lit);
+    for (const d of discs) {
+      const u = d.userData, p0 = u.p0; let x = p0.x, y = p0.y, op = u.a * M.a * lit;
+      if (M.name === 'rap') x = p0.x + Math.sin(t * 1.6 + u.ph) * 0.9;          // 冷光横着扫
+      else if (M.name === 'pop') y = 0.3 + ((p0.y - 0.3 + t * 0.12 * tk + u.ph * 0.2) % 1.6);          // 往上浮
+      else if (M.name === 'rock') op *= 0.6 + 0.6 * Math.max(0, Math.sin(t * 13.5 + u.ph));          // 跟着拍子闪（约 129 拍/分）
+      else if (M.name === 'folk') { x = p0.x + Math.sin(t * 0.25 + u.ph) * 0.15; y = p0.y + Math.cos(t * 0.2 + u.ph) * 0.08; }
+      d.position.x += (x - d.position.x) * Math.min(1, dt * 3 * Math.max(0.05, tk)); d.position.y += (y - d.position.y) * Math.min(1, dt * 3 * Math.max(0.05, tk));
+      d.material.color.copy(M.disc); d.material.opacity = Math.min(1, op);
+    }
+  });
+
   // ── 光：一盏半球光（环境）+ 一盏聚光（主光 / 追光），影子 1024
   const hemi = new THREE.HemisphereLight(0xffe2c2, 0x3a2414, 1.0); scene.add(hemi);
   const spot = new THREE.SpotLight(0xffd6a8, 3.0, 0, 0.6, 0.55, 0);
@@ -79,7 +112,7 @@ export function buildStage(W, { left, right }) {
     hemi.intensity = L.hemi; spot.intensity = L.sp; spot.angle = L.ang; spot.penumbra = L.pen;
     spot.color.copy(cCold).lerp(cWarm, Math.min(1, L.warm)); if (L.warm > 1) spot.color.offsetHSL(-0.01 * (L.warm - 1), 0.1 * (L.warm - 1), 0);
     spot.position.copy(L.pos); spot.target.position.copy(L.tgt);
-    backMat.color.setRGB(0.31, 0.29, 0.28).multiplyScalar(0.35 + 0.65 * Math.min(1, L.hemi));          // 背景板压暗、压一点饱和：只当景深，不抢人 for (const d of discs) d.material.opacity = d.userData.a * (0.3 + 0.7 * Math.min(1, L.hemi));
+    // 背景板和光斑的颜色、亮度交给下面的“每种音乐一种光”
   });
 
   // ── 斜着照进来的两道暖光、空气里的浮尘（时间停时浮尘也停）
@@ -222,5 +255,5 @@ export function buildStage(W, { left, right }) {
     for (const d of disposables) d.dispose?.();
     renderer.shadowMap.dispose?.();
   };
-  return { B, page, people, person, sprite, flaps, placePerformer, light, T, spot, hemi, goldLine, clearGold, dispose };
+  return { mood, blackout, B, page, people, person, sprite, flaps, placePerformer, light, T, spot, hemi, goldLine, clearGold, dispose };
 }

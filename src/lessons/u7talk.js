@@ -174,7 +174,7 @@ export default {
         const handT = (url) => { const t = new THREE.TextureLoader().load(assetUrl(url)); t.colorSpace = THREE.SRGBColorSpace; return t; };
         const handMesh = (url, meta) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(1, meta.H / meta.W), new THREE.MeshBasicMaterial({ map: handT(url), alphaTest: 0.5, depthTest: false, depthWrite: false, transparent: true, fog: false })); m.renderOrder = 20; camera.add(m); return m; };          // 手离镜头最近，跟着环境光一起明暗（子弹时间时一起暗下去）
         const micA = handMesh(POP + 'mic_side.webp', META.mic_side), micB = handMesh(POP + 'mic_you.webp', META.mic_you);
-        const MIC = { side: 1, sideTo: 1, you: 0, youTo: 0 };
+        const MIC = { side: 1, sideTo: 1, you: 0, youTo: 0, close: 0, closeTo: 0 };
         W.tick((dt, t) => {
           MIC.side += (MIC.sideTo - MIC.side) * Math.min(1, dt * 3); MIC.you += (MIC.youTo - MIC.you) * Math.min(1, dt * 2.6);
           const d = 0.5, hh = d * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)), hw = hh * camera.aspect;
@@ -183,7 +183,8 @@ export default {
             m.scale.setScalar(w); m.position.set(hw - w / 2 + 0.002 + (1 - k) * dropX * w, -hh + h / 2 - 0.002 - (1 - k) * dropY * h + Math.sin(t * 0.9) * 0.002 * T.k, -d);
             m.visible = k > 0.01; m.material.opacity = Math.min(1, k * 2); m.material.color.setScalar(0.32 + 0.6 * Math.min(1, St.spot.parent ? St.hemi.intensity : 1));
           };
-          place(micA, MIC.side * (1 - MIC.you), 0.46, 0.6, 0.9);
+          MIC.close += (MIC.closeTo - MIC.close) * Math.min(1, dt * 2.5);
+          place(micA, MIC.side * (1 - MIC.you), 0.46 - 0.12 * MIC.close, 0.6, 0.9); micA.position.x += hh * 0.22 * MIC.close; micA.position.y -= hh * 0.16 * MIC.close;          // 特写时手退到右下角更远处，不挡人
           place(micB, MIC.you, 0.42, 0.3, 0.9); micB.position.y += hh * 0.16 * MIC.you;          // 抬到字幕带上面
         });
         const mic = (side, you = 0) => { MIC.sideTo = side; MIC.youTo = you; };
@@ -200,8 +201,9 @@ export default {
         CAM.pos.copy(cur.pos); CAM.tgt.copy(cur.tgt);
         const shoot = (pos, tgt, fov = 40, dur = 2.0) => { CAM.from = { pos: cur.pos.clone(), tgt: cur.tgt.clone(), fov: cur.fov }; CAM.pos.copy(pos); CAM.tgt.copy(tgt); CAM.fov = fov; CAM.t0 = performance.now(); CAM.dur = Math.max(0.05, dur) * 1000; };
         const ZP = P.clarice.base.z;          // 人站的那条线
-        const GROUP = (dur) => shoot(new V3(-0.9, 0.27, ZP + 1.8), new V3(-0.9, 0.3, ZP), 40, dur);          // 几乎平视：书页上沿压成一条细线，不成一道横带          // 平视四个人
-        const ON = (k, dur = 1.6) => { const h = head(k); shoot(new V3(-0.9 + (h.x + 0.9) * 0.55, 0.27, ZP + 1.35), new V3(h.x, 0.3, ZP), 38, dur); };
+        const GROUP = (dur) => (MIC.closeTo = 0, shoot(new V3(-0.9, 0.27, ZP + 1.8), new V3(-0.9, 0.3, ZP), 40, dur));          // 几乎平视：书页上沿压成一条细线，不成一道横带          // 平视四个人
+        const ON = (k, dur = 1.6) => { const h = head(k), P0 = P[k]; const cy = P0.h - 0.235; shoot(new V3(-0.9 + (h.x + 0.9) * 0.82, cy + 0.02, ZP + 1.0), new V3(h.x, cy, ZP), 34, dur); MIC.closeTo = 1; };          // 半身近景（后排也看得清脸和表情）：头顶留一点，腰以上在字幕带上面
+        const GROUPC = () => { MIC.closeTo = 0; };
         const BOOK = (py, dur = 1.8, fov = 38) => { const a = St.page(725, py); shoot(new V3(a.x, a.y + 1.35, a.z + 0.95), a, fov, dur); };          // 低头看书上的一块
         const OPEN = (dur) => shoot(new V3(-0.92, 2.1, 2.2), new V3(-0.92, 0, -0.05), 40, dur);          // 整本书
         const SLOT = (i, dur = 1.8) => { const F = St.flaps[i]; const a = F.at; shoot(new V3(a.x * 0.8 - 0.18, a.y + 0.75, a.z + 1.15), new V3(a.x, a.y + 0.2, a.z - 0.05), 38, dur); };
@@ -287,6 +289,7 @@ export default {
         // ── 揭晓：光放开变暖、那种音乐涌进来、那个人换姿势；一道金光落进书上的表格，写出答案
         let revealSeq = 0;
         const reveal = (k, kind, a, { line, my } = {}) => {
+          St.mood(kind || '');          // 每种音乐一种光
           freeze(false); unmask(); light.reveal(chest(k)); mus.setMuffle(false);
           if (kind) mus.play(kind); else mus.stop(0.3);
           act(k, a);
@@ -337,7 +340,7 @@ export default {
 
         const base = () => { clearTags(); calm(); };
         const flapsShown = (on) => St.flaps.forEach((F) => { F.hinge.visible = on; F.stand.visible = on; });          // 1a 以后翻盖收走，书上的三张图露出来
-        const listenSetup = () => { stand(true); mic(1); flapsShown(false); };
+        const listenSetup = () => { stand(true); mic(1); flapsShown(false); St.mood(''); };
         const feet = (k, html, click) => tag(`<div class="tk-foot${click ? ' click' : ''}">${html}</div>`, () => new V3(P[k].g.position.x, P[k].h + 0.1, P[k].g.position.z), { click });          // 每人头顶一句（不压在书上的印刷字上）
         const CH = [
           {
@@ -376,7 +379,7 @@ export default {
               { line: 't1', freeze: 'tengfei', run: () => { base(); ON('tengfei'); mus.stop(0.4); light.normal(); } },
               { wait: true, run: (st, seq) => { if (!seq) { showLine('t1'); ON('tengfei', 0.1); } reveal('tengfei', 'folk', 'sway', { line: 't1', my: st }); } },
               { auto: 3800, run: (st) => writeShot('tengfei')(st) },
-              { line: 'h2', run: () => { listenSetup(); GROUP(1.6); mus.stop(1.6); light.normal(); act('tengfei', 'idle'); } },
+              { line: 'h2', run: () => { listenSetup(); GROUP(1.6); mus.stop(1.6); light.normal(); calm(); } },
               { line: 'c1', freeze: 'clarice', run: () => { listenSetup(); ON('clarice'); mus.stop(0.4); calm(); light.normal(); } },
               { wait: true, run: (st, seq) => { if (!seq) { showLine('c1'); ON('clarice', 0.1); } reveal('clarice', 'rock', 'dance', { line: 'c1', my: st }); act('jack', 'beat'); } },
               { auto: 3800, run: (st) => writeShot('clarice')(st) },
@@ -385,7 +388,7 @@ export default {
               { wait: true, run: (st, seq) => { if (!seq) { showLine('j1'); ON('jack', 0.1); } reveal('jack', 'rap', 'nod', { line: 'j1', my: st }); act('clarice', 'beat'); act('tengfei', 'beat'); } },
               { auto: 3800, run: (st) => writeShot('jack')(st) },
               { line: 'd1', freeze: 'debbie', run: (st, seq) => { listenSetup(); ON('debbie'); light.normal(); if (!seq || mus.kind !== 'rap') { mus.play('rap'); act('jack', 'nod'); } } },
-              { wait: true, run: (st, seq) => { if (!seq) { showLine('d1'); ON('debbie', 0.1); } reveal('debbie', null, 'no', { line: 'd1', my: st }); mus.cut(); sfx.crackle?.(0.4); act('jack', 'slump'); act('clarice', 'idle'); act('tengfei', 'idle'); } },
+              { wait: true, run: (st, seq) => { if (!seq) { showLine('d1'); ON('debbie', 0.1); } reveal('debbie', null, 'no', { line: 'd1', my: st }); mus.cut(); St.blackout(0.55); sfx.crackle?.(0.4); act('jack', 'slump'); act('clarice', 'idle'); act('tengfei', 'idle'); } },
               { line: 'h4', run: () => { listenSetup(); act('jack', 'idle'); act('debbie', 'idle'); light.normal(); } },
               { line: 'd2', freeze: 'debbie', run: () => { listenSetup(); ON('debbie'); calm(); light.normal(); } },
               { wait: true, run: (st, seq) => { if (!seq) { showLine('d2'); ON('debbie', 0.1); } reveal('debbie', 'pop', 'sing', { line: 'd2', my: st }); act('clarice', 'bounce'); act('tengfei', 'sway'); act('jack', 'beat'); } },
@@ -416,7 +419,7 @@ export default {
         // 1d：点谁脚下那一句，谁的音乐响起来，他回应
         const playChoice = (k) => {
           const [, kind, a] = CHOICES[k]; calm(); tags.forEach((t) => t.el.firstChild?.classList.toggle('on', t.el.textContent.includes(CHOICES[k][0])));
-          mus.play(kind); act(k, a); light.reveal(chest(k)); PK.filter((x) => x !== k).forEach((x) => act(x, 'beat')); sfx.tick();
+          St.mood(kind); mus.play(kind); act(k, a); light.reveal(chest(k)); PK.filter((x) => x !== k).forEach((x) => act(x, 'beat')); sfx.tick();
         };
 
         // ── 控制：章节（上面一排）+ ◀ 声音 下一步 ▶ 字幕（右下）；鼠标不动几秒就隐去
