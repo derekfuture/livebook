@@ -27,10 +27,11 @@ import { sentenceAnatomy, ANATOMY_CSS } from './kit/sentenceAnatomy.js';
 const ART = '/english/space/';
 const AUD = '/audio/yingyu-9s/u6/local/';
 let VOICE = true;          // 朗读开着：进一段就读，读完一句接下一句；暂停以后 ▶ 就是老师自己一句一句推
-let SUBL = 0;              // 字幕：0 整段 + 这一句的中文，1 只留这一句的关键词，2 不显示
+let SUBL = 0;              // 字幕：0 英文，1 英文 + 这一句的中文，2 只留这一句的关键词，3 不显示（默认只给英文，中文由老师按需打开）
 let SFX_ON = true;         // 音效（克制的环境声和动作音）
 let MUTE_NARR = false;     // 复述：片子照常走，朗读静音，只留关键词
-const SUBS = ['整段', '关键词', '不显示'];
+const SUBS = ['英文', '英文+中文', '关键词', '不显示'];
+let RETELL = null;         // 复述时记下原来的字幕档位，退出复述时还原
 
 // 课文（我们自己排的字）：[ ] 里是关键词，那一句亮起来时是金色；“关键词”那一档只显示它们
 const TEXT = {
@@ -83,18 +84,25 @@ const STEPS = [
 const MAIN = ['Humans have long been curious about the stars.', 'No spacecraft has travelled close to a star.', 'Long distance space travel is difficult for humans.', 'In the future, it may be possible to visit a star.'];
 const KEYSENT = [[0, 2], [1, 2], [3, 5], [1, 2]];
 const HINGE = ['This raises the question…', '…gets even bigger', 'however'];
+// 指代：读到这个词时，一道光连回它指的那一块（第几句、原文里的写法，带关键词的方括号）
+const REFS = {
+  p1: [{ s: 1, w: 'these [points of light]', to: [[0, 'the stars']] }, { s: 3, w: 'They', to: [[2, 'stars.']] }],
+  p2: [{ s: 1, w: 'This spacecraft', to: [[0, '[Voyager 1]']] }, { s: 3, w: 'It', to: [[2, 'a special [record]']] }, { s: 4, w: 'that', to: [[4, '[25 billion kilometres]']] }, { s: 5, w: 'That star', to: [[4, '[Proxima Centauri]']] }],
+  p3: [{ s: 6, w: 'These problems', to: [[4, '[eat and drink]'], [5, '[health and safety]']] }, { s: 7, w: 'there', to: [[6, '[another star]']] }],
+  p4: [{ s: 2, w: 'Another', to: [[1, 'One idea']] }, { s: 3, w: 'this', to: [[2, '[develop much faster spacecraft]']] }],
+};
 // 本课星座：每颗星是这一课里的一处（c 第几章，s 那一章的第几个画面），连起来就是复述的路线
-const NODES = [
-  { c: 1, s: 0, x: -0.8, y: -0.52, t: 'looked up at the stars', z: '第 1 段' },
-  { c: 1, s: 3, x: -0.61, y: -0.24, t: 'real places like our sun' },
-  { c: 1, s: 4, x: -0.42, y: -0.46, t: 'Can we visit the stars?' },
-  { c: 2, s: 1, x: -0.22, y: -0.08, t: 'Voyager 1 · 1977', z: '第 2 段' },
-  { c: 2, s: 2, x: -0.02, y: -0.3, t: 'a special record' },
-  { c: 2, s: 5, x: 0.17, y: 0.06, t: '25 billion km · 4.2 light years' },
-  { c: 3, s: 1, x: 0.33, y: -0.18, t: '400,000 km · the far side of the moon', z: '第 3 段' },
-  { c: 3, s: 3, x: 0.48, y: 0.2, t: 'six to nine months' },
-  { c: 4, s: 1, x: 0.63, y: 0.0, t: 'sleep · much faster spacecraft', z: '第 4 段' },
-  { c: 4, s: 5, x: 0.8, y: 0.42, t: 'reach the stars' },
+const NODES = [          // k 第几段，sent 那一段的第几句
+  { k: 'p1', sent: 0, x: -0.8, y: -0.52, t: 'looked up at the stars', z: '第 1 段' },
+  { k: 'p1', sent: 3, x: -0.61, y: -0.24, t: 'real places like our sun' },
+  { k: 'p1', sent: 4, x: -0.42, y: -0.46, t: 'Can we visit the stars?' },
+  { k: 'p2', sent: 1, x: -0.22, y: -0.08, t: 'Voyager 1 · 1977', z: '第 2 段' },
+  { k: 'p2', sent: 2, x: -0.02, y: -0.3, t: 'a special record' },
+  { k: 'p2', sent: 4, x: 0.17, y: 0.06, t: '25 billion km · 4.2 light years' },
+  { k: 'p3', sent: 1, x: 0.33, y: -0.18, t: '400,000 km · the far side of the moon', z: '第 3 段' },
+  { k: 'p3', sent: 3, x: 0.48, y: 0.2, t: 'six to nine months' },
+  { k: 'p4', sent: 1, x: 0.63, y: 0.0, t: 'sleep · much faster spacecraft', z: '第 4 段' },
+  { k: 'p4', sent: 5, x: 0.8, y: 0.42, t: 'reach the stars' },
 ];
 
 // 长难句拆开（第几段:第几句）：主干、修饰挂在哪个词上、每一块回答什么问题、顺着英语的顺序每一块是什么意思（g）、术语（gl）
@@ -155,7 +163,7 @@ ${ANATOMY_CSS}
 .sr-read .n small{font-size:.55em;color:rgba(255,255,255,.75)}
 .sr-read .z{font:500 clamp(14px,1.2vw,19px)/1.5 "PingFang SC",sans-serif;color:#ffd59a;margin-top:2px}
 .sr-read .w{font:500 13px/1.6 "PingFang SC",sans-serif;color:rgba(255,255,255,.7);margin-top:4px}
-.sr-ask{position:absolute;left:50%;top:30%;transform:translate(-50%,-50%);z-index:4;text-align:center;pointer-events:none;animation:sr-in 1s ease-out both;white-space:nowrap}
+.sr-ask{position:absolute;left:50%;top:30%;transform:translate(-50%,-50%);z-index:4;text-align:center;pointer-events:none;animation:sr-in 1s ease-out both;width:max-content;max-width:min(1200px,84vw)}
 .sr-ask .q{font:600 clamp(30px,3.4vw,58px)/1.25 Georgia,serif;color:#fff;text-shadow:0 2px 26px rgba(0,0,0,.85)}
 .sr-ask .zh{font:500 clamp(14px,1.2vw,19px)/1.6 "PingFang SC",sans-serif;color:rgba(255,236,210,.85);margin-top:10px;text-shadow:0 1px 10px rgba(0,0,0,.8)}
 @keyframes sr-in{from{opacity:0;transform:translate(-50%,calc(-50% + 14px))}to{opacity:1;transform:translate(-50%,-50%)}}
@@ -165,8 +173,9 @@ ${ANATOMY_CSS}
 @keyframes sr-up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .sr-scrim{position:absolute;left:0;right:0;bottom:0;height:0;z-index:3;pointer-events:none;background:linear-gradient(to top,rgba(2,4,10,.9),rgba(2,4,10,.66) 52%,rgba(2,4,10,0));transition:height .7s ease}
 .sr-sub{position:absolute;left:50%;bottom:88px;transform:translateX(-50%);width:min(1240px,82vw);z-index:4;pointer-events:none;transition:opacity .45s}
-.sr-sub.off,.sr-sub.lv2{opacity:0}
-.sr-sub.off .s,.sr-sub.lv2 .s{pointer-events:none}
+.sr-sub.off,.sr-sub.lvh{opacity:0}
+.sr-sub.off .s,.sr-sub.lvh .s{pointer-events:none}
+.sr-sub:not(.zhon) .zh{display:none}
 .sr-sub .tx{font:400 clamp(18px,1.4vw,26px)/1.62 Georgia,"Times New Roman",serif;color:rgba(255,255,255,.38);text-shadow:0 1px 12px rgba(0,0,0,.75)}
 .sr-sub .s{pointer-events:auto;cursor:pointer;transition:color .6s}
 .sr-sub .s.past{color:rgba(255,255,255,.56)}
@@ -177,8 +186,28 @@ ${ANATOMY_CSS}
 .sr-sub .zh{font:500 clamp(14px,1.1vw,18px)/1.6 "PingFang SC",sans-serif;color:rgba(244,239,230,.84);margin-top:10px;min-height:1.6em;text-shadow:0 1px 10px rgba(0,0,0,.85)}
 .sr-sub .ky{display:none;text-align:center;font:600 clamp(26px,2.5vw,44px)/1.35 Georgia,serif;color:#ffcf86;text-shadow:0 2px 18px rgba(0,0,0,.7);min-height:1.35em}
 .sr-sub .ky span+span::before{content:"·";margin:0 .6em;color:rgba(255,255,255,.45)}
-.sr-sub.lv1 .tx,.sr-sub.lv1 .zh{display:none}
-.sr-sub.lv1 .ky{display:block}
+.sr-sub.lvk .tx,.sr-sub.lvk .zh{display:none}
+.sr-sub.lvk .ky{display:block}
+.sr-sub .ky .op{color:rgba(255,255,255,.75);font-weight:400}
+.sr-sub .ky .op::after{content:"";margin-right:.6em}
+.sr-sub .rf,.sr-sub .rt{font-weight:inherit;transition:color .5s,text-shadow .5s}
+.sr-sub .rf.lit{color:#bfe0ff;text-shadow:0 0 12px rgba(150,200,255,.8)}
+.sr-sub .rt.lit{color:#bfe0ff;text-shadow:0 0 12px rgba(150,200,255,.7)}
+.sr-sub svg.arcs{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.sr-sub svg.arcs path{fill:none;stroke:rgba(170,210,255,.85);stroke-width:1.6;stroke-linecap:round;filter:drop-shadow(0 0 4px rgba(150,200,255,.8))}
+.sr-sub svg.arcs circle{fill:#d6ecff;filter:drop-shadow(0 0 4px rgba(150,200,255,.9))}
+.sr-opt{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:4;display:flex;gap:2.2vw;pointer-events:none}
+.sr-opt div{pointer-events:auto;cursor:pointer;min-width:15vw;padding:22px 26px;border-radius:14px;border:1px solid rgba(255,214,150,.45);background:linear-gradient(180deg,rgba(50,58,96,.6),rgba(12,14,28,.8));box-shadow:0 18px 50px rgba(0,0,0,.5);color:#ffe2b0;font:400 clamp(20px,1.7vw,28px)/1.3 Georgia,serif;text-align:center;transition:transform .4s,border-color .4s,box-shadow .4s;animation:sr-up .8s ease-out both}
+.sr-opt div b{display:block;font:600 clamp(14px,1.1vw,17px) "PingFang SC",sans-serif;color:rgba(255,236,210,.7);margin-bottom:6px}
+.sr-opt div.on{border-color:#ffd59a;box-shadow:0 0 0 2px rgba(255,213,154,.5),0 18px 50px rgba(0,0,0,.5);transform:translateY(-6px)}
+.sr-page{position:absolute;left:50%;top:54%;transition:top .8s ease;transform:translate(-50%,-50%) perspective(1600px) rotateY(-6deg) rotateX(3deg);z-index:4;width:min(980px,64vw);padding:34px 44px 30px;border-radius:6px;background:linear-gradient(180deg,rgba(244,238,224,.96),rgba(228,220,200,.96));box-shadow:0 40px 90px rgba(0,0,0,.6);color:#2a241a;pointer-events:none;animation:sr-page 1s ease-out both}
+@keyframes sr-page{from{opacity:0;transform:translate(-50%,-46%) perspective(1600px) rotateY(-14deg) rotateX(6deg)}}
+.sr-page h1{margin:0 0 4px;font:600 clamp(26px,2.4vw,40px)/1.15 Georgia,serif;color:#1d2b4a}
+.sr-page .kick{font:600 12px "PingFang SC",sans-serif;letter-spacing:.2em;color:#a2702c;text-transform:uppercase;margin-bottom:14px}
+.sr-page .cols{columns:2;column-gap:34px;font:clamp(11px,.92vw,15px)/1.55 Georgia,serif;text-align:justify}
+.sr-page .cols p{margin:0 0 .7em}
+.sr-page .tt{position:absolute;right:26px;top:-16px;padding:8px 16px;border-radius:20px;background:#1d2b4a;color:#ffe2b0;font:600 clamp(14px,1.1vw,17px) "PingFang SC",Georgia,sans-serif;opacity:0;transition:opacity .6s}
+.sr-page.typed .tt{opacity:1}
 .sr-ctl{position:absolute;right:24px;bottom:22px;z-index:6;display:flex;align-items:center;gap:2px;padding:5px;border-radius:30px;background:rgba(6,8,14,.5);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:opacity .6s}
 .sr-ctl button{height:40px;min-width:40px;padding:0 13px;border-radius:20px;border:0;background:none;color:rgba(255,255,255,.88);font:500 14px "PingFang SC",sans-serif;cursor:pointer;white-space:nowrap}
 .sr-ctl button:hover{background:rgba(255,255,255,.1)}
@@ -221,6 +250,8 @@ ${ANATOMY_CSS}
 .sr-pblk b{display:block;font:600 11px/1.6 "PingFang SC",sans-serif;letter-spacing:.14em;color:rgba(255,236,210,.6);text-transform:uppercase;margin-bottom:4px}
 .sr-pblk .s{transition:color .5s}
 .sr-pblk .s.key{color:#ffe2b0}
+.sr-riser .cv{cursor:pointer;color:transparent;border-bottom:2px solid rgba(255,213,154,.55);transition:color .45s,border-color .45s}
+.sr-riser .cv.on{color:inherit;border-color:transparent}
 .sr-riser{transform:translate(-50%,-50%);text-align:center;font:italic clamp(14px,1.9vh,19px)/1.35 Georgia,serif;color:rgba(255,255,255,.9);white-space:normal;text-shadow:0 1px 8px rgba(0,0,0,.8)}
 .sr-hinge{transform:translate(10px,-100%);font:italic 600 clamp(12px,1.6vh,16px)/1.2 Georgia,serif;color:#ffcf86;white-space:nowrap;text-shadow:0 1px 8px rgba(0,0,0,.9)}
 .sr-node.dn{transform:translate(-50%,16px)}
@@ -515,7 +546,7 @@ export default {
           t.el.addEventListener('click', (e) => { const b = e.target.closest('u'); if (!b) return; b.classList.toggle('on'); if (b.classList.contains('on')) sfx.chime(); });
           return t;
         });
-        const riserTags = stairs.steps.map((s, i) => { const t = W.tag(`<div class="sr-riser">${MAIN[i]}</div>`, () => s.m.localToWorld(new V3(0, -s.m.userData.h / 2 + Math.min(0.45, s.m.userData.h / 2), s.m.userData.d / 2))); t.hidden = true; return t; });          // 1c 大意写在台阶正面
+        const riserTags = stairs.steps.map((s, i) => { const t = W.tag(`<div class="sr-riser"><span class="cv">${MAIN[i]}</span></div>`, () => s.m.localToWorld(new V3(0, -s.m.userData.h / 2 + Math.min(0.45, s.m.userData.h / 2), s.m.userData.d / 2))); t.hidden = true; t.el.style.pointerEvents = 'auto'; t.el.addEventListener('click', () => { const c = t.el.querySelector('.cv'); c.classList.toggle('on'); if (c.classList.contains('on')) sfx.chime(); }); return t; });          // 1c 大意写在台阶正面，先盖着，学生说了再点开
         const hingeTags = [0, 1, 2].map((i) => { const a = stairs.steps[i].m.userData, b = stairs.steps[i + 1].m.userData; const t = W.tag(`<div class="sr-hinge">${HINGE[i]}</div>`, () => stairs.steps[i + 1].m.localToWorld(new V3(-b.w / 2, a.y + a.h / 2 - b.y + 0.12, b.d / 2))); t.hidden = true; return t; });          // 段和段之间的衔接
         stairs.explodedOn = false;
         let pblks = [];
@@ -541,7 +572,7 @@ export default {
         const STAIRS_VIEW = (() => { const look = GC.clone().addScaledVector(GN, -0.3).normalize(), up = GN.clone().sub(look.clone().multiplyScalar(GN.dot(look))).normalize(); return { tgt: POS.sun.clone().addScaledVector(look, 1e16), S: 1e14, dir: look.clone().negate(), dist: 14 * Math.max(1, 1.55 / (innerWidth / innerHeight)), fov: 45, up }; })();
         const stairsOn = (on) => {
           stairs.g.visible = on; stTitle.style.opacity = on ? 1 : 0; W.bloomPass.strength = on ? 0.42 : 0.7;
-          if (!on) { hidePassage(); stairs.explodedOn = false; riserTags.forEach((t) => { t.hidden = true; }); hingeTags.forEach((t) => { t.hidden = true; }); stairs.steps.forEach((s, i) => { s.on = false; s.a = 0; stairTags[i].hidden = true; stairTags[i].el.querySelectorAll('u').forEach((b) => b.classList.remove('on')); }); stairs.starOn = false; stairs.star.material.opacity = 0; goalTag.hidden = true; return; }
+          if (!on) { hidePassage(); stairs.explodedOn = false; riserTags.forEach((t) => { t.hidden = true; t.el.querySelector('.cv').classList.remove('on'); }); hingeTags.forEach((t) => { t.hidden = true; }); stairs.steps.forEach((s, i) => { s.on = false; s.a = 0; stairTags[i].hidden = true; stairTags[i].el.querySelectorAll('u').forEach((b) => b.classList.remove('on')); }); stairs.starOn = false; stairs.star.material.opacity = 0; goalTag.hidden = true; return; }
           const m4 = new THREE.Matrix4().lookAt(STAIRS_VIEW.dir.clone().multiplyScalar(STAIRS_VIEW.dist), new V3(), STAIRS_VIEW.up);
           stairs.g.quaternion.setFromRotationMatrix(m4).multiply(_q.setFromEuler(_e.set(0.2, 0, 0)));
         };
@@ -556,7 +587,7 @@ export default {
           return { g, stars, geo, line, t0: 0 };
         })();
         const consTitle = el('sr-title', '<b>The journey</b><small>本课星座：每颗星是这一课里的一处，点一颗回到那里复述</small>'); consTitle.style.opacity = 0;
-        const nodeTags = NODES.map((n, i) => { const t = W.tag(`<div class="sr-node${i % 2 ? '' : ' dn'}">${n.t}${n.z ? `<small>${n.z}</small>` : ''}</div>`, () => consto.stars[i].position); t.hidden = true; t.el.style.pointerEvents = 'auto'; t.el.addEventListener('click', () => { MUTE_NARR = true; SUBL = 1; enterChapter(n.c, n.s, true); }); return t; });
+        const nodeTags = NODES.map((n, i) => { const t = W.tag(`<div class="sr-node${i % 2 ? '' : ' dn'}">${n.t}${n.z ? `<small>${n.z}</small>` : ''}</div>`, () => consto.stars[i].position); t.hidden = true; t.el.style.pointerEvents = 'auto'; t.el.addEventListener('click', () => retellAt(n)); return t; });
         const constOn = (on) => {
           consto.g.visible = on; consTitle.style.opacity = on ? 1 : 0;
           if (!on) { nodeTags.forEach((t) => { t.hidden = true; }); return; }
@@ -575,7 +606,7 @@ export default {
 
         // ── 每个画面开始前先把上一个画面的东西收掉
         let ask = null, qs = null;
-        const showAsk = (q, zh, top = '30%') => { ask?.remove(); ask = el('sr-ask', `<div class="q">${q}</div>${zh ? `<div class="zh">${zh}</div>` : ''}`); ask.style.top = top; sfx.hit(); };
+        const showAsk = (q, zh, top = '30%') => { ask?.remove(); ask = el('sr-ask', `<div class="q">${q}</div>${zh && SUBL === 1 ? `<div class="zh">${zh}</div>` : ''}`); ask.style.top = top; sfx.hit(); };          // 中文跟着字幕档位：默认只给英文
         const addQ = (i) => { if (!qs) qs = el('sr-qs'); if (qs.querySelector(`[data-i="${i}"]`)) return; const d = document.createElement('div'); d.dataset.i = i; d.innerHTML = i === 0 ? 'What will the astronauts eat and drink?<small>宇航员吃什么、喝什么？</small>' : 'And how about their health and safety?<small>他们的健康和安全怎么办？</small>'; qs.append(d); sfx.hit(0.6); };
         const clean = () => {
           hidePassage();
@@ -608,6 +639,10 @@ export default {
 
         // 第 2 段：旅行者 1 号 → 1977 发射 → 金唱片 → 学生猜它现在在哪 → 250 亿千米，离比邻星还远得很 → 光年
         const vgClose = () => { clean(); paintingOn(false); labels('voyager'); sp.vis.voyager = 0; S.dustOn = true; S.liftK = 0.16; lift(); fly(voyagerView(), 3.6); };
+        const launchHeld = () => {          // 读到 launched in 1977：画面里年份先不出，旅行者号停在地球边上
+          clean(); paintingOn(false); sp.vis.orbits = 1; sp.vis.voyager = 0; labels('vgmove', 'jupiter', 'saturn', 'earth', 'sun'); sp.vis.dots.add('vgmove'); trail.on = true; setTrail(trail, 1); vgMover.km.copy(GP[0]); sp.tags.vgmove.el.firstChild.innerHTML = 'Voyager 1 · ?<small>launched in ____</small>';
+          fly({ tgt: POS.sun, S: 3.2e8, dir: new V3(0.1, 0.8, 0.6).normalize(), dist: 13, fov: 45 }, 2.6);
+        };
         const launch = () => {
           clean(); paintingOn(false); sp.vis.orbits = 1; sp.vis.voyager = 0; labels('vgmove', 'jupiter', 'saturn', 'earth', 'sun'); sp.vis.dots.add('vgmove'); trail.on = true; setTimeout(() => sfx.rumble(2.4, 0.8), 500);
           const t0 = now(); let last = -1;
@@ -656,10 +691,10 @@ export default {
         // 第 3 段：地球和月球 → 阿波罗 13 号 40 万千米 → 去火星六到九个月 → 吃喝？健康安全？ → 去另一颗恒星，几十万年
         const emView = () => { clean(); paintingOn(false); faceEarth(105, earthMoonView); labels('moon', 'earth'); fly(earthMoonView, 3.6); };
         const apolloShot = (st, seq) => { if (!seq) emView(); apollo.on = true; labels('apollo'); drawRead(400000, '人类到过的最远处'); };
-        const marsTrip = () => {
+        const marsTrip = (months = true) => {          // months 为 false：飞船照样飞，月数先不出（等学生说出 six to nine months）
           clean(); paintingOn(false); sp.vis.orbits = 1; hohLine.on = true; sp.vis.dots.add('craft'); labels('craft', 'mars', 'earth', 'sun'); S.xs = 0.2; lift();
           const t0 = now(); let shown = -1;
-          S.extra = () => { const k = clamp01((now() - t0 - 1200) / 13000); craft.km.copy(hoh[Math.floor(k * (hoh.length - 1))]); const m = Math.floor(k * 8.5); if (m !== shown) { if (shown >= 0) sfx.tick(0.15 + m * 0.05); shown = m; sp.tags.craft.el.firstChild.innerHTML = `month ${m}<small>第 ${m} 个月</small>`; } };
+          S.extra = () => { const k = clamp01((now() - t0 - 1200) / 13000); craft.km.copy(hoh[Math.floor(k * (hoh.length - 1))]); const m = Math.floor(k * 8.5); if (m !== shown) { if (shown >= 0 && months) sfx.tick(0.15 + m * 0.05); shown = m; sp.tags.craft.el.firstChild.innerHTML = months ? `month ${m}<small>第 ${m} 个月</small>` : 'month ?'; } };
           fly({ tgt: POS.sun, S: (2.25 * AU) / 6, dir: new V3(0.0, 0.85, 0.52), dist: 12, fov: 45 }, 2.6);
         };
         const grow = () => { clean(); paintingOn(false); starLine.on = true; labels('proxima', 'sun'); fly(starView(), 3.4); };
@@ -695,16 +730,37 @@ export default {
           setTimeout(() => { if (st()) return; pblks.forEach((e) => e.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 600, fill: 'forwards' })); stairs.explodedOn = true; stTitle.style.opacity = 1; stairs.steps.forEach((x, i) => setTimeout(() => { if (!st()) { x.on = true; sfx.step(i); } }, i * 170)); setTimeout(() => { if (!st()) { stairs.starOn = true; sfx.shimmer(1.2); } }, 800); }, 1150);
           setTimeout(() => { if (!st()) hidePassage(); }, 1900);
         };
-        const revealAll = (st, seq) => { if (!seq) explodeShot(st, false); let k = 0; stairTags.forEach((t) => t.el.querySelectorAll('u').forEach((b) => { if (!b.classList.contains('on')) setTimeout(() => sfx.chime(), 90 * k++); b.classList.add('on'); })); };
+        const revealAll = (st, seq) => { if (!seq) explodeShot(st, false); riserTags.forEach((t) => t.el.querySelector('.cv').classList.add('on')); let k = 0; stairTags.forEach((t) => t.el.querySelectorAll('u').forEach((b) => { if (!b.classList.contains('on')) setTimeout(() => sfx.chime(), 90 * k++); b.classList.add('on'); })); };
+
+        // ── 读前（课本 1a、1b）：先说自己从哪里了解太空，再快速扫一遍这篇文章，判断它是什么文体、会出现在哪里
+        let opts = null, page = null;
+        const OPTS = [['A', 'Popular science magazines', '科普杂志'], ['B', 'Science fiction books', '科幻小说'], ['C', 'Online news', '网络新闻']];
+        const optsEl = () => { opts?.remove(); opts = el('sr-opt', OPTS.map(([l, en, zh]) => `<div data-l="${l}"><b>${l}</b>${en}${SUBL === 1 ? `<small style="display:block;font:500 14px 'PingFang SC';color:rgba(255,236,210,.7);margin-top:6px">${zh}</small>` : ''}</div>`).join('')); opts.addEventListener('click', (e) => { const d = e.target.closest('div[data-l]'); if (d) { d.classList.toggle('on'); sfx.chime(); } }); };
+        const pre1a = () => { clean(); paintingOn(false); opts?.remove(); opts = null; page?.remove(); page = null; fly(skyView, 3); showAsk('Where do you prefer to find information about space exploration?', '你喜欢从哪里了解太空探索？', '22%'); optsEl(); };
+        const pre1b = () => {
+          clean(); paintingOn(false); opts?.remove(); opts = null; page?.remove(); fly(skyView, 1.2);
+          showAsk('Read the title and the text quickly. Where would you find an article like this?', '快速读标题和课文：这样的文章会出现在哪里？', '10%');
+          page = el('sr-page', `<span class="tt">a popular science article · 科普文章</span><div class="kick">How far can we go into space?</div><h1>Reaching for the Stars</h1><div class="cols">${['p1', 'p2', 'p3', 'p4'].map((k) => `<p>${TEXT[k].map(([en]) => en.replace(/[\[\]]/g, '')).join(' ')}</p>`).join('')}</div>`);
+        };
+        const pre1bType = (st, seq) => { if (!seq || !page) pre1b(); page.classList.add('typed'); page.style.top = '44%'; ask?.remove(); ask = null; optsEl(); opts.style.top = '87%'; opts.querySelector('[data-l="A"]').classList.add('on'); sfx.chime(); };
+        // 讨论（课本 1e）：四个问题各回到它说的那个画面上，由老师组织讨论
+        const TALK = [
+          { q: 'What did some ancient cultures think about the stars? Why?', zh: '古代的一些文化是怎么看星星的？为什么？', run: () => { clean(); resetPainting(1.04); paintingOn(true); Object.assign(cam, { tx: 0, ty: 2, ts: 1.03 }); showAsk(TALK[0].q, TALK[0].zh, '84%'); } },
+          { q: 'What is carried on board by Voyager 1? Why?', zh: '旅行者 1 号上带着什么？为什么？', run: () => { recOut(); REC.hint = false; showAsk(TALK[1].q, TALK[1].zh, '84%'); } },
+          { q: 'What is the farthest trip that a human has travelled from Earth? Do you know any details about it?', zh: '人类离开地球最远到过哪里？你知道其中的细节吗？', run: () => { emView(); apollo.on = true; labels('apollo'); showAsk(TALK[2].q, TALK[2].zh, '84%'); } },
+          { q: 'What do you think about the future of space exploration?', zh: '你怎么看太空探索的未来？', run: () => { clean(); paintingOn(false); labels('vega'); setTag('vega', 'Vega · 织女星<small>25 光年</small>'); fly(vegaPoint, 3); showAsk(TALK[3].q, TALK[3].zh, '84%'); } },
+        ];
 
         // ── 整部片子：章节 → 画面。s 是这个画面对应课文的第几句（朗读到那一句时换到这个画面）；hold 的画面没有句子，朗读停在这里等学生
         const CH = [
           { k: 'pro', name: '李白', shots: [{ run: LB0 }, { run: LB1 }, { run: OR0 }, { run: OR1 }, { run: OR2 }] },
-          { k: 'p1', name: '1 Imagination', audio: true, shots: P1.map((run, s) => ({ s, run })), done: () => { showAsk('Can we visit the stars one day?', '我们有一天能去星星那里吗？'); sub.classList.add('off'); lift(); } },
-          { k: 'p2', name: '2 Achievement', audio: true, enter: () => { G.g = -1; }, shots: [{ s: 0, run: vgClose }, { s: 1, run: launch }, { s: 2, run: recOut }, { s: 3, run: recShow }, { hold: true, run: guess }, { s: 4, run: reveal }, { s: 5, run: lightYear }] },
-          { k: 'p3', name: '3 Challenge', audio: true, shots: [{ s: 0, run: emView }, { s: 1, run: apolloShot }, { s: 2, run: marsTrip }, { s: 3, run: (st, seq) => { if (!seq) marsTrip(); } }, { s: 4, run: (st, seq) => { if (!seq) marsTrip(); addQ(0); } }, { s: 5, run: (st, seq) => { if (!seq) { marsTrip(); addQ(0); } addQ(1); } }, { hold: true, lit: [4, 5], run: (st, seq) => { if (!seq) { marsTrip(); addQ(0); } addQ(1); } }, { s: 6, run: grow }, { s: 7, run: years }] },
-          { k: 'p4', name: '4 Expectation', audio: true, done: () => { sub.classList.add('off'); lift(); }, shots: [{ s: 0, run: dream }, { s: 1, run: sleep }, { s: 2, run: faster }, { s: 3, run: nations }, { s: 4, run: achieve }, { s: 5, run: backToLibai }] },
-          { k: 'end', name: 'Every step counts', leave: () => stairsOn(false), shots: [{ run: passageShot }, { run: explodeShot }, { run: revealAll }] },
+          { k: 'pre', name: '读前', leave: () => { opts?.remove(); opts = null; page?.remove(); page = null; }, shots: [{ run: pre1a }, { run: pre1b }, { run: pre1bType }] },
+          { k: 'p1', name: '第1段', audio: true, shots: P1.map((run, s) => ({ s, run })), done: () => { showAsk('Can we visit the stars one day?', '我们有一天能去星星那里吗？'); sub.classList.add('off'); lift(); } },
+          { k: 'p2', name: '第2段', audio: true, enter: () => { G.g = -1; }, shots: [{ s: 0, run: vgClose }, { s: 1, run: launchHeld }, { hold: true, lit: [1], run: (st, seq) => { if (!seq) launchHeld(); showAsk('Voyager 1 was launched in ____.', '旅行者 1 号是哪一年发射的？', '20%'); } }, { lit: [1], run: launch }, { s: 2, run: recOut }, { s: 3, run: recShow }, { hold: true, run: guess }, { s: 4, run: reveal }, { s: 5, run: lightYear }] },
+          { k: 'p3', name: '第3段', audio: true, shots: [{ s: 0, run: emView }, { s: 1, run: apolloShot }, { s: 2, run: () => marsTrip(false) }, { s: 3, run: (st, seq) => { if (!seq) marsTrip(false); } }, { hold: true, lit: [3], run: (st, seq) => { if (!seq) marsTrip(false); showAsk('A journey to Mars will take around ____ months.', '去火星要多久？', '14%'); } }, { lit: [3], run: () => marsTrip(true) }, { s: 4, run: (st, seq) => { if (!seq) marsTrip(true); addQ(0); } }, { s: 5, run: (st, seq) => { if (!seq) { marsTrip(true); addQ(0); } addQ(1); } }, { hold: true, lit: [4, 5], run: (st, seq) => { if (!seq) { marsTrip(true); addQ(0); } addQ(1); } }, { s: 6, run: grow }, { s: 7, run: years }] },
+          { k: 'p4', name: '第4段', audio: true, done: () => { sub.classList.add('off'); lift(); }, shots: [{ s: 0, run: dream }, { s: 1, run: sleep }, { s: 2, run: faster }, { s: 3, run: nations }, { s: 4, run: achieve }, { s: 5, run: backToLibai }] },
+          { k: 'end', name: '台阶', leave: () => stairsOn(false), shots: [{ run: passageShot }, { run: explodeShot }, { run: revealAll }] },
+          { k: 'talk', name: '讨论', shots: TALK.map((q) => ({ run: q.run })) },
           { k: 'retell', name: '复述', leave: () => constOn(false), shots: [{ run: () => { clean(); paintingOn(false); sp.jump(STAIRS_VIEW); constOn(true); } }] },
         ];
 
@@ -713,9 +769,14 @@ export default {
         const sub = el('sr-sub off', '<div class="tx"></div><div class="zh"></div><div class="ky"></div>');
         const subTx = sub.querySelector('.tx'), subZh = sub.querySelector('.zh'), subKy = sub.querySelector('.ky');
         let spans = [];
-        const subLevel = () => { sub.classList.toggle('lv1', SUBL === 1); sub.classList.toggle('lv2', SUBL === 2); };
+        const subLevel = () => { sub.classList.toggle('zhon', SUBL === 1); sub.classList.toggle('lvk', SUBL === 2); sub.classList.toggle('lvh', SUBL === 3); };
         const showText = (k) => {
-          subTx.innerHTML = TEXT[k].map(([en], i) => `<span class="s" data-i="${i}">${fmt(en)}</span>${ANAT[`${k}:${i}`] ? `<span class="ana" data-a="${k}:${i}" title="拆开这一句">✦</span>` : ''}`).join(' ');
+          const marked = TEXT[k].map(([en], i) => {          // 指代词和它指的那一块先做上记号，排版后再连线
+            let raw = en;
+            (REFS[k] || []).forEach((r, ri) => { r.to.forEach(([ts, tw], ti) => { if (ts === i) raw = raw.replace(tw, `⟦t${ri}_${ti}⟧${tw}⟦/⟧`); }); if (r.s === i) raw = raw.replace(r.w, `⟦r${ri}⟧${r.w}⟦/⟧`); });
+            return fmt(raw).replace(/⟦r(\d+)⟧/g, '<b class="rf" data-r="$1">').replace(/⟦t(\d+)_(\d+)⟧/g, '<b class="rt" data-t="$1">').replace(/⟦\/⟧/g, '</b>');
+          });
+          subTx.innerHTML = marked.map((h, i) => `<span class="s" data-i="${i}">${h}</span>${ANAT[`${k}:${i}`] ? `<span class="ana" data-a="${k}:${i}" title="拆开这一句">✦</span>` : ''}`).join(' ');
           spans = [...subTx.querySelectorAll('.s')]; subZh.textContent = ''; subKy.innerHTML = '';
           sub.classList.remove('off'); subLevel();
         };
@@ -725,12 +786,35 @@ export default {
           const first = idx.length ? Math.min(...idx) : (ch.shots.slice(si + 1).find((x) => x.s != null)?.s ?? TEXT[ch.k].length);
           spans.forEach((x, i) => { x.classList.toggle('on', idx.includes(i)); x.classList.toggle('past', !idx.includes(i) && i < first); });
           subZh.textContent = idx.map((i) => TEXT[ch.k][i][1]).join(' ');
-          subKy.innerHTML = idx.flatMap((i) => keysOf(TEXT[ch.k][i][0])).map((x) => `<span>${x}</span>`).join('') + idx.filter((i) => ANAT[`${ch.k}:${i}`]).map((i) => `<i class="ana" data-a="${ch.k}:${i}" title="拆开这一句">✦</i>`).join('');
+          const opener = (en) => en.replace(/[\[\]]/g, '').split(' ').slice(0, 3).join(' ') + ' …';          // 复述的支架：每句的开头几个词
+          subKy.innerHTML = (RETELL != null ? idx.map((i) => `<span class="op">${opener(TEXT[ch.k][i][0])}</span>`).join('') : '') + idx.flatMap((i) => keysOf(TEXT[ch.k][i][0])).map((x) => `<span>${x}</span>`).join('') + (RETELL == null ? idx.filter((i) => ANAT[`${ch.k}:${i}`]).map((i) => `<i class="ana" data-a="${ch.k}:${i}" title="拆开这一句">✦</i>`).join('') : '');
+          drawArcs(idx);
         };
         sub.addEventListener('click', (e) => { const an = e.target.closest('.ana'); if (an) { openAna(an.dataset.a); return; } const x = e.target.closest('.s'); if (!x) return; const j = CH[ci].shots.findIndex((sh) => sh.s === +x.dataset.i); if (j >= 0) gotoShot(j, { seq: j === si + 1 }); });
+        // 指代的光：正在读的这一句里有 This / It / that 这类词，就从它连一道光回到它指的那一块
+        const arcs = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); arcs.setAttribute('class', 'arcs'); sub.prepend(arcs);
+        let arcIdx = [];
+        function drawArcs(idx = arcIdx) {
+          arcIdx = idx; arcs.innerHTML = ''; sub.querySelectorAll('.rf.lit,.rt.lit').forEach((e) => e.classList.remove('lit'));
+          const ch = CH[ci]; if (!ch?.audio || SUBL >= 2 || sub.classList.contains('off')) return;
+          const o = sub.getBoundingClientRect();
+          (REFS[ch.k] || []).forEach((r, ri) => {
+            if (!idx.includes(r.s)) return;
+            const a = subTx.querySelector(`.rf[data-r="${ri}"]`); if (!a) return; a.classList.add('lit');
+            const ra = a.getBoundingClientRect(), ax = ra.left + ra.width / 2 - o.left, ay = ra.top - o.top + 2;
+            subTx.querySelectorAll(`.rt[data-t="${ri}"]`).forEach((b) => {
+              b.classList.add('lit'); const rb = b.getBoundingClientRect(), bx = rb.left + rb.width / 2 - o.left, by = rb.top - o.top + 2;
+              const h = 22 + Math.min(60, Math.abs(ax - bx) * 0.08) + Math.abs(ay - by) * 0.3, top = Math.min(ay, by) - h;
+              const path = document.createElementNS('http://www.w3.org/2000/svg', 'path'); path.setAttribute('d', `M ${ax} ${ay} C ${ax} ${top}, ${bx} ${top}, ${bx} ${by}`); arcs.append(path);
+              const len = path.getTotalLength(); path.style.strokeDasharray = `${len}`; path.style.strokeDashoffset = `${len}`; path.animate([{ strokeDashoffset: len }, { strokeDashoffset: 0 }], { duration: 900, delay: 350, fill: 'forwards', easing: 'ease-out' });
+              const dot = document.createElementNS('http://www.w3.org/2000/svg', 'circle'); dot.setAttribute('cx', bx); dot.setAttribute('cy', by); dot.setAttribute('r', '3.2'); dot.style.opacity = '0'; dot.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: 1200, fill: 'forwards' }); arcs.append(dot);
+            });
+          });
+        }
+        W.onResize.add(() => drawArcs());
         // 字幕占了下面一块：太空往上挪，主角留在上面（画也往上提）
         function lift() {
-          const w = innerWidth, hh = innerHeight, on = !!CH[ci]?.audio && !sub.classList.contains('off') && SUBL !== 2;
+          const w = innerWidth, hh = innerHeight, on = !!CH[ci]?.audio && !sub.classList.contains('off') && SUBL !== 3;
           const sh = on ? sub.offsetHeight + 88 : 0, off = Math.round(sh * (S.liftK ?? 0.45)), xs = (S.xs || 0) * w;
           scrim.style.height = on ? `${sh + 70}px` : '0';
           if (off || xs) camera.setViewOffset(w, hh, -xs, off, w, hh); else camera.clearViewOffset();
@@ -809,7 +893,7 @@ export default {
           const ch = CH[ci];
           if (narr.playing) {
             const nx = ch.shots[si + 1];
-            if (nx?.hold) { const af = ch.shots[si + 2], te = af?.s != null ? narr.cues[af.s] : narr.dur; if (narr.t >= te - 0.06) { narr.pause(); narr.seek(te); gotoShot(si + 1, { seq: true, tick: true }); } }
+            if (nx?.hold) { const af = ch.shots.slice(si + 2).find((x) => x.s != null), te = af ? narr.cues[af.s] : narr.dur; if (narr.t >= te - 0.06) { narr.pause(); narr.seek(te); gotoShot(si + 1, { seq: true, tick: true }); } }
             else if (nx?.s != null && narr.t >= narr.cues[nx.s] - 0.04) gotoShot(si + 1, { seq: true, tick: true });
           }
           if (wasPlaying && !narr.playing && narr.t >= narr.dur - 0.2 && si === ch.shots.length - 1) { ended = true; ch.done?.(); updCtl(); }
@@ -819,7 +903,7 @@ export default {
 
         // ── 控制：章节（上面一排）+ ◀ 朗读 下一步 ▶ 字幕（右下）；鼠标不动几秒就隐去
         const chap = el('sr-chap', CH.map((c, i) => `<button data-i="${i}">${c.name}</button>`).join(''));
-        chap.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { MUTE_NARR = false; enterChapter(+b.dataset.i); } });
+        chap.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) { exitRetell(); enterChapter(+b.dataset.i); } });
         const ctl = el('sr-ctl', '<button class="pv" title="上一句（← / PageUp）">◀</button><button class="vo" title="暂停 / 接着读（空格）"></button><button class="nx" title="下一句（→ / PageDown）">下一步 ▶</button><button class="sb" title="字幕三档：整段 / 只留关键词 / 不显示"></button><button class="fx" title="音效 开 / 关"></button><button class="tm" title="术语：定语从句、被动语态……（T）">术语</button>');
         const [bPrev, bVoice, bNext, bSub, bFx, bTerm] = ['.pv', '.vo', '.nx', '.sb', '.fx', '.tm'].map((q) => ctl.querySelector(q));
         function updCtl() {
@@ -830,12 +914,16 @@ export default {
           bNext.classList.toggle('wait', waiting); bNext.textContent = ended && si === ch.shots.length - 1 && ci < CH.length - 1 ? '下一段 ▶' : waiting ? '接着来 ▶' : '下一步 ▶';
           bSub.textContent = `字幕：${SUBS[SUBL]}`; bSub.hidden = !ch.audio;
           const ana = typeof ANA !== 'undefined' && ANA.on; bTerm.hidden = !ana; bTerm.style.opacity = ana && ANA.terms ? '1' : '.55';
+          if (RETELL != null && narr && !ana) { bVoice.hidden = false; bVoice.innerHTML = '回到星座'; }
           if (ana) { bVoice.hidden = false; bVoice.disabled = true; bVoice.innerHTML = `拆句 ${ANA.stepNo}/${ANA.steps}`; bNext.classList.remove('wait'); bNext.textContent = ANA.stepNo >= ANA.steps ? '回到朗读 ▶' : '下一步 ▶'; bSub.hidden = true; } else bVoice.disabled = false;
           bFx.innerHTML = `<svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-3px"><path d="M3 8h3l4-3.5v11L6 12H3z" fill="currentColor" stroke="none"/>${SFX_ON ? '<path d="M13 7.2a4 4 0 0 1 0 5.6M15.4 5a7 7 0 0 1 0 10"/>' : '<path d="M13.5 7.5l4 5M17.5 7.5l-4 5"/>'}</svg>`; bFx.style.opacity = SFX_ON ? '1' : '.55';
         }
-        bPrev.onclick = prev; bNext.onclick = next; bVoice.onclick = toggleVoice; bFx.onclick = () => { SFX_ON = !SFX_ON; sfx.setMuted(!SFX_ON); updCtl(); };
+        bPrev.onclick = prev; bNext.onclick = next; bVoice.onclick = () => { if (RETELL != null && !ANA.on) toConstellation(); else toggleVoice(); }; bFx.onclick = () => { SFX_ON = !SFX_ON; sfx.setMuted(!SFX_ON); updCtl(); };
         bTerm.onclick = () => { ANA.setTerms(!ANA.terms); updCtl(); };
-        bSub.onclick = () => { SUBL = (SUBL + 1) % 3; subLevel(); lift(); updCtl(); };
+        bSub.onclick = () => { SUBL = RETELL != null ? (SUBL === 2 ? 3 : 2) : (SUBL + 1) % 4; subLevel(); lift(); updCtl(); drawArcs(); };          // 复述时只在“关键词加句子开头”和“只看画面”之间切
+        const retellAt = (n) => { if (RETELL == null) RETELL = SUBL; MUTE_NARR = true; VOICE = false; SUBL = 2; const c = CH.findIndex((x) => x.k === n.k); enterChapter(c, Math.max(0, CH[c].shots.findIndex((x) => x.s === n.sent)), false); };
+        const exitRetell = () => { if (RETELL != null) { SUBL = RETELL; RETELL = null; } MUTE_NARR = false; VOICE = true; subLevel(); lift(); };
+        const toConstellation = () => enterChapter(CH.findIndex((x) => x.k === 'retell'));
         const ANA = sentenceAnatomy({ root, tick: W.tick, sfx });
         let anaResume = false;
         const openAna = (id) => { if (!ANAT[id]) return; anaResume = !!narr?.playing; narr?.pause(); const sEl = subTx.querySelector(`.s[data-i="${id.split(':')[1]}"]`) || sub, r = sEl.getBoundingClientRect(); ANA.open(ANAT[id], { x: r.left + r.width / 2, y: r.top + r.height / 2 }); sub.style.opacity = '0'; updCtl(); };
@@ -847,7 +935,7 @@ export default {
           if ((e.key === 't' || e.key === 'T') && ANA.on) { ANA.setTerms(!ANA.terms); updCtl(); return; }
           if (['ArrowRight', 'PageDown'].includes(e.key)) { e.preventDefault(); next(); }
           else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); prev(); }
-          else if (e.key === ' ') { e.preventDefault(); if (ANA.on) next(); else if (narr) toggleVoice(); else next(); }
+          else if (e.key === ' ') { e.preventDefault(); if (ANA.on || RETELL != null) next(); else if (narr) toggleVoice(); else next(); }
         };
         addEventListener('keydown', onKey);
         let idleT = 0;
@@ -878,7 +966,7 @@ export default {
       },
       dispose() { dead = true; S.cleanup?.(); W?.dispose(); style?.remove(); },
       update() {},
-      debug: { get S() { return S; }, get at() { return S.state?.(); }, go: (c, s) => S.jumpTo?.(c, s), qa: [{ name: '李白', run: () => {}, wait: 1.0 }, { name: '第 2 段', run: () => S.jumpTo(2, 0), wait: 4 }, { name: '台阶', run: () => S.jumpTo(5, 2), wait: 3 }] },
+      debug: { get S() { return S; }, get at() { return S.state?.(); }, go: (c, s) => S.jumpTo?.(c, s), qa: [{ name: '李白', run: () => {}, wait: 1.0 }, { name: '第 2 段', run: () => S.jumpTo(3, 0), wait: 4 }, { name: '台阶', run: () => S.jumpTo(6, 2), wait: 3 }] },
     };
   },
 };
