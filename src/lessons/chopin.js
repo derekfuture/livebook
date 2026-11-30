@@ -472,13 +472,13 @@ export default {
         const tfShow = (i, shown) => { tfEl?.remove(); const d = TF[i]; tfEl = film.el(`cp-tf${shown ? ' shown' : ''}`, `<div class="q">${i + 1}. ${d.q}</div><div class="tf"><span class="${shown && d.a === 'T' ? 'on' : ''}">T</span><span class="${shown && d.a === 'F' ? 'on' : ''}">F</span></div><div class="ev">${d.ev}</div>`); if (shown) sfx.chime(); };
 
         // ── 讨论（1e）第 2 问：用这篇课文的句子骨架讲另一位音乐家（两档：句子骨架 / 只给关键词）
-        let framesEl = null;
+        let framesEl = null, framesDim = null;
         const FRAMES = [['<u></u> was born in <u></u>.', 'born in'], ['He / She didn’t <u></u> until <u></u>, but soon <u></u>.', 'until … but soon'], ['In <u></u>, he / she <u></u>.', 'In 19__'], ['<u></u> is considered one of the greatest <u></u>.', 'is considered'], ['His / Her music <u></u>.', 'helped … / encouraged …']];
-        const showFrames = (lv) => { framesEl?.remove(); framesEl = film.el('cp-frames', FRAMES.map(([f, k]) => `<p>${lv === 1 ? f : `<span class="kw">${k}</span>`}</p>`).join('')); };
+        const showFrames = (lv) => { framesEl?.remove(); framesDim?.remove(); framesDim = film.el('cp-dim'); framesEl = film.el('cp-frames', FRAMES.map(([f, k]) => `<p>${lv === 1 ? f : `<span class="kw">${k}</span>`}</p>`).join('')); };          // 句子骨架下面压暗，字不跟纸面打架
 
         // ── 每个画面开始前先把上一个画面的东西收掉
         const clean = () => {
-          film.clearAsk(); closePage(); closeMain(); tfEl?.remove(); tfEl = null; framesEl?.remove(); framesEl = null;
+          film.clearAsk(); closePage(); closeMain(); tfEl?.remove(); tfEl = null; framesEl?.remove(); framesEl = null; framesDim?.remove(); framesDim = null;
           for (const off of ticks) off(); ticks.clear();
           title.style.opacity = 0; big.hidden = true; ageTag.hidden = true; years();
           lightFlames(false); sheets.on = false; for (const T of threads) { T.to = 0; T.k = 0; } poland.g.visible = false; poland.to = 0; crowd.on = false;
@@ -574,7 +574,7 @@ export default {
         // 讨论（1e）
         const T1 = () => { clean(); life(); show('village', 'walkers'); poland.g.visible = true; poland.to = 0; polThreads.forEach((T) => { T.to = 1; T.k = 1; }); music(null); film.view.liftK = 0; go(polAt, { el: 10, az: -8, dist: 6, h: 0.9 }, 2.4, 0.03); film.ask('What did Chopin’s music bring to<br>his nation and the world?', '肖邦的音乐给他的国家和世界带来了什么？', '14%'); };
         const T2 = () => { clean(); INK.to = sOfYear(1849) + 0.1; rollTo(TOTAL - 0.2, 4, true); show('bd7', 'concert', 'students', 'tv', 'listeners'); music(null); film.view.liftK = 0; sc.lit(50, TOTAL, 1); go(60, { el: 30, az: -6, dist: 16 }, 2.6, 0.05); film.ask('Do you know any other inspiring musicians?<br>Tell his or her story.', '你还知道哪些鼓舞人心的音乐家？讲讲他（她）的故事。', '16%'); };
-        const T2f = (lv) => () => { T2(); film.clearAsk(); showFrames(lv); };
+        const T2f = (lv) => () => { T2(); showFrames(lv); };          // 问题留在上面，下面是句子骨架
 
         // 复述：整卷总览，点一处回到那一幕
         const RETELL = [
