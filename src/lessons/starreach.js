@@ -22,6 +22,7 @@ import { buildSpace, SPACE_CSS, POS, RAD, AU, LY, MOON_YAW } from './kit/spaceSc
 import { enNum, zhNum } from './kit/distanceRail.js';
 import { createSfx } from './kit/sfx.js';
 import { assetUrl } from './kit/assetUrl.js';
+import { sentenceAnatomy, ANATOMY_CSS } from './kit/sentenceAnatomy.js';
 
 const ART = '/english/space/';
 const AUD = '/audio/yingyu-9s/u6/local/';
@@ -96,8 +97,44 @@ const NODES = [
   { c: 4, s: 5, x: 0.8, y: 0.42, t: 'reach the stars' },
 ];
 
+// 长难句拆开（第几段:第几句）：主干、修饰挂在哪个词上、每一块回答什么问题、中文怎么排
+const ANAT = {
+  'p2:0': {
+    nodes: [
+      { id: 'obj', t: 'The man-made object', kind: 'trunk', g: '人造物体' },
+      { id: 'which', t: 'which has travelled farthest from Earth', kind: 'mod', head: 'obj', q: 'Which object?', qz: '哪一个物体？', g: '离地球最远的' },
+      { id: 'is', t: 'is', kind: 'trunk', g: '是' },
+      { id: 'v1', t: 'Voyager 1.', kind: 'trunk', g: '旅行者 1 号。' },
+    ],
+    en: ['obj', 'which', 'is', 'v1'], zh: ['which', 'obj', 'is', 'v1'],
+  },
+  'p2:2': {
+    nodes: [
+      { id: 'cond', t: 'In case Voyager 1 is found by alien life,', kind: 'clause', head: 'carried', q: 'In what case?', qz: '什么情况下用得上？', g: '万一旅行者 1 号被外星生命发现，' },
+      { id: 'rec', t: 'a special record', kind: 'trunk', g: '特别唱片' },
+      { id: 'with', t: 'with sounds and pictures', kind: 'mod', head: 'rec', q: 'What kind of record?', qz: '什么样的唱片？', g: '载有……声音和图片的' },
+      { id: 'from', t: 'from Earth', kind: 'mod', head: 'with', q: 'From where?', qz: '从哪里来的？', g: '来自地球的' },
+      { id: 'carried', t: 'is carried on board.', kind: 'trunk', g: '被带上了飞船。' },
+    ],
+    en: ['cond', 'rec', 'with', 'from', 'carried'], zh: ['cond', 'from', 'with', 'rec', 'carried'],
+  },
+  'p4:3': {
+    nodes: [
+      { id: 'while', t: 'While this is not possible right now,', kind: 'clause', head: 'hope', q: 'Although…', qz: '虽然……', g: '虽然现在还做不到，' },
+      { id: 'with', t: 'with nations and scientists cooperating with one another,', kind: 'mod', head: 'hope', q: 'On what condition?', qz: '靠什么？', g: '只要各国和科学家们相互合作，' },
+      { id: 'hope', t: 'there is hope', kind: 'trunk', g: '就有希望' },
+      { id: 'that', t: 'that the necessary technology will be developed.', kind: 'mod', head: 'hope', q: 'Hope for what?', qz: '希望什么？', g: '需要的技术会被研发出来' },
+    ],
+    en: ['while', 'with', 'hope', 'that'], zh: null,
+  },
+};
+
 const CSS = `
 ${SPACE_CSS}
+${ANATOMY_CSS}
+.sr-sub .ana{pointer-events:auto;cursor:pointer;color:#ffcf86;font-size:.8em;margin:0 .3em 0 .15em;opacity:.75;vertical-align:.12em;transition:opacity .3s}
+.sr-sub .ana:hover{opacity:1}
+.sr-sub.lv1 .ana{display:none}
 .pt{position:absolute;inset:0;overflow:hidden;z-index:1;background:#02040a;transition:opacity 1.2s ease,transform .8s ease;pointer-events:none}
 .pt .lay{position:absolute;left:-4%;top:-4%;width:108%;height:108%;will-change:transform}
 .pt .lay img{position:absolute;display:block}
@@ -678,7 +715,7 @@ export default {
         let spans = [];
         const subLevel = () => { sub.classList.toggle('lv1', SUBL === 1); sub.classList.toggle('lv2', SUBL === 2); };
         const showText = (k) => {
-          subTx.innerHTML = TEXT[k].map(([en], i) => `<span class="s" data-i="${i}">${fmt(en)}</span>`).join(' ');
+          subTx.innerHTML = TEXT[k].map(([en], i) => `<span class="s" data-i="${i}">${fmt(en)}</span>${ANAT[`${k}:${i}`] ? `<span class="ana" data-a="${k}:${i}" title="拆开这一句">✦</span>` : ''}`).join(' ');
           spans = [...subTx.querySelectorAll('.s')]; subZh.textContent = ''; subKy.innerHTML = '';
           sub.classList.remove('off'); subLevel();
         };
@@ -690,7 +727,7 @@ export default {
           subZh.textContent = idx.map((i) => TEXT[ch.k][i][1]).join(' ');
           subKy.innerHTML = idx.flatMap((i) => keysOf(TEXT[ch.k][i][0])).map((x) => `<span>${x}</span>`).join('');
         };
-        subTx.addEventListener('click', (e) => { const x = e.target.closest('.s'); if (!x) return; const j = CH[ci].shots.findIndex((sh) => sh.s === +x.dataset.i); if (j >= 0) gotoShot(j, { seq: j === si + 1 }); });
+        subTx.addEventListener('click', (e) => { const an = e.target.closest('.ana'); if (an) { openAna(an.dataset.a); return; } const x = e.target.closest('.s'); if (!x) return; const j = CH[ci].shots.findIndex((sh) => sh.s === +x.dataset.i); if (j >= 0) gotoShot(j, { seq: j === si + 1 }); });
         // 字幕占了下面一块：太空往上挪，主角留在上面（画也往上提）
         function lift() {
           const w = innerWidth, hh = innerHeight, on = !!CH[ci]?.audio && !sub.classList.contains('off') && SUBL !== 2;
@@ -746,11 +783,13 @@ export default {
           lift();
         };
         const next = () => {
+          if (ANA?.on) { if (!ANA.step(1)) afterAna(); return; }
           const ch = CH[ci];
           if (si < ch.shots.length - 1) gotoShot(si + 1, { seq: true });
           else if (ci < CH.length - 1) enterChapter(ci + 1);
         };
         const prev = () => {
+          if (ANA?.on) { if (!ANA.step(-1)) afterAna(); return; }
           const ch = CH[ci], sh = ch.shots[si];
           if (narr?.playing && sh.s != null && narr.t - narr.cues[sh.s] > 1.6) { narr.seek(narr.cues[sh.s]); return; }          // 正读到一半：从这一句的开头再读
           if (si > 0) gotoShot(si - 1, { play: VOICE && !!narr?.playing });
@@ -794,11 +833,17 @@ export default {
         }
         bPrev.onclick = prev; bNext.onclick = next; bVoice.onclick = toggleVoice; bFx.onclick = () => { SFX_ON = !SFX_ON; sfx.setMuted(!SFX_ON); updCtl(); };
         bSub.onclick = () => { SUBL = (SUBL + 1) % 3; subLevel(); lift(); updCtl(); };
+        const ANA = sentenceAnatomy({ root, tick: W.tick, sfx });
+        let anaResume = false;
+        const openAna = (id) => { if (!ANAT[id]) return; anaResume = !!narr?.playing; narr?.pause(); sub.style.opacity = '0'; ANA.open(ANAT[id]); updCtl(); };
+        const afterAna = () => { sub.style.opacity = ''; if (anaResume && narr && VOICE) narr.play(); anaResume = false; updCtl(); };
+        S.ana = openAna;
         const onKey = (e) => {
           if (e.target?.closest?.('input,textarea,[contenteditable]')) return;
+          if (e.key === 'Escape' && ANA.on) { ANA.close(); afterAna(); return; }
           if (['ArrowRight', 'PageDown'].includes(e.key)) { e.preventDefault(); next(); }
           else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); prev(); }
-          else if (e.key === ' ') { e.preventDefault(); if (narr) toggleVoice(); else next(); }
+          else if (e.key === ' ') { e.preventDefault(); if (ANA.on) next(); else if (narr) toggleVoice(); else next(); }
         };
         addEventListener('keydown', onKey);
         let idleT = 0;
@@ -829,7 +874,7 @@ export default {
       },
       dispose() { dead = true; S.cleanup?.(); W?.dispose(); style?.remove(); },
       update() {},
-      debug: { get S() { return S; }, get at() { return S.state?.(); }, go: (c, s) => S.jumpTo?.(c, s), qa: [{ name: '李白', run: () => {}, wait: 1.0 }, { name: '第 2 段', run: () => S.jumpTo(2, 0), wait: 4 }, { name: '台阶', run: () => S.jumpTo(5, 3), wait: 3 }] },
+      debug: { get S() { return S; }, get at() { return S.state?.(); }, go: (c, s) => S.jumpTo?.(c, s), qa: [{ name: '李白', run: () => {}, wait: 1.0 }, { name: '第 2 段', run: () => S.jumpTo(2, 0), wait: 4 }, { name: '台阶', run: () => S.jumpTo(5, 2), wait: 3 }] },
     };
   },
 };
