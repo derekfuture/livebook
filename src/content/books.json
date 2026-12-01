@@ -4857,6 +4857,18 @@
     "fig": "Section A 1a",
     "sec": "Unit 7 Feel the Rhythm",
     "cap": "Section A 1a · 版本 D"
+   },
+   "u7lit1": {
+    "title": "Feel the Rhythm：听懂了，课本才活起来（立在书上）",
+    "fig": "Section A 1c",
+    "sec": "Unit 7 Feel the Rhythm",
+    "cap": "Section A 1c · 立在书上"
+   },
+   "u7lit2": {
+    "title": "Feel the Rhythm：听懂了，课本才活起来（面对面）",
+    "fig": "Section A 1c",
+    "sec": "Unit 7 Feel the Rhythm",
+    "cap": "Section A 1c · 面对面"
    }
   },
   "spots": [
@@ -4936,6 +4948,28 @@
      600
     ],
     "label": "Section A 1a · 版本 D"
+   },
+   {
+    "lesson": "u7lit1",
+    "page": 70,
+    "bbox": [
+     40,
+     380,
+     480,
+     600
+    ],
+    "label": "Section A 1c · 立在书上"
+   },
+   {
+    "lesson": "u7lit2",
+    "page": 70,
+    "bbox": [
+     40,
+     380,
+     480,
+     600
+    ],
+    "label": "Section A 1c · 面对面"
    }
   ]
  }
