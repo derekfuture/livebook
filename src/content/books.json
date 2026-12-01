@@ -4869,6 +4869,12 @@
     "fig": "Section A 1c",
     "sec": "Unit 7 Feel the Rhythm",
     "cap": "Section A 1c · 面对面"
+   },
+   "u7clear": {
+    "title": "Feel the Rhythm：听清楚了，世界就清楚了",
+    "fig": "Section A 1c",
+    "sec": "Unit 7 Feel the Rhythm",
+    "cap": "Section A 1c · 听清楚了，世界就清楚了"
    }
   },
   "spots": [
@@ -4970,6 +4976,17 @@
      600
     ],
     "label": "Section A 1c · 面对面"
+   },
+   {
+    "lesson": "u7clear",
+    "page": 70,
+    "bbox": [
+     40,
+     380,
+     480,
+     600
+    ],
+    "label": "Section A 1c · 听清楚了，世界就清楚了"
    }
   ]
  }
