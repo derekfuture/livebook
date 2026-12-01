@@ -4875,6 +4875,24 @@
     "fig": "Section A 1c",
     "sec": "Unit 7 Feel the Rhythm",
     "cap": "Section A 1c · 听清楚了，世界就清楚了"
+   },
+   "u7im1": {
+    "title": "Feel the Rhythm：话筒在你手里（方向一）",
+    "fig": "Section A 1c",
+    "sec": "Unit 7 Feel the Rhythm",
+    "cap": "Section A 1c · 方向一 话筒在你手里"
+   },
+   "u7im3": {
+    "title": "Feel the Rhythm：办一场新年音乐会（方向三）",
+    "fig": "Section A 1c",
+    "sec": "Unit 7 Feel the Rhythm",
+    "cap": "Section A 1c · 方向三 办一场新年音乐会"
+   },
+   "u7im2": {
+    "title": "Feel the Rhythm：你就是课文里的那个人（方向二）",
+    "fig": "Section A 1c",
+    "sec": "Unit 7 Feel the Rhythm",
+    "cap": "Section A 1c · 方向二 你就是课文里的那个人"
    }
   },
   "spots": [
@@ -4987,6 +5005,39 @@
      600
     ],
     "label": "Section A 1c · 听清楚了，世界就清楚了"
+   },
+   {
+    "lesson": "u7im1",
+    "page": 70,
+    "bbox": [
+     40,
+     380,
+     480,
+     600
+    ],
+    "label": "Section A 1c · 方向一 话筒在你手里"
+   },
+   {
+    "lesson": "u7im3",
+    "page": 70,
+    "bbox": [
+     40,
+     380,
+     480,
+     600
+    ],
+    "label": "Section A 1c · 方向三 办一场新年音乐会"
+   },
+   {
+    "lesson": "u7im2",
+    "page": 70,
+    "bbox": [
+     40,
+     380,
+     480,
+     600
+    ],
+    "label": "Section A 1c · 方向二 你就是课文里的那个人"
    }
   ]
  }
