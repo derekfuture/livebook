@@ -1,12 +1,12 @@
 // 校验翻译数据：每个批次的键表里还有哪些没翻、译文是否保住了 HTML 标签、文件能不能解析。
-// 用法：node tools/i18n_check.mjs [批次名]
+// 用法：node tools/i18n_check.mjs [批次名] [lang]   lang 缺省 = 日文链 data/；en = 英文链 data-en/
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, '$1')), '..');
 const KEYS = path.join(root, 'i18n', 'keys');
-const DATA = path.join(root, 'src', 'i18n', 'data');
+const DATA = path.join(root, 'src', 'i18n', process.argv[3] === 'en' ? 'data-en' : 'data');
 const only = process.argv[2];
 
 const batches = fs.readdirSync(KEYS).filter((f) => f.endsWith('.json') && !f.endsWith('.frag.json') && f !== 'manifest.json').map((f) => f.replace(/\.json$/, ''));

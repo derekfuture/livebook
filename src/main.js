@@ -15,13 +15,18 @@ import { getBook, bookList, bookHref, shelfHref, currentBookId, getManifest, fil
 import { bootHome } from './home/Home.js';
 import { bookmark, rememberLast } from './home/progress.js';
 import { bootGeoWorld } from './world/GeoWorld.js';
-import { getLang, setLang, T, tHTML, registerDict } from './i18n/i18n.js';
+import { getLang, setLang, T, tHTML, registerDict, registerDictEn } from './i18n/i18n.js';
 import UI_JA from './i18n/ui-ja.js';
 import DATA from './i18n/data/all.js';
+import UI_EN from './i18n/ui-en.js';
+import DATA_EN from './i18n/data-en/all.js';
 
 // 双语字典：活页/目录的译文批次在前，界面固定文字在后（优先）
 for (const d of Object.values(DATA)) registerDict(d);
 registerDict(UI_JA);
+// 英文字典：同样的结构，注册到英文链（ui-en 最后注册优先）
+for (const d of Object.values(DATA_EN)) registerDictEn(d);
+registerDictEn(UI_EN);
 
 // 语言切换器（右上角）：存偏好后刷新，整页按新语言重画
 addEventListener('DOMContentLoaded', () => {
