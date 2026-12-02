@@ -4893,6 +4893,12 @@
     "fig": "Section A 1c",
     "sec": "Unit 7 Feel the Rhythm",
     "cap": "Section A 1c · 方向二 你就是课文里的那个人"
+   },
+   "u7holo": {
+    "title": "Chopin: A Great Inspiration（全息试做）",
+    "fig": "Section B 1b",
+    "sec": "Unit 7 Feel the Rhythm",
+    "cap": "Section B 1b · 全息试做"
    }
   },
   "spots": [
@@ -5038,6 +5044,17 @@
      600
     ],
     "label": "Section A 1c · 方向二 你就是课文里的那个人"
+   },
+   {
+    "lesson": "u7holo",
+    "page": 74,
+    "bbox": [
+     40,
+     380,
+     480,
+     600
+    ],
+    "label": "Section B 1b · 全息试做"
    }
   ]
  }
