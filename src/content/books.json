@@ -4905,6 +4905,12 @@
     "fig": "Section B 1b",
     "sec": "Unit 7 Feel the Rhythm",
     "cap": "Section B 1b · 沙盘试做"
+   },
+   "u7grow": {
+    "title": "Chopin: A Great Inspiration（读到哪，长到哪）",
+    "fig": "Section B 1b",
+    "sec": "Unit 7 Feel the Rhythm",
+    "cap": "Section B 1b · 读到哪，长到哪"
    }
   },
   "spots": [
@@ -5072,6 +5078,17 @@
      600
     ],
     "label": "Section B 1b · 沙盘试做"
+   },
+   {
+    "lesson": "u7grow",
+    "page": 74,
+    "bbox": [
+     40,
+     380,
+     480,
+     600
+    ],
+    "label": "Section B 1b · 读到哪，长到哪"
    }
   ]
  }
