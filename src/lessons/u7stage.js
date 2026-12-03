@@ -430,8 +430,8 @@ export default {
       fragmentShader: 'uniform float uT; uniform float uA; uniform vec3 uC; varying vec2 vUv; varying vec3 vN; varying vec3 vV; void main() { float f = pow(abs(dot(normalize(vN), normalize(vV))), 1.4); float ends = smoothstep(0.0, 0.2, vUv.y) * smoothstep(1.0, 0.8, vUv.y); float flow = 0.7 + 0.3 * sin(vUv.y * 22.0 + uT * 5.0); gl_FragColor = vec4(uC, uA * f * ends * flow * 0.5); }',
       transparent: true, depthWrite: false, side: THREE.DoubleSide, toneMapped: false,
     });
-    let gaze = null; const GZ = { a: 0, to: 0, mode: 'down' };
-    const gazeOn = (mode = 'down', v = 1) => { GZ.mode = mode; GZ.to = v; };
+    let gaze = null; const GZ = { a: 0, to: 0, mode: 'down', until: 0 };
+    const gazeOn = (mode = 'down', v = 1) => { GZ.mode = mode; GZ.to = v * 0.8; GZ.until = v ? now() + 1.8 : 0; };          // 目光只闪一下（一束光落下去再淡掉），不一直挂在画面上
     // 动作：慢放一遍，身上留下淡淡的残影（像长曝光）
     const GHOSTS = [];
     const snapGhost = (P, a) => { const g = P.root.clone(true), mat = new THREE.MeshBasicMaterial({ color: 0xa9c4ff, transparent: true, opacity: a, depthWrite: false }); g.traverse((o) => { if (o.isMesh) { o.material = mat; o.castShadow = o.receiveShadow = false; o.raycast = () => {}; o.userData.noFrame = true; } }); P.root.parent.add(g); GHOSTS.push({ g, mat, a, age: 0, out: false }); };
@@ -669,13 +669,13 @@ export default {
       { at: 46, run: () => { OBJ.glowTo = 1; mood('gold'); auto('valuable'); } },
     ];
     const TABLEAU = [          // 每句读完停下来时摆着的样子（讲）
-      () => { ACT.folk.dimTo = 0; ACT.bal.dimTo = 0.3; RIM.folk.to = 0.45; RIM.bal.to = 0; RIM.chopin.to = 0; if (S.L.ring) RINGS.folk.holdTo = 1; gazeOn('down', 0.8); SP.follow = 'folk'; },
+      () => { ACT.folk.dimTo = 0; ACT.bal.dimTo = 0.3; RIM.folk.to = 0.45; RIM.bal.to = 0; RIM.chopin.to = 0; if (S.L.ring) RINGS.folk.holdTo = 1; SP.follow = 'folk'; },
       () => { ACT.chopin.dimTo = 0; ACT.folk.dimTo = 0.2; ACT.bal.dimTo = 0.6; RIM.chopin.to = 0.45; RIM.folk.to = 0.25; RIM.bal.to = 0; if (S.L.ring) { RINGS.chopin.holdTo = 0.85; RINGS.folk.holdTo = 0.6; } gazeOn('down', 0); SP.follow = 'both'; },
-      () => { ACT.folk.dimTo = 0; ACT.bal.dimTo = 0.25; ACT.chopin.dimTo = 0.35; RIM.folk.to = 0.45; RIM.bal.to = 0; RIM.chopin.to = 0; if (S.L.ring) RINGS.folk.holdTo = 0.85; gazeOn('up', 0.8); SP.follow = 'folk'; },
+      () => { ACT.folk.dimTo = 0; ACT.bal.dimTo = 0.25; ACT.chopin.dimTo = 0.35; RIM.folk.to = 0.45; RIM.bal.to = 0; RIM.chopin.to = 0; if (S.L.ring) RINGS.folk.holdTo = 0.85; SP.follow = 'folk'; },
     ];
 
     // ── 状态
-    const S = { mode: 'idle', si: 0, wi: -1, bi: 0, ts: 1, tsTo: 1, t: 0, endFreeze: false, readPos: 0, sayEnd: 0, hover: false, pulsed: new Set(), rate: 1, L: { light: true, ring: true, words: true, terms: true } };
+    const S = { mode: 'idle', si: 0, wi: -1, bi: 0, ts: 1, tsTo: 1, t: 0, endFreeze: false, readPos: 0, sayEnd: 0, hover: false, pulsed: new Set(), rate: 1, L: { light: true, ring: false, words: true, terms: true } };
     const audio = new Audio(); audio.preload = 'auto'; audio.src = AUD + 'p5.m4a';
     let fake = null;
     const tNow = () => (fake ? fake.t : audio.currentTime);
@@ -695,7 +695,7 @@ export default {
     };
     const clearFX = () => {
       wordsOut(); restoreTemp();
-      if (FZ) { for (const k in FZ.dims) ACT[k].dimTo = FZ.dims[k]; for (const k of MAIN) { RINGS[k].holdTo = FZ.rings[k]; RIM[k].to = FZ.rims[k]; } GZ.to = FZ.gaze.to; GZ.mode = FZ.gaze.mode; SP.follow = FZ.follow; }
+      if (FZ) { for (const k in FZ.dims) ACT[k].dimTo = FZ.dims[k]; for (const k of MAIN) { RINGS[k].holdTo = FZ.rings[k]; RIM[k].to = FZ.rims[k]; } GZ.to = 0; GZ.until = 0; SP.follow = FZ.follow; }
     };
     const tapSpan = (p) => { const key = NOTE_OF[p], s = sentOf(p); return ORDER.filter((q) => NOTE_OF[q] === key && sentOf(q) === s); };
     const tapPiece = (p) => {
@@ -820,12 +820,12 @@ export default {
       const out = { t, aspect: w / h, inner: (w - pad * 2) / w }; XTEX.set(key, out); return out;
     };
     const ST = new THREE.Group(); ST.visible = false; Wd.add(ST);          // 整块句子：一个立体的东西，面朝 GDIR；镜头从 CAMDIR（稍微偏左）看，前后几层错开
-    const GDIR = new V3(-0.17, 0.44, 0.88).normalize(), CAMDIR = [-0.17, 0.44, 0.88], STQ = new THREE.Quaternion();          // 字正对着镜头（一行字在画面上是平的）；前后几层靠远近和轻轻的左右转看出来
-    const EXP = { on: false, si: 0, nodes: [], hooks: [], sel: null, phase: 'off', pt: 0, tok: 0, A: new V3(), sway: 0 };
+    const GDIR = new V3(-0.17, 0.44, 0.88).normalize(), CAMDIR = [-0.17, 0.44, 0.88], STQ = new THREE.Quaternion(), YAW_EX = 0.3;          // 字正对着镜头；拆开时整块往右转一点，前后几层错开（爆炸的立体感）
+    const EXP = { on: false, si: 0, nodes: [], hooks: [], sel: null, phase: 'off', pt: 0, tok: 0, A: new V3(), sway: 0, yaw: 0 };
     const expBy = (id) => EXP.nodes.find((n) => n.id === id);
     const pageSpot = (ps) => { let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; for (const p of ps) { const b = boxOf(p); x0 = Math.min(x0, b[0]); x1 = Math.max(x1, b[2]); y0 = Math.min(y0, b[1]); y1 = Math.max(y1, b[3]); } return pageAt(LEFT, (x0 + x1) / 2, (y0 + y1) / 2, 0.01); };
     const toST = (pWd) => ST.worldToLocal(Wd.localToWorld(pWd.clone()));
-    const HT = 0.1, HM = 0.088, DY = 0.21, DZ = 0.17, GAP = 0.06;
+    const HT = 0.1, HM = 0.088, DY = 0.21, DZ = 0.32, GAP = 0.06;
     const orderOf = (n) => { const p = n.ps[0]; return p === 'a16' ? 16 : p === 'b16' ? 16.5 : p; };
     const plane = (tex, h, ro) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(h * tex.aspect, h), new THREE.MeshBasicMaterial({ map: tex.t, transparent: true, opacity: 0, depthTest: false, depthWrite: false, toneMapped: false })); m.renderOrder = ro; m.userData.noFrame = true; ST.add(m); return m; };
     const layLine = () => {          // 合回一行：按英语原来的顺序（太长折成两行）
@@ -841,7 +841,7 @@ export default {
       for (const n of hung) { const h = expBy(n.head), x0 = Math.max(h.T.x - n.w / 2, right + 0.08); n.T.set(x0 + n.w / 2, -DY, -DZ); right = x0 + n.w; }
       for (const n of N.filter((m) => m.kind === 'next')) n.T.set(-tot / 2 + n.w / 2, DY * 0.92, -DZ * 1.5);
     };
-    const expFrame = () => { ST.updateMatrixWorld(true); const lo = new V3(1e9, 1e9, 1e9), hi = new V3(-1e9, -1e9, -1e9), pt = new V3(); for (const n of EXP.nodes) for (const P of [n.T, n.L]) for (const [sx, sy] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) { pt.set(P.x + (sx * n.w) / 2, P.y + sy * n.h * 1.3, P.z); Wd.worldToLocal(ST.localToWorld(pt)); lo.min(pt); hi.max(pt); } const th = TH.position; lo.min(new V3(th.x - 0.62, 0.05, th.z - 0.5)); hi.max(new V3(th.x + 0.62, 0.8, th.z + 0.55)); frames.exp.position.copy(lo).add(hi).multiplyScalar(0.5); frames.exp.scale.set(hi.x - lo.x, hi.y - lo.y, hi.z - lo.z); };
+    const expFrame = () => { const lo = new V3(1e9, 1e9, 1e9), hi = new V3(-1e9, -1e9, -1e9), pt = new V3(), qT = STQ.clone().multiply(new THREE.Quaternion().setFromAxisAngle(new V3(0, 1, 0), YAW_EX)); for (const [key, q] of [['L', STQ], ['T', qT]]) { ST.quaternion.copy(q); ST.updateMatrixWorld(true); for (const n of EXP.nodes) for (const [sx, sy] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) { const P = n[key]; pt.set(P.x + (sx * n.w) / 2, P.y + sy * n.h * 1.3, P.z); Wd.worldToLocal(ST.localToWorld(pt)); lo.min(pt); hi.max(pt); } } ST.quaternion.copy(STQ); ST.updateMatrixWorld(true); const th = TH.position; lo.min(new V3(th.x - 0.62, 0.05, th.z - 0.5)); hi.max(new V3(th.x + 0.62, 0.8, th.z + 0.55)); frames.exp.position.copy(lo).add(hi).multiplyScalar(0.5); frames.exp.scale.set(hi.x - lo.x, hi.y - lo.y, hi.z - lo.z); };
     const expLight = () => {          // 拆开时每一块说的那部分都淡淡亮着；点了一块就只亮它说的那部分
       if (!S.L.light) return;
       for (const k of MAIN) RIM[k].to = 0;
@@ -856,7 +856,7 @@ export default {
       if (instant) { expKill(); return; }
       if (EXP.phase === 'fold' || EXP.phase === 'sink') return;
       EXP.phase = 'fold'; EXP.pt = 0; EXP.sel = null;
-      if (FZ) { for (const k of MAIN) { RIM[k].to = FZ.rims[k]; RINGS[k].holdTo = FZ.rings[k]; } GZ.to = FZ.gaze.to; GZ.mode = FZ.gaze.mode; }
+      if (FZ) { for (const k of MAIN) { RIM[k].to = FZ.rims[k]; RINGS[k].holdTo = FZ.rings[k]; } GZ.to = 0; GZ.until = 0; }
       setFrame('play', DIR['f' + S.si] || DIR.play); setBtn();
     };
     const expOpen = (si) => {
@@ -889,17 +889,18 @@ export default {
       say(ANAT5[si].flatMap((d) => d.ps)); setBtn();
     };
     const expStep = (d) => { if (d > 0) expClose(); };
-    const expSet = (v) => { if (!EXP.on) return; EXP.phase = v < 0.5 ? 'line' : 'split'; EXP.pt = 0; };          // 测试用：合回一行 / 拆开
+    const expSet = (v) => { if (!EXP.on || EXP.phase === 'fold' || EXP.phase === 'sink') return; EXP.phase = v < 0.5 ? 'line' : 'split'; EXP.pt = 0; if (EXP.phase === 'split') expLight(); setBtn(); };          // 面板上的“原句 / 拆开”
     const expTap = (n) => { if (!n || !EXP.on || EXP.phase === 'fold' || EXP.phase === 'sink') return; EXP.sel = EXP.sel === n ? null : n; expLight(); if (EXP.sel) say(n.ps); setBtn(); };
     const expUpdate = (dtR) => {
       if (!EXP.on) return;
       EXP.pt += dtR;
-      if (EXP.phase === 'rise' && EXP.pt > 1.15) { EXP.phase = 'split'; EXP.pt = 0; expLight(); }
+      if (EXP.phase === 'rise' && EXP.pt > 1.15) { EXP.phase = 'split'; EXP.pt = 0; expLight(); setBtn(); }
       if (EXP.phase === 'fold' && EXP.pt > 0.45) { EXP.phase = 'sink'; EXP.pt = 0; }
       if (EXP.phase === 'sink' && EXP.pt > 0.6) { expKill(); return; }
       const ph = EXP.phase, open = ph === 'split', tg = new V3();
       EXP.sway = damp(EXP.sway, open ? 1 : 0, 2, dtR);          // 拆开以后轻轻地左右转一点点：前后几层错开得更明显
-      ST.quaternion.copy(STQ).multiply(new THREE.Quaternion().setFromAxisAngle(new V3(0, 1, 0), Math.sin(now() * 0.9) * 0.045 * EXP.sway));
+      EXP.yaw = damp(EXP.yaw, open ? YAW_EX : 0, 2.2, dtR);          // 拆开时整块往右转一点：几层错开，看得出前后
+      ST.quaternion.copy(STQ).multiply(new THREE.Quaternion().setFromAxisAngle(new V3(0, 1, 0), EXP.yaw + Math.sin(now() * 0.9) * 0.03 * EXP.sway));
       for (const n of EXP.nodes) {
         if (ph === 'sink') tg.copy(toST(pageSpot(n.ps))); else if (open) tg.copy(n.T); else tg.copy(n.L);
         const go = ph !== 'rise' || EXP.pt > n.i * 0.06;
@@ -939,12 +940,13 @@ export default {
       MEL.notes.forEach((s, j) => { const u = (MEL.t * 0.32 + j / MEL.notes.length) % 1; s.position.set(src.x + Math.sin(u * 5 + j * 2.1) * 0.05 + (j - 2) * 0.012, src.y + u * 0.3, src.z + Math.cos(u * 4 + j) * 0.03); s.material.color.copy(melCol); s.material.opacity = MEL.a * Math.sin(u * Math.PI) * (0.65 + hi * 0.35) * (1 - grey * 0.4); s.scale.setScalar((0.05 + 0.025 * hi) * (0.8 + 0.4 * Math.sin(u * Math.PI))); });
     };
 
-    // ── 左边纸面板：像一本好的英文读物——第 5 段原文排好（高亮和书上同步：正在读的像荧光笔划过，说到谁留下谁的颜色），
-    //   一个圆的朗读键（外圈是读到哪了），语速是一个小标签（点一下换 0.75× / 1× / 1.25×），下面几颗显示开关，各带一个小记号。
-    //   没导入课本、或者书转到下面去了，看这里一样。
+    // ── 左边纸面板：像一本好的英文读物。上面一块控制钉在面板顶上（往下翻原文时也一直在）：圆的朗读键（外圈是读到哪了）、
+    //   语速小标签（点一下换 0.75× / 1× / 1.25×）、三颗显示开关（名字直接说管什么）；看句子结构时多一个“原句 / 拆开”的开关。
+    //   下面是第 5 段原文（高亮和书上同步：正在读的像荧光笔划过，说到谁留下谁的颜色），句末金色 ✦。没导入课本也照样能用。
     const PCSS = `
 .u7r{margin-top:4px;font-family:Georgia,"Times New Roman",serif;color:#2a2520}
-.u7r .bar{display:flex;align-items:center;gap:14px;margin:6px 0 4px}
+.u7r .ctl{position:sticky;top:-10px;z-index:3;background:#f8f2e3;margin:0 -4px;padding:8px 4px 12px;box-shadow:0 12px 12px -14px rgba(90,70,40,.45)}
+.u7r .bar{display:flex;align-items:center;gap:14px}
 .u7r .play{position:relative;flex:0 0 auto;width:50px;height:50px;border-radius:50%;border:0;background:#2b2622;color:#fbf6ec;display:grid;place-items:center;cursor:pointer;box-shadow:0 6px 14px rgba(43,38,34,.28);transition:transform .15s}
 .u7r .play:hover{transform:scale(1.05)}
 .u7r .play:active{transform:scale(.97)}
@@ -955,7 +957,24 @@ export default {
 .u7r .meta span{display:block;margin-top:3px;font:12.5px/1.3 var(--song);color:#8a7d64}
 .u7r .rate{flex:0 0 auto;border:1px solid rgba(120,100,60,.28);background:#fffaf0;border-radius:999px;padding:6px 12px;font:600 13px/1 Georgia,serif;color:#5a4e3c;cursor:pointer;transition:background .2s,box-shadow .2s}
 .u7r .rate:hover{background:#fff;box-shadow:0 2px 8px rgba(90,70,40,.14)}
-.u7r .txt{font:18px/2 Georgia,"Times New Roman",serif;margin:14px 0 6px;padding:12px 2px 10px;border-top:1px solid rgba(120,100,60,.22);border-bottom:1px solid rgba(120,100,60,.22);hyphens:none}
+.u7r .tgs{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.u7r .tg{display:inline-flex;align-items:center;gap:7px;padding:7px 12px 7px 10px;border-radius:999px;border:1px solid rgba(120,100,60,.24);background:transparent;font:13px/1 var(--song);color:#8a7d64;cursor:pointer;transition:background .2s,box-shadow .2s,color .2s,border-color .2s}
+.u7r .tg.on{background:#fffaf0;border-color:rgba(120,100,60,.12);color:#2a2520;box-shadow:0 2px 8px rgba(90,70,40,.13)}
+.u7r .tg i{display:inline-block;flex:0 0 auto;font-style:normal;opacity:.35;transition:opacity .2s}
+.u7r .tg.on i{opacity:1}
+.u7r .tg .mk-light{width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 40% 40%,#fff4d0,#e3a63a 60%,#c76b3a);box-shadow:0 0 6px rgba(227,166,58,.8)}
+.u7r .tg .mk-words{font:italic 600 13px/1 Georgia,serif;color:#3d6fd0}
+.u7r .tg .mk-terms{font:11px/1 var(--song);color:#fffaf0;background:#6b5f48;border-radius:3px;padding:2px 3px}
+.u7r .swrow{display:none;align-items:center;gap:10px;margin-top:12px}
+.u7r .swrow.on{display:flex}
+.u7r .swrow .lbl{font:13px/1 var(--song);color:#6b5f48}
+.u7r .sw{position:relative;display:inline-flex;background:rgba(120,100,60,.11);border-radius:999px;padding:3px}
+.u7r .sw button{position:relative;z-index:1;display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;padding:6px 13px;font:13px/1 var(--song);color:#8a7d64;cursor:pointer;transition:color .2s}
+.u7r .sw button svg{width:18px;height:11px;fill:currentColor}
+.u7r .sw button.on{color:#2a2520}
+.u7r .sw .th{position:absolute;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);border-radius:999px;background:#fffaf0;box-shadow:0 2px 6px rgba(90,70,40,.18);transition:transform .28s cubic-bezier(.3,.7,.3,1)}
+.u7r .sw.ex .th{transform:translateX(100%)}
+.u7r .txt{font:18px/2 Georgia,"Times New Roman",serif;margin:12px 0 6px;padding:10px 2px 10px;border-bottom:1px solid rgba(120,100,60,.22);hyphens:none}
 .u7r .w{cursor:pointer;padding:0 .5px;border-radius:2px;transition:background .3s,color .3s,box-shadow .2s;background-repeat:no-repeat}
 .u7r .w.unread{cursor:default;color:#5c544b}
 .u7r .w.fo{background-image:linear-gradient(transparent 60%,rgba(224,90,78,.3) 60%,rgba(224,90,78,.3) 94%,transparent 94%)}
@@ -973,30 +992,31 @@ export default {
 .u7r .star.off{opacity:.18;pointer-events:none}
 .u7r .star.lit{text-shadow:0 0 10px rgba(200,144,42,.75)}
 .u7r .hint{min-height:18px;margin:2px 0 0;font:italic 13px/1.4 Georgia,var(--song);color:#8a7d64}
-.u7r .tgs{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.u7r .tg{display:inline-flex;align-items:center;gap:7px;padding:7px 12px 7px 10px;border-radius:999px;border:1px solid rgba(120,100,60,.24);background:transparent;font:13px/1 var(--song);color:#8a7d64;cursor:pointer;transition:background .2s,box-shadow .2s,color .2s,border-color .2s}
-.u7r .tg.on{background:#fffaf0;border-color:rgba(120,100,60,.12);color:#2a2520;box-shadow:0 2px 8px rgba(90,70,40,.13)}
-.u7r .tg i{display:inline-block;flex:0 0 auto;font-style:normal;opacity:.35;transition:opacity .2s}
-.u7r .tg.on i{opacity:1}
-.u7r .tg .mk-light{width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 40% 40%,#fff4d0,#e3a63a 60%,#5b8ff0);box-shadow:0 0 6px rgba(227,166,58,.8)}
-.u7r .tg .mk-ring{width:10px;height:10px;border-radius:50%;border:2px solid #e0503f;box-sizing:border-box}
-.u7r .tg .mk-words{font:italic 600 13px/1 Georgia,serif;color:#3d6fd0}
-.u7r .tg .mk-terms{font:11px/1 var(--song);color:#fffaf0;background:#6b5f48;border-radius:3px;padding:2px 3px}
 `;
-    const PNL = { el: null, words: new Map(), stars: [], play: null, ring: null, meta: null, sub: null, rateBtn: null, hint: null, tog: {}, style: null };
+    const PNL = { el: null, words: new Map(), stars: [], play: null, ring: null, icon: null, sub: null, rateBtn: null, hint: null, tog: {}, sw: null, swRow: null, swB: [], style: null };
     const TOTAL = WORDS.words[WORDS.words.length - 1].e;
     const MARKS = [{ un: [8, 9, 10, 11, 12, 13, 14, 15, 'a16'], bx: [17, 18, 19] }, { un: [], bx: [24, 26] }, { un: [33, 34, 35, 36, 37, 38, 40, 41, 42, 43, 44, 45, 46, 47, 48], bx: [39] }];
     const ICON = { play: '<svg viewBox="0 0 20 20"><path d="M6 3.5v13l10.5-6.5z" fill="currentColor"/></svg>', pause: '<svg viewBox="0 0 20 20"><rect x="4.5" y="3.5" width="4" height="13" rx="1" fill="currentColor"/><rect x="11.5" y="3.5" width="4" height="13" rx="1" fill="currentColor"/></svg>', back: '<svg viewBox="0 0 20 20"><path d="M10 4a6 6 0 1 1-5.6 3.9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M3.2 3.6l1.3 4.6 4.5-1.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>', fold: '<svg viewBox="0 0 20 20"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>' };
+    const SWI = { line: '<svg viewBox="0 0 20 12"><rect x="1" y="5" width="18" height="2.2" rx="1.1"/></svg>', layers: '<svg viewBox="0 0 20 12"><rect x="1" y="0.8" width="11" height="2.2" rx="1.1"/><rect x="5" y="4.9" width="12" height="2.2" rx="1.1" opacity=".72"/><rect x="8" y="9" width="11" height="2.2" rx="1.1" opacity=".45"/></svg>' };
     const mk = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
     const buildPanel = (u) => {
       PNL.style = document.createElement('style'); PNL.style.textContent = PCSS; document.head.appendChild(PNL.style);
-      const box = (PNL.el = mk('div', 'u7r'));
+      const box = (PNL.el = mk('div', 'u7r')), ctl = mk('div', 'ctl');
       const bar = mk('div', 'bar');
-      PNL.play = mk('button', 'play'); PNL.play.title = '空格'; PNL.play.onclick = () => toggle(); PNL.ring = mk('span', 'ring'); PNL.play.append(PNL.ring);
-      const icon = mk('span', 'ic'); PNL.play.append(icon); PNL.icon = icon;
-      PNL.meta = mk('div', 'meta'); const bt = mk('b', '', 'Paragraph 5'); PNL.sub = mk('span', '', ''); PNL.meta.append(bt, PNL.sub);
+      PNL.play = mk('button', 'play'); PNL.play.title = '空格'; PNL.play.onclick = () => toggle(); PNL.ring = mk('span', 'ring'); PNL.icon = mk('span', 'ic'); PNL.play.append(PNL.ring, PNL.icon);
+      const meta = mk('div', 'meta'); PNL.sub = mk('span', '', ''); meta.append(mk('b', '', 'Paragraph 5'), PNL.sub);
       PNL.rateBtn = mk('button', 'rate', '1×'); PNL.rateBtn.title = '语速'; PNL.rateBtn.onclick = () => { const rs = [0.75, 1, 1.25]; S.rate = rs[(rs.indexOf(S.rate) + 1) % rs.length]; audio.playbackRate = S.rate; panelSync(); };
-      bar.append(PNL.play, PNL.meta, PNL.rateBtn); box.append(bar);
+      bar.append(PNL.play, meta, PNL.rateBtn); ctl.append(bar);
+      const tgs = mk('div', 'tgs');
+      for (const [key, name] of [['light', '画面高亮'], ['words', '飘出的英文'], ['terms', '词性标注']]) {
+        const b = mk('button', 'tg'), i = mk('i', `mk-${key}`, key === 'words' ? 'Aa' : key === 'terms' ? '主' : ''); b.append(i, document.createTextNode(name));
+        b.onclick = () => { S.L[key] = !S.L[key]; layerSync(); panelSync(); }; tgs.append(b); PNL.tog[key] = b;
+      }
+      ctl.append(tgs);
+      const swRow = (PNL.swRow = mk('div', 'swrow')), sw = (PNL.sw = mk('div', 'sw')), th = mk('span', 'th'); sw.append(th);
+      for (const [v, name, ic] of [[0, '原句', SWI.line], [1, '拆开', SWI.layers]]) { const b = mk('button', ''); b.innerHTML = ic; b.append(document.createTextNode(name)); b.onclick = () => expSet(v); sw.append(b); PNL.swB.push(b); }
+      swRow.append(mk('span', 'lbl', '句子结构'), sw); ctl.append(swRow);
+      box.append(ctl);
       const txt = mk('div', 'txt'), ws = WORDS.words;
       const addWord = (p, text) => { const sp = mk('span', 'w', text); sp.onclick = () => { if (!ready || startOf(p) > OV.readT + 0.01) return; if (EXP.on) expClose(true); if (S.mode === 'play') pause(); if (S.mode === 'freeze') tapPiece(p); }; txt.append(sp); PNL.words.set(p, sp); };
       for (let i = 0; i < ws.length; i++) {
@@ -1008,14 +1028,8 @@ export default {
       }
       box.append(txt);
       PNL.hint = mk('p', 'hint', ''); box.append(PNL.hint);
-      const tgs = mk('div', 'tgs');
-      for (const [key, name] of [['light', '结构光'], ['ring', '光圈'], ['words', '英文'], ['terms', '词性']]) {
-        const b = mk('button', 'tg'), i = mk('i', `mk-${key}`, key === 'words' ? 'Aa' : key === 'terms' ? '主' : ''); b.append(i, document.createTextNode(name));
-        b.onclick = () => { S.L[key] = !S.L[key]; layerSync(); panelSync(); }; tgs.append(b); PNL.tog[key] = b;
-      }
-      box.append(tgs);
       u.controls?.append(box);
-      u.status?.('点圆键朗读，书中间跟着长出一座小剧场；每句读完会停：点原文里的词，看它在世界里是谁；点句末的 ✦，看这一句是怎么搭起来的。');
+      u.status?.('点圆键朗读；每句读完会停：点原文里的词看它是谁，点句末的 ✦ 看这一句怎么搭起来。');
       panelSync();
     };
     const panelSync = () => {
@@ -1023,7 +1037,7 @@ export default {
       const playing = S.mode === 'play';
       PNL.icon.innerHTML = EXP.on ? ICON.fold : playing ? ICON.pause : S.mode === 'freeze' && S.endFreeze && S.si >= SENT.length - 1 ? ICON.back : ICON.play;
       PNL.ring.style.setProperty('--p', `${Math.round(clamp01(OV.readT / TOTAL) * 100)}%`);
-      PNL.sub.textContent = EXP.on ? `第 ${EXP.si + 1} 句 · 句子的结构` : S.mode === 'idle' ? '第 5 段 · 点圆键开始朗读' : playing ? '朗读中…' : S.endFreeze ? `读完第 ${S.si + 1} 句 · 点词，或点 ✦ 看结构` : '停在这里 · 点词看它是谁';
+      PNL.sub.textContent = EXP.on ? `第 ${EXP.si + 1} 句 · 句子结构` : S.mode === 'idle' ? '第 5 段 · 点圆键开始朗读' : playing ? '朗读中…' : S.endFreeze ? `读完第 ${S.si + 1} 句 · 点词，或点 ✦ 看结构` : '停在这里 · 点词看它是谁';
       PNL.rateBtn.textContent = `${S.rate}×`;
       PNL.hint.textContent = EXP.on ? '点一块，看它说的是谁、怎么读、什么意思；再点 ✦ 或空格，句子合回书上。' : '';
       const chunk = OV.chunk >= 0 && OV.upto != null ? CHUNKS[OV.chunk].slice(0, CHUNKS[OV.chunk].indexOf(OV.upto) + 1) : [], M = OV.marks >= 0 ? MARKS[OV.marks] : null, cls = { folk: 'fo', bal: 'ba', chopin: 'ch' };
@@ -1033,6 +1047,7 @@ export default {
       }
       for (const st of PNL.stars) { st.el.classList.toggle('off', !(endOf(st.last) <= OV.readT + 0.05) || S.mode === 'idle'); st.el.classList.toggle('lit', EXP.on && EXP.si === st.si); }
       for (const k in PNL.tog) PNL.tog[k].classList.toggle('on', !!S.L[k]);
+      const ex = EXP.on && EXP.phase === 'split'; PNL.swRow.classList.toggle('on', EXP.on && EXP.phase !== 'fold' && EXP.phase !== 'sink'); PNL.sw.classList.toggle('ex', ex); PNL.swB[0].classList.toggle('on', !ex); PNL.swB[1].classList.toggle('on', ex);
     };
 
     // ── 每一帧摆姿势
@@ -1156,6 +1171,7 @@ export default {
         // 结构光：轮廓光
         for (const k in RIM) { const r = RIM[k]; r.k = damp(r.k, S.L.light ? r.to : 0, 3, dtReal); let p = 0; if (r.pulse >= 0) { r.pulse += dtReal / 1.3; p = r.pulse < 1 ? Math.sin(r.pulse * Math.PI) * r.peak : 0; if (r.pulse >= 1) r.pulse = -1; } r.U.uRimK.value = Math.max(r.k, S.L.light ? p : 0) * (k === 'folk' ? 0.45 : 1.5); }          // 说到音乐：亮的主要是那股旋律，乐手只淡淡一圈
         // 结构光：目光
+        if (GZ.until && now() > GZ.until) { GZ.to = 0; GZ.until = 0; }
         GZ.a = damp(GZ.a, S.L.light ? GZ.to : 0, 2.5, dtReal); gaze.visible = GZ.a > 0.01 && OBJ.man0.g.visible; if (gaze.visible) { placeGaze(); gazeMat.uniforms.uA.value = GZ.a; gazeMat.uniforms.uT.value += dtReal; }
         // 残影：慢放完停一会儿，慢慢淡掉
         for (let i = GHOSTS.length - 1; i >= 0; i--) { const g = GHOSTS[i]; g.age += dtReal; if (g.age > 2.4) g.out = true; if (g.out) { g.a -= dtReal * 0.5; g.mat.opacity = Math.max(0, g.a); if (g.a <= 0) { g.g.parent?.remove(g.g); g.mat.dispose(); GHOSTS.splice(i, 1); } } }
