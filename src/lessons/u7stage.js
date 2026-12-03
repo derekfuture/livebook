@@ -775,11 +775,11 @@ export default {
     const onKey = (e) => { if (e.target?.tagName === 'INPUT' || e.target?.tagName === 'TEXTAREA') return; if (EXP.on) { if ([' ', 'Enter', 'Escape'].includes(e.key)) { e.preventDefault(); expClose(); } return; } if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); toggle(); } };          // 看句子结构时：空格 / Esc 收回
     addEventListener('keydown', onKey);
 
-    // ── 句子的结构：点句末的 ✦（书上或左边原文里），这一句从书上它印着的地方升起来，在小剧场前上方排成一行，再拆开——
-    //   主干一行在最前面；修饰它的部分往后退一层、往下挂，一个小挂钩从它说明的那个词底下连过去；破折号后面那半句在再下一行、更后面。
-    //   字是课本那种清楚的深色衬线字（颜色和书上、世界里一样）。整块是一个真的立体的东西：镜头稍微从侧面看，前后几层错开；
-    //   转着看也不散。词性写在每块上方，挂着的那块下面写它是什么（“术语”可以关）。点一块：它和世界里它说的那部分一起亮、
-    //   读一遍，下面出中文（挂着的那块上面出它回答的问题）。再点 ✦ / 空格 / Esc：合回一行、落回书上。没有尺子、没有边框。
+    // ── 句子的结构：点句末的 ✦（书上或左边原文里），这一句从书上它印着的地方升起来，在小剧场前上方按原句排好，再拆开——
+    //   主干一行在最前面；修饰它的部分往后退一层、往下挂，一个小挂钩从它说明的那个词底下连过去；破折号后面那半句在最下面一行、退得更后。
+    //   字是课本那种清楚的深色衬线字（颜色和书上、世界里一样），一直正对着镜头、不斜着摆；前后几层靠远近错开，转着看也不散。
+    //   原句、拆开两种样子都写词性、都有挂钩（左边面板可以切换，词性标注可以关）。点一块：它和世界里它说的那部分一起亮、
+    //   读一遍，旁边出中文（挂着的那块上面出它回答的问题）。再点 ✦ 或按空格、Esc：落回书上。没有尺子、没有边框。
     const XC = { folk: '#a8261c', bal: '#1d47a6', chopin: '#8f5a00', grey: '#5f584f', ink: '#2a211b' };
     const ANAT5 = [
       [
@@ -820,26 +820,29 @@ export default {
       const out = { t, aspect: w / h, inner: (w - pad * 2) / w }; XTEX.set(key, out); return out;
     };
     const ST = new THREE.Group(); ST.visible = false; Wd.add(ST);          // 整块句子：一个立体的东西，面朝 GDIR；镜头从 CAMDIR（稍微偏左）看，前后几层错开
-    const GDIR = new V3(-0.17, 0.44, 0.88).normalize(), CAMDIR = [-0.17, 0.44, 0.88], STQ = new THREE.Quaternion(), YAW_EX = 0.3;          // 字正对着镜头；拆开时整块往右转一点，前后几层错开（爆炸的立体感）
-    const EXP = { on: false, si: 0, nodes: [], hooks: [], sel: null, phase: 'off', pt: 0, tok: 0, A: new V3(), sway: 0, yaw: 0 };
+    const GDIR = new V3(-0.17, 0.44, 0.88).normalize(), CAMDIR = [-0.17, 0.44, 0.88], STQ = new THREE.Quaternion(), YAW_EX = 0;          // 字一直正对着镜头（不斜着摆）；拆开时几层往后错开，靠远近看出前后
+    const EXP = { on: false, si: 0, nodes: [], hooks: [], sel: null, phase: 'off', pt: 0, tok: 0, A: new V3(), tq: new THREE.Quaternion() };
     const expBy = (id) => EXP.nodes.find((n) => n.id === id);
     const pageSpot = (ps) => { let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; for (const p of ps) { const b = boxOf(p); x0 = Math.min(x0, b[0]); x1 = Math.max(x1, b[2]); y0 = Math.min(y0, b[1]); y1 = Math.max(y1, b[3]); } return pageAt(LEFT, (x0 + x1) / 2, (y0 + y1) / 2, 0.01); };
     const toST = (pWd) => ST.worldToLocal(Wd.localToWorld(pWd.clone()));
-    const HT = 0.1, HM = 0.088, DY = 0.21, DZ = 0.32, GAP = 0.06;
+    const faceCam = () => { const cam = globalThis.__lb?.stage?.camera; if (!cam) return false; const keep = ST.quaternion.clone(); ST.lookAt(ST.getWorldPosition(new V3()).sub(cam.getWorldDirection(new V3()))); EXP.tq.copy(ST.quaternion); ST.quaternion.copy(keep); return true; };          // 正对着镜头看的方向（不是斜对着镜头的位置）
+    const HT = 0.1, HM = 0.088, DY = 0.2, DZ = 0.32, GAP = 0.06;
     const orderOf = (n) => { const p = n.ps[0]; return p === 'a16' ? 16 : p === 'b16' ? 16.5 : p; };
     const plane = (tex, h, ro) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(h * tex.aspect, h), new THREE.MeshBasicMaterial({ map: tex.t, transparent: true, opacity: 0, depthTest: false, depthWrite: false, toneMapped: false })); m.renderOrder = ro; m.userData.noFrame = true; ST.add(m); return m; };
     const layLine = () => {          // 合回一行：按英语原来的顺序（太长折成两行）
       const list = [...EXP.nodes].sort((a, b) => orderOf(a) - orderOf(b)), maxW = 1.7, gap = 0.045, rows = []; let cur = [], cw = 0;
       for (const n of list) { if (cur.length && cw + gap + n.w > maxW) { rows.push(cur); cur = []; cw = 0; } cw += (cur.length ? gap : 0) + n.w; cur.push(n); }
       if (cur.length) rows.push(cur);
-      rows.forEach((row, r) => { const tot = row.reduce((a, n) => a + n.w, 0) + gap * (row.length - 1); let x = -tot / 2; for (const n of row) { n.L.set(x + n.w / 2, -r * 0.15, 0); x += n.w + gap; } });
+      const top = Math.max(...EXP.nodes.map((n) => n.T.y));          // 原句和拆开占同一段高度：第一行放在拆开时最高那块的位置
+      rows.forEach((row, r) => { const tot = row.reduce((a, n) => a + n.w, 0) + gap * (row.length - 1); let x = -tot / 2; for (const n of row) { n.L.set(x + n.w / 2, top - r * 0.19, 0); x += n.w + gap; } });          // 行距留出词性的位置
     };
-    const layTree = () => {          // 拆开：主干一行在前；修饰退后一层、往下挂在它说明的词下面；破折号后面那半句在主干上方、更后面
+    const layTree = () => {          // 拆开：主干一行在前；修饰退后一层、往下挂在它说明的词下面；破折号后面那半句在最下面一行、退得更后（上下顺序和原句一样，切换时谁也不穿过谁）
       const N = EXP.nodes, trunk = N.filter((n) => n.kind === 'trunk'), tot = trunk.reduce((a, n) => a + n.w, 0) + GAP * (trunk.length - 1); let x = -tot / 2;
       for (const n of trunk) { n.T.set(x + n.w / 2, 0, 0); x += n.w + GAP; }
       const hung = N.filter((n) => n.kind === 'mod').sort((a, b) => expBy(a.head).T.x - expBy(b.head).T.x); let right = -1e9;
-      for (const n of hung) { const h = expBy(n.head), x0 = Math.max(h.T.x - n.w / 2, right + 0.08); n.T.set(x0 + n.w / 2, -DY, -DZ); right = x0 + n.w; }
-      for (const n of N.filter((m) => m.kind === 'next')) n.T.set(-tot / 2 + n.w / 2, DY * 0.92, -DZ * 1.5);
+      for (const n of hung) { const h = expBy(n.head), x0 = Math.max(h.T.x - h.w / 2 + 0.02, right + 0.08); n.T.set(x0 + n.w / 2, -DY, -DZ); right = x0 + n.w; }          // 挂着的那块从它说明的词的左边起头：挂钩直直地落在 that 上
+      for (const n of N.filter((m) => m.kind === 'next')) n.T.set(-tot / 2 + n.w / 2, hung.length ? -2 * DY : -DY, -DZ * 1.5);
+      { let x0 = 1e9, x1 = -1e9; for (const n of N) { x0 = Math.min(x0, n.T.x - n.w / 2); x1 = Math.max(x1, n.T.x + n.w / 2); } const c = (x0 + x1) / 2; for (const n of N) n.T.x -= c; }          // 整块左右居中
     };
     const expFrame = () => { const lo = new V3(1e9, 1e9, 1e9), hi = new V3(-1e9, -1e9, -1e9), pt = new V3(), qT = STQ.clone().multiply(new THREE.Quaternion().setFromAxisAngle(new V3(0, 1, 0), YAW_EX)); for (const [key, q] of [['L', STQ], ['T', qT]]) { ST.quaternion.copy(q); ST.updateMatrixWorld(true); for (const n of EXP.nodes) for (const [sx, sy] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) { const P = n[key]; pt.set(P.x + (sx * n.w) / 2, P.y + sy * n.h * 1.3, P.z); Wd.worldToLocal(ST.localToWorld(pt)); lo.min(pt); hi.max(pt); } } ST.quaternion.copy(STQ); ST.updateMatrixWorld(true); const th = TH.position; lo.min(new V3(th.x - 0.62, 0.05, th.z - 0.5)); hi.max(new V3(th.x + 0.62, 0.8, th.z + 0.55)); frames.exp.position.copy(lo).add(hi).multiplyScalar(0.5); frames.exp.scale.set(hi.x - lo.x, hi.y - lo.y, hi.z - lo.z); };
     const expLight = () => {          // 拆开时每一块说的那部分都淡淡亮着；点了一块就只亮它说的那部分
@@ -856,35 +859,33 @@ export default {
       if (instant) { expKill(); return; }
       if (EXP.phase === 'fold' || EXP.phase === 'sink') return;
       EXP.phase = 'fold'; EXP.pt = 0; EXP.sel = null;
-      if (FZ) { for (const k of MAIN) { RIM[k].to = FZ.rims[k]; RINGS[k].holdTo = FZ.rings[k]; } GZ.to = 0; GZ.until = 0; }
+      if (FZ) { for (const k of MAIN) { RIM[k].to = FZ.rims[k]; RINGS[k].holdTo = FZ.rings[k]; } GZ.to = FZ.gaze.to; GZ.mode = FZ.gaze.mode; }
       setFrame('play', DIR['f' + S.si] || DIR.play); setBtn();
     };
     const expOpen = (si) => {
       if (EXP.on) expKill();
       EXP.tok++; if (S.mode === 'play') pause(); clearTap();
-      EXP.A.set(TH.position.x - 0.03, 1.08, TH.position.z + 0.42);          // 小剧场前上方，离它很近
-      ST.position.copy(EXP.A); ST.quaternion.identity(); ST.updateMatrixWorld(true); ST.lookAt(Wd.localToWorld(EXP.A.clone().add(GDIR))); STQ.copy(ST.quaternion); ST.visible = true; ST.updateMatrixWorld(true);
-      Object.assign(EXP, { on: true, si, sel: null, phase: 'rise', pt: 0, sway: 0 });
+      EXP.A.set(TH.position.x - 0.03, 1.66, TH.position.z + 0.42);          // 小剧场前上方、贴着屋顶：最下面一行也不压着阳台上的人
+      ST.position.copy(EXP.A); ST.quaternion.identity(); ST.updateMatrixWorld(true); ST.lookAt(Wd.localToWorld(EXP.A.clone().add(GDIR))); STQ.copy(ST.quaternion); ST.visible = true;
+      if (!faceCam()) EXP.tq.copy(STQ); ST.quaternion.copy(EXP.tq); ST.updateMatrixWorld(true);          // 起飞时正对着现在的镜头：每个词从书上它印着的地方飞起来
+      Object.assign(EXP, { on: true, si, sel: null, phase: 'rise', pt: 0 });
       const LBL = { trunk: '#7a6c56', mod: '#2f4f8f', next: '#6b6258' };
       EXP.nodes = ANAT5[si].map((d, i) => {
         const h = d.kind === 'trunk' ? HT : HM, tx = inkTex(d.parts), ro = d.kind === 'trunk' ? 64 : 60, s = plane(tx, h, ro);
         const n = { ...d, s, h, w: h * tx.aspect * tx.inner, pos: toST(pageSpot(d.ps)), L: new V3(), T: new V3(), a: 0, i, qa: 0, ga: 0, la: 0, sc: 0.55 };
-        if (d.gl) n.l3 = plane(inkTex([[d.gl, LBL[d.kind]]], { size: 56, weight: 500, cjk: true }), 0.04, ro + 1);
-        if (d.q) n.q3 = plane(inkTex([[d.q, '#3a2f26']], { size: 58, weight: 500, italic: true, cjk: true }), 0.044, ro + 1);
-        n.g3 = plane(inkTex([[d.g, '#2a211b']], { size: 62, weight: 500, cjk: true }), 0.05, ro + 1);
+        if (d.gl) n.l3 = plane(inkTex([[d.gl, LBL[d.kind]]], { size: 56, weight: 500, cjk: true }), 0.052, ro + 1);
+        if (d.q) n.q3 = plane(inkTex([[d.q, '#3a2f26']], { size: 58, weight: 500, italic: true, cjk: true }), 0.05, ro + 1);
+        n.g3 = plane(inkTex([[d.g, '#2a211b']], { size: 62, weight: 500, cjk: true }), 0.056, ro + 1);
         s.position.copy(n.pos); s.userData.expNode = n; return n;
       });
-      layLine(); layTree();
-      EXP.hooks = EXP.nodes.filter((n) => n.kind === 'mod').map((n) => {          // 挂钩：从它说明的那个词底下，斜着往后、往下连到这一块
+      layTree(); layLine();
+      EXP.hooks = EXP.nodes.filter((n) => n.kind === 'mod').map((n) => {          // 挂钩：从它说明的那个词底下连到这一块
         const h = expBy(n.head), mat = new THREE.MeshBasicMaterial({ color: new THREE.Color(XC[n.hook || n.parts[0][1]]), transparent: true, opacity: 0, depthTest: false, depthWrite: false, toneMapped: false });
-        const a = new V3(h.T.x, -h.h * 0.46, 0.002), b = new V3(h.T.x, -DY + n.h * 0.44, -DZ + 0.002), m = a.clone().lerp(b, 0.5).add(new V3(0, 0, 0.03));
-        const tube = new THREE.TubeGeometry(new THREE.QuadraticBezierCurve3(a, m, b), 24, 0.0042, 8, false), g = new THREE.Group();
-        const rod = new THREE.Mesh(tube, mat), ring = new THREE.Mesh(new THREE.TorusGeometry(0.011, 0.0036, 8, 24), mat), dot = new THREE.Mesh(new THREE.SphereGeometry(0.0075, 10, 8), mat);
-        ring.position.copy(a).add(new V3(0, 0.006, 0)); dot.position.copy(b);
+        const g = new THREE.Group(), rod = new THREE.Mesh(new THREE.BufferGeometry(), mat), ring = new THREE.Mesh(new THREE.TorusGeometry(0.011, 0.0036, 8, 24), mat), dot = new THREE.Mesh(new THREE.SphereGeometry(0.0075, 10, 8), mat);
         for (const o of [rod, ring, dot]) { o.renderOrder = 62; o.raycast = () => {}; o.userData.noFrame = true; g.add(o); }
-        ST.add(g); return { g, rod, mat, n, h, p: 0, count: tube.index.count };
+        g.visible = false; ST.add(g); return { g, rod, ring, dot, mat, n, h, p: 0 };
       });
-      expFrame(); setFrame('exp', CAMDIR);
+      expFrame(); ST.quaternion.copy(EXP.tq); ST.updateMatrixWorld(true); setFrame('exp', CAMDIR);
       for (const k of MAIN) RINGS[k].holdTo = 0;          // 看结构时画面干净一点：地上的光圈先收起来
       say(ANAT5[si].flatMap((d) => d.ps)); setBtn();
     };
@@ -898,9 +899,8 @@ export default {
       if (EXP.phase === 'fold' && EXP.pt > 0.45) { EXP.phase = 'sink'; EXP.pt = 0; }
       if (EXP.phase === 'sink' && EXP.pt > 0.6) { expKill(); return; }
       const ph = EXP.phase, open = ph === 'split', tg = new V3();
-      EXP.sway = damp(EXP.sway, open ? 1 : 0, 2, dtR);          // 拆开以后轻轻地左右转一点点：前后几层错开得更明显
-      EXP.yaw = damp(EXP.yaw, open ? YAW_EX : 0, 2.2, dtR);          // 拆开时整块往右转一点：几层错开，看得出前后
-      ST.quaternion.copy(STQ).multiply(new THREE.Quaternion().setFromAxisAngle(new V3(0, 1, 0), EXP.yaw + Math.sin(now() * 0.9) * 0.03 * EXP.sway));
+      if (!((ph === 'rise' || ph === 'fold' || ph === 'sink') && faceCam())) EXP.tq.copy(STQ);          // 升起、收回时镜头在动：整块跟着镜头转，字一直是平的；排好以后是一个固定的立体的东西（自己拖着转能看到前后几层）
+      ST.quaternion.slerp(EXP.tq, 1 - Math.exp(-12 * dtR));
       for (const n of EXP.nodes) {
         if (ph === 'sink') tg.copy(toST(pageSpot(n.ps))); else if (open) tg.copy(n.T); else tg.copy(n.L);
         const go = ph !== 'rise' || EXP.pt > n.i * 0.06;
@@ -909,15 +909,26 @@ export default {
         const dim = EXP.sel && EXP.sel !== n ? 0.3 : 1, k = n.sc * (EXP.sel === n ? 1.06 : 1);
         n.s.position.copy(n.pos); n.s.scale.setScalar(k); n.s.material.opacity = n.a * dim;
         const on = EXP.sel === n && open;
-        n.la = damp(n.la, S.L.terms && open ? 1 : 0, 5, dtR);
-        if (n.l3) { if (n.kind === 'trunk') n.l3.position.set(n.pos.x, n.pos.y + n.h * 0.66, n.pos.z + 0.001); else n.l3.position.set(n.pos.x, n.pos.y - n.h * 0.66, n.pos.z + 0.001); n.l3.material.opacity = n.la * n.a * dim; }
+        const shown = ph === 'split' || ph === 'line' || (ph === 'rise' && EXP.pt > 0.8);          // 原句、拆开都写词性、都有挂钩
+        n.la = damp(n.la, S.L.terms && shown ? 1 : 0, 5, dtR);
+        const side = n.kind === 'trunk' ? 1 : -1;          // 词性：主干写在词上面，别的块写在下面
+        if (n.l3) { n.l3.position.set(n.pos.x, n.pos.y + side * n.h * 0.72, n.pos.z + 0.001); n.l3.material.opacity = n.la * n.a * dim; }
         n.qa = damp(n.qa, on ? 1 : 0, 6, dtR); if (n.q3) { const qw = n.q3.geometry.parameters.width; n.q3.position.set(n.pos.x - n.w / 2 + qw / 2, n.pos.y + n.h * (n.kind === 'trunk' ? 1.05 : 0.7), n.pos.z + 0.001); n.q3.material.opacity = n.qa * n.a; }
         n.ga = damp(n.ga, on ? 1 : 0, 6, dtR);
-        const gy = n.kind === 'trunk' ? n.pos.y + n.h * (n.la > 0.5 ? 1.05 : 0.68) : n.pos.y - n.h * (n.la > 0.5 && n.l3 ? 1.12 : 0.7); n.g3.position.set(n.pos.x, gy, n.pos.z + 0.001); n.g3.material.opacity = n.ga * n.a;
+        const hd = n.kind === 'trunk' && EXP.hooks.some((hk) => hk.h === n), gw = n.g3.geometry.parameters.width * 0.8;
+        const gy = n.kind === 'trunk' ? n.pos.y - n.h * 0.8 : n.pos.y + side * n.h * (n.la > 0.5 && n.l3 ? 1.32 : 0.7), gx = hd ? Math.max(n.pos.x, n.pos.x - n.w / 2 + 0.1 + gw / 2) : n.pos.x;          // 主干的中文写在词下面（上面是词性）；挂钩从这个词左下角出来，中文往右让开；别的块中文在词性外面一层
+        n.g3.position.set(gx, gy, n.pos.z + 0.001); n.g3.material.opacity = n.ga * n.a;
       }
-      for (const hk of EXP.hooks) {
-        hk.p = damp(hk.p, open ? 1 : 0, open ? 2.2 : 8, dtR); hk.rod.geometry.setDrawRange(0, Math.max(0, Math.floor(hk.count * hk.p / 3) * 3));
-        const lit = !EXP.sel || EXP.sel === hk.n || EXP.sel === hk.h; hk.mat.opacity = damp(hk.mat.opacity, (open ? 1 : 0) * (lit ? 0.95 : 0.3), 6, dtR); hk.g.visible = hk.mat.opacity > 0.01;
+      for (const hk of EXP.hooks) {          // 挂钩跟着两块走，每一帧重画；两种样子都在
+        const shown = ph === 'split' || ph === 'line' || (ph === 'rise' && EXP.pt > 0.8), lit = !EXP.sel || EXP.sel === hk.n || EXP.sel === hk.h;
+        hk.mat.opacity = damp(hk.mat.opacity, (shown ? 1 : 0) * (lit ? 0.95 : 0.3), 6, dtR); hk.g.visible = hk.mat.opacity > 0.01; if (!hk.g.visible) continue;
+        const h = hk.h, n = hk.n, hb = h.pos.y - h.h * 0.47, t = Math.min(1, Math.max(0, (Math.abs(n.pos.y - h.pos.y) - 0.03) / 0.07)), fw = n.pos.x >= h.pos.x;          // t：0 是两块在同一行挨着，1 是挂在下一行
+        const a0 = new V3(h.pos.x + (fw ? h.w / 2 - 0.05 : 0.05 - h.w / 2), hb, h.pos.z + 0.002), b0 = new V3(n.pos.x + (fw ? 0.05 - n.w / 2 : n.w / 2 - 0.05), n.pos.y - n.h * 0.47, n.pos.z + 0.002);          // 同一行：从那个词的尾巴底下弯一个小弧，到这一块开头底下
+        const a1 = new V3(h.pos.x - h.w / 2 + 0.07, hb, h.pos.z + 0.002), b1 = new V3(Math.min(Math.max(a1.x, n.pos.x - n.w / 2 + 0.07), n.pos.x + n.w / 2 - 0.07), n.pos.y + n.h * 0.45, n.pos.z + 0.002);          // 不在一行：从那个词底下短短地落下去，落在它正下方（拆开后正好是这一块的开头）
+        const a = a0.lerp(a1, t), b = b0.lerp(b1, t), rc = a.clone().add(new V3(0, 0.006, 0)), k2 = 0.085 * t - 0.035;
+        const s0 = rc.clone().add(new V3(0, -0.0152, 0)), e0 = b.clone().add(new V3(0, Math.max(-1, Math.min(1, k2 / 0.035)) * 0.0082, 0));          // 管子从小圆环底边接出来、接到小圆点边上，不穿过它们
+        const curve = new THREE.CubicBezierCurve3(s0, s0.clone().add(new V3(0, -0.03 - 0.015 * t, 0)), e0.clone().add(new V3(0, k2, 0)), e0);
+        hk.rod.geometry.dispose(); hk.rod.geometry = new THREE.TubeGeometry(curve, 20, 0.0042, 8, false); hk.ring.position.copy(rc); hk.dot.position.copy(b);
       }
     };
 
