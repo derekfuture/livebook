@@ -913,7 +913,8 @@ export default {
         n.la = damp(n.la, S.L.terms && shown ? 1 : 0, 5, dtR);
         const side = n.kind === 'trunk' ? 1 : -1;          // 词性：主干写在词上面，别的块写在下面
         if (n.l3) { n.l3.position.set(n.pos.x, n.pos.y + side * n.h * 0.72, n.pos.z + 0.001); n.l3.material.opacity = n.la * n.a * dim; }
-        n.qa = damp(n.qa, on ? 1 : 0, 6, dtR); if (n.q3) { const qw = n.q3.geometry.parameters.width; n.q3.position.set(n.pos.x - n.w / 2 + qw / 2, n.pos.y + n.h * (n.kind === 'trunk' ? 1.05 : 0.7), n.pos.z + 0.001); n.q3.material.opacity = n.qa * n.a; }
+        n.qa = damp(n.qa, on ? 1 : 0, 6, dtR); if (n.q3) {          // 问题写在挂钩右边，不让挂钩穿过字
+          const qw = n.q3.geometry.parameters.width; n.q3.position.set(n.pos.x - n.w / 2 + qw / 2 + (EXP.hooks.some((hk) => hk.n === n) ? 0.075 : 0), n.pos.y + n.h * (n.kind === 'trunk' ? 1.05 : 0.7), n.pos.z + 0.001); n.q3.material.opacity = n.qa * n.a; }
         n.ga = damp(n.ga, on ? 1 : 0, 6, dtR);
         const hd = n.kind === 'trunk' && EXP.hooks.some((hk) => hk.h === n), gw = n.g3.geometry.parameters.width * 0.8;
         const gy = n.kind === 'trunk' ? n.pos.y - n.h * 0.8 : n.pos.y + side * n.h * (n.la > 0.5 && n.l3 ? 1.32 : 0.7), gx = hd ? Math.max(n.pos.x, n.pos.x - n.w / 2 + 0.1 + gw / 2) : n.pos.x;          // 主干的中文写在词下面（上面是词性）；挂钩从这个词左下角出来，中文往右让开；别的块中文在词性外面一层
