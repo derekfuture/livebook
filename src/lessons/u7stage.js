@@ -381,7 +381,7 @@ export default {
       if (OV.marks === 0) { under([8, 9, 10, 11, 12, 13]); hook(8, 5); boxAround([17, 18, 19], { dash: [5, 4] }); }          // 第一句：定语从句勾回 a kind of music；被动 was seen as
       if (OV.marks === 1) { boxAround([24]); boxAround([26]); }          // 第二句：But 转过来；became
       if (OV.marks === 2) { under([33, 34, 35, 36, 37, 38]); boxAround([39]); under([40, 41, 42, 43, 44, 45, 46, 47, 48]); under([19, 20, 21, 22, 23]); under([19, 20, 21, 22, 23], 4, { w: 1.6 }); under([44, 45, 46, 47, 48], 4, { w: 1.6 }); }          // 第三句：原因 caused 结果；两处 as 对上
-      for (const [si, last] of [[0, 23]]) if (endOf(last) <= OV.readT + 0.05) { const b = boxOf(last), [x, y] = P2(b[2] + 2, b[1] + 4); og.save(); og.font = `${24 * CS}px serif`; og.textBaseline = 'top'; og.shadowColor = 'rgba(255,196,80,0.95)'; og.shadowBlur = 9 * CS; og.fillStyle = '#d18f12'; og.fillText('✦', x, y); og.restore(); }          // 第一句句末的 ✦：点它看这一句的结构（定语从句）
+      for (const [si, last] of [[0, 23], [1, 32], [2, 48]]) if (endOf(last) <= OV.readT + 0.05) { const b = boxOf(last), [x, y] = P2(b[2] + 2, b[1] + 4); og.save(); og.font = `${24 * CS}px serif`; og.textBaseline = 'top'; og.shadowColor = 'rgba(255,196,80,0.95)'; og.shadowBlur = 9 * CS; og.fillStyle = '#d18f12'; og.fillText('✦', x, y); og.restore(); }          // 句末的 ✦：点它把这一句拆开
       if (OV.tap) for (const l of lines(OV.tap)) { const [x, y] = P2(l.x0 - 6, l.y0 + 3), [x2, y2] = P2(l.x1 + 6, l.y1 - 1); og.save(); og.strokeStyle = '#b23a2e'; og.globalAlpha = 0.9; og.lineWidth = 2.4 * CS; rrect(og, x, y, x2 - x, y2 - y, 8 * CS); og.stroke(); og.restore(); }
       ovTex.needsUpdate = true;
     };
@@ -442,7 +442,7 @@ export default {
       frameBox('all', 0, 0.29, -0.02, 2.86, 0.55, 2.02);          // 取景用（看不见）：整个对开页
       frameBox('play', -0.25, 0.6, -0.1, 2.05, 1.16, 1.36);          // 读的时候：第 5 段和书中间的小剧场
       frameBox('folkCam', 0, 0.36, 0.07, 0.82, 0.72, 0.7, TH);          // 被动：镜头对着被看的一方
-      frameBox('clause', 0, 0.4, 0, 1, 1, 1, TH); frames.clause.scale.setScalar(0.01);          // 看句子结构时：跳舞的人、阳台上的人和两条光带一起进画面（打开时按光带的位置定大小）
+      frameBox('exp', 0, 0.6, 0, 1, 1, 1); frames.exp.scale.setScalar(0.01);          // 句子拆开时：拆开的句子和小剧场一起进画面（打开时按位置摆）
       blob = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: blobTex, transparent: true, opacity: 0, depthWrite: false })); blob.rotation.x = -Math.PI / 2; blob.position.set(C.x + 0.03, 0.004, C.z + 0.03); blob.scale.setScalar(R * 2.3 * 1.2); blob.raycast = () => {}; blob.userData.noFrame = true; Wd.add(blob);
       const ground = new THREE.Mesh(new THREE.CircleGeometry(R, 120), groundMat); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; ground.raycast = () => {}; ground.userData.noFrame = true; TH.add(ground);
       OBJ.cot = piece(cottage(), -0.29, -0.27); OBJ.tree = piece(tree(), -0.03, -0.39, false); OBJ.tree2 = piece(tree(), 0.42, 0.02, false); OBJ.tree2.g.scale.set(0.8, 0.001, 0.8); OBJ.tree2.s = 0.8;
@@ -682,7 +682,7 @@ export default {
     let btn = null, expBtn = null;
     let FZ = null;          // 停下来那一刻的样子（点完词再点空白处，回到这个样子）
     const snap = () => { FZ = { dims: Object.fromEntries(['folk', 'bal', 'chopin', 'alt'].map((k) => [k, ACT[k].dimTo])), rings: Object.fromEntries(MAIN.map((k) => [k, RINGS[k].holdTo])), rims: Object.fromEntries(MAIN.map((k) => [k, RIM[k].to])), gaze: { to: GZ.to, mode: GZ.mode }, follow: SP.follow }; };
-    const setBtn = () => { if (!btn) return; btn.textContent = EXP.on ? (EXP.k >= 3 ? '收起（空格）' : '下一步 ▶（空格）') : S.mode === 'idle' ? '▶ 朗读第 5 段（空格）' : S.mode === 'play' ? '❚❚ 停下来（空格）' : S.endFreeze && S.si >= SENT.length - 1 ? '↺ 从头再读' : '▶ 接着读（空格）'; if (expBtn) expBtn.style.display = S.mode === 'freeze' && !EXP.on && endOf(23) <= OV.readT + 0.05 ? '' : 'none'; };
+    const setBtn = () => { if (!btn) return; btn.textContent = EXP.on ? (EXP.step >= 3 ? '收回句子（空格）' : '下一步 ▶（空格）') : S.mode === 'idle' ? '▶ 朗读第 5 段（空格）' : S.mode === 'play' ? '❚❚ 停下来（空格）' : S.endFreeze && S.si >= SENT.length - 1 ? '↺ 从头再读' : '▶ 接着读（空格）'; if (expBtn) expBtn.style.display = S.mode === 'freeze' && !EXP.on ? '' : 'none'; };
     const say = (span) => { if (fake || !span) return; const s = Math.min(...span.map(startOf)), e = Math.max(...span.map(endOf)); try { audio.currentTime = Math.max(0, s - 0.03); } catch {} S.sayEnd = e + 0.05; audio.play().catch(() => {}); };
     const restoreTemp = () => {
       if (TMP_ST.grey != null) ACT.folk.greyTo = TMP_ST.grey;
@@ -714,14 +714,14 @@ export default {
     const clearTap = () => { clearFX(); OV.tap = null; OV.sel = null; syncOverlay(); };
     const hitTest = (ray) => {
       if (!overlay) return null;
-      if (EXP.on) { if (!ray.camera) return null; for (const h of ray.intersectObjects(['trunk', 'red', 'that', 'blue'].map((k) => EXP.P[k]).filter((x) => x && x.visible), false)) return { exp: h.object.userData.key }; return null; }          // 看结构的时候只能点那几条光带
+      if (EXP.on) { if (!ray.camera) return null; for (const h of ray.intersectObjects(EXP.nodes.map((n) => n.s), false)) return { exp: h.object.userData.expNode }; return null; }          // 拆开的时候只能点拆开的那几块
       const objs = [overlay, ...PICK.filter((m) => { let o = m.parent; while (o && o !== Wd) { if (!o.visible) return false; o = o.parent; } return true; })];
       if (INFO.s && INFO.a > 0.5 && ray.camera) objs.unshift(INFO.s);
       for (const h of ray.intersectObjects(objs, false)) {
         if (h.object === INFO.s) return { info: true };
         if (h.object !== overlay) return { actor: h.object.userData.key };
         const px = X0 + h.uv.x * (X1 - X0), py = Y0 + (1 - h.uv.y) * (Y1 - Y0);
-        for (const [si, last] of [[0, 23]]) { const b = boxOf(last); if (endOf(last) <= OV.readT + 0.05 && px >= b[2] - 2 && px <= b[2] + 30 && py >= b[1] - 6 && py <= b[1] + 30) return { star: si }; }          // 句末的 ✦：拆开这一句
+        for (const [si, last] of [[0, 23], [1, 32], [2, 48]]) { const b = boxOf(last); if (endOf(last) <= OV.readT + 0.05 && px >= b[2] - 2 && px <= b[2] + 30 && py >= b[1] - 6 && py <= b[1] + 30) return { star: si }; }          // 句末的 ✦：拆开这一句
         const p = pieceAt(px, py); if (p != null && startOf(p) <= OV.readT + 0.01) return { piece: p };          // 读到了的词才能点
       }
       return null;
@@ -775,152 +775,146 @@ export default {
     const onKey = (e) => { if (e.target?.tagName === 'INPUT' || e.target?.tagName === 'TEXTAREA') return; if (EXP.on) { if ([' ', 'Enter', 'ArrowRight', 'PageDown'].includes(e.key)) { e.preventDefault(); expStep(1); } else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); expStep(-1); } else if (e.key === 'Escape') expClose(); return; } if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); toggle(); } };          // 拆开时：空格 / → / 翻页笔一步一步走，← 退一步，Esc 收回
     addEventListener('keydown', onKey);
 
-    // ── 句子结构长在画面上（第一句的定语从句）：点句末的 ✦（或面板上的“看句子结构”）——
-    //   名词 a kind of music 是一条红色光带，落在跳舞的人前面；从句 that some people looked down on 是一条蓝色光带，
-    //   从红带的末端接出去，朝阳台上那些人升上去；那束目光从他们身上落回跳舞的人——从句挂在名词后面，说的就是它。
-    //   下一步：that 变红，顺着蓝带滑到 looked down on 后面（that 就是那种音乐，on 后面空着的就是它），目光再落一次。
-    //   再下一步：蓝带滑到红带前面，下面出中文“一种【有些人看不起的】音乐”（中文放在前面，英语放在后面）；再下一步滑回去；再一步收起。
-    //   术语默认不出，面板上“术语”打开才出。点一条光带：它和它说的那部分一起亮，同时读一遍。
+    // ── 句子拆开（3D 爆炸）：点句末的 ✦（或面板上的“拆开这一句”），这一句从书页上它印着的地方升起来，排成一行，再拆开：
+    //   主干留在最前面一层，修饰一层一层挂到后面、往下垂，挂在它说明的那个词下面；每一块和小剧场里它说的那部分同色、同时亮。
+    //   下一步：每块上方出它回答的问题（What kind of music? 什么样的音乐？）；再下一步：各块按英语原来的顺序排回一行，下面顺着出中文。
+    //   术语（定语从句……）默认不出，面板上“术语”打开才出。点一块：它和小剧场里它说的那部分一起亮，同时读一遍。
+    const ANAT5 = [
+      [
+        { id: 'pfm', t: 'Polish folk music', kind: 'trunk', ref: 'folk', g: '波兰民间音乐', gl: '主语', ps: [0, 1, 2] },
+        { id: 'was', t: 'was', kind: 'trunk', g: '是', gl: '系动词', ps: [3] },
+        { id: 'kind', t: 'a kind of music', kind: 'trunk', ref: 'folk', g: '一种音乐', gl: '表语', ps: [4, 5, 6, 7] },
+        { id: 'that', t: 'that some people looked down on', kind: 'mod', head: 'kind', ref: 'bal', q: 'What kind of music?', qz: '什么样的音乐？', g: '有些人看不起的', gl: '定语从句（修饰 a kind of music）', ps: [8, 9, 10, 11, 12, 13] },
+        { id: 'time', t: 'at the time', kind: 'mod', head: 'that', q: 'When?', qz: '什么时候？', g: '在当时', gl: '时间状语', ps: [14, 15, 'a16'] },
+        { id: 'seen', t: 'it was seen as too simple and common', kind: 'clause', head: 'pfm', ref: 'grey', q: 'Why?', qz: '为什么？', g: '——它被看作太简单、太普通', gl: '补充说明 · 被动', ps: ['b16', 17, 18, 19, 20, 21, 22, 23] },
+      ],
+      [
+        { id: 'but', t: 'But', kind: 'trunk', g: '但是', gl: '转折', ps: [24] },
+        { id: 'it', t: 'it', kind: 'trunk', ref: 'folk', g: '它（民间音乐）', gl: '主语', ps: [25] },
+        { id: 'became', t: 'became', kind: 'trunk', g: '成了', gl: '系动词', ps: [26] },
+        { id: 'char', t: 'an important characteristic', kind: 'trunk', g: '一个重要特点', gl: '表语', ps: [27, 28, 29] },
+        { id: 'of', t: 'of Chopin’s music', kind: 'mod', head: 'char', ref: 'chopin', q: 'Of what?', qz: '谁的特点？', g: '肖邦音乐的', gl: '介词短语（修饰 characteristic）', ps: [30, 31, 32] },
+      ],
+      [
+        { id: 'use', t: 'His use', kind: 'trunk', ref: 'chopin', g: '他的运用', gl: '主语', ps: [33, 34] },
+        { id: 'ofp', t: 'of Polish folk music', kind: 'mod', head: 'use', ref: 'folk', q: 'Use of what?', qz: '运用什么？', g: '对波兰民间音乐的', gl: '介词短语（修饰 use）', ps: [35, 36, 37, 38] },
+        { id: 'caused', t: 'caused', kind: 'trunk', g: '使得', gl: '谓语', ps: [39] },
+        { id: 'people', t: 'people', kind: 'trunk', ref: 'bal', g: '人们', gl: '宾语', ps: [40] },
+        { id: 'see', t: 'to see it as a valuable art form', kind: 'trunk', ref: 'folk', g: '把它看作一种有价值的艺术形式', gl: '宾语补足语（cause sb to do）', ps: [41, 42, 43, 44, 45, 46, 47, 48] },
+      ],
+    ];
+    const EXPC = { folk: C_RED, bal: C_BLUE, chopin: C_GOLD, grey: C_GREY };
     const BTEX = new Map();
-    const noteTex2 = (parts, size = 66) => {          // 几段不同颜色的一行字（中文语序：从句是蓝的，名词是红的）
-      const font = `600 ${size}px "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif`, mc = document.createElement('canvas').getContext('2d'); mc.font = font;
-      const ws = parts.map(([t]) => mc.measureText(t).width), w = Math.ceil(ws.reduce((a, b) => a + b, 0) + 60), h = Math.ceil(size * 1.6);
-      const t = canvasTex(w, h, (c) => { c.font = font; c.textBaseline = 'middle'; let x = 30; parts.forEach(([tx, col], i) => { c.save(); c.shadowColor = 'rgba(12,12,22,0.92)'; c.shadowBlur = 16; c.fillStyle = col; c.fillText(tx, x, h * 0.54); c.fillText(tx, x, h * 0.54); c.restore(); c.fillStyle = col; c.fillText(tx, x, h * 0.54); x += ws[i]; }); });
-      return { t, aspect: w / h };
-    };
-    const pageSpot = (ps) => { let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; for (const p of ps) { const b = boxOf(p); x0 = Math.min(x0, b[0]); x1 = Math.max(x1, b[2]); y0 = Math.min(y0, b[1]); y1 = Math.max(y1, b[3]); } return pageAt(LEFT, (x0 + x1) / 2, (y0 + y1) / 2, 0.01); };
-    const bandTex = (text, hex, size = 92) => {          // 一条光带：带颜色的光，字是白的、有深色描边（亮的书页、深的屋子上都看得清）
-      const key = `b|${text}|${hex}`; if (BTEX.has(key)) return BTEX.get(key);
+    const blockTex = (text, size = 104) => {          // 句子的一块：正体的发光字，和书上的颜色对上
+      if (BTEX.has(text)) return BTEX.get(text);
       const font = `600 ${size}px Georgia, "Times New Roman", serif`, mc = document.createElement('canvas').getContext('2d'); mc.font = font;
-      const w = Math.ceil(mc.measureText(text).width + size * 1.5), h = Math.ceil(size * 1.9), col = new THREE.Color(hex), rgb = `${Math.round(col.r * 255)},${Math.round(col.g * 255)},${Math.round(col.b * 255)}`;
-      const t = canvasTex(w, h, (c) => {
-        const x0 = size * 0.28, y0 = h * 0.2, bw = w - size * 0.56, bh = h * 0.6;
-        c.save(); c.shadowColor = `rgba(${rgb},0.95)`; c.shadowBlur = size * 0.4; c.fillStyle = `rgba(${rgb},0.42)`; rrect(c, x0, y0, bw, bh, bh / 2); c.fill(); c.restore();
-        c.strokeStyle = `rgba(${rgb},0.95)`; c.lineWidth = size * 0.045; rrect(c, x0, y0, bw, bh, bh / 2); c.stroke();
-        c.font = font; c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineWidth = size * 0.09; c.strokeStyle = 'rgba(14,14,24,0.82)'; c.strokeText(text, w / 2, h * 0.52); c.fillStyle = '#ffffff'; c.fillText(text, w / 2, h * 0.52);
-      });
-      const out = { t, aspect: w / h }; BTEX.set(key, out); return out;
+      const pad = size * 0.5, w = Math.ceil(mc.measureText(text).width + pad * 2), h = Math.ceil(size * 1.7);
+      const t = canvasTex(w, h, (c) => { c.font = font; c.textBaseline = 'middle'; c.textAlign = 'center'; const x = w / 2, y = h * 0.54; c.save(); c.shadowColor = 'rgba(255,255,255,1)'; c.shadowBlur = size * 0.3; c.fillStyle = 'rgba(255,255,255,0.55)'; c.fillText(text, x, y); c.restore(); c.lineWidth = size * 0.08; c.strokeStyle = 'rgba(14,14,24,0.8)'; c.strokeText(text, x, y); c.fillStyle = '#ffffff'; c.fillText(text, x, y); });
+      const out = { t, aspect: w / h }; BTEX.set(text, out); return out;
     };
-    const noteTex = (text, { italic = false, color = '#ffffff', size = 64 } = {}) => {          // 中文、术语：小一号的字，深色的光晕托着
+    const noteTex = (text, { italic = false, color = '#ffffff', size = 64 } = {}) => {          // 问题、中文、术语：小一号的字，深色的光晕托着
       const key = `n|${text}|${italic}|${color}`; if (BTEX.has(key)) return BTEX.get(key);
       const font = `${italic ? 'italic ' : ''}500 ${size}px Georgia, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", serif`, mc = document.createElement('canvas').getContext('2d'); mc.font = font;
       const w = Math.ceil(mc.measureText(text).width + 60), h = Math.ceil(size * 1.6);
       const t = canvasTex(w, h, (c) => { c.font = font; c.textBaseline = 'middle'; c.textAlign = 'center'; c.save(); c.shadowColor = 'rgba(12,12,22,0.92)'; c.shadowBlur = 16; c.fillStyle = color; c.fillText(text, w / 2, h * 0.54); c.fillText(text, w / 2, h * 0.54); c.restore(); c.fillStyle = color; c.fillText(text, w / 2, h * 0.54); });
       const out = { t, aspect: w / h }; BTEX.set(key, out); return out;
     };
-    const tsp = (tex, h, ro) => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex.t, transparent: true, opacity: 0, depthTest: false, depthWrite: false, toneMapped: false })); s.scale.set(h * tex.aspect, h, 1); s.renderOrder = ro; s.userData.h = h; s.userData.aspect = tex.aspect; s.visible = false; TH.add(s); return s; };
-    const BH = 0.08;          // 光带的高（小剧场的单位）
-    const EXP = { on: false, step: 0, k: 0, P: {}, t0: 0, v: new V3(), p0: new V3(), sel: null, closing: 0, ANG: 0.42 };
-    const widthOf = (s) => s.userData.h * s.userData.aspect * 0.86;          // 光带看得见的长度（去掉四周的光晕）
-    const DIR_CLAUSE = [0.45, 0.4, 0.8];          // 看句子结构时的镜头：右前方、低一点（阳台在跳舞的人右上方）
-    const camBasis = () => { const f = new V3(...DIR_CLAUSE).normalize().negate(), r = new V3().crossVectors(f, new V3(0, 1, 0)).normalize(), u = new V3().crossVectors(r, f).normalize(); return { r, u }; };          // 画面上的“右”和“上”（小剧场的坐标里）
-    const expPlace = (stepOverride) => {          // 按现在的样子算每一块该在哪（stepOverride：只算位置、不改当前这一步，取景用）
-      const P = EXP.P, red = P.red, blue = P.blue, that = P.that, trunk = P.trunk, st = stepOverride ?? EXP.step, { r, u } = camBasis();
-      const rw = widthOf(red), bw = widthOf(blue), tw = widthOf(that), trw = widthOf(trunk);
-      const top = toTH(OBJ.FG, 0.03, 0.47, 0.03), E = eyes();          // 跳舞的人头顶；阳台上那些人的眼睛
-      const R0 = top.clone().addScaledVector(r, -(rw / 2 + 0.14)).addScaledVector(u, -0.03);          // 名词 a kind of music：浮在跳舞的人左边、和他们的头一样高
-      for (let i = 0; i < 2; i++) { const q = R0.clone().addScaledVector(r, rw / 2 + 0.025), need = tw + 0.02 + bw + 0.02, L = E.distanceTo(q); if (need > L) R0.addScaledVector(r, -(need - L)); }          // 从句那条光带不要伸过阳台
-      EXP.p0.copy(R0).addScaledVector(r, rw / 2 + 0.025);
-      EXP.v.copy(E).sub(EXP.p0).normalize();          // 从句：从名词的末端接出去，从跳舞的人头顶上方，朝阳台上那些人的眼睛升过去
-      red.userData.tgt = R0.clone();
-      trunk.userData.tgt = R0.clone().addScaledVector(r, -(rw / 2 + 0.03 + trw / 2));
-      if (st === 2) {          // 中文语序：从句放到名词前面（中文不用 that），一行排在跳舞的人上方
-        const C2 = top.clone().addScaledVector(u, 0.17), total = bw + 0.03 + rw, start = C2.clone().addScaledVector(r, -total / 2);
-        blue.userData.tgt = start.clone().addScaledVector(r, bw / 2); red.userData.tgt = start.clone().addScaledVector(r, bw + 0.03 + rw / 2);
-        that.userData.tgt = start.clone().addScaledVector(r, tw / 2); blue.userData.rot = 0; that.userData.rot = 0;
-        P.zh.userData.tgt = C2.clone().addScaledVector(u, -0.085);
-      } else {
-        blue.userData.tgt = EXP.p0.clone().addScaledVector(EXP.v, tw + 0.02 + bw / 2); blue.userData.rot = null;
-        if (st === 1 && EXP.drop) { that.userData.tgt = top.clone().addScaledVector(u, -0.11); that.userData.rot = 0; }          // that 顺着目光落到跳舞的人身上：that 就是他们（a kind of music）
-        else { that.userData.tgt = st === 1 ? EXP.p0.clone().addScaledVector(EXP.v, tw + 0.02 + bw + 0.03 + tw / 2) : EXP.p0.clone().addScaledVector(EXP.v, tw / 2 + 0.005); that.userData.rot = null; }
-        P.zh.userData.tgt = R0.clone().addScaledVector(u, -0.085);
-      }
-      P.eq.userData.tgt = that.userData.tgt.clone().addScaledVector(r, tw / 2 + 0.17);
-      P.tRed.userData.tgt = red.userData.tgt.clone().addScaledVector(u, -0.062); P.tBlue.userData.tgt = blue.userData.tgt.clone().addScaledVector(u, -0.06); P.tThat.userData.tgt = that.userData.tgt.clone().addScaledVector(u, 0.058);
+    const paneTex = canvasTex(256, 128, (c, w, h) => { const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, 'rgba(255,250,238,0.34)'); g.addColorStop(1, 'rgba(255,236,200,0.2)'); c.fillStyle = g; rrect(c, 3, 3, w - 6, h - 6, 18); c.fill(); c.strokeStyle = 'rgba(214,170,90,0.6)'; c.lineWidth = 3; rrect(c, 3, 3, w - 6, h - 6, 18); c.stroke(); });
+    const spr = (tex, h, color, ro) => { const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex.t, color, transparent: true, opacity: 0, depthTest: false, depthWrite: false, toneMapped: false })); s.scale.set(h * tex.aspect, h, 1); s.renderOrder = ro; s.raycast = THREE.Sprite.prototype.raycast; Wd.add(s); return s; };
+    const EXP = { on: false, si: 0, step: 0, nodes: [], panes: [], rods: [], A: new V3(), t0: 0, sel: null, closing: 0 };
+    const expBy = (id) => EXP.nodes.find((n) => n.id === id);
+    const pageSpot = (ps) => { let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; for (const p of ps) { const b = boxOf(p); x0 = Math.min(x0, b[0]); x1 = Math.max(x1, b[2]); y0 = Math.min(y0, b[1]); y1 = Math.max(y1, b[3]); } return pageAt(LEFT, (x0 + x1) / 2, (y0 + y1) / 2, 0.01); };
+    const levelOf = (n) => { let k = 0, h = n; while (h && h.kind !== 'trunk') { k++; h = expBy(h.head); } return n.kind === 'clause' ? -1 : k; };
+    const expLayLine = () => { const gap = 0.04, maxW = 1.7, list = EXP.nodes, rows = []; let cur = [], cw = 0; for (const n of list) { if (cur.length && cw + gap + n.w > maxW) { rows.push(cur); cur = []; cw = 0; } cw += (cur.length ? gap : 0) + n.w; cur.push(n); } if (cur.length) rows.push(cur); const rowH = EXP.step === 3 ? 0.23 : 0.15; rows.forEach((row, r) => { const tot = row.reduce((a, n) => a + n.w, 0) + gap * (row.length - 1); let x = EXP.A.x - tot / 2; for (const n of row) { n.tgt.set(x + n.w / 2, EXP.A.y - r * rowH, EXP.A.z); x += n.w + gap; } }); };
+    const expLayTree = () => {
+      const trunk = EXP.nodes.filter((n) => n.kind === 'trunk'), gap = 0.06, tot = trunk.reduce((a, n) => a + n.w, 0) + gap * (trunk.length - 1); let x = EXP.A.x - tot / 2;
+      for (const n of trunk) { n.tgt.set(x + n.w / 2, EXP.A.y, EXP.A.z); x += n.w + gap; }
+      for (const lv of [1, 2, 3]) for (const n of EXP.nodes) if (n.lv === lv) { const h = expBy(n.head); n.tgt.set(h.tgt.x - h.w / 2 + n.w / 2 + 0.06, h.tgt.y - 0.27, h.tgt.z - 0.22); }          // 修饰挂到它说明的那个词下面、往后退一层
+      for (const n of EXP.nodes) if (n.kind === 'clause') { const f = trunk[0]; n.tgt.set(f.tgt.x - f.w / 2 + n.w / 2 - 0.04, EXP.A.y + 0.26, EXP.A.z - 0.3); }          // 破折号后的补充说明：在主干上方、后面
     };
-    const expFit = () => {          // 取景：两种语序下光带的位置、小剧场、阳台都进画面
-      const lo = new V3(-0.5, 0, -0.42), hi = new V3(0.5, 0.82, 0.5), P = EXP.P;
-      for (const st of [0, 1, 2, 3]) { EXP.drop = st === 3; expPlace(st === 3 ? 1 : st); for (const k of ['trunk', 'red', 'that', 'blue']) { const t = P[k].userData.tgt, hw = widthOf(P[k]) / 2 + 0.02; lo.min(t.clone().subScalar(hw)); hi.max(t.clone().addScalar(hw)); } }
-      EXP.drop = false; expPlace(); lo.y = Math.max(0, lo.y);
-      frames.clause.position.copy(lo).add(hi).multiplyScalar(0.5); frames.clause.scale.set(hi.x - lo.x, hi.y - lo.y, hi.z - lo.z);
+    const expFrame = () => {          // 取景：拆开的句子（按拆开以后的位置算）和小剧场一起，刚好进画面
+      const save = EXP.nodes.map((n) => n.tgt.clone()); expLayTree(); const lo = new V3(1e9, 1e9, 1e9), hi = new V3(-1e9, -1e9, -1e9);
+      for (const n of EXP.nodes) { lo.min(new V3(n.tgt.x - n.w / 2, n.tgt.y - n.h, n.tgt.z)); hi.max(new V3(n.tgt.x + n.w / 2, n.tgt.y + n.h, n.tgt.z)); } EXP.nodes.forEach((n, i) => n.tgt.copy(save[i]));
+      const th = TH.position; lo.min(new V3(th.x - 0.62, 0, th.z - 0.55)); hi.max(new V3(th.x + 0.62, 0.95, th.z + 0.5));
+      frames.exp.position.copy(lo).add(hi).multiplyScalar(0.5); frames.exp.scale.set(hi.x - lo.x, hi.y - lo.y, hi.z - lo.z);
     };
-    const expLight = () => {          // 名词那部分（跳舞的人）红，从句那部分（阳台上的人和目光）蓝；点了一条就只亮那一条的
+    const expCam = () => setFrame('exp', EXP.step === 1 || EXP.step === 2 ? [-0.26, 0.42, 0.87] : [0, 0.46, 0.89]);
+    const expLight = () => {          // 每一块和小剧场里它说的那部分同色、同时亮（点了一块就只亮那一块的）
       if (!S.L.light) return;
       for (const k of MAIN) RIM[k].to = 0;
-      const sel = EXP.sel;
-      if (!sel || sel === 'red' || sel === 'that' || sel === 'trunk') { RIM.folk.to = sel ? 1 : 0.8; }
-      if (!sel || sel === 'blue') { RIM.bal.to = sel ? 1 : 0.8; gazeOn('down', 1); } else GZ.to = 0.35;
-      if (OBJ.altA.root.visible) ACT.alt.dimTo = 0.92;
+      const refs = new Set(EXP.nodes.filter((n) => !EXP.sel || n === EXP.sel).map((n) => n.ref).filter(Boolean));
+      for (const r of refs) if (RIM[r]) RIM[r].to = EXP.sel ? 1 : 0.75;
+      if (refs.has('bal')) gazeOn(EXP.si === 2 ? 'up' : 'down', 1); else GZ.to = 0;
+      if (EXP.sel && RIM[EXP.sel.ref]) bump(EXP.sel.ref);
     };
-    const expOpen = () => {
+    const expOpen = (si) => {
       if (EXP.on) expClose(true);
       clearTap();
-      EXP.on = true; EXP.step = 0; EXP.k = 0; EXP.sel = null; EXP.closing = 0; EXP.t0 = now();
-      const P = (EXP.P = {
-        trunk: tsp(bandTex('Polish folk music was', 0xb8a68a), BH * 0.82, 50),
-        red: tsp(bandTex('a kind of music', C_RED), BH, 51),
-        that: tsp(bandTex('that', 0x8fb2ff), BH, 53),
-        blue: tsp(bandTex('some people looked down on', C_BLUE), BH, 52),
-        eq: tsp(noteTex('that = a kind of music', { italic: true, color: '#ffd2c8' }), 0.048, 54),
-        zh: tsp(noteTex2([['一种', '#ffb4a8'], ['【有些人看不起的】', '#c4d6ff'], ['音乐', '#ffb4a8']]), 0.06, 54),
-        tRed: tsp(noteTex('先行词', { color: '#ffd2c8', size: 56 }), 0.042, 54),
-        tBlue: tsp(noteTex('定语从句（修饰 a kind of music）', { color: '#cfe0ff', size: 56 }), 0.042, 54),
-        tThat: tsp(noteTex('关系代词', { color: '#cfe0ff', size: 56 }), 0.04, 54),
+      EXP.A.set(TH.position.x - 0.04, 1.22, TH.position.z + 0.12);          // 悬在小剧场上方的空中（书上的字一个不挡）：句子在上，它说的世界在下，修饰往下挂、朝着它说的那部分
+      EXP.on = true; EXP.si = si; EXP.step = 0; EXP.sel = null; EXP.closing = 0; EXP.t0 = now();
+      EXP.nodes = ANAT5[si].map((d, i) => {
+        const trunk = d.kind === 'trunk', h = trunk ? 0.1 : 0.084, col = d.ref ? EXPC[d.ref] : 0xf4ead6;
+        const s = spr(blockTex(d.t), h, col, 50);
+        const n = { ...d, s, h, w: h * blockTex(d.t).aspect * 0.86, pos: pageSpot(d.ps), tgt: new V3(), a: 0, i, qa: 0, ga: 0, ta: 0, col };
+        if (d.q) n.q3 = spr(noteTex(`${d.q}   ${d.qz}`, { italic: true, color: '#fff3dc' }), 0.05, 0xffffff, 52);
+        n.g3 = spr(noteTex(d.g, { color: '#ffffff' }), 0.052, 0xffffff, 52);
+        if (d.gl) n.t3 = spr(noteTex(d.gl, { color: '#c8daff', size: 56 }), 0.042, 0xffffff, 52);
+        s.position.copy(n.pos); s.userData.expNode = n;
+        return n;
       });
-      for (const k in P) { P[k].userData.a = 0; P[k].userData.key = k; }
-      expPlace();
-      const start = pageSpot([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]);          // 从书上那一句升起来
-      for (const k of ['trunk', 'red', 'that', 'blue']) { P[k].position.copy(TH.worldToLocal(Wd.localToWorld(start.clone()))); P[k].userData.delay = { trunk: 0, red: 0.1, that: 0.45, blue: 0.55 }[k]; }
-      for (const k of ['eq', 'zh', 'tRed', 'tBlue', 'tThat']) P[k].position.copy(P[k].userData.tgt);
-      expFit(); expLight(); setFrame('clause', DIR_CLAUSE); say([4, 5, 6, 7, 8, 9, 10, 11, 12, 13]);          // 镜头转到右前方、低一点：阳台在跳舞的人右上方，从句那条光带斜着升上去，读得顺
+      for (const n of EXP.nodes) { n.lv = levelOf(n); n.s.renderOrder = 54 - (n.lv < 0 ? 4 : n.lv * 2); }          // 前面一层的字画在后面一层上面
+      EXP.panes = [0, 1, 2, -1].map((lv) => ({ lv, s: spr({ t: paneTex, aspect: 2 }, 1, 0xffffff, 46) }));
+      EXP.rods = EXP.nodes.filter((n) => n.head).map((n) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(0.0035, 0.0035, 1, 8), new THREE.MeshBasicMaterial({ color: n.col, transparent: true, opacity: 0, depthTest: false, depthWrite: false, toneMapped: false })); m.renderOrder = 48; m.raycast = () => {}; m.userData.noFrame = true; Wd.add(m); return { m, n }; });
+      expFrame(); expLayLine(); expCam(); say(ANAT5[si].flatMap((d) => d.ps));
+      setTimeout(() => { if (EXP.on && EXP.step === 0 && !EXP.closing) expStep(1); }, 1800);          // 先排成一行停一下，再自己拆开
       setBtn();
     };
     const expStep = (d) => {
       if (!EXP.on || EXP.closing) return;
-      const n = EXP.k + d;
+      const n = EXP.step + d;
       if (n < 0) return; if (n > 3) { expClose(); return; }
-      EXP.k = n; EXP.step = [0, 1, 2, 0][n]; EXP.t0 = now(); EXP.drop = false;          // 0 光带  1 that 滑到 on 后面、再顺着目光落到跳舞的人身上  2 中文语序  3 滑回英语的语序（再一步收起）
-      expPlace();
-      if (n === 1) { say([9, 10, 11, 12, 13, 8]); setTimeout(() => { if (EXP.on && EXP.k === 1) { EXP.drop = true; expPlace(); if (S.L.light) { GZ.a = 0.2; gazeOn('down', 1); RIM.folk.to = 1; bump('folk'); } } }, 1300); }
-      setBtn();
+      EXP.step = n; EXP.t0 = now();
+      if (n === 1 || n === 2) expLayTree(); else expLayLine();
+      expCam(); if (n >= 1) expLight(); setBtn();
     };
     const expClose = (instant = false) => {
       if (!EXP.on) return;
-      const kill = () => { for (const k in EXP.P) { TH.remove(EXP.P[k]); EXP.P[k].material.dispose(); } EXP.P = {}; EXP.on = false; EXP.closing = 0; EXP.k = 0; setBtn(); };
+      const kill = () => { for (const n of EXP.nodes) for (const s of [n.s, n.q3, n.g3, n.t3]) if (s) { Wd.remove(s); s.material.dispose(); } for (const p of EXP.panes) { Wd.remove(p.s); p.s.material.dispose(); } for (const r of EXP.rods) { Wd.remove(r.m); r.m.geometry.dispose(); r.m.material.dispose(); } EXP.nodes = []; EXP.panes = []; EXP.rods = []; EXP.on = false; EXP.closing = 0; setBtn(); };
       if (instant) { kill(); return; }
-      EXP.closing = now(); const back = TH.worldToLocal(Wd.localToWorld(pageSpot([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13]).clone()));
-      for (const k of ['trunk', 'red', 'that', 'blue']) { EXP.P[k].userData.tgt = back.clone(); EXP.P[k].userData.rot = 0; }          // 落回书上那一句
-      setTimeout(kill, 700);
-      if (FZ) { for (const k of MAIN) RIM[k].to = FZ.rims[k]; GZ.to = FZ.gaze.to; GZ.mode = FZ.gaze.mode; for (const k in FZ.dims) ACT[k].dimTo = FZ.dims[k]; }
+      EXP.closing = now(); EXP.step = -1; for (const n of EXP.nodes) n.tgt.copy(pageSpot(n.ps));          // 各块飞回书上它印着的地方
+      setTimeout(kill, 750);
+      if (FZ) { for (const k of MAIN) RIM[k].to = FZ.rims[k]; GZ.to = FZ.gaze.to; GZ.mode = FZ.gaze.mode; }
       setFrame('play', DIR['f' + S.si] || DIR.play);
     };
-    const expTap = (key) => {
-      EXP.sel = EXP.sel === key ? null : key; expLight();
-      if (!EXP.sel) return;
-      if (key === 'red') { say([4, 5, 6, 7]); bump('folk'); } else if (key === 'blue') { say([9, 10, 11, 12, 13]); bump('bal'); GZ.a = 0.25; } else if (key === 'that') say([8]); else say([0, 1, 2, 3]);
-    };
-    const expBy = (k) => k;
+    const expTap = (n) => { EXP.sel = EXP.sel === n ? null : n; expLight(); if (EXP.sel) say(n.ps); };
     const expUpdate = (dtR) => {
       if (!EXP.on) return;
-      const P = EXP.P, el = now() - EXP.t0, closing = !!EXP.closing, st = EXP.step;
-      const cam = globalThis.__lb?.stage?.camera;
-      if (!closing) expPlace();
-      let ang = 0;
-      if (cam) { TH.updateMatrixWorld(true); const a = TH.localToWorld(EXP.p0.clone()).project(cam), b = TH.localToWorld(EXP.p0.clone().addScaledVector(EXP.v, 0.2)).project(cam); ang = THREE.MathUtils.clamp(Math.atan2(b.y - a.y, (b.x - a.x) * cam.aspect), -1.2, 1.2); }          // 光带在画面上的角度（字顺着光带写）
-      const show = { trunk: st !== 2, red: true, that: st !== 2, blue: true, eq: st === 1 && EXP.drop, zh: st === 2, tRed: S.L.terms && st !== 2, tBlue: S.L.terms && st !== 2, tThat: S.L.terms && st === 0 };
-      for (const k in P) {
-        const s = P[k], u = s.userData;
-        if (u.delay > 0 && !closing) { u.delay -= dtR; s.visible = false; continue; }
-        s.position.lerp(u.tgt, Math.min(1, dtR * 4.5));
-        const rot = u.rot === null || u.rot === undefined ? (k === 'blue' || k === 'that' ? ang : 0) : u.rot; s.material.rotation += (rot - s.material.rotation) * Math.min(1, dtR * 6);
-        u.a = damp(u.a, closing ? 0 : show[k] ? 1 : 0, closing ? 6 : 4, dtR);
-        const dim = EXP.sel && ['trunk', 'red', 'that', 'blue'].includes(k) && EXP.sel !== k ? 0.35 : 1;
-        s.material.opacity = u.a * dim; s.visible = u.a > 0.01;
-        const kk = EXP.sel === k ? 1.1 : 1; s.scale.set(u.h * u.aspect * kk, u.h * kk, 1);
+      const el = (now() - EXP.t0), tree = EXP.step === 1 || EXP.step === 2, closing = !!EXP.closing;
+      for (const n of EXP.nodes) {
+        const delay = closing ? 0 : EXP.step === 0 ? n.i * 0.07 : n.kind === 'trunk' ? 0 : 0.15 + n.i * 0.08;
+        if (el > delay) n.pos.lerp(n.tgt, Math.min(1, dtR * 5));
+        n.a = damp(n.a, closing ? 0 : 1, closing ? 6 : 4, dtR);
+        const dimmed = EXP.sel && EXP.sel !== n;
+        n.s.position.copy(n.pos); n.s.material.opacity = n.a * (dimmed ? 0.35 : 1);
+        const k = EXP.sel === n ? 1.12 : 1; n.s.scale.set(n.h * blockTex(n.t).aspect * k, n.h * k, 1);
+        n.qa = damp(n.qa, EXP.step === 2 && !closing ? 1 : 0, 5, dtR); if (n.q3) { n.q3.position.set(n.pos.x - n.w / 2 + n.q3.scale.x / 2, n.pos.y + n.h * 0.86, n.pos.z); n.q3.material.opacity = n.qa * n.a; }
+        n.ga = damp(n.ga, EXP.step === 3 && !closing ? 1 : 0, 5, dtR); n.g3.position.set(n.pos.x, n.pos.y - n.h * 0.66, n.pos.z); n.g3.material.opacity = n.ga * n.a;
+        n.ta = damp(n.ta, S.L.terms && tree && !closing ? 1 : 0, 5, dtR); if (n.t3) { n.t3.position.set(n.pos.x + n.w / 2 - n.t3.scale.x / 2, n.pos.y - n.h * 0.62, n.pos.z); n.t3.material.opacity = n.ta * n.a; }
       }
-      // that 滑到 on 后面时变红
-      const tc = P.that.material.color, toRed = st === 1 ? 1 : 0; P.that.userData.r = damp(P.that.userData.r || 0, toRed, 3, dtR); tc.setRGB(1, 1, 1).lerp(new THREE.Color(1, 0.55, 0.5), P.that.userData.r);
-      void el;
+      for (const p of EXP.panes) {          // 每一层后面一张淡淡的玻璃片
+        const list = EXP.nodes.filter((n) => n.lv === p.lv); const on = tree && !closing && list.length ? 1 : 0;
+        p.s.material.opacity = damp(p.s.material.opacity, on * 0.32, 4, dtR); p.s.visible = p.s.material.opacity > 0.01;
+        if (!list.length) continue;
+        let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; for (const n of list) { x0 = Math.min(x0, n.pos.x - n.w / 2); x1 = Math.max(x1, n.pos.x + n.w / 2); y0 = Math.min(y0, n.pos.y - n.h / 2); y1 = Math.max(y1, n.pos.y + n.h / 2); }
+        p.s.position.set((x0 + x1) / 2, (y0 + y1) / 2, list[0].pos.z - 0.02); p.s.scale.set(x1 - x0 + 0.12, y1 - y0 + 0.08, 1); p.s.renderOrder = 46 - (p.lv < 0 ? 3 : p.lv);
+      }
+      for (const r of EXP.rods) {          // 修饰挂在它说明的那个词下面：一根细杆连着（句子自己的结构，不是书和世界之间的线）
+        const n = r.n, h = expBy(n.head); const on = tree && !closing ? 1 : 0;
+        r.m.material.opacity = damp(r.m.material.opacity, on * 0.85, 4, dtR); r.m.visible = r.m.material.opacity > 0.01; if (!r.m.visible) continue;
+        const a = n.kind === 'clause' ? new V3(h.pos.x - h.w / 2 + 0.05, h.pos.y + h.h * 0.42, h.pos.z) : new V3(n.pos.x - n.w / 2 + 0.05, h.pos.y - h.h * 0.42, h.pos.z);
+        const b = n.kind === 'clause' ? new V3(h.pos.x - h.w / 2 + 0.05, n.pos.y - n.h * 0.42, n.pos.z) : new V3(n.pos.x - n.w / 2 + 0.05, n.pos.y + n.h * 0.42, n.pos.z);
+        const dv = b.clone().sub(a), L = Math.max(0.001, dv.length()); r.m.position.copy(a).addScaledVector(dv, 0.5); r.m.quaternion.setFromUnitVectors(new V3(0, 1, 0), dv.normalize()); r.m.scale.set(1, L, 1);
+      }
     };
 
     // ── 每一帧摆姿势
@@ -991,7 +985,7 @@ export default {
       view: { elev: 48, azim: 0, lookY: 0.15, margin: 1.0 },
       mount(u) {
         btn = document.createElement('button'); btn.className = 'btn'; btn.style.cssText = 'font-size:15px;padding:10px 16px;border-radius:12px;cursor:pointer'; btn.onclick = toggle; u.controls?.append(btn);
-        expBtn = document.createElement('button'); expBtn.className = 'btn'; expBtn.style.cssText = 'font-size:15px;padding:10px 16px;border-radius:12px;cursor:pointer;margin-left:8px'; expBtn.textContent = '✦ 看句子结构'; expBtn.onclick = () => { if (S.mode === 'freeze') expOpen(); }; u.controls?.append(expBtn); setBtn();
+        expBtn = document.createElement('button'); expBtn.className = 'btn'; expBtn.style.cssText = 'font-size:15px;padding:10px 16px;border-radius:12px;cursor:pointer;margin-left:8px'; expBtn.textContent = '✦ 拆开这一句'; expBtn.onclick = () => { if (S.mode === 'freeze') expOpen(S.si); }; u.controls?.append(expBtn); setBtn();
         const row = document.createElement('div'); row.style.cssText = 'display:flex;flex-wrap:wrap;gap:8px;margin-top:12px';
         for (const [key, name] of [['light', '结构光'], ['ring', '光圈'], ['words', '英文'], ['terms', '术语']]) {
           const b = document.createElement('button'); b.className = 'btn'; b.style.cssText = 'font-size:13px;padding:6px 12px;border-radius:10px;cursor:pointer';
@@ -1102,12 +1096,11 @@ export default {
           { name: '停下来点 looked', run: () => tapPiece(11), wait: 3 },
           { name: '点 a kind of music', run: () => tapPiece(5), wait: 2 },
           { name: '点阳台上的人', run: () => tapActor('bal'), wait: 1.5 },
-          { name: '看句子结构', run: () => expOpen(), wait: 2.5 },
-          { name: '点从句那一条', run: () => expTap('blue'), wait: 1.5 },
-          { name: 'that 滑到 on 后面', run: () => { expTap('blue'); expStep(1); }, wait: 2 },
-          { name: '中文语序', run: () => expStep(1), wait: 1.8 },
-          { name: '滑回英语语序', run: () => expStep(1), wait: 1.5 },
-          { name: '收起', run: () => expStep(1), wait: 1.2 },
+          { name: '拆开这一句', run: () => expOpen(0), wait: 3.5 },
+          { name: '点定语从句那一块', run: () => expTap(expBy('that')), wait: 1.5 },
+          { name: '问题', run: () => expStep(1), wait: 1.5 },
+          { name: '顺读', run: () => expStep(1), wait: 1.5 },
+          { name: '收回', run: () => expStep(1), wait: 1.2 },
           { name: '接着读', run: () => resume(), wait: 6 },
           { name: '接着读最后一句', run: () => resume(), wait: 8 },
         ],
