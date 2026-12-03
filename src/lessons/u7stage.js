@@ -938,6 +938,7 @@ export default {
     };
     const setStyle = (m) => { styleInit(); STY.mode = m; if (STY.ws) STY.ws.set(m === 'real' ? 'real' : 'ink'); setBtn(); };
     const styleUpdate = () => {
+      if (STY.ws === null && ready) { if (!STY.t0) STY.t0 = now(); else if (now() - STY.t0 > 4) styleInit(); }          // 打开 4 秒后在后台装上、把手绘的程序先编好（开场不多花力气，第一次切换也不卡）
       if (STY.ws) STY.ws.update(globalThis.__lb?.stage?.renderer, globalThis.__lb?.stage?.camera);
       if (!STY.deco) return;
       const mr = STY.mode === 'mr', g = clamp01(G.grow / R);

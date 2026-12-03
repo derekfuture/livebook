@@ -25,8 +25,8 @@ const BUILTIN_SAMPLERS = new Set(['map', 'alphaMap', 'aoMap', 'lightMap', 'emiss
 const DEFAULTS = {
   ink: 0x3a2a20,          // 墨色（描边、排线）
   paper: 0xf5eedf,        // 纸白：颜色往这里提
-  sat: 0.8,               // 饱和度（1 = 原样）
-  lift: 0.12,             // 往纸白提多少
+  sat: 0.72,              // 饱和度（1 = 原样）
+  lift: 0.16,             // 往纸白提多少
   mid: 0.82,              // 中间调的明度（sRGB 乘数）
   deep: 0.66,             // 暗部的明度
   lit: 0.2,               // 受光比例高于它算亮面
@@ -37,7 +37,7 @@ const DEFAULTS = {
   hatchInk: 0.8,          // 排线墨的浓度
   hatchMid: 0.85,         // 中间调那一层单向线再淡一点（相对浓度）
   hatchCurv: 0.07,        // 屏幕上太小的形（转得快：头、胳膊、栏杆）不排线、只留色块；按法线每 CSS 像素转多少弧度算
-  grain: 0.035,           // 纸纹
+  grain: 0.05,            // 纸纹（屏幕上 1 px 的细点 + 5 px 左右的纤维起伏）
   crease: 1.0,            // 折角线宽度（CSS px，0 = 不画）：方盒子的棱、拉伸体（屋顶、琴身）的折边
   creaseAngle: 40,        // 拉伸体两个面夹角超过多少度算折边
   line: 1.5,              // 描边宽度（CSS px）
@@ -234,7 +234,8 @@ ${LIGHT_LOOPS}
   float lbwRaa = length(vec2(dFdx(lbwRm), dFdy(lbwRm))) * 0.75 + 1e-4;
   float lbwRb = smoothstep(lbwRimP.x - lbwRaa, lbwRimP.x + lbwRaa, lbwRm);
   lbwC = mix(lbwC, lbwToS(lbwRim / max(lbwRm, 1e-4)), lbwRb * lbwRimP.y);
-  lbwC *= 1.0 + lbwHatchP.w * (lbwHash2(floor(gl_FragCoord.xy / max(lbwRimP.z, 1.0))) - 0.5);
+  vec2 lbwPx = gl_FragCoord.xy / max(lbwRimP.z, 1.0);
+  lbwC *= 1.0 + lbwHatchP.w * (0.6 * (lbwHash2(floor(lbwPx)) - 0.5) + (lbwNoise3(vec3(lbwPx * 0.2, 0.5)) - 0.5));
   outgoingLight = lbwToL(lbwC) + lbwEm0 + lbwRim * lbwRimP.w;
 }
 `;
@@ -318,7 +319,7 @@ void main() {
   const containers = new Map();       // root → 放外壳的组
   const texRecs = [];                 // 要分析的贴图位置（材质的 map、补丁里自己采的 sampler）
   const texInfo = new WeakMap();      // texture → { ready, keep, mean }
-  let mode = 'real', frame = 0, keyLight = null, lightsAt = -1e9, lights = [], sceneRoot = null, warmFor = 0, warmDraw = null;
+  let mode = 'real', frame = 0, keyLight = null, lightsAt = -1e9, lights = [], sceneRoot = null, warmFor = 0, warmDraw = null, root0 = null;
   const tmpA = new V3(), tmpB = new V3(), tmpV2 = new THREE.Vector2(), UP = new V3(0, 1, 0);
   const protoObc = THREE.Material.prototype.onBeforeCompile;
   const own = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
@@ -497,7 +498,7 @@ void main() {
   };
   const containerOf = (root) => {
     let c = containers.get(root);
-    if (!c) { c = new THREE.Group(); c.name = 'lbwHulls'; c.userData = { lbwHull: true, noFrame: true, noInk: true }; c.matrixAutoUpdate = false; c.matrixWorldAutoUpdate = false; root.add(c); containers.set(root, c); }
+    if (!c) { c = new THREE.Group(); c.name = 'lbwHulls'; c.userData = { lbwHull: true, noFrame: true, noInk: true }; c.matrixAutoUpdate = false; c.matrixWorldAutoUpdate = false; root.add(c); containers.set(root, c); root0 ??= root; }
     return c;
   };
   const addHull = (mesh, root) => {
@@ -569,7 +570,7 @@ void main() {
       const mats = Array.isArray(o.material) ? o.material : [o.material];
       let any = false;
       for (const m of mats) if (isStd(m)) { patch(m); any = true; }
-      if (any) creaseAttr(o.geometry);
+      if (any && !o.userData?.noOutline) creaseAttr(o.geometry);
       if (any && !hullOf.has(o) && !o.userData?.noOutline) addHull(o, root);
     }
     syncHulls();
@@ -600,7 +601,7 @@ void main() {
     }
     return best;
   };
-  const firstRoot = () => containers.keys().next().value || null;
+  const firstRoot = () => root0;
   const updateLight = () => {
     if (frame - lightsAt > (lights.length ? 90 : 10)) {
       lightsAt = frame; lights = [];
@@ -680,7 +681,7 @@ void main() {
       }
       if (mode === 'ink') m.needsUpdate = true;
     }
-    patched.clear(); hulls.length = 0; containers.clear(); hullGeos.clear(); edgedGeos.clear(); texRecs.length = 0; mode = 'real';
+    patched.clear(); hulls.length = 0; containers.clear(); hullGeos.clear(); edgedGeos.clear(); texRecs.length = 0; mode = 'real'; root0 = null;
   }
 
   return {
