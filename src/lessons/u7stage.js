@@ -127,6 +127,8 @@ export default {
       mesh(limb(0.02 * H, 0.022 * H, 0.05 * H), L.skin, neck, 0, 0.05 * H, 0);
       const head = (P.head = joint(neck, 0, 0.085 * H, 0));
       const sk = mesh(new THREE.SphereGeometry(0.058 * H, 22, 16), L.skin, head); sk.scale.set(0.9, 1.12, 0.98);
+      const nose = mesh(new THREE.ConeGeometry(0.009 * H, 0.024 * H, 6), L.skin, head, 0, -0.006 * H, 0.056 * H); nose.rotation.x = Math.PI / 2;
+      for (const s of [-1, 1]) { const e = mesh(new THREE.SphereGeometry(0.0072 * H, 10, 8), L.eye, head, s * 0.02 * H, 0.009 * H, 0.0505 * H); e.scale.set(1, 1.25, 0.6); const br = mesh(new THREE.BoxGeometry(0.02 * H, 0.0035 * H, 0.004 * H), L.eye, head, s * 0.021 * H, 0.024 * H, 0.05 * H); br.rotation.z = -s * 0.12; }          // 眼睛、眉毛：脸是关键处，不能是一张白板
       for (const s of [-1, 1]) {
         const sj = joint(spine, s * shX * H, 0.285 * H, 0); mesh(limb(0.024 * H, 0.019 * H, 0.165 * H, 0.002 * H), L.upper, sj);
         const ej = joint(sj, 0, -0.165 * H, 0); mesh(limb(0.018 * H, 0.014 * H, 0.15 * H, 0.002 * H), L.fore, ej);
