@@ -1,18 +1,17 @@
-// 英语 九年级上册 Unit 7 · Section B 阅读《Chopin: A Great Inspiration》第 5 段 · 书中间的一出戏（试做）。
-// 不切换场景：就在打开的这本课本上（第 66–67 页）。书中间浮起几小块景：人和景是真的 3D，离开纸面浮着一点，
-// 只占书中间一小块、不铺满纸面，第 5 段的字露在外面。像导演排一出戏：一次只有一个主角，别的退到纸色里。
-// 读的时候只演，停下来才讲（演和讲不在同一秒抢画面）；书和戏之间不拉线，用颜色对上：
-//   读：一道琥珀色的荧光笔扫过正在读的这一组词；书上说到谁，谁的词就留下他自己的颜色（民间音乐红、那些人蓝、肖邦金），
-//       同一刻戏里那样东西脚下亮起同一种颜色的光圈。
-//   停（每句读完自己停，也可以随时按空格停）：书上这一句画出铅笔记号，戏里同时摆着这一句的结构——
-//       定语从句：读到 a kind of music，旁边还有两种音乐（宫廷提琴手、沙龙歌手，淡淡的）；that some people looked down on
-//         让红光圈只框住民间乐手——从句说的就是“哪一种”；铅笔从 that 勾回 music；
-//       被动：it was seen as too simple and common，光对着被看的一方（乐手灰下去、停住），看的人退到淡处；
-//       But … became：光离开灰掉的乐手，落到肖邦身上，再放大，把跳舞的人也罩进他的光里——民间音乐成了他音乐里的东西；
-//       caused … to see it as：钢琴推出一圈金色的波，乐手被托起来、高过阳台，阳台上的人抬头、鼓掌；
-//         seen as too simple and common 和 see it as a valuable art form 两处铅笔双线对上：“看作”什么，就落在多高。
-//   停下来以后点书上的词：面板里一张词卡（读音、词性、在这句里的意思），能听原朗读里这个词；说的是谁，戏里谁就亮；
-//   点戏里的人，书上说他的词一起亮。
+// 英语 九年级上册 Unit 7 · Section B 阅读《Chopin: A Great Inspiration》第 5 段 · 书中间长出来的一座小剧场（试做）。
+// 不切换场景：就在打开的这本课本上（第 66–67 页）。书中间稍微浮起一座小剧场，从空书页开始，跟着朗读一步步长出来：
+//   第一句：Polish folk music → 地面从书中间一圈圈铺开（石板广场、四周是草地），村舍和一棵椴树长起来，拉琴的人走进来，
+//           跳舞的一对转着进来；that some people looked down on → 后面升起一座庄园，三个人走上二楼阳台、扶着栏杆往下看；
+//           it was seen as too simple and common → 天色暗下去（黄昏），跳舞的人灰下去、停住。
+//   第二句：But it became … Chopin’s music → 世界变过去：村舍和树沉回地里，地面从中间换成沙龙的拼花地板，后墙和高窗长起来，
+//           吊灯降下来，烛光亮起；钢琴和肖邦升起来，拉琴的人放下琴，曲子到了钢琴上，跳舞的人跟着琴声慢慢跳。
+//   第三句：His use of … caused people to see it as a valuable art form → 钢琴推出一圈暖光的波，碰到乐手，一座圆台从地板里升起，
+//           把他们托到阳台之上，重新有了颜色；阳台上的人直起身、抬头看、鼓掌。
+// 人不画脸（细节放在衣服的轮廓和手里的东西上）；地面、墙、屋顶、地板是真材质；光跟着故事从下午、黄昏走到烛光。
+// 书和戏之间不拉线，靠颜色对上：读的时候一道琥珀色荧光笔扫过正在读的这一组词；书上说到谁，谁的词留下他的颜色
+// （民间音乐红、那些人蓝、肖邦金），同一刻戏里他脚下亮起同色的光圈。每句读完停下来（也可以随时按空格停）：书上这一句
+// 画出铅笔记号；点书上的词，戏里那样东西亮起来，旁边浮出一张小纸条（读音、词性、这句里的意思），点纸条听原朗读里的这个词；
+// 点戏里的人，书上说他的词一起加深。停下来时可以拖着转着看。
 import * as THREE from 'three';
 
 const AUD = '/audio/yingyu-9s/u7a/local/holo/';
@@ -67,10 +66,10 @@ const NOTE_OF = { 0: 'polish', 1: 'folkmusic', 2: 'folkmusic', 3: 'was', 4: 'kin
 export default {
   id: 'u7stage',
   fig: 'Section B 1b',
-  title: 'Chopin: A Great Inspiration（书中间的一出戏）',
+  title: 'Chopin: A Great Inspiration（书中间长出来的小剧场）',
   flow: 'explore',
   ask: 'What is the power of music?',
-  need: '读的时候只看；每句读完停下来，点书上的词、点戏里的人。',
+  need: '跟着朗读，书中间长出一座小剧场；每句读完停下来，点书上的词、点戏里的人。',
   conclusion: { crops: [{ page: 74, rect: [60, 360, 470, 570] }], quote: 'His use of Polish folk music caused people to see it as a valuable art form.', src: '课本 · Unit 7 Section B' },
 
   create({ aim, prewarm }) {
@@ -128,8 +127,6 @@ export default {
       mesh(limb(0.02 * H, 0.022 * H, 0.05 * H), L.skin, neck, 0, 0.05 * H, 0);
       const head = (P.head = joint(neck, 0, 0.085 * H, 0));
       const sk = mesh(new THREE.SphereGeometry(0.058 * H, 22, 16), L.skin, head); sk.scale.set(0.9, 1.12, 0.98);
-      const nose = mesh(new THREE.ConeGeometry(0.009 * H, 0.024 * H, 6), L.skin, head, 0, -0.006 * H, 0.056 * H); nose.rotation.x = Math.PI / 2;
-      for (const s of [-1, 1]) { const e = mesh(new THREE.SphereGeometry(0.0072 * H, 10, 8), L.eye, head, s * 0.02 * H, 0.009 * H, 0.0505 * H); e.scale.set(1, 1.25, 0.6); const br = mesh(new THREE.BoxGeometry(0.02 * H, 0.0035 * H, 0.004 * H), L.eye, head, s * 0.021 * H, 0.024 * H, 0.05 * H); br.rotation.z = -s * 0.12; }          // 眼睛、眉毛：脸是关键处，不能是一张白板
       for (const s of [-1, 1]) {
         const sj = joint(spine, s * shX * H, 0.285 * H, 0); mesh(limb(0.024 * H, 0.019 * H, 0.165 * H, 0.002 * H), L.upper, sj);
         const ej = joint(sj, 0, -0.165 * H, 0); mesh(limb(0.018 * H, 0.014 * H, 0.15 * H, 0.002 * H), L.fore, ej);
@@ -246,23 +243,112 @@ export default {
     const pianoShape = (Wp, Lp) => { const s = new THREE.Shape(); s.moveTo(0, 0); s.lineTo(Wp, 0); s.lineTo(Wp, Lp * 0.3); s.bezierCurveTo(Wp, Lp * 0.55, Wp * 0.45, Lp * 0.5, Wp * 0.4, Lp * 0.78); s.bezierCurveTo(Wp * 0.36, Lp * 0.96, Wp * 0.2, Lp, 0, Lp); s.lineTo(0, 0); return s; };
 
 
-    // ── 浮起来的景：从纸里长出来，浮到离纸面一点点的高度，轻轻地浮着；底下不铺地面，纸上一团软影子
-    const ISL = [];
-    const blobTex = canvasTex(128, 128, (x, w, h) => { const g = x.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2); g.addColorStop(0, 'rgba(48,36,24,0.42)'); g.addColorStop(0.45, 'rgba(48,36,24,0.2)'); g.addColorStop(1, 'rgba(48,36,24,0)'); x.fillStyle = g; x.fillRect(0, 0, w, h); });
-    const island = (x, z, y, r) => { const g = new THREE.Group(); g.position.set(x, 0.002, z); g.visible = false; g.scale.setScalar(0.001); Wd.add(g); const blob = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: blobTex, transparent: true, opacity: 0, depthWrite: false })); blob.rotation.x = -Math.PI / 2; blob.position.set(x, 0.004, z); blob.raycast = () => {}; blob.userData.noFrame = true; Wd.add(blob); const I = { g, x, z, y, r, blob, t: -1, dur: 1.3, lift: 0, liftTo: 0, ph: ISL.length * 1.7 }; ISL.push(I); return I; };
-    const ringMat = new THREE.MeshBasicMaterial({ color: 0x2a2520, transparent: true, opacity: 0, depthWrite: false });
-    const ripples = [];
-    const ripple = (x, z, r = 0.3) => { const m = new THREE.Mesh(new THREE.RingGeometry(0.96, 1, 72), ringMat.clone()); m.rotation.x = -Math.PI / 2; m.position.set(x, 0.006, z); m.userData = { t0: now(), r, noFrame: true }; m.raycast = () => {}; Wd.add(m); ripples.push(m); };
-    const grow = (I) => { I.t = 0; I.g.visible = true; ripple(I.x, I.z, I.r || 0.3); };
-    const pop = (P, delay = 0) => { P.pop.t = 0; P.pop.delay = delay; P.pop.out = false; P.root.visible = true; };
-    const unpop = (P) => { P.pop.out = true; };
+    // ── 小剧场：书中间稍微浮起来；地面从中间一圈圈铺开（边缘不规则，像长出来的），上面的景一样一样长起来
+    const FLOAT = 0.05, R = 0.5;
+    const TH = new THREE.Group(); Wd.add(TH);
+    const ENV = [];          // 景的材质：跟着天色变
+    const envM = (color, rough = 0.85, extra = {}) => { const m = M(color, rough, extra); ENV.push(m); return m; };
+    const loader = new THREE.TextureLoader();
+    const loadTex = (name, rx = 1, ry = 1) => { const t = loader.load(`/english/u7c/stage/${name}.webp`); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; t.repeat.set(rx, ry); return t; };
+    const grassTex = canvasTex(256, 256, (x, w, h) => { x.fillStyle = '#6c8c43'; x.fillRect(0, 0, w, h); for (let i = 0; i < 3000; i++) { const g = 95 + Math.random() * 70; x.fillStyle = `rgba(${45 + Math.random() * 45},${g},${30 + Math.random() * 28},${0.35 + Math.random() * 0.4})`; x.fillRect(Math.random() * w, Math.random() * h, 1 + Math.random() * 1.6, 2 + Math.random() * 4); } for (let i = 0; i < 70; i++) { x.fillStyle = ['#f4ecd0', '#e9c650', '#e08a9a', '#ffffff'][i % 4]; x.beginPath(); x.arc(Math.random() * w, Math.random() * h, 1.3, 0, 7); x.fill(); } }, [1, 1]);
+    const GU = { uGrow: { value: 0 }, uFloor: { value: 0 }, uR: { value: R }, tGrass: { value: grassTex }, tCob: { value: loadTex('cobble') }, tPar: { value: loadTex('parquet') } };
+    const groundMat = envM(0xffffff, 0.9);
+    groundMat.onBeforeCompile = (sh) => {
+      Object.assign(sh.uniforms, GU);
+      sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nvarying vec2 vGP;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvGP = position.xy;');
+      sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nvarying vec2 vGP;\nuniform float uGrow, uFloor, uR;\nuniform sampler2D tGrass, tCob, tPar;\nfloat lbH(float n) { return fract(sin(n) * 43758.5453); }\nfloat lbN(float x) { float i = floor(x), f = fract(x); return mix(lbH(i), lbH(i + 1.0), f * f * (3.0 - 2.0 * f)); }')
+        .replace('#include <map_fragment>', [
+          'float gr = length(vGP), ga = atan(vGP.y, vGP.x) + 3.1416;',
+          'float edge = uGrow * (0.86 + 0.14 * (lbN(ga * 2.6 + 1.7) * 0.6 + lbN(ga * 8.0) * 0.4));',
+          'if (gr > edge) discard;',
+          'vec2 guv = vGP * 3.0;',
+          'vec3 gcol = mix(texture2D(tGrass, guv * 1.3).rgb, texture2D(tCob, guv).rgb, smoothstep(uR * 0.66, uR * 0.5, gr + 0.035 * lbN(ga * 6.0)));',
+          'gcol = mix(gcol, texture2D(tPar, guv * 0.8).rgb, smoothstep(uFloor + 0.015, uFloor - 0.015, gr));',
+          'gcol *= mix(0.62, 1.0, smoothstep(edge, edge - min(0.035, edge * 0.25), gr));',
+          'diffuseColor.rgb *= gcol;',
+        ].join('\n'));
+    };
+    const blobTex = canvasTex(128, 128, (x, w, h) => { const g = x.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2); g.addColorStop(0, 'rgba(48,36,24,0.5)'); g.addColorStop(0.6, 'rgba(48,36,24,0.25)'); g.addColorStop(1, 'rgba(48,36,24,0)'); x.fillStyle = g; x.fillRect(0, 0, w, h); });
+    const G = { grow: 0, growTo: 0, floor: 0, floorTo: 0 };
+    // 立起来、沉下去的景（布景片）：从地面里长出来（竖着拉长、稍微过头再回来），沉回去时反过来
+    const PIECES = [];
+    const piece = (g, x, z, face = true) => { g.position.set(x, 0, z); if (face) g.rotation.y = Math.atan2(-x, -z); g.scale.set(1, 0.001, 1); g.visible = false; TH.add(g); const P = { g, t: 0, to: 0, delay: 0 }; PIECES.push(P); return P; };
+    const rise = (P, delay = 0) => { P.to = 1; P.delay = delay; P.g.visible = true; };
+    const sink = (P, delay = 0) => { P.to = 0; P.delay = delay; };
+    const OBJ = { fiddle: 0, fiddleTo: 0, spin: 0, spinTo: 0, lean: 0, leanTo: 0, clap: 0, clapTo: 0, pl: 0, plTo: 0, glow: 0, glowTo: 0, ang: 0, dais: 0, daisTo: 0, chand: 0, chandTo: 0, wins: [], flames: [] };
+    const cottage = () => {          // 村舍的门面：白灰墙、黑木梁、绿百叶窗、茅草屋顶
+      const g = new THREE.Group(), W = 0.34, H = 0.25, D = 0.1;
+      const wall = envM(0xffffff, 0.92, { map: loadTex('wall', 1.2, 1) }), timber = envM(0x4a3526, 0.8), thatch = envM(0xffffff, 0.95, { map: loadTex('thatch', 2.4, 1.2) });
+      const winM = envM(0x2b3140, 0.35, { emissive: 0xffb860, emissiveIntensity: 0 }); OBJ.wins.push(winM);
+      mesh(new THREE.BoxGeometry(W, H, D), wall, g, 0, H / 2, 0);
+      for (const sx of [-1, 1]) mesh(new THREE.BoxGeometry(0.016, H, 0.016), timber, g, sx * (W / 2 - 0.006), H / 2, D / 2 + 0.002);
+      mesh(new THREE.BoxGeometry(W + 0.01, 0.016, 0.018), timber, g, 0, H - 0.008, D / 2 + 0.003);
+      mesh(new THREE.BoxGeometry(0.09, 0.19, 0.012), envM(0x6b4a2e, 0.7), g, -0.075, 0.095, D / 2 + 0.004);
+      mesh(new THREE.BoxGeometry(0.075, 0.07, 0.008), winM, g, 0.085, 0.15, D / 2 + 0.004);
+      const shut = envM(0x5f7f5a, 0.7); for (const sx of [-1, 1]) mesh(new THREE.BoxGeometry(0.03, 0.078, 0.006), shut, g, 0.085 + sx * 0.056, 0.15, D / 2 + 0.007);
+      const rs = new THREE.Shape(); rs.moveTo(-(D + 0.1) / 2, 0); rs.lineTo((D + 0.1) / 2, 0); rs.lineTo(0, 0.16); rs.closePath();
+      const rg = new THREE.ExtrudeGeometry(rs, { depth: W + 0.07, bevelEnabled: true, bevelSize: 0.006, bevelThickness: 0.006, bevelSegments: 2 }); rg.rotateY(Math.PI / 2); rg.translate(-(W + 0.07) / 2, 0, 0);
+      mesh(rg, thatch, g, 0, H - 0.004, 0);
+      mesh(new THREE.BoxGeometry(0.04, 0.09, 0.04), envM(0x9a6b4a, 0.85), g, 0.09, H + 0.11, -0.01);          // 烟囱
+      return g;
+    };
+    const tree = () => {          // 一棵椴树
+      const g = new THREE.Group(), bark = envM(0x5b4330, 0.9), lf = [envM(0x5c8a3c, 0.85), envM(0x77a04a, 0.85), envM(0x4f7a35, 0.85)];
+      mesh(lathe([[0.032, 0], [0.026, 0.08], [0.02, 0.2], [0.013, 0.3], [0, 0.31]], 10), bark, g);
+      [[0, 0.34, 0, 0.13], [-0.085, 0.29, 0.03, 0.09], [0.085, 0.3, -0.02, 0.1], [0.02, 0.43, 0.02, 0.1], [-0.04, 0.37, -0.075, 0.09], [0.06, 0.38, 0.065, 0.085]].forEach(([x, y, z, r], i) => {
+        const geo = new THREE.SphereGeometry(r, 16, 12), p = geo.attributes.position; for (let k = 0; k < p.count; k++) { const f = 1 + 0.12 * Math.sin(p.getX(k) * 61 + i) * Math.sin(p.getY(k) * 53) * Math.sin(p.getZ(k) * 47 + i); p.setXYZ(k, p.getX(k) * f, p.getY(k) * f * 0.88, p.getZ(k) * f); } geo.computeVertexNormals();
+        mesh(geo, lf[i % 3], g, x, y, z);
+      });
+      return g;
+    };
+    const manor = () => {          // 庄园的门面：两层石墙，二楼一座阳台
+      const g = new THREE.Group(), W = 0.42, H = 0.5, D = 0.1;
+      const stone = envM(0xefe5d2, 0.85, { map: loadTex('wall', 1.4, 1.6) }), trim = envM(0xdcd0b8, 0.8), slate = envM(0x5d6670, 0.7);
+      const winM = envM(0x2b3140, 0.3, { emissive: 0xffc070, emissiveIntensity: 0 }); OBJ.wins.push(winM);
+      mesh(new THREE.BoxGeometry(W, H, D), stone, g, 0, H / 2, 0);
+      mesh(new THREE.BoxGeometry(W + 0.024, 0.018, D + 0.024), trim, g, 0, H, 0);
+      const rs = new THREE.Shape(); rs.moveTo(-(D + 0.04) / 2, 0); rs.lineTo((D + 0.04) / 2, 0); rs.lineTo(0, 0.09); rs.closePath();
+      const rg = new THREE.ExtrudeGeometry(rs, { depth: W + 0.02, bevelEnabled: false }); rg.rotateY(Math.PI / 2); rg.translate(-(W + 0.02) / 2, 0, 0); const roof = mesh(rg, slate, g, 0, H + 0.009, 0);          // 屋顶（变成沙龙时收掉：阳台成了沙龙里的楼座）
+      mesh(new THREE.BoxGeometry(0.085, 0.18, 0.01), envM(0x5a4030, 0.6), g, 0, 0.09, D / 2 + 0.004);
+      for (const x of [-0.14, 0.14]) { mesh(new THREE.BoxGeometry(0.06, 0.1, 0.008), winM, g, x, 0.12, D / 2 + 0.004); mesh(new THREE.BoxGeometry(0.06, 0.12, 0.008), winM, g, x, 0.37, D / 2 + 0.004); }
+      mesh(new THREE.BoxGeometry(0.1, 0.16, 0.008), winM, g, 0, 0.35, D / 2 + 0.004);
+      const BY = 0.26, BD = 0.11, BW = 0.32, front = D / 2 + BD;
+      mesh(new THREE.BoxGeometry(BW, 0.018, BD), trim, g, 0, BY, D / 2 + BD / 2);
+      const belly = mesh(new THREE.SphereGeometry(1, 24, 8, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), trim, g, 0, BY - 0.009, D / 2 + BD / 2); belly.scale.set(BW * 0.48, 0.045, BD * 0.46);
+      const balG = lathe([[0, 0], [0.34, 0], [0.34, 0.07], [0.22, 0.11], [0.2, 0.2], [0.38, 0.44], [0.2, 0.7], [0.16, 0.78], [0.27, 0.84], [0.27, 0.92], [0.32, 0.94], [0.32, 1], [0, 1]].map(([r, y]) => [r * 0.02, y * 0.13]), 10);
+      for (let i = 0; i < 11; i++) mesh(balG, trim, g, -BW / 2 + 0.012 + (i * (BW - 0.024)) / 10, BY + 0.009, front - 0.01);
+      for (const s of [-1, 1]) for (let i = 1; i < 4; i++) mesh(balG, trim, g, s * (BW / 2 - 0.012), BY + 0.009, front - 0.01 - (i * (BD - 0.02)) / 3);
+      mesh(new THREE.BoxGeometry(BW, 0.012, 0.02), trim, g, 0, BY + 0.145, front - 0.01);
+      for (const s of [-1, 1]) mesh(new THREE.BoxGeometry(0.02, 0.012, BD), trim, g, s * (BW / 2 - 0.012), BY + 0.145, D / 2 + BD / 2);
+      return { g, BY, front, rail: BY + 0.151, roof };
+    };
+    const salon = () => {          // 沙龙的后墙：一段弧墙，奶油色墙板、金色线脚、两扇高窗
+      const g = new THREE.Group(), panel = envM(0xf3e8d6, 0.7), gold = envM(0xc9a24a, 0.32, { metalness: 0.6 }), glass = envM(0xa8bccc, 0.15, { emissive: 0xffe6b8, emissiveIntensity: 0.25 });
+      const RW = 0.43, a0 = Math.PI * 0.92, a1 = Math.PI * 1.58, H = 0.46, n = 5;
+      for (let i = 0; i < n; i++) {
+        const a = a0 + ((a1 - a0) * (i + 0.5)) / n, segW = ((a1 - a0) / n) * RW * 1.04, seg = new THREE.Group();
+        seg.position.set(Math.cos(a) * RW, 0, Math.sin(a) * RW); seg.rotation.y = Math.atan2(-Math.cos(a), -Math.sin(a)); g.add(seg);
+        mesh(new THREE.BoxGeometry(segW, H, 0.022), panel, seg, 0, H / 2, 0);
+        mesh(new THREE.BoxGeometry(segW, 0.02, 0.03), gold, seg, 0, H, 0.004); mesh(new THREE.BoxGeometry(segW, 0.04, 0.026), panel, seg, 0, 0.02, 0.004);
+        if (i % 2) { const ws = new THREE.Shape(), ww = segW * 0.32; ws.moveTo(-ww, 0); ws.lineTo(ww, 0); ws.lineTo(ww, 0.24); ws.absarc(0, 0.24, ww, 0, Math.PI, false); ws.closePath(); const wg = new THREE.ExtrudeGeometry(ws, { depth: 0.004, bevelEnabled: false, curveSegments: 16 }); mesh(wg, glass, seg, 0, 0.08, 0.012); for (const sx of [-1, 1]) mesh(new THREE.BoxGeometry(0.008, 0.26, 0.012), gold, seg, sx * ww, 0.2, 0.014); }
+        else for (const [w2, h2, y2] of [[segW * 0.62, 0.2, 0.26], [segW * 0.62, 0.1, 0.1]]) { for (const sy of [-1, 1]) mesh(new THREE.BoxGeometry(w2, 0.006, 0.006), gold, seg, 0, y2 + (sy * h2) / 2, 0.013); for (const sx of [-1, 1]) mesh(new THREE.BoxGeometry(0.006, h2, 0.006), gold, seg, (sx * w2) / 2, y2, 0.013); }
+      }
+      return g;
+    };
+    const chandelier = () => {          // 吊灯：一圈金环、八支蜡烛，烛光是真的光
+      const g = new THREE.Group(), gold = envM(0xd4af55, 0.3, { metalness: 0.7 }), wax = envM(0xfff6e0, 0.5);
+      const ring = mesh(new THREE.TorusGeometry(0.075, 0.005, 8, 48), gold, g); ring.rotation.x = Math.PI / 2;
+      mesh(new THREE.CylinderGeometry(0.0025, 0.0025, 0.3, 6), gold, g, 0, 0.15, 0); mesh(new THREE.SphereGeometry(0.014, 12, 10), gold, g, 0, -0.01, 0);
+      for (let i = 0; i < 8; i++) { const a = (i / 8) * Math.PI * 2; mesh(new THREE.CylinderGeometry(0.004, 0.004, 0.022, 6), wax, g, Math.cos(a) * 0.075, 0.013, Math.sin(a) * 0.075); const f = new THREE.Mesh(new THREE.SphereGeometry(0.0055, 8, 6), new THREE.MeshBasicMaterial({ color: 0xffcf80, transparent: true, opacity: 0, toneMapped: false })); f.position.set(Math.cos(a) * 0.075, 0.03, Math.sin(a) * 0.075); f.raycast = () => {}; f.userData.noFrame = true; g.add(f); OBJ.flames.push(f); }
+      return g;
+    };
 
-    // ── 光圈：纸上一圈和书上那几个字同一种颜色的光——字和戏里的东西靠颜色对上，不拉线
-    const ringTex = canvasTex(256, 256, (x, w, h) => { const g = x.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2); g.addColorStop(0, 'rgba(255,255,255,0.10)'); g.addColorStop(0.62, 'rgba(255,255,255,0.16)'); g.addColorStop(0.82, 'rgba(255,255,255,0.95)'); g.addColorStop(0.9, 'rgba(255,255,255,0.45)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, w, h); });
+    // ── 光圈：戏里和书上那几个字同一种颜色的光——字和东西靠颜色对上，不拉线
+    const ringTex = canvasTex(256, 256, (x, w, h) => { const g = x.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2); g.addColorStop(0, 'rgba(255,255,255,0.08)'); g.addColorStop(0.62, 'rgba(255,255,255,0.14)'); g.addColorStop(0.82, 'rgba(255,255,255,0.95)'); g.addColorStop(0.9, 'rgba(255,255,255,0.45)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, w, h); });
     const RINGS = {};
-    const ringOn = (key, I, r) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: ringTex, color: REFS[key].hex, transparent: true, opacity: 0, depthWrite: false })); m.rotation.x = -Math.PI / 2; m.position.set(I.x, 0.005, I.z); m.scale.setScalar(r * 2); m.raycast = () => {}; m.userData.noFrame = true; Wd.add(m); RINGS[key] = { m, r, hold: 0, holdTo: 0, pulse: -1 }; };
+    const ringOn = (key, parent, x, y, z, r) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: ringTex, color: REFS[key].hex, transparent: true, opacity: 0, depthWrite: false, toneMapped: false })); m.rotation.x = -Math.PI / 2; m.position.set(x, y, z); m.scale.setScalar(r * 2); m.raycast = () => {}; m.userData.noFrame = true; parent.add(m); RINGS[key] = { m, r, hold: 0, holdTo: 0, pulse: -1 }; };
     const pulseRing = (key) => { if (RINGS[key]) RINGS[key].pulse = 0; };
-    const WAVE = { m: null, t: -1, hit: false };          // caused：从钢琴推出去的一圈金色的波
+    const WAVE = { m: null, t: -1, hit: false };          // caused：从钢琴推出去的一圈暖光的波
 
     // ── 书上：一张贴在第 5 段上的透明纸（荧光笔、各人的颜色、停下来时的铅笔记号、点到的词）
     const boxOf = (p) => (PIECE[p] ? PIECE[p].b : WORDS.words[p].b);
@@ -278,8 +364,8 @@ export default {
     const OV = { readT: -1, chunk: -1, upto: null, marks: -1, tap: null, sel: null, sig: '' };
     const lines = (pieces) => { const out = []; for (const p of pieces) { const b = boxOf(p), L = out.find((l) => Math.abs(l.y0 - b[1]) < 10); if (L) { L.x0 = Math.min(L.x0, b[0]); L.x1 = Math.max(L.x1, b[2]); } else out.push({ x0: b[0], x1: b[2], y0: b[1], y1: b[3] }); } return out; };
     const P2 = (x, y) => [(x - X0) * CS, (y - Y0) * CS];
-    const rrect = (x, y, w, h, r) => { og.beginPath(); og.moveTo(x + r, y); og.lineTo(x + w - r, y); og.quadraticCurveTo(x + w, y, x + w, y + r); og.lineTo(x + w, y + h - r); og.quadraticCurveTo(x + w, y + h, x + w - r, y + h); og.lineTo(x + r, y + h); og.quadraticCurveTo(x, y + h, x, y + h - r); og.lineTo(x, y + r); og.quadraticCurveTo(x, y, x + r, y); og.closePath(); };
-    const mark = (pieces, color, alpha) => { og.globalAlpha = alpha; og.fillStyle = color; for (const l of lines(pieces)) { const [x, y] = P2(l.x0 - 4, l.y0 + 5), [x2, y2] = P2(l.x1 + 4, l.y1 - 3); rrect(x, y, x2 - x, y2 - y, 7 * CS); og.fill(); } og.globalAlpha = 1; };
+    const rrect = (c, x, y, w, h, r) => { c.beginPath(); c.moveTo(x + r, y); c.lineTo(x + w - r, y); c.quadraticCurveTo(x + w, y, x + w, y + r); c.lineTo(x + w, y + h - r); c.quadraticCurveTo(x + w, y + h, x + w - r, y + h); c.lineTo(x + r, y + h); c.quadraticCurveTo(x, y + h, x, y + h - r); c.lineTo(x, y + r); c.quadraticCurveTo(x, y, x + r, y); c.closePath(); };
+    const mark = (pieces, color, alpha) => { og.globalAlpha = alpha; og.fillStyle = color; for (const l of lines(pieces)) { const [x, y] = P2(l.x0 - 4, l.y0 + 5), [x2, y2] = P2(l.x1 + 4, l.y1 - 3); rrect(og, x, y, x2 - x, y2 - y, 7 * CS); og.fill(); } og.globalAlpha = 1; };
     const pencil = (pts, { dash = null, w = 2.2 } = {}) => { og.save(); og.strokeStyle = '#46567a'; og.globalAlpha = 0.85; og.lineWidth = w * CS; og.lineCap = 'round'; og.lineJoin = 'round'; if (dash) og.setLineDash(dash.map((d) => d * CS)); og.beginPath(); pts.forEach(([x, y], i) => { const [px, py] = P2(x, y); if (i) og.lineTo(px, py); else og.moveTo(px, py); }); og.stroke(); og.restore(); };
     const under = (pieces, dy = 0, opt) => { for (const l of lines(pieces)) { const y = l.y1 - 6 + dy, pts = []; for (let x = l.x0; x < l.x1; x += 12) pts.push([x, y + Math.sin(x * 0.07) * 0.8]); pts.push([l.x1, y]); pencil(pts, opt); } };
     const boxAround = (pieces, opt) => { for (const l of lines(pieces)) pencil([[l.x0 - 5, l.y0 + 6], [l.x1 + 5, l.y0 + 6], [l.x1 + 5, l.y1 - 4], [l.x0 - 5, l.y1 - 4], [l.x0 - 5, l.y0 + 6]], opt); };
@@ -289,126 +375,123 @@ export default {
       og.clearRect(0, 0, ov.width, ov.height);
       for (const k in REFS) for (const sp of REFS[k].spans) if (startOf(sp[0]) <= OV.readT + 0.01) mark(sp, REFS[k].color, OV.sel === k ? 0.55 : OV.sel ? 0.14 : 0.3);          // 说到谁，谁的颜色（读到了才有）
       if (OV.chunk >= 0 && OV.upto != null) { const C = CHUNKS[OV.chunk]; mark(C.slice(0, C.indexOf(OV.upto) + 1), '#ffc93a', 0.42); }          // 荧光笔：正在读的这一组
-      if (OV.marks === 0) { under([8, 9, 10, 11, 12, 13]); hook(8, 5); boxAround([17, 18, 19], { dash: [5, 4] }); }          // 第一句：定语从句勾回 music；被动 was seen as
+      if (OV.marks === 0) { under([8, 9, 10, 11, 12, 13]); hook(8, 5); boxAround([17, 18, 19], { dash: [5, 4] }); }          // 第一句：定语从句勾回 a kind of music；被动 was seen as
       if (OV.marks === 1) { boxAround([24]); boxAround([26]); }          // 第二句：But 转过来；became
       if (OV.marks === 2) { under([33, 34, 35, 36, 37, 38]); boxAround([39]); under([40, 41, 42, 43, 44, 45, 46, 47, 48]); under([19, 20, 21, 22, 23]); under([19, 20, 21, 22, 23], 4, { w: 1.6 }); under([44, 45, 46, 47, 48], 4, { w: 1.6 }); }          // 第三句：原因 caused 结果；两处 as 对上
-      if (OV.tap) for (const l of lines(OV.tap)) { const [x, y] = P2(l.x0 - 6, l.y0 + 3), [x2, y2] = P2(l.x1 + 6, l.y1 - 1); og.save(); og.strokeStyle = '#b23a2e'; og.globalAlpha = 0.9; og.lineWidth = 2.4 * CS; rrect(x, y, x2 - x, y2 - y, 8 * CS); og.stroke(); og.restore(); }
+      if (OV.tap) for (const l of lines(OV.tap)) { const [x, y] = P2(l.x0 - 6, l.y0 + 3), [x2, y2] = P2(l.x1 + 6, l.y1 - 1); og.save(); og.strokeStyle = '#b23a2e'; og.globalAlpha = 0.9; og.lineWidth = 2.4 * CS; rrect(og, x, y, x2 - x, y2 - y, 8 * CS); og.stroke(); og.restore(); }
       ovTex.needsUpdate = true;
     };
     const syncOverlay = () => { const sig = [nReadRefs(), OV.chunk, OV.upto, OV.marks, OV.tap ? OV.tap.join(',') : '', OV.sel].join('|'); if (sig !== OV.sig) { OV.sig = sig; drawOverlay(); } };
     const gridGeo = (x0, y0, x1, y1, nx, ny, lift) => { const pos = [], uv = [], idx = []; for (let j = 0; j <= ny; j++) for (let i = 0; i <= nx; i++) { const u = i / nx, v = j / ny; pos.push(...pageAt(LEFT, x0 + (x1 - x0) * u, y0 + (y1 - y0) * v, lift).toArray()); uv.push(u, 1 - v); } for (let j = 0; j < ny; j++) for (let i = 0; i < nx; i++) { const a = j * (nx + 1) + i, b = a + 1, c = a + nx + 1, d = c + 1; idx.push(a, c, b, b, c, d); } const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx); g.computeBoundingBox(); g.computeBoundingSphere(); return g; };
     const pieceAt = (px, py) => { for (const p of ORDER) { const b = boxOf(p); if (px >= b[0] - 3 && px <= b[2] + 3 && py >= b[1] && py <= b[3]) return p; } return null; };
 
-    // ── 灯：一束暖光跟着这一刻的主角走；不是主角的退到纸色里（书页是亮的，退到暗处反而更扎眼）
+    // ── 光：一束暖光跟着这一刻的主角走；天色（下午、黄昏、烛光）把整座小剧场的颜色一起带过去
     const spot = new THREE.SpotLight(0xffc27a, 0, 0, 0.3, 0.85, 0);
     spot.castShadow = true; spot.shadow.mapSize.set(1024, 1024); spot.shadow.bias = -0.0006; spot.shadow.normalBias = 0.006; spot.shadow.camera.near = 0.5; spot.shadow.camera.far = 4.5;
     Wd.add(spot, spot.target);
+    const candle = new THREE.PointLight(0xffc27a, 0, 1.3, 2); Wd.add(candle);          // 吊灯的烛光（先放好、不亮，免得中途加灯卡一下）
     const SP = { at: new V3(), follow: null, I: 0, Ito: 0, ang: 0.3, angTo: 0.3, off: new V3(0.35, 1.75, 0.8) };
-    const SHADE = new THREE.Color(0xe9e1d2), TMP = new THREE.Color();
+    const MOODS = { day: [1, 1, 1], dusk: [0.6, 0.64, 0.82], candle: [1.0, 0.86, 0.72], gold: [1.0, 0.9, 0.78] };
+    const MOOD = new THREE.Color(1, 1, 1), MOOD_TO = new THREE.Color(1, 1, 1);
+    let moodKey = 'day';
+    const mood = (k) => { moodKey = k; MOOD_TO.setRGB(...MOODS[k]); };
+    const GREY = new THREE.Color(0x6e6a66), TMP = new THREE.Color();
     const ACT = {};
     const MAIN = ['folk', 'bal', 'chopin'];
-    const focus = (name, { ang = 0.3, I = 1 } = {}) => { SP.follow = name; SP.angTo = ang; SP.Ito = 0.95 * I; for (const k of MAIN) ACT[k].dimTo = k === name ? 0 : 0.75; };
+    const focus = (name, { ang = 0.3, I = 1 } = {}) => { SP.follow = name; SP.angTo = ang; SP.Ito = 1.1 * I; for (const k of MAIN) if (ACT[k]) ACT[k].dimTo = k === name ? 0 : 0.7; };
 
     // ── 搭景
-    const OBJ = { fiddle: 0, fiddleTo: 0, spin: 0, spinTo: 0, lean: 0, leanTo: 0, clap: 0, clapTo: 0, pl: 0, plTo: 0, glow: 0, glowTo: 0, ang: 0 };
     const frames = {};
     const frameBox = (key, cx, cy, cz, sx, sy, sz) => { const m = new THREE.Mesh(new THREE.BoxGeometry(sx, sy, sz), new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, colorWrite: false, depthWrite: false })); m.position.set(cx, cy, cz); m.raycast = () => {}; m.userData.noFrame = true; Wd.add(m); frames[key] = m; };
     const setFrame = (key, dir) => { for (const k in frames) frames[k].userData.noFrame = k !== key; aim?.(dir); };
     const PICK = [];          // 戏里能点的三组人（看不见的范围盒）
-    const pickBox = (key, parent, w, h, d, y) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), new THREE.MeshBasicMaterial({ visible: false })); m.position.y = y; m.userData = { pick: true, noFrame: true, key }; parent.add(m); PICK.push(m); };
+    const pickBox = (key, parent, w, h, d, x, y, z) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), new THREE.MeshBasicMaterial({ visible: false })); m.position.set(x, y, z); m.userData = { pick: true, noFrame: true, key }; parent.add(m); PICK.push(m); };
+    let blob = null, label = null, labelCv = null, labelTex = null, labelSpan = null, labelFor = null;
     const build = () => {
+      const C = pageAt(LEFT, 1450, 1024, 0); C.x += 0.04; C.z -= 0.14;          // 书脊正中（稍靠右、往后一点，不压第 5 段）
+      TH.position.set(C.x, FLOAT, C.z);
       frameBox('all', 0, 0.29, -0.02, 2.86, 0.55, 2.02);          // 取景用（看不见）：整个对开页
-      frameBox('play', -0.22, 0.52, -0.06, 2.12, 1.0, 1.26);          // 读的时候：第 5 段和书中间的景
-      // 民间乐手：书中间（稍靠书脊右边、往后一点，不压第 5 段）
-      const st = (OBJ.stage = island(0.05, -0.04, 0.05, 0.21));
-      const fid = (OBJ.fiddler = figure('folkMan', 0.41, { feather: true, hair: 0x2e2016 }));
-      fid.root.position.set(-0.17, 0, -0.08); fid.root.rotation.y = 0.6; st.g.add(fid.root);
-      fid.violin = violin(0.41, fid.mats); fid.spine.add(fid.violin);
-      fid.bow = bowStick(0.41, fid.mats); fid.spine.add(fid.bow);
-      const cp = (OBJ.couple = joint(st.g, 0.03, 0, 0.03));
-      const man = (OBJ.man = figure('folkMan', 0.42, { hair: 0x241912 })); man.root.position.set(-0.08, 0, 0); man.root.rotation.y = Math.PI / 2; cp.add(man.root);
-      const wom = (OBJ.woman = figure('folkWoman', 0.39, { hair: 0x4a2c18 })); wom.root.position.set(0.08, 0, 0); wom.root.rotation.y = -Math.PI / 2; cp.add(wom.root);
+      frameBox('play', -0.26, 0.5, -0.06, 2.1, 0.96, 1.3);          // 读的时候：第 5 段和书中间的小剧场
+      blob = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: blobTex, transparent: true, opacity: 0, depthWrite: false })); blob.rotation.x = -Math.PI / 2; blob.position.set(C.x + 0.03, 0.004, C.z + 0.03); blob.scale.setScalar(R * 2.3); blob.raycast = () => {}; blob.userData.noFrame = true; Wd.add(blob);
+      const ground = new THREE.Mesh(new THREE.CircleGeometry(R, 120), groundMat); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; ground.raycast = () => {}; ground.userData.noFrame = true; TH.add(ground);
+      OBJ.cot = piece(cottage(), -0.29, -0.27); OBJ.tree = piece(tree(), -0.03, -0.39, false); OBJ.tree2 = piece(tree(), 0.42, 0.02, false); OBJ.tree2.g.scale.set(0.8, 0.001, 0.8); OBJ.tree2.s = 0.8;
+      const mn = manor(); OBJ.man0 = mn; OBJ.manor = piece(mn.g, 0.27, -0.31);
+      OBJ.salon = piece(salon(), 0, 0, false);
+      const ch = chandelier(); ch.position.set(-0.04, 0.95, -0.06); ch.visible = false; TH.add(ch); OBJ.chand0 = ch;
+      // 民间乐手：一整组（最后站在升起来的圆台上）
+      const FG = (OBJ.FG = joint(TH, 0, 0, 0.07));
+      const daisM = envM(0x6e2330, 0.4), daisGold = envM(0xc9a24a, 0.3, { metalness: 0.6 });
+      const dcol = (OBJ.dcol = mesh(lathe([[0, 0], [0.215, 0], [0.215, 0.05], [0.198, 0.09], [0.185, 0.12], [0.185, 0.86], [0.198, 0.9], [0.21, 0.95], [0.21, 1], [0, 1]], 64), daisM, TH, 0, 0, 0.07)); dcol.scale.y = 0.001; dcol.visible = false;          // 托起乐手的圆台：上下有线脚，中间收一点
+      const drim = (OBJ.drim = mesh(new THREE.TorusGeometry(0.21, 0.006, 8, 72), daisGold, TH, 0, 0, 0.07)); drim.rotation.x = Math.PI / 2; drim.visible = false;
+      OBJ.dband = mesh(new THREE.TorusGeometry(0.216, 0.005, 8, 72), daisGold, dcol, 0, 0.05, 0); OBJ.dband.rotation.x = Math.PI / 2;
+      const fid = (OBJ.fiddler = figure('folkMan', 0.37, { feather: true, hair: 0x2e2016 }));
+      fid.home = new V3(-0.13, 0, -0.07); fid.root.position.set(-0.5, 0, 0.05); fid.root.rotation.y = 0.6; FG.add(fid.root);
+      fid.violin = violin(0.37, fid.mats); fid.spine.add(fid.violin); fid.bow = bowStick(0.37, fid.mats); fid.spine.add(fid.bow);
+      const cp = (OBJ.couple = joint(FG, 0.46, 0, 0.1)); OBJ.cpHome = new V3(0.04, 0, 0.03);
+      const man = (OBJ.man = figure('folkMan', 0.38, { hair: 0x241912 })); man.root.position.set(-0.08, 0, 0); man.root.rotation.y = Math.PI / 2; cp.add(man.root);
+      const wom = (OBJ.woman = figure('folkWoman', 0.355, { hair: 0x4a2c18 })); wom.root.position.set(0.08, 0, 0); wom.root.rotation.y = -Math.PI / 2; cp.add(wom.root);
       ACT.folk = { mats: [...fid.mats, ...man.mats, ...wom.mats], dim: 0, dimTo: 0, grey: 0, greyTo: 0 };
-      ringOn('folk', st, 0.27); pickBox('folk', st.g, 0.46, 0.48, 0.42, 0.24);
-      // 另外两种音乐（a kind of music：这只是其中一种）：宫廷提琴手、沙龙歌手，一直是淡的
-      const sa = (OBJ.islA = island(-0.33, -0.08, 0.05, 0.11)), sb = (OBJ.islB = island(0.38, 0.1, 0.05, 0.11));
-      const altA = (OBJ.altA = figure('nobleMan', 0.37, { coat: 0x2a2f45, hair: 0x6b5a48 })); altA.root.rotation.y = 0.5; sa.g.add(altA.root);
-      altA.violin = violin(0.37, altA.mats); altA.spine.add(altA.violin); altA.bow = bowStick(0.37, altA.mats); altA.spine.add(altA.bow);
-      const altB = (OBJ.altB = figure('nobleWoman', 0.35, { gown: 0x6a4a6a, hair: 0x4a3020 })); altB.root.rotation.y = -0.45; sb.g.add(altB.root);
-      const sheetM = M(0xf6f2e8, 0.9); altB.mats.push(sheetM); const sheet = mesh(new THREE.BoxGeometry(0.05, 0.002, 0.062), sheetM, altB.spine, 0, 0.2 * 0.35, 0.15 * 0.35); sheet.rotation.x = -1.1;
-      ACT.alt = { mats: [...altA.mats, ...altB.mats], dim: 0.8, dimTo: 0.8, grey: 0, greyTo: 0 };
-      // 阳台：右后方，高高浮着，正面朝着跳舞的人；三个人扶着栏杆往下看
-      const bal = (OBJ.bal = island(0.54, -0.42, 0.32, 0.22)); bal.g.rotation.y = -0.95; bal.under = 0.1;
-      const stone = M(0xebe0cb, 0.78), stoneD = M(0xd9cbb3, 0.8);
-      const BW = 0.4, BD = 0.165;
-      mesh(new THREE.BoxGeometry(BW, 0.022, BD), stoneD, bal.g);          // 阳台的石板
-      mesh(new THREE.BoxGeometry(BW + 0.022, 0.008, BD + 0.016), stone, bal.g, 0, 0.015, 0.004);
-      const belly = mesh(new THREE.SphereGeometry(1, 28, 10, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), stone, bal.g, 0, -0.011, 0); belly.scale.set(BW * 0.47, 0.065, BD * 0.47);          // 底下一道圆鼓鼓的托
-      const pend = mesh(new THREE.ConeGeometry(0.012, 0.03, 12), stoneD, bal.g, 0, -0.085, 0); pend.rotation.x = Math.PI;
-      const balG = lathe([[0, 0], [0.34, 0], [0.34, 0.07], [0.22, 0.11], [0.2, 0.2], [0.38, 0.44], [0.2, 0.7], [0.16, 0.78], [0.27, 0.84], [0.27, 0.92], [0.32, 0.94], [0.32, 1], [0, 1]].map(([r, y]) => [r * 0.024, y * 0.155]), 10);
-      const FY = 0.019, RZ = BD / 2 - 0.012, RX = BW / 2 - 0.014;
-      for (let i = 0; i < 10; i++) mesh(balG, stone, bal.g, -RX + (i * 2 * RX) / 9, FY, RZ);
-      for (const s of [-1, 1]) for (let i = 1; i < 4; i++) mesh(balG, stone, bal.g, s * RX, FY, RZ - (i * (BD - 0.03)) / 3);
-      mesh(new THREE.BoxGeometry(2 * RX + 0.024, 0.013, 0.024), stoneD, bal.g, 0, FY + 0.161, RZ);          // 扶手
-      for (const s of [-1, 1]) mesh(new THREE.BoxGeometry(0.024, 0.013, BD - 0.006), stoneD, bal.g, s * RX, FY + 0.161, 0);
-      const nb = (OBJ.nobles = [figure('nobleWoman', 0.36, { gown: 0x2c4170, hair: 0x5a3b22 }), figure('nobleMan', 0.38, { coat: 0x1b2238, hair: 0x9a948c }), figure('nobleWoman', 0.36, { gown: 0x3a2f55, hair: 0x7a5a32 })]);
-      nb.forEach((P, i) => { P.root.position.set(-0.12 + i * 0.12, FY, RZ - 0.066); bal.g.add(P.root); P.rail = new V3(P.root.position.x, FY + 0.168, RZ); });
-      OBJ.railY = FY + 0.168;
-      ACT.bal = { mats: [stone, stoneD, ...nb.flatMap((P) => P.mats)], dim: 0, dimTo: 0, grey: 0, greyTo: 0 };
-      ringOn('bal', bal, 0.24); pickBox('bal', bal.g, 0.44, 0.42, 0.22, 0.2);
-      // 钢琴和肖邦：左后方，也浮着一点
-      const pi = (OBJ.piano = island(-0.46, -0.3, 0.05, 0.19));
-      const pg = joint(pi.g, 0.02, 0, 0.02); pg.rotation.y = -1.77;
+      ringOn('folk', FG, 0, 0.004, 0, 0.27); pickBox('folk', FG, 0.5, 0.46, 0.4, -0.05, 0.23, 0);
+      // 阳台上的三个人：从落地窗里走出来，扶着栏杆
+      const nb = (OBJ.nobles = [figure('nobleWoman', 0.32, { gown: 0x2c4170, hair: 0x5a3b22 }), figure('nobleMan', 0.34, { coat: 0x1b2238, hair: 0x9a948c }), figure('nobleWoman', 0.32, { gown: 0x3a2f55, hair: 0x7a5a32 })]);
+      nb.forEach((P, i) => { P.baseY = mn.BY + 0.009; P.root.position.set(-0.1 + i * 0.1, P.baseY, 0.06); mn.g.add(P.root); P.rail = new V3(P.root.position.x, mn.rail, mn.front - 0.01); P.stepT = -1; });
+      ACT.bal = { mats: nb.flatMap((P) => P.mats), dim: 0, dimTo: 0, grey: 0, greyTo: 0 };
+      ringOn('bal', mn.g, 0, mn.BY + 0.011, 0.11, 0.17); pickBox('bal', mn.g, 0.34, 0.36, 0.16, 0, mn.BY + 0.17, 0.1);
+      // 钢琴和肖邦（第二句从地板里升起来）
+      const pg0 = new THREE.Group(), pg = joint(pg0, 0, 0, 0); pg.rotation.y = -1.77;
       const blk = M(0x121215, 0.28), keys = M(0xffffff, 0.5, { map: keysTex }), brass = M(0xc9a24a, 0.35, { metalness: 0.7 });
-      const CH = 0.37, Wp = 0.6 * CH, Lp = 0.8 * CH, LEG = 0.32 * CH, CASE = 0.13 * CH;          // 钢琴按肖邦的身高定大小
-      const cg = new THREE.ExtrudeGeometry(pianoShape(Wp, Lp), { depth: CASE, bevelEnabled: true, bevelSize: 0.003, bevelThickness: 0.003, bevelSegments: 2, curveSegments: 20 }); cg.rotateX(-Math.PI / 2); cg.translate(-Wp / 2, LEG, 0);
-      mesh(cg, blk, pg);
+      const CH = 0.36, Wp = 0.6 * CH, Lp = 0.8 * CH, LEG = 0.32 * CH, CASE = 0.13 * CH;
+      const cg = new THREE.ExtrudeGeometry(pianoShape(Wp, Lp), { depth: CASE, bevelEnabled: true, bevelSize: 0.003, bevelThickness: 0.003, bevelSegments: 2, curveSegments: 20 }); cg.rotateX(-Math.PI / 2); cg.translate(-Wp / 2, LEG, 0); mesh(cg, blk, pg);
       const lid = joint(pg, -Wp / 2, LEG + CASE + 0.004, 0); lid.rotation.z = 0.62;
       const lg = new THREE.ExtrudeGeometry(pianoShape(Wp, Lp), { depth: 0.004, bevelEnabled: false, curveSegments: 20 }); lg.rotateX(-Math.PI / 2); mesh(lg, blk, lid);
       const prop = mesh(new THREE.CylinderGeometry(0.002, 0.002, 0.13, 5), brass, pg, Wp * 0.3, LEG + CASE + 0.05, -Lp * 0.45); prop.rotation.z = 0.2;
       for (const [x, z] of [[-Wp * 0.4, -0.04], [Wp * 0.4, -0.04], [-Wp * 0.18, -Lp * 0.86]]) { mesh(new THREE.CylinderGeometry(0.009, 0.007, LEG, 10), blk, pg, x, LEG / 2 + 0.006, z); mesh(new THREE.SphereGeometry(0.007, 8, 6), brass, pg, x, 0.006, z); }
-      mesh(new THREE.BoxGeometry(Wp * 0.92, 0.012, 0.05), keys, pg, 0, LEG + 0.022, 0.027);          // 琴键
+      mesh(new THREE.BoxGeometry(Wp * 0.92, 0.012, 0.05), keys, pg, 0, LEG + 0.022, 0.027);
       mesh(new THREE.BoxGeometry(Wp + 0.006, 0.03, 0.012), blk, pg, 0, LEG + 0.012, 0.055);
       const stand = mesh(new THREE.BoxGeometry(Wp * 0.5, 0.06, 0.004), blk, pg, 0, LEG + CASE + 0.03, -0.035); stand.rotation.x = -0.3;
       const SEAT = 0.25 * CH, BZ = 0.36 * CH;
       const bench = joint(pg, 0, 0, BZ); mesh(new THREE.BoxGeometry(0.12, 0.016, 0.06), blk, bench, 0, SEAT - 0.008, 0); for (const [x, z] of [[-0.05, -0.022], [0.05, -0.022], [-0.05, 0.022], [0.05, 0.022]]) mesh(new THREE.CylinderGeometry(0.005, 0.004, SEAT - 0.016, 6), blk, bench, x, (SEAT - 0.016) / 2, z);
-      const ch = (OBJ.chopin = figure('chopin', CH, { hair: 0x6a4428 }));
-      ch.root.position.set(0, SEAT + 0.012 - 0.5 * CH, BZ); ch.root.rotation.y = Math.PI; pg.add(ch.root);
-      ch.thigh.forEach((t) => { t.rotation.x = -1.5; }); ch.shin.forEach((s) => { s.rotation.x = 1.45; });
+      const chp = (OBJ.chopin = figure('chopin', CH, { hair: 0x6a4428 }));
+      chp.root.position.set(0, SEAT + 0.012 - 0.5 * CH, BZ); chp.root.rotation.y = Math.PI; pg.add(chp.root);
+      chp.thigh.forEach((t) => { t.rotation.x = -1.5; }); chp.shin.forEach((s) => { s.rotation.x = 1.45; });
       OBJ.keyLocal = [new V3(-0.05, LEG + 0.03, 0.03), new V3(0.05, LEG + 0.03, 0.03)]; OBJ.pg = pg;
-      ACT.chopin = { mats: [blk, keys, brass, ...ch.mats], dim: 0, dimTo: 0, grey: 0, greyTo: 0 };
-      ringOn('chopin', pi, 0.25); pickBox('chopin', pi.g, 0.4, 0.36, 0.38, 0.17);
-      WAVE.m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: ringTex, color: 0xe0a21c, transparent: true, opacity: 0, depthWrite: false })); WAVE.m.rotation.x = -Math.PI / 2; WAVE.m.position.set(pi.x, 0.007, pi.z); WAVE.m.raycast = () => {}; WAVE.m.userData.noFrame = true; Wd.add(WAVE.m);
+      OBJ.piano = piece(pg0, -0.27, -0.16, false);
+      ACT.chopin = { mats: [blk, keys, brass, ...chp.mats], dim: 0, dimTo: 0, grey: 0, greyTo: 0 };
+      ringOn('chopin', pg0, 0, 0.005, 0, 0.22); pickBox('chopin', pg0, 0.36, 0.34, 0.36, 0, 0.17, 0);
+      WAVE.m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: ringTex, color: 0xffc46a, transparent: true, opacity: 0, depthWrite: false, toneMapped: false })); WAVE.m.rotation.x = -Math.PI / 2; WAVE.m.position.set(-0.27, 0.006, -0.16); WAVE.m.raycast = () => {}; WAVE.m.userData.noFrame = true; TH.add(WAVE.m);
+      // 点词时浮在那样东西旁边的小纸条
+      labelCv = document.createElement('canvas'); labelCv.width = 760; labelCv.height = 230; labelTex = new THREE.CanvasTexture(labelCv); labelTex.colorSpace = THREE.SRGBColorSpace; labelTex.anisotropy = 8;
+      label = new THREE.Sprite(new THREE.SpriteMaterial({ map: labelTex, transparent: true, opacity: 0, depthTest: false, depthWrite: false, toneMapped: false })); label.scale.set(0.5, 0.151, 1); label.renderOrder = 20; label.userData = { a: 0, aTo: 0 }; Wd.add(label);
       // 书页上那张透明纸
       overlay = new THREE.Mesh(gridGeo(X0, Y0, X1, Y1, 16, 3, 0.0026), new THREE.MeshBasicMaterial({ map: ovTex, transparent: true, depthWrite: false, side: THREE.DoubleSide })); overlay.userData.noFrame = true; Wd.add(overlay);
       drawOverlay();
-      OBJ.all = [fid, man, wom, altA, altB, ...nb, ch];
+      OBJ.all = [fid, man, wom, ...nb, chp];
     };
 
-    // ── 读到哪个词，台上演什么（演）
-    const lift = () => { OBJ.stage.liftTo = RAISE; ACT.folk.greyTo = 0; OBJ.spinTo = 1.3; OBJ.fiddleTo = 1; OBJ.leanTo = 0; focus('folk', { ang: 0.21, I: 1.2 }); ACT.bal.dimTo = 0.4; ACT.chopin.dimTo = 0.45; };          // 波到了：乐手被托起来，重新有了颜色；阳台上的人直起身
+    // ── 读到哪个词，戏里长出什么、演什么（演）
+    const walkIn = (P, delay = 0) => { P.walk = { t: -delay, from: P.root.position.clone() }; P.root.visible = true; P.pop.t = 1; P.root.scale.setScalar(1); };
+    const lift = () => { OBJ.daisTo = 0.3; OBJ.dcol.visible = OBJ.drim.visible = true; ACT.folk.greyTo = 0; OBJ.spinTo = 1.3; OBJ.fiddleTo = 1; OBJ.leanTo = 0; focus('folk', { ang: 0.22, I: 0.85 }); ACT.bal.dimTo = 0.35; ACT.chopin.dimTo = 0.4; };          // 波到了：圆台把乐手托起来，重新有了颜色；阳台上的人直起身
     const BEATS = [
-      { at: 0, run: () => { grow(OBJ.stage); focus('folk', { ang: 0.18 }); pop(OBJ.fiddler, 0.55); OBJ.fiddleTo = 1; } },
-      { at: 3, run: () => { pop(OBJ.man, 0); pop(OBJ.woman, 0.1); OBJ.spinTo = 1; } },
-      { at: 5, run: () => { grow(OBJ.islA); grow(OBJ.islB); pop(OBJ.altA, 0.35); pop(OBJ.altB, 0.5); } },          // a kind of music：旁边还有别的音乐，这只是其中一种
-      { at: 8, run: () => { RINGS.folk.holdTo = 1; } },          // that …：红光圈只框住民间乐手——是哪一种
-      { at: 9, run: () => { grow(OBJ.bal); OBJ.nobles.forEach((P, i) => pop(P, 0.6 + i * 0.14)); OBJ.leanTo = 0.4; } },
-      { at: 11, run: () => { OBJ.leanTo = 1; focus('bal', { ang: 0.15 }); } },          // looked down on：从高处往下看
-      { at: 17, run: () => { focus('folk', { ang: 0.1, I: 0.5 }); } },          // it was seen as …：光对着被看的一方
-      { at: 18, run: () => { ACT.folk.greyTo = 1; OBJ.spinTo = 0; OBJ.fiddleTo = 0; } },
-      { at: 24, run: () => { RINGS.folk.holdTo = 0; unpop(OBJ.altA); unpop(OBJ.altB); SP.Ito = 0.2; grow(OBJ.piano); pop(OBJ.chopin, 0.6); } },          // But：光离开灰掉的乐手
-      { at: 26, run: () => { OBJ.plTo = 1; focus('chopin', { ang: 0.13 }); } },          // became：肖邦弹起来，拉琴的人停下
-      { at: 28, run: () => { OBJ.spinTo = 0.5; ACT.folk.greyTo = 0.7; SP.follow = 'both'; SP.angTo = 0.24; ACT.folk.dimTo = 0.3; } },          // an important characteristic：光放大，跳舞的人也在他的光里、跟着琴声跳
+      { at: 0, run: () => { G.growTo = R; blob.userData.to = 0.6; focus('folk', { ang: 0.2, I: 0.8 }); } },          // Polish folk music：地面从书中间铺开
+      { at: 1, run: () => { rise(OBJ.cot, 0); rise(OBJ.tree, 0.3); rise(OBJ.tree2, 0.5); } },          // 村舍、椴树长起来
+      { at: 2, run: () => { walkIn(OBJ.fiddler); } },          // 拉琴的人走进来
+      { at: 4, run: () => { OBJ.cpIn = 0; OBJ.man.root.visible = OBJ.woman.root.visible = true; OBJ.man.pop.t = OBJ.woman.pop.t = 1; OBJ.man.root.scale.setScalar(1); OBJ.woman.root.scale.setScalar(1); OBJ.spinTo = 1; } },          // 跳舞的一对转着进来
+      { at: 9, run: () => { rise(OBJ.manor, 0); OBJ.nobles.forEach((P, i) => { P.stepT = -(0.9 + i * 0.18); P.root.visible = true; P.pop.t = 1; P.root.scale.setScalar(1); }); OBJ.leanTo = 0.3; } },          // some people：庄园升起来，三个人走上阳台
+      { at: 11, run: () => { OBJ.leanTo = 1; focus('bal', { ang: 0.16 }); } },          // looked down on：扶着栏杆往下看
+      { at: 17, run: () => { focus('folk', { ang: 0.13, I: 0.6 }); } },          // it was seen as …：光对着被看的一方
+      { at: 18, run: () => { mood('dusk'); ACT.folk.greyTo = 1; OBJ.spinTo = 0; OBJ.fiddleTo = 0; } },          // too simple and common：天色暗下去，他们灰下去、停住
+      { at: 24, run: () => { mood('candle'); OBJ.roofTo = 0; sink(OBJ.cot); sink(OBJ.tree, 0.15); sink(OBJ.tree2, 0.25); G.floorTo = R; rise(OBJ.salon, 0.3); OBJ.chandTo = 1; SP.Ito = 0.4; } },          // But：世界变过去——村子沉回地里，长出沙龙
+      { at: 26, run: () => { rise(OBJ.piano, 0); OBJ.chopin.root.visible = true; OBJ.chopin.pop.t = 1; OBJ.chopin.root.scale.setScalar(1); OBJ.plTo = 1; focus('chopin', { ang: 0.15 }); } },          // became：钢琴和肖邦升起来，他弹起来
+      { at: 28, run: () => { OBJ.spinTo = 0.5; ACT.folk.greyTo = 0.65; SP.follow = 'both'; SP.angTo = 0.26; ACT.folk.dimTo = 0.25; } },          // an important characteristic：跳舞的人在他的光里跟着琴声跳
       { at: 33, run: () => { OBJ.plTo = 1.6; } },
       { at: 39, run: () => { WAVE.t = 0; WAVE.hit = false; } },          // caused：钢琴推出一圈波
       { at: 42, run: () => { OBJ.clapTo = 1; } },
-      { at: 46, run: () => { OBJ.glowTo = 1; } },
+      { at: 46, run: () => { OBJ.glowTo = 1; mood('gold'); } },
     ];
-    // 每句读完停下来时，戏里摆着的这一句的结构（讲）
-    const TABLEAU = [
-      () => { for (const k of MAIN) ACT[k].dimTo = k === 'folk' ? 0 : 0.78; RINGS.folk.holdTo = 1; RINGS.bal.holdTo = 0; SP.follow = 'folk'; },
-      () => { ACT.chopin.dimTo = 0; ACT.folk.dimTo = 0.3; ACT.bal.dimTo = 0.78; RINGS.chopin.holdTo = 0.85; RINGS.folk.holdTo = 0.6; SP.follow = 'both'; },
-      () => { ACT.folk.dimTo = 0; ACT.bal.dimTo = 0.35; ACT.chopin.dimTo = 0.4; RINGS.folk.holdTo = 0.85; SP.follow = 'folk'; },
+    const TABLEAU = [          // 每句读完停下来时摆着的样子（讲）
+      () => { for (const k of MAIN) ACT[k].dimTo = k === 'folk' ? 0 : 0.7; RINGS.folk.holdTo = 1; SP.follow = 'folk'; },
+      () => { ACT.chopin.dimTo = 0; ACT.folk.dimTo = 0.25; ACT.bal.dimTo = 0.7; RINGS.chopin.holdTo = 0.85; RINGS.folk.holdTo = 0.6; SP.follow = 'both'; },
+      () => { ACT.folk.dimTo = 0; ACT.bal.dimTo = 0.3; ACT.chopin.dimTo = 0.35; RINGS.folk.holdTo = 0.85; SP.follow = 'folk'; },
     ];
 
     // ── 状态
@@ -416,49 +499,58 @@ export default {
     const audio = new Audio(); audio.preload = 'auto'; audio.src = AUD + 'p5.m4a';
     let fake = null;
     const tNow = () => (fake ? fake.t : audio.currentTime);
-    let btn = null, card = null;
+    let btn = null;
     let FZ = null;          // 停下来那一刻的样子（点完词再点空白处，回到这个样子）
     const snap = () => { FZ = { dims: Object.fromEntries(MAIN.map((k) => [k, ACT[k].dimTo])), rings: Object.fromEntries(MAIN.map((k) => [k, RINGS[k].holdTo])), follow: SP.follow }; };
     const setBtn = () => { if (!btn) return; btn.textContent = S.mode === 'idle' ? '▶ 朗读第 5 段（空格）' : S.mode === 'play' ? '❚❚ 停下来（空格）' : S.endFreeze && S.si >= SENT.length - 1 ? '↺ 从头再读' : '▶ 接着读（空格）'; };
-    // 词卡（面板里）：读音、词性、这句里的意思；能听原朗读里的这个词
-    const say = (span) => { if (fake) return; const s = Math.min(...span.map(startOf)), e = Math.max(...span.map(endOf)); try { audio.currentTime = Math.max(0, s - 0.03); } catch {} S.sayEnd = e + 0.05; audio.play().catch(() => {}); };
-    const showCard = (key, span) => {
-      if (!card) return; const [w, ipa, pos, zh] = NOTE[key]; card.textContent = '';
-      const h = document.createElement('div'); h.style.cssText = 'font-size:26px;font-weight:600;letter-spacing:.2px'; h.textContent = w;
-      const ph = document.createElement('span'); ph.style.cssText = 'font-size:17px;font-weight:400;color:#7a6f62;margin-left:10px;font-family:"Times New Roman","Lucida Grande",serif'; ph.textContent = ipa; h.append(ph);
-      const m = document.createElement('div'); m.style.cssText = 'font-size:16px;margin-top:4px;font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif';
-      if (pos) { const i = document.createElement('i'); i.style.cssText = 'color:#5a6b8c;margin-right:8px;font-family:Georgia,serif'; i.textContent = pos; m.append(i); }
-      m.append(document.createTextNode(zh));
-      const b = document.createElement('button'); b.className = 'btn'; b.style.cssText = 'margin-top:10px;font-size:14px;padding:6px 12px;border-radius:10px;cursor:pointer'; b.textContent = '🔊 听原朗读'; b.disabled = !!fake; b.onclick = () => say(span);
-      card.append(h, m, b); card.style.display = 'block';
+    // 点词浮出来的小纸条：读音、词性、这句里的意思；点它听原朗读里的这个词
+    const say = (span) => { if (fake || !span) return; const s = Math.min(...span.map(startOf)), e = Math.max(...span.map(endOf)); try { audio.currentTime = Math.max(0, s - 0.03); } catch {} S.sayEnd = e + 0.05; audio.play().catch(() => {}); };
+    const drawLabel = (key) => {
+      const [w, ipa, pos, zh] = NOTE[key], c = labelCv.getContext('2d'), W = labelCv.width, H = labelCv.height;
+      c.clearRect(0, 0, W, H); c.save(); c.shadowColor = 'rgba(40,30,20,0.28)'; c.shadowBlur = 18; c.shadowOffsetY = 6; c.fillStyle = '#fffaf0'; rrect(c, 14, 10, W - 28, H - 30, 22); c.fill(); c.restore();
+      c.strokeStyle = 'rgba(120,100,70,0.35)'; c.lineWidth = 2; rrect(c, 14, 10, W - 28, H - 30, 22); c.stroke();
+      c.fillStyle = '#2a2520'; c.font = '600 54px Georgia, "Times New Roman", serif'; c.textBaseline = 'alphabetic'; c.fillText(w, 44, 82); const ww = c.measureText(w).width;
+      c.fillStyle = '#7a6f62'; c.font = '36px "Times New Roman", "Lucida Grande", serif'; c.fillText(ipa, 44 + ww + 18, 80);
+      let x = 44; if (pos) { c.fillStyle = '#5a6b8c'; c.font = 'italic 36px Georgia, serif'; c.fillText(pos, x, 150); x += c.measureText(pos).width + 16; }
+      c.fillStyle = '#2a2520'; c.font = '36px "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif'; let line = '', y = 150; for (const ch of zh) { if (c.measureText(line + ch).width > W - x - 110) { c.fillText(line, x, y); line = ''; y += 44; x = 44; } line += ch; } c.fillText(line, x, y);
+      c.fillStyle = '#b08a3a'; c.font = '38px sans-serif'; c.fillText(fake ? '' : '🔊', W - 86, 82);
+      labelTex.needsUpdate = true;
     };
-    const hideCard = () => { if (card) card.style.display = 'none'; };
+    const labelAnchor = (k) => { const p = new V3(); if (k === 'bal') OBJ.man0.g.localToWorld(p.set(0, OBJ.man0.BY + 0.47, 0.1)); else if (k === 'chopin') OBJ.piano.g.localToWorld(p.set(0, 0.42, 0)); else OBJ.FG.localToWorld(p.set(-0.02, 0.5, 0)); return Wd.worldToLocal(p); };
+    const showLabel = (key, span, k) => { drawLabel(key); labelSpan = span; labelFor = k || 'folk'; label.userData.aTo = 1; };
+    const hideLabel = () => { if (label) label.userData.aTo = 0; labelSpan = null; };
     const focusTap = (ref, rings) => {
       if (!FZ) return;
-      if (ref) { const lit = ref === 'both' ? ['chopin', 'folk'] : [ref]; for (const k of MAIN) { ACT[k].dimTo = lit.includes(k) ? 0 : 0.8; RINGS[k].holdTo = (rings || lit).includes(k) ? 1 : 0; } SP.follow = ref; }
+      if (ref) { const lit = ref === 'both' ? ['chopin', 'folk'] : [ref]; for (const k of MAIN) { ACT[k].dimTo = lit.includes(k) ? 0 : 0.75; RINGS[k].holdTo = (rings || lit).includes(k) ? 1 : 0; } SP.follow = ref; }
       else { for (const k of MAIN) { ACT[k].dimTo = FZ.dims[k]; RINGS[k].holdTo = FZ.rings[k]; } SP.follow = FZ.follow; }
     };
     const tapSpan = (p) => { const key = NOTE_OF[p], s = sentOf(p); return ORDER.filter((q) => NOTE_OF[q] === key && sentOf(q) === s); };
-    const tapPiece = (p) => { const span = tapSpan(p), ref = refOf(p), w = WORLD_OF[NOTE_OF[p]]; OV.tap = span; OV.sel = ref; if (ref) focusTap(ref); else focusTap(w ? w[0] : null, w ? w[1] : null); showCard(NOTE_OF[p], span); syncOverlay(); };
-    const tapActor = (k) => { const main = { folk: ['folkmusic', [1, 2]], bal: ['people', [10]], chopin: ['chopins', [31]] }[k]; OV.tap = null; OV.sel = k; focusTap(k); showCard(main[0], main[1]); syncOverlay(); };
-    const clearTap = () => { OV.tap = null; OV.sel = null; focusTap(null); hideCard(); syncOverlay(); };
+    const tapPiece = (p) => { const span = tapSpan(p), ref = refOf(p), w = WORLD_OF[NOTE_OF[p]]; OV.tap = span; OV.sel = ref; if (ref) focusTap(ref); else focusTap(w ? w[0] : null, w ? w[1] : null); const k = ref || (w ? (w[0] === 'both' ? 'chopin' : w[0]) : 'folk'); showLabel(NOTE_OF[p], span, k); syncOverlay(); };
+    const tapActor = (k) => { const main = { folk: ['folkmusic', [1, 2]], bal: ['people', [10]], chopin: ['chopins', [31]] }[k]; OV.tap = null; OV.sel = k; focusTap(k); showLabel(main[0], main[1], k); syncOverlay(); };
+    const clearTap = () => { OV.tap = null; OV.sel = null; focusTap(null); hideLabel(); syncOverlay(); };
     const hitTest = (ray) => {
       if (!overlay) return null;
-      for (const h of ray.intersectObjects([overlay, ...PICK.filter((m) => m.parent.visible && m.parent.scale.x > 0.5)], false)) {
+      const objs = [overlay, ...PICK.filter((m) => { let o = m.parent; while (o && o !== Wd) { if (!o.visible) return false; o = o.parent; } return true; })]; if (label && label.userData.a > 0.5) objs.unshift(label);
+      for (const h of ray.intersectObjects(objs, false)) {
+        if (h.object === label) return { label: true };
         if (h.object !== overlay) return { actor: h.object.userData.key };
         const p = pieceAt(X0 + h.uv.x * (X1 - X0), Y0 + (1 - h.uv.y) * (Y1 - Y0)); if (p != null && startOf(p) <= OV.readT + 0.01) return { piece: p };          // 读到了的词才能点
       }
       return null;
     };
     const resetAll = () => {
-      for (const I of ISL) { I.t = -1; I.g.visible = false; I.g.scale.setScalar(0.001); I.g.position.y = 0.002; I.lift = I.liftTo = 0; I.blob.material.opacity = 0; }
-      for (const P of OBJ.all) { P.pop.t = -1; P.pop.out = false; P.root.visible = false; P.root.scale.setScalar(0.001); }
-      for (const k in ACT) { ACT[k].dim = ACT[k].dimTo = k === 'alt' ? 0.8 : 0; ACT[k].grey = ACT[k].greyTo = 0; }
+      G.grow = G.growTo = 0; G.floor = G.floorTo = 0; GU.uGrow.value = 0; GU.uFloor.value = 0; if (blob) { blob.material.opacity = 0; blob.userData.to = 0; }
+      for (const P of PIECES) { P.t = P.to = 0; P.delay = 0; P.g.visible = false; P.g.scale.set(P.s || 1, 0.001, P.s || 1); }
+      OBJ.chand0.visible = false; OBJ.dcol.visible = OBJ.drim.visible = false; OBJ.dcol.scale.y = 0.001;
+      for (const P of OBJ.all) { P.pop.t = -1; P.pop.out = false; P.root.visible = false; P.root.scale.setScalar(0.001); P.walk = null; }
+      OBJ.fiddler.root.position.set(-0.5, 0, 0.05); OBJ.couple.position.set(0.46, 0, 0.1); OBJ.cpIn = -1; OBJ.nobles.forEach((P) => { P.stepT = -1; P.root.position.set(P.root.position.x, P.baseY, 0.06); });
+      for (const k in ACT) { ACT[k].dim = ACT[k].dimTo = 0; ACT[k].grey = ACT[k].greyTo = 0; }
       for (const k in RINGS) { RINGS[k].hold = RINGS[k].holdTo = 0; RINGS[k].pulse = -1; }
       WAVE.t = -1; WAVE.hit = false; WAVE.m.material.opacity = 0;
-      Object.assign(OBJ, { fiddle: 0, fiddleTo: 0, spin: 0, spinTo: 0, lean: 0, leanTo: 0, clap: 0, clapTo: 0, pl: 0, plTo: 0, glow: 0, glowTo: 0 });
+      Object.assign(OBJ, { fiddle: 0, fiddleTo: 0, spin: 0, spinTo: 0, lean: 0, leanTo: 0, clap: 0, clapTo: 0, pl: 0, plTo: 0, glow: 0, glowTo: 0, dais: 0, daisTo: 0, chand: 0, chandTo: 0, roof: 1, roofTo: 1 });
       Object.assign(OV, { readT: -1, chunk: -1, upto: null, marks: -1, tap: null, sel: null });
-      SP.follow = null; SP.Ito = 0; S.bi = 0; S.wi = -1; S.si = 0; S.pulsed.clear(); S.sayEnd = 0; FZ = null; hideCard(); syncOverlay();
+      mood('day'); MOOD.setRGB(1, 1, 1);
+      SP.follow = null; SP.Ito = 0; S.bi = 0; S.wi = -1; S.si = 0; S.pulsed.clear(); S.sayEnd = 0; FZ = null; hideLabel(); syncOverlay();
     };
     const play = () => { if (S.mode === 'idle') { resetAll(); S.mode = 'play'; S.ts = S.tsTo = 1; try { audio.currentTime = 0; } catch {} audio.play().catch(() => { fake = { t: 0 }; }); setFrame('play', DIR.play); } setBtn(); };
     const stopAt = (end) => { S.mode = 'freeze'; S.endFreeze = end; S.tsTo = 0; S.readPos = tNow(); audio.pause(); if (fake) fake.paused = true; OV.chunk = -1; OV.upto = null; };
@@ -470,7 +562,6 @@ export default {
       if (S.endFreeze && S.si >= SENT.length - 1) { S.mode = 'idle'; play(); return; }
       if (S.endFreeze) { S.si++; setFrame('play', DIR.play); }
       for (const k of MAIN) RINGS[k].holdTo = 0;
-      if (S.si === 0 && S.bi > 3 && S.bi <= 8) RINGS.folk.holdTo = 1;          // 第一句读到一半停的：红光圈还框着
       if (FZ) { for (const k of MAIN) ACT[k].dimTo = FZ.dims[k]; SP.follow = FZ.follow; }
       S.mode = 'play'; S.tsTo = 1; syncOverlay();
       if (fake) { fake.t = S.readPos; fake.paused = false; } else { try { audio.currentTime = S.readPos; } catch {} audio.play().catch(() => { fake = { t: S.readPos }; }); }
@@ -493,35 +584,36 @@ export default {
       reach(F, 0, frog, new V3(-1, -0.4, -0.2));
       F.bow.position.copy(frog); F.bow.quaternion.setFromUnitVectors(new V3(0, 1, 0), bowDir.clone().negate());
     };
+    const walkLegs = (P, ph, a) => { P.thigh[0].rotation.x = Math.sin(ph) * 0.45 * a; P.thigh[1].rotation.x = -Math.sin(ph) * 0.45 * a; P.shin[0].rotation.x = Math.max(0, -Math.sin(ph)) * 0.7 * a; P.shin[1].rotation.x = Math.max(0, Math.sin(ph)) * 0.7 * a; P.root.position.y = (P.baseY || 0) + Math.abs(Math.cos(ph)) * 0.006 * a; };          // 走路时一上一下（在自己站的高度上）
     const pose = (t, dt) => {
       const F = OBJ.fiddler, Cp = OBJ.couple, Mn = OBJ.man, Wm = OBJ.woman, Ch = OBJ.chopin;
       OBJ.fiddle = damp(OBJ.fiddle, OBJ.fiddleTo, 2, dt); OBJ.spin = damp(OBJ.spin, OBJ.spinTo, 1.4, dt); OBJ.lean = damp(OBJ.lean, OBJ.leanTo, 2, dt); OBJ.clap = damp(OBJ.clap, OBJ.clapTo, 2.5, dt); OBJ.pl = damp(OBJ.pl, OBJ.plTo, 2, dt); OBJ.glow = damp(OBJ.glow, OBJ.glowTo, 1.5, dt);
-      const fp = OBJ.fiddle;
-      fiddlePose(F, t, fp);
-      F.root.position.y = Math.abs(Math.sin(t * 3.25)) * 0.003 * fp;
-      F.thigh[0].rotation.x = -Math.max(0, Math.sin(t * 3.25)) * 0.12 * fp; F.shin[0].rotation.x = Math.max(0, Math.sin(t * 3.25)) * 0.2 * fp;
-      if (OBJ.altA.root.visible) { fiddlePose(OBJ.altA, t * 0.8 + 1.3, 0.7); const B = OBJ.altB; B.spine.rotation.set(-0.04, 0, Math.sin(t * 1.4) * 0.03); B.neck.rotation.set(-0.15, 0, 0); for (const k of [0, 1]) reach(B, k, new V3((k ? 1 : -1) * 0.03 * B.H, 0.2 * B.H, 0.13 * B.H), new V3(k ? 1 : -1, -1, 0)); }          // 宫廷提琴手、沙龙歌手（双手捧着谱）
-      // 一对跳舞的人：近的两只手在头顶握着，绕着转；裙子转得越快张得越开
+      // 拉琴的人：先走进来，到了位置转身、架起琴拉
+      if (F.walk) { F.walk.t += dt / 1.4; const k = clamp01(F.walk.t), e = ease(k); F.root.position.lerpVectors(F.walk.from, F.home, e); const dir = F.home.clone().sub(F.walk.from); F.root.rotation.y = k < 1 ? Math.atan2(dir.x, dir.z) : F.root.rotation.y + (0.6 - F.root.rotation.y) * Math.min(1, dt * 4); walkLegs(F, t * 9, k < 1 ? 1 : 0); if (k >= 1 && !F.walk.done) { F.walk.done = true; OBJ.fiddleTo = S.si === 0 && S.bi < 8 ? 1 : OBJ.fiddleTo; } }
+      fiddlePose(F, t, OBJ.fiddle);
+      if (F.walk && F.walk.t < 1) { reach(F, 0, new V3(-0.09 * F.H, 0.06 * F.H, 0.03 * F.H + Math.sin(t * 9) * 0.04 * F.H), new V3(-1, 0, 0)); }
+      else { F.root.position.y = Math.abs(Math.sin(t * 3.25)) * 0.003 * OBJ.fiddle; F.thigh[0].rotation.x = -Math.max(0, Math.sin(t * 3.25)) * 0.12 * OBJ.fiddle; F.shin[0].rotation.x = Math.max(0, Math.sin(t * 3.25)) * 0.2 * OBJ.fiddle; }
+      // 一对跳舞的人：从右边转着进来；近的两只手在头顶握着，绕着转；裙子转得越快张得越开
+      if (OBJ.cpIn >= 0 && OBJ.cpIn < 1) { OBJ.cpIn = Math.min(1, OBJ.cpIn + dt / 1.8); Cp.position.lerpVectors(new V3(0.46, 0, 0.1), OBJ.cpHome, ease(OBJ.cpIn)); }
       const sp = OBJ.spin; OBJ.ang += dt * 2.5 * sp; Cp.rotation.y = OBJ.ang;
       const ph = t * 6.4;
       for (const [P, o] of [[Mn, 0], [Wm, 0.5]]) {
         P.root.position.y = Math.abs(Math.sin(ph + o)) * 0.014 * sp;
         P.thigh[0].rotation.x = Math.sin(ph + o) * 0.4 * sp; P.thigh[1].rotation.x = -Math.sin(ph + o) * 0.4 * sp;
         P.shin[0].rotation.x = Math.max(0, -Math.sin(ph + o)) * 0.6 * sp; P.shin[1].rotation.x = Math.max(0, Math.sin(ph + o)) * 0.6 * sp;
-        P.spine.rotation.set(-0.05 * sp, 0, Math.sin(ph * 0.5 + o) * 0.05 * sp);
-        P.neck.rotation.set(-0.1 * sp, 0, 0);
+        P.spine.rotation.set(-0.05 * sp, 0, Math.sin(ph * 0.5 + o) * 0.05 * sp); P.neck.rotation.set(-0.1 * sp, 0, 0);
       }
       Cp.updateMatrixWorld(true);
       const meet = Cp.localToWorld(new V3(0.01, 0.4 + Math.sin(ph) * 0.004, -0.045 * (1 + 0.2 * sp)));
-      reach(Mn, 1, toLocal(Mn.spine, meet), new V3(0.8, -0.6, 0));
-      reach(Wm, 0, toLocal(Wm.spine, meet), new V3(-0.8, -0.6, 0));
-      reach(Mn, 0, new V3(-0.075 * Mn.H, 0.03 * Mn.H, 0.0), new V3(-1, 0, -0.4));          // 男的另一只手叉腰
-      reach(Wm, 1, new V3(0.26 * Wm.H, 0.2 * Wm.H + Math.sin(ph * 0.5) * 0.02 * Wm.H, 0.05 * Wm.H), new V3(0.2, -1, -0.5));          // 女的另一只手张开
+      reach(Mn, 1, toLocal(Mn.spine, meet), new V3(0.8, -0.6, 0)); reach(Wm, 0, toLocal(Wm.spine, meet), new V3(-0.8, -0.6, 0));
+      reach(Mn, 0, new V3(-0.075 * Mn.H, 0.03 * Mn.H, 0.0), new V3(-1, 0, -0.4));
+      reach(Wm, 1, new V3(0.26 * Wm.H, 0.2 * Wm.H + Math.sin(ph * 0.5) * 0.02 * Wm.H, 0.05 * Wm.H), new V3(0.2, -1, -0.5));
       Wm.skirt.scale.set(1 + 0.22 * sp, 1 - 0.1 * sp, 1 + 0.22 * sp); Wm.skirt.rotation.y = -sp * 0.25;
       Wm.braid.rotation.x = 0.15 + 0.75 * sp; Mn.sash.rotation.x = 0.1 + 0.9 * sp;
-      // 阳台上的人：扶着栏杆，往跳舞的人那里看（乐手升起来以后抬头看）；最后直起身鼓掌
-      const stageHead = Wd.localToWorld(OBJ.stage.g.position.clone().add(new V3(0, 0.36, 0)));
+      // 阳台上的人：从落地窗里走出来，扶着栏杆往跳舞的人那里看（乐手升起来以后抬头看）；最后直起身鼓掌
+      const stageHead = OBJ.FG.localToWorld(new V3(0, 0.34, 0));
       for (const [i, P] of OBJ.nobles.entries()) {
+        if (P.stepT < 1 && P.root.visible) { P.stepT = Math.min(1, P.stepT + dt / 0.8); const k = clamp01(P.stepT); P.root.position.z = 0.0 + (OBJ.man0.front - 0.07) * ease(k); walkLegs(P, t * 8, k > 0 && k < 1 ? 0.8 : 0); }
         const ln = OBJ.lean * (1 - OBJ.clap);
         P.spine.rotation.set(0.32 * ln, 0, 0);
         P.root.updateMatrixWorld(true);
@@ -529,7 +621,7 @@ export default {
         const loc = toLocal(P.root, stageHead), yaw = Math.atan2(loc.x, loc.z);
         P.neck.rotation.set(THREE.MathUtils.clamp(-pitch - 0.32 * ln, -0.7, 0.9) * Math.min(1, OBJ.lean + OBJ.clap + 0.3), yaw * 0.6, 0);
         if (OBJ.clap > 0.02) { const c = Math.sin(t * 9 + i) * 0.5 + 0.5; for (const k of [0, 1]) reach(P, k, new V3((k ? 1 : -1) * (0.012 + c * 0.03) * P.H, 0.25 * P.H, 0.16 * P.H), new V3(k ? 1 : -1, -1, 0)); }
-        else for (const k of [0, 1]) { const r = toLocal(P.spine, OBJ.bal.g.localToWorld(new V3(P.rail.x + (k ? 0.03 : -0.03), OBJ.railY, P.rail.z))); reach(P, k, r.lerp(new V3((k ? 1 : -1) * 0.07 * P.H, 0.05 * P.H, 0.02 * P.H), 1 - ln), new V3(k ? 1 : -1, -1, -0.3)); }
+        else for (const k of [0, 1]) { const r = toLocal(P.spine, OBJ.man0.g.localToWorld(new V3(P.rail.x + (k ? 0.03 : -0.03), P.rail.y, P.rail.z))); reach(P, k, r.lerp(new V3((k ? 1 : -1) * 0.07 * P.H, 0.05 * P.H, 0.02 * P.H), 1 - ln * clamp01(P.stepT)), new V3(k ? 1 : -1, -1, -0.3)); }
       }
       // 肖邦：坐着弹，身子跟着乐句前后起伏
       const pl = OBJ.pl;
@@ -544,19 +636,18 @@ export default {
       view: { elev: 48, azim: 0, lookY: 0.15, margin: 1.0 },
       mount(u) {
         btn = document.createElement('button'); btn.className = 'btn'; btn.style.cssText = 'font-size:15px;padding:10px 16px;border-radius:12px;cursor:pointer'; btn.onclick = toggle; u.controls?.append(btn); setBtn();
-        card = document.createElement('div'); card.style.cssText = 'display:none;margin-top:14px;padding:12px 16px 14px;border:1px solid rgba(120,100,70,.28);border-radius:10px;background:rgba(255,252,244,.88);font-family:Georgia,"Times New Roman",serif;color:#2a2520;line-height:1.5'; u.controls?.append(card);
-        u.status?.('按空格（或上面的按钮）开始朗读第 5 段。每句读完会停下来：这时点书上的词，看读音和意思；点戏里的人，看书上说的是谁。');
+        u.status?.('按空格（或上面的按钮）开始朗读第 5 段：书中间会跟着朗读一点点长出一座小剧场。每句读完会停下来：这时点书上的词，看读音和意思；点戏里的人，看书上说的是谁；也可以拖着转着看。');
       },
       pointer: {
-        down(ray) { if (!ready || S.mode !== 'freeze') return false; const h = hitTest(ray); if (!h) { if (OV.tap || OV.sel) clearTap(); return false; } if (h.piece != null) tapPiece(h.piece); else tapActor(h.actor); return true; },
+        down(ray) { if (!ready || S.mode !== 'freeze') return false; const h = hitTest(ray); if (!h) { if (OV.tap || OV.sel) clearTap(); return false; } if (h.label) say(labelSpan); else if (h.piece != null) tapPiece(h.piece); else tapActor(h.actor); return true; },
         move(ray) {
           const c = document.getElementById('c'); if (!c) return false;
           const h = ready && S.mode === 'freeze' ? hitTest(ray) : null, on = !!h;
-          if (on !== S.hover || on) { c.style.cursor = on ? 'pointer' : ''; if (on) c.dataset.tip = h.piece != null ? '点一下：读音、意思' : '点一下：书上说的是谁'; else delete c.dataset.tip; S.hover = on; }
+          if (on !== S.hover || on) { c.style.cursor = on ? 'pointer' : ''; if (on) c.dataset.tip = h.label ? '点一下：听原朗读' : h.piece != null ? '点一下：读音、意思' : '点一下：书上说的是谁'; else delete c.dataset.tip; S.hover = on; }
           return false;
         },
       },
-      dispose() { dead = true; removeEventListener('keydown', onKey); audio.pause(); audio.src = ''; spot.dispose?.(); const c = document.getElementById('c'); if (c && S.hover) { c.style.cursor = ''; delete c.dataset.tip; } },
+      dispose() { dead = true; removeEventListener('keydown', onKey); audio.pause(); audio.src = ''; spot.dispose?.(); candle.dispose?.(); const c = document.getElementById('c'); if (c && S.hover) { c.style.cursor = ''; delete c.dataset.tip; } },
       update(dtReal) {
         if (dead) return;
         if (!ready) { const b = bk(), A = globalThis.__lb?.live?.active; if (!b || !A?.to || A.inst?.group !== root) return; S1 = A.s; ORIGIN.copy(A.to); Wd.scale.setScalar(1 / S1); build(); ready = true; setFrame('all', DIR.open); prewarm?.(); }          // 按活页最后摆好的位置和缩放算（打开时它正从书上的那一处飞过来、放大，不能用当时的世界坐标）
@@ -573,38 +664,35 @@ export default {
           const [, endW] = SENT[S.si]; if (wi >= endW && tt >= ws[endW].e + 0.15) freeze();
         } else if (S.sayEnd && !fake && audio.currentTime >= S.sayEnd) { audio.pause(); S.sayEnd = 0; }
         syncOverlay();
-        // 景：从纸里长出来、浮起来；乐手最后再升高
-        for (const I of ISL) {
-          if (I.t < 0) continue;
-          if (I.t < 1) I.t = Math.min(1, I.t + dt / I.dur);
-          I.lift = damp(I.lift, I.liftTo, 1.1, dt);
-          I.g.scale.setScalar(Math.max(0.001, back(I.t)));
-          I.g.position.y = Math.max(0.002 + (I.y - 0.002) * ease(I.t), (I.under || 0) * I.g.scale.x + 0.004) + I.lift + Math.sin(t * 1.1 + I.ph) * 0.003 * I.t;          // 底下有东西垂着的（阳台的托）一路都不碰到纸
-          const hg = I.g.position.y; I.blob.scale.setScalar(I.r * 1.7 * (1 + hg * 1.2) * Math.max(0.05, Math.min(1, I.t * 1.3))); I.blob.material.opacity = clamp01(I.t - 0.3) * clamp01(1 - hg * 1.1) * 0.7;
-        }
-        for (const P of OBJ.all) {
-          if (P.pop.t < 0) continue;
-          if (P.pop.out) { P.pop.t = Math.max(0, P.pop.t - dt / 0.5); P.root.scale.setScalar(Math.max(0.001, ease(P.pop.t))); if (P.pop.t <= 0) { P.root.visible = false; P.pop.t = -1; } continue; }
-          if (P.pop.delay > 0) { P.pop.delay -= dt; continue; }
-          if (P.pop.t < 1) P.pop.t = Math.min(1, P.pop.t + dt / 0.6); P.root.scale.setScalar(Math.max(0.001, back(P.pop.t)));
-        }
-        for (const I of [OBJ.islA, OBJ.islB]) if (I.t >= 0 && !OBJ.altA.root.visible && !OBJ.altB.root.visible && OBJ.altA.pop.t < 0) { I.t = -1; I.g.visible = false; I.blob.material.opacity = 0; }          // 另外两种音乐退场以后，它们的影子也收掉
+        // 地面铺开、换成地板；影子
+        G.grow = damp(G.grow, G.growTo, 1.6, dt); G.floor = damp(G.floor, G.floorTo, 1.1, dt); GU.uGrow.value = G.grow; GU.uFloor.value = G.floor;
+        TH.position.y = FLOAT + Math.sin(t * 0.9) * 0.0025;
+        if (blob) blob.material.opacity = damp(blob.material.opacity, (blob.userData.to || 0) * clamp01(G.grow / R), 2, dt);
+        // 布景片：从地里长出来、沉回去
+        for (const P of PIECES) { if (P.delay > 0) { P.delay -= dt; continue; } P.t = damp(P.t, P.to, P.to > P.t ? 2.2 : 2.6, dt); const s = P.s || 1, k = P.to > 0.5 ? back(clamp01(P.t)) : P.t; P.g.scale.set(s, Math.max(0.001, k * s), s); if (P.to === 0 && P.t < 0.01) P.g.visible = false; }
+        OBJ.roof = damp(OBJ.roof ?? 1, OBJ.roofTo ?? 1, 2, dt); OBJ.man0.roof.scale.y = Math.max(0.001, OBJ.roof); OBJ.man0.roof.visible = OBJ.roof > 0.01;
+        OBJ.chand = damp(OBJ.chand, OBJ.chandTo, 1.4, dt); OBJ.chand0.visible = OBJ.chand > 0.01; OBJ.chand0.position.y = 0.95 - OBJ.chand * 0.36;
+        OBJ.dais = damp(OBJ.dais, OBJ.daisTo, 1.2, dt); OBJ.dcol.scale.y = Math.max(0.001, OBJ.dais); OBJ.dcol.position.y = OBJ.dais / 2; OBJ.drim.position.y = OBJ.dais + 0.002; OBJ.FG.position.y = OBJ.dais;
         Wd.updateMatrixWorld(true);
         pose(t, dt);
-        // 主角是本来的颜色；配角退到纸色里；被看低的灰下去
-        for (const k in ACT) { const A = ACT[k]; A.dim = damp(A.dim, A.dimTo, 2.5, dtReal); A.grey = damp(A.grey, A.greyTo, 1.4, dt); for (const m of A.mats) { m.color.copy(m.userData.base); if (A.grey > 0.002) { const l = m.color.r * 0.3 + m.color.g * 0.59 + m.color.b * 0.11; m.color.lerp(TMP.setRGB(l, l, l), A.grey * 0.85).multiplyScalar(1 - A.grey * 0.25); } if (A.dim > 0.002) { const l = m.color.r * 0.3 + m.color.g * 0.59 + m.color.b * 0.11; m.color.lerp(TMP.setRGB(l, l, l), A.dim * 0.6).lerp(SHADE, A.dim * 0.6); } } }
-        for (const m of ACT.folk.mats) m.emissive.setRGB(1, 0.78, 0.42).multiplyScalar(OBJ.glow * 0.08);          // 最后被托起来的那一刻：身上暖暖的一层光
+        // 天色：整座小剧场的颜色一起带过去；主角本色，配角退暗；被看低的灰下去
+        MOOD.lerp(MOOD_TO, Math.min(1, dt * 1.6));
+        for (const m of ENV) m.color.copy(m.userData.base).multiply(MOOD);
+        for (const k in ACT) { const A = ACT[k]; A.dim = damp(A.dim, A.dimTo, 2.5, dtReal); A.grey = damp(A.grey, A.greyTo, 1.4, dt); for (const m of A.mats) { m.color.copy(m.userData.base); if (A.grey > 0.002) { const l = m.color.r * 0.3 + m.color.g * 0.59 + m.color.b * 0.11; m.color.lerp(TMP.setRGB(l, l, l), A.grey * 0.85).lerp(GREY, A.grey * 0.15); } if (A.dim > 0.002) { const l = m.color.r * 0.3 + m.color.g * 0.59 + m.color.b * 0.11; m.color.lerp(TMP.setRGB(l, l, l), A.dim * 0.55).multiplyScalar(1 - A.dim * 0.3); } m.color.multiply(MOOD); } }
+        for (const m of ACT.folk.mats) m.emissive.setRGB(1, 0.78, 0.42).multiplyScalar(OBJ.glow * 0.08);
+        const night = moodKey === 'dusk' ? 1 : moodKey === 'day' ? 0 : 0.6; for (const m of OBJ.wins) m.emissiveIntensity = damp(m.emissiveIntensity, night * 0.9, 1.5, dt);
+        const cand = OBJ.chand; for (const f of OBJ.flames) f.material.opacity = cand; OBJ.chand0.updateMatrixWorld(true); candle.position.copy(Wd.worldToLocal(OBJ.chand0.localToWorld(new V3(0, 0.02, 0)))); candle.intensity = cand * 0.9 * (0.95 + Math.sin(t * 13) * 0.05);
         // 光圈
-        for (const k in RINGS) { const R = RINGS[k]; R.hold = damp(R.hold, R.holdTo, 3, dtReal); let p = 0; if (R.pulse >= 0) { R.pulse += dtReal / 1.4; p = R.pulse < 1 ? Math.sin(R.pulse * Math.PI) : 0; if (R.pulse >= 1) R.pulse = -1; } R.m.material.opacity = Math.max(R.hold * 0.8, p * 0.9); R.m.scale.setScalar(R.r * 2 * (1 + p * 0.08)); }
+        for (const k in RINGS) { const Rg = RINGS[k]; Rg.hold = damp(Rg.hold, Rg.holdTo, 3, dtReal); let p = 0; if (Rg.pulse >= 0) { Rg.pulse += dtReal / 1.4; p = Rg.pulse < 1 ? Math.sin(Rg.pulse * Math.PI) : 0; if (Rg.pulse >= 1) Rg.pulse = -1; } Rg.m.material.opacity = Math.max(Rg.hold * 0.8, p * 0.9); Rg.m.scale.setScalar(Rg.r * 2 * (1 + p * 0.08)); }
         // caused：钢琴推出去的一圈波，碰到乐手就把他们托起来
-        if (WAVE.t >= 0) { WAVE.t = Math.min(1, WAVE.t + dt / 1.1); const r = 0.12 + WAVE.t * 1.15; WAVE.m.scale.setScalar(r * 2); WAVE.m.material.opacity = (1 - WAVE.t) * 0.85; if (!WAVE.hit && r >= Math.hypot(OBJ.stage.x - OBJ.piano.x, OBJ.stage.z - OBJ.piano.z)) { WAVE.hit = true; lift(); } if (WAVE.t >= 1) { WAVE.t = -1; WAVE.m.material.opacity = 0; } }
+        if (WAVE.t >= 0) { WAVE.t = Math.min(1, WAVE.t + dt / 1.1); const r = 0.1 + WAVE.t * 0.9; WAVE.m.scale.setScalar(r * 2); WAVE.m.material.opacity = (1 - WAVE.t) * 0.85; if (!WAVE.hit && r >= Math.hypot(OBJ.piano.g.position.x - OBJ.FG.position.x, OBJ.piano.g.position.z - OBJ.FG.position.z) - 0.05) { WAVE.hit = true; lift(); } if (WAVE.t >= 1) { WAVE.t = -1; WAVE.m.material.opacity = 0; } }
         // 追光
-        const tgt = SP.follow === 'folk' ? OBJ.stage.g.position.clone().add(new V3(0, 0.2, 0)) : SP.follow === 'bal' ? OBJ.bal.g.position.clone().add(new V3(0, 0.5, 0)) : SP.follow === 'chopin' ? OBJ.piano.g.position.clone().add(new V3(0, 0.18, 0)) : SP.follow === 'both' ? OBJ.piano.g.position.clone().lerp(OBJ.stage.g.position, 0.5).add(new V3(0, 0.15, 0)) : null;
+        const tgt = SP.follow === 'folk' ? Wd.worldToLocal(OBJ.FG.localToWorld(new V3(0, 0.2, 0))) : SP.follow === 'bal' ? Wd.worldToLocal(OBJ.man0.g.localToWorld(new V3(0, OBJ.man0.BY + 0.2, 0.1))) : SP.follow === 'chopin' ? Wd.worldToLocal(OBJ.piano.g.localToWorld(new V3(0, 0.18, 0))) : SP.follow === 'both' ? Wd.worldToLocal(OBJ.piano.g.localToWorld(new V3(0, 0.15, 0))).lerp(Wd.worldToLocal(OBJ.FG.localToWorld(new V3(0, 0.15, 0))), 0.5) : null;
         if (tgt) { if (SP.at.lengthSq() === 0) SP.at.copy(tgt); SP.at.lerp(tgt, Math.min(1, dtReal * 2.4)); }
         SP.I = damp(SP.I, SP.Ito, 2.2, dtReal); SP.ang = damp(SP.ang, SP.angTo, 2.2, dtReal);
         spot.target.position.copy(SP.at); spot.position.copy(SP.at).add(SP.off); spot.intensity = SP.I; spot.angle = SP.ang;
-        // 纸的波纹
-        for (let i = ripples.length - 1; i >= 0; i--) { const m = ripples[i], a = now() - m.userData.t0; if (a > 1.3) { Wd.remove(m); m.geometry.dispose(); ripples.splice(i, 1); continue; } m.scale.setScalar(m.userData.r * (0.35 + a * 1.0)); m.material.opacity = 0.45 * (1 - a / 1.3); }
+        // 小纸条
+        if (label) { label.userData.a = damp(label.userData.a, label.userData.aTo, 6, dtReal); label.material.opacity = label.userData.a; label.visible = label.userData.a > 0.01; if (label.visible) label.position.copy(labelAnchor(labelFor)); }
       },
       debug: {
         get S() { return S; },
