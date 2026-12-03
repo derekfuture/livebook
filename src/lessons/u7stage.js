@@ -20,7 +20,7 @@ const LEFT = 74;          // 第 66 页（PDF 页序号）
 const SENT = [[0, 23], [24, 32], [33, 48]];
 const V3 = THREE.Vector3;
 const RAISE = 0.5;          // 最后乐手升起来这么高（高过阳台）
-const DIR = { open: [0, 0.74, 0.67], play: [0, 0.66, 0.75], f0: [0.14, 0.63, 0.77], f1: [-0.14, 0.63, 0.77], f2: [0, 0.52, 0.86] };
+const DIR = { open: [0, 0.74, 0.67], play: [0, 0.6, 0.8], f0: [0.12, 0.58, 0.81], f1: [-0.12, 0.58, 0.81], f2: [0, 0.5, 0.87] };
 const PIECE = { a16: { b: [285, 1446, 352, 1492], s: 4.66, e: 5.05 }, b16: { b: [382, 1446, 407, 1492], s: 5.5, e: 5.82 } };          // 书上 time—it 是一个框：拆成 time 和 it（分属两组意思）
 const CHUNKS = [[0, 1, 2], [3, 4, 5, 6, 7], [8, 9, 10, 11, 12, 13], [14, 15, 'a16'], ['b16', 17, 18, 19], [20, 21, 22, 23], [24, 25, 26], [27, 28, 29], [30, 31, 32], [33, 34, 35, 36, 37, 38], [39, 40], [41, 42, 43], [44, 45, 46, 47, 48]];          // 意群：荧光笔一组一组地扫
 const REFS = {          // 书上说到谁：民间音乐（红）、那些人（蓝）、肖邦（金）
@@ -410,11 +410,11 @@ export default {
     const pickBox = (key, parent, w, h, d, x, y, z) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), new THREE.MeshBasicMaterial({ visible: false })); m.position.set(x, y, z); m.userData = { pick: true, noFrame: true, key }; parent.add(m); PICK.push(m); };
     let blob = null, label = null, labelCv = null, labelTex = null, labelSpan = null, labelFor = null;
     const build = () => {
-      const C = pageAt(LEFT, 1450, 1024, 0); C.x += 0.04; C.z -= 0.14;          // 书脊正中（稍靠右、往后一点，不压第 5 段）
-      TH.position.set(C.x, FLOAT, C.z);
+      const C = pageAt(LEFT, 1450, 1024, 0); C.x += 0.04; C.z -= 0.2;          // 书脊正中（稍靠右、往后一点，不压第 5 段）
+      TH.position.set(C.x, FLOAT, C.z); TH.scale.setScalar(1.2);          // 比上一版整体大一点（照作者给的参考图的比例）
       frameBox('all', 0, 0.29, -0.02, 2.86, 0.55, 2.02);          // 取景用（看不见）：整个对开页
-      frameBox('play', -0.26, 0.5, -0.06, 2.1, 0.96, 1.3);          // 读的时候：第 5 段和书中间的小剧场
-      blob = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: blobTex, transparent: true, opacity: 0, depthWrite: false })); blob.rotation.x = -Math.PI / 2; blob.position.set(C.x + 0.03, 0.004, C.z + 0.03); blob.scale.setScalar(R * 2.3); blob.raycast = () => {}; blob.userData.noFrame = true; Wd.add(blob);
+      frameBox('play', -0.25, 0.6, -0.1, 2.05, 1.16, 1.36);          // 读的时候：第 5 段和书中间的小剧场
+      blob = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: blobTex, transparent: true, opacity: 0, depthWrite: false })); blob.rotation.x = -Math.PI / 2; blob.position.set(C.x + 0.03, 0.004, C.z + 0.03); blob.scale.setScalar(R * 2.3 * 1.2); blob.raycast = () => {}; blob.userData.noFrame = true; Wd.add(blob);
       const ground = new THREE.Mesh(new THREE.CircleGeometry(R, 120), groundMat); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; ground.raycast = () => {}; ground.userData.noFrame = true; TH.add(ground);
       OBJ.cot = piece(cottage(), -0.29, -0.27); OBJ.tree = piece(tree(), -0.03, -0.39, false); OBJ.tree2 = piece(tree(), 0.42, 0.02, false); OBJ.tree2.g.scale.set(0.8, 0.001, 0.8); OBJ.tree2.s = 0.8;
       const mn = manor(); OBJ.man0 = mn; OBJ.manor = piece(mn.g, 0.27, -0.31);
@@ -468,7 +468,40 @@ export default {
       overlay = new THREE.Mesh(gridGeo(X0, Y0, X1, Y1, 16, 3, 0.0026), new THREE.MeshBasicMaterial({ map: ovTex, transparent: true, depthWrite: false, side: THREE.DoubleSide })); overlay.userData.noFrame = true; Wd.add(overlay);
       drawOverlay();
       OBJ.all = [fid, man, wom, ...nb, chp];
+      buildForms(mn);
     };
+
+    // ── 两种小样：停下来时英语在世界里长什么样（地址里 form=words：实体字落在它说的东西上；form=light：只用光和颜色）
+    const FORM = new URLSearchParams(location.search).get('form') === 'light' ? 'light' : 'words';
+    const RED = '#c8463c', BLUE = '#3f6fc6', INKC = '#3b3027', GREYC = '#7c7770';
+    const W3 = [];          // 世界里立着的英文字：每块记下哪一段是哪个词（点它跟点书上的词一样）
+    const word3D = (parts, h, parent, x, y, z, ry = 0) => {          // parts: [[字, 颜色, 书上的词号]]；前面一层是字，后面几层叠出厚度，像立着的铅字
+      const fs = 120, pad = 16, gap = fs * 0.3, font = `600 ${fs}px Georgia, "Times New Roman", serif`;
+      const mc = document.createElement('canvas').getContext('2d'); mc.font = font; const ws = parts.map(([t]) => mc.measureText(t).width);
+      const W = Math.ceil(ws.reduce((a, b) => a + b, 0) + gap * (parts.length - 1) + pad * 2), Hc = Math.ceil(fs * 1.3);
+      const spans = []; { let cx = pad; parts.forEach(([, , piece], i) => { spans.push({ u0: cx / W, u1: (cx + ws[i]) / W, piece }); cx += ws[i] + gap; }); }
+      const tex = (side) => canvasTex(W, Hc, (cx2) => { cx2.font = font; cx2.textBaseline = 'middle'; let cx = pad; parts.forEach(([t, col], i) => { cx2.fillStyle = side ? '#3a2a1e' : col; cx2.fillText(t, cx, Hc * 0.54); cx += ws[i] + gap; }); });
+      const front = tex(false), sideT = tex(true), ph = h * (Hc / fs), pw = (ph * W) / Hc, g = new THREE.Group();
+      const mk = (map, z, rough) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(pw, ph), new THREE.MeshStandardMaterial({ map, transparent: true, alphaTest: 0.45, roughness: rough, metalness: 0.15, side: THREE.DoubleSide })); m.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map, alphaTest: 0.45 }); m.castShadow = true; m.position.z = z; m.userData.noFrame = true; g.add(m); return m; };
+      for (let k = 5; k >= 1; k--) { const sm = mk(sideT, -k * 0.0016, 0.7); sm.raycast = () => {}; }
+      const fm = mk(front, 0, 0.45); fm.userData.spans = spans;
+      g.position.set(x, y + ph / 2, z); g.rotation.y = ry; g.scale.setScalar(0.001); g.visible = false; parent.add(g);
+      const it = { g, fm, t: 0, to: 0, delay: 0 }; W3.push(it); return it;
+    };
+    let gaze = null;
+    const buildForms = (mn) => {
+      if (FORM === 'words') {
+        word3D([['Polish folk music', RED, 1], ['was', INKC, 3], ['a kind of music', RED, 5]], 0.034, TH, 0.0, 0, 0.4);          // 主语和表语立在跳舞的人前面
+        OBJ.thatWords = word3D([['that', INKC, 8], ['some people', BLUE, 9]], 0.042, TH, 0, 0, 0);          // 从句从阳台上那些人开始（位置停下来时按阳台算，正对镜头）
+        OBJ.lookWords = [['looked', 11], ['down', 12], ['on', 13]].map(([t, p]) => word3D([[t, BLUE, p]], 0.04, TH, 0, 0, 0));          // looked down on 顺着往下看的方向一路排下来（位置停下来时按人算）
+        word3D([['it', RED, 'b16'], ['was seen as', INKC, 18], ['too simple and common', GREYC, 21]], 0.028, TH, -0.37, 0, 0.12, 0.6);          // 被看成什么：立在灰下去的乐手右前方（太普通的那几个字是灰的）
+      } else {
+        gaze = new THREE.Mesh(new THREE.ConeGeometry(1, 1, 40, 1, true), new THREE.MeshBasicMaterial({ color: 0x7aa2ec, transparent: true, opacity: 0, depthWrite: false, side: THREE.DoubleSide, toneMapped: false })); gaze.raycast = () => {}; gaze.userData = { noFrame: true, a: 0, to: 0 }; TH.add(gaze);          // 阳台上的人往下看：一束淡蓝的视线罩住那一圈乐手
+      }
+    };
+    const placeLookWords = () => { const a = TH.worldToLocal(OBJ.man0.g.localToWorld(new V3(0, OBJ.man0.rail + 0.02, OBJ.man0.front + 0.03))), b = TH.worldToLocal(OBJ.FG.localToWorld(new V3(0.04, 0.46, 0.02))); OBJ.thatWords.g.position.copy(TH.worldToLocal(OBJ.man0.g.localToWorld(new V3(-0.02, OBJ.man0.BY + 0.42, OBJ.man0.front + 0.06)))); const mid = a.clone().lerp(b, 0.45).add(new V3(0.02, 0.02, 0.14)); OBJ.lookWords.forEach((w, i) => { w.g.position.copy(mid).add(new V3(0.07 - i * 0.075, 0.07 - i * 0.065, 0)); }); };          // that some people 在阳台上那些人头顶；looked down on 像台阶一样从阳台往左下，一级一级落向乐手          // that some people 在阳台上方；looked down on 从阳台往下，一个词一个词落向乐手
+    const placeGaze = () => { const a = TH.worldToLocal(OBJ.man0.g.localToWorld(new V3(0, OBJ.man0.BY + 0.27, 0.09))), b = TH.worldToLocal(OBJ.FG.localToWorld(new V3(0, 0.16, 0))), d = a.clone().sub(b), L = d.length(); gaze.position.copy(b).addScaledVector(d, 0.5); gaze.quaternion.setFromUnitVectors(new V3(0, 1, 0), d.normalize()); gaze.scale.set(0.2, L, 0.2); };
+    const showForm = (on) => { if (FORM === 'words') { if (on && OBJ.lookWords) placeLookWords(); W3.forEach((w, i) => { w.to = on ? 1 : 0; w.delay = on ? i * 0.12 : 0; if (on) w.g.visible = true; }); } else if (gaze) { if (on) placeGaze(); gaze.userData.to = on ? 0.2 : 0; } };
 
     // ── 读到哪个词，戏里长出什么、演什么（演）
     const walkIn = (P, delay = 0) => { P.walk = { t: -delay, from: P.root.position.clone() }; P.root.visible = true; P.pop.t = 1; P.root.scale.setScalar(1); };
@@ -491,7 +524,7 @@ export default {
       { at: 46, run: () => { OBJ.glowTo = 1; mood('gold'); } },
     ];
     const TABLEAU = [          // 每句读完停下来时摆着的样子（讲）
-      () => { for (const k of MAIN) ACT[k].dimTo = k === 'folk' ? 0 : 0.7; RINGS.folk.holdTo = 1; SP.follow = 'folk'; },
+      () => { for (const k of MAIN) ACT[k].dimTo = k === 'folk' ? 0 : 0.7; RINGS.folk.holdTo = 1; RINGS.bal.holdTo = FORM === 'light' ? 0.7 : 0; SP.follow = 'folk'; showForm(true); },
       () => { ACT.chopin.dimTo = 0; ACT.folk.dimTo = 0.25; ACT.bal.dimTo = 0.7; RINGS.chopin.holdTo = 0.85; RINGS.folk.holdTo = 0.6; SP.follow = 'both'; },
       () => { ACT.folk.dimTo = 0; ACT.bal.dimTo = 0.3; ACT.chopin.dimTo = 0.35; RINGS.folk.holdTo = 0.85; SP.follow = 'folk'; },
     ];
@@ -532,9 +565,10 @@ export default {
     const clearTap = () => { OV.tap = null; OV.sel = null; focusTap(null); hideLabel(); syncOverlay(); };
     const hitTest = (ray) => {
       if (!overlay) return null;
-      const objs = [overlay, ...PICK.filter((m) => { let o = m.parent; while (o && o !== Wd) { if (!o.visible) return false; o = o.parent; } return true; })]; if (label && label.userData.a > 0.5) objs.unshift(label);
+      const objs = [overlay, ...W3.filter((w) => w.g.visible && w.t > 0.5).map((w) => w.fm), ...PICK.filter((m) => { let o = m.parent; while (o && o !== Wd) { if (!o.visible) return false; o = o.parent; } return true; })]; if (label && label.userData.a > 0.5) objs.unshift(label);
       for (const h of ray.intersectObjects(objs, false)) {
         if (h.object === label) return { label: true };
+        if (h.object.userData.spans) { const sp = h.object.userData.spans.find((q) => h.uv.x >= q.u0 - 0.01 && h.uv.x <= q.u1 + 0.01); if (sp) return { piece: sp.piece }; continue; }          // 点世界里立着的字，跟点书上那个词一样
         if (h.object !== overlay) return { actor: h.object.userData.key };
         const p = pieceAt(X0 + h.uv.x * (X1 - X0), Y0 + (1 - h.uv.y) * (Y1 - Y0)); if (p != null && startOf(p) <= OV.readT + 0.01) return { piece: p };          // 读到了的词才能点
       }
@@ -560,7 +594,7 @@ export default {
     const pause = () => { stopAt(false); snap(); syncOverlay(); setBtn(); };          // 读到一半按了空格：也能点词
     const resume = () => {
       if (S.mode !== 'freeze') return;
-      clearTap(); OV.marks = -1; S.sayEnd = 0;
+      clearTap(); OV.marks = -1; S.sayEnd = 0; showForm(false);
       if (S.endFreeze && S.si >= SENT.length - 1) { S.mode = 'idle'; play(); return; }
       if (S.endFreeze) { S.si++; setFrame('play', DIR.play); }
       for (const k of MAIN) RINGS[k].holdTo = 0;
@@ -693,6 +727,9 @@ export default {
         if (tgt) { if (SP.at.lengthSq() === 0) SP.at.copy(tgt); SP.at.lerp(tgt, Math.min(1, dtReal * 2.4)); }
         SP.I = damp(SP.I, SP.Ito, 2.2, dtReal); SP.ang = damp(SP.ang, SP.angTo, 2.2, dtReal);
         spot.target.position.copy(SP.at); spot.position.copy(SP.at).add(SP.off); spot.intensity = SP.I; spot.angle = SP.ang;
+        // 小样：世界里的字长出来 / 视线的光
+        for (const w of W3) { if (w.delay > 0) { w.delay -= dtReal; continue; } w.t = damp(w.t, w.to, w.to > w.t ? 5 : 6, dtReal); w.g.scale.set(1, Math.max(0.001, w.to > 0.5 ? back(clamp01(w.t)) : w.t), 1); if (w.to === 0 && w.t < 0.01) w.g.visible = false; }
+        if (gaze) { gaze.userData.a = damp(gaze.userData.a, gaze.userData.to, 3, dtReal); gaze.material.opacity = gaze.userData.a; gaze.visible = gaze.userData.a > 0.005; }
         // 小纸条
         if (label) { label.userData.a = damp(label.userData.a, label.userData.aTo, 6, dtReal); label.material.opacity = label.userData.a; label.visible = label.userData.a > 0.01; if (label.visible) label.position.copy(labelAnchor(labelFor)); }
       },
