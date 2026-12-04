@@ -861,7 +861,7 @@ export default {
     // 第 3 段：地图的投影（经度 → x，纬度 → z，北在后、西在左，和第 6 段一个方向）；路沿着他真走过的方向
     const ROAD = [[0.29, -0.08], [0.33, 0.0], [0.35, 0.1], [0.31, 0.19], [0.2, 0.23], [0.08, 0.21], [-0.02, 0.18], [-0.1, 0.17], [-0.17, 0.17]].map(([x, z]) => new V3(x, 0, z));
     const STOP = { village: 0, school: 1, vienna: 3, paris: 8 };
-    const MAPC = new V3(0.14, 0, 0.143), FGHOME = new V3(0, 0, 0.07);          // 第 6 段地图撕开的那一点：跳舞的人站在那儿
+    const MAPC = new V3(0.02, 0, 0.04), FGHOME = new V3(0, 0, 0.07);          // 第 6 段地图撕开的那一点：跳舞的人站在那儿
     const TOWER = new V3(0.33, 0.045, -0.2);
     const buildMore = () => {
       frameBox('stage', -0.02, 0.23, 0.0, 0.8, 0.41, 0.85, TH);          // 七段共用的取景：整个小剧场是主体，书在它四周
@@ -939,7 +939,7 @@ export default {
         x.strokeStyle = 'rgba(58,40,26,0.95)'; x.lineWidth = 7; path(OUT, true); x.stroke();
       });
       SX.mapP = []; const edgeM = M(0xf2e6c8, 0.9), tints = [0x9fb4d6, 0xa9c79a, 0xe3c56e];          // 被拉开时各染上一种别国的颜色（老地图上常用的蓝、绿、黄）
-      SX.mapG = joint(TH, 0.14, 0.0012, 0.12); SX.mapG.visible = false;
+      SX.mapG = joint(TH, 0.02, 0.0012, 0.0); SX.mapG.visible = false;
       const dirs = [new V3(-0.085, 0, 0.03), new V3(0.08, 0, -0.03), new V3(0.0, 0, 0.085)];
       for (let k = 0; k < 3; k++) {
         const sh = new THREE.Shape(); parts[k].forEach(([px, py], i) => { const a = (px - 0.5) * MAPW, b = py * MAPW; if (i) sh.lineTo(a, b); else sh.moveTo(a, b); }); sh.closePath();
@@ -985,7 +985,7 @@ export default {
     });
     const ensurePaper = () => {          // 纸做的东西第一次要用时才做（打开活页时不多花力气）
       if (SX.townV) return;
-      SX.townV = townPiece(townVillage(), 0.3, 0.27, -0.19, -0.12); SX.school = townPiece(townSchool(), 0.36, 0.41, -0.07, -1.1); SX.vienna = townPiece(townVienna(), 0.4, 0.17, 0.11, 0.05); SX.paris = townPiece(townParis(), 0.6, -0.34, 0.04, 0.12);
+      SX.townV = townPiece(townVillage(), 0.46, 0.27, -0.21, -0.12); SX.school = townPiece(townSchool(), 0.52, 0.4, -0.05, -1.1); SX.vienna = townPiece(townVienna(), 0.62, 0.15, 0.1, 0.05); SX.paris = townPiece(townParis(), 0.86, -0.32, 0.02, 0.12);
       pickBox('folk', SX.townV.g, 0.28, 0.1, 0.1, 0, 0.05, 0); pickBox('bal', SX.paris.g, 0.26, 0.2, 0.08, 0, 0.1, 0);
       SX.parch = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshStandardMaterial({ map: parchTex(), alphaTest: 0.5, roughness: 0.92 })); SX.parch.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: SX.parch.material.map, alphaTest: 0.5 }); SX.parch.material.userData.base = new THREE.Color(1, 1, 1); ENV.push(SX.parch.material);
       SX.parch.rotation.x = -Math.PI / 2; SX.parch.position.y = 0.0028; SX.parch.renderOrder = 1; SX.parch.receiveShadow = true; SX.parch.castShadow = true; SX.parch.raycast = () => {}; SX.parch.userData.noFrame = true; SX.parch.userData.noOutline = true; SX.parch.visible = false; SX.parchK = 0; SX.parchTo = 0; TH.add(SX.parch);
@@ -1102,8 +1102,8 @@ export default {
       p6: {
         anchors: { folk: () => toTH(OBJ.FG, 0, 0.42, 0), chopin: (t) => (/country/.test(t || '') ? toTH(SX.mapG, 0, 0.26, 0.02) : pianoTop()), bal: () => toTH(SX.mapG, 0.06, 0.24, -0.04) },
         beats: [
-          { at: 0, run: () => { G.growTo = R; blob.userData.to = 0.6; mood('day'); pianoOn(0.1); MEL.sTo = 1; MEL.delay = 0.4; focus('chopin', { ang: 0.2, I: 0.8 }); } },          // His music …
-          { at: 5, run: () => { SX.mapG.visible = true; SX.mapK = 0; SX.mapTo = 1; SX.apart = SX.apartTo = 0; } },          // a nation：地上铺开一张纸地图
+          { at: 0, run: () => { G.growTo = 0; blob.userData.to = 0; mood('day'); pianoOn(0.1); SX.mapG.visible = true; SX.mapK = 0; SX.mapTo = 1; SX.apart = SX.apartTo = 0; MEL.sTo = 1; MEL.delay = 0.4; focus('chopin', { ang: 0.2, I: 0.8 }); } },          // His music …
+          { at: 5, run: () => { SX.mapGlowTo = 0.4; } },          // a nation：地上铺开一张纸地图
           { at: 8, run: () => { SX.apartTo = 1; look('bal', () => toTH(SX.mapG, 0, 0.05, 0), { ang: 0.34, I: 0.8 }); } },          // which was divided up：撕成三块，被拉开，各染上别国的颜色
           { at: 11, run: () => { auto2('bal', 'other countries'); } },
           { at: 14, run: () => { if (!OBJ.fiddler.root.visible) walkIn(OBJ.fiddler); if (!OBJ.man.root.visible) { OBJ.cpIn = 0; for (const P of [OBJ.man, OBJ.woman]) { P.root.visible = true; P.pop.t = 1; P.root.scale.setScalar(1); P.sxPop = null; } } OBJ.spinTo = 1; OBJ.fiddleTo = 1; MEL.aTo = 1; focus('folk', { ang: 0.26 }); } },          // By using Polish folk music：站在裂缝中间的人拉起琴、跳起来
@@ -1200,7 +1200,7 @@ export default {
       if (SX.violinist.root.visible) fiddlePose(SX.violinist, t * 0.9, 0.8);
       // 第 6 段：地图铺开、撕开（各染上别国的颜色）、合拢、发亮；跳舞的人走到裂缝中间
       SX.mapK = damp(SX.mapK, SX.mapTo, 2.2, dt); SX.apart = damp(SX.apart, SX.apartTo, 1.3, dt); SX.mapGlow = damp(SX.mapGlow, SX.mapGlowTo, 1.2, dt);
-      if (SX.mapG.visible) { const e = Math.max(0.001, ease(clamp01(SX.mapK))); SX.mapG.scale.set(e, 1, e); SX.mapP.forEach((P) => { P.g.position.set(P.dir.x * SX.apart, SX.apart * 0.0006, P.dir.z * SX.apart); P.g.rotation.y = P.dir.x * SX.apart * 0.6; P.m.userData.base.setRGB(1, 1, 1).lerp(P.tint, clamp01(SX.apart * 1.4)); P.m.emissiveIntensity = SX.mapGlow * 0.28; }); if (SX.mapTo === 0 && SX.mapK < 0.01) SX.mapG.visible = false; }
+      if (SX.mapG.visible) { const e = Math.max(0.001, ease(clamp01(SX.mapK))) * 1.7; SX.mapG.scale.set(e, 1, e); SX.mapP.forEach((P) => { P.g.position.set(P.dir.x * SX.apart, SX.apart * 0.0006, P.dir.z * SX.apart); P.g.rotation.y = P.dir.x * SX.apart * 0.6; P.m.userData.base.setRGB(1, 1, 1).lerp(P.tint, clamp01(SX.apart * 1.4)); P.m.emissiveIntensity = SX.mapGlow * 0.28; }); if (SX.mapTo === 0 && SX.mapK < 0.01) SX.mapG.visible = false; }
       if (SX.fgTo) { const g = OBJ.FG.position; g.x = damp(g.x, SX.fgTo.x, 1.6, dt); g.z = damp(g.z, SX.fgTo.z, 1.6, dt); }
       if (SX.mapG.visible) OBJ.FG.position.y += 0.0036 * SX.mapK * (1 - SX.apart);          // 站在纸上：纸有多厚就高多少
       SX.parisGlow = damp(SX.parisGlow, SX.parisGlowTo, 1.4, dt); SX.lamp.intensity = 0; if (SX.paris && SX.paris.g.visible) SX.lamp.position.copy(toTH(SX.paris.g, 0, 0.12, 0.1));
