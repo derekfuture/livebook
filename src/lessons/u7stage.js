@@ -199,7 +199,7 @@ export default {
       const pants = kind === 'folkMan' ? mk(0xffffff, 0.88, { map: stripeTex }) : kind === 'folkWoman' ? mk(0xece6da, 0.9) : mk(kind === 'chopin' ? 0x4a4a52 : 0x353740, 0.8);
       const L = { thigh: pants, shin: folk ? boot : pants, foot: boot, torso: coat || shirt, upper: coat || shirt, fore: kind === 'nobleWoman' ? mk(0xf3efe6, 0.85) : coat || shirt, skin, eye: mk(0x2a1d16, 0.5), shape: woman ? WOMAN : MAN };
       const P = body(H, L, woman ? 0.077 : 0.09);
-      P.mats = mats; P.kind = kind; if (P.faceM) mats.push(P.faceM);
+      P.mats = mats; P.kind = kind; if (P.faceM) mats.push(P.faceM); for (const m of mats) m.userData.inkFg = true;
       const hair = mk(o.hair ?? 0x3a2518, 0.92);
       const red = mk(0xbd272d, 0.68);
       if (kind === 'folkMan') {
@@ -947,6 +947,7 @@ export default {
         const g = joint(SX.mapG, 0, 0, 0); mesh(geo, [mm, edgeM], g, 0, 0, 0); SX.mapP.push({ g, dir: dirs[k], m: mm, tint: new THREE.Color(tints[k]) });
       }
       SX.all = [...SX.gents, SX.kid, SX.teacher, SX.chopinUp, SX.student, ...SX.today, ...SX.mourners, SX.child, SX.elder];
+      { const N = 260, pos = new Float32Array(N * 6); SX.rainB = []; for (let i = 0; i < N; i++) SX.rainB.push([-0.46 + Math.random() * 0.92, Math.random() * 0.55, -0.34 + Math.random() * 0.6]); const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); SX.rain = new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: 0xc9d2dc, transparent: true, opacity: 0, depthWrite: false, toneMapped: false })); SX.rain.frustumCulled = false; SX.rain.userData.noFrame = true; SX.rain.raycast = () => {}; SX.rain.renderOrder = 23; SX.rain.visible = false; TH.add(SX.rain); SX.rainK = 0; }          // 第 7 段：送葬时下着细雨
       // 表情的底子：弹琴的人专注、合眼；送葬的人难过；一老一小在笑；村里跳舞的人开心；看不起民间音乐的贵族一脸傲气
       setFace(OBJ.chopin, 'focus'); setFace(SX.student, 'focus'); setFace(SX.violinist, 'focus'); setFace(SX.singer, 'sing'); setFace(SX.chopinUp, 'smile'); setFace(SX.teacher, 'smile');
       SX.mourners.forEach((P) => setFace(P, 'sad')); setFace(SX.child, 'smile'); setFace(SX.elder, 'smile');
@@ -1141,6 +1142,7 @@ export default {
     const sxUpdate = (t, dt, dtR) => {          // 这几段的人和道具每帧怎么动
       { const want = S.mode === 'idle' ? 0 : ({ p1: 0.75, p2: 0.6, p4: 0.85 }[CUR] || 0); SX.dustK = damp(SX.dustK, want, 1.2, dtR); SX.dust.material.opacity = SX.dustK; SX.dust.visible = SX.dustK > 0.01;
         if (SX.dust.visible) { const a = SX.dust.geometry.attributes.position; SX.dustB.forEach((b, i) => { const y = 0.04 + ((b[1] - 0.04 + t * 0.006) % 0.4); a.setXYZ(i, b[0] + Math.sin(t * 0.3 + b[3]) * 0.02, y, b[2] + Math.cos(t * 0.25 + b[3]) * 0.015); }); a.needsUpdate = true; } }
+      SX.rainK = damp(SX.rainK, SX.mistTo, SX.mistTo > SX.rainK ? 0.9 : 1.6, dtR); SX.rain.visible = SX.rainK > 0.01; if (SX.rain.visible) { SX.rain.material.opacity = SX.rainK * 0.55; const a = SX.rain.geometry.attributes.position; SX.rainB.forEach((b, i) => { const y = 0.55 - ((0.55 - b[1] + t * 0.7) % 0.55); a.setXYZ(i * 2, b[0], y, b[2]); a.setXYZ(i * 2 + 1, b[0] - 0.004, y - 0.035, b[2]); }); a.needsUpdate = true; }
       SX.mistK = damp(SX.mistK, SX.mistTo, SX.mistTo > SX.mistK ? 0.8 : 1.4, dtR); for (const m of SX.mist) { m.sp.visible = SX.mistK > 0.01; m.sp.material.opacity = SX.mistK * 0.42; m.sp.position.x = m.x0 + Math.sin(t * 0.12 + m.ph) * 0.05; }
       if (OBJ.nobles) for (const P of OBJ.nobles) { const e = (OBJ.clap ?? 0) > 0.5 ? 'smile' : 'proud'; if (P.face !== e) setFace(P, e); }
       for (const F of SX.pops) {
@@ -1231,12 +1233,13 @@ export default {
     });
     const styleInit = () => {
       if (STY.ws !== null) return;
+      for (const r of [OBJ.piano.g, ...FACES.map((P) => P.root)]) r.traverse((o) => { if (o.material) [].concat(o.material).forEach((m) => { m.userData.inkFg = true; }); });          // 人物（连帽子、乐器）和琴是前景：黑是黑、白是白、红是红
       try { STY.ws = createWorldStyle(THREE, { ink: 0x3a2a20 }); STY.ws.apply(TH); } catch (e) { console.warn('[u7stage] worldStyle', e); STY.ws = false; }
       STY.deco = new THREE.Mesh(new THREE.PlaneGeometry(2 * R * 1.08, 2 * R * 1.08), new THREE.MeshBasicMaterial({ map: mrGroundTex, transparent: true, opacity: 0, depthWrite: false, toneMapped: false }));
       STY.deco.rotation.x = -Math.PI / 2; STY.deco.position.y = 0.0015; STY.deco.renderOrder = 1; STY.deco.raycast = () => {}; STY.deco.userData.noFrame = true; STY.deco.userData.noOutline = true; TH.add(STY.deco);
     };
     const NOLTINT = new THREE.Color(0.93, 0.96, 1.02), FARC = new THREE.Color(0xeeeae2);
-    const NOL = { ink: 0x1c1b20, paper: 0xe9ebec, sat: 0.3, lift: 0.1, mid: 0.86, deep: 0.64, lit: 0.24, dark: 0.04, hatchInk: 0, grain: 0, line: 1.25, lineVar: 0, lineLight: 0, crease: 0.7, redKeep: 1, rimMix: 0.6 };          // 非凡之爱：一套冷灰、一种细而匀的线、平涂、不排线、没有纸纹；只有红色留着
+    const NOL = { ink: 0x18171c, paper: 0xdde3e8, sat: 0.22, lift: 0.4, mid: 0.9, deep: 0.74, lit: 0.22, dark: 0.04, hatchInk: 0, grain: 0.035, line: 1.2, lineVar: 0.15, lineLight: 0, crease: 0.5, redKeep: 1, fgKeep: 1, rimMix: 0.6 };          // 非凡之爱：一套冷灰、一种细而匀的线、平涂、不排线、没有纸纹；只有红色留着
     const setStyle = (m) => { styleInit(); STY.mode = m; if (STY.ws) { STY.ws.set(m === 'real' ? 'real' : 'ink'); STY.ws.tune?.(m === 'nol' ? NOL : STY.ws.defaults); } setBtn(); };
     const styleUpdate = () => {
       if (STY.ws === null && ready) { if (!STY.t0) STY.t0 = now(); else if (now() - STY.t0 > 4) styleInit(); }          // 打开 4 秒后在后台装上、把手绘的程序先编好（开场不多花力气，第一次切换也不卡）

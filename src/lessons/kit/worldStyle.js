@@ -51,7 +51,8 @@ const DEFAULTS = {
   lightDir: null,         // 指定主光方向（世界坐标，指向光源）；不指定就在场景里找
   keyLight: null,         // 指定主光（Object3D）
   prewarm: true,
-  redKeep: 0,             // 红色保留多少饱和度（0 = 和别的颜色一样去饱和，1 = 红色原样）          // 在后台把另一套程序编好、在 1 个像素里画一次（第一次切换不卡）
+  redKeep: 0,
+  fgKeep: 0,              // userData.inkFg 的材质（人物、琴）保留原色、不提白（1 = 原样）：前景是清楚的黑白红，背景是淡淡的冷灰             // 红色保留多少饱和度（0 = 和别的颜色一样去饱和，1 = 红色原样）          // 在后台把另一套程序编好、在 1 个像素里画一次（第一次切换不卡）
 };
 
 export function createWorldStyle(THREE, opts = {}) {
@@ -65,7 +66,7 @@ export function createWorldStyle(THREE, opts = {}) {
     lbwPal: { value: new V4(O.sat, O.lift, O.mid, O.deep) },
     lbwBand: { value: new V4(O.lit, O.dark, O.hatchCurv / 2, O.ambient) },
     lbwHatchP: { value: new V4(O.hatch * 2, O.hatchWidth * 2, O.hatchInk, O.grain) },
-    lbwHatchQ: { value: new V4(O.hatchMid, O.crease * 2, O.redKeep, 0) },
+    lbwHatchQ: { value: new V4(O.hatchMid, O.crease * 2, O.redKeep, O.fgKeep) },
     lbwRimP: { value: new V4(O.rimBand, O.rimMix, 2, O.rimAdd) },
     lbwHA: { value: new V3(-0.29, 0.86, 0.42).normalize() },
     lbwHB: { value: new V3(1, 0, 0) },
@@ -198,8 +199,13 @@ ${LIGHT_LOOPS}
   vec3 lbwInkS = lbwToS(lbwInk);
   vec3 lbwC = lbwToS(diffuseColor.rgb);
   float lbwRed = clamp((lbwC.r - max(lbwC.g, lbwC.b)) * 3.0 - 0.15, 0.0, 1.0) * lbwHatchQ.z;          // redKeep：红色不去饱和、不提白（一片灰里只留几处红）
-  lbwC = mix(vec3(lbwLuma(lbwC)), lbwC, mix(lbwPal.x, 1.0, lbwRed));
-  lbwC = mix(lbwC, lbwToS(lbwPaper), lbwPal.y * (1.0 - lbwRed));
+#ifdef LBW_FG
+  float lbwKeep = max(lbwRed, lbwHatchQ.w);          // 前景（人物、琴）：fgKeep 时颜色原样、不提白，黑是黑、白是白
+#else
+  float lbwKeep = lbwRed;
+#endif
+  lbwC = mix(vec3(lbwLuma(lbwC)), lbwC, mix(lbwPal.x, 1.0, lbwKeep));
+  lbwC = mix(lbwC, lbwToS(lbwPaper), lbwPal.y * (1.0 - lbwKeep));
   lbwC *= lbwT;
   lbwC = mix(lbwC, lbwInkS, (1.0 - lbwNd) * 0.06);
   float lbwFa = dot(vLbwP, lbwHA);
@@ -408,7 +414,7 @@ void main() {
       fs = fs.replace(new RegExp(`\\btexture2D\\s*\\(\\s*${name}\\s*,`, 'g'), `lbwTexF(${name}, lbwF_${name}, `).replace(new RegExp(`\\btexture\\s*\\(\\s*${name}\\s*,`, 'g'), `lbwTexF(${name}, lbwF_${name}, `);
     }
     const hasEm = fs.includes('#include <emissivemap_fragment>');
-    fs = fs.replace('#include <common>', () => '#include <common>\n' + FRAG_PARS + decl)
+    fs = fs.replace('#include <common>', () => '#include <common>\n' + (mat.userData?.inkFg ? '#define LBW_FG\n' : '') + FRAG_PARS + decl)
       .replace('#include <map_fragment>', () => MAP_FRAG)
       .replace('#include <emissivemap_fragment>', () => '#include <emissivemap_fragment>\nvec3 lbwEm0 = totalEmissiveRadiance;')
       .replace('#include <opaque_fragment>', () => INK_FRAG(!hasEm) + '\n#include <opaque_fragment>')
@@ -431,7 +437,7 @@ void main() {
       const names = prepare(sh, rec, this);
       if (mode === 'ink') inject(sh, rec, this, names);
     };
-    rec.keyFn = function () { const base = rec.prevKeyFn ? rec.prevKeyFn.call(this) : rec.prevKeyStr; return mode === 'ink' ? base + '|' + KEY : base; };
+    rec.keyFn = function () { const base = rec.prevKeyFn ? rec.prevKeyFn.call(this) : rec.prevKeyStr; return mode === 'ink' ? base + '|' + KEY + (this.userData?.inkFg ? 'fg' : '') : base; };
     m.onBeforeCompile = rec.fn;
     m.customProgramCacheKey = rec.keyFn;
     texRec(() => m.map, rec.mapF, (m.name || m.type) + '.map');
@@ -690,7 +696,7 @@ void main() {
     Object.assign(O, o);
     U.lbwInk.value.set(O.ink); U.lbwPaper.value.set(O.paper); U.lbwPal.value.set(O.sat, O.lift, O.mid, O.deep);
     U.lbwBand.value.x = O.lit; U.lbwBand.value.y = O.dark; U.lbwBand.value.w = O.ambient;
-    U.lbwHatchP.value.z = O.hatchInk; U.lbwHatchP.value.w = O.grain; U.lbwHatchQ.value.x = O.hatchMid; U.lbwHatchQ.value.z = O.redKeep;
+    U.lbwHatchP.value.z = O.hatchInk; U.lbwHatchP.value.w = O.grain; U.lbwHatchQ.value.x = O.hatchMid; U.lbwHatchQ.value.z = O.redKeep; U.lbwHatchQ.value.w = O.fgKeep;
     U.lbwRimP.value.x = O.rimBand; U.lbwRimP.value.y = O.rimMix; U.lbwRimP.value.w = O.rimAdd;
     HU.lbwLineP.value.y = O.lineVar; HU.lbwLineP.value.z = O.lineLight;
   }
