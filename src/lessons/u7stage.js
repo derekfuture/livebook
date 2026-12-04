@@ -725,13 +725,50 @@ export default {
       g.traverse((o) => { if (o.isMesh) { o.userData.noFrame = true; o.raycast = () => {}; for (const m of [].concat(o.material)) if (m.isMeshStandardMaterial && !paperSeen.has(m)) { paperSeen.add(m); m.userData.base = m.color.clone(); ENV.push(m); } } else if (o.isLineSegments) o.raycast = () => {}; });
       const w = new THREE.Group(); w.add(g); const P = piece(w, x, z, false); w.rotation.y = ry; return P;
     };
+    const gableRoof = (W, D, H, mat) => { const sh = new THREE.Shape(); sh.moveTo(-D / 2, 0); sh.lineTo(D / 2, 0); sh.lineTo(0, H); sh.closePath(); const g = new THREE.ExtrudeGeometry(sh, { depth: W, bevelEnabled: false }); g.rotateY(Math.PI / 2); g.translate(-W / 2, 0, 0); return solid(new THREE.Mesh(g, mat)); };
+    const winMat = () => { const m = envM(0x2b3140, 0.35, { emissive: 0xffc070, emissiveIntensity: 0 }); OBJ.wins.push(m); return m; };          // 窗：天一暗就亮起来（和村舍、庄园一样）
+    const townVillage = () => { const g = new THREE.Group(); [[-0.2, 0, 0.0, 1], [0.17, 0, 0.05, 0.9]].forEach(([x, y, z, sc]) => { const c = cottage(); c.position.set(x, y, z); c.scale.setScalar(sc); g.add(c); }); [[-0.45, -0.06, 0.9], [0.44, -0.04, 0.8], [0.0, -0.12, 0.7]].forEach(([x, z, sc]) => { const tr = tree(); tr.position.set(x, 0, z); tr.scale.setScalar(sc); g.add(tr); }); return g; };          // 波兰的小村：两间村舍、几棵椴树
+    const townSchool = () => {          // 音乐学校：两层的古典式楼，前面四根柱子、三角楣
+      const g = new THREE.Group(), wall = envM(0xf1e6d0, 0.85, { map: loadTex('wall', 1.2, 0.8) }), trim = envM(0xe4d8c0, 0.8), roofM = envM(0x9a5a44, 0.75), winM = winMat(), W = 0.44, H = 0.21, D = 0.16;
+      mesh(new THREE.BoxGeometry(W, H, D), wall, g, 0, H / 2, 0); mesh(new THREE.BoxGeometry(W + 0.014, 0.012, D + 0.014), trim, g, 0, H + 0.006, 0);
+      const r = gableRoof(W + 0.01, D + 0.02, 0.07, roofM); r.position.y = H + 0.012; g.add(r);
+      const wg = new THREE.BoxGeometry(0.03, 0.05, 0.006); for (const y of [0.055, 0.14]) for (let i = 0; i < 7; i++) { const x = -0.18 + i * 0.06; if (Math.abs(x) < 0.07 && y < 0.1) continue; mesh(wg, winM, g, x, y, D / 2 + 0.003); }
+      const cg = new THREE.CylinderGeometry(0.008, 0.009, 0.15, 10); for (let i = 0; i < 4; i++) mesh(cg, trim, g, -0.075 + i * 0.05, 0.081, D / 2 + 0.035);
+      mesh(new THREE.BoxGeometry(0.19, 0.016, 0.05), trim, g, 0, 0.164, D / 2 + 0.03);
+      const ps = new THREE.Shape(); ps.moveTo(-0.1, 0); ps.lineTo(0.1, 0); ps.lineTo(0, 0.05); ps.closePath(); mesh(new THREE.ExtrudeGeometry(ps, { depth: 0.045, bevelEnabled: false }), trim, g, 0, 0.172, D / 2 + 0.008);
+      mesh(new THREE.BoxGeometry(0.22, 0.012, 0.075), trim, g, 0, 0.006, D / 2 + 0.035); mesh(new THREE.BoxGeometry(0.05, 0.09, 0.006), envM(0x5a4030, 0.6), g, 0, 0.057, D / 2 + 0.003);
+      return g;
+    };
+    const chevTex = canvasTex(256, 256, (x, w, h) => { x.fillStyle = '#c9a63e'; x.fillRect(0, 0, w, h); for (let y = -32; y < h + 32; y += 32) { x.fillStyle = '#2e5c46'; x.beginPath(); for (let i = 0; i <= 8; i++) x.lineTo(i * 32, y + (i % 2 ? 14 : 0)); for (let i = 8; i >= 0; i--) x.lineTo(i * 32, y + 10 + (i % 2 ? 14 : 0)); x.closePath(); x.fill(); x.fillStyle = '#1f1d1a'; x.beginPath(); for (let i = 0; i <= 8; i++) x.lineTo(i * 32, y + 12 + (i % 2 ? 14 : 0)); for (let i = 8; i >= 0; i--) x.lineTo(i * 32, y + 16 + (i % 2 ? 14 : 0)); x.closePath(); x.fill(); } }, [2, 1]);          // 圣斯德望大教堂屋顶的釉面瓦：黄、绿、黑的人字花纹（真有的花纹）
+    const townVienna = () => {          // 维也纳：圣斯德望大教堂——很陡的花纹屋顶、南边一座高塔
+      const g = new THREE.Group(), stone = envM(0xd9ccb0, 0.85, { map: loadTex('wall', 1.4, 0.8) }), dark = envM(0x6e6152, 0.85), roofM = envM(0xffffff, 0.6, { map: chevTex }), winM = winMat(), W = 0.44, H = 0.15, D = 0.15;
+      mesh(new THREE.BoxGeometry(W, H, D), stone, g, 0, H / 2, 0); const r = gableRoof(W, D + 0.012, 0.17, roofM); r.position.y = H; g.add(r);
+      const ag = new THREE.BoxGeometry(0.026, 0.085, 0.006); for (let i = 0; i < 6; i++) mesh(ag, winM, g, -0.17 + i * 0.068, 0.072, D / 2 + 0.003);
+      const tw = joint(g, 0.13, 0, D / 2 + 0.035); let y = 0; for (const [r0, h0] of [[0.052, 0.17], [0.044, 0.1], [0.036, 0.08], [0.029, 0.06]]) { mesh(new THREE.CylinderGeometry(r0 * 0.92, r0, h0, 8), stone, tw, 0, y + h0 / 2, 0); y += h0; }
+      mesh(new THREE.ConeGeometry(0.027, 0.22, 8), dark, tw, 0, y + 0.11, 0);
+      return g;
+    };
+    const townParis = () => {          // 巴黎：一排奶油色的楼，复斜屋顶、一层层的窗、二楼的小阳台
+      const g = new THREE.Group(), slate = envM(0x6f7a86, 0.6), winM = winMat(), iron = envM(0x2a2a2e, 0.5), wg = new THREE.BoxGeometry(0.024, 0.036, 0.006); let x = -0.215;
+      [0xefe2c6, 0xe6d6b6, 0xf2e8d2].forEach((tc, b) => {
+        const w = 0.13 + (b % 2) * 0.02, h = 0.26 + ((b * 7) % 3) * 0.03, cx = x + w / 2, wall = envM(tc, 0.85, { map: loadTex('wall', 0.8, 1.4) });
+        mesh(new THREE.BoxGeometry(w, h, 0.12), wall, g, cx, h / 2, 0);
+        const rg = new THREE.CylinderGeometry(0.5, 0.71, 0.075, 4, 1); rg.rotateY(Math.PI / 4); const rf = mesh(rg, slate, g, cx, h + 0.0375, 0); rf.scale.set(w, 1, 0.12);
+        for (const sx of [-0.3, 0.3]) mesh(new THREE.BoxGeometry(0.018, 0.04, 0.018), wall, g, cx + sx * w, h + 0.085, -0.02);
+        for (let f = 0; f < 5; f++) for (let c = 0; c < 3; c++) mesh(wg, winM, g, cx + (c - 1) * w * 0.3, 0.04 + f * (h - 0.06) / 5 + (f === 0 ? 0 : 0.02), 0.063);
+        mesh(new THREE.BoxGeometry(w * 0.86, 0.005, 0.016), iron, g, cx, 0.04 + (h - 0.06) / 5 + 0.002, 0.07);
+        x += w + 0.008;
+      });
+      return g;
+    };
+    const townPiece = (g, s, x, z, ry) => { g.scale.setScalar(s); const w = new THREE.Group(); w.add(g); const P = piece(w, x, z, false); w.rotation.y = ry; return P; };
     const SILM = { gent1: { w: 185, h: 481 }, gent2: { w: 145, h: 481 }, gent3: { w: 143, h: 487 }, gent4: { w: 154, h: 487 }, lady: { w: 355, h: 499 }, walkers: { w: 625, h: 470 }, students: { w: 682, h: 377 }, concert: { w: 626, h: 477 }, tv: { w: 553, h: 462 }, listeners: { w: 527, h: 439 } };
     const silOf = (name, h, x, z, flip = false) => { const g = ptSil(name, h, SILM); g.traverse((o) => { if (o.isMesh) { o.userData.noFrame = true; o.raycast = () => {}; if (flip) o.scale.x = -1; } }); const P = ptPopup(g); P.root.position.set(x, 0, z); P.to = 0; P.set(0); TH.add(P.root); return P; };          // 19 世纪的黑纸剪影：平躺在书页上，立起来
     const CAM = { framed: false };
     const camBack = () => setFrame('stage', DIR.play);          // 关掉拆开的句子、点开的临时镜头之后：回到读的时候的那个取景
     const camHome = () => { if (CAM.framed) return; CAM.framed = true; setFrame('stage', DIR.play); };          // 第一次开始读时取一次景；之后七段都是同一个取景，镜头交给读的人，不再自己动（作者：没要求主动掌镜，主体、空间范围、视觉范围要统一）
     // 第 3 段：地图的投影（经度 → x，纬度 → z，北在后、西在左，和第 6 段一个方向）；路沿着他真走过的方向
-    const ROAD = [[0.29, -0.08], [0.33, 0.0], [0.35, 0.1], [0.31, 0.19], [0.2, 0.23], [0.06, 0.2], [-0.08, 0.16], [-0.18, 0.15], [-0.27, 0.15]].map(([x, z]) => new V3(x, 0, z));
+    const ROAD = [[0.29, -0.08], [0.33, 0.0], [0.35, 0.1], [0.31, 0.19], [0.2, 0.23], [0.08, 0.21], [-0.02, 0.18], [-0.1, 0.17], [-0.17, 0.17]].map(([x, z]) => new V3(x, 0, z));
     const STOP = { village: 0, school: 1, vienna: 3, paris: 8 };
     const MAPC = new V3(0.14, 0, 0.143), FGHOME = new V3(0, 0, 0.07);          // 第 6 段地图撕开的那一点：跳舞的人站在那儿
     const TOWER = new V3(0.3, 0, -0.25);
@@ -739,12 +776,27 @@ export default {
       frameBox('stage', -0.02, 0.27, 0.0, 1.04, 0.54, 1.0, TH);          // 七段共用的取景：整个小剧场是主体，书在它四周
       // 第 1、2 段：舒曼和两位绅士（礼帽能摘下来）
       SX.gents = [figure('nobleMan', 0.35, { coat: 0x3d2b20, hair: 0x2e231a }), figure('nobleMan', 0.34, { coat: 0x22283a, hair: 0x7a6c5a }), figure('nobleMan', 0.335, { coat: 0x2d3a2c, hair: 0x4a3b2a })];
-      SX.gentHome = [new V3(0.02, 0, 0.1), new V3(0.17, 0, -0.02), new V3(0.2, 0, 0.18)]; SX.gentFrom = [new V3(0.44, 0, 0.12), new V3(0.46, 0, 0.0), new V3(0.42, 0, 0.24)];
+      SX.gentHome = [new V3(0.14, 0.004, 0.12), new V3(0.3, 0.004, 0.0), new V3(0.32, 0.004, 0.22)]; SX.gentFrom = [new V3(0.47, 0.004, 0.12), new V3(0.48, 0.004, 0.0), new V3(0.47, 0.004, 0.24)];
       SX.gents.forEach((P, i) => {
         const hm = M(0x161414, 0.5); P.mats.push(hm); const H = P.H;
         const hat = (P.topHat = joint(P.head, 0, 0.046 * H, -0.004 * H)); mesh(new THREE.CylinderGeometry(0.031 * H, 0.033 * H, 0.075 * H, 18), hm, hat, 0, 0.038 * H, 0); mesh(new THREE.CylinderGeometry(0.056 * H, 0.056 * H, 0.006 * H, 22), hm, hat, 0, 0.003 * H, 0);
         P.root.position.copy(SX.gentFrom[i]); P.root.visible = false; TH.add(P.root); ACT.bal.mats.push(...P.mats);
       });
+      { const sc = canvasTex(2048, 1504, (x, w, h) => {          // 第 1 段的地面：一页摊开的手写乐谱（年轻的肖邦写的那部作品）
+          x.fillStyle = '#f3ead6'; x.fillRect(0, 0, w, h); const gr = x.createRadialGradient(w / 2, h / 2, h * 0.2, w / 2, h / 2, w * 0.62); gr.addColorStop(0, 'rgba(255,250,236,0)'); gr.addColorStop(1, 'rgba(168,132,84,0.28)'); x.fillStyle = gr; x.fillRect(0, 0, w, h);
+          for (let i = 0; i < 7000; i++) { x.fillStyle = `rgba(${130 + ((i * 37) % 50)},${100 + ((i * 53) % 40)},60,${0.025 + ((i * 17) % 10) * 0.004})`; x.fillRect((i * 97.31) % w, (i * 61.73) % h, 1 + (i % 3), 1 + ((i >> 2) % 2)); }
+          const ink = 'rgba(52,38,26,0.9)'; x.strokeStyle = ink; x.fillStyle = ink; x.lineCap = 'round';
+          for (let sy = 0; sy < 8; sy++) { const y0 = 150 + sy * 160; x.lineWidth = 2.6; for (let l = 0; l < 5; l++) { x.beginPath(); x.moveTo(120, y0 + l * 16); x.lineTo(w - 120, y0 + l * 16); x.stroke(); }
+            x.lineWidth = 3.4; for (let b = 0; b < 5; b++) { const bx = 120 + b * ((w - 240) / 4); x.beginPath(); x.moveTo(bx, y0); x.lineTo(bx, y0 + 64); x.stroke(); }
+            for (let n = 0; n < 22; n++) { const nx = 230 + n * 76 + ((n * 13 + sy * 7) % 18), ny = y0 + 64 - (((n * 5 + sy * 3) % 11) * 8) + 4, up = ny > y0 + 32; x.save(); x.translate(nx, ny); x.rotate(-0.42); x.beginPath(); x.ellipse(0, 0, 11, 7.5, 0, 0, Math.PI * 2); if ((n + sy) % 5 === 0) { x.lineWidth = 2.6; x.stroke(); } else x.fill(); x.restore(); x.lineWidth = 2.4; x.beginPath(); x.moveTo(nx + (up ? 10 : -10), ny); x.lineTo(nx + (up ? 10 : -10), ny + (up ? -52 : 52)); x.stroke(); if (n % 2 === 0 && n < 21) { const nx2 = 230 + (n + 1) * 76 + (((n + 1) * 13 + sy * 7) % 18); x.lineWidth = 6; x.beginPath(); x.moveTo(nx + (up ? 10 : -10), ny + (up ? -52 : 52)); x.lineTo(nx2 + (up ? 10 : -10), ny + (up ? -50 : 50)); x.stroke(); } }
+            x.lineWidth = 2; x.beginPath(); x.moveTo(240, y0 + 96); x.bezierCurveTo(420, y0 + 128, 700, y0 + 128, 900, y0 + 98); x.stroke(); }          // 五线谱、小节线、连成串的音符、圆滑线
+        }); sc.anisotropy = 8;
+        const sg = new THREE.PlaneGeometry(1, 1, 24, 2); sg.rotateX(-Math.PI / 2); sg.translate(0, 0, 0.5); const pa = sg.attributes.position; for (let i = 0; i < pa.count; i++) { const xx = pa.getX(i); pa.setY(i, Math.pow(Math.abs(xx) * 2, 6) * 0.012); } sg.computeVertexNormals();          // 纸的两边微微翘起
+        SX.scoreSheet = new THREE.Mesh(sg, envM(0xffffff, 0.9, { map: sc, side: THREE.DoubleSide })); SX.scoreSheet.castShadow = true; SX.scoreSheet.receiveShadow = true; SX.scoreSheet.raycast = () => {}; SX.scoreSheet.userData.noFrame = true; SX.scoreSheet.visible = false;
+        SX.scoreG = joint(TH, 0, 0.003, -0.37); SX.scoreG.rotation.y = -0.05; SX.scoreG.add(SX.scoreSheet); SX.scoreSheet.scale.set(0.98, 1, 0.001); SX.sheetK = 0; SX.sheetTo = 0; }
+      SX.writer = figure('chopin', 0.32, { hair: 0x6a4428 }); SX.writer.root.position.set(-0.2, 0.004, -0.16); SX.writer.root.rotation.y = 0.15; SX.writer.root.visible = false; TH.add(SX.writer.root); ACT.chopin.mats.push(...SX.writer.mats); pickBox('chopin', SX.writer.root, 0.12, 0.32, 0.14, 0, 0.16, 0);
+      { const q = new THREE.Group(), fm = M(0xf6f1e6, 0.7), nib = M(0x2a2018, 0.4); mesh(new THREE.ConeGeometry(0.004, 0.012, 6), nib, q, 0, 0.006, 0); const vane = mesh(new THREE.CylinderGeometry(0.0009, 0.0009, 0.075, 5), fm, q, 0, 0.048, 0); vane.rotation.z = 0; const fe = new THREE.Shape(); fe.moveTo(0, 0); fe.quadraticCurveTo(0.012, 0.03, 0, 0.07); fe.quadraticCurveTo(-0.006, 0.035, 0, 0); mesh(new THREE.ShapeGeometry(fe), M(0xfbf8f0, 0.8, { side: THREE.DoubleSide }), q, 0, 0.02, 0); SX.quill = q; q.visible = false; TH.add(q); ACT.chopin.mats.push(fm, nib); }          // 一支羽毛笔
+      { const head = new THREE.SphereGeometry(0.0095, 12, 8), stem = new THREE.BoxGeometry(0.0024, 0.034, 0.0024), nm = M(0x2a1f17, 0.45); SX.notes = []; for (let i = 0; i < 18; i++) { const g = joint(TH, 0, 0, 0), h = mesh(head, nm, g, 0, 0, 0); h.scale.set(1.3, 0.85, 1); h.rotation.z = 0.4; mesh(stem, nm, g, 0.011, 0.017, 0); if (i % 3 === 0) { const fl = mesh(new THREE.BoxGeometry(0.012, 0.0024, 0.0024), nm, g, 0.016, 0.031, 0); fl.rotation.z = -0.6; } g.visible = false; SX.notes.push({ g, i }); } SX.notesK = 0; SX.notesTo = 0; ACT.chopin.mats.push(nm); }          // 从谱上升起来的音符（真的乐谱记号：符头、符干、符尾）
       SX.score = sheet(SX.gents[0].spine, 0, 0.2 * 0.35, 0.09 * 0.35); SX.score.rotation.x = -1.05; SX.score.visible = false;
       SX.flySheet = sheet(TH, 0, 0, 0); SX.flySheet.visible = false;
       SX.gentG = joint(TH, 0.12, 0, 0.09); pickBox('bal', SX.gentG, 0.36, 0.42, 0.36, 0, 0.2, 0); SX.gentG.visible = false;
@@ -806,11 +858,11 @@ export default {
         const mm = M(0xffffff, 0.85, { map: mapTex, emissive: 0xffc060, emissiveIntensity: 0 }); ACT.folk.mats.push(mm);
         const g = joint(SX.mapG, 0, 0, 0); mesh(geo, [mm, edgeM], g, 0, 0, 0); SX.mapP.push({ g, dir: dirs[k], m: mm, tint: new THREE.Color(tints[k]) });
       }
-      SX.all = [...SX.gents, SX.kid, SX.teacher, SX.chopinUp, SX.student, ...SX.today];
+      SX.all = [...SX.gents, SX.writer, SX.kid, SX.teacher, SX.chopinUp, SX.student, ...SX.today];
     };
     const parchTex = () => canvasTex(1024, 1024, (x, w, h) => {          // 第 3 段的老地图：1830 年代从巴黎到华沙这一片（海岸线、河流、阿尔卑斯山；北在后）
       const P = ([px, pz]) => [(px + 0.5) * w, (pz + 0.5) * h], line = (pts, close) => { x.beginPath(); pts.forEach((p, i) => { const [a, b] = P(p); if (i) x.lineTo(a, b); else x.moveTo(a, b); }); if (close) x.closePath(); };
-      const rim = []; for (let i = 0; i <= 120; i++) { const a = (i / 120) * Math.PI * 2, r = 0.468 + Math.sin(a * 7 + 1.3) * 0.004 + Math.sin(a * 23 + 0.4) * 0.002; rim.push([Math.cos(a) * r, Math.sin(a) * r]); }
+      const rim = [], ed = (k) => Math.sin(k * 7.3) * 0.003 + Math.sin(k * 19.1) * 0.0018; for (let i = 0; i <= 40; i++) rim.push([-0.49 + (0.98 * i) / 40, -0.37 + ed(i)]); for (let i = 1; i <= 30; i++) rim.push([0.49 + ed(i + 50), -0.37 + (0.74 * i) / 30]); for (let i = 1; i <= 40; i++) rim.push([0.49 - (0.98 * i) / 40, 0.37 + ed(i + 90)]); for (let i = 1; i < 30; i++) rim.push([-0.49 + ed(i + 140), 0.37 - (0.74 * i) / 30]);          // 一张长方形的老地图，四边是毛边
       line(rim, true); x.save(); x.clip();
       const gr = x.createRadialGradient(w / 2, h / 2, w * 0.08, w / 2, h / 2, w * 0.48); gr.addColorStop(0, '#f1e1bb'); gr.addColorStop(0.8, '#e6cf9c'); gr.addColorStop(1, '#c9a66a'); x.fillStyle = gr; x.fillRect(0, 0, w, h);
       for (let i = 0; i < 9000; i++) { x.fillStyle = `rgba(${110 + ((i * 37) % 50)},${80 + ((i * 53) % 40)},40,${0.025 + ((i * 17) % 10) * 0.005})`; x.fillRect((i * 97.31) % w, (i * 61.73) % h, 1 + (i % 3), 1 + ((i >> 2) % 2)); }
@@ -826,21 +878,23 @@ export default {
     });
     const ensurePaper = () => {          // 纸做的东西第一次要用时才做（打开活页时不多花力气）
       if (SX.townV) return;
-      SX.townV = paperPiece(ptVillage(), 0.08, 0.26, -0.18, -0.15); SX.school = paperPiece(ptSchool(), 0.12, 0.42, -0.06, -1.25); SX.vienna = paperPiece(ptVienna(), 0.075, 0.18, 0.12, 0.05); SX.paris = paperPiece(ptParis(3, 2), 0.15, -0.38, 0.06, 0.15);
-      pickBox('folk', SX.townV.g, 0.19, 0.08, 0.08, 0, 0.04, 0); pickBox('bal', SX.paris.g, 0.15, 0.11, 0.06, 0, 0.055, 0);
-      SX.parch = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshStandardMaterial({ map: parchTex(), transparent: true, roughness: 0.92, depthWrite: false })); SX.parch.material.userData.base = new THREE.Color(1, 1, 1); ENV.push(SX.parch.material);
-      SX.parch.rotation.x = -Math.PI / 2; SX.parch.position.y = 0.0028; SX.parch.renderOrder = 1; SX.parch.receiveShadow = true; SX.parch.raycast = () => {}; SX.parch.userData.noFrame = true; SX.parch.userData.noOutline = true; SX.parch.visible = false; SX.parchK = 0; SX.parchTo = 0; TH.add(SX.parch);
+      SX.townV = townPiece(townVillage(), 0.3, 0.27, -0.19, -0.12); SX.school = townPiece(townSchool(), 0.36, 0.41, -0.07, -1.1); SX.vienna = townPiece(townVienna(), 0.4, 0.17, 0.11, 0.05); SX.paris = townPiece(townParis(), 0.6, -0.34, 0.04, 0.12);
+      pickBox('folk', SX.townV.g, 0.28, 0.1, 0.1, 0, 0.05, 0); pickBox('bal', SX.paris.g, 0.26, 0.2, 0.08, 0, 0.1, 0);
+      SX.parch = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshStandardMaterial({ map: parchTex(), alphaTest: 0.5, roughness: 0.92 })); SX.parch.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: SX.parch.material.map, alphaTest: 0.5 }); SX.parch.material.userData.base = new THREE.Color(1, 1, 1); ENV.push(SX.parch.material);
+      SX.parch.rotation.x = -Math.PI / 2; SX.parch.position.y = 0.0028; SX.parch.renderOrder = 1; SX.parch.receiveShadow = true; SX.parch.castShadow = true; SX.parch.raycast = () => {}; SX.parch.userData.noFrame = true; SX.parch.userData.noOutline = true; SX.parch.visible = false; SX.parchK = 0; SX.parchTo = 0; TH.add(SX.parch);
       SX.church = paperPiece(ptMadeleine(), 0.3, 0.12, -0.3, 0);
       const crowd = [['walkers', 0.13], ['gent1', 0.15], ['lady', 0.15], ['gent3', 0.15], ['gent2', 0.15], ['walkers', 0.13], ['gent4', 0.15], ['lady', 0.15], ['gent1', 0.15], ['gent2', 0.15], ['walkers', 0.13], ['gent3', 0.15], ['lady', 0.15], ['gent4', 0.15], ['gent2', 0.15], ['gent1', 0.15]];
       SX.mourners = crowd.map(([n, h], i) => { const row = i >> 2, left = i % 2 === 0, j = (i >> 1) % 2, z = 0.0 + row * 0.06, x1 = left ? -0.03 + j * 0.075 + row * 0.012 : 0.27 - j * 0.075 - row * 0.012, x0 = left ? -0.44 + row * 0.02 : 0.44 - row * 0.02; const P = silOf(n, h, x0, z, !left); P.x0 = x0; P.x1 = x1; P.d = row * 0.16 + j * 0.08 + (left ? 0 : 0.05); return P; });          // 从两边走来：左边的往右走，右边的翻过来往左走；一排排叠在一起
       SX.crowdG = joint(TH, 0.12, 0, 0.09); pickBox('bal', SX.crowdG, 0.42, 0.18, 0.3, 0, 0.08, 0); SX.crowdG.visible = false;
       SX.tab = { students: silOf('students', 0.15, 0.1, -0.2), concert: silOf('concert', 0.17, 0.3, -0.04), tv: silOf('tv', 0.16, 0.24, 0.19), listeners: silOf('listeners', 0.17, -0.08, 0.21) };          // 今天：四个被动各一张剪影
+      if (STY.ws) STY.ws.apply(TH);          // 新做的模型也跟着风格开关（手绘时一样上墨线、平涂）
     };
     const sxReset = () => {          // 从头读（第一次打开、重读这一段）：这几段的东西都收起来
       for (const P of SX.all) { P.root.visible = false; P.root.scale.setScalar(1); P.sxPop = null; P.sxWalk = null; P.sxYaw = null; }
       SX.pops.clear(); SX.walks.length = 0;
       SX.gents.forEach((P, i) => { P.root.position.copy(SX.gentFrom[i]); });
       Object.assign(SX, { fly: null, litN: 0, litTo: 0, spiK: 0, spiTo: 0, hatK: 0, hatTo: 0, clapK: 0, clapTo: 0, soulT: -1, sway: 0, swayTo: 0, apart: 0, apartTo: 0, mapK: 0, mapTo: 0, mapGlow: 0, mapGlowTo: 0, parisGlow: 0, parisGlowTo: 0, grow: 1, growTo: 1, roadK: 0, roadTo: 0, kidWalk: null, lid: 0, lidTo: 0, march: 0, marchTo: 0, glowIn: 0, glowInTo: 0, fgTo: null });
+      SX.scoreSheet.visible = false; SX.sheetK = SX.sheetTo = 0; SX.notesK = SX.notesTo = 0; SX.writeK = SX.writeA = 0; SX.quill.visible = false; for (const n of SX.notes) n.g.visible = false;
       SX.score.visible = false; SX.flySheet.visible = false; SX.candleG.visible = false; SX.spiG.visible = false; SX.flames.forEach((f) => { f.material.opacity = 0; }); SX.footLight.intensity = 0; SX.inLight.intensity = 0;
       SX.road.visible = false; SX.mapG.visible = false; SX.soul.material.opacity = 0; SX.gentG.visible = false; SX.todayG.visible = false; SX.lamp.intensity = 0;
       if (SX.townV) { SX.parch.visible = false; SX.parchK = SX.parchTo = 0; SX.crowdG.visible = false; for (const P of [...SX.mourners, ...Object.values(SX.tab)]) { P.to = 0; P.set(0); } }
@@ -855,6 +909,7 @@ export default {
       if (key === 'p5') { for (const F of [...OBJ.all, OBJ.altA, OBJ.altB]) { F.root.visible = false; F.root.scale.setScalar(0.001); if (F.pop) F.pop.t = -1; F.walk = null; F.sxPop = null; } OBJ.fiddler.root.position.set(-0.5, 0, 0.05); OBJ.couple.position.set(0.46, 0, 0.1); OBJ.cpIn = -1; OBJ.nobles.forEach((P) => { P.stepT = -1; P.root.position.set(P.root.position.x, P.baseY, 0.06); }); OBJ.FG.position.set(FGHOME.x, OBJ.FG.position.y, FGHOME.z); }
       for (const F of [...OBJ.all, OBJ.altA, OBJ.altB, ...SX.all]) if (!fk.has(F)) popOut(F);
       if (!keep.has('gents')) SX.gentG.visible = false; SX.todayG.visible = false;
+      SX.sheetTo = 0; SX.notesTo = 0; SX.writeK = 0;
       Object.assign(SX, { litTo: 0, spiTo: 0, hatTo: 0, clapTo: 0, swayTo: 0, mapTo: 0, mapGlowTo: 0, parisGlowTo: 0, roadTo: 0, lidTo: 0, marchTo: 0, glowInTo: 0, kidWalk: null }); SX.soulT = -1; SX.fly = null; SX.flySheet.visible = false; SX.score.visible = false;
       if (SX.townV) { SX.parchTo = 0; SX.crowdG.visible = false; for (const P of [...SX.mourners, ...Object.values(SX.tab)]) P.to = 0; }
       SX.fgTo = key === 'p6' ? MAPC : key === 'p5' ? null : FGHOME;
@@ -877,18 +932,19 @@ export default {
     const tabTop = (k) => SX.tab[k].root.position.clone().add(new V3(0, 0.22, 0));
     const PX = {
       p1: {
-        anchors: { bal: (t) => SX.gentHome[0].clone().add(new V3(/Hats/.test(t || '') ? -0.09 : 0.04, 0.44, 0)), chopin: (t) => (/work/.test(t || '') && SX.score.visible ? toTH(SX.score, 0, 0.12, 0) : pianoTop()) },
+        anchors: { bal: (t) => SX.gentHome[0].clone().add(new V3(/Hats/.test(t || '') ? -0.1 : 0.02, 0.46, 0)), chopin: (t) => (/work/.test(t || '') ? new V3(-0.02, 0.2, -0.02) : thPos(SX.writer.root, 0.42)) },
         beats: [
-          { at: 0, run: () => { salonOn('candle', 0.45); pianoOn(0.2); focus('chopin', { ang: 0.15, I: 1.3 }); MEL.sTo = 1; MEL.delay = 0.6; } },          // 烛光里的沙龙：年轻的肖邦在弹琴
-          { at: 3, run: () => { SX.gentG.visible = true; SX.gents.forEach((P, i) => { P.root.position.copy(SX.gentFrom[i]); popIn(P, i * 0.2); walkTo(P, SX.gentHome[i], 1.5, 0.2 + i * 0.25, [-0.3, -0.17]); }); } },          // the great composer：舒曼和两位绅士走进来
-          { at: 4, run: () => { look('bal', () => thPos(SX.gents[0].root, 0.18), { ang: 0.17, I: 1.2 }); auto2('bal', 'Robert Schumann'); } },
-          { at: 8, run: () => { SX.fly = { t: 0, from: toTH(OBJ.pg, 0, 0.12, -0.03), to: toTH(SX.gents[0].spine, 0, 0.07, 0.04) }; SX.flySheet.visible = true; } },          // first heard a work：一页谱从琴上飞到舒曼手里
-          { at: 14, run: () => { focus('chopin', { ang: 0.15, I: 1.2 }); auto2('chopin', 'young Chopin'); } },
-          { at: 16, run: () => { SX.gents.forEach((P) => turnTo(P, -0.3, -0.17)); look('bal', () => thPos(SX.gentG, 0.18), { ang: 0.24, I: 1.1 }); ACT.chopin.dimTo = 0.3; } },          // he said
+          { at: 0, run: () => { G.growTo = 0; G.floorTo = 0; blob.userData.to = 0; mood('candle'); SX.scoreSheet.visible = true; SX.sheetTo = 1; SX.writer.root.position.set(-0.2, 0.004, -0.16); popIn(SX.writer, 0.7); SX.writeK = 1; SX.quill.visible = true; look('chopin', () => thPos(SX.writer.root, 0.14), { ang: 0.17, I: 1.1 }); } },          // 书上摊开一页手写的乐谱，年轻的肖邦站在谱上写
+          { at: 3, run: () => { SX.gentG.visible = true; SX.gents.forEach((P, i) => { P.root.position.copy(SX.gentFrom[i]); popIn(P, i * 0.2); walkTo(P, SX.gentHome[i], 1.5, 0.2 + i * 0.25, [-0.2, -0.16]); }); } },          // the great composer：舒曼和两位绅士走上谱来
+          { at: 4, run: () => { look('bal', () => thPos(SX.gents[0].root, 0.18), { ang: 0.17, I: 1.1 }); auto2('bal', 'Robert Schumann'); } },
+          { at: 6, run: () => { SX.notesTo = 1; } },          // first heard：音符从谱上升起来，飘到舒曼那边
+          { at: 9, run: () => { auto2('chopin', 'a work'); } },
+          { at: 14, run: () => { focus('chopin', { ang: 0.17, I: 1.1 }); auto2('chopin', 'young Chopin'); } },          // which was written by young Chopin：光回到写谱的人身上
+          { at: 16, run: () => { SX.gents.forEach((P) => turnTo(P, -0.2, -0.16)); look('bal', () => thPos(SX.gentG, 0.18), { ang: 0.24, I: 1.0 }); ACT.chopin.dimTo = 0.3; } },          // he said
           { at: 18, run: () => { SX.hatTo = 1; auto2('bal', 'Hats off, gentlemen!'); } },          // Hats off, gentlemen! 三个人一起脱帽
-          { at: 21, run: () => { OBJ.chandTo = 1; mood('gold'); rimOn('chopin', 1, false); bump('chopin'); focus('chopin', { ang: 0.2, I: 1.3 }); ACT.bal.dimTo = 0; auto2('chopin', 'A genius!'); } },          // A genius! 灯全亮，镜头推到他身上
+          { at: 21, run: () => { SX.writeK = 0; SX.notesTo = 0; mood('gold'); rimOn('chopin', 1, false); bump('chopin'); look('chopin', () => thPos(SX.writer.root, 0.16), { ang: 0.22, I: 1.3 }); ACT.bal.dimTo = 0; auto2('chopin', 'A genius!'); } },          // A genius! 他直起身，光落到他身上
         ],
-        tableau: [() => { ACT.chopin.dimTo = 0; ACT.bal.dimTo = 0; RIM.chopin.to = 0.45; RIM.bal.to = 0.25; SP.follow = 'chopin'; }],
+        tableau: [() => { ACT.chopin.dimTo = 0; ACT.bal.dimTo = 0; RIM.chopin.to = 0.45; RIM.bal.to = 0.25; SP.follow = fol(() => thPos(SX.writer.root, 0.16)); }],
       },
       p2: {
         anchors: { chopin: (t) => (/30|concert/.test(t || '') ? toTH(SX.candleG, 0, 0.12, 0.47) : /200|works|composer/.test(t || '') && SX.spiG.visible ? toTH(SX.spiG, -0.17, 0.6, 0) : pianoTop()), bal: () => thPos(SX.gentG, 0.42) },
@@ -907,9 +963,9 @@ export default {
         tableau: [() => { RIM.chopin.to = 0.45; SP.follow = 'chopin'; }, () => { RIM.chopin.to = 0.35; }, () => { RIM.chopin.to = 0.45; }],
       },
       p3: {
-        anchors: { folk: () => toTH(SX.townV.g, 0, 0.12, 0), bal: (t) => (/teacher/.test(t || '') ? thPos(SX.teacher.root, 0.28) : /Vienna/.test(t || '') ? toTH(SX.vienna.g, 0, 0.2, 0) : toTH(SX.paris.g, 0, 0.17, 0)), chopin: () => thPos(SX.kid.root, 0.3 * SX.grow + 0.05) },
+        anchors: { folk: () => toTH(SX.townV.g, 0, 0.16, 0), bal: (t) => (/teacher/.test(t || '') ? thPos(SX.teacher.root, 0.34) : /Vienna/.test(t || '') ? toTH(SX.vienna.g, 0, 0.32, 0) : toTH(SX.paris.g, 0, 0.3, 0)), chopin: () => thPos(SX.kid.root, 0.3 * SX.grow + 0.05) },
         beats: [
-          { at: 0, run: () => { ensurePaper(); G.growTo = R; blob.userData.to = 0.6; mood('day'); SX.parch.visible = true; SX.parchTo = 1; rise(SX.townV, 0.5); SX.road.visible = true; SX.roadK = 0; SX.roadTo = 0.015; SX.kidU = 0; SX.kid.root.position.copy(pathAt(0)); SX.grow = SX.growTo = 0.55; faceTo(SX.kid, 0.29, 0.6); popIn(SX.kid, 0.8); look('chopin', () => thPos(SX.kid.root, 0.06), { ang: 0.14, I: 0.3 }); } },          // born in a village in Poland：地上铺开一张老地图，路的起点是一个小村
+          { at: 0, run: () => { ensurePaper(); G.growTo = 0; G.floorTo = 0; blob.userData.to = 0; mood('day'); SX.parch.visible = true; SX.parchTo = 1; rise(SX.townV, 0.5); SX.road.visible = true; SX.roadK = 0; SX.roadTo = 0.015; SX.kidU = 0; SX.kid.root.position.copy(pathAt(0)); SX.grow = SX.growTo = 0.55; faceTo(SX.kid, 0.29, 0.6); popIn(SX.kid, 0.8); look('chopin', () => thPos(SX.kid.root, 0.06), { ang: 0.14, I: 0.3 }); } },          // born in a village in Poland：地上铺开一张老地图，路的起点是一个小村
           { at: 4, run: () => { auto2('folk', 'a village in Poland'); } },
           { at: 8, run: () => { rise(SX.school, 0); SX.roadTo = SX.stopU.school + 0.01; SX.growTo = 0.75; kidGo('school', 1.6, 0.4); } },          // music school：走几步就是华沙的音乐学校，他长大一点
           { at: 17, run: () => { SX.teacher.root.position.set(0.39, 0, 0.05); faceTo(SX.teacher, 0.33, 0.0); popIn(SX.teacher); } },
@@ -999,6 +1055,12 @@ export default {
       SX.grow = damp(SX.grow, SX.growTo, 2.2, dt); if (SX.kid.root.visible && !SX.kid.sxPop) SX.kid.root.scale.setScalar(SX.grow);
       if (SX.kidWalk) { const w = SX.kidWalk; w.t += dt / w.dur; if (w.t >= 0) { const k = clamp01(w.t), u = w.u0 + (w.u1 - w.u0) * ease(k), sg = Math.sign(w.u1 - w.u0) || 1; SX.kidU = u; SX.kid.root.position.copy(pathAt(u)); const tg = SX.pathC.getTangentAt(Math.min(0.999, Math.max(0.001, u))); if (k < 1) { SX.kid.root.rotation.y = Math.atan2(tg.x * sg, tg.z * sg); SX.kid.sxYaw = null; } walkLegs(SX.kid, t * 9, k < 1 ? 1 : 0); if (k >= 1) { SX.kidWalk = null; walkLegs(SX.kid, 0, 0); turnTo(SX.kid, SX.kid.root.position.x, 0.8); } } }
       SX.roadK = damp(SX.roadK, SX.roadTo, 1.3, dt); if (SX.road.visible) { SX.road.geometry.setDrawRange(0, Math.floor(SX.roadN * SX.roadK) * 6); if (SX.roadTo === 0 && SX.roadK < 0.01) SX.road.visible = false; }
+      // 第 1 段：谱从后往前铺开；他弯腰用羽毛笔写；音符一个个从谱上升起来飘向舒曼
+      SX.sheetK = damp(SX.sheetK, SX.sheetTo, 2.0, dt); if (SX.scoreSheet.visible) { SX.scoreSheet.scale.z = Math.max(0.001, ease(clamp01(SX.sheetK)) * 0.74); if (SX.sheetTo === 0 && SX.sheetK < 0.01) SX.scoreSheet.visible = false; }
+      SX.writeA = damp(SX.writeA ?? 0, SX.writeK ?? 0, 2.5, dt);
+      if (SX.writer.root.visible) { const W = SX.writer, a = SX.writeA; W.spine.rotation.x = 0.42 * a; W.neck.rotation.x = 0.35 * a; const tip = new V3(-0.17 + Math.sin(t * 6.5) * 0.012, 0.006, -0.065 + Math.cos(t * 4.3) * 0.004); SX.quill.position.copy(tip); SX.quill.rotation.set(-0.5, 0, 0.35); SX.quill.visible = a > 0.3; W.root.updateMatrixWorld(true); if (a > 0.02) { reach(W, 1, toLocal(W.spine, TH.localToWorld(tip.clone().add(new V3(0.008, 0.03, 0.012)))), new V3(1, -1, 0.2)); W.sh[1].quaternion.slerp(IDQ7, 1 - a); W.el[1].rotation.x *= a; } else { W.sh[1].rotation.set(0, 0, 0); W.el[1].rotation.set(0, 0, 0); } }
+      SX.notesK = damp(SX.notesK, SX.notesTo, 1.5, dt);
+      for (const n of SX.notes) { if (SX.notesK < 0.01) { n.g.visible = false; continue; } const k = (t * 0.32 + n.i / SX.notes.length) % 1, a0 = new V3(-0.16 + ((n.i * 0.37) % 1) * 0.22, 0.01, -0.04 + ((n.i * 0.61) % 1) * 0.1), b0 = SX.gents[0].root.visible ? thPos(SX.gents[0].root, 0.3) : new V3(0.15, 0.3, 0.12), m0 = a0.clone().lerp(b0, 0.5).add(new V3(0, 0.16, 0)), e = k, p = a0.clone().multiplyScalar((1 - e) * (1 - e)).add(m0.clone().multiplyScalar(2 * e * (1 - e))).add(b0.clone().multiplyScalar(e * e)); n.g.position.copy(p); n.g.rotation.set(0, Math.sin(t + n.i) * 0.4, Math.sin(t * 2 + n.i) * 0.25); n.g.scale.setScalar(Math.max(0.001, Math.sin(Math.PI * k) * 1.25 * SX.notesK)); n.g.visible = true; }
       // 第 1、2 段：脱帽、鼓掌
       SX.hatK = damp(SX.hatK, SX.hatTo, 3, dt); SX.clapK = damp(SX.clapK, SX.clapTo, 3, dt);
       for (const P of SX.gents) {
@@ -1029,7 +1091,7 @@ export default {
       if (SX.mapG.visible) { const e = Math.max(0.001, ease(clamp01(SX.mapK))); SX.mapG.scale.set(e, 1, e); SX.mapP.forEach((P) => { P.g.position.set(P.dir.x * SX.apart, SX.apart * 0.0006, P.dir.z * SX.apart); P.g.rotation.y = P.dir.x * SX.apart * 0.6; P.m.userData.base.setRGB(1, 1, 1).lerp(P.tint, clamp01(SX.apart * 1.4)); P.m.emissiveIntensity = SX.mapGlow * 0.28; }); if (SX.mapTo === 0 && SX.mapK < 0.01) SX.mapG.visible = false; }
       if (SX.fgTo) { const g = OBJ.FG.position; g.x = damp(g.x, SX.fgTo.x, 1.6, dt); g.z = damp(g.z, SX.fgTo.z, 1.6, dt); }
       if (SX.mapG.visible) OBJ.FG.position.y += 0.0036 * SX.mapK * (1 - SX.apart);          // 站在纸上：纸有多厚就高多少
-      SX.parisGlow = damp(SX.parisGlow, SX.parisGlowTo, 1.4, dt); SX.lamp.intensity = SX.parisGlow * 0.12; if (SX.paris && SX.paris.g.visible) SX.lamp.position.copy(toTH(SX.paris.g, 0, 0.07, 0.07));
+      SX.parisGlow = damp(SX.parisGlow, SX.parisGlowTo, 1.4, dt); SX.lamp.intensity = 0; if (SX.paris && SX.paris.g.visible) SX.lamp.position.copy(toTH(SX.paris.g, 0, 0.12, 0.1));
       // 第 7 段：琴盖；剪影走来、倒下；今天的剪影立起来
       SX.lid = damp(SX.lid, SX.lidTo, 1.1, dt); if (OBJ.pLid) { OBJ.pLid.rotation.z = 0.62 * (1 - SX.lid); OBJ.pProp.visible = SX.lid < 0.12; }
       if (SX.townV) {
