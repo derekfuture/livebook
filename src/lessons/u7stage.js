@@ -1911,38 +1911,43 @@ function rain(ctx, dest, { level = 0.4 } = {}) {
 .u7pc .pc-fold{flex:0 0 auto;width:26px;height:26px;border:0;background:transparent;color:rgba(243,239,230,.6);cursor:pointer;padding:3px}
 .u7pc.min .pc-fold{transform:rotate(180deg)}
 .u7pc .pc-fold svg{width:100%;height:100%}
-.u7tb{position:fixed;left:18px;top:68px;z-index:44;width:268px;border-radius:16px;background:rgba(251,250,247,.9);backdrop-filter:blur(14px) saturate(1.1);-webkit-backdrop-filter:blur(14px) saturate(1.1);box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 10px 30px rgba(24,28,36,.12),0 1px 3px rgba(24,28,36,.08);font:13px/1.35 system-ui,-apple-system,"PingFang SC",sans-serif;color:#2c2f36;overflow:hidden;transition:width .25s}
-.u7tb button{font:inherit;border:0;background:none;cursor:pointer;color:inherit}
+.u7tb{position:fixed;left:18px;top:68px;z-index:44;width:276px;border-radius:18px;background:linear-gradient(180deg,rgba(253,251,246,.94),rgba(248,245,238,.92));backdrop-filter:blur(14px) saturate(1.1);-webkit-backdrop-filter:blur(14px) saturate(1.1);box-shadow:0 1px 0 rgba(255,255,255,.8) inset,0 0 0 1px rgba(120,100,60,.08),0 14px 34px rgba(40,30,15,.14),0 2px 4px rgba(40,30,15,.06);font:13px/1.35 system-ui,-apple-system,"PingFang SC",sans-serif;color:#2c2a26;overflow:hidden}
+.u7tb button{font:inherit;border:0;background:none;cursor:pointer;color:inherit;padding:0}
 .u7tb .tb-hd{display:flex;align-items:center;justify-content:space-between;padding:8px 8px 0 10px}
-.u7tb .tb-back{display:inline-flex;align-items:center;gap:4px;padding:5px 8px 5px 4px;border-radius:8px;color:#5b616c;font-size:12.5px}
+.u7tb .tb-back{display:inline-flex;align-items:center;gap:4px;padding:5px 8px 5px 4px;border-radius:8px;color:#7a6f5c;font-size:12.5px}
 .u7tb .tb-back svg,.u7tb .tb-fold svg{width:14px;height:14px}
-.u7tb .tb-back:hover,.u7tb .tb-fold:hover{background:rgba(30,34,44,.06);color:#1e2128}
-.u7tb .tb-fold{width:28px;height:28px;border-radius:8px;color:#8a909a;display:grid;place-items:center;transition:transform .25s}
-.u7tb.min{width:150px}.u7tb.min .tb-body{display:none}.u7tb.min .tb-fold{transform:rotate(180deg)}
-.u7tb .tb-body{padding:4px 16px 14px}
-.u7tb .tb-ttl{padding:4px 0 10px;border-bottom:1px solid rgba(30,34,44,.07);margin-bottom:6px}
-.u7tb .tb-ttl b{display:block;font:600 16px/1.25 "Iowan Old Style","Palatino Linotype",Georgia,serif;color:#1b1e24}
-.u7tb .tb-ttl span{font-size:11.5px;color:#959aa3;letter-spacing:.02em}
-.u7tb .tb-sec{padding:8px 0}
-.u7tb .tb-l{font-size:11px;letter-spacing:.08em;color:#9aa0a9;margin-bottom:6px}
+.u7tb .tb-back:hover,.u7tb .tb-fold:hover{background:rgba(120,100,60,.08);color:#2c2a26}
+.u7tb .tb-fold{width:28px;height:28px;border-radius:8px;color:#9a8f7a;display:grid;place-items:center;transition:transform .25s}
+.u7tb.min .tb-body{display:none}.u7tb.min .tb-fold{transform:rotate(180deg)}
+.u7tb .tb-top{padding:2px 16px 12px;border-bottom:1px solid rgba(120,100,60,.1)}
+.u7tb .tb-ttl{position:relative;padding:6px 0 12px}
+.u7tb .tb-staff{position:absolute;left:0;right:0;top:4px;width:100%;height:22px;stroke:rgba(150,120,60,.13);stroke-width:1}
+.u7tb .tb-ttl b{position:relative;display:block;font:italic 600 24px/1 "Iowan Old Style","Palatino Linotype",Georgia,serif;color:#1d1b17;letter-spacing:.01em}
+.u7tb .tb-ttl span{position:relative;display:block;margin-top:6px;font:11.5px/1.2 Georgia,serif;color:#9a8f7a;letter-spacing:.03em}
 .u7tb .tb-paras{display:flex;justify-content:space-between}
-.u7tb .tb-paras button{width:28px;height:28px;border-radius:50%;font:600 12.5px/1 Georgia,serif;color:#8a909a;background:rgba(30,34,44,.04);box-shadow:inset 0 0 0 1px rgba(30,34,44,.08);transition:background .2s,color .2s}
-.u7tb .tb-paras button:hover{background:rgba(30,34,44,.09);color:#2c2f36}
-.u7tb .tb-paras button.read{color:#5b4a26;box-shadow:inset 0 0 0 1.5px #d2ac5a}
-.u7tb .tb-paras button.on{background:#25272d;color:#fff;box-shadow:none}
-.u7tb .tb-pnote{margin-top:7px;font:12.5px/1.35 Georgia,"Songti SC",serif;color:#5b616c;min-height:17px}
-.u7tb .tb-seg{display:flex;padding:3px;border-radius:10px;background:rgba(30,34,44,.05)}
-.u7tb .tb-seg button{flex:1 1 0;padding:6px 0;border-radius:8px;font-size:12.5px;color:#6b717b;transition:background .2s,color .2s,box-shadow .2s}
-.u7tb .tb-seg button.on{background:#fff;color:#1e2128;font-weight:600;box-shadow:0 1px 3px rgba(24,28,36,.14)}
-.u7tb .tb-sws{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px}
-.u7tb .tb-sw{display:flex;align-items:center;gap:7px;padding:4px 2px;border-radius:7px;color:#9aa0a9;text-align:left}
-.u7tb .tb-sw i{flex:0 0 auto;width:24px;height:14px;border-radius:7px;background:rgba(30,34,44,.14);position:relative;transition:background .2s}
-.u7tb .tb-sw i::after{content:"";position:absolute;left:2px;top:2px;width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2);transition:left .2s}
-.u7tb .tb-sw.on{color:#2c2f36}.u7tb .tb-sw.on i{background:#2a2c33}.u7tb .tb-sw.on i::after{left:12px}
+.u7tb .tb-paras button{position:relative;width:32px;height:32px;display:grid;place-items:center;border-radius:50%;transition:transform .15s}
+.u7tb .tb-paras button:hover{transform:translateY(-1px)}
+.u7tb .tb-paras svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.u7tb .tb-paras .tr{fill:rgba(255,255,255,.7);stroke:rgba(120,100,60,.16);stroke-width:2}
+.u7tb .tb-paras .pr{fill:none;stroke:#c8962e;stroke-width:2.6;stroke-linecap:round;transition:stroke-dashoffset .4s}
+.u7tb .tb-paras span{position:relative;font:600 13px/1 Georgia,serif;color:#8f846f}
+.u7tb .tb-paras button.read span{color:#5b4a26}
+.u7tb .tb-paras button.on .tr{fill:#24221e;stroke:#24221e}
+.u7tb .tb-paras button.on span{color:#fff}
+.u7tb .tb-pnote{margin-top:9px;font:12.5px/1.35 Georgia,"Songti SC",serif;color:#6b6252;min-height:17px}
+.u7tb .tb-body{padding:6px 16px 14px}
+.u7tb .tb-sec{padding:8px 0 4px}
+.u7tb .tb-l{font-size:11px;letter-spacing:.1em;color:#a89d88;margin-bottom:7px}
+.u7tb .tb-tiles{display:grid;gap:6px}.u7tb .tb-tiles.three{grid-template-columns:repeat(3,1fr)}
+.u7tb .tb-tile{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 2px 7px;border-radius:11px;background:rgba(120,100,60,.05);color:#a39985;transition:background .2s,color .2s,box-shadow .2s}
+.u7tb .tb-tile svg{width:22px;height:22px}
+.u7tb .tb-tile span{font-size:11.5px;line-height:1.1}
+.u7tb .tb-tile:hover{background:rgba(120,100,60,.1);color:#5a5244}
+.u7tb .tb-tile.on{background:#fff;color:#24221e;box-shadow:0 1px 3px rgba(40,30,15,.12),inset 0 -2px 0 #c8962e}
+.u7tb .tb-tile .x{display:none}.u7tb .tb-tile:not(.on) .x{display:inline}.u7tb .tb-tile:not(.on) .w{display:none}
+.u7tb .tb-tiles.sty .sw{width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
 .u7tb .tb-xr{display:none}.u7tb .tb-xr.on{display:block}
-.u7tb .tb-xr .xr{margin-top:0}
-.u7tb .tb-xr .xr .lbl{display:none}
-.u7tb .tb-exb{display:none;width:100%;margin-top:8px;padding:9px 12px;border-radius:10px;background:linear-gradient(180deg,#fbf3e2,#f4e6c6);box-shadow:inset 0 0 0 1px rgba(190,150,70,.35);justify-content:space-between;align-items:center;color:#6b4f17}
+.u7tb .tb-exb{display:none;width:100%;margin-top:10px;padding:10px 12px;border-radius:11px;background:linear-gradient(180deg,#fbf3e2,#f4e6c6);box-shadow:inset 0 0 0 1px rgba(190,150,70,.35);justify-content:space-between;align-items:center;color:#6b4f17}
 .u7tb .tb-exb.show{display:flex}.u7tb .tb-exb.lit{box-shadow:inset 0 0 0 1.5px #c99a3a}
 .u7tb .tb-exb b{font-weight:600}.u7tb .tb-exb span{font-size:12px;color:#9a7a3c}
 .u7tb .xr{display:none;align-items:center;gap:8px;margin-top:12px}
@@ -1956,7 +1961,7 @@ function rain(ctx, dest, { level = 0.4 } = {}) {
 .u7tb .xr .fill{position:absolute;left:0;top:50%;height:2px;margin-top:-1px;border-radius:2px;background:#c8902a;width:var(--d,0%)}
 .u7tb .xr .kn{position:absolute;top:50%;left:var(--d,0%);width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#fffaf0;border:1.5px solid #c8902a;box-shadow:0 2px 6px rgba(90,70,40,.25);transition:transform .15s}
 .u7tb .xr .tr:hover .kn,.u7tb .xr .tr.dn .kn{transform:scale(1.15)}
-.u7ex{position:fixed;left:298px;top:68px;z-index:45;width:340px;max-height:calc(100vh - 140px);overflow:auto;display:none;padding:12px 14px 14px;border-radius:14px;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 8px 26px rgba(20,24,32,.14);font:13px/1.45 system-ui,-apple-system,"PingFang SC",sans-serif;color:#2a2d34}
+.u7ex{position:fixed;left:306px;top:68px;z-index:45;width:340px;max-height:calc(100vh - 140px);overflow:auto;display:none;padding:12px 14px 14px;border-radius:14px;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 8px 26px rgba(20,24,32,.14);font:13px/1.45 system-ui,-apple-system,"PingFang SC",sans-serif;color:#2a2d34}
 .u7ex.on{display:block}
 .u7ex .ex-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
 .u7ex .ex-hd b{font-weight:600;color:#1e2128}
@@ -2160,28 +2165,41 @@ function rain(ctx, dest, { level = 0.4 } = {}) {
     const TF = [['Robert Schumann really liked Chopin’s work.', true, 'p1'], ['Chopin gave many concerts in his lifetime.', false, 'p2'], ['Chopin was sent to Vienna when he was a child.', false, 'p3'], ['Chopin’s use of Polish folk music made people value it more.', true, 'p5'], ['Only a few close friends attended Chopin’s funeral.', false, 'p7']];
     const markRead = (k) => { if (TB.read.has(k)) return; TB.read.add(k); localStorage.setItem('livebook.u7stage.read', JSON.stringify([...TB.read])); tbSync(); };
     const goPara = (k) => { if (!ready) return; const was = S.mode === 'play'; setPara(k); if (was) play(); };
+    const ICO = {          // 小图标（线描，和课本的墨线一个味道）
+      cont: '<path d="M3 12h13M12 8l4 4-4 4" /><path d="M19 7v10" opacity=".35"/>',
+      para: '<path d="M5 6h10M5 10h10M5 14h6"/><rect x="16" y="13" width="2.2" height="6" rx=".6" fill="currentColor" stroke="none"/><rect x="19.6" y="13" width="2.2" height="6" rx=".6" fill="currentColor" stroke="none"/>',
+      sent: '<path d="M4 10h11"/><circle cx="17.5" cy="10" r="1.3" fill="currentColor" stroke="none"/><rect x="15" y="14" width="2.2" height="6" rx=".6" fill="currentColor" stroke="none"/><rect x="18.6" y="14" width="2.2" height="6" rx=".6" fill="currentColor" stroke="none"/>',
+      pcard: '<rect x="3" y="11" width="18" height="9" rx="2.5"/><path d="M6 14.5h9M6 17h6"/><path d="M8 4l4 3 4-3" opacity=".45"/>',
+      wcard: '<rect x="8" y="3" width="13" height="10" rx="2"/><path d="M11 6.5h5M11 9.5h7"/><path d="M3 18h7" stroke-width="2.4"/><path d="M5 18v-3" opacity=".5"/>',
+      light: '<path d="M12 3v3M5.6 5.6l2.1 2.1M18.4 5.6l-2.1 2.1"/><path d="M8 20l4-11 4 11"/><path d="M7 20h10"/>',
+      words: '<text x="2.5" y="16.5" font-family="Georgia,serif" font-style="italic" font-weight="700" font-size="13" fill="currentColor" stroke="none">Aa</text><path d="M16 7c2 1 3 3 3 5s-1 4-3 5" opacity=".5"/>',
+      terms: '<path d="M3 17h8" stroke-width="2.2"/><path d="M13 17h8" stroke-width="2.2" stroke-dasharray="2 2"/><text x="3.5" y="13" font-size="8.5" fill="currentColor" stroke="none" font-family="PingFang SC,sans-serif">主</text><text x="13.5" y="13" font-size="8.5" fill="currentColor" stroke="none" font-family="PingFang SC,sans-serif">谓</text>',
+      snd: '<path d="M4 10v4h3.5l4.5 3.5v-11L7.5 10z" fill="currentColor" stroke="none"/><path class="w" d="M15 9.5c1 .8 1 4.2 0 5M17.6 7.5c2 1.8 2 7.2 0 9"/><path class="x" d="M15.5 9.5l5 5M20.5 9.5l-5 5"/>',
+    };
+    const ico = (k) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${ICO[k]}</svg>`;
     const buildBar = (u) => {
       try { u.fold?.(true); if (u.el) u.el.style.display = 'none'; } catch {}          // 英语这页不要左侧面板
       const el = (TB.el = mk('div', 'u7tb')); el.addEventListener('pointerdown', (e) => e.stopPropagation()); el.addEventListener('wheel', (e) => e.stopPropagation(), { passive: true });
       const thd = mk('div', 'tb-hd'), back = mk('button', 'tb-back'); back.innerHTML = '<svg viewBox="0 0 16 16"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>回到书页'; back.onclick = () => globalThis.__lb?.live?.close?.();
-      const fold = mk('button', 'tb-fold'); fold.title = '收起'; fold.innerHTML = '<svg viewBox="0 0 16 16"><path d="M3 10l5-5 5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'; fold.onclick = () => { el.classList.toggle('min'); };
+      const fold = mk('button', 'tb-fold'); fold.title = '收起 / 展开'; fold.innerHTML = '<svg viewBox="0 0 16 16"><path d="M3 10l5-5 5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'; fold.onclick = () => { el.classList.toggle('min'); };
       thd.append(back, fold);
-      const ttl = mk('div', 'tb-ttl'); ttl.append(mk('b', '', 'Chopin: A Great Inspiration'), mk('span', '', 'Unit 7 · Section B 1b'));
-      const sec = (label, body, cls = '') => { const r = mk('div', 'tb-sec ' + cls); r.append(mk('div', 'tb-l', label), body); return r; };
-      // 段落：七个圆点，读过的有一圈金边；点哪段到哪段
-      const ps = mk('div', 'tb-paras'); for (let i = 1; i <= 7; i++) { const b = mk('button', '', String(i)); b.title = `第 ${i} 段：${IDEAS[i - 1][1]}`; b.onclick = () => goPara('p' + i); ps.append(b); TB.paras.push(b); }
+      const ttl = mk('div', 'tb-ttl'); ttl.innerHTML = '<svg class="tb-staff" viewBox="0 0 240 22" preserveAspectRatio="none"><path d="M0 3h240M0 7.5h240M0 12h240M0 16.5h240M0 21h240"/></svg>'; ttl.append(mk('b', '', 'Chopin'), mk('span', '', 'A Great Inspiration · Unit 7 Section B'));
+      // 段落：七个带进度圈的圆点（读过的一圈满，正在读的一点点画满）；收起时也留着
+      const ps = mk('div', 'tb-paras'); TB.rings = [];
+      for (let i = 1; i <= 7; i++) { const b = mk('button'); b.title = `第 ${i} 段：${IDEAS[i - 1][1]}`; b.innerHTML = `<svg viewBox="0 0 36 36"><circle class="tr" cx="18" cy="18" r="15.5"/><circle class="pr" cx="18" cy="18" r="15.5" stroke-dasharray="97.4" stroke-dashoffset="97.4"/></svg><span>${i}</span>`; b.onclick = () => goPara('p' + i); ps.append(b); TB.paras.push(b); TB.rings.push(b.querySelector('.pr')); }
       TB.pnote = mk('div', 'tb-pnote', '');
-      const pw = mk('div'); pw.append(ps, TB.pnote);
-      // 读法：分段选择
-      const fl = mk('div', 'tb-seg'); TB.flowB = [['cont', '连续读'], ['para', '逐段停'], ['sent', '逐句停']].map(([v, n]) => { const b = mk('button', '', n); b.onclick = () => { S.flow = v; panelSync(); }; b.dataset.v = v; fl.append(b); return b; });
-      // 显示：开关
-      const sw = mk('div', 'tb-sws'); TB.togB = [['pcard', '段落卡', '书下方的整段英文和朗读控制'], ['wcard', '词卡', '点词时右上角的解释卡'], ['light', '画面高亮', '说到谁，谁亮起来'], ['words', '飘出的英文', '画面里浮出的英文短语'], ['terms', '词性标注', '原文里标出主语、谓语'], ['snd', '声音', '掌声、钟声、雨声']].map(([k, n, tip]) => { const b = mk('button', 'tb-sw'); b.title = tip; b.append(mk('i'), mk('span', '', n)); b.onclick = () => { S.L[k] = !S.L[k]; layerSync(); panelSync(); if (k === 'pcard' && CAM.framed) camBack(); }; b.dataset.k = k; sw.append(b); return b; });
-      const st = mk('div', 'tb-seg'); TB.styB = [['nol', '非凡之爱'], ['ink', '手绘'], ['real', '写实']].map(([v, n]) => { const b = mk('button', '', n); b.onclick = () => { if (ready) setStyle(v); }; b.dataset.v = v; st.append(b); return b; });
-      const body = mk('div', 'tb-body'); body.append(ttl, sec('段落', pw), sec('读法', fl), sec('显示', sw), sec('画风', st));
+      const sec = (label, body, cls = '') => { const r = mk('div', 'tb-sec ' + cls); r.append(mk('div', 'tb-l', label), body); return r; };
+      const tiles = (items, onClick, cls) => { const g = mk('div', 'tb-tiles ' + cls); return [g, items.map(([v, n, tip, ic]) => { const b = mk('button', 'tb-tile'); b.title = tip; b.innerHTML = (ic || '') + `<span>${n}</span>`; b.dataset.v = v; b.onclick = () => onClick(v); g.append(b); return b; })]; };
+      const [fl, flB] = tiles([['cont', '连续读', '七段一直读下去', ico('cont')], ['para', '逐段停', '每段读完停一下', ico('para')], ['sent', '逐句停', '每句读完停一下，方便讲', ico('sent')]], (v) => { S.flow = v; panelSync(); }, 'three'); TB.flowB = flB;
+      const [sw, swB] = tiles([['pcard', '段落卡', '书下方的整段英文和朗读控制', ico('pcard')], ['wcard', '词卡', '点词时右上角的解释卡', ico('wcard')], ['light', '画面高亮', '说到谁，谁亮起来', ico('light')], ['words', '飘出的英文', '画面里浮出的英文短语', ico('words')], ['terms', '词性标注', '拆开句子时标出主语、谓语', ico('terms')], ['snd', '声音', '掌声、钟声、雨声', ico('snd')]], (k) => { S.L[k] = !S.L[k]; layerSync(); panelSync(); if (k === 'pcard' && CAM.framed) camBack(); }, 'three'); TB.togB = swB; swB.forEach((b) => { b.dataset.k = b.dataset.v; });
+      const sty = (c1, c2, c3) => `<i class="sw" style="background:conic-gradient(${c1} 0 50%,${c2} 0 80%,${c3} 0)"></i>`;
+      const [st, stB] = tiles([['nol', '非凡之爱', '冷灰的水彩背景，黑白红的人物', sty('#c9cfd6', '#222', '#c0392b')], ['ink', '手绘', '暖色纸面、墨线排线', sty('#efe3cc', '#5a4632', '#c9a24a')], ['real', '写实', '原来的立体质感', sty('#b98a5a', '#6f7a86', '#e9e2d4')]], (v) => { if (ready) setStyle(v); }, 'three sty'); TB.styB = stB;
+      const body = mk('div', 'tb-body'); body.append(sec('读法', fl), sec('显示', sw), sec('画风', st));
       if (PNL.xr) { TB.xrSec = sec('句子结构', PNL.xr, 'tb-xr'); body.append(TB.xrSec); }          // 点句末 ✦ 拆开句子时：拖动在原句和拆开之间调
       const exb = (TB.exBtn = mk('button', 'tb-exb')); exb.append(mk('b', '', '读完以后'), TB.exProg = mk('span', '', '1c · 1d')); exb.title = '两道课本上的小练习，做完盖章'; exb.onclick = () => { TB.ex.classList.toggle('on'); };
       body.append(exb);
-      el.append(thd, body);
+      const top = mk('div', 'tb-top'); top.append(ttl, ps, TB.pnote);
+      el.append(thd, top, body);
       TB.pop = mk('div');       // 练习卡
       const ex = (TB.ex = mk('div', 'u7ex')); ex.addEventListener('pointerdown', (e) => e.stopPropagation()); ex.addEventListener('wheel', (e) => e.stopPropagation(), { passive: true });
       const hd = mk('div', 'ex-hd'); hd.append(mk('b', '', '读完以后')); const x = mk('button', 'ex-x', '×'); x.onclick = () => ex.classList.remove('on'); hd.append(x); ex.append(hd);
@@ -2204,7 +2222,7 @@ function rain(ctx, dest, { level = 0.4 } = {}) {
     };
     const tbSync = () => {
       if (!TB.el) return;
-      TB.paras.forEach((b, i) => { const k = 'p' + (i + 1); b.classList.toggle('on', CUR === k); b.classList.toggle('read', TB.read.has(k)); }); TB.pnote.textContent = `第 ${CUR.slice(1)} 段 · ${IDEAS[+CUR.slice(1) - 1][1]}`; if (TB.xrSec) TB.xrSec.classList.toggle('on', !!(PNL.xr && PNL.xr.classList.contains('on'))); TB.exProg.textContent = (TB.done.c ? '1c ✓' : '1c') + ' · ' + (TB.done.d ? '1d ✓' : '1d');
+      TB.paras.forEach((b, i) => { const k = 'p' + (i + 1), on = CUR === k, fr = TB.read.has(k) ? 1 : on && TOTAL ? clamp01(OV.readT / TOTAL) : 0; b.classList.toggle('on', on); b.classList.toggle('read', TB.read.has(k)); TB.rings[i].style.strokeDashoffset = (97.4 * (1 - fr)).toFixed(1); }); TB.pnote.textContent = `第 ${CUR.slice(1)} 段 · ${IDEAS[+CUR.slice(1) - 1][1]}`; if (TB.xrSec) TB.xrSec.classList.toggle('on', !!(PNL.xr && PNL.xr.classList.contains('on'))); TB.exProg.textContent = (TB.done.c ? '1c ✓' : '1c') + ' · ' + (TB.done.d ? '1d ✓' : '1d');
       const all = TB.read.size >= 7 || stamps.has?.('u7stage'); TB.exBtn.classList.toggle('show', all); TB.exBtn.classList.toggle('lit', !!TB.ex?.classList.contains('on')); if (!all) TB.ex.classList.remove('on');
       TB.flowB.forEach((b) => b.classList.toggle('on', S.flow === b.dataset.v)); TB.togB.forEach((b) => b.classList.toggle('on', !!S.L[b.dataset.k])); TB.styB.forEach((b) => b.classList.toggle('on', STY.mode === b.dataset.v));
     };
@@ -2372,7 +2390,7 @@ function rain(ctx, dest, { level = 0.4 } = {}) {
         if (dead) return; SELF = this;
         if (!ready) { const b = bk(), A = globalThis.__lb?.live?.active; if (!b || !A?.to || A.inst?.group !== root) return; S1 = A.s; ORIGIN.copy(A.to); Wd.scale.setScalar(1 / S1); build(); ready = true; setPara(START, false); setStyle('nol'); setFrame('all', DIR.open); prewarm?.(); }          // 按活页最后摆好的位置和缩放算（打开时它正从书上的那一处飞过来、放大，不能用当时的世界坐标）
         S.ts = damp(S.ts, S.tsTo, S.tsTo < S.ts ? 2.4 : 4, dtReal); const dt = dtReal * S.ts; S.t += dt; const t = S.t;
-        const dtW = S.mode === 'freeze' ? dtReal : dt; faceTick(dtReal); relTick(dtReal); rainSync(); if (!FF && PC.el && (PC.n = (PC.n || 0) + 1) % 20 === 0) pcPlace();          // 停下来以后点出来的变化（变灰、圆台、波）照常走
+        const dtW = S.mode === 'freeze' ? dtReal : dt; faceTick(dtReal); relTick(dtReal); rainSync(); if (!FF && PC.el && (PC.n = (PC.n || 0) + 1) % 20 === 0) pcPlace(); if (!FF && S.mode === 'play' && PC.n % 6 === 0) tbSync();          // 停下来以后点出来的变化（变灰、圆台、波）照常走
         // 读到哪
         if (S.mode === 'play') {
           if (fake && !fake.paused) fake.t += dtReal * S.rate;
