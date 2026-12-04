@@ -1587,7 +1587,7 @@ function rain(ctx, dest, { level = 0.4 } = {}) {
     const sndCtx = () => { if (!SND.ctx) { try { SND.ctx = new (window.AudioContext || window.webkitAudioContext)(); SND.out = SND.ctx.createGain(); SND.out.gain.value = 1.0; SND.out.connect(SND.ctx.destination); } catch { return null; } } if (SND.ctx.state === 'suspended') SND.ctx.resume?.(); return SND.ctx; };
     const sfx = (kind) => {
       if (FF || !S.L.snd) return; const c = sndCtx(); if (!c) return;
-      if (kind === 'applause') { const g = c.createGain(); g.gain.value = 0.3; g.connect(SND.out); AGY.applause(c, g, { seconds: 4.5, people: 24 }); } else if (kind === 'bell') AGY.bell(c, SND.out, { strikes: 2, distance: 0.7 });
+      if (kind === 'applause') { const el = (SND.clap ??= Object.assign(new Audio(AUD + 'sfx_applause2.m4a'), { preload: 'auto' })); el.volume = 0.55; try { el.currentTime = 0; } catch {} el.play().catch(() => {}); }          // 掌声：Claude 合成的（40 人、近处十个、木头厅的短混响），离线算好存成小文件 else if (kind === 'bell') AGY.bell(c, SND.out, { strikes: 2, distance: 0.7 });
     };
     const rainSync = () => { const want = !FF && S.L.snd && S.mode === 'play' && SX.rain && SX.rain.visible; if (want && !SND.rain) { const c = sndCtx(); if (c) SND.rain = AGY.rain(c, SND.out, { level: 0.25 }); } else if (!want && SND.rain) { SND.rain.stop(); SND.rain = null; } };
     let btn = null, expBtn = null;
