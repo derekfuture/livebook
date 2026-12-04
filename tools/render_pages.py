@@ -301,6 +301,14 @@ BOOKS = {
         "first_body_index": 7,
         "page_offset": 6,
     },
+    "yingyu-8s": {
+        "title": "英语 八年级上册",
+        "publisher": "人民教育出版社",
+        "pdf": pdf_path("yingyu-8s"),
+        "page_offset": 8,
+        "units": [("Unit 1 Happy Holiday", 1), ("Unit 2 Home Sweet Home", 11), ("Unit 3 Same or Different?", 21), ("Unit 4 Amazing Plants and Animals", 31),
+                  ("Unit 5 What a Delicious Meal!", 41), ("Unit 6 Plan for Yourself", 51), ("Unit 7 When Tomorrow Comes", 61), ("Unit 8 Let’s Communicate!", 71)],
+    },
     "yingyu-9s": {
         "title": "英语 九年级上册",
         "publisher": "人民教育出版社",

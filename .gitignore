@@ -37,3 +37,6 @@ public/audio/yingyu-9s/u7a/local/
 # 单独导出的一课（里面有本机朗读，不提交）
 dist-export/
 tools/export-lesson/assets.gen.js
+public/audio/yingyu-9s/u5paper/local/
+public/audio/yingyu-9s/u8games/local/
+public/audio/yingyu-8s/u2home/local/

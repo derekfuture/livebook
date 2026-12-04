@@ -6,6 +6,7 @@ const REV = '根据 2022 年版课程标准修订';
 const YEAR = '2024 年新版（封面印有“国家教材委员会专家委员会审核通过 2024”）';
 
 export const EDITIONS = {
+  'yingyu-8s': { name: '义务教育教科书·英语 八年级 上册', press: PEP, rev: REV, year: '2025 年新版', pages: 150, isbn: '', url: '', login: false },
   'yingyu-9s': { name: '义务教育教科书·英语 九年级 上册', press: PEP, rev: REV, year: '2025 年新版', pages: 142, isbn: '', url: SMARTEDU('7055a895-2dbd-8b3d-4988-6c357fe5dae1'), login: false },
   'wuli-hsx3': { name: '普通高中教科书·物理 选择性必修第三册', press: PEP, rev: '依据《普通高中物理课程标准（2017 年版）》编写', year: '2019 年版（2019 年经国家教材委员会专家委员会审核通过）', short: '2019 年版', pages: 143, isbn: '', url: SMARTEDU('2109c25c-2e52-4da3-8ab3-18cbe632ec11'), login: false },
   'wuli-hsx2': { name: '普通高中教科书·物理 选择性必修第二册', press: PEP, rev: '依据《普通高中物理课程标准（2017 年版）》编写', year: '2019 年版（2019 年经国家教材委员会专家委员会审核通过）', short: '2019 年版', pages: 122, isbn: '', url: SMARTEDU('2ee7d7fa-1920-4d37-a179-91d5fd59b8c1'), login: false },

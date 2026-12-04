@@ -77,6 +77,7 @@ const bookPaths = new Map([
   ['shuxue-7s', '/math/pep/grade-7-vol-1'],
   ['shuxue-8s', '/math/pep/grade-8-vol-1'],
   ['shuxue-8x', '/math/pep/grade-8-vol-2'],
+  ['yingyu-8s', '/english/pep/grade-8-vol-1'],
   ['yingyu-9s', '/english/pep/grade-9-vol-1'],
 ]);
 

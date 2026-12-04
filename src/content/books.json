@@ -4811,6 +4811,13 @@
    }
   ]
  },
+ "yingyu-8s": {
+  "id": "yingyu-8s",
+  "title": "英语 八年级上册",
+  "base": "/books/yingyu-8s/",
+  "lessons": {},
+  "spots": []
+ },
  "yingyu-9s": {
   "id": "yingyu-9s",
   "title": "英语 九年级上册",
