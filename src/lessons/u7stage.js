@@ -1289,12 +1289,13 @@ export default {
     const entOf = (p) => ((ENTMAP[CUR] || {}).words || {})[String(p === 'a16' || p === 'b16' ? 16 : p)] || null;
     const shown = (o) => { if (!o || !o.visible) return false; let q = o.parent; while (q) { if (!q.visible) return false; q = q.parent; } return true; };
     const HL = { k: null, swaps: [], col: '', clones: new Map() };          // 亮起来的那样东西：材质换成同样的、带一点词性颜色的自发光
-    const hlClear = () => { for (const [m, orig] of HL.swaps) m.material = orig; HL.swaps = []; HL.k = null; };
+    const hlClear = () => { for (const [m, orig] of HL.swaps) m.material = orig; HL.swaps = []; if (HL.k) for (const k in ACT) ACT[k].dimTo = HL.dim0?.[k] ?? ACT[k].dimTo; HL.k = null; HL.selTo = 0; };
     const hlEnt = (k, col) => {
       hlClear(); if (!k || !S.L.light) return; const roots = (ENTS()[k] || []).filter(shown); if (!roots.length) return; HL.k = k;
       const c = new THREE.Color(col), touched = [];
       for (const r of roots) r.traverse((o) => { if (!o.isMesh || o.userData.lbwHull || !o.material || Array.isArray(o.material) || !o.material.isMeshStandardMaterial) return; const orig = o.material; let cl = HL.clones.get(orig); if (!cl) { cl = orig.clone(); cl.userData = { ...orig.userData }; HL.clones.set(orig, cl); touched.push(o); } cl.emissive = c.clone(); cl.emissiveIntensity = 0.55; o.material = cl; HL.swaps.push([o, orig]); });
       if (touched.length && STY.ws) STY.ws.apply(TH);          // 新做的高亮材质也跟着画风
+      HL.dim0 = Object.fromEntries(Object.keys(ACT).map((q) => [q, ACT[q].dimTo])); for (const q in ACT) ACT[q].dimTo = 0.62; HL.selTo = 1;          // 别的都暗下去
     };
     const entTop = (k) => { const roots = (ENTS()[k] || []).filter(shown); if (!roots.length) return null; const bx = new THREE.Box3(); for (const r of roots) bx.expandByObject(r); if (bx.isEmpty()) return null; return new V3((bx.min.x + bx.max.x) / 2, bx.max.y, (bx.min.z + bx.max.z) / 2); };
     const wordsOfEnt = (k) => WORDS.words.map((_, i) => i).filter((i) => entOf(i)?.ent === k);
@@ -1646,7 +1647,7 @@ function rain(ctx, dest, { level = 0.4 } = {}) {
     const tapPiece = (p, rect) => {
       clearFX();
       const span = tapSpan(p), wd = wordOf(p); OV.tap = S.L.wcard && wd ? [p] : span; OV.sel = refOf(p); syncOverlay(); if (!(wd && sayItem(wd.w)) && !sayItem(NOTE[NOTE_OF[p]]?.[0])) say(span);
-      TAPPING = true; const at = runRoute(routeOf(p), 'tap'); TAPPING = false;          // 点到的词：不管“飘出的英文”开没开，都把它的英文、音标和中文写出来
+      let at = null; if (S.L.wcard && wordOf(p)) wordsOut(); else { TAPPING = true; at = runRoute(routeOf(p), 'tap'); TAPPING = false; }          // 词卡开着：点词只出词卡和那样东西，不再飘短语          // 点到的词：不管“飘出的英文”开没开，都把它的英文、音标和中文写出来
       if (S.L.wcard) { if (wordOf(p)) wcWord(p, NOTE_OF[p], span); else wcOpen(NOTE_OF[p], span, p, rect, at); } else showInfo(NOTE_OF[p], span, at || folkHead().add(new V3(0, -0.08, 0.05)));
     };
     const tapActor = (k) => {
@@ -2114,7 +2115,8 @@ function rain(ctx, dest, { level = 0.4 } = {}) {
 .u7ex .ex-tip{grid-column:2/4;justify-self:start;border:0;background:none;padding:0;font-size:11.5px;color:#d26a1e;cursor:pointer;text-decoration:underline;text-underline-offset:2px}.u7ex .ex-tip:empty{display:none}
 .u7ex .ex-seal{margin:18px auto 2px;width:88px;height:88px;border-radius:50%;border:3px solid #c0392b;color:#c0392b;display:grid;place-items:center;font:700 22px/1 "Songti SC",serif;transform:rotate(-12deg) scale(1.6);opacity:0;transition:opacity .3s,transform .35s cubic-bezier(.2,1.6,.4,1)}
 .u7ex .ex-seal.on{opacity:.9;transform:rotate(-12deg) scale(1)}
-.u7pc .w.rel{box-shadow:inset 0 -2px 0 rgba(255,214,120,.85);color:#fff}
+.u7pc .w.rel{box-shadow:inset 0 -2px 0 var(--sel);color:#fff}
+.u7pc .w.tap,.u7pc .w.pk{background:var(--sel)!important;color:#fff!important;box-shadow:none!important}
 .u7pc .pc-sents{cursor:pointer;touch-action:none}
 .u7wc .wc-link:has(.wc-prole){flex-wrap:wrap;text-align:left}.u7wc .wc-prole{flex-basis:100%;color:#9097a2;font-size:11px;line-height:1.35}
 .u7pins{position:fixed;inset:0;pointer-events:none;z-index:40;display:none}.u7pins.on{display:block}
@@ -2280,7 +2282,7 @@ function rain(ctx, dest, { level = 0.4 } = {}) {
       act.append(say1, again); tools.append(pin, x); el.append(act); el.addEventListener('pointerdown', (e) => e.stopPropagation());
       wcBox().append(el); WC.live = card;
       const C = (CARDS[CUR] || {})[key] || {}; relShow(W.pos === 'aux' ? 'verb' : W.pos, (C.pos === W.pos ? C.links || [] : []).filter((l) => NOTE[l[0]]), refOf(p));
-      const [, pc2] = POS[W.pos] || POS[{ aux: 'verb' }[W.pos]] || POS.phr; hlEnt(E0 && E0.ent, pc2);
+      const [, pc2] = POS[W.pos] || POS[{ aux: 'verb' }[W.pos]] || POS.phr; WC.col = pc2; hlEnt(E0 && E0.ent, pc2);
       const rel = new Set(); for (const [k2] of C0.links || []) for (const q of WORDS.words.keys()) if (NOTE_OF[q] === k2) rel.add(q); if (E0 && E0.ent) for (const q of wordsOfEnt(E0.ent)) rel.add(q); rel.delete(p); WC.rel = rel; panelSync();          // 原文里和它有关的词一起亮
     };
     const replayWord = (p) => { const e = entOf(p), f = e && Number.isInteger(e.focus) ? e.focus : p, a = Math.max(0, Math.min(startOf(p), startOf(f)) - 1.2), b = Math.min(TOTAL, focusT(p) + 0.4); S.stopT = b; seekTo(a, 'play'); S.stopT = b; };          // 再演一遍：只演这个词的那一下
@@ -2390,7 +2392,7 @@ function rain(ctx, dest, { level = 0.4 } = {}) {
       PINS.el.classList.toggle('on', on); if (!on) return;
       const P = (ENTMAP[CUR] || {}).pins || {}, cam = globalThis.__lb?.stage?.camera; if (!cam) return;
       if (PINS.cur !== CUR) { PINS.cur = CUR; PINS.el.textContent = ''; PINS.items = Object.entries(P).filter(([k]) => !['room', 'hats', 'stage', 'road', 'dais', 'manor', 'salon', 'piano', 'pieces', 'other', 'queue'].includes(k)).map(([k, t]) => { const b = mk('button', 'u7pin'); const [nm, vb] = t.split('·').map((x) => x.trim()); b.append(mk('b', '', nm || t)); if (vb) b.append(mk('span', '', vb)); b.onclick = (e) => { e.stopPropagation(); const ws = wordsOfEnt(k).filter((i) => startOf(i) <= OV.readT + 0.02); const i = ws.find((q) => ['noun', 'pron'].includes(wordOf(q)?.pos)) ?? ws[0]; if (i != null) tapPiece(i); }; PINS.el.append(b); return { k, b }; }); }
-      for (const it of PINS.items) { const top = entTop(it.k); if (!top) { it.b.style.display = 'none'; continue; } const v = top.clone().project(cam); if (v.z > 1) { it.b.style.display = 'none'; continue; } it.b.style.display = ''; it.b.style.left = `${((v.x + 1) / 2) * innerWidth}px`; it.b.style.top = `${((1 - v.y) / 2) * innerHeight - 8}px`; it.b.classList.toggle('sel', HL.k === it.k); }
+      for (const it of PINS.items) { const top = entTop(it.k); if (!top) { it.b.style.display = 'none'; continue; } const v = top.clone().project(cam); if (v.z > 1) { it.b.style.display = 'none'; continue; } it.b.style.display = ''; it.b.style.left = `${((v.x + 1) / 2) * innerWidth}px`; it.b.style.top = `${((1 - v.y) / 2) * innerHeight - 8}px`; it.b.classList.toggle('sel', HL.k === it.k); if (HL.k && HL.k !== it.k) it.b.style.display = 'none'; }
     };
     const tbSync = () => {
       if (!TB.el) return;
@@ -2473,7 +2475,7 @@ function rain(ctx, dest, { level = 0.4 } = {}) {
         if (PC.spd) { PC.spd.kn.style.left = `${(S.rate - 0.5) * 100}%`; PC.spd.val.textContent = `${S.rate.toFixed(2).replace(/0$/, '')}×`; }
         for (const g of PC.segs) { const a = startOf(g.a), b = endOf(g.b), k = clamp01((OV.readT - a) / Math.max(0.01, b - a)); g.fl.style.width = `${Math.round(k * 100)}%`; g.sg.classList.toggle('on', S.mode !== 'idle' && sentOf(g.a) === S.si); }
         const pk = WC.live?.p, pk2 = WC.pinned?.p;
-        for (const [p, sp] of PC.words) { const read = startOf(p) <= OV.readT + 0.01, ref = refOf(p); sp.className = ['w', read ? '' : 'unread', read && ref ? cls[ref] : '', chunk.includes(p) ? 'now' : '', OV.tap && OV.tap.includes(p) ? 'tap' : '', p === pk || p === pk2 ? 'pk' : '', WC.rel && WC.rel.has(p) ? 'rel' : ''].filter(Boolean).join(' '); }
+        for (const [p, sp] of PC.words) { const read = startOf(p) <= OV.readT + 0.01, ref = refOf(p); sp.className = ['w', read ? '' : 'unread', chunk.includes(p) ? 'now' : '', OV.tap && OV.tap.includes(p) ? 'tap' : '', p === pk || p === pk2 ? 'pk' : '', WC.rel && WC.rel.has(p) ? 'rel' : ''].filter(Boolean).join(' '); } PC.el.style.setProperty('--sel', WC.col || '#ffd27a');
         for (const st of PC.stars) st.el.classList.toggle('off', !(endOf(st.last) <= OV.readT + 0.05) || S.mode === 'idle');
       }
       for (const st of PNL.stars) { st.el.classList.toggle('off', !(endOf(st.last) <= OV.readT + 0.05) || S.mode === 'idle'); st.el.classList.toggle('lit', EXP.on && EXP.si === st.si); }
@@ -2608,7 +2610,7 @@ function rain(ctx, dest, { level = 0.4 } = {}) {
         pose(t, dt); sxUpdate(t, dt, dtReal); styleUpdate();
         // 天色：整座小剧场的颜色一起带过去；主角本色，配角退暗；被看低的灰下去
         MOOD.lerp(MOOD_TO, Math.min(1, dt * 1.6));
-        { const nol = STY.mode === 'nol'; for (const m of ENV) { m.color.copy(m.userData.base).multiply(MOOD); if (nol) m.color.multiply(NOLTINT); if (m.userData.far) m.color.lerp(FARC, nol ? 0.42 : 0.25); } }
+        HL.sel = damp(HL.sel ?? 0, HL.selTo ?? 0, 5, dtReal); { const nol = STY.mode === 'nol', dk = 1 - 0.42 * HL.sel; for (const m of ENV) { m.color.copy(m.userData.base).multiply(MOOD); if (nol) m.color.multiply(NOLTINT); if (m.userData.far) m.color.lerp(FARC, nol ? 0.42 : 0.25); if (dk < 0.999) m.color.multiplyScalar(dk); } }
         for (const k in ACT) { const A = ACT[k]; A.dim = damp(A.dim, A.dimTo, 2.5, dtReal); A.grey = damp(A.grey, A.greyTo, 1.4, dtW); for (const m of A.mats) { m.color.copy(m.userData.base); if (A.grey > 0.002) { const l = m.color.r * 0.3 + m.color.g * 0.59 + m.color.b * 0.11; m.color.lerp(TMP.setRGB(l, l, l), A.grey * 0.85).lerp(GREY, A.grey * 0.15); } if (A.dim > 0.002) { const l = m.color.r * 0.3 + m.color.g * 0.59 + m.color.b * 0.11; m.color.lerp(TMP.setRGB(l, l, l), A.dim * 0.55); if (k === 'alt') m.color.lerp(PAPER, A.dim * 0.6); else m.color.multiplyScalar(1 - A.dim * 0.3); } m.color.multiply(MOOD); } }          // 别的音乐退远：淡进纸色里（不是变暗）
         for (const m of ACT.folk.mats) m.emissive.setRGB(1, 0.78, 0.42).multiplyScalar(OBJ.glow * 0.08);
         const night = moodKey === 'dusk' ? 1 : moodKey === 'day' ? 0 : 0.6; for (const m of OBJ.wins) m.emissiveIntensity = damp(m.emissiveIntensity, night * 0.9, 1.5, dt);
