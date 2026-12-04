@@ -4815,8 +4815,28 @@
   "id": "yingyu-8s",
   "title": "英语 八年级上册",
   "base": "/books/yingyu-8s/",
-  "lessons": {},
-  "spots": []
+  "lessons": {
+   "u2home": {
+    "title": "Going Home for the Spring Festival（回家过年）",
+    "fig": "Section B 1b",
+    "sec": "Unit 2 Home Sweet Home",
+    "cap": "Section B 1b · 翻开活页"
+   }
+  },
+  "spots": [
+   {
+    "lesson": "u2home",
+    "page": 24,
+    "bbox": [
+     60,
+     151,
+     440,
+     177
+    ],
+    "label": "Section B 1b · 翻开活页",
+    "noFigure": true
+   }
+  ]
  },
  "yingyu-9s": {
   "id": "yingyu-9s",
@@ -4924,6 +4944,18 @@
     "fig": "Section B 1b",
     "sec": "Unit 7 Feel the Rhythm",
     "cap": "Section B 1b · 书中间的一出戏"
+   },
+   "u5paper": {
+    "title": "An Invention That Changed the World（造纸术）",
+    "fig": "Section B 1b",
+    "sec": "Unit 5 Power of Ideas",
+    "cap": "Section B 1b · 翻开活页"
+   },
+   "u8games": {
+    "title": "Beijing Olympics（演讲：两届奥运会）",
+    "fig": "Section B 1b",
+    "sec": "Unit 8 More than a Game",
+    "cap": "Section B 1b · 翻开活页"
    }
   },
   "spots": [
@@ -5067,6 +5099,30 @@
      162,
      458,
      198
+    ],
+    "label": "Section B 1b · 翻开活页",
+    "noFigure": true
+   },
+   {
+    "lesson": "u5paper",
+    "page": 54,
+    "bbox": [
+     60,
+     233,
+     458,
+     259
+    ],
+    "label": "Section B 1b · 翻开活页",
+    "noFigure": true
+   },
+   {
+    "lesson": "u8games",
+    "page": 84,
+    "bbox": [
+     60,
+     258,
+     312,
+     284
     ],
     "label": "Section B 1b · 翻开活页",
     "noFigure": true
