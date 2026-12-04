@@ -1287,6 +1287,28 @@ export default {
 
 const _noiseCache = new WeakMap();
 const _irCache = new WeakMap();
+const _clapCache = new WeakMap();
+
+function getClapBuffers(ctx) {
+  let list = _clapCache.get(ctx);
+  if (list) return list;
+  const sr = ctx.sampleRate;
+  list = [];
+  for (let n = 0; n < 8; n++) {
+    const dur = 0.02 + (n / 7) * 0.038; // 20–58 ms
+    const len = Math.ceil(sr * dur);
+    const atk = Math.max(1, Math.round(sr * (0.001 + Math.random() * 0.002))); // 1–3 ms
+    const buf = ctx.createBuffer(1, len, sr);
+    const data = buf.getChannelData(0);
+    for (let i = 0; i < len; i++) {
+      const env = i < atk ? i / atk : Math.exp(-5.8 * (i - atk) / Math.max(1, len - atk));
+      data[i] = (Math.random() * 2 - 1) * env;
+    }
+    list.push(buf);
+  }
+  _clapCache.set(ctx, list);
+  return list;
+}
 
 function getNoiseBuffer(ctx, duration = 2) {
   let buf = _noiseCache.get(ctx);
@@ -1325,62 +1347,109 @@ function getRoomIR(ctx, duration = 1.6, decay = 2.6, dampHz = 3600) {
   return ir;
 }
 
-function applause(ctx, dest, { seconds = 4, people = 14 } = {}) {
+function applause(ctx, dest, { seconds = 4, people = 25 } = {}) {
   const now = ctx.currentTime;
-  const count = Math.max(10, Math.min(20, Math.round(people)));
-  const noiseBuf = getNoiseBuffer(ctx, 1);
+  const count = Math.max(4, Math.round(people));
+  const claps = getClapBuffers(ctx);
 
   const bus = ctx.createGain();
-  bus.gain.value = 0.85;
+  bus.gain.value = 1.8;
+
+  const comp = ctx.createDynamicsCompressor();
+  comp.threshold.value = -12;
+  comp.knee.value = 10;
+  comp.ratio.value = 4;
+  comp.attack.value = 0.003;
+  comp.release.value = 0.14;
+
+  const out = ctx.createGain();
+  out.gain.value = 0.65; // target peak ~ -6 dBFS
+  comp.connect(out).connect(dest);
 
   const dry = ctx.createGain();
-  dry.gain.value = 0.72;
+  dry.gain.value = 0.7;
   const wet = ctx.createGain();
-  wet.gain.value = 0.28;
+  wet.gain.value = 0.3;
 
   const conv = ctx.createConvolver();
-  conv.buffer = getRoomIR(ctx, 1.3, 3.0, 3200);
+  conv.buffer = getRoomIR(ctx, 1.8, 2.4, 3400);
 
-  bus.connect(dry).connect(dest);
-  bus.connect(conv).connect(wet).connect(dest);
+  bus.connect(dry).connect(comp);
+  bus.connect(conv).connect(wet).connect(comp);
+
+  // Early reflections (15–60 ms) into wet hall bus
+  for (const [delayS, panVal, gainVal] of [
+    [0.017, -0.65, 0.32],
+    [0.029, 0.55, 0.25],
+    [0.043, -0.4, 0.18],
+    [0.056, 0.7, 0.13],
+  ]) {
+    const d = ctx.createDelay(0.1);
+    d.delayTime.value = delayS;
+    const p = ctx.createStereoPanner();
+    p.pan.value = panVal;
+    const g = ctx.createGain();
+    g.gain.value = gainVal;
+    bus.connect(d).connect(p).connect(g).connect(wet);
+  }
+
+  const dropoutWindow = Math.min(1.2, seconds * 0.45);
 
   for (let p = 0; p < count; p++) {
-    const rate = 3 + Math.random() * 2; // 3-5 claps/s
-    const startOffset = Math.random() * Math.min(0.65, seconds * 0.25);
-    const endOffset = seconds - Math.random() * Math.min(0.5, seconds * 0.2);
-    const bodyFreq = 800 + Math.random() * 1700; // 800-2500 Hz
-    const q = 1.6 + Math.random() * 1.4;
-    const personGain = (0.09 + Math.random() * 0.08) / Math.sqrt(count / 14);
+    const rate = 3.5 + Math.random() * 2.5; // 3.5–6 claps/s
+    const isLate = p >= Math.floor(count * 0.85);
+    const startOffset = isLate
+      ? 0.55 + Math.random() * Math.min(0.65, seconds * 0.2)
+      : Math.random() * Math.min(0.6, seconds * 0.25);
+    const dropFrac = ((p * 7) % count + Math.random()) / count;
+    const endOffset = Math.max(startOffset + 0.35, seconds - dropoutWindow * dropFrac);
+    const personGain = (0.7 + Math.random() * 0.6) / Math.sqrt(count / 24);
 
-    // Per-person bandpass filter so each pair of hands has its own timbre
-    const bp = ctx.createBiquadFilter();
-    bp.type = 'bandpass';
-    bp.frequency.value = bodyFreq;
-    bp.Q.value = q;
-    bp.connect(bus);
+    // Per-person reusable filter chain: palm cavity + skin slap + tiny low thump
+    const personIn = ctx.createGain();
+    const panner = ctx.createStereoPanner();
+    panner.pan.value = -0.9 + (p / Math.max(1, count - 1)) * 1.8 + (Math.random() - 0.5) * 0.15;
+    panner.pan.value = Math.max(-0.9, Math.min(0.9, panner.pan.value));
+    panner.connect(bus);
+
+    const bp1 = ctx.createBiquadFilter();
+    bp1.type = 'bandpass';
+    bp1.frequency.value = 900 + Math.random() * 500; // 900–1400 Hz palm cavity
+    bp1.Q.value = 1.8 + Math.random() * 1.4;
+    const g1 = ctx.createGain();
+    g1.gain.value = 1.4;
+    personIn.connect(bp1).connect(g1).connect(panner);
+
+    const bp2 = ctx.createBiquadFilter();
+    bp2.type = 'bandpass';
+    bp2.frequency.value = 2000 + Math.random() * 2000; // 2–4 kHz skin slap
+    bp2.Q.value = 1.6 + Math.random() * 1.4;
+    const g2 = ctx.createGain();
+    g2.gain.value = 1.1;
+    personIn.connect(bp2).connect(g2).connect(panner);
+
+    const bpLow = ctx.createBiquadFilter();
+    bpLow.type = 'bandpass';
+    bpLow.frequency.value = 180 + Math.random() * 45; // ~200 Hz thump
+    bpLow.Q.value = 2.5;
+    const gLow = ctx.createGain();
+    gLow.gain.value = 0.45;
+    personIn.connect(bpLow).connect(gLow).connect(panner);
 
     let t = startOffset;
     while (t < endOffset) {
-      const progress = (t - startOffset) / Math.max(0.1, endOffset - startOffset);
-      // Natural swell then taper
-      const envelope = Math.sin(Math.PI * Math.pow(progress, 0.75));
-      const amp = personGain * (0.35 + 0.65 * envelope) * (0.75 + Math.random() * 0.5);
+      const rise = Math.min(1, t / 0.4);
+      const amp = personGain * (0.3 + 0.7 * rise) * (0.75 + Math.random() * 0.5);
 
       const src = ctx.createBufferSource();
-      src.buffer = noiseBuf;
+      src.buffer = claps[(Math.random() * claps.length) | 0];
       const g = ctx.createGain();
-      const clapDur = 0.022 + Math.random() * 0.018;
-      const startTime = now + t;
+      g.gain.setValueAtTime(amp, now + t);
 
-      g.gain.setValueAtTime(0.0001, startTime);
-      g.gain.linearRampToValueAtTime(amp, startTime + 0.003);
-      g.gain.exponentialRampToValueAtTime(0.0001, startTime + clapDur);
+      src.connect(g).connect(personIn);
+      src.start(now + t);
 
-      src.connect(g).connect(bp);
-      src.start(startTime, Math.random() * 0.8, clapDur + 0.01);
-
-      const jitter = (Math.random() - 0.5) * 0.05;
-      t += 1 / rate + jitter;
+      t += (1 / rate) * (0.85 + Math.random() * 0.3); // ±15% jitter
     }
   }
 }
@@ -1515,10 +1584,10 @@ function rain(ctx, dest, { level = 0.4 } = {}) {
       return { applause, bell, rain };
     })();
     const SND = { ctx: null, out: null, rain: null };
-    const sndCtx = () => { if (!SND.ctx) { try { SND.ctx = new (window.AudioContext || window.webkitAudioContext)(); SND.out = SND.ctx.createGain(); SND.out.gain.value = 0.8; SND.out.connect(SND.ctx.destination); } catch { return null; } } if (SND.ctx.state === 'suspended') SND.ctx.resume?.(); return SND.ctx; };
+    const sndCtx = () => { if (!SND.ctx) { try { SND.ctx = new (window.AudioContext || window.webkitAudioContext)(); SND.out = SND.ctx.createGain(); SND.out.gain.value = 1.0; SND.out.connect(SND.ctx.destination); } catch { return null; } } if (SND.ctx.state === 'suspended') SND.ctx.resume?.(); return SND.ctx; };
     const sfx = (kind) => {
       if (FF || !S.L.snd) return; const c = sndCtx(); if (!c) return;
-      if (kind === 'applause') AGY.applause(c, SND.out, { seconds: 4.5, people: 12 }); else if (kind === 'bell') AGY.bell(c, SND.out, { strikes: 2, distance: 0.7 });
+      if (kind === 'applause') AGY.applause(c, SND.out, { seconds: 4.5, people: 24 }); else if (kind === 'bell') AGY.bell(c, SND.out, { strikes: 2, distance: 0.7 });
     };
     const rainSync = () => { const want = !FF && S.L.snd && S.mode === 'play' && SX.rain && SX.rain.visible; if (want && !SND.rain) { const c = sndCtx(); if (c) SND.rain = AGY.rain(c, SND.out, { level: 0.25 }); } else if (!want && SND.rain) { SND.rain.stop(); SND.rain = null; } };
     let btn = null, expBtn = null;
@@ -1961,31 +2030,58 @@ function rain(ctx, dest, { level = 0.4 } = {}) {
 .u7tb .xr .fill{position:absolute;left:0;top:50%;height:2px;margin-top:-1px;border-radius:2px;background:#c8902a;width:var(--d,0%)}
 .u7tb .xr .kn{position:absolute;top:50%;left:var(--d,0%);width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#fffaf0;border:1.5px solid #c8902a;box-shadow:0 2px 6px rgba(90,70,40,.25);transition:transform .15s}
 .u7tb .xr .tr:hover .kn,.u7tb .xr .tr.dn .kn{transform:scale(1.15)}
-.u7ex{position:fixed;left:306px;top:68px;z-index:45;width:340px;max-height:calc(100vh - 140px);overflow:auto;display:none;padding:12px 14px 14px;border-radius:14px;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 8px 26px rgba(20,24,32,.14);font:13px/1.45 system-ui,-apple-system,"PingFang SC",sans-serif;color:#2a2d34}
-.u7ex.on{display:block}
-.u7ex .ex-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
-.u7ex .ex-hd b{font-weight:600;color:#1e2128}
-.u7ex .ex-x{border:0;background:none;font-size:18px;color:#a3a8b1;cursor:pointer}
-.u7ex .ex-sec{margin-top:8px}
-.u7ex .ex-q{margin:0 0 6px;font:600 13.5px/1.35 "Iowan Old Style",Georgia,serif;color:#1e2128}
-.u7ex .ex-row{display:flex;gap:8px;padding:3px 6px;border-radius:7px;cursor:pointer}
-.u7ex .ex-row.cur{background:rgba(201,162,74,.16)}
-.u7ex .ex-n{flex:0 0 82px;color:#7d838d}
-.u7ex .ex-v{color:#b4b8bf}
-.u7ex .ex-row.ok .ex-v{color:#2a2d34}
-.u7ex .ex-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
-.u7ex .ex-chip{border:1px solid rgba(30,34,44,.12);background:#fff;border-radius:8px;padding:3px 8px;cursor:pointer;font:12px/1.35 Georgia,serif;color:#30343d;text-align:left}
-.u7ex .ex-chip.used{display:none}
-.u7ex .no{animation:u7no .5s;border-color:#d6463e!important}
-@keyframes u7no{0%,100%{transform:none}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
-.u7ex .ex-tf{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;padding:3px 0}
-.u7ex .ex-s{flex:1 1 220px;font:12.5px/1.4 Georgia,serif}
-.u7ex .ex-tf button{border:1px solid rgba(30,34,44,.14);background:#fff;border-radius:6px;width:26px;padding:2px 0;cursor:pointer;font:600 12px/1.2 system-ui}
-.u7ex .ex-tf button.ok{background:#2c9a74;border-color:#2c9a74;color:#fff}
-.u7ex .ex-tf.ok .ex-s{color:#7d838d}
-.u7ex .ex-tip{flex:0 0 100%;font-size:11.5px;color:#b0701c;cursor:pointer}
-.u7ex .ex-tip:empty{display:none}
-.u7ex .ex-seal{margin:12px auto 0;width:84px;height:84px;border-radius:50%;border:3px solid #c0392b;color:#c0392b;display:grid;place-items:center;font:700 20px/1 "Songti SC",serif;transform:rotate(-12deg) scale(1.6);opacity:0;transition:opacity .3s,transform .35s cubic-bezier(.2,1.6,.4,1)}
+.u7ex{position:fixed;left:306px;top:68px;z-index:45;width:372px;max-height:calc(100vh - 92px);overflow:auto;display:none;padding:14px 16px 18px;border-radius:18px;background:linear-gradient(180deg,rgba(253,251,246,.96),rgba(247,243,234,.95));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 0 0 1px rgba(120,100,60,.08),0 16px 40px rgba(40,30,15,.18);font:13px/1.45 system-ui,-apple-system,"PingFang SC",sans-serif;color:#2c2a26}
+.u7ex.on{display:block;animation:u7exIn .25s ease-out}
+@keyframes u7exIn{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
+.u7ex .ex-hd{display:flex;justify-content:space-between;align-items:center}
+.u7ex .ex-hd b{font:italic 600 19px/1 "Iowan Old Style",Georgia,serif;color:#1d1b17}
+.u7ex .ex-x{border:0;background:none;font-size:20px;color:#a89d88;cursor:pointer}
+.u7ex .ex-staff{margin:6px -4px 0;background:rgba(255,255,255,.6);border-radius:10px;box-shadow:inset 0 0 0 1px rgba(120,100,60,.1)}
+.u7ex .ex-staff svg{display:block;width:100%;height:64px}
+.u7ex .ex-staff .ln{stroke:rgba(90,70,40,.32);stroke-width:1}
+.u7ex .ex-staff .clef{font:38px/1 "Bravura","Noto Music","Apple Symbols",serif;fill:#3a3226}
+.u7ex .ex-staff .n ellipse{fill:#24221e}.u7ex .ex-staff .n path{stroke:#24221e;stroke-width:1.3}
+.u7ex .ex-staff .n{animation:u7note .45s cubic-bezier(.2,1.6,.4,1) both;transform-box:fill-box;transform-origin:center}
+@keyframes u7note{from{opacity:0;transform:translateY(-10px) scale(1.6)}to{opacity:1;transform:none}}
+.u7ex .ex-lead{margin:6px 2px 4px;font-size:12px;color:#9a8f7a}
+.u7ex .ex-sec{margin-top:12px}
+.u7ex .ex-q{margin:0 0 8px;font:600 14px/1.35 "Iowan Old Style",Georgia,serif;color:#1d1b17}
+.u7ex .ex-q b{display:inline-block;margin-right:7px;padding:1px 6px;border-radius:6px;background:#24221e;color:#f6efe0;font:600 11.5px/1.5 system-ui}
+.u7ex .ex-slots{display:grid;grid-template-columns:1fr;gap:5px}
+.u7ex .ex-slot{position:relative;display:flex;align-items:center;gap:8px;min-height:34px;padding:5px 10px 5px 6px;border-radius:10px;border:1.5px dashed rgba(120,100,60,.25);background:rgba(255,255,255,.45);cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
+.u7ex .ex-slot i{flex:0 0 22px;height:22px;border-radius:50%;display:grid;place-items:center;font:600 12px/1 Georgia,serif;font-style:normal;color:#8f846f;box-shadow:inset 0 0 0 1.5px rgba(120,100,60,.25)}
+.u7ex .ex-first{font:italic 12.5px/1.3 Georgia,serif;color:#a89d88}
+.u7ex .ex-slot.over{background:rgba(200,150,46,.16);border-color:#c8962e;transform:scale(1.02)}
+.u7ex .ex-slot.ok{border-style:solid;border-color:rgba(200,150,46,.55);background:#fffaf0}
+.u7ex .ex-slot.ok i{background:#c8962e;color:#fff;box-shadow:none}
+.u7ex .ex-slot.ok .ex-first{display:none}
+.u7ex .ex-idea{font:600 12.5px/1.3 Georgia,serif;color:#3d3220;animation:u7note .4s ease-out}
+.u7ex .ex-slot.no{border-color:#c0574a;animation:u7no .5s}
+.u7ex .ex-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px;padding:10px 4px 4px}
+.u7ex .ex-tag{transform:rotate(var(--r));padding:6px 10px 6px 14px;border-radius:3px 8px 8px 3px;background:#fffdf6;box-shadow:0 2px 5px rgba(40,30,15,.14),inset 3px 0 0 #c8962e;font:12.5px/1.3 Georgia,serif;color:#2c2a26;cursor:grab;user-select:none;touch-action:none;transition:transform .2s,box-shadow .2s,opacity .25s}
+.u7ex .ex-tag:hover{transform:rotate(0) translateY(-2px);box-shadow:0 5px 12px rgba(40,30,15,.18),inset 3px 0 0 #c8962e}
+.u7ex .ex-tag.pick{transform:rotate(0) translateY(-3px);box-shadow:0 0 0 2px #c8962e,0 6px 14px rgba(40,30,15,.2)}
+.u7ex .ex-tag.lift{opacity:.3}.u7ex .ex-tag.gone{display:none}
+.u7ex .ex-tag.no{animation:u7no .5s}
+.ex-tag.drag{position:fixed;z-index:60;transform:rotate(-2deg) scale(1.05);padding:6px 10px 6px 14px;border-radius:3px 8px 8px 3px;background:#fffdf6;box-shadow:0 12px 24px rgba(40,30,15,.25),inset 3px 0 0 #c8962e;font:12.5px/1.3 Georgia,serif;color:#2c2a26;pointer-events:none}
+@keyframes u7no{0%,100%{transform:none}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.u7ex .ex-tfs{display:grid;gap:8px}
+.u7ex .ex-tf{position:relative;display:grid;grid-template-columns:22px 1fr auto;align-items:center;gap:8px;padding:8px 10px 8px 6px;border-radius:12px;background:rgba(255,255,255,.55);box-shadow:inset 0 0 0 1px rgba(120,100,60,.1)}
+.u7ex .ex-num{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:600 12px/1 Georgia,serif;font-style:normal;color:#8f846f;box-shadow:inset 0 0 0 1.5px rgba(120,100,60,.25)}
+.u7ex .ex-tf.ok .ex-num{background:#c8962e;color:#fff;box-shadow:none}
+.u7ex .ex-s{margin:0;font:12.8px/1.4 Georgia,serif;color:#2c2a26}
+.u7ex .ex-tf.ok .ex-s{color:#8f846f}
+.u7ex .ex-keys{display:flex;align-items:flex-start;gap:2px;height:46px}
+.u7ex .ex-key{position:relative;border:0;cursor:pointer;display:flex;align-items:flex-end;justify-content:center;padding-bottom:5px;transition:transform .08s,box-shadow .08s,background .2s}
+.u7ex .ex-key span{font:700 8.5px/1 system-ui;letter-spacing:.06em}
+.u7ex .ex-key.w{width:34px;height:46px;border-radius:0 0 6px 6px;background:linear-gradient(180deg,#fff,#f1ece2);box-shadow:0 0 0 1px rgba(60,50,30,.25),0 3px 0 rgba(60,50,30,.18);color:#6b6252}
+.u7ex .ex-key.b{width:28px;height:32px;border-radius:0 0 5px 5px;background:linear-gradient(180deg,#3a3630,#1a1815);box-shadow:0 3px 0 #000;color:#e8e0cf}
+.u7ex .ex-key.down{transform:translateY(2px);box-shadow:0 0 0 1px rgba(60,50,30,.25),0 1px 0 rgba(60,50,30,.18)}
+.u7ex .ex-key.ok.w{background:linear-gradient(180deg,#fff7df,#f0dca4);color:#6b4f17}
+.u7ex .ex-key.ok.b{background:linear-gradient(180deg,#5a4520,#2f2410);color:#f0d48a}
+.u7ex .ex-key.no{animation:u7no .45s}
+.u7ex .ex-tip{grid-column:2/4;font-size:11.5px;color:#b0701c;cursor:pointer}.u7ex .ex-tip:empty{display:none}
+.u7ex .ex-seal{margin:16px auto 0;width:92px;height:92px;border-radius:50%;border:3px solid #c0392b;color:#c0392b;display:grid;place-items:center;font:700 22px/1 "Songti SC",serif;transform:rotate(-12deg) scale(1.6);opacity:0;transition:opacity .3s,transform .35s cubic-bezier(.2,1.6,.4,1)}
 .u7ex .ex-seal.on{opacity:.9;transform:rotate(-12deg) scale(1)}
 .u7wcs{position:fixed;right:20px;top:72px;z-index:45;display:flex;flex-direction:column;gap:10px;width:272px;pointer-events:none}
 .u7wc{pointer-events:auto;padding:12px 14px 10px;border-radius:12px;background:rgba(255,255,255,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 6px 22px rgba(20,24,32,.12);color:#2a2d34;font:13.5px/1.5 system-ui,-apple-system,"PingFang SC",sans-serif;animation:u7wcIn .16s ease-out}
@@ -2200,21 +2296,41 @@ function rain(ctx, dest, { level = 0.4 } = {}) {
       body.append(exb);
       const top = mk('div', 'tb-top'); top.append(ttl, ps, TB.pnote);
       el.append(thd, top, body);
-      TB.pop = mk('div');       // 练习卡
+      TB.pop = mk('div');
+      // ── 练习：每答对一题，五线谱上多一个音、弹出来；全对就是肖邦夜曲（Op. 9 No. 2）开头那一句
+      const NOC = [70, 79, 77, 79, 77, 75, 70, 79, 72, 84, 79, 82], got = [];          // 降 B、G、F、G、F、降 E……（MIDI 音高）
+      const tone = (m, at = 0, len = 1.6, vol = 0.32) => { const c = sndCtx(); if (!c) return; const t0 = c.currentTime + 0.02 + at, f = 440 * 2 ** ((m - 69) / 12), g = c.createGain(); g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(vol, t0 + 0.008); g.gain.exponentialRampToValueAtTime(vol * 0.35, t0 + 0.25); g.gain.exponentialRampToValueAtTime(0.0001, t0 + len); g.connect(SND.out); for (const [h, a2] of [[1, 1], [2, 0.35], [3, 0.12], [4, 0.06]]) { const o = c.createOscillator(), og = c.createGain(); o.frequency.value = f * h * (1 + (h - 1) * 0.0015); og.gain.value = a2; o.connect(og).connect(g); o.start(t0); o.stop(t0 + len + 0.05); } };          // 一个像钢琴的音
+      const thud = () => { const c = sndCtx(); if (!c) return; tone(46, 0, 0.5, 0.18); tone(47, 0, 0.5, 0.14); };          // 答错：低低的两个音挤在一起，不刺耳
       const ex = (TB.ex = mk('div', 'u7ex')); ex.addEventListener('pointerdown', (e) => e.stopPropagation()); ex.addEventListener('wheel', (e) => e.stopPropagation(), { passive: true });
-      const hd = mk('div', 'ex-hd'); hd.append(mk('b', '', '读完以后')); const x = mk('button', 'ex-x', '×'); x.onclick = () => ex.classList.remove('on'); hd.append(x); ex.append(hd);
-      // 1c：每段的段意
-      const c = mk('div', 'ex-sec'); c.append(mk('p', 'ex-q', '1c  Match each paragraph with its main idea.'));
-      const cur = { i: 0 }, slots = [], chips = mk('div', 'ex-chips'), rows = mk('div', 'ex-rows');
-      IDEAS.forEach(([k], i) => { const r = mk('div', 'ex-row'), n = mk('span', 'ex-n', `Paragraph ${i + 1}`), v = mk('span', 'ex-v', '…'); r.append(n, v); r.onclick = () => { cur.i = i; paint(); goPara(k); }; rows.append(r); slots.push({ r, v, ok: false }); });
-      const order = [...IDEAS.keys()].sort((a, b) => ((a * 5 + 3) % 7) - ((b * 5 + 3) % 7));
-      const paint = () => { slots.forEach((sl, i) => sl.r.classList.toggle('cur', i === cur.i && !sl.ok)); };
-      for (const j of order) { const b = mk('button', 'ex-chip', IDEAS[j][1]); b.onclick = () => { const sl = slots[cur.i]; if (!sl || sl.ok) return; if (j === cur.i) { sl.ok = true; sl.v.textContent = IDEAS[j][1]; sl.r.classList.add('ok'); b.classList.add('used'); const nx = slots.findIndex((q) => !q.ok); if (nx < 0) { TB.done.c = true; check(); } else cur.i = nx; paint(); } else { b.classList.add('no'); setTimeout(() => b.classList.remove('no'), 600); } }; chips.append(b); }          // 选错了：这一项晃一下，可以再选
-      c.append(rows, chips); ex.append(c); paint();
-      // 1d：判断对错
-      const d = mk('div', 'ex-sec'); d.append(mk('p', 'ex-q', '1d  Circle T for true or F for false.')); const okD = new Set();
-      TF.forEach(([q, ans, k], i) => { const r = mk('div', 'ex-tf'), t = mk('span', 'ex-s', `${i + 1}. ${q}`), bt = mk('button', '', 'T'), bf = mk('button', '', 'F'), tip = mk('span', 'ex-tip', ''); for (const [b, v] of [[bt, true], [bf, false]]) b.onclick = () => { if (okD.has(i)) return; if (v === ans) { okD.add(i); b.classList.add('ok'); r.classList.add('ok'); tip.textContent = ''; if (okD.size === TF.length) { TB.done.d = true; check(); } } else { b.classList.add('no'); setTimeout(() => b.classList.remove('no'), 600); tip.textContent = `再读一下第 ${k.slice(1)} 段`; tip.onclick = () => goPara(k); } }; r.append(t, bt, bf, tip); d.append(r); });
-      ex.append(d);
+      const hd = mk('div', 'ex-hd'); hd.append(mk('b', '', 'Chopin’s melody')); const x = mk('button', 'ex-x', '×'); x.onclick = () => ex.classList.remove('on'); hd.append(x);
+      const staff = mk('div', 'ex-staff'); staff.innerHTML = '<svg viewBox="0 0 300 64"><g class="ln"><path d="M8 14h284M8 23h284M8 32h284M8 41h284M8 50h284"/></g><text x="10" y="50" class="clef">𝄞</text><g class="nt"></g></svg>';
+      const lead = mk('p', 'ex-lead', '每答对一题，乐谱上就多一个音。全部答对，听听是哪首曲子。');
+      ex.append(hd, staff, lead);
+      const nG = staff.querySelector('.nt');
+      const addNote = () => { const i = got.length; if (i >= NOC.length) return; got.push(NOC[i]); const m = NOC[i], step = { 70: 1, 72: 2, 75: 4, 77: 5, 79: 6, 82: 8, 84: 9 }[m] ?? 4, y = 50 - step * 4.5 + 9, xx = 48 + i * 20; nG.insertAdjacentHTML('beforeend', `<g class="n" style="--d:${0}ms"><ellipse cx="${xx}" cy="${y}" rx="5.2" ry="3.8" transform="rotate(-20 ${xx} ${y})"/><path d="M${xx + 4.6} ${y - 1}v-20"/></g>`); tone(m); if (got.length === NOC.length) setTimeout(() => { NOC.forEach((mm, k) => tone(mm, k * 0.38, 1.4, 0.26)); }, 900); };
+      // 1c：把段意贴到对应的段落上
+      const c = mk('div', 'ex-sec'); c.append(mk('p', 'ex-q', '<b>1c</b> 把每张纸条贴到它说的那一段')); c.firstChild.innerHTML = '<b>1c</b>Match each paragraph with its main idea.';
+      const slotsEl = mk('div', 'ex-slots'), tagsEl = mk('div', 'ex-tags'), slots = [];
+      IDEAS.forEach(([k], i) => { const sl = mk('div', 'ex-slot'), ws = (k === 'p5' ? P5.W.words : PARA_DATA[k].words).slice(0, 4).map((w) => w.w).join(' ') + '…'; sl.append(mk('i', '', String(i + 1)), mk('span', 'ex-first', ws)); sl.dataset.i = i; sl.title = '点一下听这一段开头 / 跳到这一段'; sl.onclick = () => { if (TB.pick != null) tryPut(TB.pick, i); else goPara(k); }; slotsEl.append(sl); slots.push({ el: sl, ok: false }); });
+      const order = [...IDEAS.keys()].sort((p1, p2) => ((p1 * 5 + 3) % 7) - ((p2 * 5 + 3) % 7));
+      const tags = order.map((j, n) => { const t = mk('div', 'ex-tag', IDEAS[j][1]); t.style.setProperty('--r', `${((n * 37) % 7) - 3}deg`); t.dataset.j = j; tagsEl.append(t); return t; });
+      const tryPut = (j, i) => { const t = tags.find((q) => +q.dataset.j === j), sl = slots[i]; TB.pick = null; tags.forEach((q) => q.classList.remove('pick')); if (!t || sl.ok) return; if (j === i) { sl.ok = true; sl.el.classList.add('ok'); sl.el.append(mk('span', 'ex-idea', IDEAS[j][1])); t.classList.add('gone'); addNote(); if (slots.every((q) => q.ok)) { TB.done.c = true; check(); } } else { t.classList.add('no'); sl.el.classList.add('no'); thud(); setTimeout(() => { t.classList.remove('no'); sl.el.classList.remove('no'); }, 550); } tbSync(); };
+      for (const t of tags) {          // 拖到格子上；也可以先点纸条、再点格子
+        t.addEventListener('pointerdown', (e) => {
+          e.preventDefault(); const j = +t.dataset.j, r0 = t.getBoundingClientRect(), dx = e.clientX - r0.left, dy = e.clientY - r0.top; let moved = false;
+          const ghost = t.cloneNode(true); ghost.classList.add('drag'); ghost.style.width = `${r0.width}px`; const mv = (ev) => { if (!moved && Math.hypot(ev.clientX - e.clientX, ev.clientY - e.clientY) < 5) return; if (!moved) { moved = true; document.body.append(ghost); t.classList.add('lift'); } ghost.style.left = `${ev.clientX - dx}px`; ghost.style.top = `${ev.clientY - dy}px`; slots.forEach((q) => { const rr = q.el.getBoundingClientRect(); q.el.classList.toggle('over', !q.ok && ev.clientX > rr.left && ev.clientX < rr.right && ev.clientY > rr.top && ev.clientY < rr.bottom); }); };
+          const up = (ev) => { removeEventListener('pointermove', mv); removeEventListener('pointerup', up); t.classList.remove('lift'); ghost.remove(); const tgt = slots.findIndex((q) => q.el.classList.contains('over')); slots.forEach((q) => q.el.classList.remove('over')); if (moved) { if (tgt >= 0) tryPut(j, tgt); } else { const was = TB.pick === j; tags.forEach((q) => q.classList.remove('pick')); TB.pick = was ? null : j; if (!was) t.classList.add('pick'); } };
+          addEventListener('pointermove', mv); addEventListener('pointerup', up);
+        });
+      }
+      c.append(slotsEl, tagsEl); ex.append(c);
+      // 1d：每句话下面两个琴键——白键 TRUE、黑键 FALSE
+      const d = mk('div', 'ex-sec'); d.append(mk('p', 'ex-q', '')); d.firstChild.innerHTML = '<b>1d</b>True or false? Press a key.'; const okD = new Set();
+      const tfs = mk('div', 'ex-tfs');
+      TF.forEach(([q, ans, k], i) => { const r = mk('div', 'ex-tf'), t = mk('p', 'ex-s', q), keys = mk('div', 'ex-keys'), bt = mk('button', 'ex-key w'), bf = mk('button', 'ex-key b'), tip = mk('span', 'ex-tip', ''); bt.innerHTML = '<span>TRUE</span>'; bf.innerHTML = '<span>FALSE</span>';
+        for (const [btn, v] of [[bt, true], [bf, false]]) btn.onclick = () => { if (okD.has(i)) return; btn.classList.add('down'); setTimeout(() => btn.classList.remove('down'), 160); if (v === ans) { okD.add(i); btn.classList.add('ok'); r.classList.add('ok'); tip.textContent = ''; addNote(); if (okD.size === TF.length) { TB.done.d = true; check(); } } else { btn.classList.add('no'); thud(); setTimeout(() => btn.classList.remove('no'), 550); tip.textContent = `回到第 ${k.slice(1)} 段再读一下 →`; tip.onclick = () => goPara(k); } tbSync(); };
+        keys.append(bt, bf); r.append(mk('i', 'ex-num', String(i + 1)), t, keys, tip); tfs.append(r); });
+      d.append(tfs); ex.append(d);
       const seal = (TB.seal = mk('div', 'ex-seal', '读完')); ex.append(seal);
       const check = () => { if (TB.done.c && TB.done.d) { seal.classList.add('on'); stamps.give('u7stage'); } };
       if (stamps.has?.('u7stage')) seal.classList.add('on');
