@@ -4943,17 +4943,6 @@
     "label": "Section B 1b · 翻开活页"
    },
    {
-    "lesson": "chopin",
-    "page": 74,
-    "bbox": [
-     60,
-     160,
-     505,
-     700
-    ],
-    "label": "Section B 1b · 翻开活页"
-   },
-   {
     "lesson": "u7talk",
     "page": 70,
     "bbox": [
@@ -5064,48 +5053,15 @@
     "label": "Section A 1c · 方向二 你就是课文里的那个人"
    },
    {
-    "lesson": "u7holo",
-    "page": 74,
-    "bbox": [
-     40,
-     380,
-     480,
-     600
-    ],
-    "label": "Section B 1b · 全息试做"
-   },
-   {
-    "lesson": "u7sand",
-    "page": 74,
-    "bbox": [
-     40,
-     380,
-     480,
-     600
-    ],
-    "label": "Section B 1b · 沙盘试做"
-   },
-   {
-    "lesson": "u7grow",
-    "page": 74,
-    "bbox": [
-     40,
-     380,
-     480,
-     600
-    ],
-    "label": "Section B 1b · 读到哪，长到哪"
-   },
-   {
     "lesson": "u7stage",
     "page": 74,
     "bbox": [
-     40,
-     380,
-     480,
-     600
+     60,
+     162,
+     458,
+     198
     ],
-    "label": "Section B 1b · 书中间的一出戏",
+    "label": "Section B 1b · 翻开活页",
     "noFigure": true
    }
   ]
