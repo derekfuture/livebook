@@ -122,6 +122,44 @@ export default {
     // ── 人：八个头高，关节一节一节能转；衣服、帽子、头发、手里的东西是关键处，做细
     const torso = (H, s) => { const p = [[0, -0.035], [s.hip * 0.85, -0.03], [s.hip, -0.004], [s.hip * 0.97, 0.035], [s.waist, 0.11], [s.chest * 0.96, 0.19], [s.chest, 0.228], [s.sho, 0.268], [s.sho * 0.8, 0.3], [s.neck * 1.5, 0.322], [s.neck, 0.333], [0, 0.336]]; const g = lathe(p.map(([r, y]) => [r * H, y * H]), 22); g.scale(1, 1, s.depth); return g; };
     const MAN = { hip: 0.066, waist: 0.058, chest: 0.074, sho: 0.08, neck: 0.022, depth: 0.66 }, WOMAN = { hip: 0.07, waist: 0.045, chest: 0.064, sho: 0.064, neck: 0.019, depth: 0.7 };
+    const FACES = [];          // 画上去的脸：眼睛、眉毛、嘴、腮红，换表情、会眨眼
+    const FACE_TEX = {};
+    const faceTex = (e) => {
+      if (FACE_TEX[e]) return FACE_TEX[e];
+      const t = canvasTex(256, 216, (x, w, h) => {
+        x.clearRect(0, 0, w, h); x.lineCap = 'round'; x.lineJoin = 'round';
+        const ink = '#2b1d18', lip = '#8e3b30', EX = 30, EY = 88;
+        const blush = (a) => { for (const sx of [-1, 1]) { const g = x.createRadialGradient(128 + sx * 44, 122, 1, 128 + sx * 44, 122, 17); g.addColorStop(0, `rgba(226,120,110,${a})`); g.addColorStop(1, 'rgba(226,120,110,0)'); x.fillStyle = g; x.fillRect(128 + sx * 44 - 18, 104, 36, 36); } };
+        const dot = (rx, ry, dy = 0) => { for (const sx of [-1, 1]) { x.fillStyle = ink; x.beginPath(); x.ellipse(128 + sx * EX, EY + dy, rx, ry, 0, 0, 7); x.fill(); x.fillStyle = 'rgba(255,255,255,.85)'; x.beginPath(); x.arc(128 + sx * EX + 2, EY + dy - ry * 0.4, Math.max(1.4, rx * 0.32), 0, 7); x.fill(); } };
+        const shut = (up) => { x.strokeStyle = ink; x.lineWidth = 5; for (const sx of [-1, 1]) { x.beginPath(); if (up) x.arc(128 + sx * EX, EY + 5, 9, Math.PI * 1.15, Math.PI * 1.85); else x.arc(128 + sx * EX, EY - 5, 9, Math.PI * 0.15, Math.PI * 0.85); x.stroke(); } };
+        const brows = (lift = 0, tilt = 0) => { x.strokeStyle = ink; x.lineWidth = 5; for (const sx of [-1, 1]) { x.beginPath(); x.moveTo(128 + sx * (EX - 11), 58 - lift + tilt * 6); x.lineTo(128 + sx * (EX + 11), 58 - lift - tilt * 2); x.stroke(); } };
+        const mouth = (kind) => {
+          x.strokeStyle = lip; x.fillStyle = lip; x.lineWidth = 5;
+          if (kind === 'line') { x.beginPath(); x.moveTo(116, 158); x.lineTo(140, 158); x.stroke(); }
+          else if (kind === 'smile') { x.beginPath(); x.arc(128, 146, 15, Math.PI * 0.2, Math.PI * 0.8); x.stroke(); }
+          else if (kind === 'open') { x.beginPath(); x.moveTo(110, 150); x.quadraticCurveTo(128, 182, 146, 150); x.closePath(); x.fill(); x.fillStyle = '#d97f74'; x.beginPath(); x.ellipse(128, 164, 8, 4, 0, 0, 7); x.fill(); }
+          else if (kind === 'o') { x.beginPath(); x.ellipse(128, 160, 7, 9, 0, 0, 7); x.fill(); }
+          else if (kind === 'down') { x.beginPath(); x.arc(128, 174, 14, Math.PI * 1.22, Math.PI * 1.78); x.stroke(); }
+          else if (kind === 'soft') { x.beginPath(); x.arc(128, 150, 11, Math.PI * 0.28, Math.PI * 0.72); x.stroke(); }
+        };
+        const E = {
+          neutral: () => { dot(6.5, 8.5); brows(); mouth('soft'); },
+          blink: () => { shut(false); brows(); mouth('soft'); },
+          listen: () => { dot(6.5, 8.5); brows(4, 0.6); mouth('line'); },
+          smile: () => { dot(6.5, 8); brows(2); mouth('smile'); blush(0.45); },
+          joy: () => { shut(true); brows(5); mouth('open'); blush(0.6); },
+          surprise: () => { dot(8, 10.5); brows(10); mouth('o'); },
+          sad: () => { dot(5.5, 7, 2); brows(2, -1.6); mouth('down'); },
+          focus: () => { shut(false); brows(0); mouth('soft'); },
+          proud: () => { dot(6.5, 5, 2); x.strokeStyle = ink; x.lineWidth = 5; for (const sx of [-1, 1]) { x.beginPath(); x.moveTo(128 + sx * (EX - 9), EY - 3); x.lineTo(128 + sx * (EX + 9), EY - 3); x.stroke(); } brows(-2, 0.4); mouth('line'); },
+          sing: () => { shut(false); brows(4); mouth('o'); blush(0.35); },
+        };
+        (E[e] || E.neutral)();
+      });
+      return (FACE_TEX[e] = t);
+    };
+    const setFace = (P, e) => { if (!P || !P.faceM) return; P.face = e; if (!P.blinkNow) P.faceM.map = faceTex(e); };
+    const faceTick = (dt) => { for (const P of FACES) { if (!P.root.visible) continue; P.blinkT = (P.blinkT ?? 1 + Math.random() * 3) - dt; const can = !['joy', 'focus', 'sing'].includes(P.face); if (P.blinkNow) { if (P.blinkT < 0) { P.blinkNow = false; P.faceM.map = faceTex(P.face); P.blinkT = 2 + Math.random() * 3.5; } } else if (P.blinkT < 0 && can) { P.blinkNow = true; P.faceM.map = faceTex('blink'); P.blinkT = 0.13; } else if (P.blinkT < 0) P.blinkT = 1.5; } };
     const body = (H, L, shX) => {
       const P = { H, root: new THREE.Group(), upperLen: 0.165 * H, foreLen: 0.15 * H };
       const hips = (P.hips = joint(P.root, 0, 0.5 * H, 0));
@@ -139,7 +177,7 @@ export default {
       const head = (P.head = joint(neck, 0, 0.085 * H, 0));
       const sk = mesh(new THREE.SphereGeometry(0.058 * H, 22, 16), L.skin, head); sk.scale.set(0.9, 1.12, 0.98);
       const nose = mesh(new THREE.ConeGeometry(0.009 * H, 0.024 * H, 6), L.skin, head, 0, -0.006 * H, 0.056 * H); nose.rotation.x = Math.PI / 2;
-      for (const s of [-1, 1]) { const e = mesh(new THREE.SphereGeometry(0.0072 * H, 10, 8), L.eye, head, s * 0.02 * H, 0.009 * H, 0.0505 * H); e.scale.set(1, 1.25, 0.6); const br = mesh(new THREE.BoxGeometry(0.02 * H, 0.0035 * H, 0.004 * H), L.eye, head, s * 0.021 * H, 0.024 * H, 0.05 * H); br.rotation.z = -s * 0.12; }          // 眼睛、眉毛：脸是关键处，不能是一张白板
+      { const fm = new THREE.MeshStandardMaterial({ map: faceTex('neutral'), transparent: true, alphaTest: 0.35, roughness: 0.8, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2 }); fm.userData.inkKeepTextures = true; fm.userData.base = new THREE.Color(1, 1, 1); const fc = mesh(new THREE.SphereGeometry(0.0592 * H, 28, 20, Math.PI / 2 - 0.9, 1.8, Math.PI / 2 - 0.75, 1.5), fm, head); fc.scale.set(0.9, 1.12, 0.98); fc.userData.noOutline = true; fc.userData.noFrame = true; fc.raycast = () => {}; fc.renderOrder = 2; P.faceM = fm; P.face = 'neutral'; FACES.push(P); head.scale.setScalar(1.22); }          // 画上去的脸（会换表情、会眨眼）；头稍大一点，投屏也看得清表情          // 眼睛、眉毛：脸是关键处，不能是一张白板
       for (const s of [-1, 1]) {
         const sj = joint(spine, s * shX * H, 0.285 * H, 0); mesh(limb(0.024 * H, 0.019 * H, 0.165 * H, 0.002 * H), L.upper, sj);
         const ej = joint(sj, 0, -0.165 * H, 0); mesh(limb(0.018 * H, 0.014 * H, 0.15 * H, 0.002 * H), L.fore, ej);
@@ -161,7 +199,7 @@ export default {
       const pants = kind === 'folkMan' ? mk(0xffffff, 0.88, { map: stripeTex }) : kind === 'folkWoman' ? mk(0xece6da, 0.9) : mk(kind === 'chopin' ? 0x4a4a52 : 0x353740, 0.8);
       const L = { thigh: pants, shin: folk ? boot : pants, foot: boot, torso: coat || shirt, upper: coat || shirt, fore: kind === 'nobleWoman' ? mk(0xf3efe6, 0.85) : coat || shirt, skin, eye: mk(0x2a1d16, 0.5), shape: woman ? WOMAN : MAN };
       const P = body(H, L, woman ? 0.077 : 0.09);
-      P.mats = mats; P.kind = kind;
+      P.mats = mats; P.kind = kind; if (P.faceM) mats.push(P.faceM);
       const hair = mk(o.hair ?? 0x3a2518, 0.92);
       const red = mk(0xbd272d, 0.68);
       if (kind === 'folkMan') {
@@ -826,7 +864,7 @@ export default {
       frameBox('stage', -0.02, 0.27, 0.0, 1.04, 0.54, 1.0, TH);          // 七段共用的取景：整个小剧场是主体，书在它四周
       // 第 1、2 段：舒曼和两位绅士（礼帽能摘下来）
       SX.gents = [figure('nobleMan', 0.35, { coat: 0x3d2b20, hair: 0x2e231a }), figure('nobleMan', 0.34, { coat: 0x22283a, hair: 0x7a6c5a }), figure('nobleMan', 0.335, { coat: 0x2d3a2c, hair: 0x4a3b2a })];
-      SX.gentHome = [new V3(0.16, 0, 0.1), new V3(0.3, 0, -0.03), new V3(0.33, 0, 0.19)]; SX.gentFrom = [new V3(0.46, 0, 0.1), new V3(0.47, 0, -0.03), new V3(0.46, 0, 0.21)];
+      SX.gentHome = [new V3(0.2, 0, -0.12), new V3(0.12, 0, 0.17), new V3(0.33, 0, 0.15)]; SX.gentFrom = [new V3(0.47, 0, -0.12), new V3(0.46, 0, 0.17), new V3(0.47, 0, 0.15)];
       SX.gents.forEach((P, i) => {
         const hm = M(0x161414, 0.5); P.mats.push(hm); const H = P.H;
         const hat = (P.topHat = joint(P.head, 0, 0.046 * H, -0.004 * H)); mesh(new THREE.CylinderGeometry(0.031 * H, 0.033 * H, 0.075 * H, 18), hm, hat, 0, 0.038 * H, 0); mesh(new THREE.CylinderGeometry(0.056 * H, 0.056 * H, 0.006 * H, 22), hm, hat, 0, 0.003 * H, 0);
@@ -908,6 +946,22 @@ export default {
         const g = joint(SX.mapG, 0, 0, 0); mesh(geo, [mm, edgeM], g, 0, 0, 0); SX.mapP.push({ g, dir: dirs[k], m: mm, tint: new THREE.Color(tints[k]) });
       }
       SX.all = [...SX.gents, SX.kid, SX.teacher, SX.chopinUp, SX.student, ...SX.today, ...SX.mourners, SX.child, SX.elder];
+      // 表情的底子：弹琴的人专注、合眼；送葬的人难过；一老一小在笑；村里跳舞的人开心；看不起民间音乐的贵族一脸傲气
+      setFace(OBJ.chopin, 'focus'); setFace(SX.student, 'focus'); setFace(SX.violinist, 'focus'); setFace(SX.singer, 'sing'); setFace(SX.chopinUp, 'smile'); setFace(SX.teacher, 'smile');
+      SX.mourners.forEach((P) => setFace(P, 'sad')); setFace(SX.child, 'smile'); setFace(SX.elder, 'smile');
+      for (const P of [OBJ.fiddler, OBJ.man, OBJ.woman]) setFace(P, 'joy'); OBJ.nobles.forEach((P) => setFace(P, 'proud'));
+      // 空气：光里的浮尘、舞台的光柱、窗下的一块光、广场上的薄雾
+      const soft = canvasTex(64, 64, (x, w, h) => { const g = x.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2); g.addColorStop(0, 'rgba(255,255,255,1)'); g.addColorStop(0.4, 'rgba(255,255,255,.45)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, w, h); });
+      { const N = 150, pos = new Float32Array(N * 3); SX.dustB = []; for (let i = 0; i < N; i++) { const b = [-0.42 + Math.random() * 0.84, 0.04 + Math.random() * 0.4, -0.3 + Math.random() * 0.5, Math.random() * 6.3]; SX.dustB.push(b); pos.set(b.slice(0, 3), i * 3); }
+        const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+        SX.dust = new THREE.Points(g, new THREE.PointsMaterial({ map: soft, size: 0.007, color: 0xfff1d0, transparent: true, opacity: 0, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false }));
+        SX.dust.userData.noFrame = true; SX.dust.raycast = () => {}; SX.dust.frustumCulled = false; SX.dust.renderOrder = 20; TH.add(SX.dust); SX.dustK = 0; }
+      const fade = (a, b) => canvasTex(16, 128, (x, w, h) => { const g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, `rgba(255,255,255,${a})`); g.addColorStop(1, `rgba(255,255,255,${b})`); x.fillStyle = g; x.fillRect(0, 0, w, h); });
+      const glow = (map, col, op) => { const m = new THREE.MeshBasicMaterial({ map, color: col, transparent: true, opacity: op, depthWrite: false, blending: THREE.AdditiveBlending, side: THREE.DoubleSide, toneMapped: false }); m.userData.glowOp = op; return m; };
+      { const cone = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.2, 0.62, 40, 1, true), glow(fade(0.05, 0.5), 0xffe2a8, 0.16)); cone.position.set(-0.05, 0.045 + 0.31, -0.17); cone.userData.noFrame = true; cone.userData.noOutline = true; cone.raycast = () => {}; cone.renderOrder = 21; SX.stage2.g.add(cone); }          // 第 2 段：一束光从上面打到琴上
+      { const pool = new THREE.Mesh(new THREE.PlaneGeometry(0.36, 0.26), glow(canvasTex(128, 96, (x, w, h) => { const g = x.createRadialGradient(w / 2, h / 2, 4, w / 2, h / 2, w * 0.55); g.addColorStop(0, 'rgba(255,255,255,.9)'); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; x.fillRect(0, 0, w, h); x.globalCompositeOperation = 'destination-out'; x.fillStyle = 'rgba(0,0,0,.55)'; x.fillRect(w / 2 - 2, 0, 4, h); x.fillRect(0, h / 2 - 2, w, 4); }), 0xfff3d6, 0.32)); pool.rotation.x = -Math.PI / 2; pool.position.set(-0.12, 0.004, -0.08); pool.userData.noOutline = true; pool.raycast = () => {}; pool.renderOrder = 3; SX.room4.g.add(pool);          // 第 4 段：窗下地上一块光（窗格的影子）
+        const shaft = new THREE.Mesh(new THREE.PlaneGeometry(0.34, 0.42), glow(fade(0.35, 0.0), 0xfff6e0, 0.13)); shaft.position.set(-0.16, 0.2, -0.24); shaft.rotation.x = -0.62; shaft.userData.noFrame = true; shaft.userData.noOutline = true; shaft.raycast = () => {}; shaft.renderOrder = 21; SX.room4.g.add(shaft); }          // 从窗口斜着落下来的一道光
+      SX.mist = []; for (let i = 0; i < 6; i++) { const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: soft, color: 0xd9dfe8, transparent: true, opacity: 0, depthWrite: false, toneMapped: false })); sp.scale.set(0.42, 0.12, 1); sp.position.set(-0.4 + i * 0.16, 0.05 + (i % 2) * 0.03, -0.15 + (i % 3) * 0.14); sp.userData.noFrame = true; sp.raycast = () => {}; sp.renderOrder = 22; sp.visible = false; TH.add(sp); SX.mist.push({ sp, x0: sp.position.x, ph: i * 1.7 }); } SX.mistK = 0; SX.mistTo = 0;          // 第 7 段：广场上一层薄雾
     };
     const parchTex = () => canvasTex(1024, 1024, (x, w, h) => {          // 第 3 段的老地图：1830 年代从巴黎到华沙这一片（海岸线、河流、阿尔卑斯山；北在后）
       const P = ([px, pz]) => [(px + 0.5) * w, (pz + 0.5) * h], line = (pts, close) => { x.beginPath(); pts.forEach((p, i) => { const [a, b] = P(p); if (i) x.lineTo(a, b); else x.moveTo(a, b); }); if (close) x.closePath(); };
@@ -936,6 +990,7 @@ export default {
     const sxReset = () => {          // 从头读（第一次打开、重读这一段）：这几段的东西都收起来
       for (const P of SX.all) { P.root.visible = false; P.root.scale.setScalar(1); P.sxPop = null; P.sxWalk = null; P.sxYaw = null; }
       for (const P of SX.mourners) { P.root.position.copy(P.from); for (const m of P.clothes) m.userData.base.copy(P.black); } SX.colorK = SX.colorTo = 0; SX.crowdG.visible = false;
+      SX.gents.forEach((P) => setFace(P, 'neutral')); SX.mourners.forEach((P) => setFace(P, 'sad')); SX.mistTo = 0;
       SX.pops.clear(); SX.walks.length = 0; SX.hideAfter = null; SX.p5reset = false; SX.liftBy = null;
       SX.gents.forEach((P, i) => { P.root.position.copy(SX.gentFrom[i]); });
       Object.assign(SX, { fly: null, litN: 0, litTo: 0, spiK: 0, spiTo: 0, hatK: 0, hatTo: 0, clapK: 0, clapTo: 0, soulT: -1, sway: 0, swayTo: 0, apart: 0, apartTo: 0, mapK: 0, mapTo: 0, mapGlow: 0, mapGlowTo: 0, parisGlow: 0, parisGlowTo: 0, grow: 1, growTo: 1, roadK: 0, roadTo: 0, kidWalk: null, lid: 0, lidTo: 0, march: 0, marchTo: 0, glowIn: 0, glowInTo: 0, fgTo: null, pianoMove: null });
@@ -955,7 +1010,7 @@ export default {
       { let n = 0; for (const F of [...OBJ.all, OBJ.altA, OBJ.altB, ...SX.all]) if (!fk.has(F)) { if (F.root.visible) popOut(F, Math.min(0.3, 0.035 * n++)); else popOut(F); } }          // 人一个接一个退场，不是一下子全没了
       SX.hideAfter = [...(keep.has('gents') ? [] : [SX.gentG]), SX.todayG, SX.crowdG];
       Object.assign(SX, { litTo: 0, spiTo: 0, hatTo: 0, clapTo: 0, swayTo: 0, mapTo: 0, mapGlowTo: 0, parisGlowTo: 0, roadTo: 0, lidTo: 0, marchTo: 0, glowInTo: 0, kidWalk: null }); SX.soulT = -1; SX.fly = null; SX.flySheet.visible = false; SX.score.visible = false;
-      if (SX.townV) { if (SX.parch.visible && SX.parchTo > 0) SX.parchHold = 0.001; else SX.parchTo = 0; } SX.mournT = 0; SX.colorTo = 0;
+      if (SX.townV) { if (SX.parch.visible && SX.parchTo > 0) SX.parchHold = 0.001; else SX.parchTo = 0; } SX.mournT = 0; SX.mistTo = 0; if (key !== 'p2') SX.gents.forEach((P) => setFace(P, 'neutral')); SX.colorTo = 0;
       SX.fgTo = key === 'p6' ? MAPC : key === 'p5' ? null : FGHOME;
       wordsOut(); ghostsOut(); REPLAY.kind = null; for (const k in TMP_ST) delete TMP_ST[k];
       for (const k of MAIN) { RIM[k].to = 0; RIM[k].pulse = -1; RINGS[k].holdTo = 0; } GZ.to = 0; GZ.until = 0; WAVE.t = -1; WAVE.m.material.opacity = 0;
@@ -982,13 +1037,13 @@ export default {
           { at: 0, run: () => { G.growTo = 0; G.floorTo = 0; blob.userData.to = 0; pianoAt(-0.13, -0.1); rise(SX.room, 0); OBJ.chandTo = 1; mood('candle'); pianoOn(0.25); focus('chopin', { ang: 0.18, I: 1.2 }); MEL.sTo = 1; MEL.delay = 0.7; } },          // 夜里，烛光沙龙的一角：年轻的肖邦在弹
           { at: 3, run: () => { SX.gentG.visible = true; SX.gents.forEach((P, i) => { P.root.position.copy(SX.gentFrom[i]); popIn(P, i * 0.2); walkTo(P, SX.gentHome[i], 1.5, 0.2 + i * 0.25, [-0.26, -0.13]); }); } },          // the great composer：舒曼和两位绅士走进来
           { at: 4, run: () => { look('bal', () => thPos(SX.gents[0].root, 0.18), { ang: 0.17, I: 1.1 }); auto2('bal', 'Robert Schumann'); } },
-          { at: 7, run: () => { const P = SX.gents[0]; walkTo(P, P.root.position.clone().add(new V3(-0.05, 0, -0.02)), 0.9, 0, [-0.26, -0.13]); P.head.rotation.z = 0.12; } },          // first heard：舒曼往琴边走近一步，侧着头听
+          { at: 7, run: () => { setFace(SX.gents[0], 'listen'); const P = SX.gents[0]; walkTo(P, P.root.position.clone().add(new V3(-0.05, 0, -0.02)), 0.9, 0, [-0.26, -0.13]); P.head.rotation.z = 0.12; } },          // first heard：舒曼往琴边走近一步，侧着头听
           { at: 9, run: () => { auto2('chopin', 'a work'); } },
           { at: 14, run: () => { focus('chopin', { ang: 0.17, I: 1.2 }); auto2('chopin', 'young Chopin'); } },          // which was written by young Chopin：光回到弹琴的人身上
           { at: 16, run: () => { const P = SX.gents[0]; P.head.rotation.z = 0; turnTo(P, 0.36, 0.1); look('bal', () => thPos(SX.gentG, 0.18), { ang: 0.24, I: 1.0 }); ACT.chopin.dimTo = 0.3; } },          // he said：他转过身对两位绅士说
-          { at: 18, run: () => { SX.hatTo = 1; auto2('bal', 'Hats off, gentlemen!'); } },          // Hats off, gentlemen! 三个人一起脱帽
+          { at: 18, run: () => { SX.gents.forEach((P) => setFace(P, 'joy')); SX.hatTo = 1; auto2('bal', 'Hats off, gentlemen!'); } },          // Hats off, gentlemen! 三个人一起脱帽
           { at: 20, run: () => { SX.gents.forEach((P) => turnTo(P, -0.26, -0.13)); } },
-          { at: 21, run: () => { OBJ.chandTo = 1; mood('gold'); rimOn('chopin', 1, false); bump('chopin'); focus('chopin', { ang: 0.22, I: 1.3 }); ACT.bal.dimTo = 0; auto2('chopin', 'A genius!'); } },          // A genius! 吊灯全亮，光落到他身上
+          { at: 21, run: () => { setFace(SX.gents[0], 'surprise'); OBJ.chandTo = 1; mood('gold'); rimOn('chopin', 1, false); bump('chopin'); focus('chopin', { ang: 0.22, I: 1.3 }); ACT.bal.dimTo = 0; auto2('chopin', 'A genius!'); } },          // A genius! 吊灯全亮，光落到他身上
         ],
         tableau: [() => { ACT.chopin.dimTo = 0; ACT.bal.dimTo = 0; RIM.chopin.to = 0.45; RIM.bal.to = 0.25; SP.follow = 'chopin'; }],
       },
@@ -999,7 +1054,7 @@ export default {
             [[-0.16, 0.2], [0.02, 0.25], [0.19, 0.2]].forEach(([x, z], i) => { const P = SX.gents[i], to = new V3(x, 0, z); if (!P.root.visible) { P.root.position.copy(to); popIn(P, 0.25 + i * 0.15); turnTo(P, x * 0.4, -0.3); } else walkTo(P, to, 1.6, i * 0.15, [x * 0.4, -0.3]); }); } },          // 音乐会：台上是他和琴，台下三位绅士面向舞台
           { at: 5, run: () => { rimOn('chopin', 0.8, true); mood('gold'); auto2('chopin', 'one of the greatest musicians'); } },
           { at: 12, run: () => { mood('candle'); } },
-          { at: 18, run: () => { SX.clapTo = 1; ACT.bal.dimTo = 0; } },          // he was celebrated as …：台下鼓掌
+          { at: 18, run: () => { SX.clapTo = 1; ACT.bal.dimTo = 0; SX.gents.forEach((P) => setFace(P, 'smile')); } },          // he was celebrated as …：台下鼓掌
           { at: 22, run: () => { auto2('chopin', 'the world’s greatest pianists'); } },
           { at: 26, run: () => { SX.clapTo = 0; SX.candleG.visible = true; SX.litTo = 30; mood('dim'); focus('chopin', { ang: 0.32, I: 0.7 }); } },          // even though he only gave around 30 concerts：台口 30 支蜡烛一支支点亮
           { at: 31, run: () => { auto2('chopin', 'around 30 concerts'); } },
@@ -1066,11 +1121,11 @@ export default {
           bal: (t) => (/school/.test(t || '') ? toTH(SX.school7.g, 0, 0.22, 0) : /pianist/.test(t || '') ? toTH(SX.student.root, 0, 0.36, 0) : /film|TV/.test(t || '') ? toTH(SX.tv.g, 0, 0.3, 0) : /listener/.test(t || '') ? thPos(SX.elder.root, 0.4) : toTH(SX.crowdG, 0, 0.42, 0)),
         },
         beats: [
-          { at: 0, run: () => { G.growTo = 0; G.floorTo = 0; blob.userData.to = 0; rise(SX.plaza, 0); mood('dusk'); pianoAt(-0.3, 0.15); pianoOn(0.2); OBJ.plTo = 0.4; focus('chopin', { ang: 0.16, I: 1.1 }); } },          // When Chopin died …：黄昏，广场上他还在弹
+          { at: 0, run: () => { G.growTo = 0; G.floorTo = 0; blob.userData.to = 0; rise(SX.plaza, 0); mood('dusk'); SX.mistTo = 1; pianoAt(-0.3, 0.15); pianoOn(0.2); OBJ.plTo = 0.4; focus('chopin', { ang: 0.16, I: 1.1 }); } },          // When Chopin died …：黄昏，广场上他还在弹
           { at: 2, run: () => { popOut(OBJ.chopin); MEL.sTo = 0; OBJ.plTo = 0; SX.lidTo = 1; } },          // died：弹琴的人不见了，琴盖慢慢合上
           { at: 6, run: () => { rise(SX.church, 0); } },          // 玛德莲教堂立起来
           { at: 8, run: () => { SX.crowdG.visible = true; SX.mourners.forEach((P, i) => { P.root.position.copy(P.from); for (const m of P.clothes) m.userData.base.copy(P.black); popIn(P, 0.1 + i * 0.12); walkTo(P, P.to, 1.9, 0.15 + i * 0.12, [0.02, -0.2]); }); look('bal', () => new V3(0.24, 0.06, 0.12), { ang: 0.32, I: 0.9 }); auto2('bal', 'thousands of people'); } },          // thousands of people travelled from faraway countries：一身黑的人从远处走来，停在教堂前
-          { at: 19, run: () => { mood('day'); sink(SX.church, 0.3); SX.colorTo = 1; SX.mourners.forEach((P) => turnTo(P, -0.3, 0.15)); SP.Ito = 0.5; } },          // Today：天亮，教堂沉下去，同一群人的衣服有了颜色，转身向着钢琴
+          { at: 19, run: () => { mood('day'); sink(SX.church, 0.3); SX.colorTo = 1; SX.mistTo = 0; SX.mourners.forEach((P) => { turnTo(P, -0.3, 0.15); setFace(P, 'smile'); }); SP.Ito = 0.5; } },          // Today：天亮，教堂沉下去，同一群人的衣服有了颜色，转身向着钢琴
           { at: 20, run: () => { auto2('bal', 'people around the world'); } },
           { at: 24, run: () => { SX.lidTo = 0; MEL.sTo = 1; MEL.delay = 0.4; } },          // still listen：琴盖打开，琴声又响起来
           { at: 28, run: () => { rimOn('chopin', 0.8, true); auto2('chopin', 'moving and often sad music'); } },
@@ -1083,6 +1138,10 @@ export default {
       },
     };
     const sxUpdate = (t, dt, dtR) => {          // 这几段的人和道具每帧怎么动
+      { const want = S.mode === 'idle' ? 0 : ({ p1: 0.75, p2: 0.6, p4: 0.85 }[CUR] || 0); SX.dustK = damp(SX.dustK, want, 1.2, dtR); SX.dust.material.opacity = SX.dustK; SX.dust.visible = SX.dustK > 0.01;
+        if (SX.dust.visible) { const a = SX.dust.geometry.attributes.position; SX.dustB.forEach((b, i) => { const y = 0.04 + ((b[1] - 0.04 + t * 0.006) % 0.4); a.setXYZ(i, b[0] + Math.sin(t * 0.3 + b[3]) * 0.02, y, b[2] + Math.cos(t * 0.25 + b[3]) * 0.015); }); a.needsUpdate = true; } }
+      SX.mistK = damp(SX.mistK, SX.mistTo, SX.mistTo > SX.mistK ? 0.8 : 1.4, dtR); for (const m of SX.mist) { m.sp.visible = SX.mistK > 0.01; m.sp.material.opacity = SX.mistK * 0.42; m.sp.position.x = m.x0 + Math.sin(t * 0.12 + m.ph) * 0.05; }
+      if (OBJ.nobles) for (const P of OBJ.nobles) { const e = (OBJ.clap ?? 0) > 0.5 ? 'smile' : 'proud'; if (P.face !== e) setFace(P, e); }
       for (const F of SX.pops) {
         const p = F.sxPop; if (!p) { SX.pops.delete(F); continue; }
         if (p.out && F.pop && F.pop.t === 1) { F.sxPop = null; SX.pops.delete(F); F.root.scale.setScalar(1); continue; }          // 第 5 段的老代码又把他显示出来了：不退了
@@ -1186,10 +1245,14 @@ export default {
     };
 
     // ── 状态
-    const S = { mode: 'idle', si: 0, wi: -1, bi: 0, ts: 1, tsTo: 1, t: 0, endFreeze: false, readPos: 0, sayEnd: 0, hover: false, pulsed: new Set(), rate: 1, flow: 'cont', contT: 0, L: { light: true, ring: false, words: true, terms: true } };
+    const S = { mode: 'idle', si: 0, wi: -1, bi: 0, ts: 1, tsTo: 1, t: 0, endFreeze: false, readPos: 0, sayEnd: 0, hover: false, pulsed: new Set(), rate: 1, flow: 'cont', contT: 0, L: { light: true, ring: false, words: true, terms: true, pcard: true, wcard: true }, stopSi: -1 };
     const audio = new Audio(); audio.preload = 'auto'; audio.src = AUD + 'p5.m4a';
     let fake = null;
     const tNow = () => (fake ? fake.t : audio.currentTime);
+    const CARDS = {"p1": {"when": {"pos": "conj", "role": "引导时间状语从句", "scene": "夜里烛光沙龙的一角，年轻的肖邦在琴边弹着。", "links": [["schumann", "从句主语"], ["heard", "从句谓语"]]}, "great": {"pos": "noun", "role": "称谓，作主语的同位语", "scene": "舒曼和两位绅士一起走进沙龙。", "links": [["schumann", "被修饰（称谓）"]]}, "schumann": {"pos": "noun", "role": "从句主语", "scene": "舒曼身上亮起光圈，成了被追踪的人。", "links": [["great", "同位（称谓）"], ["heard", "谓语"], ["said", "被指代"]]}, "first": {"pos": "adv", "role": "状语（修饰 heard）", "scene": "", "links": [["heard", "被修饰"]]}, "heard": {"pos": "verb", "role": "谓语 · 一般过去时", "scene": "舒曼往琴边走近一步，侧着头听。", "links": [["schumann", "主语"], ["work", "宾语"], ["first", "修饰"]]}, "work": {"pos": "noun", "role": "宾语（heard 的宾语）", "scene": "这部作品对应到弹琴的肖邦，他身上亮起标记。", "links": [["heard", "谓语"], ["which", "被指代"]]}, "which": {"pos": "pron", "role": "引导定语从句，在从句中作主语", "scene": "", "links": [["work", "指代"], ["written", "谓语"]]}, "written": {"pos": "verb", "role": "谓语 · 一般过去时被动", "scene": "", "links": [["which", "主语"], ["young", "动作的执行者（by 后）"]]}, "young": {"pos": "noun", "role": "by 的宾语（写作的人）", "scene": "光回到弹琴的年轻肖邦身上。", "links": [["written", "谓语（被动）"], ["work", "被写出的作品"]]}, "said": {"pos": "verb", "role": "主语 he + 谓语 said · 一般过去时", "scene": "舒曼转过身，对两位绅士说话。", "links": [["schumann", "指代"], ["hatsoff", "引出（说的内容）"]]}, "hatsoff": {"pos": "phr", "role": "直接引语，祈使句", "scene": "舒曼和两位绅士一起脱帽。", "links": [["gentlemen", "呼语"], ["said", "被引出"]]}, "gentlemen": {"pos": "noun", "role": "呼语（称呼对方）", "scene": "三个人脱完帽，转回面向钢琴。", "links": [["hatsoff", "所在的祈使句"]]}, "genius": {"pos": "noun", "role": "直接引语里的省略句，指肖邦", "scene": "吊灯全亮，光落到肖邦身上。", "links": [["young", "指代"], ["hatsoff", "并列的话"]]}}, "p2": {"frederic": {"pos": "noun", "role": "主语", "scene": "舞台上他在弹琴，台下三位绅士面向舞台。", "links": [["years", "被补充（生卒年）"], ["considered", "谓语"]]}, "years": {"pos": "num", "role": "同位语（生卒年）", "scene": "", "links": [["frederic", "被补充"]]}, "considered": {"pos": "verb", "role": "谓语 · 一般现在时被动", "scene": "", "links": [["frederic", "主语"], ["greatest", "主语补足语"]]}, "greatest": {"pos": "noun", "role": "主语补足语（is considered 后）", "scene": "他身上亮起金色光，称号升起来。", "links": [["considered", "被补足的谓语"], ["history", "被修饰"]]}, "history": {"pos": "phr", "role": "介词短语，作后置定语（修饰 musicians）", "scene": "", "links": [["greatest", "被修饰"]]}, "during": {"pos": "prep", "role": "引导时间状语", "scene": "", "links": [["lifetime", "宾语"], ["celebrated", "被限定的谓语"]]}, "lifetime": {"pos": "noun", "role": "during 的宾语", "scene": "", "links": [["during", "引导词"]]}, "he": {"pos": "pron", "role": "主语", "scene": "", "links": [["frederic", "指代"], ["celebrated", "谓语"]]}, "celebrated": {"pos": "verb", "role": "谓语 · 一般过去时被动", "scene": "台下三位绅士鼓掌。", "links": [["he", "主语"], ["pianists", "as 后的补足语"]]}, "pianists": {"pos": "noun", "role": "as 后的补足语（被誉为……）", "scene": "肖邦身上升起“钢琴家”的标记。", "links": [["celebrated", "谓语"]]}, "eventhough": {"pos": "conj", "role": "引导让步状语从句", "scene": "鼓掌停下，灯光暗下来，台口的蜡烛开始点亮。", "links": [["only", "从句谓语"], ["he", "从句主语"]]}, "only": {"pos": "verb", "role": "从句谓语 · 一般过去时（only 修饰 gave）", "scene": "", "links": [["he", "主语"], ["concerts", "宾语"], ["eventhough", "引导词"]]}, "concerts": {"pos": "noun", "role": "宾语（gave 的宾语）", "scene": "台口三十支蜡烛，一支支点亮。", "links": [["only", "谓语"]]}, "also": {"pos": "phr", "role": "主语 He + 系动词 was + 副词 also", "scene": "舞台灯光转回暖色的烛光。", "links": [["gifted", "表语"]]}, "gifted": {"pos": "noun", "role": "表语", "scene": "", "links": [["also", "系动词与主语"], ["who", "被修饰"]]}, "who": {"pos": "pron", "role": "引导定语从句，在从句中作主语", "scene": "乐谱一页页从琴里飞出来。", "links": [["gifted", "指代"], ["leftbehind", "谓语"]]}, "leftbehind": {"pos": "verb", "role": "从句谓语 · 一般过去时", "scene": "谱页一页页飞出，绕着往上叠。", "links": [["who", "主语"], ["works", "宾语"]]}, "works": {"pos": "noun", "role": "宾语（left behind 的宾语）", "scene": "谱页叠成一座慢慢转的高塔。", "links": [["leftbehind", "谓语"]]}}, "p3": {"chopin": {"pos": "noun", "role": "主语", "scene": "地图铺开，小肖邦站在村口的路上。", "links": [["born", "谓语"], ["he", "被指代"]]}, "born": {"pos": "verb", "role": "谓语 · 一般过去时被动", "scene": "", "links": [["chopin", "主语"], ["village", "地点状语"]]}, "village": {"pos": "noun", "role": "地点状语（in 的宾语）", "scene": "地图上的村子亮起标记。", "links": [["born", "被修饰的谓语"]]}, "he": {"pos": "pron", "role": "主语", "scene": "", "links": [["chopin", "指代"]]}, "attend": {"pos": "verb", "role": "谓语 · 一般过去时否定", "scene": "", "links": [["he", "主语"], ["school", "宾语"], ["until", "时间限定"]]}, "school": {"pos": "noun", "role": "宾语", "scene": "路延伸到音乐学校，他长大一点。", "links": [["attend", "谓语"]]}, "until": {"pos": "phr", "role": "引导时间状语从句（until he was 16）", "scene": "", "links": [["attend", "被限定的谓语"]]}, "but": {"pos": "conj", "role": "并列连词，表转折", "scene": "", "links": [["attend", "前一分句"], ["outdid", "后一分句"]]}, "soon": {"pos": "adv", "role": "状语（修饰 outdid）", "scene": "", "links": [["outdid", "被修饰"]]}, "outdid": {"pos": "verb", "role": "谓语 · 一般过去时", "scene": "老师出现，他一下比老师还高。", "links": [["he", "主语"], ["soon", "修饰"]]}, "parents": {"pos": "noun", "role": "主语", "scene": "老师退场，路通向维也纳。", "links": [["sent", "谓语"]]}, "sent": {"pos": "verb", "role": "谓语 · 一般过去时", "scene": "小肖邦沿路走向维也纳。", "links": [["parents", "主语"], ["vienna", "to 的宾语"], ["y1829", "时间状语"]]}, "vienna": {"pos": "noun", "role": "to 的宾语（地点）", "scene": "维也纳亮起标记。", "links": [["sent", "谓语"]]}, "y1829": {"pos": "phr", "role": "时间状语", "scene": "", "links": [["sent", "被修饰的谓语"]]}, "widen": {"pos": "verb", "role": "不定式，作目的状语", "scene": "一圈波纹在维也纳荡开。", "links": [["experience", "宾语"], ["sent", "被说明的谓语"]]}, "experience": {"pos": "noun", "role": "宾语（widen 的宾语）", "scene": "", "links": [["widen", "谓语"]]}, "by1832": {"pos": "phr", "role": "时间状语（by + 时间，配过去完成时）", "scene": "巴黎升起来，他走向巴黎。", "links": [["madeway", "被限定的谓语"]]}, "madeway": {"pos": "verb", "role": "谓语 · 过去完成时", "scene": "他沿路一路走到巴黎。", "links": [["he", "主语"], ["paris", "to 的宾语"], ["by1832", "时间状语"]]}, "paris": {"pos": "noun", "role": "to 的宾语（地点）", "scene": "巴黎亮起标记。", "links": [["city", "同位语"], ["madeway", "谓语"]]}, "city": {"pos": "noun", "role": "同位语（说明 Paris）", "scene": "", "links": [["paris", "被说明"], ["that", "被修饰"]]}, "that": {"pos": "pron", "role": "引导定语从句，在从句中作 call 的宾语", "scene": "巴黎亮起暖光，镜头拉开看整张地图。", "links": [["city", "指代"], ["callhome", "谓语"]]}, "callhome": {"pos": "verb", "role": "从句谓语 · 过去将来时", "scene": "", "links": [["he", "主语"], ["that", "宾语"], ["rest", "时间状语"]]}, "rest": {"pos": "phr", "role": "时间状语（for + 一段时间）", "scene": "", "links": [["callhome", "被修饰的谓语"]]}}, "p4": {"chopin": {"pos": "noun", "role": "主语", "scene": "白天的琴房，他坐在琴前自己弹。", "links": [["was", "系动词"], ["he", "被指代"]]}, "was": {"pos": "verb", "role": "系动词 · 一般过去时", "scene": "", "links": [["chopin", "主语"], ["pianist", "表语"]]}, "notonly": {"pos": "conj", "role": "关联连词，连接并列的两个表语", "scene": "他从琴凳起身，站到琴边。", "links": [["pianist", "并列项 1"], ["teacher", "并列项 2"]]}, "pianist": {"pos": "noun", "role": "表语（not only 后）", "scene": "他坐在琴前弹着。", "links": [["teacher", "并列"], ["notonly", "关联连词"]]}, "teacher": {"pos": "noun", "role": "表语（but also 后）", "scene": "他站到琴边，坐着的学生与他面对面。", "links": [["pianist", "并列"], ["notonly", "关联连词"]]}, "he": {"pos": "pron", "role": "主语", "scene": "", "links": [["chopin", "指代"], ["told", "谓语"]]}, "told": {"pos": "verb", "role": "谓语 · 一般过去时（often 修饰）", "scene": "", "links": [["he", "主语"], ["students", "间接宾语"], ["soul", "直接宾语（说的话）"]]}, "students": {"pos": "noun", "role": "间接宾语（告诉的对象）", "scene": "坐着的学生亮起标记。", "links": [["told", "谓语"]]}, "soul": {"pos": "phr", "role": "直接宾语（所说的话），祈使句", "scene": "一团暖光从学生胸口流进琴里。", "links": [["told", "谓语"], ["feel", "并列的另一句话"]]}, "feel": {"pos": "phr", "role": "直接宾语（所说的话），祈使句", "scene": "学生跟着琴声摆动。", "links": [["told", "谓语"], ["soul", "并列的另一句话"]]}, "this": {"pos": "pron", "role": "主语", "scene": "今天的乐手出现，也这样演奏。", "links": [["soul", "指代"], ["feel", "指代"], ["advice", "表语（对应）"]]}, "is": {"pos": "verb", "role": "系动词 · 一般现在时", "scene": "", "links": [["this", "主语"], ["advice", "表语"]]}, "advice": {"pos": "noun", "role": "表语", "scene": "", "links": [["this", "主语"], ["that", "被修饰"]]}, "that": {"pos": "pron", "role": "引导定语从句，在从句中作主语", "scene": "", "links": [["advice", "指代"], ["followed", "谓语"]]}, "followed": {"pos": "verb", "role": "从句谓语 · 一般现在时被动", "scene": "", "links": [["that", "主语"], ["musicians", "动作的执行者（by 后）"]]}, "musicians": {"pos": "noun", "role": "by 的宾语（动作的执行者）", "scene": "今天的乐手被点亮，也这样演奏。", "links": [["followed", "谓语（被动）"]]}}, "p6": {"music": {"pos": "noun", "role": "主语", "scene": "", "links": [["chopin", "指代 his"], ["helped", "谓语"]]}, "also": {"pos": "adv", "role": "状语（修饰 helped）", "scene": "", "links": [["helped", "被修饰"]]}, "helped": {"pos": "verb", "role": "谓语 · 一般过去时", "scene": "", "links": [["music", "主语"], ["build", "宾语"], ["also", "修饰"]]}, "build": {"pos": "phr", "role": "宾语（help 后省略 to 的不定式）+ 它的宾语 a nation", "scene": "地上铺开一张纸地图。", "links": [["helped", "谓语"], ["which", "被修饰（nation）"]]}, "which": {"pos": "pron", "role": "引导定语从句，在从句中作主语", "scene": "地图撕成三块，被拉开。", "links": [["build", "指代 a nation"], ["divided", "谓语"]]}, "divided": {"pos": "verb", "role": "从句谓语 · 一般过去时被动", "scene": "地图撕成三块，各染上别国的颜色。", "links": [["which", "主语"], ["others", "动作的执行者（by 后）"]]}, "others": {"pos": "noun", "role": "by 的宾语（动作的执行者）", "scene": "三块分别染上别国的颜色。", "links": [["divided", "谓语（被动）"]]}, "using": {"pos": "phr", "role": "方式状语（By doing）", "scene": "站在裂缝中间的人拉起琴、跳起来。", "links": [["folk", "宾语"], ["seemed", "被修饰的谓语"]]}, "folk": {"pos": "noun", "role": "using 的宾语", "scene": "拉琴的人和跳舞的一对亮起标记。", "links": [["using", "谓语动词"], ["seemed", "被说明"]]}, "chopin": {"pos": "noun", "role": "主语", "scene": "", "links": [["seemed", "谓语"], ["music", "被指代（His）"]]}, "seemed": {"pos": "verb", "role": "谓语 · 一般过去时", "scene": "", "links": [["chopin", "主语"], ["using", "方式状语"], ["world", "说话的对象"]]}, "world": {"pos": "phr", "role": "介词短语，作状语（说话的对象）", "scene": "", "links": [["seemed", "被修饰（saying to）"], ["we", "引出的话"]]}, "we": {"pos": "phr", "role": "主语 We + 系动词 are（引语里）", "scene": "", "links": [["hispeople", "指代"], ["polishpeople", "指代"], ["country", "表语"]]}, "country": {"pos": "noun", "role": "表语（our own country）", "scene": "地图往回合。", "links": [["we", "主语"], ["with", "后接"]]}, "with": {"pos": "prep", "role": "引导介词短语，作后置定语（修饰 country）", "scene": "", "links": [["country", "被修饰"], ["culture", "宾语"]]}, "culture": {"pos": "noun", "role": "with 的宾语", "scene": "", "links": [["with", "引导词"], ["country", "被修饰（间接）"]]}, "people": {"pos": "noun", "role": "表语（our own people）", "scene": "地图又合拢一些。", "links": [["we", "主语"], ["hispeople", "同一群人"]]}, "chopinsmusic": {"pos": "noun", "role": "主语", "scene": "肖邦身上发光，琴声响起。", "links": [["encouraged", "谓语"], ["chopin", "指代 Chopin’s"]]}, "encouraged": {"pos": "verb", "role": "谓语 · 一般过去时", "scene": "", "links": [["chopinsmusic", "主语"], ["hispeople", "宾语"], ["and", "并列连词"]]}, "hispeople": {"pos": "noun", "role": "encouraged 的宾语", "scene": "人群亮起标记。", "links": [["encouraged", "谓语"], ["them", "被指代"]]}, "and": {"pos": "conj", "role": "并列连词，连接 encouraged 和 helped", "scene": "", "links": [["encouraged", "并列项 1"], ["them", "并列项 2（helped them）"]]}, "them": {"pos": "phr", "role": "谓语 helped + 宾语 them（指他的同胞）", "scene": "", "links": [["hispeople", "指代"], ["keepgoing", "宾语补足语"], ["and", "并列"]]}, "keepgoing": {"pos": "phr", "role": "宾语补足语（help sb (to) do，省略 to）", "scene": "天暗下来，他们还在跳舞。", "links": [["them", "宾语"], ["through", "后接"]]}, "through": {"pos": "prep", "role": "引导状语（经历……）", "scene": "天暗下来。", "links": [["keepgoing", "被修饰"], ["difficulty", "宾语"]]}, "difficulty": {"pos": "noun", "role": "through 的宾语", "scene": "天暗下来，人们仍在跳。", "links": [["through", "引导词"]]}, "today": {"pos": "adv", "role": "时间状语", "scene": "地图合成一整块，颜色回来、亮起来。", "links": [["polishpeople", "主语"], ["thinkof", "谓语"]]}, "polishpeople": {"pos": "noun", "role": "主语", "scene": "波兰人群亮起标记。", "links": [["thinkof", "谓语"], ["proudly", "修饰谓语"]]}, "proudly": {"pos": "adv", "role": "状语（修饰 think of）", "scene": "", "links": [["thinkof", "被修饰"]]}, "thinkof": {"pos": "phr", "role": "谓语 · 一般现在时（think of … as …）", "scene": "", "links": [["polishpeople", "主语"], ["poland", "宾语"], ["countryof", "宾语补足语"]]}, "poland": {"pos": "noun", "role": "think of 的宾语", "scene": "", "links": [["thinkof", "谓语"], ["countryof", "被补足"]]}, "countryof": {"pos": "noun", "role": "as 后的宾语补足语", "scene": "肖邦身上发光，“肖邦的国度”亮起来。", "links": [["thinkof", "谓语"], ["poland", "被补足"]]}}, "p7": {"when": {"pos": "conj", "role": "引导时间状语从句", "scene": "黄昏的广场上，他还在弹琴。", "links": [["chopin", "从句主语"], ["died", "从句谓语"]]}, "chopin": {"pos": "noun", "role": "从句主语", "scene": "", "links": [["died", "谓语"]]}, "died": {"pos": "verb", "role": "从句谓语 · 一般过去时", "scene": "弹琴的人消失，琴盖慢慢合上。", "links": [["chopin", "主语"], ["at39", "时间状语"]]}, "at39": {"pos": "phr", "role": "时间状语（年龄）", "scene": "玛德莲教堂立起来。", "links": [["died", "被修饰"]]}, "thousands": {"pos": "noun", "role": "主句主语", "scene": "送葬的人一身黑，从右边走来。", "links": [["travelled", "谓语"]]}, "travelled": {"pos": "verb", "role": "谓语 · 一般过去时", "scene": "人们走到教堂前停下。", "links": [["thousands", "主语"], ["attend", "目的状语"]]}, "attend": {"pos": "phr", "role": "目的状语（to do）", "scene": "", "links": [["travelled", "被说明"], ["thousands", "施动者"]]}, "today": {"pos": "adv", "role": "时间状语", "scene": "天亮了，教堂沉下去，衣服有了颜色，转向钢琴。", "links": [["aroundworld", "主语"], ["still", "谓语"]]}, "aroundworld": {"pos": "noun", "role": "主语", "scene": "人群亮起标记。", "links": [["still", "谓语"]]}, "still": {"pos": "verb", "role": "谓语 · 一般现在时（still 修饰）", "scene": "琴盖打开，琴声又响起来。", "links": [["aroundworld", "主语"], ["moving", "宾语"]]}, "his": {"pos": "pron", "role": "定语（他的）", "scene": "", "links": [["chopin", "指代"], ["moving", "被修饰"]]}, "moving": {"pos": "noun", "role": "宾语（listen to 的宾语）", "scene": "肖邦身上亮起光。", "links": [["still", "谓语"], ["his", "定语 his"]]}, "it": {"pos": "phr", "role": "主语 It + 系动词 is（共用）", "scene": "", "links": [["moving", "指代"], ["studied", "被动谓语"]]}, "studied": {"pos": "verb", "role": "谓语 · 被动语态（一般现在时）①", "scene": "音乐学校立起来。", "links": [["it", "主语"], ["and", "并列"]]}, "played": {"pos": "verb", "role": "谓语 · 被动语态（一般现在时）②", "scene": "有人坐到琴前弹起来。", "links": [["it", "主语"], ["studied", "并列"]]}, "heard": {"pos": "verb", "role": "谓语 · 被动语态（一般现在时）③", "scene": "一台电视立起来。", "links": [["it", "主语"], ["played", "并列"]]}, "and": {"pos": "conj", "role": "并列连词，连接最后一个被动", "scene": "", "links": [["heard", "并列项 1"], ["loved", "并列项 2"]]}, "loved": {"pos": "verb", "role": "谓语 · 被动语态（一般现在时）④", "scene": "一老一小出现，转向钢琴。", "links": [["it", "主语"], ["and", "并列连词"]]}}, "p5": {"polish": {"pos": "adj", "role": "定语（修饰 folk music）", "scene": "地面从书中间铺开，村舍和椴树长起来。", "links": [["folkmusic", "被修饰"]]}, "folkmusic": {"pos": "noun", "role": "第一句作主语；第三句作 of 的宾语", "scene": "拉琴的人走进来，跳舞的一对转着进来。", "links": [["polish", "修饰"], ["was", "谓语"]]}, "was": {"pos": "verb", "role": "系动词 · 一般过去时", "scene": "", "links": [["folkmusic", "主语"], ["kind", "表语"]]}, "kind": {"pos": "phr", "role": "表语（a kind of music）", "scene": "旁边出现别的音乐，这只是其中一种。", "links": [["was", "系动词"], ["music", "的中心词"]]}, "music": {"pos": "noun", "role": "第一句作 a kind of 的中心词；第二句作 of 的宾语", "scene": "", "links": [["kind", "修饰（a kind of）"], ["that", "被修饰（定语从句）"]]}, "that": {"pos": "pron", "role": "引导定语从句，在从句中作 looked down on 的宾语", "scene": "", "links": [["music", "指代"], ["lookdownon", "谓语"]]}, "some": {"pos": "det", "role": "定语（修饰 people）", "scene": "庄园升起来，三个人走上阳台。", "links": [["people", "被修饰"]]}, "people": {"pos": "noun", "role": "第一句从句主语；第三句 caused 的宾语", "scene": "", "links": [["some", "修饰"], ["lookdownon", "谓语"]]}, "lookdownon": {"pos": "verb", "role": "从句谓语 · 一般过去时", "scene": "他们扶着栏杆往下看，目光落到乐手身上。", "links": [["people", "主语"], ["that", "宾语"], ["atthetime", "时间状语"]]}, "atthetime": {"pos": "phr", "role": "时间状语", "scene": "", "links": [["lookdownon", "被修饰"]]}, "it": {"pos": "pron", "role": "主语（it was seen / it became）；第三句作 see 的宾语", "scene": "", "links": [["folkmusic", "指代"], ["seenas", "谓语"]]}, "seenas": {"pos": "verb", "role": "谓语 · 一般过去时被动（be seen as）", "scene": "天色暗下去，人们灰下去、停住。", "links": [["it", "主语"], ["simple", "as 后的补足语"]]}, "too": {"pos": "adv", "role": "状语（修饰 simple）", "scene": "", "links": [["simple", "被修饰"]]}, "simple": {"pos": "adj", "role": "as 后的补足语", "scene": "", "links": [["too", "修饰"], ["common", "并列"], ["seenas", "谓语"]]}, "and": {"pos": "conj", "role": "并列连词，连接 simple 与 common", "scene": "", "links": [["simple", "并列项 1"], ["common", "并列项 2"]]}, "common": {"pos": "adj", "role": "as 后的补足语（与 simple 并列）", "scene": "", "links": [["simple", "并列"], ["and", "并列连词"]]}, "but": {"pos": "conj", "role": "并列连词，表转折", "scene": "村子沉回地里，长出沙龙，烛光亮起。", "links": [["became", "后一分句的谓语"]]}, "became": {"pos": "verb", "role": "谓语 · 一般过去时（系动词）", "scene": "钢琴和肖邦升起来，他弹起来。", "links": [["it", "主语"], ["characteristic", "表语"]]}, "an": {"pos": "det", "role": "冠词（修饰 characteristic）", "scene": "", "links": [["characteristic", "被修饰"]]}, "important": {"pos": "adj", "role": "定语（修饰 characteristic）", "scene": "", "links": [["characteristic", "被修饰"]]}, "characteristic": {"pos": "noun", "role": "表语", "scene": "跳舞的人在他的光里跟着琴声跳。", "links": [["became", "系动词"], ["important", "修饰"], ["of", "后置定语"]]}, "of": {"pos": "prep", "role": "引导介词短语，作后置定语", "scene": "", "links": [["characteristic", "被修饰"], ["chopins", "宾语的修饰"]]}, "chopins": {"pos": "noun", "role": "所有格，作定语（修饰 music）", "scene": "", "links": [["music", "被修饰"], ["his", "指代"]]}, "his": {"pos": "det", "role": "定语（他的），指肖邦", "scene": "钢琴声更强。", "links": [["chopins", "指代"], ["use", "被修饰"]]}, "use": {"pos": "noun", "role": "主语（名词，运用）", "scene": "", "links": [["his", "修饰"], ["caused", "谓语"]]}, "caused": {"pos": "verb", "role": "谓语 · 一般过去时（cause sb to do）", "scene": "钢琴推出一圈波纹。", "links": [["use", "主语"], ["people", "宾语"], ["see", "宾语补足语"]]}, "see": {"pos": "verb", "role": "宾语补足语（to see … as …）", "scene": "目光变成往上看。", "links": [["people", "逻辑主语"], ["it", "宾语"], ["artform", "as 后的补足语"]]}, "a": {"pos": "det", "role": "冠词（修饰 art form）", "scene": "", "links": [["artform", "被修饰"]]}, "valuable": {"pos": "adj", "role": "定语（修饰 art form）", "scene": "整个场景亮成金色。", "links": [["artform", "被修饰"]]}, "artform": {"pos": "noun", "role": "as 后的补足语", "scene": "", "links": [["see", "谓语"], ["valuable", "修饰"]]}}};          // 词卡：每个词（短语）的词性、在句子里的作用、画面里怎么演、和哪些词有关系
+    const POS = { noun: ['名词', '#3f7fcf'], verb: ['动词', '#d6463e'], adj: ['形容词', '#2c9a74'], adv: ['副词', '#7a5fc8'], prep: ['介词', '#d2902a'], pron: ['代词', '#ad5cc2'], conj: ['连词', '#78808f'], det: ['限定词', '#78808f'], num: ['数词', '#78808f'], phr: ['短语', '#cf6a2c'] };
+    const POS_OF = { 'n.': 'noun', 'v.': 'verb', 'adj.': 'adj', 'adv.': 'adv', 'prep.': 'prep', 'pron.': 'pron', 'conj.': 'conj', 'phr.': 'phr', 'det.': 'det', 'num.': 'num' };
+    let SELF = null, FF = false, LASTCAM = null;
     let btn = null, expBtn = null;
     let FZ = null;          // 停下来那一刻的样子（点完词再点空白处，回到这个样子）
     const snap = () => { FZ = { dims: Object.fromEntries(['folk', 'bal', 'chopin', 'alt'].map((k) => [k, ACT[k].dimTo])), rings: Object.fromEntries(MAIN.map((k) => [k, RINGS[k].holdTo])), rims: Object.fromEntries(MAIN.map((k) => [k, RIM[k].to])), gaze: { to: GZ.to, mode: GZ.mode }, follow: SP.follow }; };
@@ -1205,15 +1268,15 @@ export default {
       REPLAY.kind = null; ghostsOut();
     };
     const clearFX = () => {
-      wordsOut(); restoreTemp();
+      wordsOut(); restoreTemp(); relClear();
       if (FZ) { for (const k in FZ.dims) ACT[k].dimTo = FZ.dims[k]; for (const k of MAIN) { RINGS[k].holdTo = FZ.rings[k]; RIM[k].to = FZ.rims[k]; } GZ.to = 0; GZ.until = 0; SP.follow = FZ.follow; }
     };
     const tapSpan = (p) => { const key = NOTE_OF[p], s = sentOf(p); return ORDER.filter((q) => NOTE_OF[q] === key && sentOf(q) === s); };
-    const tapPiece = (p) => {
+    const tapPiece = (p, rect) => {
       clearFX();
       const span = tapSpan(p); OV.tap = span; OV.sel = refOf(p); syncOverlay(); say(span);
       TAPPING = true; const at = runRoute(routeOf(p), 'tap'); TAPPING = false;          // 点到的词：不管“飘出的英文”开没开，都把它的英文、音标和中文写出来
-      showInfo(NOTE_OF[p], span, at || folkHead().add(new V3(0, -0.08, 0.05)));
+      if (S.L.wcard) wcOpen(NOTE_OF[p], span, p, rect, at); else showInfo(NOTE_OF[p], span, at || folkHead().add(new V3(0, -0.08, 0.05)));
     };
     const tapActor = (k) => {
       clearFX();
@@ -1221,9 +1284,27 @@ export default {
       if (!main) return;
       OV.tap = main[1]; OV.sel = k; syncOverlay(); say(main[1]);
       TAPPING = true; const at = CUR === 'p5' ? PH.noun(k, main[2], 'tap') : PH.phrase(k, main[2], 'tap'); TAPPING = false;          // 点到的人：同上，总是写出它的英文
-      showInfo(main[0], main[1], at);
+      if (S.L.wcard) wcOpen(main[0], main[1], main[1][0], null, at); else showInfo(main[0], main[1], at);
     };
-    const clearTap = () => { clearFX(); OV.tap = null; OV.sel = null; syncOverlay(); };
+    const clearTap = () => { clearFX(); OV.tap = null; OV.sel = null; syncOverlay(); wcClose(false); };
+    const REL = { g: null, t: 0, n: 0 };
+    const relClear = () => { if (REL.g) { TH.remove(REL.g); REL.g.traverse((o) => { o.geometry?.dispose(); o.material?.dispose(); }); REL.g = null; } };
+    const relTick = (dt) => { if (!REL.g) return; REL.t = Math.min(1, REL.t + dt / 0.55); const k = ease(REL.t); REL.tube.geometry.setDrawRange(0, Math.floor(REL.n * k / 3) * 3); REL.head.visible = k > 0.96; };
+    const entAt = (k) => { const A = CUR !== 'p5' && PX[CUR]?.anchors; if (A && A[k]) { try { return A[k]('').clone(); } catch { return null; } } return null; };
+    const entOfKey = (key) => { for (let i = 0; i < WORDS.words.length; i++) if (NOTE_OF[i] === key) { const r = refOf(i); if (r) return r; } return null; };
+    const relShow = (pos, links, self) => {          // 动词：一道弧线从做动作的人指向它的对象；代词：它指的那个人亮起来
+      relClear(); if (!S.L.light) return;
+      const subj = links.find((l) => l[1] === '主语'), obj = links.find((l) => /宾语/.test(l[1])), ante = links.find((l) => l[1] === '指代');
+      if (ante) { const e = entOfKey(ante[0]); if (e && !self) { OV.sel = e; rimOn(e, 1); if (RINGS[e]) RINGS[e].holdTo = 1; } }
+      if (pos !== 'verb' || !subj) return;
+      const es = entOfKey(subj[0]) || self, eo = obj ? entOfKey(obj[0]) : null; if (!es || !eo || es === eo) return;
+      const a = entAt(es), b = entAt(eo); if (!a || !b) return;
+      a.y = Math.min(a.y, 0.36) - 0.06; b.y = Math.min(b.y, 0.36) - 0.06; const mid = a.clone().add(b).multiplyScalar(0.5); mid.y += 0.12 + a.distanceTo(b) * 0.25;
+      const cv = new THREE.QuadraticBezierCurve3(a, mid, b), col = new THREE.Color(POS.verb[1]), m = new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.92, depthTest: false, toneMapped: false });
+      const g = new THREE.Group(), tube = new THREE.Mesh(new THREE.TubeGeometry(cv, 64, 0.0035, 8, false), m); tube.renderOrder = 40; g.add(tube);
+      const head = new THREE.Mesh(new THREE.ConeGeometry(0.011, 0.028, 12), m); head.renderOrder = 40; head.position.copy(b); head.quaternion.setFromUnitVectors(new V3(0, 1, 0), cv.getTangent(1).normalize()); g.add(head);
+      g.traverse((o) => { o.userData.noFrame = true; o.raycast = () => {}; }); TH.add(g); Object.assign(REL, { g, tube, head, t: 0, n: tube.geometry.index.count });
+    };
     const hitTest = (ray) => {
       if (!overlay) return null;
       if (EXP.on) { for (const h of ray.intersectObjects(EXP.nodes.map((n) => n.s), false)) return { exp: h.object.userData.expNode }; return null; }          // 拆开的时候只能点拆开的那几块
@@ -1240,6 +1321,7 @@ export default {
     };
     const layerSync = () => {          // 面板上的开关变了：关掉的那一层收起来
       if (!S.L.words) wordsOut();
+      if (!S.L.wcard) { wcClose(false); wcClose(true); relClear(); }
       if (!S.L.light) { ghostsOut(); REPLAY.kind = null; }
       if (S.L.light && S.mode === 'freeze' && FZ && S.endFreeze) { TABLEAU[S.si](); for (const k of MAIN) RIM[k].to = RIM[k].to; }
       if (!S.L.ring) for (const k of MAIN) RINGS[k].holdTo = 0;
@@ -1309,6 +1391,25 @@ export default {
       if (fake) { fake.t = S.readPos; fake.paused = false; } else { try { audio.currentTime = S.readPos; } catch {} audio.play().catch(() => { fake = { t: S.readPos }; }); }
       setBtn();
     };
+    const seekTo = (t, then) => {          // 把场景放到朗读的第 t 秒：这一段从头重建，在看不见的地方快进过去
+      if (!ready || !SELF) return;
+      expClose(true); clearTap(); audio.pause(); fake = null; S.contT = 0; S.stopSi = -1;
+      S.mode = 'idle'; S.keep = false; resetAll();
+      S.bi = 0; S.wi = -1; S.si = 0; S.pulsed.clear(); S.sayEnd = 0; S.endFreeze = false; FZ = null; Object.assign(OV, { readT: -1, chunk: -1, upto: null, marks: -1, tap: null, sel: null });
+      S.mode = 'play'; S.ts = S.tsTo = 1; fake = { t: 0 }; const r = S.rate; S.rate = 1; FF = true;
+      try { for (let i = 0; i < 4000 && fake.t < t - 1e-4; i++) SELF.update(Math.min(1 / 12, t - fake.t)); } finally { FF = false; S.rate = r; }
+      const tt = fake.t; fake = null; try { audio.currentTime = tt; } catch {}
+      if (then === 'play') { audio.play().catch(() => { fake = { t: tt }; }); }
+      else { S.mode = 'freeze'; S.endFreeze = false; S.tsTo = 0; S.ts = 0; S.readPos = tt; OV.chunk = -1; OV.upto = null; }
+      OV.sig = ''; syncOverlay(); setBtn();
+    };
+    const wordClick = (p, rect) => {          // 点段落卡或词卡里的词：场景回到读到这个词的那一刻，再弹出它的词卡
+      if (!ready) return;
+      const tw = endOf(p) + 0.05;
+      if (S.mode !== 'freeze' || Math.abs((S.readPos ?? 0) - tw) > 0.25) seekTo(tw, 'stop');
+      tapPiece(p, rect);
+    };
+    const replaySent = (si) => { S.stopSi = si; seekTo(Math.max(0, startOf(SENT[si][0]) - 0.35), 'play'); S.stopSi = si; };          // 再演一遍：这一句从头演，演完停住
     const toggle = () => { if (!ready) return; if (EXP.on) { expClose(); return; } if (S.mode === 'idle') play(); else if (S.mode === 'play') pause(); else resume(); };
     const onKey = (e) => { if (e.target?.tagName === 'INPUT' || e.target?.tagName === 'TEXTAREA') return; if (EXP.on) { if ([' ', 'Enter', 'Escape'].includes(e.key)) { e.preventDefault(); expClose(); } return; } if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); toggle(); } };          // 看句子结构时：空格 / Esc 收回
     addEventListener('keydown', onKey);
@@ -1506,6 +1607,58 @@ export default {
     //   语速小标签（点一下换 0.75× / 1× / 1.25×）、三颗显示开关（名字直接说管什么）；看句子结构时多一条“原句 —— 拆开”，拖到哪就拆开多少。
     //   下面是第 5 段原文（高亮和书上同步：正在读的像荧光笔划过，说到谁留下谁的颜色），句末金色 ✦。没导入课本也照样能用。
     const PCSS = `
+.u7pc{position:fixed;bottom:18px;transform:translateX(-50%);z-index:40;width:max-content;min-width:420px;padding:14px 22px 10px;border-radius:18px;background:rgba(22,24,30,.6);backdrop-filter:blur(12px) saturate(1.15);-webkit-backdrop-filter:blur(12px) saturate(1.15);box-shadow:0 12px 34px rgba(0,0,0,.22);color:#f3efe6;transition:opacity .25s,transform .25s;user-select:none}
+.u7pc.off{opacity:0;pointer-events:none;transform:translateX(-50%) translateY(12px)}
+.u7pc .pc-txt{font:400 21px/1.62 "Iowan Old Style","Palatino Linotype",Georgia,serif;letter-spacing:.005em;text-align:left;max-height:30vh;overflow:auto}
+.u7pc.min .pc-txt{display:none}
+.u7pc .w{cursor:pointer;border-radius:5px;padding:0 1px;transition:color .2s,background .2s,opacity .2s}
+.u7pc .w:hover{background:rgba(255,255,255,.1)}
+.u7pc .w.unread{opacity:.5}
+.u7pc .w.ch{color:#ffd88a}.u7pc .w.ba{color:#a9cbff}.u7pc .w.fo{color:#ffaaa0}
+.u7pc .w.now{color:#fff;background:rgba(255,214,120,.22)}
+.u7pc .w.tap,.u7pc .w.pk{background:rgba(255,255,255,.18);box-shadow:inset 0 -2px 0 rgba(255,255,255,.75)}
+.u7pc .star{cursor:pointer;color:#ffd88a;margin-left:2px;font-size:16px}.u7pc .star.off{opacity:0;pointer-events:none}
+.u7pc .pc-bar{display:flex;align-items:center;gap:12px;margin-top:8px}
+.u7pc .pc-play{flex:0 0 auto;width:34px;height:34px;border-radius:50%;border:0;background:#f3efe6;color:#1d1f25;display:grid;place-items:center;cursor:pointer}
+.u7pc .pc-play .ic svg{width:15px;height:15px;display:block}
+.u7pc .pc-sents{flex:1 1 auto;display:flex;gap:4px;min-width:180px}
+.u7pc .pc-sents .sg{cursor:pointer;display:flex;flex-direction:column;gap:3px;min-width:22px}
+.u7pc .pc-sents .sg i{display:block;height:4px;border-radius:2px;background:rgba(255,255,255,.18);overflow:hidden}
+.u7pc .pc-sents .sg b{display:block;height:100%;width:0;background:#ffd27a;transition:width .2s}
+.u7pc .pc-sents .sg span{font:500 10.5px/1 system-ui,-apple-system,"PingFang SC",sans-serif;color:rgba(243,239,230,.55)}
+.u7pc .pc-sents .sg.on span{color:#ffd27a}
+.u7pc .pc-sents .sg:hover i{background:rgba(255,255,255,.32)}
+.u7pc .pc-spd{flex:0 0 auto;display:flex;align-items:center;gap:7px}
+.u7pc .pc-spd .rule{position:relative;width:96px;height:18px;cursor:pointer}
+.u7pc .pc-spd .ln{position:absolute;left:0;right:0;top:9px;height:1px;background:rgba(255,255,255,.35)}
+.u7pc .pc-spd .tk{position:absolute;top:6px;width:1px;height:6px;background:rgba(255,255,255,.28)}.u7pc .pc-spd .tk.big{top:4px;height:10px;background:rgba(255,255,255,.5)}
+.u7pc .pc-spd .kn{position:absolute;top:3px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#f3efe6}
+.u7pc .pc-spd .val{font:600 12px/1 system-ui,-apple-system,sans-serif;color:rgba(243,239,230,.8);min-width:34px}
+.u7pc .pc-fold{flex:0 0 auto;width:26px;height:26px;border:0;background:transparent;color:rgba(243,239,230,.6);cursor:pointer;padding:3px}
+.u7pc.min .pc-fold{transform:rotate(180deg)}
+.u7pc .pc-fold svg{width:100%;height:100%}
+.u7wc{position:fixed;z-index:45;width:300px;padding:13px 15px 11px 19px;border-radius:14px;background:rgba(252,251,248,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 10px 28px rgba(20,24,32,.18);color:#262931;font:14px/1.5 system-ui,-apple-system,"PingFang SC",sans-serif;animation:u7wcIn .18s ease-out}
+.u7wc::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:5px;border-radius:0 4px 4px 0;background:var(--pc)}
+.u7wc.pinned{left:auto!important;right:24px;top:88px!important}
+@keyframes u7wcIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.u7wc .wc-hd{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.u7wc .wc-w{font:600 21px/1.25 "Iowan Old Style","Palatino Linotype",Georgia,serif;color:#1d2027}
+.u7wc .wc-ipa{color:#8a8f99;font-size:13px}
+.u7wc .wc-tags{display:flex;gap:6px;margin:6px 0 4px;flex-wrap:wrap}
+.u7wc .wc-pos{padding:1px 8px;border-radius:999px;background:var(--pc);color:#fff;font-size:12px;font-weight:600}
+.u7wc .wc-role{padding:1px 8px;border-radius:999px;background:rgba(30,34,44,.07);color:#454b57;font-size:12px}
+.u7wc .wc-zh{margin:2px 0;font-size:15px;color:#262931}
+.u7wc .wc-scene{margin:3px 0 0;font-size:12.5px;color:#6b717c}
+.u7wc .wc-links{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+.u7wc .wc-link{border:1px solid rgba(30,34,44,.12);background:#fff;border-radius:8px;padding:2px 7px;cursor:pointer;font-size:12.5px;display:inline-flex;gap:5px;align-items:baseline}
+.u7wc .wc-link b{font:600 13px/1.3 Georgia,serif;color:#1d2027}.u7wc .wc-link span{color:#8a8f99;font-size:11.5px}
+.u7wc .wc-link:hover{border-color:var(--pc)}
+.u7wc .wc-act{display:flex;gap:6px;margin-top:9px;align-items:center}
+.u7wc .wc-act button{border:0;background:rgba(30,34,44,.06);border-radius:8px;padding:4px 9px;cursor:pointer;font-size:12.5px;color:#30343d}
+.u7wc .wc-act button:hover{background:rgba(30,34,44,.12)}
+.u7wc .wc-act .wc-pin{margin-left:auto}.u7wc.pinned .wc-pin{background:var(--pc);color:#fff}
+.u7r .tg .mk-pcard{font:600 14px/1 Georgia,serif;color:#2a2d35}.u7r .tg .mk-wcard{font:600 12px/1 system-ui,sans-serif;color:#d6463e}
+
 .u7r{margin-top:4px;font-family:Georgia,"Times New Roman",serif;color:#2a2520}
 .u7r .ctl{position:sticky;top:-10px;z-index:3;background:#f8f2e3;margin:0 -4px;padding:8px 4px 12px;box-shadow:0 12px 12px -14px rgba(90,70,40,.45)}
 .u7r .bar{display:flex;align-items:center;gap:14px}
@@ -1573,6 +1726,63 @@ export default {
     const ICON = { play: '<svg viewBox="0 0 20 20"><path d="M6 3.5v13l10.5-6.5z" fill="currentColor"/></svg>', pause: '<svg viewBox="0 0 20 20"><rect x="4.5" y="3.5" width="4" height="13" rx="1" fill="currentColor"/><rect x="11.5" y="3.5" width="4" height="13" rx="1" fill="currentColor"/></svg>', back: '<svg viewBox="0 0 20 20"><path d="M10 4a6 6 0 1 1-5.6 3.9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M3.2 3.6l1.3 4.6 4.5-1.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>', fold: '<svg viewBox="0 0 20 20"><path d="M5 8l5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>' };
     const SWI = { line: '<svg viewBox="0 0 20 12"><rect x="1" y="5" width="18" height="2.2" rx="1.1"/></svg>', layers: '<svg viewBox="0 0 20 12"><rect x="1" y="0.8" width="11" height="2.2" rx="1.1"/><rect x="5" y="4.9" width="12" height="2.2" rx="1.1" opacity=".72"/><rect x="8" y="9" width="11" height="2.2" rx="1.1" opacity=".45"/></svg>' };
     const mk = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+    const PC = { el: null, txt: null, words: new Map(), stars: [], segs: [], play: null, icon: null, spd: null, min: false };
+    const WC = { live: null, pinned: null };
+    const mkRuler = (onSet) => {          // 语速刻度尺（面板和段落卡共用）
+      const rule = mk('div', 'rule'), kn = mk('i', 'kn'); rule.append(mk('i', 'ln')); for (let v = 50; v <= 150; v += 5) { const tk = mk('i', v % 25 ? 'tk' : 'tk big'); tk.style.left = `${v - 50}%`; rule.append(tk); } rule.append(kn); rule.tabIndex = 0; rule.title = '拖动或点刻度调语速；双击回到 1×；也可以用左右方向键';
+      const at = (e) => { const r = rule.getBoundingClientRect(); return 0.5 + clamp01((e.clientX - r.left) / Math.max(1, r.width)); };
+      rule.onpointerdown = (e) => { e.stopPropagation(); rule.setPointerCapture(e.pointerId); onSet(at(e)); rule.onpointermove = (ev) => onSet(at(ev)); }; rule.onpointerup = (e) => { rule.onpointermove = null; rule.releasePointerCapture?.(e.pointerId); }; rule.ondblclick = () => onSet(1); rule.onkeydown = (e) => { if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); e.stopPropagation(); onSet(S.rate + (e.key === 'ArrowRight' ? 0.05 : -0.05)); } };
+      return { rule, kn };
+    };
+    const pcPlace = () => {          // 段落卡放在书下方：面板右边那块画面的正中
+      if (!PC.el) return; const pr = PNL.el?.closest('aside,section,div[class*=panel]')?.getBoundingClientRect?.() || PNL.el?.getBoundingClientRect(); const L = pr && pr.right < innerWidth * 0.6 ? pr.right : 0, W = innerWidth - L;
+      PC.el.style.left = `${Math.round(L + W / 2)}px`; PC.el.style.maxWidth = `${Math.round(Math.min(860, W - 64))}px`;
+    };
+    const buildCard = () => {          // 段落卡：深色半透明，只放这一段的英文、分句进度、播放和语速
+      const el = (PC.el = mk('div', 'u7pc')), txt = (PC.txt = mk('div', 'pc-txt')), bar = mk('div', 'pc-bar');
+      PC.play = mk('button', 'pc-play'); PC.play.title = '播放 / 暂停（空格）'; PC.icon = mk('span', 'ic'); PC.play.append(PC.icon); PC.play.onclick = (e) => { e.stopPropagation(); toggle(); };
+      PC.sents = mk('div', 'pc-sents');
+      const sp = mk('div', 'pc-spd'), val = mk('span', 'val'), rl = mkRuler((v) => { S.rate = Math.round(clamp01(v - 0.5) * 20) / 20 + 0.5; audio.playbackRate = S.rate; panelSync(); }); sp.append(rl.rule, val); PC.spd = { kn: rl.kn, val };
+      const fold = mk('button', 'pc-fold'); fold.title = '收起 / 展开文字'; fold.innerHTML = ICON.fold; fold.onclick = (e) => { e.stopPropagation(); PC.min = !PC.min; panelSync(); };
+      bar.append(PC.play, PC.sents, sp, fold); el.append(txt, bar); el.addEventListener('pointerdown', (e) => e.stopPropagation()); el.addEventListener('wheel', (e) => e.stopPropagation(), { passive: true });
+      document.body.appendChild(el); addEventListener('resize', pcPlace); pcPlace();
+    };
+    const buildCardText = () => {
+      if (!PC.txt) return; PC.txt.textContent = ''; PC.words.clear(); PC.stars = []; PC.sents.textContent = ''; PC.segs = [];
+      const ws = WORDS.words, ends = SENT.map((x) => x[1]);
+      const addWord = (p, text) => { const sp = mk('span', 'w', text); sp.onclick = (e) => { e.stopPropagation(); if (EXP.on) expClose(true); wordClick(p, sp.getBoundingClientRect()); }; PC.txt.append(sp); PC.words.set(p, sp); };
+      for (let i = 0; i < ws.length; i++) {
+        if (CUR === 'p5' && i === 16) { addWord('a16', 'time'); PC.txt.append('—'); addWord('b16', 'it'); } else addWord(i, ws[i].w ?? ws[i].t);
+        const si = ends.indexOf(i);
+        if (si >= 0 && ANAT5[si]) { const st = mk('span', 'star', '✦'); st.title = '看这一句怎么搭起来'; st.onclick = (e) => { e.stopPropagation(); if (EXP.on && EXP.si === si) expClose(); else expOpen(si); }; PC.txt.append(st); PC.stars.push({ el: st, last: i, si }); }
+        if (i < ws.length - 1) PC.txt.append(' ');
+      }
+      SENT.forEach(([a, b], i) => { const sg = mk('div', 'sg'), tr = mk('i'), fl = mk('b'); tr.append(fl); sg.append(tr, mk('span', '', String(i + 1))); sg.title = `第 ${i + 1} 句：从这里读`; sg.style.flexGrow = Math.max(0.5, endOf(b) - startOf(a)).toFixed(2); sg.onclick = (e) => { e.stopPropagation(); seekTo(Math.max(0, startOf(a) - 0.05), 'play'); }; PC.sents.append(sg); PC.segs.push({ sg, fl, a, b }); });
+    };
+    const wcClose = (pinned) => { const c = pinned ? WC.pinned : WC.live; if (c) { c.el.remove(); if (pinned) WC.pinned = null; else WC.live = null; } };
+    const wcOpen = (key, span, p, rect, at) => {          // 词卡：浅色半透明，浮在点到的词或东西旁边
+      const N = NOTE[key]; if (!N) return; wcClose(false);
+      const C = (CARDS[CUR] || {})[key] || {}, pos = C.pos || POS_OF[N[2]] || 'phr', [pzh, pcol] = POS[pos] || POS.phr, links = (C.links || []).filter((l) => NOTE[l[0]]);
+      const el = mk('div', 'u7wc'); el.style.setProperty('--pc', pcol);
+      const hd = mk('div', 'wc-hd'), w = mk('b', 'wc-w', N[0]), ipa = mk('span', 'wc-ipa', N[1]); hd.append(w, ipa);
+      const tags = mk('div', 'wc-tags'), t1 = mk('span', 'wc-pos', pzh); tags.append(t1); if (C.role) tags.append(mk('span', 'wc-role', C.role));
+      const zh = mk('p', 'wc-zh', N[3]); el.append(hd, tags, zh);
+      if (C.scene) el.append(mk('p', 'wc-scene', '画面里：' + C.scene));
+      if (links.length) { const lk = mk('div', 'wc-links'); for (const [k2, rel] of links) { const b = mk('button', 'wc-link'); b.append(mk('b', '', NOTE[k2][0]), mk('span', '', rel)); b.onclick = (e) => { e.stopPropagation(); const si = sentOf(p), all = [...WORDS.words.keys(), 'a16', 'b16'].filter((q) => NOTE_OF[q] === k2), q = all.find((x) => sentOf(x) === si) ?? all[0]; if (q != null) wordClick(q, null); }; lk.append(b); } el.append(lk); }
+      const act = mk('div', 'wc-act'), say1 = mk('button', '', '🔊 读'), again = mk('button', '', '↺ 再演一遍'), pin = mk('button', 'wc-pin', '📌'), x = mk('button', 'wc-x', '✕');
+      say1.onclick = (e) => { e.stopPropagation(); say(span); }; again.onclick = (e) => { e.stopPropagation(); replaySent(sentOf(p)); };
+      pin.title = '钉住：再点别的词，这张也留着'; x.title = '关掉';
+      const card = { el, key, p };
+      pin.onclick = (e) => { e.stopPropagation(); if (WC.pinned === card) { wcClose(true); return; } wcClose(true); WC.pinned = card; if (WC.live === card) WC.live = null; el.classList.add('pinned'); el.style.left = ''; el.style.top = ''; };
+      x.onclick = (e) => { e.stopPropagation(); if (WC.pinned === card) wcClose(true); else { wcClose(false); clearTap(); } };
+      act.append(say1, again, pin, x); el.append(act); el.addEventListener('pointerdown', (e) => e.stopPropagation()); el.addEventListener('wheel', (e) => e.stopPropagation(), { passive: true });
+      document.body.appendChild(el); WC.live = card;
+      const cw = el.offsetWidth, ch = el.offsetHeight; let x0 = innerWidth * 0.62, y0 = 96;
+      if (rect) { x0 = rect.left + rect.width / 2 - cw / 2; y0 = rect.top - ch - 14; }
+      else if (at && LASTCAM) { const v = TH.localToWorld(at.clone()).project(LASTCAM); x0 = (v.x + 1) / 2 * innerWidth + 24; y0 = (1 - v.y) / 2 * innerHeight - ch / 2; }
+      el.style.left = `${Math.round(Math.max(12, Math.min(innerWidth - cw - 12, x0)))}px`; el.style.top = `${Math.round(Math.max(64, Math.min(innerHeight - ch - 12, y0)))}px`;
+      relShow(pos, links, refOf(p));
+    };
     const buildPanel = (u) => {
       PNL.style = document.createElement('style'); PNL.style.textContent = PCSS; document.head.appendChild(PNL.style);
       const box = (PNL.el = mk('div', 'u7r')), ctl = mk('div', 'ctl');
@@ -1587,8 +1797,8 @@ export default {
       pSpd.append(mk('span', 'lbl', '语速'), pRule, pVal); PNL.spd = { kn: pKn, val: pVal };          // 语速：一把细刻度尺，0.5× 到 1.5×，每格 0.05，旁边写着确切的数
       bar.append(PNL.play, meta, pModes); ctl.append(bar, pTl, pSpd);
       const tgs = mk('div', 'tgs');
-      for (const [key, name] of [['light', '画面高亮'], ['words', '飘出的英文'], ['terms', '词性标注']]) {
-        const b = mk('button', 'tg'), i = mk('i', `mk-${key}`, key === 'words' ? 'Aa' : key === 'terms' ? '主' : ''); b.append(i, document.createTextNode(name));
+      for (const [key, name] of [['pcard', '段落卡'], ['wcard', '词卡'], ['light', '画面高亮'], ['words', '飘出的英文'], ['terms', '词性标注']]) {
+        const b = mk('button', 'tg'), i = mk('i', `mk-${key}`, key === 'words' ? 'Aa' : key === 'terms' ? '主' : key === 'pcard' ? '¶' : key === 'wcard' ? '词' : ''); b.append(i, document.createTextNode(name));
         b.onclick = () => { S.L[key] = !S.L[key]; layerSync(); panelSync(); }; tgs.append(b); PNL.tog[key] = b;
       }
       ctl.append(tgs);
@@ -1607,7 +1817,7 @@ export default {
       for (const [v, name] of [[0, '现在'], [1, '新']]) { const b = mk('button', '', name); b.onclick = () => { EXP.pro = v; if (EXP.on) { expFrame(); setFrame('exp', CAMDIR); } panelSync(); }; cmp.append(b); PNL.cmpB.push(b); }
       ctl.append(cmp);
       box.append(ctl);
-      PNL.txt = mk('div', 'txt'); box.append(PNL.txt); buildText();
+      PNL.txt = mk('div', 'txt'); box.append(PNL.txt); buildCard(); buildText();
       PNL.hint = mk('p', 'hint', ''); box.append(PNL.hint);
       u.controls?.append(box);
       u.status?.('点圆键朗读；每句读完会停：点原文里的词看它是谁，点句末的 ✦ 看这一句怎么搭起来。');
@@ -1623,6 +1833,7 @@ export default {
         if (si >= 0 && ANAT5[si]) { const st = mk('span', 'star', '✦'); st.onclick = () => { if (EXP.on && EXP.si === si) expClose(); else expOpen(si); }; PNL.txt.append(st); PNL.stars.push({ el: st, last: i, si }); }
         if (i < ws.length - 1) PNL.txt.append(' ');
       }
+      buildCardText();
     };
     const panelSync = () => {
       if (!PNL.el) return;
@@ -1639,6 +1850,15 @@ export default {
       for (const [p, sp] of PNL.words) {
         const read = startOf(p) <= OV.readT + 0.01, ref = refOf(p);
         sp.className = ['w', read ? '' : 'unread', read && ref ? cls[ref] : '', ref && OV.sel === ref ? 'sel' : '', chunk.includes(p) ? 'now' : '', OV.tap && OV.tap.includes(p) ? 'tap' : '', M && M.un.includes(p) ? 'un' : '', M && M.bx.includes(p) ? 'bx' : ''].filter(Boolean).join(' ');
+      }
+      if (PC.el) {          // 段落卡跟着走
+        PC.el.classList.toggle('off', !S.L.pcard); PC.el.classList.toggle('min', PC.min); PNL.txt.style.display = S.L.pcard ? 'none' : '';
+        PC.icon.innerHTML = playing ? ICON.pause : S.mode === 'freeze' && S.endFreeze && S.si >= SENT.length - 1 && !NEXTP[CUR] ? ICON.back : ICON.play;
+        if (PC.spd) { PC.spd.kn.style.left = `${(S.rate - 0.5) * 100}%`; PC.spd.val.textContent = `${S.rate.toFixed(2).replace(/0$/, '')}×`; }
+        for (const g of PC.segs) { const a = startOf(g.a), b = endOf(g.b), k = clamp01((OV.readT - a) / Math.max(0.01, b - a)); g.fl.style.width = `${Math.round(k * 100)}%`; g.sg.classList.toggle('on', S.mode !== 'idle' && sentOf(g.a) === S.si); }
+        const pk = WC.live?.p, pk2 = WC.pinned?.p;
+        for (const [p, sp] of PC.words) { const read = startOf(p) <= OV.readT + 0.01, ref = refOf(p); sp.className = ['w', read ? '' : 'unread', read && ref ? cls[ref] : '', chunk.includes(p) ? 'now' : '', OV.tap && OV.tap.includes(p) ? 'tap' : '', p === pk || p === pk2 ? 'pk' : ''].filter(Boolean).join(' '); }
+        for (const st of PC.stars) st.el.classList.toggle('off', !(endOf(st.last) <= OV.readT + 0.05) || S.mode === 'idle');
       }
       for (const st of PNL.stars) { st.el.classList.toggle('off', !(endOf(st.last) <= OV.readT + 0.05) || S.mode === 'idle'); st.el.classList.toggle('lit', EXP.on && EXP.si === st.si); }
       for (const k in PNL.tog) PNL.tog[k].classList.toggle('on', !!S.L[k]);
@@ -1713,7 +1933,7 @@ export default {
       view: { elev: 48, azim: 0, lookY: 0.15, margin: 1.0, frameMargin: 1.0 },          // 取景留边小一点：整个画面大一点
       mount(u) { buildPanel(u); },
       pointer: {
-        down(ray) { if (!ready || S.mode !== 'freeze') return false; const h = hitTest(ray); if (EXP.on) { if (h?.exp) { expTap(h.exp); return true; } if (EXP.sel) expTap(EXP.sel); return false; } if (!h) { if (OV.tap || OV.sel) clearTap(); return false; } if (h.star != null) expOpen(h.star); else if (h.info) say(INFO.span); else if (h.piece != null) tapPiece(h.piece); else tapActor(h.actor); return true; },
+        down(ray) { LASTCAM = ray.camera || LASTCAM; if (!ready || S.mode !== 'freeze') return false; const h = hitTest(ray); if (EXP.on) { if (h?.exp) { expTap(h.exp); return true; } if (EXP.sel) expTap(EXP.sel); return false; } if (!h) { if (OV.tap || OV.sel) clearTap(); return false; } if (h.star != null) expOpen(h.star); else if (h.info) say(INFO.span); else if (h.piece != null) tapPiece(h.piece); else tapActor(h.actor); return true; },
         move(ray) {
           const c = document.getElementById('c'); if (!c) return false;
           const h = ready && S.mode === 'freeze' ? hitTest(ray) : null, on = !!h;
@@ -1721,12 +1941,12 @@ export default {
           return false;
         },
       },
-      dispose() { PNL.style?.remove(); dead = true; if (STY.ws) STY.ws.dispose(); removeEventListener('keydown', onKey); audio.pause(); audio.src = ''; spot.dispose?.(); candle.dispose?.(); const c = document.getElementById('c'); if (c && S.hover) c.style.cursor = ''; },
+      dispose() { PNL.style?.remove(); PC.el?.remove(); wcClose(false); wcClose(true); removeEventListener('resize', pcPlace); dead = true; if (STY.ws) STY.ws.dispose(); removeEventListener('keydown', onKey); audio.pause(); audio.src = ''; spot.dispose?.(); candle.dispose?.(); const c = document.getElementById('c'); if (c && S.hover) c.style.cursor = ''; },
       update(dtReal) {
-        if (dead) return;
-        if (!ready) { const b = bk(), A = globalThis.__lb?.live?.active; if (!b || !A?.to || A.inst?.group !== root) return; S1 = A.s; ORIGIN.copy(A.to); Wd.scale.setScalar(1 / S1); build(); ready = true; setPara(START, false); setFrame('all', DIR.open); prewarm?.(); }          // 按活页最后摆好的位置和缩放算（打开时它正从书上的那一处飞过来、放大，不能用当时的世界坐标）
+        if (dead) return; SELF = this;
+        if (!ready) { const b = bk(), A = globalThis.__lb?.live?.active; if (!b || !A?.to || A.inst?.group !== root) return; S1 = A.s; ORIGIN.copy(A.to); Wd.scale.setScalar(1 / S1); build(); ready = true; setPara(START, false); setStyle('ink'); setFrame('all', DIR.open); prewarm?.(); }          // 按活页最后摆好的位置和缩放算（打开时它正从书上的那一处飞过来、放大，不能用当时的世界坐标）
         S.ts = damp(S.ts, S.tsTo, S.tsTo < S.ts ? 2.4 : 4, dtReal); const dt = dtReal * S.ts; S.t += dt; const t = S.t;
-        const dtW = S.mode === 'freeze' ? dtReal : dt;          // 停下来以后点出来的变化（变灰、圆台、波）照常走
+        const dtW = S.mode === 'freeze' ? dtReal : dt; faceTick(dtReal); relTick(dtReal); if (!FF && PC.el && (PC.n = (PC.n || 0) + 1) % 20 === 0) pcPlace();          // 停下来以后点出来的变化（变灰、圆台、波）照常走
         // 读到哪
         if (S.mode === 'play') {
           if (fake && !fake.paused) fake.t += dtReal * S.rate;
@@ -1737,10 +1957,10 @@ export default {
           if (cur != null) { OV.upto = cur; OV.chunk = CHUNKS.findIndex((Cc) => Cc.includes(cur)); }
           for (const k in REFS) REFS[k].spans.forEach((sp, j) => { const id = k + j; if (!S.pulsed.has(id) && startOf(sp[0]) <= tt + 0.02) { S.pulsed.add(id); if (S.L.ring) pulseRing(k); if (S.L.light) rimOn(k, 0.9, true); } });          // 说到谁：他自己亮一下（结构光），脚下的光圈亮一下（光圈）
           while (S.bi < BEATS.length && wi >= BEATS[S.bi].at) { BEATS[S.bi].run(); S.bi++; }
-          const [, endW] = SENT[S.si]; if (wi >= endW && tt >= ws[endW].e + 0.15) { const last = S.si >= SENT.length - 1; if (S.flow === 'sent' || (last && (S.flow === 'para' || !NEXTP[CUR]))) freeze(); else if (!last) S.si++; else if (!S.contT) S.contT = now() + 0.9; }          // 逐句 / 逐段 / 连续：连续时一段读完，停一口气接着读下一段
-          if (S.contT && now() >= S.contT) { S.contT = 0; const nx = NEXTP[CUR]; if (nx) { setPara(nx); play(); } }
+          const [, endW] = SENT[S.si]; if (wi >= endW && tt >= ws[endW].e + 0.15) { const last = S.si >= SENT.length - 1; if (FF) { if (!last) S.si++; } else if (S.stopSi === S.si) { S.stopSi = -1; freeze(); } else if (S.flow === 'sent' || (last && (S.flow === 'para' || !NEXTP[CUR]))) freeze(); else if (!last) S.si++; else if (!S.contT) S.contT = now() + 0.9; }          // 逐句 / 逐段 / 连续：连续时一段读完，停一口气接着读下一段
+          if (!FF && S.contT && now() >= S.contT) { S.contT = 0; const nx = NEXTP[CUR]; if (nx) { setPara(nx); play(); } }
         } else if (S.sayEnd && !fake && audio.currentTime >= S.sayEnd) { audio.pause(); S.sayEnd = 0; }
-        syncOverlay();
+        if (!FF) syncOverlay();
         // 地面铺开、换成地板；影子
         if (G.growTo === 0 && G.grow > 0.01) { G.holdT = (G.holdT || 0) + dt; OBJ.ground.position.y = -0.002; if (floorsUp(null) === 1) G.grow = 0; else if (G.holdT > 0.9) G.grow = damp(G.grow, 0, 1.6, dt); } else { G.holdT = 0; OBJ.ground.position.y = 0; G.grow = damp(G.grow, G.growTo, 1.6, dt); } G.floor = damp(G.floor, G.floorTo, 1.1, dt); GU.uGrow.value = G.grow; GU.uFloor.value = G.floor;
         TH.position.y = FLOAT + Math.sin(t * 0.9) * 0.0025;
