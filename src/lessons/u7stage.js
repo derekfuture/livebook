@@ -376,7 +376,7 @@ export default {
       mesh(new THREE.BoxGeometry(0.085, 0.18, 0.01), envM(0x5a4030, 0.6), g, 0, 0.09, D / 2 + 0.004);
       for (const x of [-0.14, 0.14]) { mesh(new THREE.BoxGeometry(0.06, 0.1, 0.008), winM, g, x, 0.12, D / 2 + 0.004); mesh(new THREE.BoxGeometry(0.06, 0.12, 0.008), winM, g, x, 0.37, D / 2 + 0.004); }
       mesh(new THREE.BoxGeometry(0.1, 0.16, 0.008), winM, g, 0, 0.35, D / 2 + 0.004);
-      const BY = 0.26, BD = 0.11, BW = 0.32, front = D / 2 + BD;
+      const BY = 0.26, BD = 0.15, BW = 0.38, front = D / 2 + BD;
       mesh(new THREE.BoxGeometry(BW, 0.018, BD), trim, g, 0, BY, D / 2 + BD / 2);
       const belly = mesh(new THREE.SphereGeometry(1, 24, 8, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), trim, g, 0, BY - 0.009, D / 2 + BD / 2); belly.scale.set(BW * 0.48, 0.045, BD * 0.46);
       const balG = lathe([[0, 0], [0.34, 0], [0.34, 0.07], [0.22, 0.11], [0.2, 0.2], [0.38, 0.44], [0.2, 0.7], [0.16, 0.78], [0.27, 0.84], [0.27, 0.92], [0.32, 0.94], [0.32, 1], [0, 1]].map(([r, y]) => [r * 0.02, y * 0.13]), 10);
@@ -509,7 +509,7 @@ export default {
       const ground = new THREE.Mesh(new THREE.CircleGeometry(R, 120), groundMat); ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true; ground.raycast = () => {}; ground.userData.noFrame = true; TH.add(ground); OBJ.ground = ground;
       OBJ.cot = piece(cottage(), -0.29, -0.27); OBJ.tree = piece(tree(), -0.03, -0.39, false); OBJ.tree2 = piece(tree(), 0.42, 0.02, false); OBJ.tree2.g.scale.set(0.8, 0.001, 0.8); OBJ.tree2.s = 0.8;
       const mn = manor(); OBJ.man0 = mn; OBJ.manor = piece(mn.g, 0.27, -0.31);
-      OBJ.salon = piece(salon(), 0, 0, false);
+      OBJ.salon = piece(salon(), -0.08, -0.05, false);
       const ch = chandelier(); ch.position.set(-0.04, 0.95, -0.06); ch.visible = false; TH.add(ch); OBJ.chand0 = ch;
       // 民间乐手：一整组（最后站在升起来的圆台上）
       const FG = (OBJ.FG = joint(TH, 0, 0, 0.07));
@@ -520,14 +520,14 @@ export default {
       const fid = (OBJ.fiddler = figure('folkMan', 0.37, { feather: true, hair: 0x2e2016 }));
       fid.home = new V3(-0.13, 0, -0.07); fid.root.position.set(-0.5, 0, 0.05); fid.root.rotation.y = 0.6; FG.add(fid.root);
       fid.violin = violin(0.37, fid.mats); fid.spine.add(fid.violin); fid.bow = bowStick(0.37, fid.mats); fid.spine.add(fid.bow);
-      const cp = (OBJ.couple = joint(FG, 0.46, 0, 0.1)); OBJ.cpHome = new V3(0.04, 0, 0.03);
+      const cp = (OBJ.couple = joint(FG, 0.46, 0, 0.1)); OBJ.cpHome = new V3(0.08, 0, 0.08);
       const man = (OBJ.man = figure('folkMan', 0.38, { hair: 0x241912 })); man.root.position.set(-0.08, 0, 0); man.root.rotation.y = Math.PI / 2; cp.add(man.root);
       const wom = (OBJ.woman = figure('folkWoman', 0.355, { hair: 0x4a2c18 })); wom.root.position.set(0.08, 0, 0); wom.root.rotation.y = -Math.PI / 2; cp.add(wom.root);
       ACT.folk = { mats: [...fid.mats, ...man.mats, ...wom.mats], dim: 0, dimTo: 0, grey: 0, greyTo: 0 };
       ringOn('folk', FG, 0, 0.004, 0, 0.27); pickBox('folk', FG, 0.5, 0.46, 0.4, -0.05, 0.23, 0);
       // 别的两种音乐（a kind of music：这只是其中一种）：宫廷提琴手、沙龙歌手，一直是淡的
       const gA = new THREE.Group(), altA = (OBJ.altA = figure('nobleMan', 0.34, { coat: 0x2a2f45, hair: 0x6b5a48 })); altA.violin = violin(0.34, altA.mats); altA.spine.add(altA.violin); altA.bow = bowStick(0.34, altA.mats); altA.spine.add(altA.bow); gA.add(altA.root);
-      OBJ.altPA = piece(gA, 0.38, 0.2, false); gA.rotation.y = -0.55;
+      OBJ.altPA = piece(gA, 0.34, 0.34, false); gA.rotation.y = -0.55;
       const gB = new THREE.Group(), altB = (OBJ.altB = figure('nobleWoman', 0.32, { gown: 0x6a4a6a, hair: 0x4a3020 })); const sheetM = M(0xf6f2e8, 0.9); altB.mats.push(sheetM); const sheet = mesh(new THREE.BoxGeometry(0.05, 0.002, 0.062), sheetM, altB.spine, 0, 0.2 * 0.32, 0.15 * 0.32); sheet.rotation.x = -1.1; gB.add(altB.root);
       OBJ.altPB = piece(gB, -0.4, 0.14, false); gB.rotation.y = 0.55;
       ACT.alt = { mats: [...altA.mats, ...altB.mats], dim: 0.55, dimTo: 0.55, grey: 0, greyTo: 0 };
@@ -867,7 +867,7 @@ export default {
       frameBox('stage', -0.02, 0.23, 0.0, 0.8, 0.41, 0.85, TH); frameBox('stageC', -0.02, 0.21, 0.09, 0.8, 0.45, 1.03, TH);          // 七段共用的取景：整个小剧场是主体，书在它四周
       // 第 1、2 段：舒曼和两位绅士（礼帽能摘下来）
       SX.gents = [figure('nobleMan', 0.35, { coat: 0x2a1f19, hair: 0x1e1814 }), figure('nobleMan', 0.34, { coat: 0x181c27, hair: 0x6a5e50 }), figure('nobleMan', 0.335, { coat: 0x1c241c, hair: 0x3a2e22 })]; SX.sp = { lean: 0, talk: 0, wow: 0 }; SX.spTo = { lean: 0, talk: 0, wow: 0 };
-      SX.gentHome = [new V3(0.0, 0, -0.27), new V3(0.15, 0, -0.33), new V3(0.26, 0, -0.2)]; SX.gentFrom = [new V3(0.36, 0, -0.27), new V3(0.37, 0, -0.33), new V3(0.37, 0, -0.2)];
+      SX.gentHome = [new V3(0.0, 0, -0.27), new V3(0.15, 0, -0.25), new V3(0.26, 0, -0.2)]; SX.gentFrom = [new V3(0.36, 0, -0.27), new V3(0.37, 0, -0.25), new V3(0.37, 0, -0.2)];
       SX.gents.forEach((P, i) => {
         const hm = M(0x161414, 0.5); P.mats.push(hm); const H = P.H;
         const hat = (P.topHat = joint(P.head, 0, 0.046 * H, -0.004 * H)); mesh(new THREE.CylinderGeometry(0.031 * H, 0.033 * H, 0.075 * H, 18), hm, hat, 0, 0.038 * H, 0); mesh(new THREE.CylinderGeometry(0.056 * H, 0.056 * H, 0.006 * H, 22), hm, hat, 0, 0.003 * H, 0);
@@ -876,13 +876,13 @@ export default {
       SX.score = sheet(SX.gents[0].spine, 0, 0.2 * 0.35, 0.09 * 0.35); SX.score.rotation.x = -1.05; SX.score.visible = false;
       SX.flySheet = sheet(TH, 0, 0, 0); SX.flySheet.visible = false;
       SX.room = piece(salonRoom(), 0, 0, false); SX.stage2 = piece(concertStage(), 0, 0, false); SX.room4 = piece(lessonRoom(), 0, 0, false);
-      SX.plaza = piece(plaza(), 0, 0, false); SX.church = townPiece(madeleine3(), 1, 0.02, -0.25, 0); SX.school7 = townPiece(townSchool(), 0.5, 0.04, -0.27, 0); SX.tv = townPiece(tvSet(), 1, -0.33, -0.17, 0.5);
+      SX.plaza = piece(plaza(), 0, 0, false); SX.church = townPiece(madeleine3(), 0.82, 0.02, -0.27, 0); SX.school7 = townPiece(townSchool(), 0.5, 0.04, -0.27, 0); SX.tv = townPiece(tvSet(), 1, -0.33, -0.17, 0.5);
       SX.mourners = []; const tones = [0x5b7aa6, 0xb8a68c, 0x6e7f5a, 0x9a4a4a, 0x4a5a6e, 0xc9b48a, 0x7a5a8a, 0x5e8a8a, 0xa86a4a, 0x8a8f96, 0x3e5f7a, 0xb07a6a];          // 今天的颜色：牛仔蓝、米色、橄榄绿、酒红……不用糖果色
       for (let i = 0; i < 12; i++) {          // 送葬的人：一身黑（男人戴高礼帽）；Today 同一群人的衣服有了颜色
         const man = i % 3 !== 1, black = man ? 0x1d1d22 : 0x24212a, P = figure(man ? 'nobleMan' : 'nobleWoman', man ? 0.33 + (i % 4) * 0.006 : 0.31, man ? { coat: black, hair: [0x2e231a, 0x5a4636, 0x7a6c5a, 0x3a2c22][i % 4] } : { gown: black, hair: [0x4a3020, 0x6a4428, 0x2a1e16][i % 3] });
         P.black = new THREE.Color(black); P.bright = new THREE.Color(tones[i]); P.clothes = P.mats.filter((m) => m.userData.base.getHex() === P.black.getHex());
         if (man) { const hm = M(0x161414, 0.5); P.mats.push(hm); const H = P.H, hat = (P.topHat = joint(P.head, 0, 0.046 * H, -0.004 * H)); mesh(new THREE.CylinderGeometry(0.031 * H, 0.033 * H, 0.075 * H, 18), hm, hat, 0, 0.038 * H, 0); mesh(new THREE.CylinderGeometry(0.056 * H, 0.056 * H, 0.006 * H, 22), hm, hat, 0, 0.003 * H, 0); }
-        const r = Math.floor(i / 4), c = i % 4; P.to = new V3(0.04 + c * 0.12 + (r % 2) * 0.05, 0, 0.03 + r * 0.085); P.from = new V3(0.5, 0, -0.12 + ((i * 0.37) % 1) * 0.42);
+        const r = Math.floor(i / 4), c = i % 4; P.to = new V3(0.04 + c * 0.12 + (r % 2) * 0.05, 0, 0.03 + r * 0.085); P.from = new V3(0.44, 0, P.to.z);
         P.root.position.copy(P.from); P.root.visible = false; TH.add(P.root); ACT.bal.mats.push(...P.mats); SX.mourners.push(P);
       }
       SX.crowdG = joint(TH, 0.24, 0, 0.12); pickBox('bal', SX.crowdG, 0.5, 0.36, 0.3, 0, 0.17, 0); SX.crowdG.visible = false;
@@ -914,7 +914,7 @@ export default {
       SX.chopinUp = figure('chopin', 0.36, { hair: 0x6a4428 }); SX.chopinUp.root.visible = false; TH.add(SX.chopinUp.root); ACT.chopin.mats.push(...SX.chopinUp.mats);
       SX.student = figure('nobleWoman', 0.31, { gown: 0x6f8fa6, hair: 0x5a3b22 }); SX.student.root.visible = false; OBJ.pg.add(SX.student.root); ACT.bal.mats.push(...SX.student.mats);
       SX.student.root.position.copy(OBJ.chopin.root.position); SX.student.root.position.y += (0.36 - 0.31) * 0.5; SX.student.root.position.z -= 0.035; SX.student.root.rotation.y = Math.PI; SX.student.spine.rotation.x = 0.12;          // 坐得靠前一点、身子微微前倾（琴凳贴着墙，坐直会让背穿进墙里）
-      SX.student.thigh.forEach((t) => { t.rotation.x = -1.5; }); SX.student.shin.forEach((s) => { s.rotation.x = 1.45; }); SX.student.sh.forEach((j) => { j.rotation.x = -0.95; }); SX.student.el.forEach((j) => { j.rotation.x = -0.75; });
+      SX.student.thigh.forEach((t) => { t.rotation.x = -1.5; }); SX.student.shin.forEach((s) => { s.rotation.x = 1.45; }); SX.student.sh.forEach((j) => { j.rotation.x = -0.95; }); SX.student.el.forEach((j) => { j.rotation.x = -0.75; }); if (SX.student.skirt) SX.student.skirt.scale.set(0.8, 0.3, 0.55);
       pickBox('bal', SX.student.root, 0.12, 0.3, 0.14, 0, 0.15, 0);
       SX.violinist = figure('nobleMan', 0.33, { coat: 0x1c1c22, hair: 0x2a1e16 }); SX.violinist.violin = violin(0.33, SX.violinist.mats); SX.violinist.spine.add(SX.violinist.violin); SX.violinist.bow = bowStick(0.33, SX.violinist.mats); SX.violinist.spine.add(SX.violinist.bow);
       SX.singer = figure('nobleWoman', 0.3, { gown: 0x24242a, hair: 0x6a4428 }); { const sc = sheet(SX.singer.spine, 0, 0.2 * 0.3, 0.13 * 0.3); sc.rotation.x = -1.1; }
@@ -1007,17 +1007,17 @@ export default {
       if (SX.townV) { SX.parch.visible = false; SX.parchK = SX.parchTo = 0; SX.parchHold = 0; SX.parch.position.y = 0.0028; }
       if (OBJ.pLid) { OBJ.pLid.rotation.z = 0.62; OBJ.pProp.visible = true; }
     };
-    const KEEP = { p1: ['piano'], p2: ['piano', 'gents'], p3: [], p4: ['piano'], p5: [], p6: ['piano', 'folk'], p7: ['piano'] };
+    const KEEP = { p1: ['piano'], p2: ['piano'], p3: [], p4: ['piano'], p5: [], p6: ['piano', 'folk'], p7: ['piano'] };
     const sceneTo = (key) => {          // 换段：世界不清空——上一段用不着的沉回书里、淡出去，这一段要的留着
       const keep = new Set(KEEP[key] || []), pk = new Set([...(keep.has('salon') ? [OBJ.salon] : []), ...(keep.has('piano') ? [OBJ.piano] : [])]);
       PIECES.forEach((P, i) => { if (!pk.has(P) && P.to > 0) sink(P, (i % 5) * 0.05); });
       if (!keep.has('salon')) { OBJ.chandTo = 0; G.floorTo = 0; }
-      const fk = new Set([...(keep.has('piano') ? [OBJ.chopin] : []), ...(keep.has('gents') ? SX.gents : []), ...(keep.has('folk') ? [OBJ.fiddler, OBJ.man, OBJ.woman] : [])]);
+      const fk = new Set([OBJ.chopin, ...(keep.has('gents') ? SX.gents : []), ...(keep.has('folk') ? [OBJ.fiddler, OBJ.man, OBJ.woman] : [])]);
       if (key === 'p5') SX.p5reset = true;
       if (false) { for (const F of [...OBJ.all, OBJ.altA, OBJ.altB]) { F.root.visible = false; F.root.scale.setScalar(0.001); if (F.pop) F.pop.t = -1; F.walk = null; F.sxPop = null; } OBJ.fiddler.root.position.set(-0.5, 0, 0.05); OBJ.couple.position.set(0.46, 0, 0.1); OBJ.cpIn = -1; OBJ.nobles.forEach((P) => { P.stepT = -1; P.root.position.set(P.root.position.x, P.baseY, 0.06); }); OBJ.FG.position.set(FGHOME.x, OBJ.FG.position.y, FGHOME.z); }
       { let n = 0; for (const F of [...OBJ.all, OBJ.altA, OBJ.altB, ...SX.all]) if (!fk.has(F)) { if (F.root.visible) popOut(F, Math.min(0.3, 0.035 * n++)); else popOut(F); } }          // 人一个接一个退场，不是一下子全没了
       SX.hideAfter = [...(keep.has('gents') ? [] : [SX.gentG]), SX.todayG, SX.crowdG];
-      Object.assign(SX, { litTo: 0, spiTo: 0, hatTo: 0, clapTo: 0, swayTo: 0, mapTo: 0, mapGlowTo: 0, parisGlowTo: 0, roadTo: 0, lidTo: 0, marchTo: 0, glowInTo: 0, kidWalk: null }); SX.soulT = -1; SX.fly = null; SX.flySheet.visible = false; SX.score.visible = false;
+      SX.mapHold = SX.mapG.visible && SX.mapTo > 0 ? 0.001 : 0; Object.assign(SX, { litTo: 0, spiTo: 0, hatTo: 0, clapTo: 0, swayTo: 0, mapTo: SX.mapHold ? SX.mapTo : 0, mapGlowTo: 0, parisGlowTo: 0, roadTo: 0, lidTo: 0, marchTo: 0, glowInTo: 0, kidWalk: null }); SX.soulT = -1; SX.fly = null; SX.flySheet.visible = false; SX.score.visible = false;
       if (SX.townV) { if (SX.parch.visible && SX.parchTo > 0) SX.parchHold = 0.001; else SX.parchTo = 0; } SX.mournT = 0; SX.mistTo = 0; SX.qTo = 0; SX.flTo = 0; if (key !== 'p2') SX.gents.forEach((P) => setFace(P, 'neutral')); SX.colorTo = 0;
       SX.fgTo = key === 'p6' ? MAPC : key === 'p5' ? null : FGHOME;
       wordsOut(); ghostsOut(); REPLAY.kind = null; for (const k in TMP_ST) delete TMP_ST[k];
@@ -1092,8 +1092,8 @@ export default {
       p4: {
         anchors: { chopin: () => (SX.chopinUp.root.visible ? thPos(SX.chopinUp.root, 0.44) : toTH(OBJ.piano.g, 0, 0.46, 0)), bal: (t) => (/today/.test(t || '') && SX.today[0].root.visible ? thPos(SX.todayG, 0.42) : toTH(SX.student.root, 0, 0.36, 0)) },
         beats: [
-          { at: 0, run: () => { G.growTo = 0; G.floorTo = 0; blob.userData.to = 0; rise(SX.room4, 0); OBJ.chandTo = 0; mood('day'); pianoAt(0.06, -0.04); pianoOn(0.2); focus('chopin', { ang: 0.16, I: 0.8 }); MEL.sTo = 1; MEL.delay = 0.5; } },          // 白天的琴房：他自己弹
-          { at: 7, run: () => { popOut(OBJ.chopin); const sp = toTH(OBJ.chopin.root, 0, 0, 0); SX.chopinUp.root.position.set(sp.x + 0.2, 0, sp.z + 0.11); faceTo(SX.chopinUp, sp.x - 0.15, sp.z + 0.05); popIn(SX.chopinUp, 0.1); popIn(SX.student, 0.3); MEL.sTo = 0; } },          // but also a respected piano teacher：他起身站到琴边，和坐下的学生面对面
+          { at: 0, run: () => { G.growTo = 0; G.floorTo = 0; blob.userData.to = 0; rise(SX.room4, SX.townV && SX.townV.g.visible ? 0.9 : 0); OBJ.chandTo = 0; mood('day'); pianoAt(0.06, -0.04); pianoOn(0.2); focus('chopin', { ang: 0.16, I: 0.8 }); MEL.sTo = 1; MEL.delay = 0.5; } },          // 白天的琴房：他自己弹
+          { at: 7, run: () => { popOut(OBJ.chopin); const sp = toTH(OBJ.chopin.root, 0, 0, 0); SX.chopinUp.root.position.set(sp.x + 0.2, 0, sp.z + 0.27); faceTo(SX.chopinUp, sp.x - 0.15, sp.z + 0.05); popIn(SX.chopinUp, 0.1); popIn(SX.student, 0.3); MEL.sTo = 0; } },          // but also a respected piano teacher：他起身站到琴边，和坐下的学生面对面
           { at: 9, run: () => { auto2('chopin', 'a respected piano teacher'); } },
           { at: 16, run: () => { look('bal', () => toTH(SX.student.root, 0, 0.16, 0), { ang: 0.16 }); auto2('bal', 'his students'); } },
           { at: 18, run: () => { SX.soulT = 0; } },          // Put all your soul into it!
@@ -1209,6 +1209,7 @@ export default {
       SX.sway = damp(SX.sway, SX.swayTo, 2, dt); for (const P of [SX.student, SX.singer]) if (P.root.visible) { P.spine.rotation.z = Math.sin(t * 2.2 + P.H * 30) * 0.12 * SX.sway; P.head.rotation.z = Math.sin(t * 2.2 + 0.6 + P.H * 30) * 0.1 * SX.sway; }
       if (SX.violinist.root.visible) fiddlePose(SX.violinist, t * 0.9, 0.8);
       // 第 6 段：地图铺开、撕开（各染上别国的颜色）、合拢、发亮；跳舞的人走到裂缝中间
+      if (SX.mapHold) { SX.mapHold += dtR; if (floorsUp(null) === 1) { SX.mapHold = 0; SX.mapTo = SX.mapK = 0; SX.mapG.visible = false; } else if (SX.mapHold > 1.2) { SX.mapHold = 0; SX.mapTo = 0; } }
       SX.mapK = damp(SX.mapK, SX.mapTo, 2.2, dt); SX.apart = damp(SX.apart, SX.apartTo, 1.3, dt); SX.mapGlow = damp(SX.mapGlow, SX.mapGlowTo, 1.2, dt);
       if (SX.mapG.visible) { const e = Math.max(0.001, ease(clamp01(SX.mapK))) * 1.7; SX.mapG.scale.set(e, 1, e); SX.mapP.forEach((P) => { P.g.position.set(P.dir.x * SX.apart, SX.apart * 0.0006, P.dir.z * SX.apart); P.g.rotation.y = P.dir.x * SX.apart * 0.6; P.m.userData.base.setRGB(1, 1, 1).lerp(P.tint, clamp01(SX.apart * 1.4)); P.m.emissiveIntensity = SX.mapGlow * 0.28; }); if (SX.mapTo === 0 && SX.mapK < 0.01) SX.mapG.visible = false; }
       if (SX.fgTo) { const g = OBJ.FG.position; g.x = damp(g.x, SX.fgTo.x, 1.6, dt); g.z = damp(g.z, SX.fgTo.z, 1.6, dt); }
@@ -2465,7 +2466,7 @@ function rain(ctx, dest, { level = 0.4 } = {}) {
       // 阳台上的人：从落地窗里走出来，扶着栏杆往跳舞的人那里看（乐手升起来以后抬头看）；最后直起身鼓掌
       const stageHead = OBJ.FG.localToWorld(new V3(0, 0.34, 0));
       for (const [i, P] of OBJ.nobles.entries()) {
-        if (P.stepT < 1 && P.root.visible) { P.stepT = Math.min(1, P.stepT + dt / 0.8); const k = clamp01(P.stepT); P.root.position.z = 0.0 + (OBJ.man0.front - 0.07) * ease(k); walkLegs(P, t * 8, k > 0 && k < 1 ? 0.8 : 0); }
+        if (P.stepT < 1 && P.root.visible) { P.stepT = Math.min(1, P.stepT + dt / 0.8); const k = clamp01(P.stepT); P.root.position.z = 0.07 + (OBJ.man0.front - 0.12) * ease(k); walkLegs(P, t * 8, k > 0 && k < 1 ? 0.8 : 0); }
         else P.root.position.y = P.baseY + BY.bal;
         const ln = OBJ.lean * (1 - OBJ.clap);
         P.spine.rotation.set(0.32 * ln, 0, 0);
@@ -2537,7 +2538,7 @@ function rain(ctx, dest, { level = 0.4 } = {}) {
         // 点出来的动作慢放（残影）、原因的重放
         if (REPLAY.kind === 'lean') { REPLAY.t += dtReal / 1.8; const k = clamp01(REPLAY.t); OBJ.lean = OBJ.leanTo = REPLAY.from + (REPLAY.to - REPLAY.from) * ease(k); while (REPLAY.snaps.length && k >= REPLAY.snaps[0]) { const a = 0.14 + (0.8 - REPLAY.snaps[0]) * 0.0 + 0.1 * (3 - REPLAY.snaps.length); REPLAY.snaps.shift(); if (S.L.light) for (const P of OBJ.nobles) snapGhost(P, a); } if (k >= 1) REPLAY.kind = null; }
         if (REPLAY.kind === 'cause') { REPLAY.t += dtReal; if (!REPLAY.fired && REPLAY.t > 0.55) { REPLAY.fired = true; WAVE.t = 0; WAVE.hit = false; } if (REPLAY.t > 3) REPLAY.kind = null; }
-        OBJ.dais = damp(OBJ.dais, OBJ.daisTo, REPLAY.kind === 'cause' && !REPLAY.fired ? 6 : 1.2, dtW); OBJ.dcol.scale.y = Math.max(0.001, OBJ.dais); OBJ.dcol.position.y = OBJ.dais / 2; OBJ.drim.position.y = OBJ.dais + 0.002;
+        OBJ.dais = damp(OBJ.dais, OBJ.daisTo, REPLAY.kind === 'cause' && !REPLAY.fired ? 6 : 1.2, dtW); OBJ.dcol.scale.y = Math.max(0.001, OBJ.dais); OBJ.dcol.position.y = 0; OBJ.drim.position.y = OBJ.dais + 0.002;
         for (const k in BUMP) { if (BUMP[k] >= 0) { BUMP[k] += dtReal / 0.7; BY[k] = Math.sin(clamp01(BUMP[k]) * Math.PI) * 0.03; if (BUMP[k] >= 1) { BUMP[k] = -1; BY[k] = 0; } } }
         OBJ.FG.position.y = OBJ.dais + BY.folk; OBJ.piano.g.position.y = BY.chopin;
         if (TMP_ST.shrink) OBJ.FG.scale.setScalar(damp(OBJ.FG.scale.x, 0.9, 3, dtReal)); else OBJ.FG.scale.setScalar(damp(OBJ.FG.scale.x, 1, 3, dtReal));
@@ -2630,3 +2631,5 @@ function rain(ctx, dest, { level = 0.4 } = {}) {
     };
   },
 };
+
+// clipfix1
