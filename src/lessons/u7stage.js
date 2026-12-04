@@ -862,10 +862,10 @@ export default {
     const MAPC = new V3(0.14, 0, 0.143), FGHOME = new V3(0, 0, 0.07);          // 第 6 段地图撕开的那一点：跳舞的人站在那儿
     const TOWER = new V3(0.33, 0.045, -0.2);
     const buildMore = () => {
-      frameBox('stage', -0.02, 0.25, 0.02, 0.9, 0.46, 0.9, TH);          // 七段共用的取景：整个小剧场是主体，书在它四周
+      frameBox('stage', -0.02, 0.23, 0.0, 0.8, 0.41, 0.85, TH);          // 七段共用的取景：整个小剧场是主体，书在它四周
       // 第 1、2 段：舒曼和两位绅士（礼帽能摘下来）
       SX.gents = [figure('nobleMan', 0.35, { coat: 0x3d2b20, hair: 0x2e231a }), figure('nobleMan', 0.34, { coat: 0x22283a, hair: 0x7a6c5a }), figure('nobleMan', 0.335, { coat: 0x2d3a2c, hair: 0x4a3b2a })];
-      SX.gentHome = [new V3(0.2, 0, -0.12), new V3(0.12, 0, 0.17), new V3(0.33, 0, 0.15)]; SX.gentFrom = [new V3(0.47, 0, -0.12), new V3(0.46, 0, 0.17), new V3(0.47, 0, 0.15)];
+      SX.gentHome = [new V3(0.0, 0, -0.27), new V3(0.15, 0, -0.33), new V3(0.26, 0, -0.2)]; SX.gentFrom = [new V3(0.36, 0, -0.27), new V3(0.37, 0, -0.33), new V3(0.37, 0, -0.2)];
       SX.gents.forEach((P, i) => {
         const hm = M(0x161414, 0.5); P.mats.push(hm); const H = P.H;
         const hat = (P.topHat = joint(P.head, 0, 0.046 * H, -0.004 * H)); mesh(new THREE.CylinderGeometry(0.031 * H, 0.033 * H, 0.075 * H, 18), hm, hat, 0, 0.038 * H, 0); mesh(new THREE.CylinderGeometry(0.056 * H, 0.056 * H, 0.006 * H, 22), hm, hat, 0, 0.003 * H, 0);
@@ -1022,11 +1022,11 @@ export default {
       S.bi = 0; S.wi = -1; S.si = 0; S.pulsed.clear(); S.sayEnd = 0; FZ = null; SP.follow = null;
       Object.assign(OV, { readT: -1, chunk: -1, upto: null, marks: -1, tap: null, sel: null });
       WAVE.m.position.set(-0.27, 0.006, -0.16);
-      { const at = { p1: [-0.13, -0.1, 0], p2: [-0.05, -0.17, 0.045], p4: [0.06, -0.04, 0], p7: [-0.3, 0.15, 0] }[key] || [-0.27, -0.16, 0]; pianoAt(...at); }          // 每段钢琴放在那一段的构图里          // 第 1 段钢琴在屋子中间，别的段回到原来的位置
+      { const at = { p1: [-0.2, 0.02, 0, -0.38], p2: [-0.05, -0.17, 0.045], p4: [0.06, -0.04, 0], p7: [-0.3, 0.15, 0] }[key] || [-0.27, -0.16, 0]; pianoAt(...at); }          // 每段钢琴放在那一段的构图里          // 第 1 段钢琴在屋子中间，别的段回到原来的位置
     };
     const thPos = (obj, y = 0.2) => toTH(obj, 0, y, 0);
     const salonOn = (m = 'candle', ch = 1) => { G.growTo = R; G.floorTo = R; blob.userData.to = 0.6; rise(OBJ.salon, 0.1); OBJ.chandTo = ch; mood(m); };
-    const pianoAt = (x, z, lift = 0) => { if (lift > 0) { SX.liftBy = SX.stage2; SX.liftTo = lift; } const P = OBJ.piano, g = P.g.position, l0 = SX.pianoLift || 0; if (Math.abs(g.x - x) + Math.abs(g.z - z) + Math.abs(l0 - lift) < 0.001) { SX.pianoMove = null; return; } if (!P.g.visible || P.t < 0.02) { g.x = x; g.z = z; SX.pianoLift = lift; SX.pianoMove = null; WAVE.m.position.set(x, 0.006, z); } else SX.pianoMove = { x0: g.x, z0: g.z, l0, x, z, lift, t: 0 }; };          // 钢琴换位置：琴和弹琴的人一起平稳地滑过去，布景在它周围换
+    const pianoAt = (x, z, lift = 0, yaw = 0) => { if (lift > 0) { SX.liftBy = SX.stage2; SX.liftTo = lift; } const P = OBJ.piano, g = P.g.position, l0 = SX.pianoLift || 0, y0 = P.g.rotation.y; if (Math.abs(g.x - x) + Math.abs(g.z - z) + Math.abs(l0 - lift) + Math.abs(y0 - yaw) < 0.001) { SX.pianoMove = null; return; } if (!P.g.visible || P.t < 0.02) { g.x = x; g.z = z; P.g.rotation.y = yaw; SX.pianoLift = lift; SX.pianoMove = null; WAVE.m.position.set(x, 0.006, z); } else SX.pianoMove = { x0: g.x, z0: g.z, l0, y0, x, z, lift, yaw, t: 0 }; };          // 钢琴换位置：琴和弹琴的人一起平稳地滑过去，布景在它周围换
     const pianoOn = (d = 0) => { rise(OBJ.piano, OBJ.piano.to > 0 ? 0 : d); OBJ.chopin.root.visible = true; OBJ.chopin.pop.t = 1; OBJ.chopin.root.scale.setScalar(1); OBJ.chopin.sxPop = null; OBJ.plTo = 1; };
     const fol = (fn) => () => Wd.worldToLocal(TH.localToWorld(fn()));          // 聚光灯跟着这个点
     const look = (key, fn, o) => { focus(key, o); if (fn) SP.follow = fol(fn); };          // 光照着谁：focus 管明暗，fn 给出光落在哪儿
@@ -1036,15 +1036,15 @@ export default {
       p1: {
         anchors: { bal: (t) => SX.gentHome[0].clone().add(new V3(/Hats/.test(t || '') ? -0.1 : 0.02, 0.46, 0)), chopin: () => toTH(OBJ.piano.g, 0, 0.46, 0) },
         beats: [
-          { at: 0, run: () => { G.growTo = 0; G.floorTo = 0; blob.userData.to = 0; pianoAt(-0.13, -0.1); rise(SX.room, 0); OBJ.chandTo = 1; mood('candle'); pianoOn(0.25); focus('chopin', { ang: 0.18, I: 1.2 }); MEL.sTo = 1; MEL.delay = 0.7; } },          // 夜里，烛光沙龙的一角：年轻的肖邦在弹
-          { at: 3, run: () => { SX.gentG.visible = true; SX.gents.forEach((P, i) => { P.root.position.copy(SX.gentFrom[i]); popIn(P, i * 0.2); walkTo(P, SX.gentHome[i], 1.5, 0.2 + i * 0.25, [-0.26, -0.13]); }); } },          // the great composer：舒曼和两位绅士走进来
+          { at: 0, run: () => { G.growTo = 0; G.floorTo = 0; blob.userData.to = 0; pianoAt(-0.2, 0.02, 0, -0.38); rise(SX.room, 0); OBJ.chandTo = 1; mood('candle'); pianoOn(0.25); focus('chopin', { ang: 0.18, I: 1.2 }); MEL.sTo = 1; MEL.delay = 0.7; } },          // 夜里，烛光沙龙的一角：年轻的肖邦在弹
+          { at: 3, run: () => { SX.gentG.visible = true; SX.gents.forEach((P, i) => { P.root.position.copy(SX.gentFrom[i]); popIn(P, i * 0.2); walkTo(P, SX.gentHome[i], 1.5, 0.2 + i * 0.25, [-0.27, -0.05]); }); } },          // the great composer：舒曼和两位绅士走进来
           { at: 4, run: () => { look('bal', () => thPos(SX.gents[0].root, 0.18), { ang: 0.17, I: 1.1 }); auto2('bal', 'Robert Schumann'); } },
-          { at: 7, run: () => { setFace(SX.gents[0], 'listen'); const P = SX.gents[0]; walkTo(P, P.root.position.clone().add(new V3(-0.05, 0, -0.02)), 0.9, 0, [-0.26, -0.13]); P.head.rotation.z = 0.12; } },          // first heard：舒曼往琴边走近一步，侧着头听
+          { at: 7, run: () => { setFace(SX.gents[0], 'listen'); const P = SX.gents[0]; walkTo(P, P.root.position.clone().add(new V3(-0.05, 0, 0.05)), 0.9, 0, [-0.27, -0.05]); P.head.rotation.z = 0.12; } },          // first heard：舒曼往琴边走近一步，侧着头听
           { at: 9, run: () => { auto2('chopin', 'a work'); } },
           { at: 14, run: () => { focus('chopin', { ang: 0.17, I: 1.2 }); auto2('chopin', 'young Chopin'); } },          // which was written by young Chopin：光回到弹琴的人身上
-          { at: 16, run: () => { const P = SX.gents[0]; P.head.rotation.z = 0; turnTo(P, 0.36, 0.1); look('bal', () => thPos(SX.gentG, 0.18), { ang: 0.24, I: 1.0 }); ACT.chopin.dimTo = 0.3; } },          // he said：他转过身对两位绅士说
+          { at: 16, run: () => { const P = SX.gents[0]; P.head.rotation.z = 0; turnTo(P, 0.2, -0.3); look('bal', () => thPos(SX.gentG, 0.18), { ang: 0.24, I: 1.0 }); ACT.chopin.dimTo = 0.3; } },          // he said：他转过身对两位绅士说
           { at: 18, run: () => { SX.gents.forEach((P) => setFace(P, 'joy')); SX.hatTo = 1; auto2('bal', 'Hats off, gentlemen!'); } },          // Hats off, gentlemen! 三个人一起脱帽
-          { at: 20, run: () => { SX.gents.forEach((P) => turnTo(P, -0.26, -0.13)); } },
+          { at: 20, run: () => { SX.gents.forEach((P) => turnTo(P, -0.27, -0.05)); } },
           { at: 21, run: () => { setFace(SX.gents[0], 'surprise'); OBJ.chandTo = 1; mood('gold'); rimOn('chopin', 1, false); bump('chopin'); focus('chopin', { ang: 0.22, I: 1.3 }); ACT.bal.dimTo = 0; auto2('chopin', 'A genius!'); } },          // A genius! 吊灯全亮，光落到他身上
         ],
         tableau: [() => { ACT.chopin.dimTo = 0; ACT.bal.dimTo = 0; RIM.chopin.to = 0.45; RIM.bal.to = 0.25; SP.follow = 'chopin'; }],
@@ -1166,7 +1166,7 @@ export default {
       SX.grow = damp(SX.grow, SX.growTo, 2.2, dt); if (SX.kid.root.visible && !SX.kid.sxPop) SX.kid.root.scale.setScalar(SX.grow);
       if (SX.kidWalk) { const w = SX.kidWalk; w.t += dt / w.dur; if (w.t >= 0) { const k = clamp01(w.t), u = w.u0 + (w.u1 - w.u0) * ease(k), sg = Math.sign(w.u1 - w.u0) || 1; SX.kidU = u; SX.kid.root.position.copy(pathAt(u)); const tg = SX.pathC.getTangentAt(Math.min(0.999, Math.max(0.001, u))); if (k < 1) { SX.kid.root.rotation.y = Math.atan2(tg.x * sg, tg.z * sg); SX.kid.sxYaw = null; } walkLegs(SX.kid, t * 9, k < 1 ? 1 : 0); if (k >= 1) { SX.kidWalk = null; walkLegs(SX.kid, 0, 0); turnTo(SX.kid, SX.kid.root.position.x, 0.8); } } }
       SX.roadK = damp(SX.roadK, SX.roadTo, 1.3, dt); if (SX.road.visible) { SX.road.geometry.setDrawRange(0, Math.floor(SX.roadN * SX.roadK) * 6); if (SX.roadTo === 0 && SX.roadK < 0.01) SX.road.visible = false; }
-      if (SX.pianoMove) { const m = SX.pianoMove, g = OBJ.piano.g.position; m.t += dtR / 1.3; const k = ease(clamp01(m.t)), kl = ease(clamp01(m.lift > m.l0 ? (m.t - 0.5) / 0.5 : m.t / 0.4)); g.x = m.x0 + (m.x - m.x0) * k; g.z = m.z0 + (m.z - m.z0) * k; SX.pianoLift = m.l0 + (m.lift - m.l0) * kl; if (m.t >= 1) { SX.pianoMove = null; WAVE.m.position.set(m.x, 0.006, m.z); } }
+      if (SX.pianoMove) { const m = SX.pianoMove, g = OBJ.piano.g.position; m.t += dtR / 1.3; const k = ease(clamp01(m.t)), kl = ease(clamp01(m.lift > m.l0 ? (m.t - 0.5) / 0.5 : m.t / 0.4)); g.x = m.x0 + (m.x - m.x0) * k; g.z = m.z0 + (m.z - m.z0) * k; OBJ.piano.g.rotation.y = m.y0 + ((m.yaw ?? 0) - m.y0) * k; SX.pianoLift = m.l0 + (m.lift - m.l0) * kl; if (m.t >= 1) { SX.pianoMove = null; WAVE.m.position.set(m.x, 0.006, m.z); } }
       if (SX.liftBy) { const L = SX.liftBy; SX.pianoLift = SX.liftTo * (L.g.visible ? clamp01(L.g.scale.y) : 0); if (L.to === 0 && !L.g.visible) { SX.liftBy = null; SX.pianoLift = 0; } }          // 上台的时候等舞台长出来再抬高，下台的时候先落下来
       if ((SX.hideAfter || SX.p5reset) && ![...SX.pops].some((F) => F.sxPop?.out)) { if (SX.hideAfter) SX.hideAfter.forEach((g) => { g.visible = false; }); SX.hideAfter = null; if (SX.p5reset) { SX.p5reset = false; for (const F of [...OBJ.all, OBJ.altA, OBJ.altB]) if (!F.root.visible) { F.root.scale.setScalar(0.001); if (F.pop) F.pop.t = -1; F.walk = null; F.sxPop = null; } if (!OBJ.fiddler.root.visible) OBJ.fiddler.root.position.set(-0.5, 0, 0.05); if (!OBJ.man.root.visible) { OBJ.couple.position.set(0.46, 0, 0.1); OBJ.cpIn = -1; } OBJ.nobles.forEach((P) => { if (!P.root.visible) { P.stepT = -1; P.root.position.set(P.root.position.x, P.baseY, 0.06); } }); OBJ.FG.position.set(FGHOME.x, OBJ.FG.position.y, FGHOME.z); } }          // 人都退完了再收起他们的组、把第 5 段的人放回原位
       OBJ.piano.g.position.y += SX.pianoLift || 0;          // 第 2 段钢琴在舞台上
