@@ -798,17 +798,15 @@ export default {
       mesh(new THREE.ConeGeometry(0.027, 0.22, 8), dark, tw, 0, y + 0.11, 0);
       return g;
     };
-    const townParis = () => {          // 巴黎：一排奶油色的楼，复斜屋顶、一层层的窗、二楼的小阳台
-      const g = new THREE.Group(), slate = envM(0x6f7a86, 0.6), winM = winMat(), iron = envM(0x2a2a2e, 0.5), wg = new THREE.BoxGeometry(0.024, 0.036, 0.006); let x = -0.215;
-      [0xefe2c6, 0xe6d6b6, 0xf2e8d2].forEach((tc, b) => {
-        const w = 0.13 + (b % 2) * 0.02, h = 0.26 + ((b * 7) % 3) * 0.03, cx = x + w / 2, wall = envM(tc, 0.85, { map: loadTex('wall', 0.8, 1.4) });
-        mesh(new THREE.BoxGeometry(w, h, 0.12), wall, g, cx, h / 2, 0);
-        const rg = new THREE.CylinderGeometry(0.5, 0.71, 0.075, 4, 1); rg.rotateY(Math.PI / 4); const rf = mesh(rg, slate, g, cx, h + 0.0375, 0); rf.scale.set(w, 1, 0.12);
-        for (const sx of [-0.3, 0.3]) mesh(new THREE.BoxGeometry(0.018, 0.04, 0.018), wall, g, cx + sx * w, h + 0.085, -0.02);
-        for (let f = 0; f < 5; f++) for (let c = 0; c < 3; c++) mesh(wg, winM, g, cx + (c - 1) * w * 0.3, 0.04 + f * (h - 0.06) / 5 + (f === 0 ? 0 : 0.02), 0.063);
-        mesh(new THREE.BoxGeometry(w * 0.86, 0.005, 0.016), iron, g, cx, 0.04 + (h - 0.06) / 5 + 0.002, 0.07);
-        x += w + 0.008;
-      });
+    const townParis = () => {          // 巴黎：巴黎圣母院的正面——两座方塔、中间的玫瑰窗、底下三道门（1832 年就在那儿的地标）
+      const g = new THREE.Group(), stone = envM(0xdccfb4, 0.85, { map: loadTex('wall', 1.2, 1.4) }), dark = envM(0x4a4036, 0.8), slate = envM(0x6f7a86, 0.6), winM = winMat();
+      const W = 0.38, D0 = 0.14, Hb = 0.2, Ht = 0.34, tw = 0.115;
+      mesh(new THREE.BoxGeometry(W, Hb, D0), stone, g, 0, Hb / 2, 0);
+      for (const sx of [-1, 1]) { mesh(new THREE.BoxGeometry(tw, Ht, D0 + 0.01), stone, g, sx * (W / 2 - tw / 2), Ht / 2, 0); mesh(new THREE.BoxGeometry(tw + 0.012, 0.012, D0 + 0.022), stone, g, sx * (W / 2 - tw / 2), Ht + 0.006, 0); for (const k of [-1, 1]) mesh(new THREE.BoxGeometry(0.014, 0.075, 0.006), dark, g, sx * (W / 2 - tw / 2) + k * 0.022, Ht - 0.06, D0 / 2 + 0.008); }          // 两座方塔，顶上平的，塔上一对细长的窗
+      mesh(new THREE.BoxGeometry(W, 0.016, D0 + 0.02), stone, g, 0, Hb + 0.008, 0); for (let i = 0; i < 9; i++) mesh(new THREE.BoxGeometry(0.008, 0.03, 0.004), dark, g, -0.12 + i * 0.03, Hb - 0.025, D0 / 2 + 0.004);          // 一道列柱的廊
+      const rose = mesh(new THREE.CircleGeometry(0.042, 32), winM, g, 0, 0.135, D0 / 2 + 0.003); const rr = mesh(new THREE.TorusGeometry(0.044, 0.006, 8, 32), stone, g, 0, 0.135, D0 / 2 + 0.004); for (let i = 0; i < 8; i++) { const sp = mesh(new THREE.BoxGeometry(0.003, 0.08, 0.003), stone, g, 0, 0.135, D0 / 2 + 0.005); sp.rotation.z = (i * Math.PI) / 8; }          // 玫瑰窗
+      for (const [x, w] of [[-0.11, 0.05], [0, 0.06], [0.11, 0.05]]) { const sh = new THREE.Shape(); sh.moveTo(-w / 2, 0); sh.lineTo(w / 2, 0); sh.lineTo(w / 2, 0.05); sh.absarc(0, 0.05, w / 2, 0, Math.PI, false); sh.closePath(); mesh(new THREE.ExtrudeGeometry(sh, { depth: 0.004, bevelEnabled: false, curveSegments: 14 }), dark, g, x, 0.0, D0 / 2 + 0.001); }          // 三道尖拱门
+      const rg = new THREE.CylinderGeometry(0.5, 0.5, 1, 3, 1); rg.rotateZ(Math.PI / 2); const roof = mesh(rg, slate, g, 0, Hb + 0.035, -D0 / 2 - 0.13); roof.scale.set(0.26, 0.1, 0.13); mesh(new THREE.BoxGeometry(0.16, Hb - 0.02, 0.26), stone, g, 0, (Hb - 0.02) / 2, -D0 / 2 - 0.13);          // 后面长长的中殿
       return g;
     };
     const farM = (m) => { m.userData.far = true; return m; };
@@ -991,7 +989,7 @@ export default {
     });
     const ensurePaper = () => {          // 纸做的东西第一次要用时才做（打开活页时不多花力气）
       if (SX.townV) return;
-      SX.townV = townPiece(townVillage(), 0.46, 0.27, -0.21, -0.12); SX.school = townPiece(townSchool(), 0.52, 0.4, -0.05, -1.1); SX.vienna = townPiece(townVienna(), 0.62, 0.15, 0.1, 0.05); SX.paris = townPiece(townParis(), 0.86, -0.32, 0.02, 0.12);
+      SX.townV = townPiece(townVillage(), 0.46, 0.27, -0.21, -0.12); SX.school = townPiece(townSchool(), 0.52, 0.4, -0.05, -1.1); SX.vienna = townPiece(townVienna(), 0.62, 0.15, 0.1, 0.05); SX.paris = townPiece(townParis(), 0.68, -0.24, -0.02, 0.22);
       pickBox('folk', SX.townV.g, 0.28, 0.1, 0.1, 0, 0.05, 0); pickBox('bal', SX.paris.g, 0.26, 0.2, 0.08, 0, 0.1, 0);
       SX.parch = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshStandardMaterial({ map: parchTex(), alphaTest: 0.5, roughness: 0.92 })); SX.parch.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: SX.parch.material.map, alphaTest: 0.5 }); SX.parch.material.userData.base = new THREE.Color(1, 1, 1); ENV.push(SX.parch.material);
       SX.parch.rotation.x = -Math.PI / 2; SX.parch.position.y = 0.0028; SX.parch.renderOrder = 1; SX.parch.receiveShadow = true; SX.parch.castShadow = true; SX.parch.raycast = () => {}; SX.parch.userData.noFrame = true; SX.parch.userData.noOutline = true; SX.parch.visible = false; SX.parchK = 0; SX.parchTo = 0; TH.add(SX.parch);
@@ -1284,12 +1282,245 @@ export default {
     const POS = { noun: ['名词', '#3f7fcf'], verb: ['动词', '#d6463e'], adj: ['形容词', '#2c9a74'], adv: ['副词', '#7a5fc8'], prep: ['介词', '#d2902a'], pron: ['代词', '#ad5cc2'], conj: ['连词', '#78808f'], det: ['限定词', '#78808f'], num: ['数词', '#78808f'], phr: ['短语', '#cf6a2c'] };
     const POS_OF = { 'n.': 'noun', 'v.': 'verb', 'adj.': 'adj', 'adv.': 'adv', 'prep.': 'prep', 'pron.': 'pron', 'conj.': 'conj', 'phr.': 'phr', 'det.': 'det', 'num.': 'num' };
     let SELF = null, FF = false, LASTCAM = null;
-    const SND = { ctx: null };
-    const SFXA = {};
-    const sfx = (kind) => {          // 声音：台下的掌声、广场上的钟声（Pixabay 免费授权的真实录音；面板上可以关）
-      if (FF || !S.L.snd) return; const f = { applause: 'sfx_applause.m4a', bell: 'sfx_bell.m4a' }[kind]; if (!f) return;
-      const el = (SFXA[kind] ??= Object.assign(new Audio(AUD + f), { preload: 'auto' })); el.volume = kind === 'bell' ? 0.6 : 0.5; try { el.currentTime = 0; } catch {} el.play().catch(() => {});
+    const AGY = (() => {          // 声音由 Gemini（agy）写的程序当场合成：小厅里一个个人的掌声带房间混响、远处的教堂钟、石板上的细雨
+// Procedural Web Audio API sound effects for a 1830s Chopin 3D picture-book scene.
+
+const _noiseCache = new WeakMap();
+const _irCache = new WeakMap();
+
+function getNoiseBuffer(ctx, duration = 2) {
+  let buf = _noiseCache.get(ctx);
+  if (buf && buf.duration >= duration) return buf;
+  const length = Math.ceil(ctx.sampleRate * duration);
+  buf = ctx.createBuffer(1, length, ctx.sampleRate);
+  const data = buf.getChannelData(0);
+  for (let i = 0; i < length; i++) data[i] = Math.random() * 2 - 1;
+  _noiseCache.set(ctx, buf);
+  return buf;
+}
+
+function getRoomIR(ctx, duration = 1.6, decay = 2.6, dampHz = 3600) {
+  const key = `${duration}_${decay}_${dampHz}`;
+  let map = _irCache.get(ctx);
+  if (!map) _irCache.set(ctx, (map = new Map()));
+  if (map.has(key)) return map.get(key);
+
+  const sr = ctx.sampleRate;
+  const len = Math.ceil(sr * duration);
+  const ir = ctx.createBuffer(2, len, sr);
+  const alpha = Math.exp((-2 * Math.PI * dampHz) / sr);
+
+  for (let ch = 0; ch < 2; ch++) {
+    const out = ir.getChannelData(ch);
+    let lp = 0;
+    for (let i = 0; i < len; i++) {
+      const t = i / len;
+      const env = Math.pow(1 - t, decay);
+      const white = (Math.random() * 2 - 1) * env;
+      lp = lp * alpha + white * (1 - alpha);
+      out[i] = lp;
+    }
+  }
+  map.set(key, ir);
+  return ir;
+}
+
+function applause(ctx, dest, { seconds = 4, people = 14 } = {}) {
+  const now = ctx.currentTime;
+  const count = Math.max(10, Math.min(20, Math.round(people)));
+  const noiseBuf = getNoiseBuffer(ctx, 1);
+
+  const bus = ctx.createGain();
+  bus.gain.value = 0.85;
+
+  const dry = ctx.createGain();
+  dry.gain.value = 0.72;
+  const wet = ctx.createGain();
+  wet.gain.value = 0.28;
+
+  const conv = ctx.createConvolver();
+  conv.buffer = getRoomIR(ctx, 1.3, 3.0, 3200);
+
+  bus.connect(dry).connect(dest);
+  bus.connect(conv).connect(wet).connect(dest);
+
+  for (let p = 0; p < count; p++) {
+    const rate = 3 + Math.random() * 2; // 3-5 claps/s
+    const startOffset = Math.random() * Math.min(0.65, seconds * 0.25);
+    const endOffset = seconds - Math.random() * Math.min(0.5, seconds * 0.2);
+    const bodyFreq = 800 + Math.random() * 1700; // 800-2500 Hz
+    const q = 1.6 + Math.random() * 1.4;
+    const personGain = (0.09 + Math.random() * 0.08) / Math.sqrt(count / 14);
+
+    // Per-person bandpass filter so each pair of hands has its own timbre
+    const bp = ctx.createBiquadFilter();
+    bp.type = 'bandpass';
+    bp.frequency.value = bodyFreq;
+    bp.Q.value = q;
+    bp.connect(bus);
+
+    let t = startOffset;
+    while (t < endOffset) {
+      const progress = (t - startOffset) / Math.max(0.1, endOffset - startOffset);
+      // Natural swell then taper
+      const envelope = Math.sin(Math.PI * Math.pow(progress, 0.75));
+      const amp = personGain * (0.35 + 0.65 * envelope) * (0.75 + Math.random() * 0.5);
+
+      const src = ctx.createBufferSource();
+      src.buffer = noiseBuf;
+      const g = ctx.createGain();
+      const clapDur = 0.022 + Math.random() * 0.018;
+      const startTime = now + t;
+
+      g.gain.setValueAtTime(0.0001, startTime);
+      g.gain.linearRampToValueAtTime(amp, startTime + 0.003);
+      g.gain.exponentialRampToValueAtTime(0.0001, startTime + clapDur);
+
+      src.connect(g).connect(bp);
+      src.start(startTime, Math.random() * 0.8, clapDur + 0.01);
+
+      const jitter = (Math.random() - 0.5) * 0.05;
+      t += 1 / rate + jitter;
+    }
+  }
+}
+
+function bell(ctx, dest, { strikes = 1, distance = 0.6 } = {}) {
+  const now = ctx.currentTime;
+  const dist = Math.max(0, Math.min(1, distance));
+  const fundamental = 220; // A3, warm church bell
+  const partials = [
+    { ratio: 0.5, amp: 0.45, decay: 6.8 },
+    { ratio: 1.0, amp: 0.85, decay: 6.2 },
+    { ratio: 1.2, amp: 0.55, decay: 5.8 },
+    { ratio: 1.5, amp: 0.42, decay: 5.5 },
+    { ratio: 2.0, amp: 0.5, decay: 5.2 },
+    { ratio: 2.5, amp: 0.28, decay: 4.8 },
+    { ratio: 3.0, amp: 0.22, decay: 4.5 },
+  ];
+
+  const lp = ctx.createBiquadFilter();
+  lp.type = 'lowpass';
+  lp.frequency.value = 3800 - dist * 2900; // larger distance = more low-pass
+  lp.Q.value = 0.7;
+
+  const dry = ctx.createGain();
+  dry.gain.value = (1 - dist * 0.55) * 0.35;
+  const wet = ctx.createGain();
+  wet.gain.value = (0.25 + dist * 0.65) * 0.35;
+
+  const conv = ctx.createConvolver();
+  conv.buffer = getRoomIR(ctx, 2.8, 2.0, 2200);
+
+  lp.connect(dry).connect(dest);
+  lp.connect(conv).connect(wet).connect(dest);
+
+  for (let s = 0; s < strikes; s++) {
+    const strikeTime = now + s * 2.4;
+    for (const p of partials) {
+      const freq = fundamental * p.ratio;
+      // Slight beating via detuned pair on main lower partials
+      const voices = p.ratio <= 1.5 ? [-0.6, 0.7] : [0];
+      for (const detuneHz of voices) {
+        const osc = ctx.createOscillator();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq + detuneHz, strikeTime);
+
+        const g = ctx.createGain();
+        const peak = (p.amp / voices.length) * (1 - dist * 0.35);
+        g.gain.setValueAtTime(0.0001, strikeTime);
+        g.gain.linearRampToValueAtTime(peak, strikeTime + 0.008);
+        g.gain.exponentialRampToValueAtTime(0.0001, strikeTime + p.decay);
+
+        osc.connect(g).connect(lp);
+        osc.start(strikeTime);
+        osc.stop(strikeTime + p.decay + 0.05);
+      }
+    }
+  }
+}
+
+function rain(ctx, dest, { level = 0.4 } = {}) {
+  const now = ctx.currentTime;
+  const noiseBuf = getNoiseBuffer(ctx, 2);
+
+  const master = ctx.createGain();
+  master.gain.setValueAtTime(0.0001, now);
+  master.gain.linearRampToValueAtTime(Math.max(0.01, level), now + 1.0);
+  master.connect(dest);
+
+  // Soft drizzle bed on stone
+  const bedSrc = ctx.createBufferSource();
+  bedSrc.buffer = noiseBuf;
+  bedSrc.loop = true;
+
+  const bedHp = ctx.createBiquadFilter();
+  bedHp.type = 'highpass';
+  bedHp.frequency.value = 500;
+
+  const bedLp = ctx.createBiquadFilter();
+  bedLp.type = 'lowpass';
+  bedLp.frequency.value = 2600;
+
+  const bedGain = ctx.createGain();
+  bedGain.gain.value = 0.22;
+
+  bedSrc.connect(bedHp).connect(bedLp).connect(bedGain).connect(master);
+  bedSrc.start(now);
+
+  // Sparse random droplet ticks
+  let stopped = false;
+  let timerId = null;
+
+  function scheduleDrop() {
+    if (stopped) return;
+    const t = ctx.currentTime + 0.02 + Math.random() * 0.08;
+    const osc = ctx.createOscillator();
+    osc.type = 'sine';
+    const f = 900 + Math.random() * 2200;
+    osc.frequency.setValueAtTime(f, t);
+    osc.frequency.exponentialRampToValueAtTime(f * 0.65, t + 0.025);
+
+    const g = ctx.createGain();
+    const amp = 0.04 + Math.random() * 0.08;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(amp, t + 0.002);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.03);
+
+    osc.connect(g).connect(master);
+    osc.start(t);
+    osc.stop(t + 0.035);
+
+    timerId = setTimeout(scheduleDrop, 70 + Math.random() * 220);
+  }
+  scheduleDrop();
+
+  return {
+    stop() {
+      if (stopped) return;
+      stopped = true;
+      if (timerId) clearTimeout(timerId);
+      const t = ctx.currentTime;
+      master.gain.cancelScheduledValues(t);
+      master.gain.setValueAtTime(Math.max(0.0001, master.gain.value), t);
+      master.gain.linearRampToValueAtTime(0.0001, t + 1.5);
+      setTimeout(() => {
+        try { bedSrc.stop(); } catch {}
+        master.disconnect();
+      }, 1600);
+    },
+  };
+}
+
+      return { applause, bell, rain };
+    })();
+    const SND = { ctx: null, out: null, rain: null };
+    const sndCtx = () => { if (!SND.ctx) { try { SND.ctx = new (window.AudioContext || window.webkitAudioContext)(); SND.out = SND.ctx.createGain(); SND.out.gain.value = 0.8; SND.out.connect(SND.ctx.destination); } catch { return null; } } if (SND.ctx.state === 'suspended') SND.ctx.resume?.(); return SND.ctx; };
+    const sfx = (kind) => {
+      if (FF || !S.L.snd) return; const c = sndCtx(); if (!c) return;
+      if (kind === 'applause') AGY.applause(c, SND.out, { seconds: 4.5, people: 12 }); else if (kind === 'bell') AGY.bell(c, SND.out, { strikes: 2, distance: 0.7 });
     };
+    const rainSync = () => { const want = !FF && S.L.snd && S.mode === 'play' && SX.rain && SX.rain.visible; if (want && !SND.rain) { const c = sndCtx(); if (c) SND.rain = AGY.rain(c, SND.out, { level: 0.25 }); } else if (!want && SND.rain) { SND.rain.stop(); SND.rain = null; } };
     let btn = null, expBtn = null;
     let FZ = null;          // 停下来那一刻的样子（点完词再点空白处，回到这个样子）
     const snap = () => { FZ = { dims: Object.fromEntries(['folk', 'bal', 'chopin', 'alt'].map((k) => [k, ACT[k].dimTo])), rings: Object.fromEntries(MAIN.map((k) => [k, RINGS[k].holdTo])), rims: Object.fromEntries(MAIN.map((k) => [k, RIM[k].to])), gaze: { to: GZ.to, mode: GZ.mode }, follow: SP.follow }; };
@@ -1680,27 +1911,52 @@ export default {
 .u7pc .pc-fold{flex:0 0 auto;width:26px;height:26px;border:0;background:transparent;color:rgba(243,239,230,.6);cursor:pointer;padding:3px}
 .u7pc.min .pc-fold{transform:rotate(180deg)}
 .u7pc .pc-fold svg{width:100%;height:100%}
-.u7tb{position:fixed;left:20px;top:70px;z-index:44;display:flex;align-items:center;gap:6px;padding:6px 8px;border-radius:12px;background:rgba(255,255,255,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 4px 16px rgba(20,24,32,.1);font:13px/1 system-ui,-apple-system,"PingFang SC",sans-serif;color:#30343d}
-.u7tb button{border:0;background:none;cursor:pointer;color:#4a4f59;border-radius:7px;padding:5px 7px;font:inherit}
-.u7tb button:hover{background:rgba(30,34,44,.06)}
-.u7tb .tb-title{font:600 14px/1 "Iowan Old Style",Georgia,serif;color:#1e2128;padding:0 4px 0 2px}
-.u7tb .tb-paras{display:flex;gap:2px;padding:0 4px;border-left:1px solid rgba(30,34,44,.08);border-right:1px solid rgba(30,34,44,.08)}
-.u7tb .tb-paras button{width:24px;padding:5px 0;position:relative;color:#8a8f99}
-.u7tb .tb-paras button.read{color:#4a4f59}
-.u7tb .tb-paras button.read::after{content:"";position:absolute;left:50%;bottom:1px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:#c9a24a}
-.u7tb .tb-paras button.on{background:#2a2c33;color:#fff}
-.u7tb .tb-gear{width:28px;height:26px;padding:5px}
-.u7tb .tb-gear svg{width:100%;height:100%;display:block}
-.u7tb .tb-ex{display:none;color:#b0701c;font-weight:600}
-.u7tb .tb-ex.show{display:inline-block}
-.u7pop{position:fixed;left:20px;top:112px;z-index:46;display:none;flex-direction:column;gap:8px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 8px 24px rgba(20,24,32,.14);font:12.5px/1.3 system-ui,-apple-system,"PingFang SC",sans-serif;color:#30343d}
-.u7pop.on{display:flex}
-.u7pop .pp-row{display:flex;align-items:center;gap:10px}
-.u7pop .pp-l{width:30px;color:#8a8f99}
-.u7pop .pp-g{display:flex;gap:4px;flex-wrap:wrap}
-.u7pop button{border:0;background:rgba(30,34,44,.05);border-radius:7px;padding:4px 9px;cursor:pointer;font:inherit;color:#4a4f59}
-.u7pop button.on{background:#2a2c33;color:#fff}
-.u7ex{position:fixed;left:20px;top:112px;z-index:45;width:340px;max-height:calc(100vh - 140px);overflow:auto;display:none;padding:12px 14px 14px;border-radius:14px;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 8px 26px rgba(20,24,32,.14);font:13px/1.45 system-ui,-apple-system,"PingFang SC",sans-serif;color:#2a2d34}
+.u7tb{position:fixed;left:18px;top:68px;z-index:44;width:268px;border-radius:16px;background:rgba(251,250,247,.9);backdrop-filter:blur(14px) saturate(1.1);-webkit-backdrop-filter:blur(14px) saturate(1.1);box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 10px 30px rgba(24,28,36,.12),0 1px 3px rgba(24,28,36,.08);font:13px/1.35 system-ui,-apple-system,"PingFang SC",sans-serif;color:#2c2f36;overflow:hidden;transition:width .25s}
+.u7tb button{font:inherit;border:0;background:none;cursor:pointer;color:inherit}
+.u7tb .tb-hd{display:flex;align-items:center;justify-content:space-between;padding:8px 8px 0 10px}
+.u7tb .tb-back{display:inline-flex;align-items:center;gap:4px;padding:5px 8px 5px 4px;border-radius:8px;color:#5b616c;font-size:12.5px}
+.u7tb .tb-back svg,.u7tb .tb-fold svg{width:14px;height:14px}
+.u7tb .tb-back:hover,.u7tb .tb-fold:hover{background:rgba(30,34,44,.06);color:#1e2128}
+.u7tb .tb-fold{width:28px;height:28px;border-radius:8px;color:#8a909a;display:grid;place-items:center;transition:transform .25s}
+.u7tb.min{width:150px}.u7tb.min .tb-body{display:none}.u7tb.min .tb-fold{transform:rotate(180deg)}
+.u7tb .tb-body{padding:4px 16px 14px}
+.u7tb .tb-ttl{padding:4px 0 10px;border-bottom:1px solid rgba(30,34,44,.07);margin-bottom:6px}
+.u7tb .tb-ttl b{display:block;font:600 16px/1.25 "Iowan Old Style","Palatino Linotype",Georgia,serif;color:#1b1e24}
+.u7tb .tb-ttl span{font-size:11.5px;color:#959aa3;letter-spacing:.02em}
+.u7tb .tb-sec{padding:8px 0}
+.u7tb .tb-l{font-size:11px;letter-spacing:.08em;color:#9aa0a9;margin-bottom:6px}
+.u7tb .tb-paras{display:flex;justify-content:space-between}
+.u7tb .tb-paras button{width:28px;height:28px;border-radius:50%;font:600 12.5px/1 Georgia,serif;color:#8a909a;background:rgba(30,34,44,.04);box-shadow:inset 0 0 0 1px rgba(30,34,44,.08);transition:background .2s,color .2s}
+.u7tb .tb-paras button:hover{background:rgba(30,34,44,.09);color:#2c2f36}
+.u7tb .tb-paras button.read{color:#5b4a26;box-shadow:inset 0 0 0 1.5px #d2ac5a}
+.u7tb .tb-paras button.on{background:#25272d;color:#fff;box-shadow:none}
+.u7tb .tb-pnote{margin-top:7px;font:12.5px/1.35 Georgia,"Songti SC",serif;color:#5b616c;min-height:17px}
+.u7tb .tb-seg{display:flex;padding:3px;border-radius:10px;background:rgba(30,34,44,.05)}
+.u7tb .tb-seg button{flex:1 1 0;padding:6px 0;border-radius:8px;font-size:12.5px;color:#6b717b;transition:background .2s,color .2s,box-shadow .2s}
+.u7tb .tb-seg button.on{background:#fff;color:#1e2128;font-weight:600;box-shadow:0 1px 3px rgba(24,28,36,.14)}
+.u7tb .tb-sws{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px}
+.u7tb .tb-sw{display:flex;align-items:center;gap:7px;padding:4px 2px;border-radius:7px;color:#9aa0a9;text-align:left}
+.u7tb .tb-sw i{flex:0 0 auto;width:24px;height:14px;border-radius:7px;background:rgba(30,34,44,.14);position:relative;transition:background .2s}
+.u7tb .tb-sw i::after{content:"";position:absolute;left:2px;top:2px;width:10px;height:10px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.2);transition:left .2s}
+.u7tb .tb-sw.on{color:#2c2f36}.u7tb .tb-sw.on i{background:#2a2c33}.u7tb .tb-sw.on i::after{left:12px}
+.u7tb .tb-xr{display:none}.u7tb .tb-xr.on{display:block}
+.u7tb .tb-xr .xr{margin-top:0}
+.u7tb .tb-xr .xr .lbl{display:none}
+.u7tb .tb-exb{display:none;width:100%;margin-top:8px;padding:9px 12px;border-radius:10px;background:linear-gradient(180deg,#fbf3e2,#f4e6c6);box-shadow:inset 0 0 0 1px rgba(190,150,70,.35);justify-content:space-between;align-items:center;color:#6b4f17}
+.u7tb .tb-exb.show{display:flex}.u7tb .tb-exb.lit{box-shadow:inset 0 0 0 1.5px #c99a3a}
+.u7tb .tb-exb b{font-weight:600}.u7tb .tb-exb span{font-size:12px;color:#9a7a3c}
+.u7tb .xr{display:none;align-items:center;gap:8px;margin-top:12px}
+.u7tb .xr.on{display:flex}
+.u7tb .xr .lbl{flex:0 0 auto;font:13px/1 "Songti SC","STSong",serif;color:#6b5f48;margin-right:2px}
+.u7tb .xr .end{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;border:0;background:transparent;padding:5px 2px;font:13px/1 "Songti SC","STSong",serif;color:#8a7d64;cursor:pointer;transition:color .2s}
+.u7tb .xr .end svg{width:18px;height:11px;fill:currentColor}
+.u7tb .xr .end.on{color:#2a2520}
+.u7tb .xr .tr{position:relative;flex:1 1 auto;min-width:70px;height:26px;cursor:pointer;touch-action:none}
+.u7tb .xr .tr::before{content:'';position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;border-radius:2px;background:rgba(120,100,60,.2)}
+.u7tb .xr .fill{position:absolute;left:0;top:50%;height:2px;margin-top:-1px;border-radius:2px;background:#c8902a;width:var(--d,0%)}
+.u7tb .xr .kn{position:absolute;top:50%;left:var(--d,0%);width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#fffaf0;border:1.5px solid #c8902a;box-shadow:0 2px 6px rgba(90,70,40,.25);transition:transform .15s}
+.u7tb .xr .tr:hover .kn,.u7tb .xr .tr.dn .kn{transform:scale(1.15)}
+.u7ex{position:fixed;left:298px;top:68px;z-index:45;width:340px;max-height:calc(100vh - 140px);overflow:auto;display:none;padding:12px 14px 14px;border-radius:14px;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 8px 26px rgba(20,24,32,.14);font:13px/1.45 system-ui,-apple-system,"PingFang SC",sans-serif;color:#2a2d34}
 .u7ex.on{display:block}
 .u7ex .ex-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
 .u7ex .ex-hd b{font-weight:600;color:#1e2128}
@@ -1906,22 +2162,27 @@ export default {
     const goPara = (k) => { if (!ready) return; const was = S.mode === 'play'; setPara(k); if (was) play(); };
     const buildBar = (u) => {
       try { u.fold?.(true); if (u.el) u.el.style.display = 'none'; } catch {}          // 英语这页不要左侧面板
-      const el = (TB.el = mk('div', 'u7tb'));
-      const back = mk('button', 'tb-back', '‹ 书'); back.title = '放回书里'; back.onclick = () => globalThis.__lb?.live?.close?.();
-      const title = mk('span', 'tb-title', 'Chopin');
-      const ps = mk('div', 'tb-paras'); for (let i = 1; i <= 7; i++) { const b = mk('button', '', String(i)); b.title = `第 ${i} 段`; b.onclick = () => goPara('p' + i); ps.append(b); TB.paras.push(b); }
-      const gear = mk('button', 'tb-gear'); gear.innerHTML = '<svg viewBox="0 0 20 20"><path d="M10 6.6a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8zm7 4.4v-2l-2-.4-.6-1.4 1.1-1.7-1.4-1.4-1.7 1.1-1.4-.6L11 2.6H9l-.4 2-1.4.6-1.7-1.1-1.4 1.4 1.1 1.7-.6 1.4-2 .4v2l2 .4.6 1.4-1.1 1.7 1.4 1.4 1.7-1.1 1.4.6.4 2h2l.4-2 1.4-.6 1.7 1.1 1.4-1.4-1.1-1.7.6-1.4z" fill="currentColor"/></svg>'; gear.title = '设置';
-      gear.onclick = (e) => { e.stopPropagation(); TB.pop.classList.toggle('on'); };
-      const exb = (TB.exBtn = mk('button', 'tb-ex', '练习')); exb.title = '读完七段后：两道课本上的小练习，做完盖章'; exb.onclick = () => { TB.ex.classList.toggle('on'); };
-      el.append(back, title, ps, exb, gear); el.addEventListener('pointerdown', (e) => e.stopPropagation());
-      // 设置：读法、开关、画风
-      const pop = (TB.pop = mk('div', 'u7pop')); pop.addEventListener('pointerdown', (e) => e.stopPropagation());
-      const row = (label, items) => { const r = mk('div', 'pp-row'); r.append(mk('span', 'pp-l', label)); const g = mk('div', 'pp-g'); for (const it of items) g.append(it); r.append(g); pop.append(r); };
-      TB.flowB = [['cont', '连续'], ['para', '逐段'], ['sent', '逐句']].map(([v, n]) => { const b = mk('button', '', n); b.onclick = () => { S.flow = v; panelSync(); }; b.dataset.v = v; return b; }); row('读法', TB.flowB);
-      TB.togB = [['pcard', '段落卡'], ['wcard', '词卡'], ['light', '画面高亮'], ['words', '飘出的英文'], ['snd', '声音']].map(([k, n]) => { const b = mk('button', '', n); b.onclick = () => { S.L[k] = !S.L[k]; layerSync(); panelSync(); if (k === 'pcard' && CAM.framed) camBack(); }; b.dataset.k = k; return b; }); row('显示', TB.togB);
-      TB.styB = [['nol', '非凡之爱'], ['ink', '手绘'], ['real', '写实']].map(([v, n]) => { const b = mk('button', '', n); b.onclick = () => { if (ready) setStyle(v); }; b.dataset.v = v; return b; }); row('画风', TB.styB);
-      addEventListener('pointerdown', TB.popClose = () => TB.pop.classList.remove('on'));
-      // 练习卡
+      const el = (TB.el = mk('div', 'u7tb')); el.addEventListener('pointerdown', (e) => e.stopPropagation()); el.addEventListener('wheel', (e) => e.stopPropagation(), { passive: true });
+      const thd = mk('div', 'tb-hd'), back = mk('button', 'tb-back'); back.innerHTML = '<svg viewBox="0 0 16 16"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>回到书页'; back.onclick = () => globalThis.__lb?.live?.close?.();
+      const fold = mk('button', 'tb-fold'); fold.title = '收起'; fold.innerHTML = '<svg viewBox="0 0 16 16"><path d="M3 10l5-5 5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>'; fold.onclick = () => { el.classList.toggle('min'); };
+      thd.append(back, fold);
+      const ttl = mk('div', 'tb-ttl'); ttl.append(mk('b', '', 'Chopin: A Great Inspiration'), mk('span', '', 'Unit 7 · Section B 1b'));
+      const sec = (label, body, cls = '') => { const r = mk('div', 'tb-sec ' + cls); r.append(mk('div', 'tb-l', label), body); return r; };
+      // 段落：七个圆点，读过的有一圈金边；点哪段到哪段
+      const ps = mk('div', 'tb-paras'); for (let i = 1; i <= 7; i++) { const b = mk('button', '', String(i)); b.title = `第 ${i} 段：${IDEAS[i - 1][1]}`; b.onclick = () => goPara('p' + i); ps.append(b); TB.paras.push(b); }
+      TB.pnote = mk('div', 'tb-pnote', '');
+      const pw = mk('div'); pw.append(ps, TB.pnote);
+      // 读法：分段选择
+      const fl = mk('div', 'tb-seg'); TB.flowB = [['cont', '连续读'], ['para', '逐段停'], ['sent', '逐句停']].map(([v, n]) => { const b = mk('button', '', n); b.onclick = () => { S.flow = v; panelSync(); }; b.dataset.v = v; fl.append(b); return b; });
+      // 显示：开关
+      const sw = mk('div', 'tb-sws'); TB.togB = [['pcard', '段落卡', '书下方的整段英文和朗读控制'], ['wcard', '词卡', '点词时右上角的解释卡'], ['light', '画面高亮', '说到谁，谁亮起来'], ['words', '飘出的英文', '画面里浮出的英文短语'], ['terms', '词性标注', '原文里标出主语、谓语'], ['snd', '声音', '掌声、钟声、雨声']].map(([k, n, tip]) => { const b = mk('button', 'tb-sw'); b.title = tip; b.append(mk('i'), mk('span', '', n)); b.onclick = () => { S.L[k] = !S.L[k]; layerSync(); panelSync(); if (k === 'pcard' && CAM.framed) camBack(); }; b.dataset.k = k; sw.append(b); return b; });
+      const st = mk('div', 'tb-seg'); TB.styB = [['nol', '非凡之爱'], ['ink', '手绘'], ['real', '写实']].map(([v, n]) => { const b = mk('button', '', n); b.onclick = () => { if (ready) setStyle(v); }; b.dataset.v = v; st.append(b); return b; });
+      const body = mk('div', 'tb-body'); body.append(ttl, sec('段落', pw), sec('读法', fl), sec('显示', sw), sec('画风', st));
+      if (PNL.xr) { TB.xrSec = sec('句子结构', PNL.xr, 'tb-xr'); body.append(TB.xrSec); }          // 点句末 ✦ 拆开句子时：拖动在原句和拆开之间调
+      const exb = (TB.exBtn = mk('button', 'tb-exb')); exb.append(mk('b', '', '读完以后'), TB.exProg = mk('span', '', '1c · 1d')); exb.title = '两道课本上的小练习，做完盖章'; exb.onclick = () => { TB.ex.classList.toggle('on'); };
+      body.append(exb);
+      el.append(thd, body);
+      TB.pop = mk('div');       // 练习卡
       const ex = (TB.ex = mk('div', 'u7ex')); ex.addEventListener('pointerdown', (e) => e.stopPropagation()); ex.addEventListener('wheel', (e) => e.stopPropagation(), { passive: true });
       const hd = mk('div', 'ex-hd'); hd.append(mk('b', '', '读完以后')); const x = mk('button', 'ex-x', '×'); x.onclick = () => ex.classList.remove('on'); hd.append(x); ex.append(hd);
       // 1c：每段的段意
@@ -1939,12 +2200,12 @@ export default {
       const seal = (TB.seal = mk('div', 'ex-seal', '读完')); ex.append(seal);
       const check = () => { if (TB.done.c && TB.done.d) { seal.classList.add('on'); stamps.give('u7stage'); } };
       if (stamps.has?.('u7stage')) seal.classList.add('on');
-      document.body.append(el, pop, ex); tbSync();
+      document.body.append(el, ex); tbSync();
     };
     const tbSync = () => {
       if (!TB.el) return;
-      TB.paras.forEach((b, i) => { const k = 'p' + (i + 1); b.classList.toggle('on', CUR === k); b.classList.toggle('read', TB.read.has(k)); });
-      const all = TB.read.size >= 7 || stamps.has?.('u7stage'); TB.exBtn.classList.toggle('show', all); if (!all) TB.ex.classList.remove('on');
+      TB.paras.forEach((b, i) => { const k = 'p' + (i + 1); b.classList.toggle('on', CUR === k); b.classList.toggle('read', TB.read.has(k)); }); TB.pnote.textContent = `第 ${CUR.slice(1)} 段 · ${IDEAS[+CUR.slice(1) - 1][1]}`; if (TB.xrSec) TB.xrSec.classList.toggle('on', !!(PNL.xr && PNL.xr.classList.contains('on'))); TB.exProg.textContent = (TB.done.c ? '1c ✓' : '1c') + ' · ' + (TB.done.d ? '1d ✓' : '1d');
+      const all = TB.read.size >= 7 || stamps.has?.('u7stage'); TB.exBtn.classList.toggle('show', all); TB.exBtn.classList.toggle('lit', !!TB.ex?.classList.contains('on')); if (!all) TB.ex.classList.remove('on');
       TB.flowB.forEach((b) => b.classList.toggle('on', S.flow === b.dataset.v)); TB.togB.forEach((b) => b.classList.toggle('on', !!S.L[b.dataset.k])); TB.styB.forEach((b) => b.classList.toggle('on', STY.mode === b.dataset.v));
     };
     const buildPanel = (u) => {
@@ -2089,7 +2350,7 @@ export default {
       const pl = OBJ.pl;
       Ch.spine.rotation.set(0.14 + Math.sin(t * 1.7) * 0.06 * pl, 0, Math.sin(t * 0.9) * 0.03 * pl); Ch.neck.rotation.set(0.25 + Math.sin(t * 1.7 + 0.7) * 0.08 * pl, 0, 0);
       OBJ.pg.updateMatrixWorld(true);
-      for (const k of [0, 1]) { const kp = OBJ.keyLocal[k].clone(); kp.x += Math.sin(t * 2.1 + k * 2) * 0.02 * pl; kp.y += Math.max(0, Math.sin(t * 11 + k * 1.3)) * 0.006 * pl; reach(Ch, k, toLocal(Ch.spine, OBJ.pg.localToWorld(kp)), new V3(k ? 1 : -1, -0.6, -0.3)); }
+      for (const k of [0, 1]) { const kp = OBJ.keyLocal[1 - k].clone(); kp.x += Math.sin(t * 2.1 + k * 2) * 0.02 * pl; kp.y += Math.max(0, Math.sin(t * 11 + k * 1.3)) * 0.006 * pl; reach(Ch, k, toLocal(Ch.spine, OBJ.pg.localToWorld(kp)), new V3(k ? 1 : -1, -0.6, -0.3)); }
     };
 
     return {
@@ -2106,12 +2367,12 @@ export default {
           return false;
         },
       },
-      dispose() { if (TB.popClose) removeEventListener('pointerdown', TB.popClose); PNL.style?.remove(); TB.el?.remove(); TB.ex?.remove(); TB.pop?.remove(); PC.el?.remove(); WC.box?.remove(); wcClose(false); wcClose(true); removeEventListener('resize', pcPlace); dead = true; if (STY.ws) STY.ws.dispose(); removeEventListener('keydown', onKey); audio.pause(); audio.src = ''; spot.dispose?.(); candle.dispose?.(); const c = document.getElementById('c'); if (c && S.hover) c.style.cursor = ''; },
+      dispose() { if (SND.rain) SND.rain.stop(); SND.ctx?.close?.(); if (TB.popClose) removeEventListener('pointerdown', TB.popClose); PNL.style?.remove(); TB.el?.remove(); TB.ex?.remove(); TB.pop?.remove(); PC.el?.remove(); WC.box?.remove(); wcClose(false); wcClose(true); removeEventListener('resize', pcPlace); dead = true; if (STY.ws) STY.ws.dispose(); removeEventListener('keydown', onKey); audio.pause(); audio.src = ''; spot.dispose?.(); candle.dispose?.(); const c = document.getElementById('c'); if (c && S.hover) c.style.cursor = ''; },
       update(dtReal) {
         if (dead) return; SELF = this;
         if (!ready) { const b = bk(), A = globalThis.__lb?.live?.active; if (!b || !A?.to || A.inst?.group !== root) return; S1 = A.s; ORIGIN.copy(A.to); Wd.scale.setScalar(1 / S1); build(); ready = true; setPara(START, false); setStyle('nol'); setFrame('all', DIR.open); prewarm?.(); }          // 按活页最后摆好的位置和缩放算（打开时它正从书上的那一处飞过来、放大，不能用当时的世界坐标）
         S.ts = damp(S.ts, S.tsTo, S.tsTo < S.ts ? 2.4 : 4, dtReal); const dt = dtReal * S.ts; S.t += dt; const t = S.t;
-        const dtW = S.mode === 'freeze' ? dtReal : dt; faceTick(dtReal); relTick(dtReal); if (!FF && PC.el && (PC.n = (PC.n || 0) + 1) % 20 === 0) pcPlace();          // 停下来以后点出来的变化（变灰、圆台、波）照常走
+        const dtW = S.mode === 'freeze' ? dtReal : dt; faceTick(dtReal); relTick(dtReal); rainSync(); if (!FF && PC.el && (PC.n = (PC.n || 0) + 1) % 20 === 0) pcPlace();          // 停下来以后点出来的变化（变灰、圆台、波）照常走
         // 读到哪
         if (S.mode === 'play') {
           if (fake && !fake.paused) fake.t += dtReal * S.rate;
