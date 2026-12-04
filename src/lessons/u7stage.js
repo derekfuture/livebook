@@ -779,7 +779,8 @@ export default {
       // 第 4 段：站起来的肖邦、坐下的学生、今天的两位乐手（一身黑：小提琴手、拿着谱的歌手）
       SX.chopinUp = figure('chopin', 0.36, { hair: 0x6a4428 }); SX.chopinUp.root.visible = false; TH.add(SX.chopinUp.root); ACT.chopin.mats.push(...SX.chopinUp.mats);
       SX.student = figure('nobleWoman', 0.31, { gown: 0x6f8fa6, hair: 0x5a3b22 }); SX.student.root.visible = false; OBJ.pg.add(SX.student.root); ACT.bal.mats.push(...SX.student.mats);
-      SX.student.root.position.copy(OBJ.chopin.root.position); SX.student.root.position.y += (0.36 - 0.31) * 0.5; SX.student.root.rotation.y = Math.PI; SX.student.thigh.forEach((t) => { t.rotation.x = -1.5; }); SX.student.shin.forEach((s) => { s.rotation.x = 1.45; }); SX.student.sh.forEach((j) => { j.rotation.x = -0.95; }); SX.student.el.forEach((j) => { j.rotation.x = -0.75; });
+      SX.student.root.position.copy(OBJ.chopin.root.position); SX.student.root.position.y += (0.36 - 0.31) * 0.5; SX.student.root.position.z -= 0.035; SX.student.root.rotation.y = Math.PI; SX.student.spine.rotation.x = 0.12;          // 坐得靠前一点、身子微微前倾（琴凳贴着墙，坐直会让背穿进墙里）
+      SX.student.thigh.forEach((t) => { t.rotation.x = -1.5; }); SX.student.shin.forEach((s) => { s.rotation.x = 1.45; }); SX.student.sh.forEach((j) => { j.rotation.x = -0.95; }); SX.student.el.forEach((j) => { j.rotation.x = -0.75; });
       pickBox('bal', SX.student.root, 0.12, 0.3, 0.14, 0, 0.15, 0);
       SX.violinist = figure('nobleMan', 0.33, { coat: 0x1c1c22, hair: 0x2a1e16 }); SX.violinist.violin = violin(0.33, SX.violinist.mats); SX.violinist.spine.add(SX.violinist.violin); SX.violinist.bow = bowStick(0.33, SX.violinist.mats); SX.violinist.spine.add(SX.violinist.bow);
       SX.singer = figure('nobleWoman', 0.3, { gown: 0x24242a, hair: 0x6a4428 }); { const sc = sheet(SX.singer.spine, 0, 0.2 * 0.3, 0.13 * 0.3); sc.rotation.x = -1.1; }
