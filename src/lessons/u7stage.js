@@ -921,7 +921,7 @@ export default {
       SX.today = [SX.violinist, SX.singer]; [[SX.violinist, -0.3, 0.12, 0.6], [SX.singer, -0.16, 0.2, 0.4]].forEach(([P, x, z, ry]) => { P.root.position.set(x, 0, z); P.root.rotation.y = ry; P.root.visible = false; TH.add(P.root); ACT.bal.mats.push(...P.mats); });
       SX.todayG = joint(TH, -0.23, 0, 0.16); pickBox('bal', SX.todayG, 0.3, 0.34, 0.2, 0, 0.17, 0); SX.todayG.visible = false;
       SX.soul = new THREE.Mesh(new THREE.SphereGeometry(0.013, 16, 12), new THREE.MeshBasicMaterial({ color: 0xffd08a, transparent: true, opacity: 0, toneMapped: false })); SX.soul.raycast = () => {}; SX.soul.userData.noFrame = true; TH.add(SX.soul);
-      SX.inLight = new THREE.PointLight(0xffc27a, 0, 0.35, 2); OBJ.pg.add(SX.inLight); SX.inLight.position.set(0, 0.2, -0.12);          // 琴肚子里亮起来的暖光
+      SX.inLight = new THREE.PointLight(0xffc27a, 0, 0.35, 2); TH.add(SX.inLight);          // 琴肚子里亮起来的暖光
       // 第 6 段：一张波兰的纸地图（大致的轮廓，墨线国境、维斯瓦河、华沙一颗星），撕成三块
       const OUT = [[0.02, 0.27], [0.1, 0.35], [0.24, 0.42], [0.38, 0.46], [0.46, 0.47], [0.5, 0.43], [0.62, 0.41], [0.78, 0.41], [0.86, 0.46], [0.9, 0.34], [0.95, 0.18], [0.99, 0.02], [0.97, -0.12], [0.94, -0.26], [0.97, -0.42], [0.86, -0.43], [0.72, -0.39], [0.58, -0.46], [0.48, -0.38], [0.36, -0.36], [0.26, -0.3], [0.14, -0.25], [0.07, -0.18], [0.05, -0.04], [0.07, 0.1], [0.02, 0.2]];
       const MAPW = 0.46, CN = [0.5, -0.05], B = [6, 13, 20];          // 三块：西边和北边、东边（华沙在这一块）、南边
@@ -1205,7 +1205,7 @@ export default {
       }          // 两百多页：从他的琴里一页页飞出来，绕着往上叠；整座塔慢慢转
       // 第 4 段：一团暖光从学生胸口流进琴里，琴肚子亮起来；她跟着琴声摆；今天的小提琴手拉琴
       if (SX.soulT >= 0) { SX.soulT += dtR / 1.6; const k = clamp01(SX.soulT), a = toTH(SX.student.spine, 0, 0.14 * SX.student.H, 0.04), b = toTH(OBJ.pg, 0, 0.13, -0.08), p = a.clone().lerp(b, ease(k)); p.y += Math.sin(k * Math.PI) * 0.05; SX.soul.position.copy(p); SX.soul.material.opacity = Math.min(1, Math.sin(k * Math.PI) * 2); if (k >= 1) { SX.soulT = -1; SX.soul.material.opacity = 0; SX.glowIn = 1; SX.glowInTo = 0.35; MEL.sTo = 1; MEL.delay = 0; rimOn('chopin', 0.8, true); } }
-      SX.glowIn = damp(SX.glowIn, SX.glowInTo, 0.8, dt); SX.inLight.intensity = SX.glowIn * 0.6;
+      SX.glowIn = damp(SX.glowIn, SX.glowInTo, 0.8, dt); SX.inLight.intensity = SX.glowIn * 0.6; SX.inLight.position.copy(toTH(OBJ.pg, 0, 0.2, -0.12));
       SX.sway = damp(SX.sway, SX.swayTo, 2, dt); for (const P of [SX.student, SX.singer]) if (P.root.visible) { P.spine.rotation.z = Math.sin(t * 2.2 + P.H * 30) * 0.12 * SX.sway; P.head.rotation.z = Math.sin(t * 2.2 + 0.6 + P.H * 30) * 0.1 * SX.sway; }
       if (SX.violinist.root.visible) fiddlePose(SX.violinist, t * 0.9, 0.8);
       // 第 6 段：地图铺开、撕开（各染上别国的颜色）、合拢、发亮；跳舞的人走到裂缝中间
@@ -1307,6 +1307,17 @@ export default {
     const POS = { noun: ['名词', '#3f7fcf'], verb: ['动词', '#d6463e'], adj: ['形容词', '#2c9a74'], adv: ['副词', '#7a5fc8'], prep: ['介词', '#d2902a'], pron: ['代词', '#ad5cc2'], conj: ['连词', '#78808f'], det: ['限定词', '#78808f'], num: ['数词', '#78808f'], phr: ['短语', '#cf6a2c'] };
     const POS_OF = { 'n.': 'noun', 'v.': 'verb', 'adj.': 'adj', 'adv.': 'adv', 'prep.': 'prep', 'pron.': 'pron', 'conj.': 'conj', 'phr.': 'phr', 'det.': 'det', 'num.': 'num' };
     let SELF = null, FF = false, LASTCAM = null;
+    const warmAll = () => {          // 七段要用的东西一次交给显卡在后台编好（看不见的也算），第一次进某一段时不再停下来编
+      const st = globalThis.__lb?.stage, R = st?.renderer; if (!R?.compileAsync) return;
+      try { ensurePaper(); if (STY.ws) STY.ws.apply(TH); } catch {}
+      const flip = []; root.traverse((o) => { if (!o.visible) { o.visible = true; flip.push(o); } });
+      let pr; try { pr = R.compileAsync(st.scene, st.camera); } catch {} finally { for (const o of flip) o.visible = false; }
+      const real = () => requestAnimationFrame(() => {          // 再把看不见的东西在 1 个像素里真画一次（连影子一起）：影子用的深度程序、贴图上传也在这时做掉
+        if (dead) return; const fl2 = []; root.traverse((o) => { if (!o.visible) { o.visible = true; fl2.push(o); } });
+        try { R.shadowMap.needsUpdate = true; R.setScissorTest(true); R.setScissor(0, 0, 1, 1); R.render(st.scene, st.camera); } catch {} finally { R.setScissorTest(false); for (const o of fl2) o.visible = false; }
+      });
+      (pr && pr.then ? pr : Promise.resolve()).then(real, real);
+    };
     const PERF = { R: null, pr0: 1, auto0: true, ema: 1 / 60, t: 0, n: 0, lvl: 0, quiet: 0 };          // 性能：影子隔帧画；画不过来就降一点分辨率
     const perfTick = (dt) => {
       const R = (PERF.R ??= globalThis.__lb?.stage?.renderer || null); if (!R) return;
@@ -2564,7 +2575,7 @@ function rain(ctx, dest, { level = 0.4 } = {}) {
       dispose() { perfRestore(); PINS.el?.remove(); hlClear(); if (SND.rain) SND.rain.stop(); SND.ctx?.close?.(); if (TB.popClose) removeEventListener('pointerdown', TB.popClose); PNL.style?.remove(); TB.el?.remove(); TB.ex?.remove(); TB.pop?.remove(); PC.el?.remove(); WC.box?.remove(); wcClose(false); wcClose(true); removeEventListener('resize', pcPlace); dead = true; if (STY.ws) STY.ws.dispose(); removeEventListener('keydown', onKey); audio.pause(); audio.src = ''; spot.dispose?.(); candle.dispose?.(); const c = document.getElementById('c'); if (c && S.hover) c.style.cursor = ''; },
       update(dtReal) {
         if (dead) return; SELF = this;
-        if (!ready) { const b = bk(), A = globalThis.__lb?.live?.active; if (!b || !A?.to || A.inst?.group !== root) return; S1 = A.s; ORIGIN.copy(A.to); Wd.scale.setScalar(1 / S1); build(); ready = true; setPara(START, false); setStyle('nol'); setFrame('all', DIR.open); prewarm?.(); }          // 按活页最后摆好的位置和缩放算（打开时它正从书上的那一处飞过来、放大，不能用当时的世界坐标）
+        if (!ready) { const b = bk(), A = globalThis.__lb?.live?.active; if (!b || !A?.to || A.inst?.group !== root) return; S1 = A.s; ORIGIN.copy(A.to); Wd.scale.setScalar(1 / S1); build(); ready = true; setPara(START, false); setStyle('nol'); warmAll(); setFrame('all', DIR.open); prewarm?.(); }          // 按活页最后摆好的位置和缩放算（打开时它正从书上的那一处飞过来、放大，不能用当时的世界坐标）
         S.ts = damp(S.ts, S.tsTo, S.tsTo < S.ts ? 2.4 : 4, dtReal); const dt = dtReal * S.ts; S.t += dt; const t = S.t;
         const dtW = S.mode === 'freeze' ? dtReal : dt; faceTick(dtReal); relTick(dtReal); rainSync(); if (!FF) perfTick(dtReal); if (!FF && PC.el && (PC.n = (PC.n || 0) + 1) % 20 === 0) pcPlace(); if (!FF && S.mode === 'play' && PC.n % 6 === 0) tbSync(); if (!FF && PC.n % 3 === 0) pinsSync();          // 停下来以后点出来的变化（变灰、圆台、波）照常走
         // 读到哪
