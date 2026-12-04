@@ -808,8 +808,9 @@ export default {
       });
       return g;
     };
+    const farM = (m) => { m.userData.far = true; return m; };
     const salonRoom = () => {          // 第 1 段的沙龙：屋子的一角——长方形拼花地板、一面带三扇高窗的后墙（窗外是夜）、左边一截墙
-      const g = new THREE.Group(), panel = envM(0xf3e8d6, 0.7), gold = envM(0xc9a24a, 0.32, { metalness: 0.6 }), glass = envM(0x2e3a52, 0.2, { emissive: 0x18233a, emissiveIntensity: 0.7 }), floorM = envM(0xffffff, 0.75, { map: loadTex('parquet', 3.2, 2.4) }), W = 0.98, Dp = 0.74, H = 0.46, bz = -Dp / 2;
+      const g = new THREE.Group(), panel = farM(envM(0xf3e8d6, 0.7)), gold = envM(0xc9a24a, 0.32, { metalness: 0.6 }), glass = envM(0x2e3a52, 0.2, { emissive: 0x18233a, emissiveIntensity: 0.7 }), floorM = envM(0xffffff, 0.75, { map: loadTex('parquet', 3.2, 2.4) }), W = 0.98, Dp = 0.74, H = 0.46, bz = -Dp / 2;
       mesh(new THREE.BoxGeometry(W, 0.012, Dp), floorM, g, 0, -0.006, 0);
       mesh(new THREE.BoxGeometry(W, H, 0.022), panel, g, 0, H / 2, bz + 0.011); mesh(new THREE.BoxGeometry(W + 0.012, 0.02, 0.036), gold, g, 0, H, bz + 0.018); mesh(new THREE.BoxGeometry(W, 0.04, 0.03), panel, g, 0, 0.02, bz + 0.026);
       for (const x of [-0.3, 0.0, 0.3]) { const ws = new THREE.Shape(), ww = 0.072; ws.moveTo(-ww, 0); ws.lineTo(ww, 0); ws.lineTo(ww, 0.21); ws.absarc(0, 0.21, ww, 0, Math.PI, false); ws.closePath(); mesh(new THREE.ExtrudeGeometry(ws, { depth: 0.004, bevelEnabled: false, curveSegments: 18 }), glass, g, x, 0.085, bz + 0.023); for (const sx of [-1, 1]) mesh(new THREE.BoxGeometry(0.008, 0.215, 0.012), gold, g, x + sx * ww, 0.192, bz + 0.027); mesh(new THREE.BoxGeometry(0.004, 0.28, 0.006), gold, g, x, 0.226, bz + 0.027); mesh(new THREE.BoxGeometry(2 * ww + 0.02, 0.01, 0.016), gold, g, x, 0.085, bz + 0.03); }
@@ -842,7 +843,7 @@ export default {
       return g;
     };
     const lessonRoom = () => {          // 第 4 段：白天的琴房——淡色墙、一扇大窗透着天光、右边一截墙
-      const g = new THREE.Group(), wallM = envM(0xe4e2d4, 0.85, { map: loadTex('wall', 2, 1) }), trim = envM(0xf4f1e6, 0.8), floorM = envM(0xd8b98e, 0.75, { map: loadTex('parquet', 3.2, 2.4) }), sky = envM(0xcfe2ee, 0.2, { emissive: 0xdff0ff, emissiveIntensity: 0.55 }), W = 0.98, Dp = 0.74, H = 0.46, bz = -Dp / 2;
+      const g = new THREE.Group(), wallM = farM(envM(0xe4e2d4, 0.85, { map: loadTex('wall', 2, 1) })), trim = envM(0xf4f1e6, 0.8), floorM = envM(0xd8b98e, 0.75, { map: loadTex('parquet', 3.2, 2.4) }), sky = envM(0xcfe2ee, 0.2, { emissive: 0xdff0ff, emissiveIntensity: 0.55 }), W = 0.98, Dp = 0.74, H = 0.46, bz = -Dp / 2;
       mesh(new THREE.BoxGeometry(W, 0.012, Dp), floorM, g, 0, -0.006, 0);
       mesh(new THREE.BoxGeometry(W, H, 0.022), wallM, g, 0, H / 2, bz + 0.011); mesh(new THREE.BoxGeometry(W, 0.03, 0.03), trim, g, 0, 0.015, bz + 0.026); mesh(new THREE.BoxGeometry(W + 0.01, 0.016, 0.03), trim, g, 0, H - 0.008, bz + 0.016);
       const wx = -0.18, ww = 0.34, wh = 0.3, wy = 0.08; mesh(new THREE.BoxGeometry(ww, wh, 0.004), sky, g, wx, wy + wh / 2, bz + 0.024); for (const sx of [-1, 0, 1]) mesh(new THREE.BoxGeometry(0.01, wh + 0.01, 0.014), trim, g, wx + (sx * ww) / 2, wy + wh / 2, bz + 0.028); for (const sy of [0, 0.5, 1]) mesh(new THREE.BoxGeometry(ww + 0.01, 0.01, 0.014), trim, g, wx, wy + sy * wh, bz + 0.028); mesh(new THREE.BoxGeometry(ww + 0.05, 0.014, 0.04), trim, g, wx, wy - 0.004, bz + 0.03);          // 一扇大窗（窗格、窗台）
@@ -861,7 +862,7 @@ export default {
     const MAPC = new V3(0.14, 0, 0.143), FGHOME = new V3(0, 0, 0.07);          // 第 6 段地图撕开的那一点：跳舞的人站在那儿
     const TOWER = new V3(0.33, 0.045, -0.2);
     const buildMore = () => {
-      frameBox('stage', -0.02, 0.27, 0.0, 1.04, 0.54, 1.0, TH);          // 七段共用的取景：整个小剧场是主体，书在它四周
+      frameBox('stage', -0.02, 0.25, 0.02, 0.9, 0.46, 0.9, TH);          // 七段共用的取景：整个小剧场是主体，书在它四周
       // 第 1、2 段：舒曼和两位绅士（礼帽能摘下来）
       SX.gents = [figure('nobleMan', 0.35, { coat: 0x3d2b20, hair: 0x2e231a }), figure('nobleMan', 0.34, { coat: 0x22283a, hair: 0x7a6c5a }), figure('nobleMan', 0.335, { coat: 0x2d3a2c, hair: 0x4a3b2a })];
       SX.gentHome = [new V3(0.2, 0, -0.12), new V3(0.12, 0, 0.17), new V3(0.33, 0, 0.15)]; SX.gentFrom = [new V3(0.47, 0, -0.12), new V3(0.46, 0, 0.17), new V3(0.47, 0, 0.15)];
@@ -1054,7 +1055,7 @@ export default {
             [[-0.16, 0.2], [0.02, 0.25], [0.19, 0.2]].forEach(([x, z], i) => { const P = SX.gents[i], to = new V3(x, 0, z); if (!P.root.visible) { P.root.position.copy(to); popIn(P, 0.25 + i * 0.15); turnTo(P, x * 0.4, -0.3); } else walkTo(P, to, 1.6, i * 0.15, [x * 0.4, -0.3]); }); } },          // 音乐会：台上是他和琴，台下三位绅士面向舞台
           { at: 5, run: () => { rimOn('chopin', 0.8, true); mood('gold'); auto2('chopin', 'one of the greatest musicians'); } },
           { at: 12, run: () => { mood('candle'); } },
-          { at: 18, run: () => { SX.clapTo = 1; ACT.bal.dimTo = 0; SX.gents.forEach((P) => setFace(P, 'smile')); } },          // he was celebrated as …：台下鼓掌
+          { at: 18, run: () => { SX.clapTo = 1; ACT.bal.dimTo = 0; SX.gents.forEach((P) => setFace(P, 'smile')); sfx('applause'); } },          // he was celebrated as …：台下鼓掌
           { at: 22, run: () => { auto2('chopin', 'the world’s greatest pianists'); } },
           { at: 26, run: () => { SX.clapTo = 0; SX.candleG.visible = true; SX.litTo = 30; mood('dim'); focus('chopin', { ang: 0.32, I: 0.7 }); } },          // even though he only gave around 30 concerts：台口 30 支蜡烛一支支点亮
           { at: 31, run: () => { auto2('chopin', 'around 30 concerts'); } },
@@ -1121,7 +1122,7 @@ export default {
           bal: (t) => (/school/.test(t || '') ? toTH(SX.school7.g, 0, 0.22, 0) : /pianist/.test(t || '') ? toTH(SX.student.root, 0, 0.36, 0) : /film|TV/.test(t || '') ? toTH(SX.tv.g, 0, 0.3, 0) : /listener/.test(t || '') ? thPos(SX.elder.root, 0.4) : toTH(SX.crowdG, 0, 0.42, 0)),
         },
         beats: [
-          { at: 0, run: () => { G.growTo = 0; G.floorTo = 0; blob.userData.to = 0; rise(SX.plaza, 0); mood('dusk'); SX.mistTo = 1; pianoAt(-0.3, 0.15); pianoOn(0.2); OBJ.plTo = 0.4; focus('chopin', { ang: 0.16, I: 1.1 }); } },          // When Chopin died …：黄昏，广场上他还在弹
+          { at: 0, run: () => { G.growTo = 0; G.floorTo = 0; blob.userData.to = 0; rise(SX.plaza, 0); mood('dusk'); SX.mistTo = 1; sfx('bell'); pianoAt(-0.3, 0.15); pianoOn(0.2); OBJ.plTo = 0.4; focus('chopin', { ang: 0.16, I: 1.1 }); } },          // When Chopin died …：黄昏，广场上他还在弹
           { at: 2, run: () => { popOut(OBJ.chopin); MEL.sTo = 0; OBJ.plTo = 0; SX.lidTo = 1; } },          // died：弹琴的人不见了，琴盖慢慢合上
           { at: 6, run: () => { rise(SX.church, 0); } },          // 玛德莲教堂立起来
           { at: 8, run: () => { SX.crowdG.visible = true; SX.mourners.forEach((P, i) => { P.root.position.copy(P.from); for (const m of P.clothes) m.userData.base.copy(P.black); popIn(P, 0.1 + i * 0.12); walkTo(P, P.to, 1.9, 0.15 + i * 0.12, [0.02, -0.2]); }); look('bal', () => new V3(0.24, 0.06, 0.12), { ang: 0.32, I: 0.9 }); auto2('bal', 'thousands of people'); } },          // thousands of people travelled from faraway countries：一身黑的人从远处走来，停在教堂前
@@ -1234,7 +1235,9 @@ export default {
       STY.deco = new THREE.Mesh(new THREE.PlaneGeometry(2 * R * 1.08, 2 * R * 1.08), new THREE.MeshBasicMaterial({ map: mrGroundTex, transparent: true, opacity: 0, depthWrite: false, toneMapped: false }));
       STY.deco.rotation.x = -Math.PI / 2; STY.deco.position.y = 0.0015; STY.deco.renderOrder = 1; STY.deco.raycast = () => {}; STY.deco.userData.noFrame = true; STY.deco.userData.noOutline = true; TH.add(STY.deco);
     };
-    const setStyle = (m) => { styleInit(); STY.mode = m; if (STY.ws) STY.ws.set(m === 'real' ? 'real' : 'ink'); setBtn(); };
+    const NOLTINT = new THREE.Color(0.93, 0.96, 1.02), FARC = new THREE.Color(0xeeeae2);
+    const NOL = { ink: 0x1c1b20, paper: 0xe9ebec, sat: 0.3, lift: 0.1, mid: 0.86, deep: 0.64, lit: 0.24, dark: 0.04, hatchInk: 0, grain: 0, line: 1.25, lineVar: 0, lineLight: 0, crease: 0.7, redKeep: 1, rimMix: 0.6 };          // 非凡之爱：一套冷灰、一种细而匀的线、平涂、不排线、没有纸纹；只有红色留着
+    const setStyle = (m) => { styleInit(); STY.mode = m; if (STY.ws) { STY.ws.set(m === 'real' ? 'real' : 'ink'); STY.ws.tune?.(m === 'nol' ? NOL : STY.ws.defaults); } setBtn(); };
     const styleUpdate = () => {
       if (STY.ws === null && ready) { if (!STY.t0) STY.t0 = now(); else if (now() - STY.t0 > 4) styleInit(); }          // 打开 4 秒后在后台装上、把手绘的程序先编好（开场不多花力气，第一次切换也不卡）
       if (STY.ws) STY.ws.update(globalThis.__lb?.stage?.renderer, globalThis.__lb?.stage?.camera);
@@ -1245,7 +1248,7 @@ export default {
     };
 
     // ── 状态
-    const S = { mode: 'idle', si: 0, wi: -1, bi: 0, ts: 1, tsTo: 1, t: 0, endFreeze: false, readPos: 0, sayEnd: 0, hover: false, pulsed: new Set(), rate: 1, flow: 'cont', contT: 0, L: { light: true, ring: false, words: true, terms: true, pcard: true, wcard: true }, stopSi: -1 };
+    const S = { mode: 'idle', si: 0, wi: -1, bi: 0, ts: 1, tsTo: 1, t: 0, endFreeze: false, readPos: 0, sayEnd: 0, hover: false, pulsed: new Set(), rate: 1, flow: 'cont', contT: 0, L: { light: true, ring: false, words: true, terms: true, pcard: true, wcard: true, snd: true }, stopSi: -1 };
     const audio = new Audio(); audio.preload = 'auto'; audio.src = AUD + 'p5.m4a';
     let fake = null;
     const tNow = () => (fake ? fake.t : audio.currentTime);
@@ -1253,6 +1256,13 @@ export default {
     const POS = { noun: ['名词', '#3f7fcf'], verb: ['动词', '#d6463e'], adj: ['形容词', '#2c9a74'], adv: ['副词', '#7a5fc8'], prep: ['介词', '#d2902a'], pron: ['代词', '#ad5cc2'], conj: ['连词', '#78808f'], det: ['限定词', '#78808f'], num: ['数词', '#78808f'], phr: ['短语', '#cf6a2c'] };
     const POS_OF = { 'n.': 'noun', 'v.': 'verb', 'adj.': 'adj', 'adv.': 'adv', 'prep.': 'prep', 'pron.': 'pron', 'conj.': 'conj', 'phr.': 'phr', 'det.': 'det', 'num.': 'num' };
     let SELF = null, FF = false, LASTCAM = null;
+    const SND = { ctx: null };
+    const sfx = (kind) => {          // 声音：台下的掌声、广场上的钟声（面板上可以关）
+      if (FF || !S.L.snd) return; try { SND.ctx ??= new (window.AudioContext || window.webkitAudioContext)(); } catch { return; } const c = SND.ctx, t0 = c.currentTime + 0.02, out = c.createGain(); out.gain.value = 0.5; out.connect(c.destination);
+      if (kind === 'applause') { const len = 2.6, buf = c.createBuffer(1, c.sampleRate * len, c.sampleRate), d = buf.getChannelData(0); for (let i = 0; i < d.length; i++) { const t = i / c.sampleRate, env = Math.min(1, t * 3) * Math.max(0, 1 - (t - 1.6) / 1.0); d[i] = (Math.random() * 2 - 1) * (Math.random() < 0.06 ? 1 : 0.25) * (t > 1.6 ? env : Math.min(1, t * 3)); }
+        const src = c.createBufferSource(), bp = c.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 1800; bp.Q.value = 0.7; src.buffer = buf; src.connect(bp).connect(out); out.gain.value = 0.35; src.start(t0); }
+      else if (kind === 'bell') { for (const [f, a, dcy] of [[196, 0.5, 4.5], [392, 0.25, 3.2], [466, 0.12, 2.2], [588, 0.1, 1.8], [784, 0.06, 1.2]]) { const o = c.createOscillator(), g = c.createGain(); o.frequency.value = f; g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(a * 0.5, t0 + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t0 + dcy); o.connect(g).connect(out); o.start(t0); o.stop(t0 + dcy + 0.1); } }
+    };
     let btn = null, expBtn = null;
     let FZ = null;          // 停下来那一刻的样子（点完词再点空白处，回到这个样子）
     const snap = () => { FZ = { dims: Object.fromEntries(['folk', 'bal', 'chopin', 'alt'].map((k) => [k, ACT[k].dimTo])), rings: Object.fromEntries(MAIN.map((k) => [k, RINGS[k].holdTo])), rims: Object.fromEntries(MAIN.map((k) => [k, RIM[k].to])), gaze: { to: GZ.to, mode: GZ.mode }, follow: SP.follow }; };
@@ -1288,14 +1298,20 @@ export default {
     };
     const clearTap = () => { clearFX(); OV.tap = null; OV.sel = null; syncOverlay(); wcClose(false); };
     const REL = { g: null, t: 0, n: 0 };
-    const relClear = () => { if (REL.g) { TH.remove(REL.g); REL.g.traverse((o) => { o.geometry?.dispose(); o.material?.dispose(); }); REL.g = null; } };
-    const relTick = (dt) => { if (!REL.g) return; REL.t = Math.min(1, REL.t + dt / 0.55); const k = ease(REL.t); REL.tube.geometry.setDrawRange(0, Math.floor(REL.n * k / 3) * 3); REL.head.visible = k > 0.96; };
+    const RIMC = {};
+    const relClear = () => { for (const k in RIMC) { RIM[k]?.U.uRimC.value.copy(RIMC[k]); delete RIMC[k]; } if (REL.ring) { TH.remove(REL.ring); REL.ring.geometry.dispose(); REL.ring.material.dispose(); REL.ring = null; } if (REL.g) { TH.remove(REL.g); REL.g.traverse((o) => { o.geometry?.dispose(); o.material?.dispose(); }); REL.g = null; } };
+    const relTick = (dt) => { if (REL.ring) { REL.rt += dt; const k = 1 + 0.08 * Math.sin(REL.rt * 4); REL.ring.scale.set(k, k, 1); REL.ring.material.opacity = Math.min(0.85, REL.rt * 2.5); } if (!REL.g) return; REL.t = Math.min(1, REL.t + dt / 0.55); const k = ease(REL.t); REL.tube.geometry.setDrawRange(0, Math.floor(REL.n * k / 3) * 3); REL.head.visible = k > 0.96; };
     const entAt = (k) => { const A = CUR !== 'p5' && PX[CUR]?.anchors; if (A && A[k]) { try { return A[k]('').clone(); } catch { return null; } } return null; };
     const entOfKey = (key) => { for (let i = 0; i < WORDS.words.length; i++) if (NOTE_OF[i] === key) { const r = refOf(i); if (r) return r; } return null; };
     const relShow = (pos, links, self) => {          // 动词：一道弧线从做动作的人指向它的对象；代词：它指的那个人亮起来
       relClear(); if (!S.L.light) return;
+      const glowE = (e, col) => { if (!e || !RIM[e]) return; RIMC[e] ??= RIM[e].U.uRimC.value.clone(); RIM[e].U.uRimC.value.set(col); rimOn(e, 1); };          // 点到的词说的是谁：他亮成这个词的词性颜色
+      glowE(self, (POS[pos] || POS.phr)[1]);
+      if (pos === 'prep') { const tgt = links.map((l) => entOfKey(l[0])).find(Boolean) || self, a = tgt && entAt(tgt); if (a) {          // 介词：在它指向的那个人脚下画一个圈（在……旁边 / 由……）
+        const m = new THREE.MeshBasicMaterial({ color: POS.prep[1], transparent: true, opacity: 0, depthWrite: false, toneMapped: false, side: THREE.DoubleSide }), r = new THREE.Mesh(new THREE.RingGeometry(0.075, 0.088, 48), m);
+        r.rotation.x = -Math.PI / 2; r.position.set(a.x, 0.012 + (SX.pianoLift && tgt === 'chopin' ? SX.pianoLift : 0), a.z); r.renderOrder = 35; r.userData.noFrame = true; r.raycast = () => {}; TH.add(r); REL.ring = r; REL.rt = 0; } }
       const subj = links.find((l) => l[1] === '主语'), obj = links.find((l) => /宾语/.test(l[1])), ante = links.find((l) => l[1] === '指代');
-      if (ante) { const e = entOfKey(ante[0]); if (e && !self) { OV.sel = e; rimOn(e, 1); if (RINGS[e]) RINGS[e].holdTo = 1; } }
+      if (ante) { const e = entOfKey(ante[0]); if (e) { OV.sel = e; glowE(e, POS.pron[1]); } }
       if (pos !== 'verb' || !subj) return;
       const es = entOfKey(subj[0]) || self, eo = obj ? entOfKey(obj[0]) : null; if (!es || !eo || es === eo) return;
       const a = entAt(es), b = entAt(eo); if (!a || !b) return;
@@ -1607,9 +1623,9 @@ export default {
     //   语速小标签（点一下换 0.75× / 1× / 1.25×）、三颗显示开关（名字直接说管什么）；看句子结构时多一条“原句 —— 拆开”，拖到哪就拆开多少。
     //   下面是第 5 段原文（高亮和书上同步：正在读的像荧光笔划过，说到谁留下谁的颜色），句末金色 ✦。没导入课本也照样能用。
     const PCSS = `
-.u7pc{position:fixed;bottom:18px;transform:translateX(-50%);z-index:40;width:max-content;min-width:420px;padding:14px 22px 10px;border-radius:18px;background:rgba(22,24,30,.6);backdrop-filter:blur(12px) saturate(1.15);-webkit-backdrop-filter:blur(12px) saturate(1.15);box-shadow:0 12px 34px rgba(0,0,0,.22);color:#f3efe6;transition:opacity .25s,transform .25s;user-select:none}
+.u7pc{position:fixed;bottom:18px;transform:translateX(-50%);z-index:40;width:max-content;min-width:420px;padding:14px 22px 10px;border-radius:18px;background:rgba(26,28,34,.52);backdrop-filter:blur(12px) saturate(1.1);-webkit-backdrop-filter:blur(12px) saturate(1.15);box-shadow:0 12px 34px rgba(0,0,0,.22);color:#f3efe6;transition:opacity .25s,transform .25s;user-select:none}
 .u7pc.off{opacity:0;pointer-events:none;transform:translateX(-50%) translateY(12px)}
-.u7pc .pc-txt{font:400 21px/1.62 "Iowan Old Style","Palatino Linotype",Georgia,serif;letter-spacing:.005em;text-align:left;max-height:30vh;overflow:auto}
+.u7pc .pc-txt{font:400 19px/1.6 "Iowan Old Style","Palatino Linotype",Georgia,serif;letter-spacing:.005em;text-align:left;max-height:30vh;overflow:auto}
 .u7pc.min .pc-txt{display:none}
 .u7pc .w{cursor:pointer;border-radius:5px;padding:0 1px;transition:color .2s,background .2s,opacity .2s}
 .u7pc .w:hover{background:rgba(255,255,255,.1)}
@@ -1637,26 +1653,35 @@ export default {
 .u7pc .pc-fold{flex:0 0 auto;width:26px;height:26px;border:0;background:transparent;color:rgba(243,239,230,.6);cursor:pointer;padding:3px}
 .u7pc.min .pc-fold{transform:rotate(180deg)}
 .u7pc .pc-fold svg{width:100%;height:100%}
-.u7wc{position:fixed;z-index:45;width:300px;padding:13px 15px 11px 19px;border-radius:14px;background:rgba(252,251,248,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 10px 28px rgba(20,24,32,.18);color:#262931;font:14px/1.5 system-ui,-apple-system,"PingFang SC",sans-serif;animation:u7wcIn .18s ease-out}
-.u7wc::before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:5px;border-radius:0 4px 4px 0;background:var(--pc)}
-.u7wc.pinned{left:auto!important;right:24px;top:88px!important}
-@keyframes u7wcIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.u7wc .wc-hd{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
-.u7wc .wc-w{font:600 21px/1.25 "Iowan Old Style","Palatino Linotype",Georgia,serif;color:#1d2027}
-.u7wc .wc-ipa{color:#8a8f99;font-size:13px}
-.u7wc .wc-tags{display:flex;gap:6px;margin:6px 0 4px;flex-wrap:wrap}
-.u7wc .wc-pos{padding:1px 8px;border-radius:999px;background:var(--pc);color:#fff;font-size:12px;font-weight:600}
-.u7wc .wc-role{padding:1px 8px;border-radius:999px;background:rgba(30,34,44,.07);color:#454b57;font-size:12px}
-.u7wc .wc-zh{margin:2px 0;font-size:15px;color:#262931}
-.u7wc .wc-scene{margin:3px 0 0;font-size:12.5px;color:#6b717c}
-.u7wc .wc-links{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
-.u7wc .wc-link{border:1px solid rgba(30,34,44,.12);background:#fff;border-radius:8px;padding:2px 7px;cursor:pointer;font-size:12.5px;display:inline-flex;gap:5px;align-items:baseline}
-.u7wc .wc-link b{font:600 13px/1.3 Georgia,serif;color:#1d2027}.u7wc .wc-link span{color:#8a8f99;font-size:11.5px}
-.u7wc .wc-link:hover{border-color:var(--pc)}
-.u7wc .wc-act{display:flex;gap:6px;margin-top:9px;align-items:center}
-.u7wc .wc-act button{border:0;background:rgba(30,34,44,.06);border-radius:8px;padding:4px 9px;cursor:pointer;font-size:12.5px;color:#30343d}
-.u7wc .wc-act button:hover{background:rgba(30,34,44,.12)}
-.u7wc .wc-act .wc-pin{margin-left:auto}.u7wc.pinned .wc-pin{background:var(--pc);color:#fff}
+.u7wcs{position:fixed;right:20px;top:72px;z-index:45;display:flex;flex-direction:column;gap:10px;width:272px;pointer-events:none}
+.u7wc{pointer-events:auto;padding:12px 14px 10px;border-radius:12px;background:rgba(255,255,255,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 6px 22px rgba(20,24,32,.12);color:#2a2d34;font:13.5px/1.5 system-ui,-apple-system,"PingFang SC",sans-serif;animation:u7wcIn .16s ease-out}
+.u7wc.pinned{background:rgba(255,255,255,.78)}
+@keyframes u7wcIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.u7wc .wc-hd{display:flex;align-items:flex-start;gap:8px}
+.u7wc .wc-w{flex:1 1 auto;font:600 19px/1.3 "Iowan Old Style","Palatino Linotype",Georgia,serif;color:#1e2128}
+.u7wc .wc-tools{display:flex;gap:2px;margin:-2px -4px 0 0}
+.u7wc .wc-tools button{width:24px;height:24px;border:0;background:transparent;border-radius:6px;color:#a3a8b1;cursor:pointer;padding:5px}
+.u7wc .wc-tools button:hover{background:rgba(30,34,44,.06);color:#4a4f59}
+.u7wc .wc-tools svg{width:100%;height:100%;display:block}
+.u7wc.pinned .wc-pin{color:var(--pc)}
+.u7wc .wc-tags{display:flex;align-items:center;gap:6px;margin:3px 0 6px;color:#7d838d;font-size:12px;flex-wrap:wrap}
+.u7wc .wc-dot{width:7px;height:7px;border-radius:50%;background:var(--pc);display:inline-block}
+.u7wc .wc-pos{color:var(--pc);font-weight:600}
+.u7wc .wc-role::before,.u7wc .wc-ipa::before{content:"·";margin-right:6px;color:#c3c7cd}
+.u7wc .wc-zh{margin:0;font-size:15px;color:#24272e}
+.u7wc .wc-scene{margin:4px 0 0;font-size:12.5px;color:#868c96}
+.u7wc .wc-links{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:7px}
+.u7wc .wc-link{border:0;background:none;padding:0;cursor:pointer;font-size:12.5px;display:inline-flex;gap:5px;align-items:baseline;color:#8a9099}
+.u7wc .wc-link b{font:500 13px/1.3 Georgia,serif;color:#2a2d34;border-bottom:1px solid rgba(42,45,52,.18)}
+.u7wc .wc-link:hover b{border-bottom-color:var(--pc)}
+.u7wc .wc-act{display:flex;gap:14px;margin-top:8px;padding-top:7px;border-top:1px solid rgba(30,34,44,.06)}
+.u7wc .wc-act button{border:0;background:none;padding:0;cursor:pointer;font-size:12.5px;color:#6b717b}
+.u7wc .wc-act button:hover{color:#1e2128}
+.u7r .u7seg.sty{display:flex;align-items:center;gap:4px;margin-top:8px;flex-wrap:wrap}
+.u7r .u7seg.sty .lbl{font-size:12px;color:#8a7f70;margin-right:6px}
+.u7r .u7seg.sty button{border:0;background:none;padding:3px 8px;border-radius:6px;font-size:12.5px;color:#6b6257;cursor:pointer}
+.u7r .u7seg.sty button.on{background:#2c2a28;color:#f5efe4}
+.u7r .tg .mk-snd{font:600 13px/1 Georgia,serif;color:#2a2d35}
 .u7r .tg .mk-pcard{font:600 14px/1 Georgia,serif;color:#2a2d35}.u7r .tg .mk-wcard{font:600 12px/1 system-ui,sans-serif;color:#d6463e}
 
 .u7r{margin-top:4px;font-family:Georgia,"Times New Roman",serif;color:#2a2520}
@@ -1727,7 +1752,8 @@ export default {
     const SWI = { line: '<svg viewBox="0 0 20 12"><rect x="1" y="5" width="18" height="2.2" rx="1.1"/></svg>', layers: '<svg viewBox="0 0 20 12"><rect x="1" y="0.8" width="11" height="2.2" rx="1.1"/><rect x="5" y="4.9" width="12" height="2.2" rx="1.1" opacity=".72"/><rect x="8" y="9" width="11" height="2.2" rx="1.1" opacity=".45"/></svg>' };
     const mk = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
     const PC = { el: null, txt: null, words: new Map(), stars: [], segs: [], play: null, icon: null, spd: null, min: false };
-    const WC = { live: null, pinned: null };
+    const WC = { live: null, pinned: null, box: null };
+    const wcBox = () => { if (!WC.box) { WC.box = mk('div', 'u7wcs'); document.body.appendChild(WC.box); } return WC.box; };
     const mkRuler = (onSet) => {          // 语速刻度尺（面板和段落卡共用）
       const rule = mk('div', 'rule'), kn = mk('i', 'kn'); rule.append(mk('i', 'ln')); for (let v = 50; v <= 150; v += 5) { const tk = mk('i', v % 25 ? 'tk' : 'tk big'); tk.style.left = `${v - 50}%`; rule.append(tk); } rule.append(kn); rule.tabIndex = 0; rule.title = '拖动或点刻度调语速；双击回到 1×；也可以用左右方向键';
       const at = (e) => { const r = rule.getBoundingClientRect(); return 0.5 + clamp01((e.clientX - r.left) / Math.max(1, r.width)); };
@@ -1764,23 +1790,20 @@ export default {
       const N = NOTE[key]; if (!N) return; wcClose(false);
       const C = (CARDS[CUR] || {})[key] || {}, pos = C.pos || POS_OF[N[2]] || 'phr', [pzh, pcol] = POS[pos] || POS.phr, links = (C.links || []).filter((l) => NOTE[l[0]]);
       const el = mk('div', 'u7wc'); el.style.setProperty('--pc', pcol);
-      const hd = mk('div', 'wc-hd'), w = mk('b', 'wc-w', N[0]), ipa = mk('span', 'wc-ipa', N[1]); hd.append(w, ipa);
-      const tags = mk('div', 'wc-tags'), t1 = mk('span', 'wc-pos', pzh); tags.append(t1); if (C.role) tags.append(mk('span', 'wc-role', C.role));
+      const hd = mk('div', 'wc-hd'), w = mk('b', 'wc-w', N[0]), tools = mk('span', 'wc-tools'); hd.append(w, tools);
+      const tags = mk('div', 'wc-tags'); tags.append(mk('i', 'wc-dot'), mk('span', 'wc-pos', pzh)); if (C.role) tags.append(mk('span', 'wc-role', C.role)); tags.append(mk('span', 'wc-ipa', N[1]));
       const zh = mk('p', 'wc-zh', N[3]); el.append(hd, tags, zh);
-      if (C.scene) el.append(mk('p', 'wc-scene', '画面里：' + C.scene));
-      if (links.length) { const lk = mk('div', 'wc-links'); for (const [k2, rel] of links) { const b = mk('button', 'wc-link'); b.append(mk('b', '', NOTE[k2][0]), mk('span', '', rel)); b.onclick = (e) => { e.stopPropagation(); const si = sentOf(p), all = [...WORDS.words.keys(), 'a16', 'b16'].filter((q) => NOTE_OF[q] === k2), q = all.find((x) => sentOf(x) === si) ?? all[0]; if (q != null) wordClick(q, null); }; lk.append(b); } el.append(lk); }
-      const act = mk('div', 'wc-act'), say1 = mk('button', '', '🔊 读'), again = mk('button', '', '↺ 再演一遍'), pin = mk('button', 'wc-pin', '📌'), x = mk('button', 'wc-x', '✕');
+      if (C.scene) el.append(mk('p', 'wc-scene', C.scene));
+      if (links.length) { const lk = mk('div', 'wc-links'); for (const [k2, rel] of links) { const b = mk('button', 'wc-link'); b.append(mk('span', '', rel), mk('b', '', NOTE[k2][0])); b.onclick = (e) => { e.stopPropagation(); const si = sentOf(p), all = [...WORDS.words.keys(), 'a16', 'b16'].filter((q) => NOTE_OF[q] === k2), q = all.find((x) => sentOf(x) === si) ?? all[0]; if (q != null) wordClick(q, null); }; lk.append(b); } el.append(lk); }
+      const act = mk('div', 'wc-act'), say1 = mk('button', '', '读一遍'), again = mk('button', '', '再演一遍'), pin = mk('button', 'wc-pin'), x = mk('button', 'wc-x');
+      pin.innerHTML = '<svg viewBox="0 0 16 16"><path d="M10.5 1.5l4 4-2.2 1-2.6 2.6.3 3.4-1.3 1.3-3-3-3.6 3.6-.7-.7 3.6-3.6-3-3 1.3-1.3 3.4.3 2.6-2.6z" fill="currentColor"/></svg>'; x.innerHTML = '<svg viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
       say1.onclick = (e) => { e.stopPropagation(); say(span); }; again.onclick = (e) => { e.stopPropagation(); replaySent(sentOf(p)); };
       pin.title = '钉住：再点别的词，这张也留着'; x.title = '关掉';
       const card = { el, key, p };
-      pin.onclick = (e) => { e.stopPropagation(); if (WC.pinned === card) { wcClose(true); return; } wcClose(true); WC.pinned = card; if (WC.live === card) WC.live = null; el.classList.add('pinned'); el.style.left = ''; el.style.top = ''; };
+      pin.onclick = (e) => { e.stopPropagation(); if (WC.pinned === card) { wcClose(true); return; } wcClose(true); WC.pinned = card; if (WC.live === card) WC.live = null; el.classList.add('pinned'); wcBox().prepend(el); };
       x.onclick = (e) => { e.stopPropagation(); if (WC.pinned === card) wcClose(true); else { wcClose(false); clearTap(); } };
-      act.append(say1, again, pin, x); el.append(act); el.addEventListener('pointerdown', (e) => e.stopPropagation()); el.addEventListener('wheel', (e) => e.stopPropagation(), { passive: true });
-      document.body.appendChild(el); WC.live = card;
-      const cw = el.offsetWidth, ch = el.offsetHeight; let x0 = innerWidth * 0.62, y0 = 96;
-      if (rect) { x0 = rect.left + rect.width / 2 - cw / 2; y0 = rect.top - ch - 14; }
-      else if (at && LASTCAM) { const v = TH.localToWorld(at.clone()).project(LASTCAM); x0 = (v.x + 1) / 2 * innerWidth + 24; y0 = (1 - v.y) / 2 * innerHeight - ch / 2; }
-      el.style.left = `${Math.round(Math.max(12, Math.min(innerWidth - cw - 12, x0)))}px`; el.style.top = `${Math.round(Math.max(64, Math.min(innerHeight - ch - 12, y0)))}px`;
+      act.append(say1, again); tools.append(pin, x); el.append(act); el.addEventListener('pointerdown', (e) => e.stopPropagation()); el.addEventListener('wheel', (e) => e.stopPropagation(), { passive: true });
+      wcBox().append(el); WC.live = card;          // 词卡固定在右上角，不挡句子；钉住的那张排在上面
       relShow(pos, links, refOf(p));
     };
     const buildPanel = (u) => {
@@ -1797,13 +1820,13 @@ export default {
       pSpd.append(mk('span', 'lbl', '语速'), pRule, pVal); PNL.spd = { kn: pKn, val: pVal };          // 语速：一把细刻度尺，0.5× 到 1.5×，每格 0.05，旁边写着确切的数
       bar.append(PNL.play, meta, pModes); ctl.append(bar, pTl, pSpd);
       const tgs = mk('div', 'tgs');
-      for (const [key, name] of [['pcard', '段落卡'], ['wcard', '词卡'], ['light', '画面高亮'], ['words', '飘出的英文'], ['terms', '词性标注']]) {
-        const b = mk('button', 'tg'), i = mk('i', `mk-${key}`, key === 'words' ? 'Aa' : key === 'terms' ? '主' : key === 'pcard' ? '¶' : key === 'wcard' ? '词' : ''); b.append(i, document.createTextNode(name));
+      for (const [key, name] of [['pcard', '段落卡'], ['wcard', '词卡'], ['light', '画面高亮'], ['words', '飘出的英文'], ['terms', '词性标注'], ['snd', '声音']]) {
+        const b = mk('button', 'tg'), i = mk('i', `mk-${key}`, key === 'words' ? 'Aa' : key === 'terms' ? '主' : key === 'pcard' ? '¶' : key === 'wcard' ? '词' : key === 'snd' ? '♪' : ''); b.append(i, document.createTextNode(name));
         b.onclick = () => { S.L[key] = !S.L[key]; layerSync(); panelSync(); }; tgs.append(b); PNL.tog[key] = b;
       }
       ctl.append(tgs);
-      const sty = mk('div', 'cmp on'); sty.append(mk('span', '', '风格（临时）'));          // 临时：三种画面风格来回切，给作者对比，定了就去掉
-      for (const [v, name] of [['real', '现在'], ['ink', '手绘'], ['mr', '手绘＋MR']]) { const b = mk('button', '', name); b.onclick = () => { if (ready) setStyle(v); }; sty.append(b); PNL.styB.push([v, b]); }
+      const sty = mk('div', 'u7seg sty'); sty.append(mk('span', 'lbl', '画风'));          // 画风单独一行：写实、手绘、非凡之爱（定了再收）
+      for (const [v, name] of [['nol', '非凡之爱'], ['ink', '手绘'], ['real', '写实'], ['mr', '手绘＋MR']]) { const b = mk('button', '', name); b.onclick = () => { if (ready) setStyle(v); }; sty.append(b); PNL.styB.push([v, b]); }
       ctl.append(sty);
       const xr = (PNL.xr = mk('div', 'xr')), tr = mk('div', 'tr');          // 句子结构：原句 —— 拆开，拖到哪就拆开多少；点两头直接到原句或全拆开
       tr.append(mk('span', 'fill'), mk('span', 'kn'));
@@ -1941,10 +1964,10 @@ export default {
           return false;
         },
       },
-      dispose() { PNL.style?.remove(); PC.el?.remove(); wcClose(false); wcClose(true); removeEventListener('resize', pcPlace); dead = true; if (STY.ws) STY.ws.dispose(); removeEventListener('keydown', onKey); audio.pause(); audio.src = ''; spot.dispose?.(); candle.dispose?.(); const c = document.getElementById('c'); if (c && S.hover) c.style.cursor = ''; },
+      dispose() { PNL.style?.remove(); PC.el?.remove(); WC.box?.remove(); wcClose(false); wcClose(true); removeEventListener('resize', pcPlace); dead = true; if (STY.ws) STY.ws.dispose(); removeEventListener('keydown', onKey); audio.pause(); audio.src = ''; spot.dispose?.(); candle.dispose?.(); const c = document.getElementById('c'); if (c && S.hover) c.style.cursor = ''; },
       update(dtReal) {
         if (dead) return; SELF = this;
-        if (!ready) { const b = bk(), A = globalThis.__lb?.live?.active; if (!b || !A?.to || A.inst?.group !== root) return; S1 = A.s; ORIGIN.copy(A.to); Wd.scale.setScalar(1 / S1); build(); ready = true; setPara(START, false); setStyle('ink'); setFrame('all', DIR.open); prewarm?.(); }          // 按活页最后摆好的位置和缩放算（打开时它正从书上的那一处飞过来、放大，不能用当时的世界坐标）
+        if (!ready) { const b = bk(), A = globalThis.__lb?.live?.active; if (!b || !A?.to || A.inst?.group !== root) return; S1 = A.s; ORIGIN.copy(A.to); Wd.scale.setScalar(1 / S1); build(); ready = true; setPara(START, false); setStyle('nol'); setFrame('all', DIR.open); prewarm?.(); }          // 按活页最后摆好的位置和缩放算（打开时它正从书上的那一处飞过来、放大，不能用当时的世界坐标）
         S.ts = damp(S.ts, S.tsTo, S.tsTo < S.ts ? 2.4 : 4, dtReal); const dt = dtReal * S.ts; S.t += dt; const t = S.t;
         const dtW = S.mode === 'freeze' ? dtReal : dt; faceTick(dtReal); relTick(dtReal); if (!FF && PC.el && (PC.n = (PC.n || 0) + 1) % 20 === 0) pcPlace();          // 停下来以后点出来的变化（变灰、圆台、波）照常走
         // 读到哪
@@ -1989,7 +2012,7 @@ export default {
         pose(t, dt); sxUpdate(t, dt, dtReal); styleUpdate();
         // 天色：整座小剧场的颜色一起带过去；主角本色，配角退暗；被看低的灰下去
         MOOD.lerp(MOOD_TO, Math.min(1, dt * 1.6));
-        for (const m of ENV) m.color.copy(m.userData.base).multiply(MOOD);
+        { const nol = STY.mode === 'nol'; for (const m of ENV) { m.color.copy(m.userData.base).multiply(MOOD); if (nol) m.color.multiply(NOLTINT); if (m.userData.far) m.color.lerp(FARC, nol ? 0.42 : 0.25); } }
         for (const k in ACT) { const A = ACT[k]; A.dim = damp(A.dim, A.dimTo, 2.5, dtReal); A.grey = damp(A.grey, A.greyTo, 1.4, dtW); for (const m of A.mats) { m.color.copy(m.userData.base); if (A.grey > 0.002) { const l = m.color.r * 0.3 + m.color.g * 0.59 + m.color.b * 0.11; m.color.lerp(TMP.setRGB(l, l, l), A.grey * 0.85).lerp(GREY, A.grey * 0.15); } if (A.dim > 0.002) { const l = m.color.r * 0.3 + m.color.g * 0.59 + m.color.b * 0.11; m.color.lerp(TMP.setRGB(l, l, l), A.dim * 0.55); if (k === 'alt') m.color.lerp(PAPER, A.dim * 0.6); else m.color.multiplyScalar(1 - A.dim * 0.3); } m.color.multiply(MOOD); } }          // 别的音乐退远：淡进纸色里（不是变暗）
         for (const m of ACT.folk.mats) m.emissive.setRGB(1, 0.78, 0.42).multiplyScalar(OBJ.glow * 0.08);
         const night = moodKey === 'dusk' ? 1 : moodKey === 'day' ? 0 : 0.6; for (const m of OBJ.wins) m.emissiveIntensity = damp(m.emissiveIntensity, night * 0.9, 1.5, dt);

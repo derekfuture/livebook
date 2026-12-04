@@ -50,7 +50,8 @@ const DEFAULTS = {
   texKeep: 0,             // 像照片的贴图保留多少原样（0 = 全部收成平块）
   lightDir: null,         // 指定主光方向（世界坐标，指向光源）；不指定就在场景里找
   keyLight: null,         // 指定主光（Object3D）
-  prewarm: true,          // 在后台把另一套程序编好、在 1 个像素里画一次（第一次切换不卡）
+  prewarm: true,
+  redKeep: 0,             // 红色保留多少饱和度（0 = 和别的颜色一样去饱和，1 = 红色原样）          // 在后台把另一套程序编好、在 1 个像素里画一次（第一次切换不卡）
 };
 
 export function createWorldStyle(THREE, opts = {}) {
@@ -64,7 +65,7 @@ export function createWorldStyle(THREE, opts = {}) {
     lbwPal: { value: new V4(O.sat, O.lift, O.mid, O.deep) },
     lbwBand: { value: new V4(O.lit, O.dark, O.hatchCurv / 2, O.ambient) },
     lbwHatchP: { value: new V4(O.hatch * 2, O.hatchWidth * 2, O.hatchInk, O.grain) },
-    lbwHatchQ: { value: new V4(O.hatchMid, O.crease * 2, 0, 0) },
+    lbwHatchQ: { value: new V4(O.hatchMid, O.crease * 2, O.redKeep, 0) },
     lbwRimP: { value: new V4(O.rimBand, O.rimMix, 2, O.rimAdd) },
     lbwHA: { value: new V3(-0.29, 0.86, 0.42).normalize() },
     lbwHB: { value: new V3(1, 0, 0) },
@@ -196,8 +197,9 @@ ${LIGHT_LOOPS}
   float lbwT = mix(lbwPal.w, mix(lbwPal.z, 1.0, lbwLit), lbwNd);
   vec3 lbwInkS = lbwToS(lbwInk);
   vec3 lbwC = lbwToS(diffuseColor.rgb);
-  lbwC = mix(vec3(lbwLuma(lbwC)), lbwC, lbwPal.x);
-  lbwC = mix(lbwC, lbwToS(lbwPaper), lbwPal.y);
+  float lbwRed = clamp((lbwC.r - max(lbwC.g, lbwC.b)) * 3.0 - 0.15, 0.0, 1.0) * lbwHatchQ.z;          // redKeep：红色不去饱和、不提白（一片灰里只留几处红）
+  lbwC = mix(vec3(lbwLuma(lbwC)), lbwC, mix(lbwPal.x, 1.0, lbwRed));
+  lbwC = mix(lbwC, lbwToS(lbwPaper), lbwPal.y * (1.0 - lbwRed));
   lbwC *= lbwT;
   lbwC = mix(lbwC, lbwInkS, (1.0 - lbwNd) * 0.06);
   float lbwFa = dot(vLbwP, lbwHA);
@@ -684,8 +686,17 @@ void main() {
     patched.clear(); hulls.length = 0; containers.clear(); hullGeos.clear(); edgedGeos.clear(); texRecs.length = 0; mode = 'real'; root0 = null;
   }
 
+  function tune(o) {          // 换一套参数（同一个插画模式，不重新编译）：颜色、排线、纸纹、描边粗细和起伏、红色保留
+    Object.assign(O, o);
+    U.lbwInk.value.set(O.ink); U.lbwPaper.value.set(O.paper); U.lbwPal.value.set(O.sat, O.lift, O.mid, O.deep);
+    U.lbwBand.value.x = O.lit; U.lbwBand.value.y = O.dark; U.lbwBand.value.w = O.ambient;
+    U.lbwHatchP.value.z = O.hatchInk; U.lbwHatchP.value.w = O.grain; U.lbwHatchQ.value.x = O.hatchMid; U.lbwHatchQ.value.z = O.redKeep;
+    U.lbwRimP.value.x = O.rimBand; U.lbwRimP.value.y = O.rimMix; U.lbwRimP.value.w = O.rimAdd;
+    HU.lbwLineP.value.y = O.lineVar; HU.lbwLineP.value.z = O.lineLight;
+  }
+
   return {
-    apply, set, update, dispose,
+    apply, set, update, dispose, tune, defaults: { ...DEFAULTS, ...opts },
     get mode() { return mode; },
     uniforms: U, options: O,
     _debug: () => ({ materials: patched.size, hulls: hulls.length, visibleHulls: hulls.filter((r) => r.h.visible).length, key: keyLight?.type || null, textures: texRecs.map((r) => ({ at: r.label, keep: r.u.value.w, flat: r.tex && texInfo.get(r.tex)?.flat, done: r.done })).filter((t) => t.flat !== undefined) }),
