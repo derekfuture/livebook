@@ -231,8 +231,8 @@ export default {
         const fl = mk(0xe6b23a, 0.7);
         for (let i = 0; i < 7; i++) { const a = -1.05 + i * 0.35; mesh(new THREE.SphereGeometry((i % 2 ? 0.012 : 0.014) * H, 10, 8), i % 2 ? fl : red, P.head, Math.sin(a) * 0.054 * H, 0.046 * H, Math.cos(a) * 0.036 * H - 0.006 * H); }          // 头上一圈小花
       } else if (kind === 'nobleMan' || kind === 'chopin') {
-        for (const s of [-1, 1]) { const t = mesh(new THREE.BoxGeometry(0.05 * H, 0.25 * H, 0.008 * H), coat, P.hips, s * 0.03 * H, -0.105 * H, -0.047 * H); t.rotation.set(0.1, 0, s * 0.06); }          // 燕尾服的后摆
-        const front = mesh(new THREE.BoxGeometry(0.05 * H, 0.08 * H, 0.004 * H), shirt, P.spine, 0, 0.255 * H, 0.05 * H); front.rotation.x = -0.25;          // 白衬衫的前胸
+        for (const s of [-1, 1]) { const t = mesh(new THREE.BoxGeometry(0.056 * H, 0.32 * H, 0.008 * H), coat, P.hips, s * 0.03 * H, -0.14 * H, -0.047 * H); t.rotation.set(0.1, 0, s * 0.07); }          // 燕尾服的后摆（长一点，黑的一大块）
+        const front = mesh(new THREE.BoxGeometry(0.066 * H, 0.1 * H, 0.004 * H), shirt, P.spine, 0, 0.262 * H, 0.046 * H); front.rotation.x = -0.12;          // 白衬衫的前胸（大一块白，和黑衣服分得开）
         const col = mesh(new THREE.TorusGeometry(0.024 * H, 0.007 * H, 6, 18), shirt, P.spine, 0, 0.318 * H, 0.003 * H); col.rotation.x = Math.PI / 2;          // 立领
         if (kind === 'chopin') {
           const tie = mk(0x121014, 0.5);
@@ -240,7 +240,9 @@ export default {
           mesh(new THREE.SphereGeometry(0.008 * H, 8, 6), tie, P.spine, 0, 0.3 * H, 0.05 * H);
           hairCap(P, hair, 1.04);
           for (const s of [-1, 1]) { const v = mesh(new THREE.SphereGeometry(0.03 * H, 12, 10), hair, P.head, s * 0.045 * H, 0.0, -0.01 * H); v.scale.set(0.7, 1.15, 1.1); }          // 往两边蓬的头发
-          const q = mesh(new THREE.SphereGeometry(0.03 * H, 12, 10), hair, P.head, 0.012 * H, 0.05 * H, 0.03 * H); q.scale.set(1.5, 0.6, 1.0);
+          const q = mesh(new THREE.SphereGeometry(0.03 * H, 12, 10), hair, P.head, 0.012 * H, 0.052 * H, 0.02 * H); q.scale.set(1.9, 0.8, 1.35);
+          const fl = mesh(new THREE.SphereGeometry(0.026 * H, 12, 10), hair, P.head, 0.022 * H, 0.04 * H, 0.046 * H); fl.scale.set(1.7, 0.55, 0.7); fl.rotation.set(0.3, 0, -0.45);          // 头发是一整团：顶上蓬起来，额前一绺斜着扫下来
+          const bk = mesh(new THREE.SphereGeometry(0.034 * H, 12, 10), hair, P.head, 0, 0.01 * H, -0.04 * H); bk.scale.set(1.5, 1.2, 0.9);
         } else {
           const cr = mesh(new THREE.ConeGeometry(0.019 * H, 0.05 * H, 8), shirt, P.spine, 0, 0.29 * H, 0.043 * H); cr.rotation.x = Math.PI;          // 白领巾
           hairCap(P, hair);
@@ -864,7 +866,7 @@ export default {
     const buildMore = () => {
       frameBox('stage', -0.02, 0.23, 0.0, 0.8, 0.41, 0.85, TH);          // 七段共用的取景：整个小剧场是主体，书在它四周
       // 第 1、2 段：舒曼和两位绅士（礼帽能摘下来）
-      SX.gents = [figure('nobleMan', 0.35, { coat: 0x3d2b20, hair: 0x2e231a }), figure('nobleMan', 0.34, { coat: 0x22283a, hair: 0x7a6c5a }), figure('nobleMan', 0.335, { coat: 0x2d3a2c, hair: 0x4a3b2a })];
+      SX.gents = [figure('nobleMan', 0.35, { coat: 0x2a1f19, hair: 0x1e1814 }), figure('nobleMan', 0.34, { coat: 0x181c27, hair: 0x6a5e50 }), figure('nobleMan', 0.335, { coat: 0x1c241c, hair: 0x3a2e22 })]; SX.sp = { lean: 0, talk: 0, wow: 0 }; SX.spTo = { lean: 0, talk: 0, wow: 0 };
       SX.gentHome = [new V3(0.0, 0, -0.27), new V3(0.15, 0, -0.33), new V3(0.26, 0, -0.2)]; SX.gentFrom = [new V3(0.36, 0, -0.27), new V3(0.37, 0, -0.33), new V3(0.37, 0, -0.2)];
       SX.gents.forEach((P, i) => {
         const hm = M(0x161414, 0.5); P.mats.push(hm); const H = P.H;
@@ -992,7 +994,7 @@ export default {
     const sxReset = () => {          // 从头读（第一次打开、重读这一段）：这几段的东西都收起来
       for (const P of SX.all) { P.root.visible = false; P.root.scale.setScalar(1); P.sxPop = null; P.sxWalk = null; P.sxYaw = null; }
       for (const P of SX.mourners) { P.root.position.copy(P.from); for (const m of P.clothes) m.userData.base.copy(P.black); } SX.colorK = SX.colorTo = 0; SX.crowdG.visible = false;
-      SX.gents.forEach((P) => setFace(P, 'neutral')); SX.mourners.forEach((P) => setFace(P, 'sad')); SX.mistTo = 0;
+      SX.gents.forEach((P) => setFace(P, 'neutral')); SX.mourners.forEach((P) => setFace(P, 'sad')); SX.mistTo = 0; Object.assign(SX.sp, { lean: 0, talk: 0, wow: 0 }); Object.assign(SX.spTo, { lean: 0, talk: 0, wow: 0 });
       SX.pops.clear(); SX.walks.length = 0; SX.hideAfter = null; SX.p5reset = false; SX.liftBy = null;
       SX.gents.forEach((P, i) => { P.root.position.copy(SX.gentFrom[i]); });
       Object.assign(SX, { fly: null, litN: 0, litTo: 0, spiK: 0, spiTo: 0, hatK: 0, hatTo: 0, clapK: 0, clapTo: 0, soulT: -1, sway: 0, swayTo: 0, apart: 0, apartTo: 0, mapK: 0, mapTo: 0, mapGlow: 0, mapGlowTo: 0, parisGlow: 0, parisGlowTo: 0, grow: 1, growTo: 1, roadK: 0, roadTo: 0, kidWalk: null, lid: 0, lidTo: 0, march: 0, marchTo: 0, glowIn: 0, glowInTo: 0, fgTo: null, pianoMove: null });
@@ -1039,13 +1041,13 @@ export default {
           { at: 0, run: () => { G.growTo = 0; G.floorTo = 0; blob.userData.to = 0; pianoAt(-0.2, 0.02, 0, -0.38); rise(SX.room, 0); OBJ.chandTo = 1; mood('candle'); pianoOn(0.25); focus('chopin', { ang: 0.18, I: 1.2 }); MEL.sTo = 1; MEL.delay = 0.7; } },          // 夜里，烛光沙龙的一角：年轻的肖邦在弹
           { at: 3, run: () => { SX.gentG.visible = true; SX.gents.forEach((P, i) => { P.root.position.copy(SX.gentFrom[i]); popIn(P, i * 0.2); walkTo(P, SX.gentHome[i], 1.5, 0.2 + i * 0.25, [-0.27, -0.05]); }); } },          // the great composer：舒曼和两位绅士走进来
           { at: 4, run: () => { look('bal', () => thPos(SX.gents[0].root, 0.18), { ang: 0.17, I: 1.1 }); auto2('bal', 'Robert Schumann'); } },
-          { at: 7, run: () => { setFace(SX.gents[0], 'listen'); const P = SX.gents[0]; walkTo(P, P.root.position.clone().add(new V3(-0.05, 0, 0.05)), 0.9, 0, [-0.27, -0.05]); P.head.rotation.z = 0.12; } },          // first heard：舒曼往琴边走近一步，侧着头听
+          { at: 7, run: () => { SX.spTo.lean = 1; setFace(SX.gents[0], 'listen'); const P = SX.gents[0]; walkTo(P, P.root.position.clone().add(new V3(-0.05, 0, 0.05)), 0.9, 0, [-0.27, -0.05]); P.head.rotation.z = 0.12; } },          // first heard：舒曼往琴边走近一步，侧着头听
           { at: 9, run: () => { auto2('chopin', 'a work'); } },
           { at: 14, run: () => { focus('chopin', { ang: 0.17, I: 1.2 }); auto2('chopin', 'young Chopin'); } },          // which was written by young Chopin：光回到弹琴的人身上
-          { at: 16, run: () => { const P = SX.gents[0]; P.head.rotation.z = 0; turnTo(P, 0.2, -0.3); look('bal', () => thPos(SX.gentG, 0.18), { ang: 0.24, I: 1.0 }); ACT.chopin.dimTo = 0.3; } },          // he said：他转过身对两位绅士说
-          { at: 18, run: () => { SX.gents.forEach((P) => setFace(P, 'joy')); SX.hatTo = 1; auto2('bal', 'Hats off, gentlemen!'); } },          // Hats off, gentlemen! 三个人一起脱帽
+          { at: 16, run: () => { const P = SX.gents[0]; SX.spTo.lean = 0; SX.spTo.talk = 1; P.head.rotation.z = 0; turnTo(P, 0.2, -0.3); look('bal', () => thPos(SX.gentG, 0.18), { ang: 0.24, I: 1.0 }); ACT.chopin.dimTo = 0.3; } },          // he said：他转过身对两位绅士说
+          { at: 18, run: () => { SX.spTo.talk = 0.35; SX.gents.forEach((P) => setFace(P, 'joy')); SX.hatTo = 1; auto2('bal', 'Hats off, gentlemen!'); } },          // Hats off, gentlemen! 三个人一起脱帽
           { at: 20, run: () => { SX.gents.forEach((P) => turnTo(P, -0.27, -0.05)); } },
-          { at: 21, run: () => { setFace(SX.gents[0], 'surprise'); OBJ.chandTo = 1; mood('gold'); rimOn('chopin', 1, false); bump('chopin'); focus('chopin', { ang: 0.22, I: 1.3 }); ACT.bal.dimTo = 0; auto2('chopin', 'A genius!'); } },          // A genius! 吊灯全亮，光落到他身上
+          { at: 21, run: () => { SX.spTo.talk = 0; SX.spTo.wow = 1; setFace(SX.gents[0], 'surprise'); OBJ.chandTo = 1; mood('gold'); rimOn('chopin', 1, false); bump('chopin'); focus('chopin', { ang: 0.22, I: 1.3 }); ACT.bal.dimTo = 0; auto2('chopin', 'A genius!'); } },          // A genius! 吊灯全亮，光落到他身上
         ],
         tableau: [() => { ACT.chopin.dimTo = 0; ACT.bal.dimTo = 0; RIM.chopin.to = 0.45; RIM.bal.to = 0.25; SP.follow = 'chopin'; }],
       },
@@ -1178,6 +1180,7 @@ export default {
         if (SX.clapK > 0.02) { const c = Math.sin(t * 9 + P.H * 40) * 0.5 + 0.5, w = clamp01(SX.clapK * 1.2); for (const k of [0, 1]) { reach(P, k, new V3((k ? 1 : -1) * (0.012 + c * 0.03) * H, 0.25 * H, 0.16 * H), new V3(k ? 1 : -1, -1, 0)); P.sh[k].quaternion.slerp(IDQ7, 1 - w); P.el[k].rotation.x *= w; } }
         else { P.sh[0].rotation.set(0, 0, 0); P.el[0].rotation.set(0, 0, 0); P.sh[1].rotation.set(-SX.hatK * 2.4, 0, 0); P.el[1].rotation.set(-SX.hatK * 0.6, 0, 0); }
       }
+      { const P = SX.gents[0], q = SX.sp; for (const k in q) q[k] = damp(q[k], SX.spTo[k], 3.2, dt); if (P.root.visible && SX.clapK < 0.02) { P.spine.rotation.x = 0.2 * q.lean - 0.14 * q.wow; P.sh[0].rotation.set(-0.95 * q.talk - 2.3 * q.wow, 0, 0.55 * q.talk + 0.5 * q.wow); P.el[0].rotation.set(-0.7 * q.talk - 0.2 * q.wow, 0, 0); } }          // 舒曼的表演：侧身听、转身招呼、一只手高高举起
       if (SX.fly) { SX.fly.t += dtR / 1.3; const k = clamp01(SX.fly.t), e = ease(k), p = SX.fly.from.clone().lerp(SX.fly.to, e); p.y += Math.sin(k * Math.PI) * 0.16; SX.flySheet.position.copy(p); SX.flySheet.rotation.set(Math.sin(k * 9) * 0.4, k * 4, 0); if (k < 1) emit(p, new THREE.Color(0xffd27a), 1); else { SX.fly = null; SX.flySheet.visible = false; SX.score.visible = true; } }
       // 第 2 段：台口的蜡烛；谱一页页从琴里飞出来，绕成塔
       SX.litN = damp(SX.litN, SX.litTo, SX.litTo < SX.litN ? 4 : 0.9, dt); SX.candleG.scale.y = SX.stage2.to > 0 ? 1 : Math.max(0.001, SX.stage2.g.scale.y); if (SX.stage2.to === 0 && SX.candleG.scale.y < 0.06) SX.candleG.visible = false; SX.flames.forEach((f, i) => { const on = i < SX.litN ? 1 : 0; f.material.opacity = damp(f.material.opacity, on * (0.9 + Math.sin(t * 9 + i) * 0.08), 10, dt); f.scale.y = 1.9 + Math.sin(t * 11 + i * 1.7) * 0.22; }); SX.footLight.intensity = (SX.litN / 30) * 0.22; if (SX.litTo === 0 && SX.litN < 0.05) SX.candleG.visible = false; if (SX.stage2.to === 0) { SX.flames.forEach((f) => { f.material.opacity *= SX.candleG.scale.y; }); SX.footLight.intensity *= SX.candleG.scale.y; }
