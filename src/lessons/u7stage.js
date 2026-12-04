@@ -286,8 +286,18 @@ export default {
     // 立起来、沉下去的景（布景片）：从地面里长出来（竖着拉长、稍微过头再回来），沉回去时反过来
     const PIECES = [];
     const piece = (g, x, z, face = true) => { g.position.set(x, 0, z); if (face) g.rotation.y = Math.atan2(-x, -z); g.scale.set(1, 0.001, 1); g.visible = false; TH.add(g); const P = { g, t: 0, to: 0, delay: 0 }; PIECES.push(P); return P; };
-    const rise = (P, delay = 0) => { P.to = 1; P.delay = delay; P.g.visible = true; };
-    const sink = (P, delay = 0) => { P.to = 0; P.delay = delay; };
+    const rise = (P, delay = 0) => { if (P.to < 1) P.lay = 0; P.to = 1; P.delay = delay; P.g.visible = true; };
+    const sink = (P, delay = 0) => { if (P.to > 0) { P.hold = !!P.fl && (P.fr || 0) > 0.99; P.holdT = 0; P.lay = -0.0015; } P.to = 0; P.delay = delay; };          // 旧地面先留着（压低一点点，新地面盖在它上面不闪），等新地面铺满再收
+    const floorsUp = (P) => (PIECES.some((Q) => Q !== P && Q.fl && Q.to > 0 && Q.fr >= 1 && Q.area >= (P && P.area ? P.area * 0.9 : 0.6)) ? 1 : G.growTo > 0 && G.grow > G.growTo * 0.7 ? 2 : 0);          // 下一段的地面：1 = 同样大的地板铺满了（旧的直接收），2 = 圆草地长起来了（旧的缩回去）
+    const splitFlats = (P) => {          // 布景里贴地的大块（地板、地毯、舞台面、广场）单独放一组：它们先从中间铺开，墙和东西再长起来
+      P.fl = null; if (P === OBJ.piano || P === OBJ.salon) return;
+      const g = P.g, s0 = P.s || 1, sy = g.scale.y; g.scale.set(s0, s0, s0); g.updateMatrixWorld(true);
+      const inv = new THREE.Matrix4().copy(g.matrixWorld).invert(), M = new THREE.Matrix4(), L = [];
+      g.traverse((m) => { if (!m.isMesh || !m.geometry) return; if (!m.geometry.boundingBox) m.geometry.computeBoundingBox(); const b = m.geometry.boundingBox.clone().applyMatrix4(M.multiplyMatrices(inv, m.matrixWorld)), w = (b.max.x - b.min.x) * s0, h = (b.max.y - b.min.y) * s0, d = (b.max.z - b.min.z) * s0; if (b.max.y * s0 < 0.02 && (w * d > 0.04 || Math.max(w, d) > 0.25)) L.push(m); });
+      P.area = Math.max(0, ...L.map((m) => { const b = m.geometry.boundingBox.clone().applyMatrix4(M.multiplyMatrices(inv, m.matrixWorld)); return (b.max.x - b.min.x) * (b.max.z - b.min.z) * s0 * s0; })); if (P.area < 0.3) L.length = 0;          // 只有带整块地面的布景（屋子、舞台、广场）才这样铺；小房子、电视照旧长出来
+      if (L.length) { const fl = new THREE.Group(); TH.add(fl); fl.position.copy(g.position); fl.quaternion.copy(g.quaternion); fl.scale.set(s0, s0, s0); fl.updateMatrixWorld(true); for (const m of L) fl.attach(m); fl.visible = false; P.fl = fl; }
+      g.scale.y = sy; P.fr = P.fr || 0;
+    };
     const OBJ = { fiddle: 0, fiddleTo: 0, spin: 0, spinTo: 0, lean: 0, leanTo: 0, clap: 0, clapTo: 0, pl: 0, plTo: 0, glow: 0, glowTo: 0, ang: 0, dais: 0, daisTo: 0, chand: 0, chandTo: 0, wins: [], flames: [] };
     const cottage = () => {          // 村舍的门面：白灰墙、黑木梁、绿百叶窗、茅草屋顶
       const g = new THREE.Group(), W = 0.34, H = 0.25, D = 0.1;
@@ -710,8 +720,8 @@ export default {
     //   7 弹琴的人不见了，琴盖慢慢合上（died）；黄昏里玛德莲教堂立起来，19 世纪的黑纸剪影从两边走来（thousands of people … from faraway countries）；
     //     Today 天亮，剪影倒回书里，琴盖又打开、琴声荡开；四个被动各立起一张剪影：音乐学校的学生、弹琴的人、看电视的一家、一老一小在听。
     const SX = { pops: new Set(), walks: [], fly: null, litN: 0, litTo: 0, spiK: 0, spiTo: 0, hatK: 0, hatTo: 0, clapK: 0, clapTo: 0, soulT: -1, sway: 0, swayTo: 0, apart: 0, apartTo: 0, mapK: 0, mapTo: 0, mapGlow: 0, mapGlowTo: 0, parisGlow: 0, parisGlowTo: 0, grow: 1, growTo: 1, roadK: 0, roadTo: 0, kidWalk: null, lid: 0, lidTo: 0, march: 0, marchTo: 0, glowIn: 0, glowInTo: 0, fgTo: null };
-    const popIn = (F, d = 0) => { F.root.visible = true; F.root.scale.setScalar(0.001); F.sxPop = { t: -d / 0.5, out: false }; if (F.pop) F.pop.t = 1; SX.pops.add(F); };          // 人长出来：从脚下弹起来
-    const popOut = (F) => { if (!F.root.visible) { F.sxPop = null; return; } F.sxPop = { t: 0, out: true }; F.sxWalk = null; F.walk = null; if (F.pop) F.pop.t = -1; SX.pops.add(F); };          // 人退场：缩回去（第 5 段的老代码再把他显示出来时，自动不退了）
+    const popIn = (F, d = 0) => { if (SX.hideAfter) SX.hideAfter = SX.hideAfter.filter((g) => g !== F.root.parent); F.root.visible = true; F.root.scale.setScalar(0.001); F.sxPop = { t: -d / 0.5, out: false }; if (F.pop) F.pop.t = 1; SX.pops.add(F); };          // 人长出来：从脚下弹起来
+    const popOut = (F, d = 0) => { if (!F.root.visible) { F.sxPop = null; return; } F.sxPop = { t: -d / 0.4, out: true }; F.sxWalk = null; F.walk = null; if (F.pop) F.pop.t = -1; SX.pops.add(F); };          // 人退场：缩回去（第 5 段的老代码再把他显示出来时，自动不退了）
     const walkTo = (F, to, dur = 1.6, d = 0, face = null, then = null) => { F.root.visible = true; F.sxWalk = { t: -d / dur, dur, from: F.root.position.clone(), to: to.clone(), face, then }; if (!SX.walks.includes(F)) SX.walks.push(F); };
     const faceTo = (F, x, z) => { F.root.rotation.y = Math.atan2(x - F.root.position.x, z - F.root.position.z); F.sxYaw = null; };
     const turnTo = (F, x, z) => { F.sxYaw = Math.atan2(x - F.root.position.x, z - F.root.position.z); };          // 慢慢转过去，不是一下子转
@@ -926,12 +936,12 @@ export default {
     const sxReset = () => {          // 从头读（第一次打开、重读这一段）：这几段的东西都收起来
       for (const P of SX.all) { P.root.visible = false; P.root.scale.setScalar(1); P.sxPop = null; P.sxWalk = null; P.sxYaw = null; }
       for (const P of SX.mourners) { P.root.position.copy(P.from); for (const m of P.clothes) m.userData.base.copy(P.black); } SX.colorK = SX.colorTo = 0; SX.crowdG.visible = false;
-      SX.pops.clear(); SX.walks.length = 0;
+      SX.pops.clear(); SX.walks.length = 0; SX.hideAfter = null; SX.p5reset = false; SX.liftBy = null;
       SX.gents.forEach((P, i) => { P.root.position.copy(SX.gentFrom[i]); });
       Object.assign(SX, { fly: null, litN: 0, litTo: 0, spiK: 0, spiTo: 0, hatK: 0, hatTo: 0, clapK: 0, clapTo: 0, soulT: -1, sway: 0, swayTo: 0, apart: 0, apartTo: 0, mapK: 0, mapTo: 0, mapGlow: 0, mapGlowTo: 0, parisGlow: 0, parisGlowTo: 0, grow: 1, growTo: 1, roadK: 0, roadTo: 0, kidWalk: null, lid: 0, lidTo: 0, march: 0, marchTo: 0, glowIn: 0, glowInTo: 0, fgTo: null, pianoMove: null });
       SX.score.visible = false; SX.flySheet.visible = false; SX.candleG.visible = false; SX.spiG.visible = false; SX.flames.forEach((f) => { f.material.opacity = 0; }); SX.footLight.intensity = 0; SX.inLight.intensity = 0;
       SX.road.visible = false; SX.mapG.visible = false; SX.soul.material.opacity = 0; SX.gentG.visible = false; SX.todayG.visible = false; SX.lamp.intensity = 0;
-      if (SX.townV) { SX.parch.visible = false; SX.parchK = SX.parchTo = 0; }
+      if (SX.townV) { SX.parch.visible = false; SX.parchK = SX.parchTo = 0; SX.parchHold = 0; SX.parch.position.y = 0.0028; }
       if (OBJ.pLid) { OBJ.pLid.rotation.z = 0.62; OBJ.pProp.visible = true; }
     };
     const KEEP = { p1: ['piano'], p2: ['piano', 'gents'], p3: [], p4: ['piano'], p5: [], p6: ['piano', 'folk'], p7: ['piano'] };
@@ -940,11 +950,12 @@ export default {
       PIECES.forEach((P, i) => { if (!pk.has(P) && P.to > 0) sink(P, (i % 5) * 0.05); });
       if (!keep.has('salon')) { OBJ.chandTo = 0; G.floorTo = 0; }
       const fk = new Set([...(keep.has('piano') ? [OBJ.chopin] : []), ...(keep.has('gents') ? SX.gents : []), ...(keep.has('folk') ? [OBJ.fiddler, OBJ.man, OBJ.woman] : [])]);
-      if (key === 'p5') { for (const F of [...OBJ.all, OBJ.altA, OBJ.altB]) { F.root.visible = false; F.root.scale.setScalar(0.001); if (F.pop) F.pop.t = -1; F.walk = null; F.sxPop = null; } OBJ.fiddler.root.position.set(-0.5, 0, 0.05); OBJ.couple.position.set(0.46, 0, 0.1); OBJ.cpIn = -1; OBJ.nobles.forEach((P) => { P.stepT = -1; P.root.position.set(P.root.position.x, P.baseY, 0.06); }); OBJ.FG.position.set(FGHOME.x, OBJ.FG.position.y, FGHOME.z); }
-      for (const F of [...OBJ.all, OBJ.altA, OBJ.altB, ...SX.all]) if (!fk.has(F)) popOut(F);
-      if (!keep.has('gents')) SX.gentG.visible = false; SX.todayG.visible = false;
+      if (key === 'p5') SX.p5reset = true;
+      if (false) { for (const F of [...OBJ.all, OBJ.altA, OBJ.altB]) { F.root.visible = false; F.root.scale.setScalar(0.001); if (F.pop) F.pop.t = -1; F.walk = null; F.sxPop = null; } OBJ.fiddler.root.position.set(-0.5, 0, 0.05); OBJ.couple.position.set(0.46, 0, 0.1); OBJ.cpIn = -1; OBJ.nobles.forEach((P) => { P.stepT = -1; P.root.position.set(P.root.position.x, P.baseY, 0.06); }); OBJ.FG.position.set(FGHOME.x, OBJ.FG.position.y, FGHOME.z); }
+      { let n = 0; for (const F of [...OBJ.all, OBJ.altA, OBJ.altB, ...SX.all]) if (!fk.has(F)) { if (F.root.visible) popOut(F, Math.min(0.3, 0.035 * n++)); else popOut(F); } }          // 人一个接一个退场，不是一下子全没了
+      SX.hideAfter = [...(keep.has('gents') ? [] : [SX.gentG]), SX.todayG, SX.crowdG];
       Object.assign(SX, { litTo: 0, spiTo: 0, hatTo: 0, clapTo: 0, swayTo: 0, mapTo: 0, mapGlowTo: 0, parisGlowTo: 0, roadTo: 0, lidTo: 0, marchTo: 0, glowInTo: 0, kidWalk: null }); SX.soulT = -1; SX.fly = null; SX.flySheet.visible = false; SX.score.visible = false;
-      if (SX.townV) SX.parchTo = 0; SX.crowdG.visible = false; SX.mournT = 0; SX.colorTo = 0;
+      if (SX.townV) { if (SX.parch.visible && SX.parchTo > 0) SX.parchHold = 0.001; else SX.parchTo = 0; } SX.mournT = 0; SX.colorTo = 0;
       SX.fgTo = key === 'p6' ? MAPC : key === 'p5' ? null : FGHOME;
       wordsOut(); ghostsOut(); REPLAY.kind = null; for (const k in TMP_ST) delete TMP_ST[k];
       for (const k of MAIN) { RIM[k].to = 0; RIM[k].pulse = -1; RINGS[k].holdTo = 0; } GZ.to = 0; GZ.until = 0; WAVE.t = -1; WAVE.m.material.opacity = 0;
@@ -958,8 +969,8 @@ export default {
     };
     const thPos = (obj, y = 0.2) => toTH(obj, 0, y, 0);
     const salonOn = (m = 'candle', ch = 1) => { G.growTo = R; G.floorTo = R; blob.userData.to = 0.6; rise(OBJ.salon, 0.1); OBJ.chandTo = ch; mood(m); };
-    const pianoAt = (x, z, lift = 0) => { const P = OBJ.piano, g = P.g.position; if (Math.abs(g.x - x) + Math.abs(g.z - z) + Math.abs((SX.pianoLift || 0) - lift) < 0.001) { SX.pianoMove = null; return; } if (!P.g.visible || P.t < 0.02) { g.x = x; g.z = z; SX.pianoLift = lift; SX.pianoMove = null; } else { SX.pianoMove = { x, z, lift, up: P.to > 0 }; sink(P); } };          // 钢琴换位置：先沉下去，看不见时挪过去，再长出来
-    const pianoOn = (d = 0) => { if (SX.pianoMove) SX.pianoMove.up = true; else rise(OBJ.piano, d); OBJ.chopin.root.visible = true; OBJ.chopin.pop.t = 1; OBJ.chopin.root.scale.setScalar(1); OBJ.chopin.sxPop = null; OBJ.plTo = 1; };
+    const pianoAt = (x, z, lift = 0) => { if (lift > 0) { SX.liftBy = SX.stage2; SX.liftTo = lift; } const P = OBJ.piano, g = P.g.position, l0 = SX.pianoLift || 0; if (Math.abs(g.x - x) + Math.abs(g.z - z) + Math.abs(l0 - lift) < 0.001) { SX.pianoMove = null; return; } if (!P.g.visible || P.t < 0.02) { g.x = x; g.z = z; SX.pianoLift = lift; SX.pianoMove = null; WAVE.m.position.set(x, 0.006, z); } else SX.pianoMove = { x0: g.x, z0: g.z, l0, x, z, lift, t: 0 }; };          // 钢琴换位置：琴和弹琴的人一起平稳地滑过去，布景在它周围换
+    const pianoOn = (d = 0) => { rise(OBJ.piano, OBJ.piano.to > 0 ? 0 : d); OBJ.chopin.root.visible = true; OBJ.chopin.pop.t = 1; OBJ.chopin.root.scale.setScalar(1); OBJ.chopin.sxPop = null; OBJ.plTo = 1; };
     const fol = (fn) => () => Wd.worldToLocal(TH.localToWorld(fn()));          // 聚光灯跟着这个点
     const look = (key, fn, o) => { focus(key, o); if (fn) SP.follow = fol(fn); };          // 光照着谁：focus 管明暗，fn 给出光落在哪儿
     const pathAt = (u) => SX.pathC.getPointAt(Math.min(0.999, Math.max(0.001, u)));
@@ -1001,7 +1012,7 @@ export default {
       p3: {
         anchors: { folk: () => toTH(SX.townV.g, 0, 0.16, 0), bal: (t) => (/teacher/.test(t || '') ? thPos(SX.teacher.root, 0.34) : /Vienna/.test(t || '') ? toTH(SX.vienna.g, 0, 0.32, 0) : toTH(SX.paris.g, 0, 0.3, 0)), chopin: () => thPos(SX.kid.root, 0.3 * SX.grow + 0.05) },
         beats: [
-          { at: 0, run: () => { ensurePaper(); G.growTo = 0; G.floorTo = 0; blob.userData.to = 0; mood('day'); SX.parch.visible = true; SX.parchTo = 1; rise(SX.townV, 0.5); SX.road.visible = true; SX.roadK = 0; SX.roadTo = 0.015; SX.kidU = 0; SX.kid.root.position.copy(pathAt(0)); SX.grow = SX.growTo = 0.55; faceTo(SX.kid, 0.29, 0.6); popIn(SX.kid, 0.8); look('chopin', () => thPos(SX.kid.root, 0.06), { ang: 0.14, I: 0.3 }); } },          // born in a village in Poland：地上铺开一张老地图，路的起点是一个小村
+          { at: 0, run: () => { ensurePaper(); G.growTo = 0; G.floorTo = 0; blob.userData.to = 0; mood('day'); SX.parch.visible = true; SX.parchTo = 1; SX.parchHold = 0; SX.parch.position.y = 0.0028; rise(SX.townV, 0.5); SX.road.visible = true; SX.roadK = 0; SX.roadTo = 0.015; SX.kidU = 0; SX.kid.root.position.copy(pathAt(0)); SX.grow = SX.growTo = 0.55; faceTo(SX.kid, 0.29, 0.6); popIn(SX.kid, 0.8); look('chopin', () => thPos(SX.kid.root, 0.06), { ang: 0.14, I: 0.3 }); } },          // born in a village in Poland：地上铺开一张老地图，路的起点是一个小村
           { at: 4, run: () => { auto2('folk', 'a village in Poland'); } },
           { at: 8, run: () => { rise(SX.school, 0); SX.roadTo = SX.stopU.school + 0.01; SX.growTo = 0.75; kidGo('school', 1.6, 0.4); } },          // music school：走几步就是华沙的音乐学校，他长大一点
           { at: 17, run: () => { SX.teacher.root.position.set(0.39, 0, 0.05); faceTo(SX.teacher, 0.33, 0.0); popIn(SX.teacher); } },
@@ -1075,7 +1086,7 @@ export default {
       for (const F of SX.pops) {
         const p = F.sxPop; if (!p) { SX.pops.delete(F); continue; }
         if (p.out && F.pop && F.pop.t === 1) { F.sxPop = null; SX.pops.delete(F); F.root.scale.setScalar(1); continue; }          // 第 5 段的老代码又把他显示出来了：不退了
-        p.t += dtR / (p.out ? 0.35 : 0.5); const k = clamp01(p.t), base = F === SX.kid ? SX.grow : 1;
+        p.t += dtR / (p.out ? 0.4 : 0.5); const k = clamp01(p.t), base = F === SX.kid ? SX.grow : 1;
         if (p.out) { F.root.scale.setScalar(Math.max(0.001, (1 - ease(k)) * base)); if (k >= 1) { F.root.visible = false; F.root.scale.setScalar(1); F.sxPop = null; SX.pops.delete(F); } }
         else { F.root.scale.setScalar(Math.max(0.001, back(k)) * base); if (k >= 1) { F.sxPop = null; SX.pops.delete(F); } }
       }
@@ -1088,11 +1099,14 @@ export default {
       }
       for (const F of SX.all) if (F.sxYaw != null) { const d = Math.atan2(Math.sin(F.sxYaw - F.root.rotation.y), Math.cos(F.sxYaw - F.root.rotation.y)); F.root.rotation.y += d * Math.min(1, dt * 4); if (Math.abs(d) < 0.002) F.sxYaw = null; }
       // 第 3 段：地图铺开；他顺着路走（不是直线），一边走一边长大
+      if (SX.parch && SX.parchHold) { SX.parchHold += dt; SX.parch.position.y = -0.002; if (floorsUp(null) === 1) { SX.parchHold = 0; SX.parchTo = SX.parchK = 0; SX.parch.visible = false; SX.parch.position.y = 0.0028; } else if (SX.parchHold > 0.9 || floorsUp(null) === 2) { SX.parchHold = 0; SX.parchTo = 0; } }          // 地图等下一段的地板铺满再收
       if (SX.parch) { SX.parchK = damp(SX.parchK, SX.parchTo, 2.4, dt); const e = Math.max(0.001, ease(clamp01(SX.parchK))); SX.parch.scale.set(e, e, 1); if (SX.parchTo === 0 && SX.parchK < 0.01) SX.parch.visible = false; }
       SX.grow = damp(SX.grow, SX.growTo, 2.2, dt); if (SX.kid.root.visible && !SX.kid.sxPop) SX.kid.root.scale.setScalar(SX.grow);
       if (SX.kidWalk) { const w = SX.kidWalk; w.t += dt / w.dur; if (w.t >= 0) { const k = clamp01(w.t), u = w.u0 + (w.u1 - w.u0) * ease(k), sg = Math.sign(w.u1 - w.u0) || 1; SX.kidU = u; SX.kid.root.position.copy(pathAt(u)); const tg = SX.pathC.getTangentAt(Math.min(0.999, Math.max(0.001, u))); if (k < 1) { SX.kid.root.rotation.y = Math.atan2(tg.x * sg, tg.z * sg); SX.kid.sxYaw = null; } walkLegs(SX.kid, t * 9, k < 1 ? 1 : 0); if (k >= 1) { SX.kidWalk = null; walkLegs(SX.kid, 0, 0); turnTo(SX.kid, SX.kid.root.position.x, 0.8); } } }
       SX.roadK = damp(SX.roadK, SX.roadTo, 1.3, dt); if (SX.road.visible) { SX.road.geometry.setDrawRange(0, Math.floor(SX.roadN * SX.roadK) * 6); if (SX.roadTo === 0 && SX.roadK < 0.01) SX.road.visible = false; }
-      if (SX.pianoMove && (!OBJ.piano.g.visible || OBJ.piano.t < 0.02)) { const m = SX.pianoMove; OBJ.piano.g.position.x = m.x; OBJ.piano.g.position.z = m.z; SX.pianoLift = m.lift; SX.pianoMove = null; if (m.up) rise(OBJ.piano, 0.05); WAVE.m.position.set(m.x, 0.006, m.z); }
+      if (SX.pianoMove) { const m = SX.pianoMove, g = OBJ.piano.g.position; m.t += dtR / 1.3; const k = ease(clamp01(m.t)), kl = ease(clamp01(m.lift > m.l0 ? (m.t - 0.5) / 0.5 : m.t / 0.4)); g.x = m.x0 + (m.x - m.x0) * k; g.z = m.z0 + (m.z - m.z0) * k; SX.pianoLift = m.l0 + (m.lift - m.l0) * kl; if (m.t >= 1) { SX.pianoMove = null; WAVE.m.position.set(m.x, 0.006, m.z); } }
+      if (SX.liftBy) { const L = SX.liftBy; SX.pianoLift = SX.liftTo * (L.g.visible ? clamp01(L.g.scale.y) : 0); if (L.to === 0 && !L.g.visible) { SX.liftBy = null; SX.pianoLift = 0; } }          // 上台的时候等舞台长出来再抬高，下台的时候先落下来
+      if ((SX.hideAfter || SX.p5reset) && ![...SX.pops].some((F) => F.sxPop?.out)) { if (SX.hideAfter) SX.hideAfter.forEach((g) => { g.visible = false; }); SX.hideAfter = null; if (SX.p5reset) { SX.p5reset = false; for (const F of [...OBJ.all, OBJ.altA, OBJ.altB]) if (!F.root.visible) { F.root.scale.setScalar(0.001); if (F.pop) F.pop.t = -1; F.walk = null; F.sxPop = null; } if (!OBJ.fiddler.root.visible) OBJ.fiddler.root.position.set(-0.5, 0, 0.05); if (!OBJ.man.root.visible) { OBJ.couple.position.set(0.46, 0, 0.1); OBJ.cpIn = -1; } OBJ.nobles.forEach((P) => { if (!P.root.visible) { P.stepT = -1; P.root.position.set(P.root.position.x, P.baseY, 0.06); } }); OBJ.FG.position.set(FGHOME.x, OBJ.FG.position.y, FGHOME.z); } }          // 人都退完了再收起他们的组、把第 5 段的人放回原位
       OBJ.piano.g.position.y += SX.pianoLift || 0;          // 第 2 段钢琴在舞台上
       // 第 1、2 段：脱帽、鼓掌
       SX.hatK = damp(SX.hatK, SX.hatTo, 3, dt); SX.clapK = damp(SX.clapK, SX.clapTo, 3, dt);
@@ -1104,8 +1118,8 @@ export default {
       }
       if (SX.fly) { SX.fly.t += dtR / 1.3; const k = clamp01(SX.fly.t), e = ease(k), p = SX.fly.from.clone().lerp(SX.fly.to, e); p.y += Math.sin(k * Math.PI) * 0.16; SX.flySheet.position.copy(p); SX.flySheet.rotation.set(Math.sin(k * 9) * 0.4, k * 4, 0); if (k < 1) emit(p, new THREE.Color(0xffd27a), 1); else { SX.fly = null; SX.flySheet.visible = false; SX.score.visible = true; } }
       // 第 2 段：台口的蜡烛；谱一页页从琴里飞出来，绕成塔
-      SX.litN = damp(SX.litN, SX.litTo, 0.9, dt); SX.flames.forEach((f, i) => { const on = i < SX.litN ? 1 : 0; f.material.opacity = damp(f.material.opacity, on * (0.9 + Math.sin(t * 9 + i) * 0.08), 10, dt); f.scale.y = 1.9 + Math.sin(t * 11 + i * 1.7) * 0.22; }); SX.footLight.intensity = (SX.litN / 30) * 0.22; if (SX.litTo === 0 && SX.litN < 0.05) SX.candleG.visible = false;
-      SX.spiK = damp(SX.spiK, SX.spiTo, 0.5, dt);
+      SX.litN = damp(SX.litN, SX.litTo, SX.litTo < SX.litN ? 4 : 0.9, dt); SX.candleG.scale.y = SX.stage2.to > 0 ? 1 : Math.max(0.001, SX.stage2.g.scale.y); if (SX.stage2.to === 0 && SX.candleG.scale.y < 0.06) SX.candleG.visible = false; SX.flames.forEach((f, i) => { const on = i < SX.litN ? 1 : 0; f.material.opacity = damp(f.material.opacity, on * (0.9 + Math.sin(t * 9 + i) * 0.08), 10, dt); f.scale.y = 1.9 + Math.sin(t * 11 + i * 1.7) * 0.22; }); SX.footLight.intensity = (SX.litN / 30) * 0.22; if (SX.litTo === 0 && SX.litN < 0.05) SX.candleG.visible = false; if (SX.stage2.to === 0) { SX.flames.forEach((f) => { f.material.opacity *= SX.candleG.scale.y; }); SX.footLight.intensity *= SX.candleG.scale.y; }
+      SX.spiK = damp(SX.spiK, SX.spiTo, SX.spiTo < SX.spiK ? 4 : 0.5, dt);
       if (SX.spiG.visible) {
         const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e3 = new THREE.Euler(), sc = new V3(), p = new V3(), slot = new V3(), src = toTH(OBJ.pg, 0, 0.16, -0.1).sub(SX.spiG.position);
         for (let i = 0; i < SX.spiN; i++) {
@@ -1233,7 +1247,7 @@ export default {
     const resetAll = () => {
       expClose(true); MEL.a = MEL.aTo = 0; MEL.s = MEL.sTo = 0; MEL.delay = 0;
       G.grow = G.growTo = 0; G.floor = G.floorTo = 0; GU.uGrow.value = 0; GU.uFloor.value = 0; if (blob) { blob.material.opacity = 0; blob.userData.to = 0; }
-      for (const P of PIECES) { P.t = P.to = 0; P.delay = 0; P.g.visible = false; P.g.scale.set(P.s || 1, 0.001, P.s || 1); }
+      for (const P of PIECES) { P.t = P.to = 0; P.delay = 0; P.g.visible = false; P.fr = 0; P.hold = false; P.lay = 0; if (P.fl) P.fl.visible = false; P.g.scale.set(P.s || 1, 0.001, P.s || 1); }
       OBJ.chand0.visible = false; OBJ.dcol.visible = OBJ.drim.visible = false; OBJ.dcol.scale.y = 0.001;
       for (const P of OBJ.all) { P.pop.t = -1; P.pop.out = false; P.root.visible = false; P.root.scale.setScalar(0.001); P.walk = null; }
       for (const F of [OBJ.altA, OBJ.altB]) { F.root.visible = false; F.root.scale.setScalar(0.001); }
@@ -1277,10 +1291,10 @@ export default {
       if (key === 'p5') setOverlayRect(LEFT, 150, 1384, 1300, 1604); else { const bs = WORDS.words.map((w) => w.b); setOverlayRect(WORDS.page, Math.min(...bs.map((b) => b[0])) - 38, Math.min(...bs.map((b) => b[1])) - 18, Math.max(...bs.map((b) => b[2])) + 46, Math.max(...bs.map((b) => b[3])) + 18); }
       audio.src = AUD + (key === 'p5' ? 'p5.m4a' : PARA_DATA[key].file); audio.playbackRate = S.rate;
       if (key === 'p3' || key === 'p7') ensurePaper();
-      if (G.grow > 0.02) { sceneTo(key); S.keep = true; } else { resetAll(); S.keep = false; }          // 台上已经有东西：不清空，换过去
+      if (G.grow > 0.02 || PIECES.some((P) => P.to > 0)) { sceneTo(key); S.keep = true; } else { resetAll(); S.keep = false; }          // 台上已经有东西：不清空，换过去
       placePlayFrame(); if (frame) camHome(); OV.sig = ''; syncOverlay(); setBtn();
     };
-    const play = () => { if (S.mode === 'idle') { if (S.keep) S.keep = false; else resetAll(); S.mode = 'play'; S.ts = S.tsTo = 1; try { audio.currentTime = 0; } catch {} audio.play().catch(() => { fake = { t: 0 }; }); camHome(); } setBtn(); };
+    const play = () => { if (S.mode === 'idle') { const lead = S.keep; if (S.keep) S.keep = false; else resetAll(); S.mode = 'play'; S.ts = S.tsTo = 1; if (lead) fake = { t: -0.5, lead: true }; else { try { audio.currentTime = 0; } catch {} audio.play().catch(() => { fake = { t: 0 }; }); } camHome(); } setBtn(); };          // 换段：先让上一段的布景落下去，半秒后再开始读
     const stopAt = (end) => { S.mode = 'freeze'; S.endFreeze = end; S.tsTo = 0; S.readPos = tNow(); audio.pause(); if (fake) fake.paused = true; OV.chunk = -1; OV.upto = null; };
     const freeze = () => { stopAt(true); OV.marks = S.si; if (S.L.light) TABLEAU[S.si](); snap(); syncOverlay(); setBtn(); };          // 一句读完：讲
     const pause = () => { stopAt(false); snap(); syncOverlay(); setBtn(); };          // 读到一半按了空格：也能点词
@@ -1716,6 +1730,7 @@ export default {
         // 读到哪
         if (S.mode === 'play') {
           if (fake && !fake.paused) fake.t += dtReal * S.rate;
+          if (fake && fake.lead && fake.t >= 0) { fake = null; try { audio.currentTime = 0; } catch {} audio.play().catch(() => { fake = { t: 0 }; }); }
           const tt = tNow(), ws = WORDS.words; let wi = -1; for (let i = 0; i < ws.length; i++) if (tt >= ws[i].s - 0.02) wi = i;
           S.wi = wi; OV.readT = Math.max(OV.readT, tt);
           let cur = null; for (const p of ORDER) if (startOf(p) <= tt + 0.02) cur = p;
@@ -1727,11 +1742,20 @@ export default {
         } else if (S.sayEnd && !fake && audio.currentTime >= S.sayEnd) { audio.pause(); S.sayEnd = 0; }
         syncOverlay();
         // 地面铺开、换成地板；影子
-        G.grow = damp(G.grow, G.growTo, 1.6, dt); G.floor = damp(G.floor, G.floorTo, 1.1, dt); GU.uGrow.value = G.grow; GU.uFloor.value = G.floor;
+        if (G.growTo === 0 && G.grow > 0.01) { G.holdT = (G.holdT || 0) + dt; OBJ.ground.position.y = -0.002; if (floorsUp(null) === 1) G.grow = 0; else if (G.holdT > 0.9) G.grow = damp(G.grow, 0, 1.6, dt); } else { G.holdT = 0; OBJ.ground.position.y = 0; G.grow = damp(G.grow, G.growTo, 1.6, dt); } G.floor = damp(G.floor, G.floorTo, 1.1, dt); GU.uGrow.value = G.grow; GU.uFloor.value = G.floor;
         TH.position.y = FLOAT + Math.sin(t * 0.9) * 0.0025;
         if (blob) blob.material.opacity = damp(blob.material.opacity, (blob.userData.to || 0) * clamp01(G.grow / R), 2, dt);
         // 布景片：从地里长出来、沉回去
-        for (const P of PIECES) { if (P.delay > 0) { P.delay -= dt; continue; } P.t = damp(P.t, P.to, P.to > P.t ? 2.2 : 2.6, dt); const s = P.s || 1, k = P.to > 0.5 ? back(clamp01(P.t)) : P.t; P.g.scale.set(s, Math.max(0.001, k * s), s); if (P.to === 0 && P.t < 0.01) P.g.visible = false; }
+        for (const P of PIECES) {
+          if (P.fl === undefined && P.g.visible) splitFlats(P);
+          if (P.delay > 0) P.delay -= dt; else P.t = P.to > P.t ? Math.min(P.to, P.t + dt / 1.1) : Math.max(P.to, P.t - dt / 0.7);
+          const s = P.s || 1, kw = P.fl ? clamp01((P.t - 0.3) / 0.7) : clamp01(P.t), k = P.to > 0.5 ? back(kw) : ease(kw); P.g.scale.set(s, Math.max(0.001, k * s), s); if (P.to === 0 && P.t <= 0) P.g.visible = false;
+          if (!P.fl) continue;
+          if (P.to > 0) { P.hold = false; if (P.delay <= 0) P.fr = Math.max(P.fr, clamp01(P.t / 0.5)); }
+          else if (P.hold) { P.holdT += dt; const c = floorsUp(P); if (c === 1) { P.hold = false; P.fr = 0; } else if (c === 2) P.hold = false; else if (P.holdT > 1.3 && !PIECES.some((Q) => Q !== P && Q !== OBJ.piano && Q.fl !== null && Q.to > 0)) P.hold = false; }          // 新地面铺满了：旧的在底下直接收掉；一直没有新地面：自己缩回去
+          else P.fr = Math.max(0, P.fr - dt / 0.45);
+          const f = Math.max(0.001, P.to > 0 ? 1 - (1 - P.fr) ** 3 : ease(P.fr)); P.fl.visible = P.fr > 0.001; P.fl.position.set(P.g.position.x, P.g.position.y + (P.lay || 0), P.g.position.z); P.fl.quaternion.copy(P.g.quaternion); P.fl.scale.set(s * f, P.to > 0 ? s : s * Math.max(0.001, f), s * f);
+        }
         OBJ.roof = damp(OBJ.roof ?? 1, OBJ.roofTo ?? 1, 2, dt); OBJ.man0.roof.scale.y = Math.max(0.001, OBJ.roof); OBJ.man0.roof.visible = OBJ.roof > 0.01;
         OBJ.chand = damp(OBJ.chand, OBJ.chandTo, 1.4, dt); OBJ.chand0.visible = OBJ.chand > 0.01; OBJ.chand0.position.y = 0.95 - OBJ.chand * 0.36;
         // 点出来的动作慢放（残影）、原因的重放
@@ -1794,6 +1818,7 @@ export default {
         play, freeze, resume, pause, flow: (v) => { S.flow = v; panelSync(); },
         tap: (p) => tapPiece(p), tapActor: (k) => tapActor(k), clearTap,
         get MEL() { return MEL; },
+        get G() { return { grow: G.grow, growTo: G.growTo, y: OBJ.ground.position.y, vis: OBJ.ground.visible, up: PIECES.filter((P) => P.to > 0).length, fl: PIECES.map((P, i) => P.fl ? i + ':' + P.area.toFixed(2) + ':' + P.to : '').filter(Boolean).join(' '), par: OBJ.ground.parent === TH, inTH: OBJ.ground.parent?.type, ru: GU.uGrow.value, fls: PIECES.filter((P) => P.fl).length, sc: OBJ.ground.scale.x, mat: OBJ.ground.material === groundMat }; },
         para: (k) => setPara(k),
         style: (m) => setStyle(m),
         exp: { open: (si) => expOpen(si), step: (d) => expStep(d), close: () => expClose(), tap: (id) => expTap(expBy(id)), set: (v) => expSet(v) },
