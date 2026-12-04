@@ -1587,7 +1587,7 @@ function rain(ctx, dest, { level = 0.4 } = {}) {
     const sndCtx = () => { if (!SND.ctx) { try { SND.ctx = new (window.AudioContext || window.webkitAudioContext)(); SND.out = SND.ctx.createGain(); SND.out.gain.value = 1.0; SND.out.connect(SND.ctx.destination); } catch { return null; } } if (SND.ctx.state === 'suspended') SND.ctx.resume?.(); return SND.ctx; };
     const sfx = (kind) => {
       if (FF || !S.L.snd) return; const c = sndCtx(); if (!c) return;
-      if (kind === 'applause') AGY.applause(c, SND.out, { seconds: 4.5, people: 24 }); else if (kind === 'bell') AGY.bell(c, SND.out, { strikes: 2, distance: 0.7 });
+      if (kind === 'applause') { const g = c.createGain(); g.gain.value = 0.3; g.connect(SND.out); AGY.applause(c, g, { seconds: 4.5, people: 24 }); } else if (kind === 'bell') AGY.bell(c, SND.out, { strikes: 2, distance: 0.7 });
     };
     const rainSync = () => { const want = !FF && S.L.snd && S.mode === 'play' && SX.rain && SX.rain.visible; if (want && !SND.rain) { const c = sndCtx(); if (c) SND.rain = AGY.rain(c, SND.out, { level: 0.25 }); } else if (!want && SND.rain) { SND.rain.stop(); SND.rain = null; } };
     let btn = null, expBtn = null;
@@ -2030,58 +2030,55 @@ function rain(ctx, dest, { level = 0.4 } = {}) {
 .u7tb .xr .fill{position:absolute;left:0;top:50%;height:2px;margin-top:-1px;border-radius:2px;background:#c8902a;width:var(--d,0%)}
 .u7tb .xr .kn{position:absolute;top:50%;left:var(--d,0%);width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#fffaf0;border:1.5px solid #c8902a;box-shadow:0 2px 6px rgba(90,70,40,.25);transition:transform .15s}
 .u7tb .xr .tr:hover .kn,.u7tb .xr .tr.dn .kn{transform:scale(1.15)}
-.u7ex{position:fixed;left:306px;top:68px;z-index:45;width:372px;max-height:calc(100vh - 92px);overflow:auto;display:none;padding:14px 16px 18px;border-radius:18px;background:linear-gradient(180deg,rgba(253,251,246,.96),rgba(247,243,234,.95));backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 0 0 1px rgba(120,100,60,.08),0 16px 40px rgba(40,30,15,.18);font:13px/1.45 system-ui,-apple-system,"PingFang SC",sans-serif;color:#2c2a26}
-.u7ex.on{display:block;animation:u7exIn .25s ease-out}
+.u7ex{position:fixed;left:306px;top:68px;z-index:45;width:360px;max-height:calc(100vh - 92px);overflow:auto;display:none;padding:14px 16px 18px;border-radius:16px;background:rgba(255,255,255,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 12px 36px rgba(20,24,32,.16),0 1px 3px rgba(20,24,32,.08);font:13px/1.45 system-ui,-apple-system,"PingFang SC",sans-serif;color:#23262d}
+.u7ex.on{display:block;animation:u7exIn .22s ease-out}
 @keyframes u7exIn{from{opacity:0;transform:translateX(-8px)}to{opacity:1;transform:none}}
-.u7ex .ex-hd{display:flex;justify-content:space-between;align-items:center}
-.u7ex .ex-hd b{font:italic 600 19px/1 "Iowan Old Style",Georgia,serif;color:#1d1b17}
-.u7ex .ex-x{border:0;background:none;font-size:20px;color:#a89d88;cursor:pointer}
-.u7ex .ex-staff{margin:6px -4px 0;background:rgba(255,255,255,.6);border-radius:10px;box-shadow:inset 0 0 0 1px rgba(120,100,60,.1)}
-.u7ex .ex-staff svg{display:block;width:100%;height:64px}
-.u7ex .ex-staff .ln{stroke:rgba(90,70,40,.32);stroke-width:1}
-.u7ex .ex-staff .clef{font:38px/1 "Bravura","Noto Music","Apple Symbols",serif;fill:#3a3226}
-.u7ex .ex-staff .n ellipse{fill:#24221e}.u7ex .ex-staff .n path{stroke:#24221e;stroke-width:1.3}
-.u7ex .ex-staff .n{animation:u7note .45s cubic-bezier(.2,1.6,.4,1) both;transform-box:fill-box;transform-origin:center}
-@keyframes u7note{from{opacity:0;transform:translateY(-10px) scale(1.6)}to{opacity:1;transform:none}}
-.u7ex .ex-lead{margin:6px 2px 4px;font-size:12px;color:#9a8f7a}
-.u7ex .ex-sec{margin-top:12px}
-.u7ex .ex-q{margin:0 0 8px;font:600 14px/1.35 "Iowan Old Style",Georgia,serif;color:#1d1b17}
-.u7ex .ex-q b{display:inline-block;margin-right:7px;padding:1px 6px;border-radius:6px;background:#24221e;color:#f6efe0;font:600 11.5px/1.5 system-ui}
-.u7ex .ex-slots{display:grid;grid-template-columns:1fr;gap:5px}
-.u7ex .ex-slot{position:relative;display:flex;align-items:center;gap:8px;min-height:34px;padding:5px 10px 5px 6px;border-radius:10px;border:1.5px dashed rgba(120,100,60,.25);background:rgba(255,255,255,.45);cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
-.u7ex .ex-slot i{flex:0 0 22px;height:22px;border-radius:50%;display:grid;place-items:center;font:600 12px/1 Georgia,serif;font-style:normal;color:#8f846f;box-shadow:inset 0 0 0 1.5px rgba(120,100,60,.25)}
-.u7ex .ex-first{font:italic 12.5px/1.3 Georgia,serif;color:#a89d88}
-.u7ex .ex-slot.over{background:rgba(200,150,46,.16);border-color:#c8962e;transform:scale(1.02)}
-.u7ex .ex-slot.ok{border-style:solid;border-color:rgba(200,150,46,.55);background:#fffaf0}
-.u7ex .ex-slot.ok i{background:#c8962e;color:#fff;box-shadow:none}
+.u7ex .ex-hd{display:flex;justify-content:space-between;align-items:flex-start}
+.u7ex .ex-ht b{display:block;font-size:16px;font-weight:650;letter-spacing:.02em}
+.u7ex .ex-ht span{font-size:11.5px;color:#9097a2}
+.u7ex .ex-x{width:28px;height:28px;border:0;border-radius:8px;background:none;color:#a0a6b0;cursor:pointer;padding:6px}
+.u7ex .ex-x:hover{background:#f1f2f4;color:#30343c}
+.u7ex .ex-bar{display:flex;align-items:center;gap:10px;margin:10px 0 2px}
+.u7ex .ex-track{flex:1;height:6px;border-radius:3px;background:#eef0f3;overflow:hidden}
+.u7ex .ex-track i{display:block;height:100%;width:0;border-radius:3px;background:linear-gradient(90deg,#f0a63a,#e2622f);transition:width .35s cubic-bezier(.3,1.4,.5,1)}
+.u7ex .ex-bar span{font:600 12px/1 system-ui;color:#6b717c;font-variant-numeric:tabular-nums}
+.u7ex .ex-sec{margin-top:16px}
+.u7ex .ex-q{display:flex;gap:9px;align-items:flex-start;margin-bottom:9px}
+.u7ex .ex-q i{flex:0 0 auto;font:700 11.5px/1 system-ui;font-style:normal;color:#fff;background:#7c3a62;border-radius:7px;padding:5px 6px}
+.u7ex .ex-q span{font-size:13.5px;font-weight:600;line-height:1.35}
+.u7ex .ex-q em{display:block;font-style:normal;font-weight:400;font-size:11.5px;color:#9097a2}
+.u7ex .ex-slots{display:grid;gap:5px}
+.u7ex .ex-slot{display:flex;align-items:center;gap:9px;min-height:36px;padding:5px 10px 5px 6px;border-radius:10px;background:#f6f7f9;box-shadow:inset 0 0 0 1.5px #e6e8ec;cursor:pointer;transition:background .2s,box-shadow .2s,transform .2s}
+.u7ex .ex-slot i{flex:0 0 24px;height:24px;border-radius:7px;display:grid;place-items:center;font:700 12px/1 system-ui;font-style:normal;color:#8a909a;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.u7ex .ex-first{font-size:12px;color:#a2a8b1}
+.u7ex .ex-slot:hover{background:#f0f2f5}
+.u7ex .ex-slot.over{background:#fff4e5;box-shadow:inset 0 0 0 2px #f0a63a;transform:scale(1.02)}
+.u7ex .ex-slot.ok{background:#fff;box-shadow:inset 0 0 0 1.5px #f3c98b,0 1px 3px rgba(240,166,58,.18);cursor:default}
+.u7ex .ex-slot.ok i{background:#f0a63a;color:#fff}
 .u7ex .ex-slot.ok .ex-first{display:none}
-.u7ex .ex-idea{font:600 12.5px/1.3 Georgia,serif;color:#3d3220;animation:u7note .4s ease-out}
-.u7ex .ex-slot.no{border-color:#c0574a;animation:u7no .5s}
-.u7ex .ex-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px;padding:10px 4px 4px}
-.u7ex .ex-tag{transform:rotate(var(--r));padding:6px 10px 6px 14px;border-radius:3px 8px 8px 3px;background:#fffdf6;box-shadow:0 2px 5px rgba(40,30,15,.14),inset 3px 0 0 #c8962e;font:12.5px/1.3 Georgia,serif;color:#2c2a26;cursor:grab;user-select:none;touch-action:none;transition:transform .2s,box-shadow .2s,opacity .25s}
-.u7ex .ex-tag:hover{transform:rotate(0) translateY(-2px);box-shadow:0 5px 12px rgba(40,30,15,.18),inset 3px 0 0 #c8962e}
-.u7ex .ex-tag.pick{transform:rotate(0) translateY(-3px);box-shadow:0 0 0 2px #c8962e,0 6px 14px rgba(40,30,15,.2)}
-.u7ex .ex-tag.lift{opacity:.3}.u7ex .ex-tag.gone{display:none}
-.u7ex .ex-tag.no{animation:u7no .5s}
-.ex-tag.drag{position:fixed;z-index:60;transform:rotate(-2deg) scale(1.05);padding:6px 10px 6px 14px;border-radius:3px 8px 8px 3px;background:#fffdf6;box-shadow:0 12px 24px rgba(40,30,15,.25),inset 3px 0 0 #c8962e;font:12.5px/1.3 Georgia,serif;color:#2c2a26;pointer-events:none}
+.u7ex .ex-idea{font-size:12.8px;font-weight:600;color:#2b2e35;animation:u7pop .3s ease-out}
+.u7ex .ex-slot.no{box-shadow:inset 0 0 0 2px #e05a4b;animation:u7no .45s}
+@keyframes u7pop{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.u7ex .ex-tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.u7ex .ex-tag{transform:rotate(var(--r));padding:7px 11px;border-radius:9px;background:#fff;box-shadow:0 2px 6px rgba(20,24,32,.12),0 0 0 1px #eceef1;font-size:12.5px;line-height:1.3;color:#2b2e35;cursor:grab;user-select:none;touch-action:none;transition:transform .15s,box-shadow .15s,opacity .2s}
+.u7ex .ex-tag:hover{transform:rotate(0) translateY(-2px);box-shadow:0 6px 14px rgba(20,24,32,.16),0 0 0 1px #e2e5e9}
+.u7ex .ex-tag.pick{transform:rotate(0) translateY(-2px);box-shadow:0 0 0 2px #f0a63a,0 6px 14px rgba(20,24,32,.16)}
+.u7ex .ex-tag.lift{opacity:.25}.u7ex .ex-tag.gone{display:none}.u7ex .ex-tag.no{animation:u7no .45s}
+.ex-tag.drag{position:fixed;z-index:60;transform:rotate(-2deg) scale(1.05);padding:7px 11px;border-radius:9px;background:#fff;box-shadow:0 14px 28px rgba(20,24,32,.22),0 0 0 2px #f0a63a;font:12.5px/1.3 system-ui,-apple-system,"PingFang SC",sans-serif;color:#2b2e35;pointer-events:none}
 @keyframes u7no{0%,100%{transform:none}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
-.u7ex .ex-tfs{display:grid;gap:8px}
-.u7ex .ex-tf{position:relative;display:grid;grid-template-columns:22px 1fr auto;align-items:center;gap:8px;padding:8px 10px 8px 6px;border-radius:12px;background:rgba(255,255,255,.55);box-shadow:inset 0 0 0 1px rgba(120,100,60,.1)}
-.u7ex .ex-num{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:600 12px/1 Georgia,serif;font-style:normal;color:#8f846f;box-shadow:inset 0 0 0 1.5px rgba(120,100,60,.25)}
-.u7ex .ex-tf.ok .ex-num{background:#c8962e;color:#fff;box-shadow:none}
-.u7ex .ex-s{margin:0;font:12.8px/1.4 Georgia,serif;color:#2c2a26}
-.u7ex .ex-tf.ok .ex-s{color:#8f846f}
-.u7ex .ex-keys{display:flex;align-items:flex-start;gap:2px;height:46px}
-.u7ex .ex-key{position:relative;border:0;cursor:pointer;display:flex;align-items:flex-end;justify-content:center;padding-bottom:5px;transition:transform .08s,box-shadow .08s,background .2s}
-.u7ex .ex-key span{font:700 8.5px/1 system-ui;letter-spacing:.06em}
-.u7ex .ex-key.w{width:34px;height:46px;border-radius:0 0 6px 6px;background:linear-gradient(180deg,#fff,#f1ece2);box-shadow:0 0 0 1px rgba(60,50,30,.25),0 3px 0 rgba(60,50,30,.18);color:#6b6252}
-.u7ex .ex-key.b{width:28px;height:32px;border-radius:0 0 5px 5px;background:linear-gradient(180deg,#3a3630,#1a1815);box-shadow:0 3px 0 #000;color:#e8e0cf}
-.u7ex .ex-key.down{transform:translateY(2px);box-shadow:0 0 0 1px rgba(60,50,30,.25),0 1px 0 rgba(60,50,30,.18)}
-.u7ex .ex-key.ok.w{background:linear-gradient(180deg,#fff7df,#f0dca4);color:#6b4f17}
-.u7ex .ex-key.ok.b{background:linear-gradient(180deg,#5a4520,#2f2410);color:#f0d48a}
-.u7ex .ex-key.no{animation:u7no .45s}
-.u7ex .ex-tip{grid-column:2/4;font-size:11.5px;color:#b0701c;cursor:pointer}.u7ex .ex-tip:empty{display:none}
-.u7ex .ex-seal{margin:16px auto 0;width:92px;height:92px;border-radius:50%;border:3px solid #c0392b;color:#c0392b;display:grid;place-items:center;font:700 22px/1 "Songti SC",serif;transform:rotate(-12deg) scale(1.6);opacity:0;transition:opacity .3s,transform .35s cubic-bezier(.2,1.6,.4,1)}
+.u7ex .ex-tfs{display:grid;gap:7px}
+.u7ex .ex-tf{display:grid;grid-template-columns:24px 1fr auto;align-items:center;gap:9px;padding:9px 10px 9px 7px;border-radius:12px;background:#f6f7f9}
+.u7ex .ex-num{width:24px;height:24px;border-radius:7px;display:grid;place-items:center;font:700 12px/1 system-ui;font-style:normal;color:#8a909a;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.u7ex .ex-tf.ok{background:#fff;box-shadow:inset 0 0 0 1.5px #f3c98b}.u7ex .ex-tf.ok .ex-num{background:#f0a63a;color:#fff}
+.u7ex .ex-s{margin:0;font-size:12.8px;line-height:1.4;color:#2b2e35}.u7ex .ex-tf.ok .ex-s{color:#7b818b}
+.u7ex .ex-tog{position:relative;display:flex;padding:3px;border-radius:9px;background:#e9ebef}
+.u7ex .ex-tog button{position:relative;z-index:1;border:0;background:none;padding:6px 9px;border-radius:7px;font:600 11.5px/1 system-ui;color:#6b717c;cursor:pointer;transition:color .2s,background .2s,transform .1s}
+.u7ex .ex-tog button:hover{color:#23262d}.u7ex .ex-tog button:active{transform:scale(.94)}
+.u7ex .ex-tog button.ok{background:#fff;color:#c4561f;box-shadow:0 1px 3px rgba(0,0,0,.14)}
+.u7ex .ex-tog button.no{background:#fde8e5;color:#c0392b;animation:u7no .45s}
+.u7ex .ex-tf.ok .ex-tog button:not(.ok){opacity:.35;pointer-events:none}
+.u7ex .ex-tip{grid-column:2/4;justify-self:start;border:0;background:none;padding:0;font-size:11.5px;color:#d26a1e;cursor:pointer;text-decoration:underline;text-underline-offset:2px}.u7ex .ex-tip:empty{display:none}
+.u7ex .ex-seal{margin:18px auto 2px;width:88px;height:88px;border-radius:50%;border:3px solid #c0392b;color:#c0392b;display:grid;place-items:center;font:700 22px/1 "Songti SC",serif;transform:rotate(-12deg) scale(1.6);opacity:0;transition:opacity .3s,transform .35s cubic-bezier(.2,1.6,.4,1)}
 .u7ex .ex-seal.on{opacity:.9;transform:rotate(-12deg) scale(1)}
 .u7wcs{position:fixed;right:20px;top:72px;z-index:45;display:flex;flex-direction:column;gap:10px;width:272px;pointer-events:none}
 .u7wc{pointer-events:auto;padding:12px 14px 10px;border-radius:12px;background:rgba(255,255,255,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 6px 22px rgba(20,24,32,.12);color:#2a2d34;font:13.5px/1.5 system-ui,-apple-system,"PingFang SC",sans-serif;animation:u7wcIn .16s ease-out}
@@ -2297,39 +2294,38 @@ function rain(ctx, dest, { level = 0.4 } = {}) {
       const top = mk('div', 'tb-top'); top.append(ttl, ps, TB.pnote);
       el.append(thd, top, body);
       TB.pop = mk('div');
-      // ── 练习：每答对一题，五线谱上多一个音、弹出来；全对就是肖邦夜曲（Op. 9 No. 2）开头那一句
-      const NOC = [70, 79, 77, 79, 77, 75, 70, 79, 72, 84, 79, 82], got = [];          // 降 B、G、F、G、F、降 E……（MIDI 音高）
-      const tone = (m, at = 0, len = 1.6, vol = 0.32) => { const c = sndCtx(); if (!c) return; const t0 = c.currentTime + 0.02 + at, f = 440 * 2 ** ((m - 69) / 12), g = c.createGain(); g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(vol, t0 + 0.008); g.gain.exponentialRampToValueAtTime(vol * 0.35, t0 + 0.25); g.gain.exponentialRampToValueAtTime(0.0001, t0 + len); g.connect(SND.out); for (const [h, a2] of [[1, 1], [2, 0.35], [3, 0.12], [4, 0.06]]) { const o = c.createOscillator(), og = c.createGain(); o.frequency.value = f * h * (1 + (h - 1) * 0.0015); og.gain.value = a2; o.connect(og).connect(g); o.start(t0); o.stop(t0 + len + 0.05); } };          // 一个像钢琴的音
-      const thud = () => { const c = sndCtx(); if (!c) return; tone(46, 0, 0.5, 0.18); tone(47, 0, 0.5, 0.14); };          // 答错：低低的两个音挤在一起，不刺耳
+      // ── 练习抽屉（通用：别的课换成自己的题目数据）：标题、进度条、一种题型一种控件；答错可以回原文，回去时抽屉收起
+      const TOT = IDEAS.length + TF.length; let done = 0;
+      const blip = (ok) => { const c = sndCtx(); if (!c || !S.L.snd) return; const t0 = c.currentTime + 0.01, o = c.createOscillator(), g = c.createGain(); o.type = 'sine'; o.frequency.setValueAtTime(ok ? 880 : 220, t0); if (ok) o.frequency.exponentialRampToValueAtTime(1320, t0 + 0.08); g.gain.setValueAtTime(0, t0); g.gain.linearRampToValueAtTime(ok ? 0.08 : 0.06, t0 + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t0 + (ok ? 0.25 : 0.18)); o.connect(g).connect(SND.out); o.start(t0); o.stop(t0 + 0.3); };
       const ex = (TB.ex = mk('div', 'u7ex')); ex.addEventListener('pointerdown', (e) => e.stopPropagation()); ex.addEventListener('wheel', (e) => e.stopPropagation(), { passive: true });
-      const hd = mk('div', 'ex-hd'); hd.append(mk('b', '', 'Chopin’s melody')); const x = mk('button', 'ex-x', '×'); x.onclick = () => ex.classList.remove('on'); hd.append(x);
-      const staff = mk('div', 'ex-staff'); staff.innerHTML = '<svg viewBox="0 0 300 64"><g class="ln"><path d="M8 14h284M8 23h284M8 32h284M8 41h284M8 50h284"/></g><text x="10" y="50" class="clef">𝄞</text><g class="nt"></g></svg>';
-      const lead = mk('p', 'ex-lead', '每答对一题，乐谱上就多一个音。全部答对，听听是哪首曲子。');
-      ex.append(hd, staff, lead);
-      const nG = staff.querySelector('.nt');
-      const addNote = () => { const i = got.length; if (i >= NOC.length) return; got.push(NOC[i]); const m = NOC[i], step = { 70: 1, 72: 2, 75: 4, 77: 5, 79: 6, 82: 8, 84: 9 }[m] ?? 4, y = 50 - step * 4.5 + 9, xx = 48 + i * 20; nG.insertAdjacentHTML('beforeend', `<g class="n" style="--d:${0}ms"><ellipse cx="${xx}" cy="${y}" rx="5.2" ry="3.8" transform="rotate(-20 ${xx} ${y})"/><path d="M${xx + 4.6} ${y - 1}v-20"/></g>`); tone(m); if (got.length === NOC.length) setTimeout(() => { NOC.forEach((mm, k) => tone(mm, k * 0.38, 1.4, 0.26)); }, 900); };
-      // 1c：把段意贴到对应的段落上
-      const c = mk('div', 'ex-sec'); c.append(mk('p', 'ex-q', '<b>1c</b> 把每张纸条贴到它说的那一段')); c.firstChild.innerHTML = '<b>1c</b>Match each paragraph with its main idea.';
+      const hd = mk('div', 'ex-hd'), ht = mk('div', 'ex-ht'); ht.append(mk('b', '', '课后练习'), mk('span', '', '课本 1c · 1d')); const x = mk('button', 'ex-x'); x.innerHTML = '<svg viewBox="0 0 16 16"><path d="M4 4l8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>'; x.onclick = () => ex.classList.remove('on'); hd.append(ht, x);
+      const bar = mk('div', 'ex-bar'), barF = mk('i'), barN = mk('span', '', `0 / ${TOT}`); bar.append(mk('div', 'ex-track'), barN); bar.firstChild.append(barF);
+      ex.append(hd, bar);
+      const step = (ok) => { blip(ok); if (!ok) return; done++; barF.style.width = `${(done / TOT) * 100}%`; barN.textContent = `${done} / ${TOT}`; };
+      const backTo = (k) => { ex.classList.remove('on'); goPara(k); };
+      // 1c：把纸条拖进对应的格子
+      const c = mk('div', 'ex-sec'), q1 = mk('div', 'ex-q'); q1.innerHTML = '<i>1c</i><span>Match each paragraph with its main idea.<em>把纸条拖到对应的段落</em></span>'; c.append(q1);
       const slotsEl = mk('div', 'ex-slots'), tagsEl = mk('div', 'ex-tags'), slots = [];
-      IDEAS.forEach(([k], i) => { const sl = mk('div', 'ex-slot'), ws = (k === 'p5' ? P5.W.words : PARA_DATA[k].words).slice(0, 4).map((w) => w.w).join(' ') + '…'; sl.append(mk('i', '', String(i + 1)), mk('span', 'ex-first', ws)); sl.dataset.i = i; sl.title = '点一下听这一段开头 / 跳到这一段'; sl.onclick = () => { if (TB.pick != null) tryPut(TB.pick, i); else goPara(k); }; slotsEl.append(sl); slots.push({ el: sl, ok: false }); });
+      IDEAS.forEach(([k], i) => { const sl = mk('div', 'ex-slot'), ws = (k === 'p5' ? P5.W.words : PARA_DATA[k].words).slice(0, 4).map((w) => w.w).join(' ') + '…'; sl.append(mk('i', '', String(i + 1)), mk('span', 'ex-first', ws)); sl.title = '空着时点一下：回到这一段'; sl.onclick = () => { if (TB.pick != null) tryPut(TB.pick, i); else if (!slots[i].ok) backTo(k); }; slotsEl.append(sl); slots.push({ el: sl, ok: false }); });
       const order = [...IDEAS.keys()].sort((p1, p2) => ((p1 * 5 + 3) % 7) - ((p2 * 5 + 3) % 7));
-      const tags = order.map((j, n) => { const t = mk('div', 'ex-tag', IDEAS[j][1]); t.style.setProperty('--r', `${((n * 37) % 7) - 3}deg`); t.dataset.j = j; tagsEl.append(t); return t; });
-      const tryPut = (j, i) => { const t = tags.find((q) => +q.dataset.j === j), sl = slots[i]; TB.pick = null; tags.forEach((q) => q.classList.remove('pick')); if (!t || sl.ok) return; if (j === i) { sl.ok = true; sl.el.classList.add('ok'); sl.el.append(mk('span', 'ex-idea', IDEAS[j][1])); t.classList.add('gone'); addNote(); if (slots.every((q) => q.ok)) { TB.done.c = true; check(); } } else { t.classList.add('no'); sl.el.classList.add('no'); thud(); setTimeout(() => { t.classList.remove('no'); sl.el.classList.remove('no'); }, 550); } tbSync(); };
-      for (const t of tags) {          // 拖到格子上；也可以先点纸条、再点格子
+      const tags = order.map((j, n) => { const t = mk('div', 'ex-tag', IDEAS[j][1]); t.style.setProperty('--r', `${((n * 37) % 5) - 2}deg`); t.dataset.j = j; tagsEl.append(t); return t; });
+      const tryPut = (j, i) => { const t = tags.find((q) => +q.dataset.j === j), sl = slots[i]; TB.pick = null; tags.forEach((q) => q.classList.remove('pick')); if (!t || sl.ok) return; if (j === i) { sl.ok = true; sl.el.classList.add('ok'); sl.el.append(mk('span', 'ex-idea', IDEAS[j][1])); t.classList.add('gone'); step(true); if (slots.every((q) => q.ok)) { TB.done.c = true; check(); } } else { t.classList.add('no'); sl.el.classList.add('no'); step(false); setTimeout(() => { t.classList.remove('no'); sl.el.classList.remove('no'); }, 550); } tbSync(); };
+      for (const t of tags) {
         t.addEventListener('pointerdown', (e) => {
           e.preventDefault(); const j = +t.dataset.j, r0 = t.getBoundingClientRect(), dx = e.clientX - r0.left, dy = e.clientY - r0.top; let moved = false;
-          const ghost = t.cloneNode(true); ghost.classList.add('drag'); ghost.style.width = `${r0.width}px`; const mv = (ev) => { if (!moved && Math.hypot(ev.clientX - e.clientX, ev.clientY - e.clientY) < 5) return; if (!moved) { moved = true; document.body.append(ghost); t.classList.add('lift'); } ghost.style.left = `${ev.clientX - dx}px`; ghost.style.top = `${ev.clientY - dy}px`; slots.forEach((q) => { const rr = q.el.getBoundingClientRect(); q.el.classList.toggle('over', !q.ok && ev.clientX > rr.left && ev.clientX < rr.right && ev.clientY > rr.top && ev.clientY < rr.bottom); }); };
-          const up = (ev) => { removeEventListener('pointermove', mv); removeEventListener('pointerup', up); t.classList.remove('lift'); ghost.remove(); const tgt = slots.findIndex((q) => q.el.classList.contains('over')); slots.forEach((q) => q.el.classList.remove('over')); if (moved) { if (tgt >= 0) tryPut(j, tgt); } else { const was = TB.pick === j; tags.forEach((q) => q.classList.remove('pick')); TB.pick = was ? null : j; if (!was) t.classList.add('pick'); } };
+          const ghost = t.cloneNode(true); ghost.classList.add('drag'); ghost.style.width = `${r0.width}px`;
+          const mv = (ev) => { if (!moved && Math.hypot(ev.clientX - e.clientX, ev.clientY - e.clientY) < 5) return; if (!moved) { moved = true; document.body.append(ghost); t.classList.add('lift'); } ghost.style.left = `${ev.clientX - dx}px`; ghost.style.top = `${ev.clientY - dy}px`; slots.forEach((q) => { const rr = q.el.getBoundingClientRect(); q.el.classList.toggle('over', !q.ok && ev.clientX > rr.left && ev.clientX < rr.right && ev.clientY > rr.top && ev.clientY < rr.bottom); }); };
+          const up = () => { removeEventListener('pointermove', mv); removeEventListener('pointerup', up); t.classList.remove('lift'); ghost.remove(); const tgt = slots.findIndex((q) => q.el.classList.contains('over')); slots.forEach((q) => q.el.classList.remove('over')); if (moved) { if (tgt >= 0) tryPut(j, tgt); } else { const was = TB.pick === j; tags.forEach((q) => q.classList.remove('pick')); TB.pick = was ? null : j; if (!was) t.classList.add('pick'); } };
           addEventListener('pointermove', mv); addEventListener('pointerup', up);
         });
       }
       c.append(slotsEl, tagsEl); ex.append(c);
-      // 1d：每句话下面两个琴键——白键 TRUE、黑键 FALSE
-      const d = mk('div', 'ex-sec'); d.append(mk('p', 'ex-q', '')); d.firstChild.innerHTML = '<b>1d</b>True or false? Press a key.'; const okD = new Set();
+      // 1d：每句一张卡，右边 TRUE / FALSE 拨动开关
+      const d = mk('div', 'ex-sec'), q2 = mk('div', 'ex-q'); q2.innerHTML = '<i>1d</i><span>True or false?<em>判断对错</em></span>'; d.append(q2); const okD = new Set();
       const tfs = mk('div', 'ex-tfs');
-      TF.forEach(([q, ans, k], i) => { const r = mk('div', 'ex-tf'), t = mk('p', 'ex-s', q), keys = mk('div', 'ex-keys'), bt = mk('button', 'ex-key w'), bf = mk('button', 'ex-key b'), tip = mk('span', 'ex-tip', ''); bt.innerHTML = '<span>TRUE</span>'; bf.innerHTML = '<span>FALSE</span>';
-        for (const [btn, v] of [[bt, true], [bf, false]]) btn.onclick = () => { if (okD.has(i)) return; btn.classList.add('down'); setTimeout(() => btn.classList.remove('down'), 160); if (v === ans) { okD.add(i); btn.classList.add('ok'); r.classList.add('ok'); tip.textContent = ''; addNote(); if (okD.size === TF.length) { TB.done.d = true; check(); } } else { btn.classList.add('no'); thud(); setTimeout(() => btn.classList.remove('no'), 550); tip.textContent = `回到第 ${k.slice(1)} 段再读一下 →`; tip.onclick = () => goPara(k); } tbSync(); };
-        keys.append(bt, bf); r.append(mk('i', 'ex-num', String(i + 1)), t, keys, tip); tfs.append(r); });
+      TF.forEach(([q, ans, k], i) => { const r = mk('div', 'ex-tf'), t = mk('p', 'ex-s', q), sw = mk('div', 'ex-tog'), bt = mk('button', '', 'True'), bf = mk('button', '', 'False'), tip = mk('button', 'ex-tip', '');
+        for (const [btn, v] of [[bt, true], [bf, false]]) btn.onclick = () => { if (okD.has(i)) return; if (v === ans) { okD.add(i); btn.classList.add('ok'); sw.classList.add(v ? 'l' : 'r'); r.classList.add('ok'); tip.textContent = ''; step(true); if (okD.size === TF.length) { TB.done.d = true; check(); } } else { btn.classList.add('no'); step(false); setTimeout(() => btn.classList.remove('no'), 550); tip.textContent = `回到第 ${k.slice(1)} 段找一找`; tip.onclick = () => backTo(k); } tbSync(); };
+        sw.append(bt, bf); r.append(mk('i', 'ex-num', String(i + 1)), t, sw, tip); tfs.append(r); });
       d.append(tfs); ex.append(d);
       const seal = (TB.seal = mk('div', 'ex-seal', '读完')); ex.append(seal);
       const check = () => { if (TB.done.c && TB.done.d) { seal.classList.add('on'); stamps.give('u7stage'); } };
