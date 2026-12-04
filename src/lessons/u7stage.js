@@ -15,6 +15,7 @@
 // 书和戏之间不拉线：书上荧光笔扫过正在读的词，说到谁就留下他的颜色（民间音乐红、那些人蓝、肖邦金）。每句读完停下来，书上画铅笔记号。
 import * as THREE from 'three';
 import { createWorldStyle } from './kit/worldStyle.js';
+import { stamps } from '../ui/Panel.js';
 
 const AUD = '/audio/yingyu-9s/u7a/local/holo/';
 let WORDS = {"page": 74, "words": [{"w": "Polish", "b": [188, 1402, 276, 1448], "s": 0.0, "e": 0.96}, {"w": "folk", "b": [288, 1402, 345, 1448], "s": 0.96, "e": 1.24}, {"w": "music", "b": [357, 1402, 441, 1448], "s": 1.24, "e": 1.64}, {"w": "was", "b": [453, 1402, 508, 1448], "s": 1.64, "e": 2.02}, {"w": "a", "b": [520, 1402, 536, 1448], "s": 2.02, "e": 2.12}, {"w": "kind", "b": [548, 1402, 610, 1448], "s": 2.12, "e": 2.32}, {"w": "of", "b": [622, 1402, 652, 1448], "s": 2.32, "e": 2.46}, {"w": "music", "b": [664, 1402, 748, 1448], "s": 2.46, "e": 2.74}, {"w": "that", "b": [760, 1402, 813, 1448], "s": 2.74, "e": 3.06}, {"w": "some", "b": [825, 1402, 899, 1448], "s": 3.06, "e": 3.38}, {"w": "people", "b": [911, 1402, 1005, 1448], "s": 3.38, "e": 3.72}, {"w": "looked", "b": [1017, 1402, 1113, 1448], "s": 3.72, "e": 4.0}, {"w": "down", "b": [1125, 1402, 1203, 1448], "s": 4.0, "e": 4.22}, {"w": "on", "b": [1215, 1402, 1250, 1448], "s": 4.22, "e": 4.46}, {"w": "at", "b": [188, 1446, 214, 1492], "s": 4.46, "e": 4.58}, {"w": "the", "b": [227, 1446, 272, 1492], "s": 4.58, "e": 4.66}, {"w": "time—it", "b": [285, 1446, 406, 1492], "s": 4.66, "e": 5.82}, {"w": "was", "b": [419, 1446, 475, 1492], "s": 5.82, "e": 5.96}, {"w": "seen", "b": [489, 1446, 553, 1492], "s": 5.96, "e": 6.26}, {"w": "as", "b": [566, 1446, 596, 1492], "s": 6.26, "e": 6.52}, {"w": "too", "b": [610, 1446, 656, 1492], "s": 6.52, "e": 6.8}, {"w": "simple", "b": [669, 1446, 766, 1492], "s": 6.8, "e": 7.36}, {"w": "and", "b": [780, 1446, 831, 1492], "s": 7.36, "e": 7.68}, {"w": "common.", "b": [845, 1446, 980, 1492], "s": 7.68, "e": 8.04}, {"w": "But", "b": [994, 1446, 1046, 1492], "s": 8.3, "e": 8.86}, {"w": "it", "b": [1059, 1446, 1079, 1492], "s": 8.86, "e": 8.96}, {"w": "became", "b": [1093, 1446, 1203, 1492], "s": 8.96, "e": 9.26}, {"w": "an", "b": [1216, 1446, 1250, 1492], "s": 9.26, "e": 9.48}, {"w": "important", "b": [188, 1491, 327, 1537], "s": 9.48, "e": 9.94}, {"w": "characteristic", "b": [339, 1491, 530, 1537], "s": 9.94, "e": 10.84}, {"w": "of", "b": [542, 1491, 571, 1537], "s": 10.84, "e": 11.42}, {"w": "Chopin’s", "b": [584, 1491, 712, 1537], "s": 11.42, "e": 11.98}, {"w": "music.", "b": [725, 1491, 819, 1537], "s": 11.98, "e": 12.42}, {"w": "His", "b": [831, 1491, 880, 1537], "s": 12.78, "e": 13.3}, {"w": "use", "b": [892, 1491, 940, 1537], "s": 13.3, "e": 13.54}, {"w": "of", "b": [952, 1491, 981, 1537], "s": 13.54, "e": 13.72}, {"w": "Polish", "b": [994, 1491, 1083, 1537], "s": 13.72, "e": 14.1}, {"w": "folk", "b": [1095, 1491, 1152, 1537], "s": 14.1, "e": 14.44}, {"w": "music", "b": [1165, 1491, 1249, 1537], "s": 14.44, "e": 14.86}, {"w": "caused", "b": [188, 1535, 283, 1581], "s": 14.86, "e": 15.4}, {"w": "people", "b": [291, 1535, 384, 1581], "s": 15.4, "e": 15.76}, {"w": "to", "b": [393, 1535, 420, 1581], "s": 15.76, "e": 15.94}, {"w": "see", "b": [428, 1535, 473, 1581], "s": 15.94, "e": 16.16}, {"w": "it", "b": [481, 1535, 501, 1581], "s": 16.16, "e": 16.34}, {"w": "as", "b": [509, 1535, 538, 1581], "s": 16.34, "e": 16.64}, {"w": "a", "b": [547, 1535, 563, 1581], "s": 16.64, "e": 16.74}, {"w": "valuable", "b": [571, 1535, 689, 1581], "s": 16.74, "e": 17.2}, {"w": "art", "b": [698, 1535, 734, 1581], "s": 17.2, "e": 17.52}, {"w": "form.", "b": [743, 1535, 819, 1581], "s": 17.52, "e": 17.82}]};          // 第 5 段：每个词在书页图上的框（1450×2048 像素）和朗读里的起止时间
@@ -1660,6 +1661,52 @@ export default {
 .u7pc .pc-fold{flex:0 0 auto;width:26px;height:26px;border:0;background:transparent;color:rgba(243,239,230,.6);cursor:pointer;padding:3px}
 .u7pc.min .pc-fold{transform:rotate(180deg)}
 .u7pc .pc-fold svg{width:100%;height:100%}
+.u7tb{position:fixed;left:20px;top:70px;z-index:44;display:flex;align-items:center;gap:6px;padding:6px 8px;border-radius:12px;background:rgba(255,255,255,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 4px 16px rgba(20,24,32,.1);font:13px/1 system-ui,-apple-system,"PingFang SC",sans-serif;color:#30343d}
+.u7tb button{border:0;background:none;cursor:pointer;color:#4a4f59;border-radius:7px;padding:5px 7px;font:inherit}
+.u7tb button:hover{background:rgba(30,34,44,.06)}
+.u7tb .tb-title{font:600 14px/1 "Iowan Old Style",Georgia,serif;color:#1e2128;padding:0 4px 0 2px}
+.u7tb .tb-paras{display:flex;gap:2px;padding:0 4px;border-left:1px solid rgba(30,34,44,.08);border-right:1px solid rgba(30,34,44,.08)}
+.u7tb .tb-paras button{width:24px;padding:5px 0;position:relative;color:#8a8f99}
+.u7tb .tb-paras button.read{color:#4a4f59}
+.u7tb .tb-paras button.read::after{content:"";position:absolute;left:50%;bottom:1px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:#c9a24a}
+.u7tb .tb-paras button.on{background:#2a2c33;color:#fff}
+.u7tb .tb-gear{width:28px;height:26px;padding:5px}
+.u7tb .tb-gear svg{width:100%;height:100%;display:block}
+.u7tb .tb-ex{display:none;color:#b0701c;font-weight:600}
+.u7tb .tb-ex.show{display:inline-block}
+.u7pop{position:fixed;left:20px;top:112px;z-index:46;display:none;flex-direction:column;gap:8px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 8px 24px rgba(20,24,32,.14);font:12.5px/1.3 system-ui,-apple-system,"PingFang SC",sans-serif;color:#30343d}
+.u7pop.on{display:flex}
+.u7pop .pp-row{display:flex;align-items:center;gap:10px}
+.u7pop .pp-l{width:30px;color:#8a8f99}
+.u7pop .pp-g{display:flex;gap:4px;flex-wrap:wrap}
+.u7pop button{border:0;background:rgba(30,34,44,.05);border-radius:7px;padding:4px 9px;cursor:pointer;font:inherit;color:#4a4f59}
+.u7pop button.on{background:#2a2c33;color:#fff}
+.u7ex{position:fixed;left:20px;top:112px;z-index:45;width:340px;max-height:calc(100vh - 140px);overflow:auto;display:none;padding:12px 14px 14px;border-radius:14px;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 8px 26px rgba(20,24,32,.14);font:13px/1.45 system-ui,-apple-system,"PingFang SC",sans-serif;color:#2a2d34}
+.u7ex.on{display:block}
+.u7ex .ex-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.u7ex .ex-hd b{font-weight:600;color:#1e2128}
+.u7ex .ex-x{border:0;background:none;font-size:18px;color:#a3a8b1;cursor:pointer}
+.u7ex .ex-sec{margin-top:8px}
+.u7ex .ex-q{margin:0 0 6px;font:600 13.5px/1.35 "Iowan Old Style",Georgia,serif;color:#1e2128}
+.u7ex .ex-row{display:flex;gap:8px;padding:3px 6px;border-radius:7px;cursor:pointer}
+.u7ex .ex-row.cur{background:rgba(201,162,74,.16)}
+.u7ex .ex-n{flex:0 0 82px;color:#7d838d}
+.u7ex .ex-v{color:#b4b8bf}
+.u7ex .ex-row.ok .ex-v{color:#2a2d34}
+.u7ex .ex-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.u7ex .ex-chip{border:1px solid rgba(30,34,44,.12);background:#fff;border-radius:8px;padding:3px 8px;cursor:pointer;font:12px/1.35 Georgia,serif;color:#30343d;text-align:left}
+.u7ex .ex-chip.used{display:none}
+.u7ex .no{animation:u7no .5s;border-color:#d6463e!important}
+@keyframes u7no{0%,100%{transform:none}25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.u7ex .ex-tf{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;padding:3px 0}
+.u7ex .ex-s{flex:1 1 220px;font:12.5px/1.4 Georgia,serif}
+.u7ex .ex-tf button{border:1px solid rgba(30,34,44,.14);background:#fff;border-radius:6px;width:26px;padding:2px 0;cursor:pointer;font:600 12px/1.2 system-ui}
+.u7ex .ex-tf button.ok{background:#2c9a74;border-color:#2c9a74;color:#fff}
+.u7ex .ex-tf.ok .ex-s{color:#7d838d}
+.u7ex .ex-tip{flex:0 0 100%;font-size:11.5px;color:#b0701c;cursor:pointer}
+.u7ex .ex-tip:empty{display:none}
+.u7ex .ex-seal{margin:12px auto 0;width:84px;height:84px;border-radius:50%;border:3px solid #c0392b;color:#c0392b;display:grid;place-items:center;font:700 20px/1 "Songti SC",serif;transform:rotate(-12deg) scale(1.6);opacity:0;transition:opacity .3s,transform .35s cubic-bezier(.2,1.6,.4,1)}
+.u7ex .ex-seal.on{opacity:.9;transform:rotate(-12deg) scale(1)}
 .u7wcs{position:fixed;right:20px;top:72px;z-index:45;display:flex;flex-direction:column;gap:10px;width:272px;pointer-events:none}
 .u7wc{pointer-events:auto;padding:12px 14px 10px;border-radius:12px;background:rgba(255,255,255,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 6px 22px rgba(20,24,32,.12);color:#2a2d34;font:13.5px/1.5 system-ui,-apple-system,"PingFang SC",sans-serif;animation:u7wcIn .16s ease-out}
 .u7wc.pinned{background:rgba(255,255,255,.78)}
@@ -1813,6 +1860,55 @@ export default {
       wcBox().append(el); WC.live = card;          // 词卡固定在右上角，不挡句子；钉住的那张排在上面
       relShow(pos, links, refOf(p));
     };
+    // ── 左上角的工具条（代替左侧面板）+ 读完以后才出现的练习（1c、1d），做完盖章
+    const TB = { el: null, paras: [], ex: null, pop: null, exBtn: null, read: new Set(JSON.parse(localStorage.getItem('livebook.u7stage.read') || '[]')), done: { c: false, d: false } };
+    const IDEAS = [['p1', 'A comment from Schumann'], ['p2', 'Chopin as one of the greatest musicians'], ['p3', 'Chopin’s life experiences across countries'], ['p4', 'Chopin as a piano teacher'], ['p5', 'Chopin’s contribution to Polish folk music'], ['p6', 'Chopin’s music to help build a nation'], ['p7', 'Chopin’s death and influence']];
+    const TF = [['Robert Schumann really liked Chopin’s work.', true, 'p1'], ['Chopin gave many concerts in his lifetime.', false, 'p2'], ['Chopin was sent to Vienna when he was a child.', false, 'p3'], ['Chopin’s use of Polish folk music made people value it more.', true, 'p5'], ['Only a few close friends attended Chopin’s funeral.', false, 'p7']];
+    const markRead = (k) => { if (TB.read.has(k)) return; TB.read.add(k); localStorage.setItem('livebook.u7stage.read', JSON.stringify([...TB.read])); tbSync(); };
+    const goPara = (k) => { if (!ready) return; const was = S.mode === 'play'; setPara(k); if (was) play(); };
+    const buildBar = (u) => {
+      try { u.fold?.(true); if (u.el) u.el.style.display = 'none'; } catch {}          // 英语这页不要左侧面板
+      const el = (TB.el = mk('div', 'u7tb'));
+      const back = mk('button', 'tb-back', '‹ 书'); back.title = '放回书里'; back.onclick = () => globalThis.__lb?.live?.close?.();
+      const title = mk('span', 'tb-title', 'Chopin');
+      const ps = mk('div', 'tb-paras'); for (let i = 1; i <= 7; i++) { const b = mk('button', '', String(i)); b.title = `第 ${i} 段`; b.onclick = () => goPara('p' + i); ps.append(b); TB.paras.push(b); }
+      const gear = mk('button', 'tb-gear'); gear.innerHTML = '<svg viewBox="0 0 20 20"><path d="M10 6.6a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8zm7 4.4v-2l-2-.4-.6-1.4 1.1-1.7-1.4-1.4-1.7 1.1-1.4-.6L11 2.6H9l-.4 2-1.4.6-1.7-1.1-1.4 1.4 1.1 1.7-.6 1.4-2 .4v2l2 .4.6 1.4-1.1 1.7 1.4 1.4 1.7-1.1 1.4.6.4 2h2l.4-2 1.4-.6 1.7 1.1 1.4-1.4-1.1-1.7.6-1.4z" fill="currentColor"/></svg>'; gear.title = '设置';
+      gear.onclick = (e) => { e.stopPropagation(); TB.pop.classList.toggle('on'); };
+      const exb = (TB.exBtn = mk('button', 'tb-ex', '练习')); exb.title = '读完七段后：两道课本上的小练习，做完盖章'; exb.onclick = () => { TB.ex.classList.toggle('on'); };
+      el.append(back, title, ps, exb, gear); el.addEventListener('pointerdown', (e) => e.stopPropagation());
+      // 设置：读法、开关、画风
+      const pop = (TB.pop = mk('div', 'u7pop')); pop.addEventListener('pointerdown', (e) => e.stopPropagation());
+      const row = (label, items) => { const r = mk('div', 'pp-row'); r.append(mk('span', 'pp-l', label)); const g = mk('div', 'pp-g'); for (const it of items) g.append(it); r.append(g); pop.append(r); };
+      TB.flowB = [['cont', '连续'], ['para', '逐段'], ['sent', '逐句']].map(([v, n]) => { const b = mk('button', '', n); b.onclick = () => { S.flow = v; panelSync(); }; b.dataset.v = v; return b; }); row('读法', TB.flowB);
+      TB.togB = [['pcard', '段落卡'], ['wcard', '词卡'], ['light', '画面高亮'], ['words', '飘出的英文'], ['snd', '声音']].map(([k, n]) => { const b = mk('button', '', n); b.onclick = () => { S.L[k] = !S.L[k]; layerSync(); panelSync(); if (k === 'pcard' && CAM.framed) camBack(); }; b.dataset.k = k; return b; }); row('显示', TB.togB);
+      TB.styB = [['nol', '非凡之爱'], ['ink', '手绘'], ['real', '写实']].map(([v, n]) => { const b = mk('button', '', n); b.onclick = () => { if (ready) setStyle(v); }; b.dataset.v = v; return b; }); row('画风', TB.styB);
+      addEventListener('pointerdown', TB.popClose = () => TB.pop.classList.remove('on'));
+      // 练习卡
+      const ex = (TB.ex = mk('div', 'u7ex')); ex.addEventListener('pointerdown', (e) => e.stopPropagation()); ex.addEventListener('wheel', (e) => e.stopPropagation(), { passive: true });
+      const hd = mk('div', 'ex-hd'); hd.append(mk('b', '', '读完以后')); const x = mk('button', 'ex-x', '×'); x.onclick = () => ex.classList.remove('on'); hd.append(x); ex.append(hd);
+      // 1c：每段的段意
+      const c = mk('div', 'ex-sec'); c.append(mk('p', 'ex-q', '1c  Match each paragraph with its main idea.'));
+      const cur = { i: 0 }, slots = [], chips = mk('div', 'ex-chips'), rows = mk('div', 'ex-rows');
+      IDEAS.forEach(([k], i) => { const r = mk('div', 'ex-row'), n = mk('span', 'ex-n', `Paragraph ${i + 1}`), v = mk('span', 'ex-v', '…'); r.append(n, v); r.onclick = () => { cur.i = i; paint(); goPara(k); }; rows.append(r); slots.push({ r, v, ok: false }); });
+      const order = [...IDEAS.keys()].sort((a, b) => ((a * 5 + 3) % 7) - ((b * 5 + 3) % 7));
+      const paint = () => { slots.forEach((sl, i) => sl.r.classList.toggle('cur', i === cur.i && !sl.ok)); };
+      for (const j of order) { const b = mk('button', 'ex-chip', IDEAS[j][1]); b.onclick = () => { const sl = slots[cur.i]; if (!sl || sl.ok) return; if (j === cur.i) { sl.ok = true; sl.v.textContent = IDEAS[j][1]; sl.r.classList.add('ok'); b.classList.add('used'); const nx = slots.findIndex((q) => !q.ok); if (nx < 0) { TB.done.c = true; check(); } else cur.i = nx; paint(); } else { b.classList.add('no'); setTimeout(() => b.classList.remove('no'), 600); } }; chips.append(b); }          // 选错了：这一项晃一下，可以再选
+      c.append(rows, chips); ex.append(c); paint();
+      // 1d：判断对错
+      const d = mk('div', 'ex-sec'); d.append(mk('p', 'ex-q', '1d  Circle T for true or F for false.')); const okD = new Set();
+      TF.forEach(([q, ans, k], i) => { const r = mk('div', 'ex-tf'), t = mk('span', 'ex-s', `${i + 1}. ${q}`), bt = mk('button', '', 'T'), bf = mk('button', '', 'F'), tip = mk('span', 'ex-tip', ''); for (const [b, v] of [[bt, true], [bf, false]]) b.onclick = () => { if (okD.has(i)) return; if (v === ans) { okD.add(i); b.classList.add('ok'); r.classList.add('ok'); tip.textContent = ''; if (okD.size === TF.length) { TB.done.d = true; check(); } } else { b.classList.add('no'); setTimeout(() => b.classList.remove('no'), 600); tip.textContent = `再读一下第 ${k.slice(1)} 段`; tip.onclick = () => goPara(k); } }; r.append(t, bt, bf, tip); d.append(r); });
+      ex.append(d);
+      const seal = (TB.seal = mk('div', 'ex-seal', '读完')); ex.append(seal);
+      const check = () => { if (TB.done.c && TB.done.d) { seal.classList.add('on'); stamps.give('u7stage'); } };
+      if (stamps.has?.('u7stage')) seal.classList.add('on');
+      document.body.append(el, pop, ex); tbSync();
+    };
+    const tbSync = () => {
+      if (!TB.el) return;
+      TB.paras.forEach((b, i) => { const k = 'p' + (i + 1); b.classList.toggle('on', CUR === k); b.classList.toggle('read', TB.read.has(k)); });
+      const all = TB.read.size >= 7 || stamps.has?.('u7stage'); TB.exBtn.classList.toggle('show', all); if (!all) TB.ex.classList.remove('on');
+      TB.flowB.forEach((b) => b.classList.toggle('on', S.flow === b.dataset.v)); TB.togB.forEach((b) => b.classList.toggle('on', !!S.L[b.dataset.k])); TB.styB.forEach((b) => b.classList.toggle('on', STY.mode === b.dataset.v));
+    };
     const buildPanel = (u) => {
       PNL.style = document.createElement('style'); PNL.style.textContent = PCSS; document.head.appendChild(PNL.style);
       const box = (PNL.el = mk('div', 'u7r')), ctl = mk('div', 'ctl');
@@ -1881,6 +1977,7 @@ export default {
         const read = startOf(p) <= OV.readT + 0.01, ref = refOf(p);
         sp.className = ['w', read ? '' : 'unread', read && ref ? cls[ref] : '', ref && OV.sel === ref ? 'sel' : '', chunk.includes(p) ? 'now' : '', OV.tap && OV.tap.includes(p) ? 'tap' : '', M && M.un.includes(p) ? 'un' : '', M && M.bx.includes(p) ? 'bx' : ''].filter(Boolean).join(' ');
       }
+      tbSync();
       if (PC.el) {          // 段落卡跟着走
         PC.el.classList.toggle('off', !S.L.pcard); PC.el.classList.toggle('min', PC.min); PNL.txt.style.display = S.L.pcard ? 'none' : '';
         PC.icon.innerHTML = playing ? ICON.pause : S.mode === 'freeze' && S.endFreeze && S.si >= SENT.length - 1 && !NEXTP[CUR] ? ICON.back : ICON.play;
@@ -1961,7 +2058,7 @@ export default {
       group: root, card: false, place: 'spread', scale: 1.15,
       size: { w: 0.5, d: 0.34, h: 0.1 },
       view: { elev: 48, azim: 0, lookY: 0.15, margin: 1.0, frameMargin: 1.0 },          // 取景留边小一点：整个画面大一点
-      mount(u) { buildPanel(u); },
+      mount(u) { buildPanel(u); buildBar(u); },
       pointer: {
         down(ray) { LASTCAM = ray.camera || LASTCAM; if (!ready || S.mode !== 'freeze') return false; const h = hitTest(ray); if (EXP.on) { if (h?.exp) { expTap(h.exp); return true; } if (EXP.sel) expTap(EXP.sel); return false; } if (!h) { if (OV.tap || OV.sel) clearTap(); return false; } if (h.star != null) expOpen(h.star); else if (h.info) say(INFO.span); else if (h.piece != null) tapPiece(h.piece); else tapActor(h.actor); return true; },
         move(ray) {
@@ -1971,7 +2068,7 @@ export default {
           return false;
         },
       },
-      dispose() { PNL.style?.remove(); PC.el?.remove(); WC.box?.remove(); wcClose(false); wcClose(true); removeEventListener('resize', pcPlace); dead = true; if (STY.ws) STY.ws.dispose(); removeEventListener('keydown', onKey); audio.pause(); audio.src = ''; spot.dispose?.(); candle.dispose?.(); const c = document.getElementById('c'); if (c && S.hover) c.style.cursor = ''; },
+      dispose() { if (TB.popClose) removeEventListener('pointerdown', TB.popClose); PNL.style?.remove(); TB.el?.remove(); TB.ex?.remove(); TB.pop?.remove(); PC.el?.remove(); WC.box?.remove(); wcClose(false); wcClose(true); removeEventListener('resize', pcPlace); dead = true; if (STY.ws) STY.ws.dispose(); removeEventListener('keydown', onKey); audio.pause(); audio.src = ''; spot.dispose?.(); candle.dispose?.(); const c = document.getElementById('c'); if (c && S.hover) c.style.cursor = ''; },
       update(dtReal) {
         if (dead) return; SELF = this;
         if (!ready) { const b = bk(), A = globalThis.__lb?.live?.active; if (!b || !A?.to || A.inst?.group !== root) return; S1 = A.s; ORIGIN.copy(A.to); Wd.scale.setScalar(1 / S1); build(); ready = true; setPara(START, false); setStyle('nol'); setFrame('all', DIR.open); prewarm?.(); }          // 按活页最后摆好的位置和缩放算（打开时它正从书上的那一处飞过来、放大，不能用当时的世界坐标）
@@ -1987,7 +2084,7 @@ export default {
           if (cur != null) { OV.upto = cur; OV.chunk = CHUNKS.findIndex((Cc) => Cc.includes(cur)); }
           for (const k in REFS) REFS[k].spans.forEach((sp, j) => { const id = k + j; if (!S.pulsed.has(id) && startOf(sp[0]) <= tt + 0.02) { S.pulsed.add(id); if (S.L.ring) pulseRing(k); if (S.L.light) rimOn(k, 0.9, true); } });          // 说到谁：他自己亮一下（结构光），脚下的光圈亮一下（光圈）
           while (S.bi < BEATS.length && wi >= BEATS[S.bi].at) { BEATS[S.bi].run(); S.bi++; }
-          const [, endW] = SENT[S.si]; if (wi >= endW && tt >= ws[endW].e + 0.15) { const last = S.si >= SENT.length - 1; if (FF) { if (!last) S.si++; } else if (S.stopSi === S.si) { S.stopSi = -1; freeze(); } else if (S.flow === 'sent' || (last && (S.flow === 'para' || !NEXTP[CUR]))) freeze(); else if (!last) S.si++; else if (!S.contT) S.contT = now() + 0.9; }          // 逐句 / 逐段 / 连续：连续时一段读完，停一口气接着读下一段
+          const [, endW] = SENT[S.si]; if (wi >= endW && tt >= ws[endW].e + 0.15) { const last = S.si >= SENT.length - 1; if (last && !FF) markRead(CUR); if (FF) { if (!last) S.si++; } else if (S.stopSi === S.si) { S.stopSi = -1; freeze(); } else if (S.flow === 'sent' || (last && (S.flow === 'para' || !NEXTP[CUR]))) freeze(); else if (!last) S.si++; else if (!S.contT) S.contT = now() + 0.9; }          // 逐句 / 逐段 / 连续：连续时一段读完，停一口气接着读下一段
           if (!FF && S.contT && now() >= S.contT) { S.contT = 0; const nx = NEXTP[CUR]; if (nx) { setPara(nx); play(); } }
         } else if (S.sayEnd && !fake && audio.currentTime >= S.sayEnd) { audio.pause(); S.sayEnd = 0; }
         if (!FF) syncOverlay();
@@ -2066,7 +2163,7 @@ export default {
         get S() { return S; },
         get at() { return { mode: S.mode, si: S.si, wi: S.wi }; },
         play, freeze, resume, pause, flow: (v) => { S.flow = v; panelSync(); },
-        tap: (p) => tapPiece(p), tapActor: (k) => tapActor(k), clearTap,
+        tap: (p) => tapPiece(p), tapActor: (k) => tapActor(k), clearTap, readAll: () => { for (let i = 1; i <= 7; i++) markRead('p' + i); },
         get MEL() { return MEL; },
         get G() { return { grow: G.grow, growTo: G.growTo, y: OBJ.ground.position.y, vis: OBJ.ground.visible, up: PIECES.filter((P) => P.to > 0).length, fl: PIECES.map((P, i) => P.fl ? i + ':' + P.area.toFixed(2) + ':' + P.to : '').filter(Boolean).join(' '), par: OBJ.ground.parent === TH, inTH: OBJ.ground.parent?.type, ru: GU.uGrow.value, fls: PIECES.filter((P) => P.fl).length, sc: OBJ.ground.scale.x, mat: OBJ.ground.material === groundMat }; },
         para: (k) => setPara(k),
