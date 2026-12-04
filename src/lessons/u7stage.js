@@ -15,7 +15,6 @@
 // 书和戏之间不拉线：书上荧光笔扫过正在读的词，说到谁就留下他的颜色（民间音乐红、那些人蓝、肖邦金）。每句读完停下来，书上画铅笔记号。
 import * as THREE from 'three';
 import { createWorldStyle } from './kit/worldStyle.js';
-import { village as ptVillage, school as ptSchool, vienna as ptVienna, parisRow as ptParis, madeleine as ptMadeleine, silhouette as ptSil, popup as ptPopup } from './kit/paperTown.js';
 
 const AUD = '/audio/yingyu-9s/u7a/local/holo/';
 let WORDS = {"page": 74, "words": [{"w": "Polish", "b": [188, 1402, 276, 1448], "s": 0.0, "e": 0.96}, {"w": "folk", "b": [288, 1402, 345, 1448], "s": 0.96, "e": 1.24}, {"w": "music", "b": [357, 1402, 441, 1448], "s": 1.24, "e": 1.64}, {"w": "was", "b": [453, 1402, 508, 1448], "s": 1.64, "e": 2.02}, {"w": "a", "b": [520, 1402, 536, 1448], "s": 2.02, "e": 2.12}, {"w": "kind", "b": [548, 1402, 610, 1448], "s": 2.12, "e": 2.32}, {"w": "of", "b": [622, 1402, 652, 1448], "s": 2.32, "e": 2.46}, {"w": "music", "b": [664, 1402, 748, 1448], "s": 2.46, "e": 2.74}, {"w": "that", "b": [760, 1402, 813, 1448], "s": 2.74, "e": 3.06}, {"w": "some", "b": [825, 1402, 899, 1448], "s": 3.06, "e": 3.38}, {"w": "people", "b": [911, 1402, 1005, 1448], "s": 3.38, "e": 3.72}, {"w": "looked", "b": [1017, 1402, 1113, 1448], "s": 3.72, "e": 4.0}, {"w": "down", "b": [1125, 1402, 1203, 1448], "s": 4.0, "e": 4.22}, {"w": "on", "b": [1215, 1402, 1250, 1448], "s": 4.22, "e": 4.46}, {"w": "at", "b": [188, 1446, 214, 1492], "s": 4.46, "e": 4.58}, {"w": "the", "b": [227, 1446, 272, 1492], "s": 4.58, "e": 4.66}, {"w": "time—it", "b": [285, 1446, 406, 1492], "s": 4.66, "e": 5.82}, {"w": "was", "b": [419, 1446, 475, 1492], "s": 5.82, "e": 5.96}, {"w": "seen", "b": [489, 1446, 553, 1492], "s": 5.96, "e": 6.26}, {"w": "as", "b": [566, 1446, 596, 1492], "s": 6.26, "e": 6.52}, {"w": "too", "b": [610, 1446, 656, 1492], "s": 6.52, "e": 6.8}, {"w": "simple", "b": [669, 1446, 766, 1492], "s": 6.8, "e": 7.36}, {"w": "and", "b": [780, 1446, 831, 1492], "s": 7.36, "e": 7.68}, {"w": "common.", "b": [845, 1446, 980, 1492], "s": 7.68, "e": 8.04}, {"w": "But", "b": [994, 1446, 1046, 1492], "s": 8.3, "e": 8.86}, {"w": "it", "b": [1059, 1446, 1079, 1492], "s": 8.86, "e": 8.96}, {"w": "became", "b": [1093, 1446, 1203, 1492], "s": 8.96, "e": 9.26}, {"w": "an", "b": [1216, 1446, 1250, 1492], "s": 9.26, "e": 9.48}, {"w": "important", "b": [188, 1491, 327, 1537], "s": 9.48, "e": 9.94}, {"w": "characteristic", "b": [339, 1491, 530, 1537], "s": 9.94, "e": 10.84}, {"w": "of", "b": [542, 1491, 571, 1537], "s": 10.84, "e": 11.42}, {"w": "Chopin’s", "b": [584, 1491, 712, 1537], "s": 11.42, "e": 11.98}, {"w": "music.", "b": [725, 1491, 819, 1537], "s": 11.98, "e": 12.42}, {"w": "His", "b": [831, 1491, 880, 1537], "s": 12.78, "e": 13.3}, {"w": "use", "b": [892, 1491, 940, 1537], "s": 13.3, "e": 13.54}, {"w": "of", "b": [952, 1491, 981, 1537], "s": 13.54, "e": 13.72}, {"w": "Polish", "b": [994, 1491, 1083, 1537], "s": 13.72, "e": 14.1}, {"w": "folk", "b": [1095, 1491, 1152, 1537], "s": 14.1, "e": 14.44}, {"w": "music", "b": [1165, 1491, 1249, 1537], "s": 14.44, "e": 14.86}, {"w": "caused", "b": [188, 1535, 283, 1581], "s": 14.86, "e": 15.4}, {"w": "people", "b": [291, 1535, 384, 1581], "s": 15.4, "e": 15.76}, {"w": "to", "b": [393, 1535, 420, 1581], "s": 15.76, "e": 15.94}, {"w": "see", "b": [428, 1535, 473, 1581], "s": 15.94, "e": 16.16}, {"w": "it", "b": [481, 1535, 501, 1581], "s": 16.16, "e": 16.34}, {"w": "as", "b": [509, 1535, 538, 1581], "s": 16.34, "e": 16.64}, {"w": "a", "b": [547, 1535, 563, 1581], "s": 16.64, "e": 16.74}, {"w": "valuable", "b": [571, 1535, 689, 1581], "s": 16.74, "e": 17.2}, {"w": "art", "b": [698, 1535, 734, 1581], "s": 17.2, "e": 17.52}, {"w": "form.", "b": [743, 1535, 819, 1581], "s": 17.52, "e": 17.82}]};          // 第 5 段：每个词在书页图上的框（1450×2048 像素）和朗读里的起止时间
@@ -770,9 +769,41 @@ export default {
       mesh(new THREE.BoxGeometry(0.022, H, Dp), panel, g, -W / 2 + 0.011, H / 2, 0); mesh(new THREE.BoxGeometry(0.036, 0.02, Dp + 0.012), gold, g, -W / 2 + 0.018, H, 0); mesh(new THREE.BoxGeometry(0.03, 0.04, Dp), panel, g, -W / 2 + 0.026, 0.02, 0);
       return g;
     };
+    const madeleine3 = () => {          // 玛德莲教堂（巴黎，他的葬礼在这里）：高台基、一圈柱子、正面三角楣
+      const g = new THREE.Group(), stone = envM(0xe6dcc6, 0.85, { map: loadTex('wall', 2, 1) }), trim = envM(0xdcd1b8, 0.8), roofM = envM(0x8a8f96, 0.6), dark = envM(0x4a3f36, 0.7), W = 0.62, Dd = 0.34, B = 0.06, Hc = 0.25;
+      mesh(new THREE.BoxGeometry(W + 0.06, B, Dd + 0.06), stone, g, 0, B / 2, 0);
+      for (let i = 0; i < 4; i++) mesh(new THREE.BoxGeometry(W * 0.62, 0.015, 0.024), stone, g, 0, 0.0075 + i * 0.015, Dd / 2 + 0.03 + 0.072 - i * 0.024);
+      mesh(new THREE.BoxGeometry(W - 0.08, Hc, Dd - 0.08), stone, g, 0, B + Hc / 2, 0); mesh(new THREE.BoxGeometry(0.07, 0.15, 0.006), dark, g, 0, B + 0.075, (Dd - 0.08) / 2 + 0.003);
+      const cg = new THREE.CylinderGeometry(0.011, 0.012, Hc, 12); for (let i = 0; i < 8; i++) { const x = -W / 2 + 0.03 + (i * (W - 0.06)) / 7; mesh(cg, trim, g, x, B + Hc / 2, Dd / 2 - 0.012); mesh(cg, trim, g, x, B + Hc / 2, -Dd / 2 + 0.012); } for (let i = 1; i < 4; i++) { const z = -Dd / 2 + 0.012 + (i * (Dd - 0.024)) / 4; mesh(cg, trim, g, -W / 2 + 0.03, B + Hc / 2, z); mesh(cg, trim, g, W / 2 - 0.03, B + Hc / 2, z); }
+      mesh(new THREE.BoxGeometry(W + 0.02, 0.036, Dd + 0.02), trim, g, 0, B + Hc + 0.018, 0); const r = gableRoof(Dd + 0.03, W + 0.03, 0.085, roofM); r.rotation.y = Math.PI / 2; r.position.y = B + Hc + 0.036; g.add(r);
+      const ps = new THREE.Shape(); ps.moveTo(-(W + 0.03) / 2, 0); ps.lineTo((W + 0.03) / 2, 0); ps.lineTo(0, 0.085); ps.closePath(); mesh(new THREE.ExtrudeGeometry(ps, { depth: 0.006, bevelEnabled: false }), trim, g, 0, B + Hc + 0.036, (Dd + 0.03) / 2 - 0.004);
+      return g;
+    };
+    const plaza = () => { const g = new THREE.Group(); mesh(new THREE.BoxGeometry(0.98, 0.012, 0.74), envM(0xffffff, 0.9, { map: loadTex('cobble', 4, 3) }), g, 0, -0.006, 0); return g; };          // 教堂前铺石头的广场（长方形，不再垫圆）
+    const tvSet = () => {          // 今天的电视：屏幕上有人在弹三角钢琴
+      const screenTex = canvasTex(256, 150, (x, w, h) => { const gr = x.createLinearGradient(0, 0, 0, h); gr.addColorStop(0, '#dfe7ee'); gr.addColorStop(1, '#aebdca'); x.fillStyle = gr; x.fillRect(0, 0, w, h); x.fillStyle = '#20222a'; x.beginPath(); x.moveTo(86, 106); x.lineTo(206, 106); x.quadraticCurveTo(220, 66, 170, 62); x.lineTo(86, 62); x.closePath(); x.fill(); x.fillRect(94, 106, 5, 22); x.fillRect(190, 106, 5, 22); x.beginPath(); x.arc(62, 52, 11, 0, 7); x.fill(); x.fillRect(54, 63, 16, 40); x.fillRect(50, 100, 34, 6); });
+      const g = new THREE.Group(), dk = M(0x17171a, 0.4), scr = new THREE.MeshStandardMaterial({ map: screenTex, emissive: 0xffffff, emissiveMap: screenTex, emissiveIntensity: 0.55, roughness: 0.4 });
+      mesh(new THREE.BoxGeometry(0.24, 0.145, 0.01), dk, g, 0, 0.13, 0); mesh(new THREE.PlaneGeometry(0.226, 0.13), scr, g, 0, 0.13, 0.0052); mesh(new THREE.BoxGeometry(0.016, 0.05, 0.01), dk, g, 0, 0.035, -0.004); mesh(new THREE.BoxGeometry(0.1, 0.006, 0.06), dk, g, 0, 0.003, -0.004); return g;
+    };
+    const concertStage = () => {          // 第 2 段：音乐会——大厅的地板、一座木头舞台、后面一幅深红的幕布
+      const g = new THREE.Group(), hall = envM(0xcfb08a, 0.8, { map: loadTex('parquet', 3.2, 2.4) }), boards = envM(0xb0835a, 0.7, { map: loadTex('parquet', 2.4, 1) }), side = envM(0x5a3a26, 0.7), gold = envM(0xc9a24a, 0.32, { metalness: 0.6 }), red = envM(0x7a1f26, 0.85, { side: THREE.DoubleSide }), Z0 = -0.37, Z1 = 0.05, SH = 0.045;
+      mesh(new THREE.BoxGeometry(0.98, 0.012, 0.74), hall, g, 0, -0.006, 0);
+      mesh(new THREE.BoxGeometry(0.98, SH, Z1 - Z0), boards, g, 0, SH / 2, (Z0 + Z1) / 2); mesh(new THREE.BoxGeometry(0.98, SH * 0.8, 0.004), side, g, 0, SH * 0.45, Z1 + 0.002); mesh(new THREE.BoxGeometry(0.98, 0.006, 0.01), gold, g, 0, SH, Z1);
+      const cg = new THREE.PlaneGeometry(0.98, 0.5, 96, 1), pa = cg.attributes.position; for (let i = 0; i < pa.count; i++) { const x = pa.getX(i); pa.setZ(i, Math.sin(x * 70) * 0.012 + Math.sin(x * 23) * 0.004); } cg.computeVertexNormals(); mesh(cg, red, g, 0, SH + 0.25, Z0 + 0.02);          // 幕布：一道道褶子
+      const vg = new THREE.PlaneGeometry(0.98, 0.07, 96, 1), pv = vg.attributes.position; for (let i = 0; i < pv.count; i++) { const x = pv.getX(i), y = pv.getY(i); pv.setZ(i, Math.sin(x * 40) * 0.006 + 0.01); pv.setY(i, y - (y < 0 ? Math.abs(Math.sin(x * 16)) * 0.025 : 0)); } vg.computeVertexNormals(); mesh(vg, red, g, 0, SH + 0.47, Z0 + 0.035); mesh(new THREE.BoxGeometry(0.98, 0.01, 0.012), gold, g, 0, SH + 0.505, Z0 + 0.03);          // 上面一道垂下来的帷幔
+      return g;
+    };
+    const lessonRoom = () => {          // 第 4 段：白天的琴房——淡色墙、一扇大窗透着天光、右边一截墙
+      const g = new THREE.Group(), wallM = envM(0xe4e2d4, 0.85, { map: loadTex('wall', 2, 1) }), trim = envM(0xf4f1e6, 0.8), floorM = envM(0xd8b98e, 0.75, { map: loadTex('parquet', 3.2, 2.4) }), sky = envM(0xcfe2ee, 0.2, { emissive: 0xdff0ff, emissiveIntensity: 0.55 }), W = 0.98, Dp = 0.74, H = 0.46, bz = -Dp / 2;
+      mesh(new THREE.BoxGeometry(W, 0.012, Dp), floorM, g, 0, -0.006, 0);
+      mesh(new THREE.BoxGeometry(W, H, 0.022), wallM, g, 0, H / 2, bz + 0.011); mesh(new THREE.BoxGeometry(W, 0.03, 0.03), trim, g, 0, 0.015, bz + 0.026); mesh(new THREE.BoxGeometry(W + 0.01, 0.016, 0.03), trim, g, 0, H - 0.008, bz + 0.016);
+      const wx = -0.18, ww = 0.34, wh = 0.3, wy = 0.08; mesh(new THREE.BoxGeometry(ww, wh, 0.004), sky, g, wx, wy + wh / 2, bz + 0.024); for (const sx of [-1, 0, 1]) mesh(new THREE.BoxGeometry(0.01, wh + 0.01, 0.014), trim, g, wx + (sx * ww) / 2, wy + wh / 2, bz + 0.028); for (const sy of [0, 0.5, 1]) mesh(new THREE.BoxGeometry(ww + 0.01, 0.01, 0.014), trim, g, wx, wy + sy * wh, bz + 0.028); mesh(new THREE.BoxGeometry(ww + 0.05, 0.014, 0.04), trim, g, wx, wy - 0.004, bz + 0.03);          // 一扇大窗（窗格、窗台）
+      mesh(new THREE.BoxGeometry(0.022, H, Dp), wallM, g, W / 2 - 0.011, H / 2, 0); mesh(new THREE.BoxGeometry(0.03, 0.03, Dp), trim, g, W / 2 - 0.026, 0.015, 0);
+      const rugT = canvasTex(256, 192, (x, w, h) => { x.fillStyle = '#7d5a4a'; x.fillRect(0, 0, w, h); x.strokeStyle = '#c8a77a'; x.lineWidth = 6; x.strokeRect(10, 10, w - 20, h - 20); x.lineWidth = 2; x.strokeRect(22, 22, w - 44, h - 44); x.fillStyle = 'rgba(200,167,122,0.35)'; x.beginPath(); x.ellipse(w / 2, h / 2, w * 0.22, h * 0.2, 0, 0, 7); x.fill(); });
+      mesh(new THREE.BoxGeometry(0.54, 0.003, 0.38), envM(0xffffff, 0.95, { map: rugT }), g, 0.04, 0.0015, -0.02);          // 琴下一块旧地毯，把上课的地方圈出来
+      return g;
+    };
     const townPiece = (g, s, x, z, ry) => { g.scale.setScalar(s); const w = new THREE.Group(); w.add(g); const P = piece(w, x, z, false); w.rotation.y = ry; return P; };
-    const SILM = { gent1: { w: 185, h: 481 }, gent2: { w: 145, h: 481 }, gent3: { w: 143, h: 487 }, gent4: { w: 154, h: 487 }, lady: { w: 355, h: 499 }, walkers: { w: 625, h: 470 }, students: { w: 682, h: 377 }, concert: { w: 626, h: 477 }, tv: { w: 553, h: 462 }, listeners: { w: 527, h: 439 } };
-    const silOf = (name, h, x, z, flip = false) => { const g = ptSil(name, h, SILM); g.traverse((o) => { if (o.isMesh) { o.userData.noFrame = true; o.raycast = () => {}; if (flip) o.scale.x = -1; } }); const P = ptPopup(g); P.root.position.set(x, 0, z); P.to = 0; P.set(0); TH.add(P.root); return P; };          // 19 世纪的黑纸剪影：平躺在书页上，立起来
     const CAM = { framed: false };
     const camBack = () => setFrame('stage', DIR.play);          // 关掉拆开的句子、点开的临时镜头之后：回到读的时候的那个取景
     const camHome = () => { if (CAM.framed) return; CAM.framed = true; setFrame('stage', DIR.play); };          // 第一次开始读时取一次景；之后七段都是同一个取景，镜头交给读的人，不再自己动（作者：没要求主动掌镜，主体、空间范围、视觉范围要统一）
@@ -780,7 +811,7 @@ export default {
     const ROAD = [[0.29, -0.08], [0.33, 0.0], [0.35, 0.1], [0.31, 0.19], [0.2, 0.23], [0.08, 0.21], [-0.02, 0.18], [-0.1, 0.17], [-0.17, 0.17]].map(([x, z]) => new V3(x, 0, z));
     const STOP = { village: 0, school: 1, vienna: 3, paris: 8 };
     const MAPC = new V3(0.14, 0, 0.143), FGHOME = new V3(0, 0, 0.07);          // 第 6 段地图撕开的那一点：跳舞的人站在那儿
-    const TOWER = new V3(0.3, 0, -0.25);
+    const TOWER = new V3(0.33, 0.045, -0.2);
     const buildMore = () => {
       frameBox('stage', -0.02, 0.27, 0.0, 1.04, 0.54, 1.0, TH);          // 七段共用的取景：整个小剧场是主体，书在它四周
       // 第 1、2 段：舒曼和两位绅士（礼帽能摘下来）
@@ -793,15 +824,28 @@ export default {
       });
       SX.score = sheet(SX.gents[0].spine, 0, 0.2 * 0.35, 0.09 * 0.35); SX.score.rotation.x = -1.05; SX.score.visible = false;
       SX.flySheet = sheet(TH, 0, 0, 0); SX.flySheet.visible = false;
-      SX.room = piece(salonRoom(), 0, 0, false);
+      SX.room = piece(salonRoom(), 0, 0, false); SX.stage2 = piece(concertStage(), 0, 0, false); SX.room4 = piece(lessonRoom(), 0, 0, false);
+      SX.plaza = piece(plaza(), 0, 0, false); SX.church = townPiece(madeleine3(), 1, 0.02, -0.25, 0); SX.school7 = townPiece(townSchool(), 0.5, 0.04, -0.27, 0); SX.tv = townPiece(tvSet(), 1, -0.33, -0.17, 0.5);
+      SX.mourners = []; const tones = [0x5b7aa6, 0xb8a68c, 0x6e7f5a, 0x9a4a4a, 0x4a5a6e, 0xc9b48a, 0x7a5a8a, 0x5e8a8a, 0xa86a4a, 0x8a8f96, 0x3e5f7a, 0xb07a6a];          // 今天的颜色：牛仔蓝、米色、橄榄绿、酒红……不用糖果色
+      for (let i = 0; i < 12; i++) {          // 送葬的人：一身黑（男人戴高礼帽）；Today 同一群人的衣服有了颜色
+        const man = i % 3 !== 1, black = man ? 0x1d1d22 : 0x24212a, P = figure(man ? 'nobleMan' : 'nobleWoman', man ? 0.33 + (i % 4) * 0.006 : 0.31, man ? { coat: black, hair: [0x2e231a, 0x5a4636, 0x7a6c5a, 0x3a2c22][i % 4] } : { gown: black, hair: [0x4a3020, 0x6a4428, 0x2a1e16][i % 3] });
+        P.black = new THREE.Color(black); P.bright = new THREE.Color(tones[i]); P.clothes = P.mats.filter((m) => m.userData.base.getHex() === P.black.getHex());
+        if (man) { const hm = M(0x161414, 0.5); P.mats.push(hm); const H = P.H, hat = (P.topHat = joint(P.head, 0, 0.046 * H, -0.004 * H)); mesh(new THREE.CylinderGeometry(0.031 * H, 0.033 * H, 0.075 * H, 18), hm, hat, 0, 0.038 * H, 0); mesh(new THREE.CylinderGeometry(0.056 * H, 0.056 * H, 0.006 * H, 22), hm, hat, 0, 0.003 * H, 0); }
+        const r = Math.floor(i / 4), c = i % 4; P.to = new V3(0.04 + c * 0.12 + (r % 2) * 0.05, 0, 0.03 + r * 0.085); P.from = new V3(0.5, 0, -0.12 + ((i * 0.37) % 1) * 0.42);
+        P.root.position.copy(P.from); P.root.visible = false; TH.add(P.root); ACT.bal.mats.push(...P.mats); SX.mourners.push(P);
+      }
+      SX.crowdG = joint(TH, 0.24, 0, 0.12); pickBox('bal', SX.crowdG, 0.5, 0.36, 0.3, 0, 0.17, 0); SX.crowdG.visible = false;
+      SX.child = figure('folkWoman', 0.21, { hair: 0x6a4428 }); SX.elder = figure('nobleMan', 0.31, { coat: 0x5a4e44, hair: 0xe2ded6 });
+      [[SX.child, -0.02, 0.31], [SX.elder, 0.09, 0.3]].forEach(([P, x, z]) => { P.root.position.set(x, 0, z); P.root.visible = false; TH.add(P.root); ACT.bal.mats.push(...P.mats); }); SX.elder.spine.rotation.x = 0.16;
       SX.gentG = joint(TH, 0.12, 0, 0.09); pickBox('bal', SX.gentG, 0.36, 0.42, 0.36, 0, 0.2, 0); SX.gentG.visible = false;
       // 第 2 段：台口一排 30 支蜡烛（从左往右一支支点亮）
       const waxM = M(0xf3ead2, 0.7), dishM = M(0xb8923e, 0.35, { metalness: 0.6 }), flameM = new THREE.MeshBasicMaterial({ color: 0xffcf7a, transparent: true, opacity: 0, toneMapped: false });
       SX.flames = []; SX.candleG = joint(TH, 0, 0, 0); SX.candleG.visible = false;
-      for (let i = 0; i < 30; i++) { const a = Math.PI * (0.88 - (0.76 * i) / 29), r = 0.458, g = joint(SX.candleG, Math.cos(a) * r, 0, Math.sin(a) * r); mesh(new THREE.CylinderGeometry(0.013, 0.013, 0.003, 14), dishM, g, 0, 0.0015, 0); mesh(new THREE.CylinderGeometry(0.0072, 0.0078, 0.046, 10), waxM, g, 0, 0.026, 0); const f = new THREE.Mesh(new THREE.SphereGeometry(0.0078, 12, 8), flameM.clone()); f.scale.set(1, 1.9, 1); f.position.y = 0.0565; f.raycast = () => {}; f.userData.noFrame = true; g.add(f); SX.flames.push(f); }
-      SX.footLight = new THREE.PointLight(0xffc27a, 0, 0.7, 2); SX.footLight.position.set(0, 0.16, 0.34); TH.add(SX.footLight);
+      for (let i = 0; i < 30; i++) { const g = joint(SX.candleG, -0.45 + (0.9 * i) / 29, 0.045, 0.03);          // 台口一排 30 支（从左往右）
+        mesh(new THREE.CylinderGeometry(0.013, 0.013, 0.003, 14), dishM, g, 0, 0.0015, 0); mesh(new THREE.CylinderGeometry(0.0072, 0.0078, 0.046, 10), waxM, g, 0, 0.026, 0); const f = new THREE.Mesh(new THREE.SphereGeometry(0.0078, 12, 8), flameM.clone()); f.scale.set(1, 1.9, 1); f.position.y = 0.0565; f.raycast = () => {}; f.userData.noFrame = true; g.add(f); SX.flames.push(f); }
+      SX.footLight = new THREE.PointLight(0xffc27a, 0, 0.7, 2); SX.footLight.position.set(0, 0.12, 0.14); TH.add(SX.footLight);
       // 第 2 段：两百多页谱（一页页从琴里飞出来，绕成一座塔）
-      SX.spiN = 212; SX.spiG = joint(TH, TOWER.x, 0, TOWER.z); SX.spiG.visible = false;
+      SX.spiN = 212; SX.spiG = joint(TH, TOWER.x, TOWER.y, TOWER.z); SX.spiG.visible = false;
       SX.spiIM = new THREE.InstancedMesh(new THREE.BoxGeometry(0.046, 0.0011, 0.06), scoreM, SX.spiN); SX.spiIM.castShadow = true; SX.spiIM.raycast = () => {}; SX.spiIM.userData.noFrame = true; SX.spiIM.frustumCulled = false; SX.spiG.add(SX.spiIM);
       ACT.chopin.mats.push(scoreM);
       // 第 3 段：五线谱纸铺的路（铺在老地图上）
@@ -823,8 +867,8 @@ export default {
       pickBox('bal', SX.student.root, 0.12, 0.3, 0.14, 0, 0.15, 0);
       SX.violinist = figure('nobleMan', 0.33, { coat: 0x1c1c22, hair: 0x2a1e16 }); SX.violinist.violin = violin(0.33, SX.violinist.mats); SX.violinist.spine.add(SX.violinist.violin); SX.violinist.bow = bowStick(0.33, SX.violinist.mats); SX.violinist.spine.add(SX.violinist.bow);
       SX.singer = figure('nobleWoman', 0.3, { gown: 0x24242a, hair: 0x6a4428 }); { const sc = sheet(SX.singer.spine, 0, 0.2 * 0.3, 0.13 * 0.3); sc.rotation.x = -1.1; }
-      SX.today = [SX.violinist, SX.singer]; [[SX.violinist, 0.06, 0.12, -0.55], [SX.singer, 0.21, 0.03, -0.75]].forEach(([P, x, z, ry]) => { P.root.position.set(x, 0, z); P.root.rotation.y = ry; P.root.visible = false; TH.add(P.root); ACT.bal.mats.push(...P.mats); });
-      SX.todayG = joint(TH, 0.13, 0, 0.08); pickBox('bal', SX.todayG, 0.3, 0.34, 0.2, 0, 0.17, 0); SX.todayG.visible = false;
+      SX.today = [SX.violinist, SX.singer]; [[SX.violinist, -0.3, 0.12, 0.6], [SX.singer, -0.16, 0.2, 0.4]].forEach(([P, x, z, ry]) => { P.root.position.set(x, 0, z); P.root.rotation.y = ry; P.root.visible = false; TH.add(P.root); ACT.bal.mats.push(...P.mats); });
+      SX.todayG = joint(TH, -0.23, 0, 0.16); pickBox('bal', SX.todayG, 0.3, 0.34, 0.2, 0, 0.17, 0); SX.todayG.visible = false;
       SX.soul = new THREE.Mesh(new THREE.SphereGeometry(0.013, 16, 12), new THREE.MeshBasicMaterial({ color: 0xffd08a, transparent: true, opacity: 0, toneMapped: false })); SX.soul.raycast = () => {}; SX.soul.userData.noFrame = true; TH.add(SX.soul);
       SX.inLight = new THREE.PointLight(0xffc27a, 0, 0.35, 2); OBJ.pg.add(SX.inLight); SX.inLight.position.set(0, 0.2, -0.12);          // 琴肚子里亮起来的暖光
       // 第 6 段：一张波兰的纸地图（大致的轮廓，墨线国境、维斯瓦河、华沙一颗星），撕成三块
@@ -853,7 +897,7 @@ export default {
         const mm = M(0xffffff, 0.85, { map: mapTex, emissive: 0xffc060, emissiveIntensity: 0 }); ACT.folk.mats.push(mm);
         const g = joint(SX.mapG, 0, 0, 0); mesh(geo, [mm, edgeM], g, 0, 0, 0); SX.mapP.push({ g, dir: dirs[k], m: mm, tint: new THREE.Color(tints[k]) });
       }
-      SX.all = [...SX.gents, SX.kid, SX.teacher, SX.chopinUp, SX.student, ...SX.today];
+      SX.all = [...SX.gents, SX.kid, SX.teacher, SX.chopinUp, SX.student, ...SX.today, ...SX.mourners, SX.child, SX.elder];
     };
     const parchTex = () => canvasTex(1024, 1024, (x, w, h) => {          // 第 3 段的老地图：1830 年代从巴黎到华沙这一片（海岸线、河流、阿尔卑斯山；北在后）
       const P = ([px, pz]) => [(px + 0.5) * w, (pz + 0.5) * h], line = (pts, close) => { x.beginPath(); pts.forEach((p, i) => { const [a, b] = P(p); if (i) x.lineTo(a, b); else x.moveTo(a, b); }); if (close) x.closePath(); };
@@ -877,24 +921,20 @@ export default {
       pickBox('folk', SX.townV.g, 0.28, 0.1, 0.1, 0, 0.05, 0); pickBox('bal', SX.paris.g, 0.26, 0.2, 0.08, 0, 0.1, 0);
       SX.parch = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshStandardMaterial({ map: parchTex(), alphaTest: 0.5, roughness: 0.92 })); SX.parch.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: SX.parch.material.map, alphaTest: 0.5 }); SX.parch.material.userData.base = new THREE.Color(1, 1, 1); ENV.push(SX.parch.material);
       SX.parch.rotation.x = -Math.PI / 2; SX.parch.position.y = 0.0028; SX.parch.renderOrder = 1; SX.parch.receiveShadow = true; SX.parch.castShadow = true; SX.parch.raycast = () => {}; SX.parch.userData.noFrame = true; SX.parch.userData.noOutline = true; SX.parch.visible = false; SX.parchK = 0; SX.parchTo = 0; TH.add(SX.parch);
-      SX.church = paperPiece(ptMadeleine(), 0.3, 0.12, -0.3, 0);
-      const crowd = [['walkers', 0.13], ['gent1', 0.15], ['lady', 0.15], ['gent3', 0.15], ['gent2', 0.15], ['walkers', 0.13], ['gent4', 0.15], ['lady', 0.15], ['gent1', 0.15], ['gent2', 0.15], ['walkers', 0.13], ['gent3', 0.15], ['lady', 0.15], ['gent4', 0.15], ['gent2', 0.15], ['gent1', 0.15]];
-      SX.mourners = crowd.map(([n, h], i) => { const row = i >> 2, left = i % 2 === 0, j = (i >> 1) % 2, z = 0.0 + row * 0.06, x1 = left ? -0.03 + j * 0.075 + row * 0.012 : 0.27 - j * 0.075 - row * 0.012, x0 = left ? -0.44 + row * 0.02 : 0.44 - row * 0.02; const P = silOf(n, h, x0, z, !left); P.x0 = x0; P.x1 = x1; P.d = row * 0.16 + j * 0.08 + (left ? 0 : 0.05); return P; });          // 从两边走来：左边的往右走，右边的翻过来往左走；一排排叠在一起
-      SX.crowdG = joint(TH, 0.12, 0, 0.09); pickBox('bal', SX.crowdG, 0.42, 0.18, 0.3, 0, 0.08, 0); SX.crowdG.visible = false;
-      SX.tab = { students: silOf('students', 0.15, 0.1, -0.2), concert: silOf('concert', 0.17, 0.3, -0.04), tv: silOf('tv', 0.16, 0.24, 0.19), listeners: silOf('listeners', 0.17, -0.08, 0.21) };          // 今天：四个被动各一张剪影
       if (STY.ws) STY.ws.apply(TH);          // 新做的模型也跟着风格开关（手绘时一样上墨线、平涂）
     };
     const sxReset = () => {          // 从头读（第一次打开、重读这一段）：这几段的东西都收起来
       for (const P of SX.all) { P.root.visible = false; P.root.scale.setScalar(1); P.sxPop = null; P.sxWalk = null; P.sxYaw = null; }
+      for (const P of SX.mourners) { P.root.position.copy(P.from); for (const m of P.clothes) m.userData.base.copy(P.black); } SX.colorK = SX.colorTo = 0; SX.crowdG.visible = false;
       SX.pops.clear(); SX.walks.length = 0;
       SX.gents.forEach((P, i) => { P.root.position.copy(SX.gentFrom[i]); });
       Object.assign(SX, { fly: null, litN: 0, litTo: 0, spiK: 0, spiTo: 0, hatK: 0, hatTo: 0, clapK: 0, clapTo: 0, soulT: -1, sway: 0, swayTo: 0, apart: 0, apartTo: 0, mapK: 0, mapTo: 0, mapGlow: 0, mapGlowTo: 0, parisGlow: 0, parisGlowTo: 0, grow: 1, growTo: 1, roadK: 0, roadTo: 0, kidWalk: null, lid: 0, lidTo: 0, march: 0, marchTo: 0, glowIn: 0, glowInTo: 0, fgTo: null, pianoMove: null });
       SX.score.visible = false; SX.flySheet.visible = false; SX.candleG.visible = false; SX.spiG.visible = false; SX.flames.forEach((f) => { f.material.opacity = 0; }); SX.footLight.intensity = 0; SX.inLight.intensity = 0;
       SX.road.visible = false; SX.mapG.visible = false; SX.soul.material.opacity = 0; SX.gentG.visible = false; SX.todayG.visible = false; SX.lamp.intensity = 0;
-      if (SX.townV) { SX.parch.visible = false; SX.parchK = SX.parchTo = 0; SX.crowdG.visible = false; for (const P of [...SX.mourners, ...Object.values(SX.tab)]) { P.to = 0; P.set(0); } }
+      if (SX.townV) { SX.parch.visible = false; SX.parchK = SX.parchTo = 0; }
       if (OBJ.pLid) { OBJ.pLid.rotation.z = 0.62; OBJ.pProp.visible = true; }
     };
-    const KEEP = { p1: ['salon', 'piano'], p2: ['salon', 'piano', 'gents'], p3: [], p4: ['salon', 'piano'], p5: [], p6: ['piano', 'folk'], p7: ['piano'] };
+    const KEEP = { p1: ['piano'], p2: ['piano', 'gents'], p3: [], p4: ['piano'], p5: [], p6: ['piano', 'folk'], p7: ['piano'] };
     const sceneTo = (key) => {          // 换段：世界不清空——上一段用不着的沉回书里、淡出去，这一段要的留着
       const keep = new Set(KEEP[key] || []), pk = new Set([...(keep.has('salon') ? [OBJ.salon] : []), ...(keep.has('piano') ? [OBJ.piano] : [])]);
       PIECES.forEach((P, i) => { if (!pk.has(P) && P.to > 0) sink(P, (i % 5) * 0.05); });
@@ -904,7 +944,7 @@ export default {
       for (const F of [...OBJ.all, OBJ.altA, OBJ.altB, ...SX.all]) if (!fk.has(F)) popOut(F);
       if (!keep.has('gents')) SX.gentG.visible = false; SX.todayG.visible = false;
       Object.assign(SX, { litTo: 0, spiTo: 0, hatTo: 0, clapTo: 0, swayTo: 0, mapTo: 0, mapGlowTo: 0, parisGlowTo: 0, roadTo: 0, lidTo: 0, marchTo: 0, glowInTo: 0, kidWalk: null }); SX.soulT = -1; SX.fly = null; SX.flySheet.visible = false; SX.score.visible = false;
-      if (SX.townV) { SX.parchTo = 0; SX.crowdG.visible = false; for (const P of [...SX.mourners, ...Object.values(SX.tab)]) P.to = 0; }
+      if (SX.townV) SX.parchTo = 0; SX.crowdG.visible = false; SX.mournT = 0; SX.colorTo = 0;
       SX.fgTo = key === 'p6' ? MAPC : key === 'p5' ? null : FGHOME;
       wordsOut(); ghostsOut(); REPLAY.kind = null; for (const k in TMP_ST) delete TMP_ST[k];
       for (const k of MAIN) { RIM[k].to = 0; RIM[k].pulse = -1; RINGS[k].holdTo = 0; } GZ.to = 0; GZ.until = 0; WAVE.t = -1; WAVE.m.material.opacity = 0;
@@ -914,17 +954,16 @@ export default {
       S.bi = 0; S.wi = -1; S.si = 0; S.pulsed.clear(); S.sayEnd = 0; FZ = null; SP.follow = null;
       Object.assign(OV, { readT: -1, chunk: -1, upto: null, marks: -1, tap: null, sel: null });
       WAVE.m.position.set(-0.27, 0.006, -0.16);
-      pianoAt(key === 'p1' ? -0.13 : -0.27, key === 'p1' ? -0.1 : -0.16);          // 第 1 段钢琴在屋子中间，别的段回到原来的位置
+      { const at = { p1: [-0.13, -0.1, 0], p2: [-0.05, -0.17, 0.045], p4: [0.06, -0.04, 0], p7: [-0.3, 0.15, 0] }[key] || [-0.27, -0.16, 0]; pianoAt(...at); }          // 每段钢琴放在那一段的构图里          // 第 1 段钢琴在屋子中间，别的段回到原来的位置
     };
     const thPos = (obj, y = 0.2) => toTH(obj, 0, y, 0);
     const salonOn = (m = 'candle', ch = 1) => { G.growTo = R; G.floorTo = R; blob.userData.to = 0.6; rise(OBJ.salon, 0.1); OBJ.chandTo = ch; mood(m); };
-    const pianoAt = (x, z) => { const P = OBJ.piano, g = P.g.position; if (Math.abs(g.x - x) + Math.abs(g.z - z) < 0.001) { SX.pianoMove = null; return; } if (!P.g.visible || P.t < 0.02) { g.x = x; g.z = z; SX.pianoMove = null; } else { SX.pianoMove = { x, z, up: P.to > 0 }; sink(P); } };          // 钢琴换位置：先沉下去，看不见时挪过去，再长出来
+    const pianoAt = (x, z, lift = 0) => { const P = OBJ.piano, g = P.g.position; if (Math.abs(g.x - x) + Math.abs(g.z - z) + Math.abs((SX.pianoLift || 0) - lift) < 0.001) { SX.pianoMove = null; return; } if (!P.g.visible || P.t < 0.02) { g.x = x; g.z = z; SX.pianoLift = lift; SX.pianoMove = null; } else { SX.pianoMove = { x, z, lift, up: P.to > 0 }; sink(P); } };          // 钢琴换位置：先沉下去，看不见时挪过去，再长出来
     const pianoOn = (d = 0) => { if (SX.pianoMove) SX.pianoMove.up = true; else rise(OBJ.piano, d); OBJ.chopin.root.visible = true; OBJ.chopin.pop.t = 1; OBJ.chopin.root.scale.setScalar(1); OBJ.chopin.sxPop = null; OBJ.plTo = 1; };
     const fol = (fn) => () => Wd.worldToLocal(TH.localToWorld(fn()));          // 聚光灯跟着这个点
     const look = (key, fn, o) => { focus(key, o); if (fn) SP.follow = fol(fn); };          // 光照着谁：focus 管明暗，fn 给出光落在哪儿
     const pathAt = (u) => SX.pathC.getPointAt(Math.min(0.999, Math.max(0.001, u)));
     const kidGo = (to, dur, d = 0) => { SX.kidWalk = { u0: SX.kidU ?? 0, u1: SX.stopU[to], t: -d / dur, dur }; };
-    const tabTop = (k) => SX.tab[k].root.position.clone().add(new V3(0, 0.22, 0));
     const PX = {
       p1: {
         anchors: { bal: (t) => SX.gentHome[0].clone().add(new V3(/Hats/.test(t || '') ? -0.1 : 0.02, 0.46, 0)), chopin: () => toTH(OBJ.piano.g, 0, 0.46, 0) },
@@ -943,17 +982,18 @@ export default {
         tableau: [() => { ACT.chopin.dimTo = 0; ACT.bal.dimTo = 0; RIM.chopin.to = 0.45; RIM.bal.to = 0.25; SP.follow = 'chopin'; }],
       },
       p2: {
-        anchors: { chopin: (t) => (/30|concert/.test(t || '') ? toTH(SX.candleG, 0, 0.12, 0.47) : /200|works|composer/.test(t || '') && SX.spiG.visible ? toTH(SX.spiG, -0.17, 0.6, 0) : pianoTop()), bal: () => thPos(SX.gentG, 0.42) },
+        anchors: { chopin: (t) => (/30|concert/.test(t || '') ? new V3(0, 0.16, 0.06) : /200|works|composer/.test(t || '') && SX.spiG.visible ? toTH(SX.spiG, -0.17, 0.6, 0) : toTH(OBJ.piano.g, 0, 0.46, 0)), bal: () => thPos(SX.gentG, 0.42) },
         beats: [
-          { at: 0, run: () => { salonOn('candle', 1); pianoOn(0.1); focus('chopin', { ang: 0.2, I: 0.9 }); MEL.sTo = 1; MEL.delay = 0.6; SX.hatTo = 0; SX.gentG.visible = true; SX.gents.forEach((P, i) => { if (!P.root.visible) { P.root.position.copy(SX.gentHome[i]); popIn(P, 0.2 + i * 0.15); } turnTo(P, -0.3, -0.17); }); } },          // 同一个沙龙，灯亮着
+          { at: 0, run: () => { G.growTo = 0; G.floorTo = 0; blob.userData.to = 0; rise(SX.stage2, 0); OBJ.chandTo = 0; mood('candle'); pianoAt(-0.05, -0.17, 0.045); pianoOn(0.2); focus('chopin', { ang: 0.2, I: 1.0 }); MEL.sTo = 1; MEL.delay = 0.6; SX.hatTo = 0; SX.gentG.visible = true;
+            [[-0.16, 0.2], [0.02, 0.25], [0.19, 0.2]].forEach(([x, z], i) => { const P = SX.gents[i], to = new V3(x, 0, z); if (!P.root.visible) { P.root.position.copy(to); popIn(P, 0.25 + i * 0.15); turnTo(P, x * 0.4, -0.3); } else walkTo(P, to, 1.6, i * 0.15, [x * 0.4, -0.3]); }); } },          // 音乐会：台上是他和琴，台下三位绅士面向舞台
           { at: 5, run: () => { rimOn('chopin', 0.8, true); mood('gold'); auto2('chopin', 'one of the greatest musicians'); } },
           { at: 12, run: () => { mood('candle'); } },
-          { at: 18, run: () => { SX.clapTo = 1; ACT.bal.dimTo = 0; } },          // he was celebrated as …：绅士们鼓掌
+          { at: 18, run: () => { SX.clapTo = 1; ACT.bal.dimTo = 0; } },          // he was celebrated as …：台下鼓掌
           { at: 22, run: () => { auto2('chopin', 'the world’s greatest pianists'); } },
-          { at: 26, run: () => { SX.clapTo = 0; SX.candleG.visible = true; SX.litTo = 30; OBJ.chandTo = 0.25; mood('dim'); focus('chopin', { ang: 0.32, I: 0.6 }); } },          // even though he only gave around 30 concerts：台口 30 支蜡烛一支支点亮
+          { at: 26, run: () => { SX.clapTo = 0; SX.candleG.visible = true; SX.litTo = 30; mood('dim'); focus('chopin', { ang: 0.32, I: 0.7 }); } },          // even though he only gave around 30 concerts：台口 30 支蜡烛一支支点亮
           { at: 31, run: () => { auto2('chopin', 'around 30 concerts'); } },
-          { at: 34, run: () => { OBJ.chandTo = 1; mood('candle'); SX.gentG.visible = false; SX.gents.forEach((P, i) => walkTo(P, new V3(0.47, 0, P.root.position.z + 0.04), 1.4, i * 0.2, null, popOut)); } },          // 绅士们退场，把台子让给他的作品
-          { at: 40, run: () => { SX.spiG.visible = true; SX.spiK = 0; SX.spiTo = 1; look('chopin', () => toTH(SX.spiG, 0, 0.22, 0), { ang: 0.3, I: 1 }); } },          // who left behind more than 200 musical works：一页页谱从琴里飞出来，绕成一座塔
+          { at: 34, run: () => { mood('candle'); } },
+          { at: 40, run: () => { SX.spiG.visible = true; SX.spiK = 0; SX.spiTo = 1; look('chopin', () => toTH(SX.spiG, 0, 0.2, 0), { ang: 0.3, I: 1 }); } },          // who left behind more than 200 musical works：一页页谱从他的琴里飞出来，绕成一座塔
           { at: 43, run: () => { auto2('chopin', 'more than 200 musical works'); } },
         ],
         tableau: [() => { RIM.chopin.to = 0.45; SP.follow = 'chopin'; }, () => { RIM.chopin.to = 0.35; }, () => { RIM.chopin.to = 0.45; }],
@@ -976,15 +1016,15 @@ export default {
         tableau: [() => {}, () => {}, () => {}, () => { SX.parisGlowTo = 1; }],
       },
       p4: {
-        anchors: { chopin: () => (SX.chopinUp.root.visible ? thPos(SX.chopinUp.root, 0.44) : pianoTop()), bal: (t) => (/today/.test(t || '') && SX.today[0].root.visible ? thPos(SX.todayG, 0.42) : toTH(SX.student.root, 0, 0.36, 0)) },
+        anchors: { chopin: () => (SX.chopinUp.root.visible ? thPos(SX.chopinUp.root, 0.44) : toTH(OBJ.piano.g, 0, 0.46, 0)), bal: (t) => (/today/.test(t || '') && SX.today[0].root.visible ? thPos(SX.todayG, 0.42) : toTH(SX.student.root, 0, 0.36, 0)) },
         beats: [
-          { at: 0, run: () => { salonOn('candle', 0.8); pianoOn(0.1); focus('chopin', { ang: 0.14, I: 1.0 }); MEL.sTo = 1; MEL.delay = 0.5; } },          // a great pianist：琴键前，他自己弹
-          { at: 7, run: () => { popOut(OBJ.chopin); SX.chopinUp.root.position.set(-0.2, 0, -0.02); faceTo(SX.chopinUp, -0.5, -0.1); popIn(SX.chopinUp, 0.1); popIn(SX.student, 0.3); MEL.sTo = 0; } },          // but also a respected piano teacher：他起身站到琴边，和坐下的学生面对面
+          { at: 0, run: () => { G.growTo = 0; G.floorTo = 0; blob.userData.to = 0; rise(SX.room4, 0); OBJ.chandTo = 0; mood('day'); pianoAt(0.06, -0.04); pianoOn(0.2); focus('chopin', { ang: 0.16, I: 0.8 }); MEL.sTo = 1; MEL.delay = 0.5; } },          // 白天的琴房：他自己弹
+          { at: 7, run: () => { popOut(OBJ.chopin); const sp = toTH(OBJ.chopin.root, 0, 0, 0); SX.chopinUp.root.position.set(sp.x + 0.2, 0, sp.z + 0.11); faceTo(SX.chopinUp, sp.x - 0.15, sp.z + 0.05); popIn(SX.chopinUp, 0.1); popIn(SX.student, 0.3); MEL.sTo = 0; } },          // but also a respected piano teacher：他起身站到琴边，和坐下的学生面对面
           { at: 9, run: () => { auto2('chopin', 'a respected piano teacher'); } },
           { at: 16, run: () => { look('bal', () => toTH(SX.student.root, 0, 0.16, 0), { ang: 0.16 }); auto2('bal', 'his students'); } },
           { at: 18, run: () => { SX.soulT = 0; } },          // Put all your soul into it!
           { at: 24, run: () => { SX.swayTo = 1; MEL.sTo = 1; MEL.delay = 0.1; } },          // Play the way you feel!
-          { at: 29, run: () => { SX.todayG.visible = true; SX.today.forEach((P, i) => popIn(P, 0.3 + i * 0.25)); SP.follow = fol(() => toTH(SX.todayG, -0.12, 0.16, -0.06)); SP.angTo = 0.34; } },          // still followed by musicians today：镜头拉开，今天的乐手也这样演奏
+          { at: 29, run: () => { SX.todayG.visible = true; SX.today.forEach((P, i) => popIn(P, 0.3 + i * 0.25)); SP.follow = fol(() => toTH(SX.todayG, 0, 0.16, 0)); SP.angTo = 0.34; } },          // still followed by musicians today：今天的乐手也这样演奏
           { at: 37, run: () => { auto2('bal', 'musicians today'); } },
         ],
         tableau: [() => { RIM.chopin.to = 0.45; }, () => { RIM.bal.to = 0.3; RIM.chopin.to = 0.2; }, () => { RIM.bal.to = 0.4; }],
@@ -1011,21 +1051,22 @@ export default {
       },
       p7: {
         anchors: {
-          chopin: (t) => (/music|It/.test(t || '') || !SX.church.g.visible ? new V3(-0.14, 0.42, -0.12) : toTH(SX.church.g, 0, 0.3, 0.04)),
-          bal: (t) => (/school/.test(t || '') ? tabTop('students') : /pianist/.test(t || '') ? tabTop('concert') : /film|TV/.test(t || '') ? tabTop('tv') : /listener/.test(t || '') ? tabTop('listeners') : /world/.test(t || '') ? new V3(0.05, 0.24, 0.05) : toTH(SX.crowdG, 0, 0.24, 0)),
+          chopin: (t) => (/music|It/.test(t || '') || !SX.church.g.visible ? toTH(OBJ.piano.g, 0, 0.46, 0) : toTH(SX.church.g, 0, 0.5, 0.05)),
+          bal: (t) => (/school/.test(t || '') ? toTH(SX.school7.g, 0, 0.22, 0) : /pianist/.test(t || '') ? toTH(SX.student.root, 0, 0.36, 0) : /film|TV/.test(t || '') ? toTH(SX.tv.g, 0, 0.3, 0) : /listener/.test(t || '') ? thPos(SX.elder.root, 0.4) : toTH(SX.crowdG, 0, 0.42, 0)),
         },
         beats: [
-          { at: 0, run: () => { ensurePaper(); G.growTo = R; blob.userData.to = 0.6; mood('dusk'); if (!OBJ.piano.g.visible) pianoOn(0); OBJ.plTo = 0.4; focus('chopin', { ang: 0.14, I: 1.1 }); } },          // When Chopin died …
+          { at: 0, run: () => { G.growTo = 0; G.floorTo = 0; blob.userData.to = 0; rise(SX.plaza, 0); mood('dusk'); pianoAt(-0.3, 0.15); pianoOn(0.2); OBJ.plTo = 0.4; focus('chopin', { ang: 0.16, I: 1.1 }); } },          // When Chopin died …：黄昏，广场上他还在弹
           { at: 2, run: () => { popOut(OBJ.chopin); MEL.sTo = 0; OBJ.plTo = 0; SX.lidTo = 1; } },          // died：弹琴的人不见了，琴盖慢慢合上
-          { at: 7, run: () => { rise(SX.church, 0); } },
-          { at: 8, run: () => { SX.crowdG.visible = true; SX.march = 0; SX.marchTo = 1; for (const P of SX.mourners) { P.root.position.x = P.x0; P.to = 0; } look('bal', () => new V3(0.12, 0.05, 0.08), { ang: 0.32, I: 0.9 }); auto2('bal', 'thousands of people'); } },          // thousands of people travelled from faraway countries：黑纸剪影从两边走来
-          { at: 19, run: () => { mood('day'); sink(SX.church, 0.3); SX.marchTo = 0; for (const P of SX.mourners) P.to = 0; SX.crowdG.visible = false; SP.Ito = 0.4; } },          // Today：天亮，剪影倒回书里
-          { at: 20, run: () => { SX.lidTo = 0; MEL.sTo = 1; MEL.delay = 0.3; WAVE.m.position.copy(toTH(OBJ.piano.g, 0, 0.006, 0)); WAVE.t = 0; WAVE.hit = true; auto2('bal', 'people around the world'); } },          // people around the world still listen：琴盖又打开，琴声荡开
+          { at: 6, run: () => { rise(SX.church, 0); } },          // 玛德莲教堂立起来
+          { at: 8, run: () => { SX.crowdG.visible = true; SX.mourners.forEach((P, i) => { P.root.position.copy(P.from); for (const m of P.clothes) m.userData.base.copy(P.black); popIn(P, 0.1 + i * 0.12); walkTo(P, P.to, 1.9, 0.15 + i * 0.12, [0.02, -0.2]); }); look('bal', () => new V3(0.24, 0.06, 0.12), { ang: 0.32, I: 0.9 }); auto2('bal', 'thousands of people'); } },          // thousands of people travelled from faraway countries：一身黑的人从远处走来，停在教堂前
+          { at: 19, run: () => { mood('day'); sink(SX.church, 0.3); SX.colorTo = 1; SX.mourners.forEach((P) => turnTo(P, -0.3, 0.15)); SP.Ito = 0.5; } },          // Today：天亮，教堂沉下去，同一群人的衣服有了颜色，转身向着钢琴
+          { at: 20, run: () => { auto2('bal', 'people around the world'); } },
+          { at: 24, run: () => { SX.lidTo = 0; MEL.sTo = 1; MEL.delay = 0.4; } },          // still listen：琴盖打开，琴声又响起来
           { at: 28, run: () => { rimOn('chopin', 0.8, true); auto2('chopin', 'moving and often sad music'); } },
-          { at: 35, run: () => { SX.tab.students.to = 1; auto2('bal', 'music schools'); } },          // studied in music schools
-          { at: 39, run: () => { SX.tab.concert.to = 1; auto2('bal', 'pianists'); } },          // played by pianists
-          { at: 42, run: () => { SX.tab.tv.to = 1; auto2('bal', 'films and on TV'); } },          // heard in films and on TV
-          { at: 49, run: () => { SX.tab.listeners.to = 1; auto2('bal', 'listeners young and old'); } },          // loved by listeners young and old
+          { at: 35, run: () => { rise(SX.school7, 0); auto2('bal', 'music schools'); } },          // studied in music schools：音乐学校立起来
+          { at: 39, run: () => { popIn(SX.student, 0.1); OBJ.plTo = 1; auto2('bal', 'pianists'); } },          // played by pianists：有人坐到琴前弹
+          { at: 42, run: () => { rise(SX.tv, 0); auto2('bal', 'films and on TV'); } },          // heard in films and on TV：一台电视
+          { at: 49, run: () => { popIn(SX.child); popIn(SX.elder, 0.2); faceTo(SX.child, -0.3, 0.15); faceTo(SX.elder, -0.3, 0.15); auto2('bal', 'listeners young and old'); } },          // loved by listeners young and old：一老一小
         ],
         tableau: [() => { RIM.bal.to = 0.35; }, () => { RIM.chopin.to = 0.3; }, () => { RIM.chopin.to = 0.3; }],
       },
@@ -1051,7 +1092,8 @@ export default {
       SX.grow = damp(SX.grow, SX.growTo, 2.2, dt); if (SX.kid.root.visible && !SX.kid.sxPop) SX.kid.root.scale.setScalar(SX.grow);
       if (SX.kidWalk) { const w = SX.kidWalk; w.t += dt / w.dur; if (w.t >= 0) { const k = clamp01(w.t), u = w.u0 + (w.u1 - w.u0) * ease(k), sg = Math.sign(w.u1 - w.u0) || 1; SX.kidU = u; SX.kid.root.position.copy(pathAt(u)); const tg = SX.pathC.getTangentAt(Math.min(0.999, Math.max(0.001, u))); if (k < 1) { SX.kid.root.rotation.y = Math.atan2(tg.x * sg, tg.z * sg); SX.kid.sxYaw = null; } walkLegs(SX.kid, t * 9, k < 1 ? 1 : 0); if (k >= 1) { SX.kidWalk = null; walkLegs(SX.kid, 0, 0); turnTo(SX.kid, SX.kid.root.position.x, 0.8); } } }
       SX.roadK = damp(SX.roadK, SX.roadTo, 1.3, dt); if (SX.road.visible) { SX.road.geometry.setDrawRange(0, Math.floor(SX.roadN * SX.roadK) * 6); if (SX.roadTo === 0 && SX.roadK < 0.01) SX.road.visible = false; }
-      if (SX.pianoMove && (!OBJ.piano.g.visible || OBJ.piano.t < 0.02)) { const m = SX.pianoMove; OBJ.piano.g.position.x = m.x; OBJ.piano.g.position.z = m.z; SX.pianoMove = null; if (m.up) rise(OBJ.piano, 0.05); WAVE.m.position.set(m.x, 0.006, m.z); }
+      if (SX.pianoMove && (!OBJ.piano.g.visible || OBJ.piano.t < 0.02)) { const m = SX.pianoMove; OBJ.piano.g.position.x = m.x; OBJ.piano.g.position.z = m.z; SX.pianoLift = m.lift; SX.pianoMove = null; if (m.up) rise(OBJ.piano, 0.05); WAVE.m.position.set(m.x, 0.006, m.z); }
+      OBJ.piano.g.position.y += SX.pianoLift || 0;          // 第 2 段钢琴在舞台上
       // 第 1、2 段：脱帽、鼓掌
       SX.hatK = damp(SX.hatK, SX.hatTo, 3, dt); SX.clapK = damp(SX.clapK, SX.clapTo, 3, dt);
       for (const P of SX.gents) {
@@ -1085,14 +1127,15 @@ export default {
       SX.parisGlow = damp(SX.parisGlow, SX.parisGlowTo, 1.4, dt); SX.lamp.intensity = 0; if (SX.paris && SX.paris.g.visible) SX.lamp.position.copy(toTH(SX.paris.g, 0, 0.12, 0.1));
       // 第 7 段：琴盖；剪影走来、倒下；今天的剪影立起来
       SX.lid = damp(SX.lid, SX.lidTo, 1.1, dt); if (OBJ.pLid) { OBJ.pLid.rotation.z = 0.62 * (1 - SX.lid); OBJ.pProp.visible = SX.lid < 0.12; }
-      if (SX.townV) {
-        SX.march = damp(SX.march, SX.marchTo, 0.42, dt);
-        SX.mourners.forEach((P, i) => {
-          if (SX.marchTo > 0) { const k = clamp01((SX.march - P.d * 0.5) / 0.55); if (k > 0) P.to = 1; const e = ease(k), moving = k > 0 && k < 1 ? 1 : 0; P.root.position.x = P.x0 + (P.x1 - P.x0) * e; P.root.position.y = Math.abs(Math.sin(t * 7 + i * 1.3)) * 0.006 * moving; P.root.rotation.z = Math.sin(t * 7 + i * 1.3) * 0.035 * moving; }
-          P.k = damp(P.k, P.to, P.to > P.k ? 6 : 4, dt); P.apply();
-        });
-        for (const P of Object.values(SX.tab)) { P.k = damp(P.k, P.to, P.to > P.k ? 5 : 4, dt); P.apply(); }
+      // 第 7 段：送葬的人从右边走来，停在教堂前；Today 他们的衣服有了颜色，转身向着钢琴，跟着琴声轻轻晃
+      SX.colorK = damp(SX.colorK ?? 0, SX.colorTo ?? 0, 1.2, dt);
+      for (const P of SX.mourners) {
+        if (!P.root.visible) continue;
+        for (const m of P.clothes) m.userData.base.copy(P.black).lerp(P.bright, SX.colorK);
+        if (P.topHat) { const hk = 1 - SX.colorK; P.topHat.scale.setScalar(Math.max(0.001, hk)); P.topHat.visible = hk > 0.02; }
+        if (SX.colorK > 0.5 && MEL.s > 0.3 && !P.sxWalk) P.spine.rotation.z = Math.sin(t * 1.6 + P.H * 30) * 0.05; else P.spine.rotation.z = 0;
       }
+      if (OBJ.daisTo === 0 && OBJ.dais < 0.01 && OBJ.dcol.visible && CUR !== 'p5') OBJ.dcol.visible = OBJ.drim.visible = false;          // 第 5 段的红圆台沉下去以后收掉（别的段不留）
     };
     const auto2 = (ref, text) => { for (const g of GW) if (!g.tap) g.out = true; PH.phrase(ref, text, 'auto'); };          // 读到关键短语：它从它说的那个人、那样东西身上升起来（关了“飘出的英文”就只亮不飘字）
     // ── 临时对比：小剧场的画面风格（现在 / 手绘 / 手绘＋MR）。只换小剧场里的东西，书和桌面保持真实。
@@ -1485,7 +1528,7 @@ export default {
 .u7r .cmp.on{display:flex}
 .u7r .cmp button{border:1px solid rgba(120,100,60,.25);background:transparent;border-radius:999px;padding:5px 11px;font:12px/1 var(--song);color:#8a7d64;cursor:pointer}
 .u7r .cmp button.on{background:#2b2622;border-color:#2b2622;color:#fbf6ec}
-.u7r .bar .modes{margin-left:auto;align-self:flex-start;margin-top:4px;display:flex;gap:13px}.u7r .modes button{border:0;background:none;padding:3px 0 6px;font:13.5px/1 var(--song);color:#a2957a;cursor:pointer;border-bottom:2px solid transparent;transition:color .2s,border-color .2s}.u7r .modes button:hover{color:#5a4e3c}.u7r .modes button.on{color:#2b2622;border-bottom-color:#2b2622}.u7r .tl{display:flex;gap:4px;margin:16px 1px 0}.u7r .tl .sg{position:relative;flex:1 1 0;height:26px;cursor:pointer}.u7r .tl .sg i{position:absolute;left:0;right:0;top:3px;height:6px;border-radius:3px;background:rgba(120,100,60,.15);overflow:hidden;transition:background .2s}.u7r .tl .sg i b{display:block;height:100%;width:0;background:#c99a3e;transition:width .25s linear}.u7r .tl .sg:hover i{background:rgba(120,100,60,.26)}.u7r .tl .sg.on i{background:rgba(43,38,34,.2)}.u7r .tl .sg span{position:absolute;left:0;right:0;top:14px;text-align:center;font:600 11px/1 Georgia,serif;color:#ab9f86}.u7r .tl .sg.on span{color:#2b2622}.u7r .spd{display:flex;align-items:center;gap:11px;margin-top:6px}.u7r .spd .lbl{font:13px/1 var(--song);color:#6b5f48}.u7r .spd .rule{position:relative;flex:1;height:26px;cursor:ew-resize;touch-action:none;outline:none}.u7r .spd .rule .ln{position:absolute;left:0;right:0;top:15px;height:1px;background:rgba(90,78,60,.32)}.u7r .spd .rule .tk{position:absolute;top:11px;width:1px;height:4px;background:rgba(90,78,60,.3)}.u7r .spd .rule .tk.big{top:8px;height:7px;background:rgba(90,78,60,.55)}.u7r .spd .rule .kn{position:absolute;top:9px;width:13px;height:13px;margin-left:-6.5px;border-radius:50%;background:#2b2622;box-shadow:0 1px 4px rgba(0,0,0,.28);transition:left .08s}.u7r .spd .rule:focus-visible .kn{box-shadow:0 0 0 3px rgba(201,154,62,.45)}.u7r .spd .val{min-width:42px;text-align:right;font:600 13.5px/1 Georgia,serif;color:#2b2622;font-variant-numeric:tabular-nums}.u7r .pstrip{display:flex;align-items:center;gap:5px;margin-top:11px}
+.u7r .bar .modes{margin-left:auto;align-self:flex-start;margin-top:4px;display:flex;gap:13px;flex:0 0 auto;white-space:nowrap}.u7r .modes button{white-space:nowrap;border:0;background:none;padding:3px 0 6px;font:13.5px/1 var(--song);color:#a2957a;cursor:pointer;border-bottom:2px solid transparent;transition:color .2s,border-color .2s}.u7r .modes button:hover{color:#5a4e3c}.u7r .modes button.on{color:#2b2622;border-bottom-color:#2b2622}.u7r .tl{display:flex;gap:4px;margin:16px 1px 0}.u7r .tl .sg{position:relative;flex:1 1 0;height:26px;cursor:pointer}.u7r .tl .sg i{position:absolute;left:0;right:0;top:3px;height:6px;border-radius:3px;background:rgba(120,100,60,.15);overflow:hidden;transition:background .2s}.u7r .tl .sg i b{display:block;height:100%;width:0;background:#c99a3e;transition:width .25s linear}.u7r .tl .sg:hover i{background:rgba(120,100,60,.26)}.u7r .tl .sg.on i{background:rgba(43,38,34,.2)}.u7r .tl .sg span{position:absolute;left:0;right:0;top:14px;text-align:center;font:600 11px/1 Georgia,serif;color:#ab9f86}.u7r .tl .sg.on span{color:#2b2622}.u7r .spd{display:flex;align-items:center;gap:11px;margin-top:6px}.u7r .spd .lbl{font:13px/1 var(--song);color:#6b5f48}.u7r .spd .rule{position:relative;flex:1;height:26px;cursor:ew-resize;touch-action:none;outline:none}.u7r .spd .rule .ln{position:absolute;left:0;right:0;top:15px;height:1px;background:rgba(90,78,60,.32)}.u7r .spd .rule .tk{position:absolute;top:11px;width:1px;height:4px;background:rgba(90,78,60,.3)}.u7r .spd .rule .tk.big{top:8px;height:7px;background:rgba(90,78,60,.55)}.u7r .spd .rule .kn{position:absolute;top:9px;width:13px;height:13px;margin-left:-6.5px;border-radius:50%;background:#2b2622;box-shadow:0 1px 4px rgba(0,0,0,.28);transition:left .08s}.u7r .spd .rule:focus-visible .kn{box-shadow:0 0 0 3px rgba(201,154,62,.45)}.u7r .spd .val{min-width:42px;text-align:right;font:600 13.5px/1 Georgia,serif;color:#2b2622;font-variant-numeric:tabular-nums}.u7r .pstrip{display:flex;align-items:center;gap:5px;margin-top:11px}
 .u7r .pstrip .lbl{font:13px/1 var(--song);color:#6b5f48;margin-right:3px}
 .u7r .pstrip button{width:27px;height:27px;border-radius:50%;border:1px solid rgba(120,100,60,.24);background:transparent;font:600 12.5px/1 Georgia,serif;color:#8a7d64;cursor:pointer;transition:background .2s,color .2s}
 .u7r .pstrip button:hover{background:#fffaf0}
