@@ -52,7 +52,9 @@ const DEFAULTS = {
   keyLight: null,         // 指定主光（Object3D）
   prewarm: true,
   redKeep: 0,
-  fgKeep: 0,              // userData.inkFg 的材质（人物、琴）保留原色、不提白（1 = 原样）：前景是清楚的黑白红，背景是淡淡的冷灰             // 红色保留多少饱和度（0 = 和别的颜色一样去饱和，1 = 红色原样）          // 在后台把另一套程序编好、在 1 个像素里画一次（第一次切换不卡）
+  fgKeep: 0,
+  bgLine: 1,              // 背景（非 inkFg）的描边和折角线：1 = 和人物一样，0 = 背景不描线（只有人物有墨线，背景像刷出来的）
+  brush: 0,               // 背景的笔刷纹理（水粉一样一块块深浅）              // userData.inkFg 的材质（人物、琴）保留原色、不提白（1 = 原样）：前景是清楚的黑白红，背景是淡淡的冷灰             // 红色保留多少饱和度（0 = 和别的颜色一样去饱和，1 = 红色原样）          // 在后台把另一套程序编好、在 1 个像素里画一次（第一次切换不卡）
 };
 
 export function createWorldStyle(THREE, opts = {}) {
@@ -68,6 +70,7 @@ export function createWorldStyle(THREE, opts = {}) {
     lbwHatchP: { value: new V4(O.hatch * 2, O.hatchWidth * 2, O.hatchInk, O.grain) },
     lbwHatchQ: { value: new V4(O.hatchMid, O.crease * 2, O.redKeep, O.fgKeep) },
     lbwRimP: { value: new V4(O.rimBand, O.rimMix, 2, O.rimAdd) },
+    lbwBg: { value: new V4(O.bgLine, O.brush, 0, 0) },
     lbwHA: { value: new V3(-0.29, 0.86, 0.42).normalize() },
     lbwHB: { value: new V3(1, 0, 0) },
     lbwHC: { value: new V3(0, 0, 1) },
@@ -95,6 +98,7 @@ uniform vec4 lbwBand;
 uniform vec4 lbwHatchP;
 uniform vec4 lbwHatchQ;
 uniform vec4 lbwRimP;
+uniform vec4 lbwBg;
 uniform vec3 lbwHA;
 uniform vec3 lbwHB;
 uniform vec3 lbwHC;
@@ -207,6 +211,9 @@ ${LIGHT_LOOPS}
   lbwC = mix(vec3(lbwLuma(lbwC)), lbwC, mix(lbwPal.x, 1.0, lbwKeep));
   lbwC = mix(lbwC, lbwToS(lbwPaper), lbwPal.y * (1.0 - lbwKeep));
   lbwC *= lbwT;
+#ifndef LBW_FG
+  if (lbwBg.y > 0.0) { float lbwN1 = lbwNoise3(vLbwP * 38.0), lbwN2 = lbwNoise3(vec3(vLbwP.x * 7.0, vLbwP.y * 70.0, vLbwP.z * 7.0)); lbwC *= 1.0 + ((lbwN1 - 0.5) * 0.7 + (lbwN2 - 0.5) * 0.45) * lbwBg.y; }          // 背景像水粉刷出来的：一块块深浅、一道道笔触
+#endif
   lbwC = mix(lbwC, lbwInkS, (1.0 - lbwNd) * 0.06);
   float lbwFa = dot(vLbwP, lbwHA);
   float lbwFb = dot(vLbwP, lbwHB);
@@ -236,7 +243,12 @@ ${LIGHT_LOOPS}
   float lbwEd2 = 1e9;
   if (vLbwE.w > 1.5 && vLbwE.w < 2.5) { vec2 e = min(vLbwE.xy, 1.0 - vLbwE.xy) / lbwEw.xy; lbwEd2 = min(e.x, e.y); }
   else if (vLbwE.w > 2.5 && vLbwE.w < 3.5) { vec3 e = vLbwE.xyz / lbwEw.xyz; lbwEd2 = min(min(e.x, e.y), e.z); }
-  lbwC = mix(lbwC, lbwInkS, clamp(lbwHatchQ.y * 0.5 + 0.5 - lbwEd2, 0.0, 1.0) * 0.92);
+#ifdef LBW_FG
+  float lbwCr = 1.0;
+#else
+  float lbwCr = lbwBg.x;
+#endif
+  lbwC = mix(lbwC, lbwInkS, clamp(lbwHatchQ.y * 0.5 + 0.5 - lbwEd2, 0.0, 1.0) * 0.92 * lbwCr);
   vec3 lbwRim = max(totalEmissiveRadiance - lbwEm0, vec3(0.0));
   float lbwRm = max(max(lbwRim.r, lbwRim.g), lbwRim.b);
   float lbwRaa = length(vec2(dFdx(lbwRm), dFdy(lbwRm))) * 0.75 + 1e-4;
@@ -590,7 +602,7 @@ void main() {
     for (const r of hulls) {
       const { h, src } = r, m = src.material, first = Array.isArray(m) ? m[0] : m;
       h.material = first?.side === THREE.DoubleSide ? HM.open : HM.back;
-      let vis = ink && !src.userData?.noOutline && (Array.isArray(m) ? m.every(okMat) : okMat(m));
+      let vis = ink && !src.userData?.noOutline && (Array.isArray(m) ? m.every(okMat) : okMat(m)) && (O.bgLine > 0.5 || !!first?.userData?.inkFg);
       if (vis) { let o = src; while (o && o !== r.root) { if (!o.visible) { vis = false; break; } o = o.parent; } if (!o) vis = false; }
       if (vis) { h.layers.mask = src.layers.mask; h.renderOrder = src.renderOrder; if (src.isInstancedMesh) { h.count = src.count; if (h.instanceMatrix !== src.instanceMatrix) h.instanceMatrix = src.instanceMatrix; } }
       h.visible = vis;
@@ -698,7 +710,7 @@ void main() {
     U.lbwBand.value.x = O.lit; U.lbwBand.value.y = O.dark; U.lbwBand.value.w = O.ambient;
     U.lbwHatchP.value.z = O.hatchInk; U.lbwHatchP.value.w = O.grain; U.lbwHatchQ.value.x = O.hatchMid; U.lbwHatchQ.value.z = O.redKeep; U.lbwHatchQ.value.w = O.fgKeep;
     U.lbwRimP.value.x = O.rimBand; U.lbwRimP.value.y = O.rimMix; U.lbwRimP.value.w = O.rimAdd;
-    HU.lbwLineP.value.y = O.lineVar; HU.lbwLineP.value.z = O.lineLight;
+    HU.lbwLineP.value.y = O.lineVar; HU.lbwLineP.value.z = O.lineLight; U.lbwBg.value.set(O.bgLine, O.brush, 0, 0); syncHulls();
   }
 
   return {
