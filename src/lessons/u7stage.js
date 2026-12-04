@@ -862,7 +862,7 @@ export default {
     const ROAD = [[0.29, -0.08], [0.33, 0.0], [0.35, 0.1], [0.31, 0.19], [0.2, 0.23], [0.08, 0.21], [-0.02, 0.18], [-0.1, 0.17], [-0.17, 0.17]].map(([x, z]) => new V3(x, 0, z));
     const STOP = { village: 0, school: 1, vienna: 3, paris: 8 };
     const MAPC = new V3(0.02, 0, 0.04), FGHOME = new V3(0, 0, 0.07);          // 第 6 段地图撕开的那一点：跳舞的人站在那儿
-    const TOWER = new V3(0.33, 0.045, -0.2);
+    const TOWER = new V3(0.39, 0.045, -0.24);
     const buildMore = () => {
       frameBox('stage', -0.02, 0.23, 0.0, 0.8, 0.41, 0.85, TH); frameBox('stageC', -0.02, 0.21, 0.09, 0.8, 0.45, 1.03, TH);          // 七段共用的取景：整个小剧场是主体，书在它四周
       // 第 1、2 段：舒曼和两位绅士（礼帽能摘下来）
@@ -1196,10 +1196,10 @@ export default {
       SX.litN = damp(SX.litN, SX.litTo, SX.litTo < SX.litN ? 4 : 0.9, dt); SX.candleG.scale.y = SX.stage2.to > 0 ? 1 : Math.max(0.001, SX.stage2.g.scale.y); if (SX.stage2.to === 0 && SX.candleG.scale.y < 0.06) SX.candleG.visible = false; SX.flames.forEach((f, i) => { const on = i < SX.litN ? 1 : 0; f.material.opacity = damp(f.material.opacity, on * (0.9 + Math.sin(t * 9 + i) * 0.08), 10, dt); f.scale.y = 1.9 + Math.sin(t * 11 + i * 1.7) * 0.22; }); SX.footLight.intensity = (SX.litN / 30) * 0.22; if (SX.litTo === 0 && SX.litN < 0.05) SX.candleG.visible = false; if (SX.stage2.to === 0) { SX.flames.forEach((f) => { f.material.opacity *= SX.candleG.scale.y; }); SX.footLight.intensity *= SX.candleG.scale.y; }
       SX.spiK = damp(SX.spiK, SX.spiTo, SX.spiTo < SX.spiK ? 4 : 0.5, dt);
       if (SX.spiG.visible) {
-        const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e3 = new THREE.Euler(), sc = new V3(), p = new V3(), slot = new V3(), src = toTH(OBJ.pg, 0, 0.16, -0.1).sub(SX.spiG.position);
+        const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e3 = new THREE.Euler(), sc = new V3(), p = new V3(), slot = new V3(), src = toTH(OBJ.pg, 0.12, 0.2, -0.12).sub(SX.spiG.position);          // 从琴盖掀开的那一侧飞出来（琴身外、琴盖下沿），不从琴身里穿出
         for (let i = 0; i < SX.spiN; i++) {
           const e = clamp01((SX.spiK * 1.25 - i / SX.spiN) * 5), f = ease(e), a = i * 0.36 + t * 0.12; slot.set(Math.cos(a) * 0.058, 0.012 + i * 0.0023, Math.sin(a) * 0.058);
-          p.copy(src).lerp(slot, f); p.y += Math.sin(e * Math.PI) * 0.12; e3.set(0.08 + (1 - f) * 2.2, -a - (1 - f) * 3, 0.18); q.setFromEuler(e3); sc.setScalar(e > 0 ? 1 : 0.001); m4.compose(p, q, sc); SX.spiIM.setMatrixAt(i, m4);
+          p.copy(src).lerp(slot, f); p.y += Math.sin(Math.min(1, e * 1.4) * Math.PI * 0.5) * (1 - f) * 0.16 + Math.sin(e * Math.PI) * 0.06; e3.set(0.08 + (1 - f) * 2.2, -a - (1 - f) * 3, 0.18); q.setFromEuler(e3); sc.setScalar(e > 0 ? 1 : 0.001); m4.compose(p, q, sc); SX.spiIM.setMatrixAt(i, m4);
         }
         SX.spiIM.instanceMatrix.needsUpdate = true; if (SX.spiTo === 0 && SX.spiK < 0.02) SX.spiG.visible = false;
       }          // 两百多页：从他的琴里一页页飞出来，绕着往上叠；整座塔慢慢转
