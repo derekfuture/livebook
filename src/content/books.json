@@ -5105,7 +5105,8 @@
      480,
      600
     ],
-    "label": "Section B 1b · 书中间的一出戏"
+    "label": "Section B 1b · 书中间的一出戏",
+    "noFigure": true
    }
   ]
  }

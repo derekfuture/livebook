@@ -483,7 +483,7 @@ export default {
       }
     };
     const rimOn = (k, v = 1, pulse = false) => { const r = RIM[k]; if (!r) return; if (pulse) { r.pulse = 0; r.peak = v; } else r.to = v; };
-    const bump = (k) => { BUMP[k] = 0; };
+    const bump = (k) => {};          // 说到谁不再跳一下（作者：钢琴和人一直跳，很奇怪），只亮
     // 结构光（二）：两样东西之间的关系——目光是一束淡淡的光，从看的人落到被看的人（光带顺着看的方向流）
     const gazeMat = new THREE.ShaderMaterial({
       uniforms: { uT: { value: 0 }, uA: { value: 0 }, uC: { value: new THREE.Color(0x8fb2ff) } },
@@ -856,15 +856,16 @@ export default {
     };
     const townPiece = (g, s, x, z, ry) => { g.scale.setScalar(s); const w = new THREE.Group(); w.add(g); const P = piece(w, x, z, false); w.rotation.y = ry; return P; };
     const CAM = { framed: false };
-    const camBack = () => setFrame('stage', DIR.play);          // 关掉拆开的句子、点开的临时镜头之后：回到读的时候的那个取景
-    const camHome = () => { if (CAM.framed) return; CAM.framed = true; setFrame('stage', DIR.play); };          // 第一次开始读时取一次景；之后七段都是同一个取景，镜头交给读的人，不再自己动（作者：没要求主动掌镜，主体、空间范围、视觉范围要统一）
+    const frKey = () => (S.L.pcard ? 'stageC' : 'stage');
+    const camBack = () => setFrame(frKey(), DIR.play);          // 关掉拆开的句子、点开的临时镜头之后：回到读的时候的那个取景
+    const camHome = () => { if (CAM.framed) return; CAM.framed = true; setFrame(frKey(), DIR.play); };          // 第一次开始读时取一次景；之后七段都是同一个取景，镜头交给读的人，不再自己动（作者：没要求主动掌镜，主体、空间范围、视觉范围要统一）
     // 第 3 段：地图的投影（经度 → x，纬度 → z，北在后、西在左，和第 6 段一个方向）；路沿着他真走过的方向
     const ROAD = [[0.29, -0.08], [0.33, 0.0], [0.35, 0.1], [0.31, 0.19], [0.2, 0.23], [0.08, 0.21], [-0.02, 0.18], [-0.1, 0.17], [-0.17, 0.17]].map(([x, z]) => new V3(x, 0, z));
     const STOP = { village: 0, school: 1, vienna: 3, paris: 8 };
     const MAPC = new V3(0.02, 0, 0.04), FGHOME = new V3(0, 0, 0.07);          // 第 6 段地图撕开的那一点：跳舞的人站在那儿
     const TOWER = new V3(0.33, 0.045, -0.2);
     const buildMore = () => {
-      frameBox('stage', -0.02, 0.23, 0.0, 0.8, 0.41, 0.85, TH);          // 七段共用的取景：整个小剧场是主体，书在它四周
+      frameBox('stage', -0.02, 0.23, 0.0, 0.8, 0.41, 0.85, TH); frameBox('stageC', -0.02, 0.21, 0.09, 0.8, 0.45, 1.03, TH);          // 七段共用的取景：整个小剧场是主体，书在它四周
       // 第 1、2 段：舒曼和两位绅士（礼帽能摘下来）
       SX.gents = [figure('nobleMan', 0.35, { coat: 0x2a1f19, hair: 0x1e1814 }), figure('nobleMan', 0.34, { coat: 0x181c27, hair: 0x6a5e50 }), figure('nobleMan', 0.335, { coat: 0x1c241c, hair: 0x3a2e22 })]; SX.sp = { lean: 0, talk: 0, wow: 0 }; SX.spTo = { lean: 0, talk: 0, wow: 0 };
       SX.gentHome = [new V3(0.0, 0, -0.27), new V3(0.15, 0, -0.33), new V3(0.26, 0, -0.2)]; SX.gentFrom = [new V3(0.36, 0, -0.27), new V3(0.37, 0, -0.33), new V3(0.37, 0, -0.2)];
@@ -1828,7 +1829,7 @@ export default {
       const tgs = mk('div', 'tgs');
       for (const [key, name] of [['pcard', '段落卡'], ['wcard', '词卡'], ['light', '画面高亮'], ['words', '飘出的英文'], ['terms', '词性标注'], ['snd', '声音']]) {
         const b = mk('button', 'tg'), i = mk('i', `mk-${key}`, key === 'words' ? 'Aa' : key === 'terms' ? '主' : key === 'pcard' ? '¶' : key === 'wcard' ? '词' : key === 'snd' ? '♪' : ''); b.append(i, document.createTextNode(name));
-        b.onclick = () => { S.L[key] = !S.L[key]; layerSync(); panelSync(); }; tgs.append(b); PNL.tog[key] = b;
+        b.onclick = () => { S.L[key] = !S.L[key]; layerSync(); panelSync(); if (key === 'pcard' && CAM.framed) camBack(); }; tgs.append(b); PNL.tog[key] = b;
       }
       ctl.append(tgs);
       const sty = mk('div', 'u7seg sty'); sty.append(mk('span', 'lbl', '画风'));          // 画风单独一行：写实、手绘、非凡之爱（定了再收）
@@ -1992,7 +1993,7 @@ export default {
         if (!FF) syncOverlay();
         // 地面铺开、换成地板；影子
         if (G.growTo === 0 && G.grow > 0.01) { G.holdT = (G.holdT || 0) + dt; OBJ.ground.position.y = -0.002; if (floorsUp(null) === 1) G.grow = 0; else if (G.holdT > 0.9) G.grow = damp(G.grow, 0, 1.6, dt); } else { G.holdT = 0; OBJ.ground.position.y = 0; G.grow = damp(G.grow, G.growTo, 1.6, dt); } G.floor = damp(G.floor, G.floorTo, 1.1, dt); GU.uGrow.value = G.grow; GU.uFloor.value = G.floor;
-        TH.position.y = FLOAT + Math.sin(t * 0.9) * 0.0025;
+        TH.position.y = FLOAT;          // 小剧场不再上下浮动
         if (blob) blob.material.opacity = damp(blob.material.opacity, (blob.userData.to || 0) * clamp01(G.grow / R), 2, dt);
         // 布景片：从地里长出来、沉回去
         for (const P of PIECES) {
