@@ -1055,7 +1055,7 @@ export default {
         anchors: { chopin: (t) => (/30|concert/.test(t || '') ? new V3(0, 0.16, 0.06) : /200|works|composer/.test(t || '') && SX.spiG.visible ? toTH(SX.spiG, -0.17, 0.6, 0) : toTH(OBJ.piano.g, 0, 0.46, 0)), bal: () => thPos(SX.gentG, 0.42) },
         beats: [
           { at: 0, run: () => { G.growTo = 0; G.floorTo = 0; blob.userData.to = 0; rise(SX.stage2, 0); OBJ.chandTo = 0; mood('candle'); pianoAt(-0.05, -0.17, 0.045); pianoOn(0.2); focus('chopin', { ang: 0.2, I: 1.0 }); MEL.sTo = 1; MEL.delay = 0.6; SX.hatTo = 0; SX.gentG.visible = true;
-            [[-0.16, 0.2], [0.02, 0.25], [0.19, 0.2]].forEach(([x, z], i) => { const P = SX.gents[i], to = new V3(x, 0, z); if (!P.root.visible) { P.root.position.copy(to); popIn(P, 0.25 + i * 0.15); turnTo(P, x * 0.4, -0.3); } else walkTo(P, to, 1.6, i * 0.15, [x * 0.4, -0.3]); }); } },          // 音乐会：台上是他和琴，台下三位绅士面向舞台
+            [[-0.37, 0.2], [0.3, 0.24], [0.4, 0.13]].forEach(([x, z], i) => { const P = SX.gents[i], to = new V3(x, 0, z); if (!P.root.visible) { P.root.position.copy(to); popIn(P, 0.25 + i * 0.15); turnTo(P, -0.05, -0.17); } else walkTo(P, to, 1.6, i * 0.15, [-0.05, -0.17]); }); } },          // 音乐会：台上是他和琴，台下三位绅士面向舞台
           { at: 5, run: () => { rimOn('chopin', 0.8, true); mood('gold'); auto2('chopin', 'one of the greatest musicians'); } },
           { at: 12, run: () => { mood('candle'); } },
           { at: 18, run: () => { SX.clapTo = 1; ACT.bal.dimTo = 0; SX.gents.forEach((P) => setFace(P, 'smile')); sfx('applause'); } },          // he was celebrated as …：台下鼓掌
