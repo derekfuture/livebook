@@ -1138,7 +1138,7 @@ export default {
     };
 
     // ── 状态
-    const S = { mode: 'idle', si: 0, wi: -1, bi: 0, ts: 1, tsTo: 1, t: 0, endFreeze: false, readPos: 0, sayEnd: 0, hover: false, pulsed: new Set(), rate: 1, L: { light: true, ring: false, words: true, terms: true } };
+    const S = { mode: 'idle', si: 0, wi: -1, bi: 0, ts: 1, tsTo: 1, t: 0, endFreeze: false, readPos: 0, sayEnd: 0, hover: false, pulsed: new Set(), rate: 1, flow: 'cont', contT: 0, L: { light: true, ring: false, words: true, terms: true } };
     const audio = new Audio(); audio.preload = 'auto'; audio.src = AUD + 'p5.m4a';
     let fake = null;
     const tNow = () => (fake ? fake.t : audio.currentTime);
@@ -1233,6 +1233,7 @@ export default {
       const th = TH.position; lo.min(new V3(th.x - 0.62, 0.02, th.z - 0.62)); hi.max(new V3(th.x + 0.62, 1.18, th.z + 0.62)); frames.play.position.copy(lo).add(hi).multiplyScalar(0.5); frames.play.scale.set((hi.x - lo.x) / 2.05, (hi.y - lo.y) / 1.16, (hi.z - lo.z) / 1.36);          // 这个框本身是 2.05 × 1.16 × 1.36
     };
     const setPara = (key, frame = true) => {
+      S.contT = 0;
       if (key !== 'p5' && !PARA_DATA[key]) return;
       expClose(true); if (overlay) clearTap(); audio.pause(); fake = null; S.mode = 'idle'; S.endFreeze = false; S.sayEnd = 0; S.tsTo = 1;
       CUR = key;
@@ -1493,7 +1494,7 @@ export default {
 .u7r .cmp.on{display:flex}
 .u7r .cmp button{border:1px solid rgba(120,100,60,.25);background:transparent;border-radius:999px;padding:5px 11px;font:12px/1 var(--song);color:#8a7d64;cursor:pointer}
 .u7r .cmp button.on{background:#2b2622;border-color:#2b2622;color:#fbf6ec}
-.u7r .pstrip{display:flex;align-items:center;gap:5px;margin-top:11px}
+.u7r .flow{display:flex;align-items:center;gap:7px;margin-top:12px}.u7r .flow .lbl{font:13px/1 var(--song);color:#6b5f48}.u7r .flow .gap{flex:1}.u7r .u7seg{flex:0 0 auto;white-space:nowrap;display:inline-flex;border:1px solid rgba(120,100,60,.26);border-radius:999px;overflow:hidden;background:#fffdf7}.u7r .u7seg button{white-space:nowrap;border:0;background:transparent;padding:6px 11px;font:12.5px/1 var(--song);color:#8a7d64;cursor:pointer;transition:background .2s,color .2s}.u7r .u7seg button+button{border-left:1px solid rgba(120,100,60,.16)}.u7r .u7seg button:hover{background:#fff6e6}.u7r .u7seg button.on{background:#2b2622;color:#fbf6ec}.u7r .pstrip{display:flex;align-items:center;gap:5px;margin-top:11px}
 .u7r .pstrip .lbl{font:13px/1 var(--song);color:#6b5f48;margin-right:3px}
 .u7r .pstrip button{width:27px;height:27px;border-radius:50%;border:1px solid rgba(120,100,60,.24);background:transparent;font:600 12.5px/1 Georgia,serif;color:#8a7d64;cursor:pointer;transition:background .2s,color .2s}
 .u7r .pstrip button:hover{background:#fffaf0}
@@ -1517,7 +1518,7 @@ export default {
 .u7r .star.lit{text-shadow:0 0 10px rgba(200,144,42,.75)}
 .u7r .hint{min-height:18px;margin:2px 0 0;font:italic 13px/1.4 Georgia,var(--song);color:#8a7d64}
 `;
-    const PNL = { el: null, words: new Map(), stars: [], play: null, ring: null, icon: null, sub: null, rateBtn: null, hint: null, tog: {}, xr: null, swB: [], cmp: null, cmpB: [], style: null, paraB: [], txt: null, metaB: null, styB: [] };
+    const PNL = { el: null, words: new Map(), stars: [], play: null, ring: null, icon: null, sub: null, rateBtn: null, hint: null, tog: {}, xr: null, swB: [], cmp: null, cmpB: [], style: null, paraB: [], txt: null, metaB: null, styB: [], flowB: [], rateB: [] };
     let TOTAL = WORDS.words[WORDS.words.length - 1].e;
     const MARKS5 = [{ un: [8, 9, 10, 11, 12, 13, 14, 15, 'a16'], bx: [17, 18, 19] }, { un: [], bx: [24, 26] }, { un: [33, 34, 35, 36, 37, 38, 40, 41, 42, 43, 44, 45, 46, 47, 48], bx: [39] }];
     let MARKS = MARKS5;
@@ -1530,8 +1531,10 @@ export default {
       const bar = mk('div', 'bar');
       PNL.play = mk('button', 'play'); PNL.play.title = '空格'; PNL.play.onclick = () => toggle(); PNL.ring = mk('span', 'ring'); PNL.icon = mk('span', 'ic'); PNL.play.append(PNL.ring, PNL.icon);
       const meta = mk('div', 'meta'); PNL.sub = mk('span', '', ''); PNL.metaB = mk('b', '', 'Paragraph 5'); meta.append(PNL.metaB, PNL.sub);
-      PNL.rateBtn = mk('button', 'rate', '1×'); PNL.rateBtn.title = '语速'; PNL.rateBtn.onclick = () => { const rs = [0.75, 1, 1.25]; S.rate = rs[(rs.indexOf(S.rate) + 1) % rs.length]; audio.playbackRate = S.rate; panelSync(); };
-      bar.append(PNL.play, meta, PNL.rateBtn); ctl.append(bar);
+      const flow = mk('div', 'flow'), fseg = mk('div', 'u7seg'), rseg = mk('div', 'u7seg'); flow.append(mk('span', 'lbl', '朗读'), fseg); rseg.title = '语速'; rseg.classList.add('rate');          // 读到哪停：一直读下去 / 每段读完停 / 每句读完停；语速三档都摆出来，点哪档就是哪档
+      for (const [v, name, tip] of [['cont', '连续', '一直读下去，七段接着读'], ['para', '每段停', '每段读完停一下'], ['sent', '每句停', '每句读完停一下，好讲']]) { const b = mk('button', '', name); b.title = tip; b.onclick = () => { S.flow = v; panelSync(); }; fseg.append(b); PNL.flowB.push([v, b]); }
+      for (const [v, name] of [[0.75, '慢'], [1, '正常'], [1.25, '快']]) { const b = mk('button', '', name); b.title = `${v}×`; b.onclick = () => { S.rate = v; audio.playbackRate = v; panelSync(); }; rseg.append(b); PNL.rateB.push([v, b]); }
+      bar.append(PNL.play, meta, rseg); ctl.append(bar, flow);
       const tgs = mk('div', 'tgs');
       for (const [key, name] of [['light', '画面高亮'], ['words', '飘出的英文'], ['terms', '词性标注']]) {
         const b = mk('button', 'tg'), i = mk('i', `mk-${key}`, key === 'words' ? 'Aa' : key === 'terms' ? '主' : ''); b.append(i, document.createTextNode(name));
@@ -1580,7 +1583,7 @@ export default {
       PNL.styB.forEach(([v, b]) => b.classList.toggle('on', STY.mode === v)); const pno = CUR.slice(1); PNL.metaB.textContent = `Paragraph ${pno}`; PNL.paraB.forEach((b, i) => b.classList.toggle('on', String(i + 1) === pno));
       PNL.ring.style.setProperty('--p', `${Math.round(clamp01(OV.readT / TOTAL) * 100)}%`);
       PNL.sub.textContent = EXP.on ? `第 ${EXP.si + 1} 句 · 句子结构` : S.mode === 'idle' ? `第 ${CUR.slice(1)} 段 · 点圆键开始朗读` : playing ? '朗读中…' : S.endFreeze ? (S.si >= SENT.length - 1 && NEXTP[CUR] ? `读完第 ${CUR.slice(1)} 段 · 点圆键读下一段` : `读完第 ${S.si + 1} 句 · 点词${ANAT5[S.si] ? '，或点 ✦ 看结构' : ''}`) : '停在这里 · 点词看它是谁';
-      PNL.rateBtn.textContent = `${S.rate}×`;
+      PNL.flowB.forEach(([v, b]) => b.classList.toggle('on', S.flow === v)); PNL.rateB.forEach(([v, b]) => b.classList.toggle('on', S.rate === v));
       PNL.hint.textContent = EXP.on ? '点一块，看它说的是谁、怎么读、什么意思；再点 ✦ 或空格，句子合回书上。' : '';
       const chunk = OV.chunk >= 0 && OV.upto != null ? CHUNKS[OV.chunk].slice(0, CHUNKS[OV.chunk].indexOf(OV.upto) + 1) : [], M = OV.marks >= 0 ? MARKS[OV.marks] : null, cls = { folk: 'fo', bal: 'ba', chopin: 'ch' };
       for (const [p, sp] of PNL.words) {
@@ -1683,7 +1686,8 @@ export default {
           if (cur != null) { OV.upto = cur; OV.chunk = CHUNKS.findIndex((Cc) => Cc.includes(cur)); }
           for (const k in REFS) REFS[k].spans.forEach((sp, j) => { const id = k + j; if (!S.pulsed.has(id) && startOf(sp[0]) <= tt + 0.02) { S.pulsed.add(id); if (S.L.ring) pulseRing(k); if (S.L.light) rimOn(k, 0.9, true); } });          // 说到谁：他自己亮一下（结构光），脚下的光圈亮一下（光圈）
           while (S.bi < BEATS.length && wi >= BEATS[S.bi].at) { BEATS[S.bi].run(); S.bi++; }
-          const [, endW] = SENT[S.si]; if (wi >= endW && tt >= ws[endW].e + 0.15) freeze();
+          const [, endW] = SENT[S.si]; if (wi >= endW && tt >= ws[endW].e + 0.15) { const last = S.si >= SENT.length - 1; if (S.flow === 'sent' || (last && (S.flow === 'para' || !NEXTP[CUR]))) freeze(); else if (!last) S.si++; else if (!S.contT) S.contT = now() + 0.9; }          // 每句停 / 每段停 / 连续：连续时一段读完，停一口气接着读下一段
+          if (S.contT && now() >= S.contT) { S.contT = 0; const nx = NEXTP[CUR]; if (nx) { setPara(nx); play(); } }
         } else if (S.sayEnd && !fake && audio.currentTime >= S.sayEnd) { audio.pause(); S.sayEnd = 0; }
         syncOverlay();
         // 地面铺开、换成地板；影子
@@ -1751,7 +1755,7 @@ export default {
       debug: {
         get S() { return S; },
         get at() { return { mode: S.mode, si: S.si, wi: S.wi }; },
-        play, freeze, resume, pause,
+        play, freeze, resume, pause, flow: (v) => { S.flow = v; panelSync(); },
         tap: (p) => tapPiece(p), tapActor: (k) => tapActor(k), clearTap,
         get MEL() { return MEL; },
         para: (k) => setPara(k),
@@ -1759,7 +1763,7 @@ export default {
         exp: { open: (si) => expOpen(si), step: (d) => expStep(d), close: () => expClose(), tap: (id) => expTap(expBy(id)), set: (v) => expSet(v) },
         layer: (key, on) => { S.L[key] = on; layerSync(); },
         qa: [
-          { name: '书上', run: () => {}, wait: 2 },
+          { name: '书上', run: () => { S.flow = 'sent'; }, wait: 2 },
           { name: '翻到第 5 段', run: () => setPara('p5'), wait: 1 },
           { name: '读第 5 段第一句', run: () => play(), wait: 10 },
           { name: '停下来点 looked', run: () => tapPiece(11), wait: 3 },
