@@ -22,8 +22,9 @@
 ## 步骤
 
 ```
-python3 tools/reading/words.py tools/reading/lessons/<id> --tts --align   # 取词、合成朗读、对齐时间
-python3 tools/reading/wordtts.py tools/reading/lessons/<id>               # 单词、短语的单独发音
+UV="uv run --offline --python 3.12 --with mlx-audio --with mlx-whisper --with misaki[en] --with pymupdf"
+$UV python tools/reading/words.py tools/reading/lessons/<id> --tts --align   # 取词、合成朗读、对齐时间（要先写好 spec.json）
+$UV python tools/reading/wordtts.py tools/reading/lessons/<id>               # 单词、短语的单独发音（要先写好 paras_def.py 的 note）
 python3 tools/reading/make_lesson.py tools/reading/lessons/<id>           # 组装 src/lessons/<id>.js，登记到书页
 node --check src/lessons/<id>.js
 ```
