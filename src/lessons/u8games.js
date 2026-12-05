@@ -2317,6 +2317,18 @@ function rain(ctx, dest, { level = 0.4 } = {}) {
 .u7wc.v2 .wc-lk{display:inline-flex;align-items:baseline;gap:6px;border:1px solid rgba(30,34,44,.12);background:rgba(255,255,255,.55);white-space:nowrap;max-width:100%;border-radius:8px;padding:4px 9px;cursor:pointer;font:12px/1.3 system-ui,-apple-system,"PingFang SC",sans-serif;color:#8a909a}
 .u7wc.v2 .wc-lk b{font:600 13.5px/1.3 Georgia,serif;color:#1e2128}
 .u7wc.v2 .wc-lk:hover{border-color:var(--pc)}
+.u7wc.v2 .wc-strip{display:flex;flex-wrap:wrap;align-items:flex-start;gap:4px 6px;margin:2px 0 2px}
+.u7wc.v2 .wc-tk{display:inline-flex;flex-direction:column;align-items:center;border:0;background:none;padding:0;font:inherit}
+.u7wc.v2 .wc-tk>b{font:500 14px/1.35 "Iowan Old Style",Georgia,serif;color:#1e2128;white-space:nowrap}
+.u7wc.v2 .wc-tk>i{font:normal 11px/1.2 system-ui,-apple-system,"PingFang SC",sans-serif;margin-top:3px;white-space:nowrap;min-height:13px}
+.u7wc.v2 .wc-tk.me>b{background:var(--pc);color:#fff;border-radius:6px;padding:0 6px}
+.u7wc.v2 .wc-tk.rel{cursor:pointer}
+.u7wc.v2 .wc-tk.rel>b{border-bottom:2px solid var(--c);padding:0 1px}
+.u7wc.v2 .wc-tk.rel>i{color:var(--c);font-weight:600}
+.u7wc.v2 .wc-tk.rel:hover>b{background:color-mix(in srgb,var(--c) 12%,transparent)}
+.u7wc.v2 .wc-tk.dim>b{color:#a9aeb5;font-size:12.5px}
+.u7wc.v2 .wc-gap{color:#a9aeb5;font:13px/1.6 Georgia,serif}
+.u7wc.v2 .wc-strip-wrap .wc-lks{margin-top:6px}
 .u7wc.v2 .wc-b2{flex:0 0 auto;border:0;border-radius:9px;padding:8px 14px;background:rgba(30,34,44,.07);color:#30343d;font:600 12.5px/1 system-ui,-apple-system,"PingFang SC",sans-serif;cursor:pointer}
 .u7wcs{position:fixed;right:20px;top:72px;z-index:45;display:flex;flex-direction:column;gap:10px;width:272px;pointer-events:none}
 .u7wc{pointer-events:auto;padding:12px 14px 10px;border-radius:12px;background:rgba(255,255,255,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 6px 22px rgba(20,24,32,.12);color:#2a2d34;font:13.5px/1.5 system-ui,-apple-system,"PingFang SC",sans-serif;animation:u7wcIn .16s ease-out}
@@ -2487,6 +2499,27 @@ function rain(ctx, dest, { level = 0.4 } = {}) {
       WC.col = pcol; hlEnt(E0 && E0.ent, pcol); vizSet(E0 && E0.viz);
       const rel = new Set(); for (const [k2] of links) for (const q of WORDS.words.keys()) if (NOTE_OF[q] === k2) rel.add(q); if (E0 && E0.ent) for (const q of wordsOfEnt(E0.ent)) rel.add(q); rel.delete(p); WC.rel = rel; panelSync();
     };
+    const wcStrip = (p, W, lk) => {          // 语法关系画在句子里：点到的词填色，相关的词（短语）各自下划线、下面写关系，别的词灰小，长的一段折成 …
+      const clean = (q) => (wordOf(q)?.w || '').replace(/[.,;:!?”“"()]+/g, '');
+      const span = (q, txt) => { if (!txt) return [q, q]; const want = txt.toLowerCase().replace(/[’']/g, "'"); for (let a = q; a >= Math.max(0, q - 5); a--) for (let b = q; b <= q + 5; b++) { const t = []; for (let i = a; i <= b; i++) t.push(clean(i)); if (t.join(' ').toLowerCase().replace(/[’']/g, "'") === want) return [a, b]; } return [q, q]; };
+      const si = sentOf(p), [sa, sb] = SENT[si] || [p, p], inS = (q) => q >= sa && q <= sb;
+      const groups = [], out = []; for (const [q, rel, txt] of lk) { if (!inS(q)) { out.push([q, rel, txt]); continue; } const [a, b] = span(q, txt); if (a <= p && p <= b) { out.push([q, rel, txt]); continue; } groups.push({ a, b, q, rel }); }
+      const box = mk('div', 'wc-strip-wrap'), row = mk('div', 'wc-strip');
+      if (groups.length) {
+        const lo = Math.min(p, ...groups.map((g) => g.a)), hi = Math.max(p, ...groups.map((g) => g.b)); let dimRun = [];
+        const flush = () => { if (!dimRun.length) return; if (dimRun.length > 2) row.append(mk('span', 'wc-gap', '…')); else for (const i of dimRun) { const t = mk('span', 'wc-tk dim'); t.append(mk('b', '', clean(i))); row.append(t); } dimRun = []; };
+        for (let i = lo; i <= hi; i++) {
+          const g = groups.find((x) => x.a === i);
+          if (i === p) { flush(); const t = mk('span', 'wc-tk me'); t.append(mk('b', '', clean(i)), mk('i', '', ' ')); row.append(t); continue; }
+          if (g) { flush(); const wd = wordOf(g.q), col = (POS[wd?.pos === 'aux' ? 'verb' : wd?.pos] || POS.phr)[1], t = mk('button', 'wc-tk rel'); t.style.setProperty('--c', col); const words = []; for (let k = g.a; k <= g.b; k++) words.push(clean(k)); const [en, zh] = String(g.rel).split(' · '); t.title = en || ''; t.append(mk('b', '', words.join(' ')), mk('i', '', zh || en)); t.onclick = (ev) => { ev.stopPropagation(); wordClick(g.q, null); }; row.append(t); i = g.b; continue; }
+          if (groups.some((x) => i > x.a && i <= x.b)) continue;
+          dimRun.push(i);
+        }
+        flush(); box.append(row);
+      }
+      if (out.length) { const r2 = mk('div', 'wc-lks'); for (const [q, rel, txt] of out) { const b = mk('button', 'wc-lk'); b.append(mk('b', '', txt || clean(q)), mk('span', '', rel)); b.onclick = (ev) => { ev.stopPropagation(); wordClick(q, null); }; r2.append(b); } box.append(r2); }
+      return box;
+    };
     const wcAgy = (p, W, pcol, E0) => {          // 词卡（三层，照 agy）：词和两个标签（词性、在故事里的角色）；意思和画面；语法关系
       const el = mk('div', 'u7wc v2 agy'); el.style.setProperty('--pc', pcol);
       const hd = mk('div', 'wc-hd'), sp = mk('button', 'wc-say'), tools = mk('span', 'wc-tools'); sp.title = '读这个词'; sp.innerHTML = '<svg viewBox="0 0 20 20"><path d="M3 8v4h3l4 3V5L6 8z" fill="currentColor"/><path d="M13 7.5c1 .9 1 4.1 0 5M15.3 5.5c2 1.8 2 7.2 0 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>'; sp.onclick = (e) => { e.stopPropagation(); sayItem(W.w); };
@@ -2495,7 +2528,7 @@ function rain(ctx, dest, { level = 0.4 } = {}) {
       const sec = (t) => { const d = mk('div', 'wc-sec'); d.append(mk('div', 'wc-sl', t)); el.append(d); return d; };
       { const d = sec('意思和画面 · MEANING & SCENE'); if (W.en) d.append(mk('p', 'wc-en', W.en)); d.append(mk('p', 'wc-zh2', W.zh2 || W.zh || '')); }
       const lk = (W.lk || []).filter((l) => wordOf(l[0]));
-      if (lk.length) { const d = sec('语法关系 · GRAMMAR LINKS'), row = mk('div', 'wc-lks'); for (const [q, rel, txt] of lk) { const b = mk('button', 'wc-lk'); b.append(mk('b', '', txt || wordOf(q).w.replace(/[.,;:!?”“"]+$/g, '')), mk('span', '', rel)); b.onclick = (ev) => { ev.stopPropagation(); wordClick(q, null); }; row.append(b); } d.append(row); }
+      if (lk.length) { const d = sec('语法关系 · GRAMMAR LINKS'); d.append(wcStrip(p, W, lk)); }
       const act = mk('div', 'wc-act2'), again = mk('button', 'wc-b1'), say1 = mk('button', 'wc-b2', '读一遍'); again.innerHTML = '<svg viewBox="0 0 16 16"><path d="M4 3l9 5-9 5z" fill="currentColor"/></svg>再演一遍'; again.title = '把这个词那一下的画面再演一遍';
       say1.onclick = (e) => { e.stopPropagation(); sayItem(W.w); }; again.onclick = (e) => { e.stopPropagation(); replayWord(p); }; act.append(again, say1); el.append(act);
       const pin = mk('button', 'wc-pin'), x = mk('button', 'wc-x');
