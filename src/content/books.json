@@ -4875,6 +4875,12 @@
     "fig": "Section B 1b",
     "sec": "Unit 4 The Wonders of Nature",
     "cap": "Section B 1b · 翻开活页"
+   },
+   "u7garden": {
+    "title": "The Secret Garden（秘密花园）",
+    "fig": "Section B 1b",
+    "sec": "Unit 7 A Good Read",
+    "cap": "Section B 1b · 翻开活页"
    }
   },
   "spots": [
@@ -4886,6 +4892,18 @@
      308,
      325,
      330
+    ],
+    "label": "Section B 1b · 翻开活页",
+    "noFigure": true
+   },
+   {
+    "lesson": "u7garden",
+    "page": 74,
+    "bbox": [
+     106,
+     190,
+     413,
+     230
     ],
     "label": "Section B 1b · 翻开活页",
     "noFigure": true

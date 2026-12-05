@@ -15,7 +15,7 @@ await p.goto(`http://127.0.0.1:${process.env.LB_PORT || 5223}/?book=${BOOK}#live
 for (let i = 0; i < 80; i++) { if (await p.evaluate(() => !!window.__lb?.live?.active?.inst && !window.__lb.live.opening)) break; await p.waitForTimeout(150); }
 await p.waitForTimeout(1800);
 const cdp = await p.context().newCDPSession(p);
-const LAST = { p1: 70, p2: 35, p3: 82, p4: 56 };
+const LAST = Object.fromEntries(Object.entries(JSON.parse(fs.readFileSync(L + 'words.json'))).map(([k, v]) => [k, v.words.length - 1]));          // 每段最后一个词的序号
 const meta = [];
 for (const para of (process.argv[3] || Object.keys(JSON.parse(fs.readFileSync(L + 'entmap.json'))).slice(0, -1).join(',')).split(',')) {
   await p.evaluate((k) => window.__lb.live.active.inst.debug.para(k), para); await p.waitForTimeout(700);
