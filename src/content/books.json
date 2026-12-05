@@ -4869,8 +4869,28 @@
   "id": "yingyu-8x",
   "title": "英语 八年级下册",
   "base": "/books/yingyu-8x/",
-  "lessons": {},
-  "spots": []
+  "lessons": {
+   "u4peak": {
+    "title": "Reaching New Heights（登上珠峰）",
+    "fig": "Section B 1b",
+    "sec": "Unit 4 The Wonders of Nature",
+    "cap": "Section B 1b · 翻开活页"
+   }
+  },
+  "spots": [
+   {
+    "lesson": "u4peak",
+    "page": 44,
+    "bbox": [
+     172,
+     308,
+     325,
+     330
+    ],
+    "label": "Section B 1b · 翻开活页",
+    "noFigure": true
+   }
+  ]
  },
  "yingyu-9s": {
   "id": "yingyu-9s",

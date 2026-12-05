@@ -6,6 +6,7 @@ from mlx_audio.tts.utils import load_model
 import sys
 LD = sys.argv[1].rstrip('/') + '/'
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..') + '/'
+SAY = json.load(open(LD + 'spec.json')).get('say', {})
 OUT = json.load(open(LD + 'spec.json'))['audio_out']; OUT = OUT if os.path.isabs(OUT) else os.path.join(ROOT, OUT)          # 相对仓库根目录
 TMP = LD + 'wtts/'; os.makedirs(TMP, exist_ok=True)
 W = json.load(open(LD + 'words.json'))
@@ -21,13 +22,14 @@ for pk in W:
     for w in W[pk]['words']:
         for part in re.split(r'[—–]', w['w']):
             c = clean(part)
-            if c and c not in items and not re.fullmatch(r'[\d–()-]+', c): items.append(c)
+            if c and c not in items and re.search(r'[A-Za-z0-9]', c): items.append(c)          # 数字也单独合成，按 spec.json 的 say 读
     for ph in NOTES[pk]:
         c = clean(ph.replace('“', '').replace('”', ''))
         if c and c not in items: items.append(c)
     chunks, idx, t = [np.zeros(int(SR * 0.1), dtype=np.float32)], {}, 0.1
     for it in items:
-        seg = [np.array(r.audio, dtype=np.float32) for r in m.generate(text=it.replace('’', "'"), voice='af_heart', speed=0.9, lang_code='a', verbose=False)]
+        txt = SAY.get(it) or SAY.get(it + ',') or SAY.get(it + '.') or it
+        seg = [np.array(r.audio, dtype=np.float32) for r in m.generate(text=txt.replace('’', "'"), voice='af_heart', speed=0.9, lang_code='a', verbose=False)]
         a = np.concatenate(seg) if seg else np.zeros(1, dtype=np.float32)
         nz = np.where(np.abs(a) > 0.012)[0]
         if len(nz): a = a[max(0, nz[0] - int(SR * 0.04)):nz[-1] + int(SR * 0.08)]          # 去掉合成时前后自带的静音
