@@ -1693,15 +1693,17 @@ function rain(ctx, dest, { level = 0.4 } = {}) {
       if (ante) { const e = entOfKey(ante[0]); if (e) { OV.sel = e; glowE(e, POS.pron[1]); } }
     };
     const isReading = () => typeof LESSON_ENTS === 'function';          // 用通用引擎生成的读课文的课：画面里点的是“哪样东西”
-    const entPick = (ray) => {          // 画面里点到的东西：每样东西实时的包围盒，点中的里面取最小的那个（人在跑道前面、跑道在地面前面）
-      const E = ENTS(), M = (ENTMAP[CUR] || {}).words || {}, used = new Set(Object.values(M).map((e) => e.ent).filter(Boolean)), bx = new THREE.Box3(), hit = new V3(); let best = null;
-      for (const k of used) { const objs = E[k]; if (!objs) continue; let hv = Infinity, tot = 0;
-        for (const o of objs) { if (!o || !shown(o) || (o.isMesh && o.userData.noFrame)) continue;          // 贴在地上的亮痕、扫光不算能点的东西
-          bx.setFromObject(o); if (bx.isEmpty()) continue; const sz = bx.getSize(new V3()), vol = Math.max(sz.x, 0.01) * Math.max(sz.y, 0.01) * Math.max(sz.z, 0.01); tot += vol;
-          if (ray.ray.intersectBox(bx, hit)) hv = Math.min(hv, vol); }
-        if (hv === Infinity) continue;
-        if (!best || hv < best.vol * 0.95 || (hv <= best.vol * 1.05 && tot < best.tot)) best = { k, vol: hv, tot }; }          // 同一样东西属于几组时，取总体最小、最具体的那组（博尔特 → Usain Bolt，而不是“她和博尔特”）
-      return best;
+    const entPick = (ray) => {          // 画面里点到的东西：只认这一段能点的东西；每个零件一个略放大的包围盒（细胳膊细腿也点得到），挡在前面的才算，点中的里面取最小、最具体的
+      const E = ENTS(), M = (ENTMAP[CUR] || {}).words || {}, used = new Set((ENTMAP[CUR] || {}).pick || Object.values(M).map((e) => e.ent).filter(Boolean)), bx = new THREE.Box3(), hit = new V3(), sz = new V3(), cands = [];
+      for (const k of used) { const objs = E[k]; if (!objs) continue; let tot = 0, best = null;
+        for (const o of objs) { if (!o || !shown(o)) continue;
+          o.traverse((m) => { if (!m.isMesh || m.material?.visible === false || m.material?.colorWrite === false) return; let v = m; while (v && v !== o) { if (!v.visible) return; v = v.parent; } if (!m.visible) return;
+            bx.setFromObject(m); if (bx.isEmpty()) return; bx.getSize(sz); if (m.material?.type === 'MeshBasicMaterial' && sz.y < 0.004) return; bx.expandByScalar(0.006); bx.getSize(sz); const vol = sz.x * sz.y * sz.z; tot += vol;
+            if (ray.ray.intersectBox(bx, hit)) { const d = hit.distanceTo(ray.ray.origin); if (!best || vol < best.vol) best = { vol, d }; } }); }
+        if (best) cands.push({ k, vol: best.vol, d: best.d, tot }); }
+      if (!cands.length) return null;
+      const flat = (m) => { if (m.material?.type !== 'MeshBasicMaterial') return false; const g = m.geometry; if (!g.boundingBox) g.computeBoundingBox(); return (g.boundingBox.max.y - g.boundingBox.min.y) * m.getWorldScale(sz).y < 0.004; }, first = ray.intersectObject(TH, true).find((h) => { const m = h.object; return m.isMesh && m.material?.visible !== false && m.material?.colorWrite !== false && !m.material?.transparent && !flat(m) && shown(m); }), d0 = first ? first.distance : Infinity;          // 视线碰到的第一个真东西：在它后面的不算（点名次牌不会穿过去点到射击场）
+      return cands.filter((c) => c.d < d0 + 0.004).reduce((b, c) => (!b || c.vol < b.vol * 0.95 || (c.vol <= b.vol * 1.05 && c.tot < b.tot) ? c : b), null);
     };
     const entWord = (k) => { const ws = wordsOfEnt(k).filter((i) => startOf(i) <= Math.max(OV.readT, 0) + 0.02); const nm = String(((ENTMAP[CUR] || {}).pins || {})[k] || '').split('·')[0].trim().toLowerCase(), cl = (q) => (wordOf(q)?.w || '').replace(/[.,;:!?”“"’']+/g, '').toLowerCase(), byName = nm ? ws.filter((q) => cl(q) && nm.split(/\s+/).includes(cl(q))) : []; if (byName.length) return byName[byName.length - 1]; return ws.find((q) => ['noun', 'pron'].includes(wordOf(q)?.pos)) ?? ws[0] ?? null; };          // 指这样东西的那个词：先找它的名字（标签上写的名字，取最近读到的那次），再退到第一个名词或代词
     const hitTest = (ray) => {
@@ -2679,7 +2681,7 @@ function rain(ctx, dest, { level = 0.4 } = {}) {
           if (S.mode !== 'freeze') return false; const h = hitTest(ray); if (EXP.on) { if (h?.exp) { expTap(h.exp); return true; } if (EXP.sel) expTap(EXP.sel); return false; } if (!h) { if (OV.tap || OV.sel) clearTap(); return false; } if (h.star != null) expOpen(h.star); else if (h.info) say(INFO.span); else if (h.piece != null) tapPiece(h.piece); else tapActor(h.actor); return true; },
         move(ray) {
           const c = document.getElementById('c'); if (!c) return false;
-          const h = ready && S.mode === 'freeze' ? hitTest(ray) : null, on = !!h || (ready && isReading() && S.L.wcard && (() => { const e = entPick(ray); return !!(e && entWord(e.k) != null); })());
+          const h = ready && S.mode === 'freeze' ? hitTest(ray) : null, on = !!h || (ready && isReading() && S.L.wcard && (() => { const now = performance.now(); if (now - (S.pkT || 0) > 120) { S.pkT = now; const e = entPick(ray); S.pkOn = !!(e && entWord(e.k) != null); } return S.pkOn; })());
           if (on !== S.hover) { c.style.cursor = on ? 'help' : ''; S.hover = on; }          // 能点的地方只换个光标，不浮提示纸条（作者：鼠标移入的提示最 low）
           return false;
         },
