@@ -301,6 +301,22 @@ BOOKS = {
         "first_body_index": 7,
         "page_offset": 6,
     },
+    "yingyu-7s": {
+        "title": "英语 七年级上册",
+        "publisher": "人民教育出版社",
+        "pdf": pdf_path("yingyu-7s"),
+        "page_offset": 8,
+        "units": [("Starter Unit 1 Hello!", 1), ("Starter Unit 2 Keep Tidy!", 7), ("Starter Unit 3 Welcome!", 13), ("Unit 1 You and Me", 19), ("Unit 2 We’re Family!", 27),
+                  ("Unit 3 My School", 35), ("Unit 4 My Favourite Subject", 43), ("Unit 5 Fun Clubs", 51), ("Unit 6 A Day in the Life", 59), ("Unit 7 Happy Birthday!", 67)],
+    },
+    "yingyu-8x": {
+        "title": "英语 八年级下册",
+        "publisher": "人民教育出版社",
+        "pdf": pdf_path("yingyu-8x"),
+        "page_offset": 8,
+        "units": [("Unit 1 Time to Relax", 1), ("Unit 2 Stay Healthy", 11), ("Unit 3 Growing Up", 21), ("Unit 4 The Wonders of Nature", 31),
+                  ("Unit 5 Nature’s Temper", 41), ("Unit 6 Crossing Cultures", 51), ("Unit 7 A Good Read", 61), ("Unit 8 Making a Difference", 71)],
+    },
     "yingyu-8s": {
         "title": "英语 八年级上册",
         "publisher": "人民教育出版社",
