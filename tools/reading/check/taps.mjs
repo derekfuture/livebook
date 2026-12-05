@@ -11,7 +11,8 @@ const errs = [];
 p.on('pageerror', (e) => errs.push(String(e)));
 p.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); });
 await p.addInitScript(() => { window.WebSocket = class { constructor() {} addEventListener() {} removeEventListener() {} send() {} close() {} }; });
-await p.goto(`http://127.0.0.1:${process.env.LB_PORT || 5223}/?book=${process.env.BOOK || 'yingyu-9s'}#live=${id}`);          // LB_PORT、BOOK 可改
+const BOOK = process.env.BOOK || (() => { const d = JSON.parse(fs.readFileSync(new URL('../../../src/content/books.json', import.meta.url))); return Object.keys(d).find((k) => d[k].lessons && d[k].lessons[id]) || 'yingyu-9s'; })();          // 课在哪本书，从 books.json 里找
+await p.goto(`http://127.0.0.1:${process.env.LB_PORT || 5223}/?book=${BOOK}#live=${id}`);          // LB_PORT、BOOK 可改
 for (let i = 0; i < 80; i++) { if (await p.evaluate(() => !!window.__lb?.live?.active?.inst && !window.__lb.live.opening)) break; await p.waitForTimeout(150); }
 await p.waitForTimeout(1800);
 await p.evaluate(() => [...document.querySelectorAll('button')].find((x) => x.textContent.includes('开始动手'))?.click());
