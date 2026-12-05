@@ -1,0 +1,1819 @@
+{
+"p1": {
+"words": {
+"0": {
+"ent": "",
+"focus": 0,
+"scene": ""
+},
+"1": {
+"ent": "kid",
+"focus": 1,
+"scene": "读书的孩子"
+},
+"2": {
+"ent": "kid",
+"focus": 2,
+"scene": "读书的孩子"
+},
+"3": {
+"ent": "",
+"focus": 3,
+"scene": ""
+},
+"4": {
+"ent": "room",
+"focus": 4,
+"scene": "这一段的屋子"
+},
+"5": {
+"ent": "books",
+"focus": 10,
+"scene": "书架上的书"
+},
+"6": {
+"ent": "books",
+"focus": 6,
+"scene": "书架上的书"
+},
+"7": {
+"ent": "newspapers",
+"focus": 7,
+"scene": "报架上的报纸"
+},
+"8": {
+"ent": "",
+"focus": 8,
+"scene": ""
+},
+"9": {
+"ent": "magazines",
+"focus": 9,
+"scene": "杂志架上的杂志"
+},
+"10": {
+"ent": "books",
+"focus": 17,
+"scene": "书架上的书"
+},
+"11": {
+"ent": "",
+"focus": 11,
+"scene": ""
+},
+"12": {
+"ent": "books",
+"focus": 17,
+"scene": "书架上的书"
+},
+"13": {
+"ent": "books",
+"focus": 17,
+"scene": "书架上的书"
+},
+"14": {
+"ent": "books",
+"focus": 17,
+"scene": "书架上的书"
+},
+"15": {
+"ent": "paper",
+"focus": 17,
+"scene": "一卷纸铺在它们脚下"
+},
+"16": {
+"ent": "paper",
+"focus": 16,
+"scene": "一卷纸铺在它们脚下"
+},
+"17": {
+"ent": "paper",
+"focus": 17,
+"scene": "一卷纸铺在它们脚下"
+},
+"18": {
+"ent": "paper",
+"focus": 18,
+"scene": "一卷纸铺在它们脚下"
+},
+"19": {
+"ent": "paper",
+"focus": 19,
+"scene": "一卷纸铺在它们脚下"
+},
+"20": {
+"ent": "paper",
+"focus": 20,
+"scene": "一卷纸铺在它们脚下"
+},
+"21": {
+"ent": "paper",
+"focus": 21,
+"scene": "一卷纸铺在它们脚下"
+},
+"22": {
+"ent": "paper",
+"focus": 22,
+"scene": "一卷纸铺在它们脚下"
+},
+"23": {
+"ent": "paper",
+"focus": 23,
+"scene": "一卷纸铺在它们脚下"
+},
+"24": {
+"ent": "",
+"focus": 24,
+"scene": ""
+},
+"25": {
+"ent": "paper",
+"focus": 29,
+"scene": "一卷纸铺在它们脚下"
+},
+"26": {
+"ent": "",
+"focus": 26,
+"scene": ""
+},
+"27": {
+"ent": "",
+"focus": 27,
+"scene": ""
+},
+"28": {
+"ent": "info",
+"focus": 29,
+"scene": "一页页纸飞出去"
+},
+"29": {
+"ent": "info",
+"focus": 29,
+"scene": "一页页纸飞出去"
+},
+"30": {
+"ent": "",
+"focus": 30,
+"scene": ""
+},
+"31": {
+"ent": "info",
+"focus": 31,
+"scene": "一页页纸飞出去"
+},
+"32": {
+"ent": "",
+"focus": 32,
+"scene": ""
+},
+"33": {
+"ent": "info",
+"focus": 35,
+"scene": "一页页纸飞出去"
+},
+"34": {
+"ent": "city",
+"focus": 35,
+"scene": "城市立起来、窗亮起来"
+},
+"35": {
+"ent": "city",
+"focus": 35,
+"scene": "城市立起来、窗亮起来"
+},
+"36": {
+"ent": "city",
+"focus": 36,
+"scene": "城市立起来、窗亮起来"
+}
+},
+"pins": {
+"kid": "you · imagine",
+"books": "books",
+"newspapers": "newspapers",
+"magazines": "magazines",
+"paper": "papermaking · depended on",
+"info": "information · spread",
+"city": "modern world · shaped"
+}
+},
+"p2": {
+"words": {
+"0": {
+"ent": "",
+"focus": 0,
+"scene": ""
+},
+"1": {
+"ent": "room",
+"focus": 1,
+"scene": "这一段的屋子"
+},
+"2": {
+"ent": "room",
+"focus": 2,
+"scene": "这一段的屋子"
+},
+"3": {
+"ent": "materials",
+"focus": 5,
+"scene": "六种书写材料一字排开"
+},
+"4": {
+"ent": "materials",
+"focus": 5,
+"scene": "六种书写材料一字排开"
+},
+"5": {
+"ent": "materials",
+"focus": 5,
+"scene": "六种书写材料一字排开"
+},
+"6": {
+"ent": "materials",
+"focus": 10,
+"scene": "六种书写材料一字排开"
+},
+"7": {
+"ent": "materials",
+"focus": 10,
+"scene": "六种书写材料一字排开"
+},
+"8": {
+"ent": "",
+"focus": 8,
+"scene": ""
+},
+"9": {
+"ent": "materials",
+"focus": 10,
+"scene": "六种书写材料一字排开"
+},
+"10": {
+"ent": "materials",
+"focus": 10,
+"scene": "六种书写材料一字排开"
+},
+"11": {
+"ent": "",
+"focus": 11,
+"scene": ""
+},
+"12": {
+"ent": "",
+"focus": 12,
+"scene": ""
+},
+"13": {
+"ent": "bone",
+"focus": 14,
+"scene": "甲骨"
+},
+"14": {
+"ent": "bone",
+"focus": 14,
+"scene": "甲骨"
+},
+"15": {
+"ent": "bronze",
+"focus": 16,
+"scene": "青铜鼎"
+},
+"16": {
+"ent": "bronze",
+"focus": 16,
+"scene": "青铜鼎"
+},
+"17": {
+"ent": "stone",
+"focus": 17,
+"scene": "石碑"
+},
+"18": {
+"ent": "wood",
+"focus": 18,
+"scene": "木牍"
+},
+"19": {
+"ent": "bamboo",
+"focus": 19,
+"scene": "竹简"
+},
+"20": {
+"ent": "",
+"focus": 20,
+"scene": ""
+},
+"21": {
+"ent": "silk",
+"focus": 22,
+"scene": "帛书"
+},
+"22": {
+"ent": "silk",
+"focus": 22,
+"scene": "帛书"
+},
+"23": {
+"ent": "",
+"focus": 23,
+"scene": ""
+},
+"24": {
+"ent": "",
+"focus": 24,
+"scene": ""
+},
+"25": {
+"ent": "room",
+"focus": 27,
+"scene": "这一段的屋子"
+},
+"26": {
+"ent": "room",
+"focus": 27,
+"scene": "这一段的屋子"
+},
+"27": {
+"ent": "room",
+"focus": 27,
+"scene": "这一段的屋子"
+},
+"28": {
+"ent": "",
+"focus": 28,
+"scene": ""
+},
+"29": {
+"ent": "early",
+"focus": 36,
+"scene": "西汉的麻纸"
+},
+"30": {
+"ent": "",
+"focus": 30,
+"scene": ""
+},
+"31": {
+"ent": "",
+"focus": 31,
+"scene": ""
+},
+"32": {
+"ent": "early",
+"focus": 36,
+"scene": "西汉的麻纸"
+},
+"33": {
+"ent": "early",
+"focus": 36,
+"scene": "西汉的麻纸"
+},
+"34": {
+"ent": "early",
+"focus": 36,
+"scene": "西汉的麻纸"
+},
+"35": {
+"ent": "",
+"focus": 35,
+"scene": ""
+},
+"36": {
+"ent": "early",
+"focus": 36,
+"scene": "西汉的麻纸"
+},
+"37": {
+"ent": "early",
+"focus": 44,
+"scene": "西汉的麻纸"
+},
+"38": {
+"ent": "jute",
+"focus": 44,
+"scene": "麻的纤维飘到纸上"
+},
+"39": {
+"ent": "jute",
+"focus": 39,
+"scene": "麻的纤维飘到纸上"
+},
+"40": {
+"ent": "jute",
+"focus": 44,
+"scene": "麻的纤维飘到纸上"
+},
+"41": {
+"ent": "",
+"focus": 41,
+"scene": ""
+},
+"42": {
+"ent": "jute",
+"focus": 44,
+"scene": "麻的纤维飘到纸上"
+},
+"43": {
+"ent": "jute",
+"focus": 44,
+"scene": "麻的纤维飘到纸上"
+},
+"44": {
+"ent": "jute",
+"focus": 44,
+"scene": "麻的纤维飘到纸上"
+},
+"45": {
+"ent": "",
+"focus": 45,
+"scene": ""
+},
+"46": {
+"ent": "materials",
+"focus": 49,
+"scene": "六种书写材料一字排开"
+},
+"47": {
+"ent": "",
+"focus": 47,
+"scene": ""
+},
+"48": {
+"ent": "materials",
+"focus": 49,
+"scene": "六种书写材料一字排开"
+},
+"49": {
+"ent": "materials",
+"focus": 49,
+"scene": "六种书写材料一字排开"
+},
+"50": {
+"ent": "",
+"focus": 50,
+"scene": ""
+},
+"51": {
+"ent": "",
+"focus": 51,
+"scene": ""
+},
+"52": {
+"ent": "scribe",
+"focus": 56,
+"scene": "书吏抱着竹简东倒西歪"
+},
+"53": {
+"ent": "",
+"focus": 53,
+"scene": ""
+},
+"54": {
+"ent": "scribe",
+"focus": 56,
+"scene": "书吏抱着竹简东倒西歪"
+},
+"55": {
+"ent": "",
+"focus": 55,
+"scene": ""
+},
+"56": {
+"ent": "heap",
+"focus": 58,
+"scene": "竹简堆成小山"
+},
+"57": {
+"ent": "",
+"focus": 57,
+"scene": ""
+},
+"58": {
+"ent": "coins",
+"focus": 59,
+"scene": "一串串铜钱垒起来"
+},
+"59": {
+"ent": "coins",
+"focus": 59,
+"scene": "一串串铜钱垒起来"
+}
+},
+"pins": {
+"bone": "animal bones · written on",
+"bronze": "bronze ware · written on",
+"stone": "stones · written on",
+"wood": "wood · written on",
+"bamboo": "bamboo · written on",
+"silk": "silk · written on",
+"jute": "jute · fibre",
+"early": "early paper · made",
+"scribe": "difficult to use",
+"heap": "difficult to store",
+"coins": "very expensive"
+}
+},
+"p3": {
+"words": {
+"0": {
+"ent": "",
+"focus": 0,
+"scene": ""
+},
+"1": {
+"ent": "",
+"focus": 1,
+"scene": ""
+},
+"2": {
+"ent": "cailun",
+"focus": 4,
+"scene": "蔡伦"
+},
+"3": {
+"ent": "cailun",
+"focus": 4,
+"scene": "蔡伦"
+},
+"4": {
+"ent": "",
+"focus": 4,
+"scene": ""
+},
+"5": {
+"ent": "",
+"focus": 5,
+"scene": ""
+},
+"6": {
+"ent": "palace",
+"focus": 6,
+"scene": "汉代的宫殿"
+},
+"7": {
+"ent": "palace",
+"focus": 7,
+"scene": "汉代的宫殿"
+},
+"8": {
+"ent": "",
+"focus": 8,
+"scene": ""
+},
+"9": {
+"ent": "",
+"focus": 9,
+"scene": ""
+},
+"10": {
+"ent": "emperor",
+"focus": 10,
+"scene": "皇帝"
+},
+"11": {
+"ent": "",
+"focus": 11,
+"scene": ""
+},
+"12": {
+"ent": "",
+"focus": 12,
+"scene": ""
+},
+"13": {
+"ent": "palace",
+"focus": 15,
+"scene": "汉代的宫殿"
+},
+"14": {
+"ent": "palace",
+"focus": 15,
+"scene": "汉代的宫殿"
+},
+"15": {
+"ent": "palace",
+"focus": 15,
+"scene": "汉代的宫殿"
+},
+"16": {
+"ent": "cailun",
+"focus": 17,
+"scene": "蔡伦"
+},
+"17": {
+"ent": "cailun",
+"focus": 17,
+"scene": "蔡伦"
+},
+"18": {
+"ent": "cailun",
+"focus": 21,
+"scene": "蔡伦"
+},
+"19": {
+"ent": "cailun",
+"focus": 21,
+"scene": "蔡伦"
+},
+"20": {
+"ent": "",
+"focus": 20,
+"scene": ""
+},
+"21": {
+"ent": "cailun",
+"focus": 23,
+"scene": "蔡伦"
+},
+"22": {
+"ent": "",
+"focus": 22,
+"scene": ""
+},
+"23": {
+"ent": "cailun",
+"focus": 23,
+"scene": "蔡伦"
+},
+"24": {
+"ent": "",
+"focus": 24,
+"scene": ""
+},
+"25": {
+"ent": "workshop",
+"focus": 25,
+"scene": "工作台上的一堆竹简"
+},
+"26": {
+"ent": "trials",
+"focus": 35,
+"scene": "试做的纸一张张揉烂"
+},
+"27": {
+"ent": "trials",
+"focus": 35,
+"scene": "试做的纸一张张揉烂"
+},
+"28": {
+"ent": "",
+"focus": 28,
+"scene": ""
+},
+"29": {
+"ent": "trials",
+"focus": 35,
+"scene": "试做的纸一张张揉烂"
+},
+"30": {
+"ent": "trials",
+"focus": 35,
+"scene": "试做的纸一张张揉烂"
+},
+"31": {
+"ent": "",
+"focus": 31,
+"scene": ""
+},
+"32": {
+"ent": "trials",
+"focus": 35,
+"scene": "试做的纸一张张揉烂"
+},
+"33": {
+"ent": "trials",
+"focus": 35,
+"scene": "试做的纸一张张揉烂"
+},
+"34": {
+"ent": "trials",
+"focus": 35,
+"scene": "试做的纸一张张揉烂"
+},
+"35": {
+"ent": "trials",
+"focus": 35,
+"scene": "试做的纸一张张揉烂"
+},
+"36": {
+"ent": "",
+"focus": 36,
+"scene": ""
+},
+"37": {
+"ent": "trials",
+"focus": 39,
+"scene": "试做的纸一张张揉烂"
+},
+"38": {
+"ent": "trials",
+"focus": 39,
+"scene": "试做的纸一张张揉烂"
+},
+"39": {
+"ent": "trials",
+"focus": 39,
+"scene": "试做的纸一张张揉烂"
+},
+"40": {
+"ent": "",
+"focus": 40,
+"scene": ""
+},
+"41": {
+"ent": "cailun",
+"focus": 42,
+"scene": "蔡伦"
+},
+"42": {
+"ent": "cailun",
+"focus": 42,
+"scene": "蔡伦"
+},
+"43": {
+"ent": "tree",
+"focus": 46,
+"scene": "树皮从树上剥下来"
+},
+"44": {
+"ent": "tree",
+"focus": 46,
+"scene": "树皮从树上剥下来"
+},
+"45": {
+"ent": "",
+"focus": 45,
+"scene": ""
+},
+"46": {
+"ent": "tree",
+"focus": 46,
+"scene": "树皮从树上剥下来"
+},
+"47": {
+"ent": "tree",
+"focus": 50,
+"scene": "树皮从树上剥下来"
+},
+"48": {
+"ent": "tree",
+"focus": 50,
+"scene": "树皮从树上剥下来"
+},
+"49": {
+"ent": "",
+"focus": 49,
+"scene": ""
+},
+"50": {
+"ent": "tree",
+"focus": 50,
+"scene": "树皮从树上剥下来"
+},
+"51": {
+"ent": "clothes",
+"focus": 54,
+"scene": "树皮做的衣服"
+},
+"52": {
+"ent": "clothes",
+"focus": 54,
+"scene": "树皮做的衣服"
+},
+"53": {
+"ent": "clothes",
+"focus": 54,
+"scene": "树皮做的衣服"
+},
+"54": {
+"ent": "clothes",
+"focus": 54,
+"scene": "树皮做的衣服"
+},
+"55": {
+"ent": "cailun",
+"focus": 57,
+"scene": "蔡伦"
+},
+"56": {
+"ent": "cailun",
+"focus": 57,
+"scene": "蔡伦"
+},
+"57": {
+"ent": "cailun",
+"focus": 57,
+"scene": "蔡伦"
+},
+"58": {
+"ent": "cailun",
+"focus": 59,
+"scene": "蔡伦"
+},
+"59": {
+"ent": "cailun",
+"focus": 59,
+"scene": "蔡伦"
+},
+"60": {
+"ent": "cailun",
+"focus": 62,
+"scene": "蔡伦"
+},
+"61": {
+"ent": "",
+"focus": 61,
+"scene": ""
+},
+"62": {
+"ent": "cailun",
+"focus": 62,
+"scene": "蔡伦"
+},
+"63": {
+"ent": "",
+"focus": 63,
+"scene": ""
+},
+"64": {
+"ent": "bark",
+"focus": 64,
+"scene": "一筐树皮"
+},
+"65": {
+"ent": "plants",
+"focus": 66,
+"scene": "一筐麻"
+},
+"66": {
+"ent": "plants",
+"focus": 66,
+"scene": "一筐麻"
+},
+"67": {
+"ent": "",
+"focus": 67,
+"scene": ""
+},
+"68": {
+"ent": "rags",
+"focus": 69,
+"scene": "一筐旧布"
+},
+"69": {
+"ent": "rags",
+"focus": 69,
+"scene": "一筐旧布"
+},
+"70": {
+"ent": "baskets",
+"focus": 72,
+"scene": "三筐料"
+},
+"71": {
+"ent": "baskets",
+"focus": 72,
+"scene": "三筐料"
+},
+"72": {
+"ent": "baskets",
+"focus": 72,
+"scene": "三筐料"
+},
+"73": {
+"ent": "",
+"focus": 73,
+"scene": ""
+},
+"74": {
+"ent": "idea",
+"focus": 77,
+"scene": "空中亮起一张还没做出来的纸"
+},
+"75": {
+"ent": "",
+"focus": 75,
+"scene": ""
+},
+"76": {
+"ent": "idea",
+"focus": 77,
+"scene": "空中亮起一张还没做出来的纸"
+},
+"77": {
+"ent": "idea",
+"focus": 77,
+"scene": "空中亮起一张还没做出来的纸"
+},
+"78": {
+"ent": "idea",
+"focus": 81,
+"scene": "空中亮起一张还没做出来的纸"
+},
+"79": {
+"ent": "",
+"focus": 79,
+"scene": ""
+},
+"80": {
+"ent": "idea",
+"focus": 81,
+"scene": "空中亮起一张还没做出来的纸"
+},
+"81": {
+"ent": "idea",
+"focus": 81,
+"scene": "空中亮起一张还没做出来的纸"
+}
+},
+"pins": {
+"cailun": "Cai Lun · tried / got the idea",
+"emperor": "the emperor",
+"palace": "palace workshop",
+"trials": "methods · tried",
+"tree": "bark · used",
+"clothes": "clothes · made",
+"bark": "bark",
+"plants": "certain plants",
+"rags": "old clothes",
+"idea": "a special material"
+}
+},
+"p4": {
+"words": {
+"0": {
+"ent": "",
+"focus": 0,
+"scene": ""
+},
+"1": {
+"ent": "",
+"focus": 1,
+"scene": ""
+},
+"2": {
+"ent": "pot",
+"focus": 3,
+"scene": "料在锅里搅、煮"
+},
+"3": {
+"ent": "pot",
+"focus": 3,
+"scene": "料在锅里搅、煮"
+},
+"4": {
+"ent": "",
+"focus": 4,
+"scene": ""
+},
+"5": {
+"ent": "cailun",
+"focus": 6,
+"scene": "蔡伦"
+},
+"6": {
+"ent": "cailun",
+"focus": 6,
+"scene": "蔡伦"
+},
+"7": {
+"ent": "pot",
+"focus": 7,
+"scene": "料在锅里搅、煮"
+},
+"8": {
+"ent": "baskets",
+"focus": 10,
+"scene": "三筐料"
+},
+"9": {
+"ent": "",
+"focus": 9,
+"scene": ""
+},
+"10": {
+"ent": "baskets",
+"focus": 10,
+"scene": "三筐料"
+},
+"11": {
+"ent": "pot",
+"focus": 12,
+"scene": "料在锅里搅、煮"
+},
+"12": {
+"ent": "pot",
+"focus": 12,
+"scene": "料在锅里搅、煮"
+},
+"13": {
+"ent": "",
+"focus": 13,
+"scene": ""
+},
+"14": {
+"ent": "pot",
+"focus": 16,
+"scene": "料在锅里搅、煮"
+},
+"15": {
+"ent": "",
+"focus": 15,
+"scene": ""
+},
+"16": {
+"ent": "water",
+"focus": 16,
+"scene": "锅里的水"
+},
+"17": {
+"ent": "",
+"focus": 17,
+"scene": ""
+},
+"18": {
+"ent": "lump",
+"focus": 19,
+"scene": "料块跳到石砧上"
+},
+"19": {
+"ent": "lump",
+"focus": 19,
+"scene": "料块跳到石砧上"
+},
+"20": {
+"ent": "block",
+"focus": 21,
+"scene": "木杵砸、刀切"
+},
+"21": {
+"ent": "block",
+"focus": 21,
+"scene": "木杵砸、刀切"
+},
+"22": {
+"ent": "block",
+"focus": 23,
+"scene": "木杵砸、刀切"
+},
+"23": {
+"ent": "block",
+"focus": 23,
+"scene": "木杵砸、刀切"
+},
+"24": {
+"ent": "",
+"focus": 24,
+"scene": ""
+},
+"25": {
+"ent": "vat",
+"focus": 27,
+"scene": "碎料落进水缸"
+},
+"26": {
+"ent": "",
+"focus": 26,
+"scene": ""
+},
+"27": {
+"ent": "vat",
+"focus": 28,
+"scene": "碎料落进水缸"
+},
+"28": {
+"ent": "vat",
+"focus": 28,
+"scene": "碎料落进水缸"
+},
+"29": {
+"ent": "",
+"focus": 29,
+"scene": ""
+},
+"30": {
+"ent": "",
+"focus": 30,
+"scene": ""
+},
+"31": {
+"ent": "vat",
+"focus": 31,
+"scene": "碎料落进水缸"
+},
+"32": {
+"ent": "screen",
+"focus": 34,
+"scene": "浆水浇在竹帘上，只剩纤维"
+},
+"33": {
+"ent": "screen",
+"focus": 34,
+"scene": "浆水浇在竹帘上，只剩纤维"
+},
+"34": {
+"ent": "screen",
+"focus": 34,
+"scene": "浆水浇在竹帘上，只剩纤维"
+},
+"35": {
+"ent": "",
+"focus": 35,
+"scene": ""
+},
+"36": {
+"ent": "screen",
+"focus": 36,
+"scene": "浆水浇在竹帘上，只剩纤维"
+},
+"37": {
+"ent": "screen",
+"focus": 37,
+"scene": "浆水浇在竹帘上，只剩纤维"
+},
+"38": {
+"ent": "screen",
+"focus": 41,
+"scene": "浆水浇在竹帘上，只剩纤维"
+},
+"39": {
+"ent": "screen",
+"focus": 41,
+"scene": "浆水浇在竹帘上，只剩纤维"
+},
+"40": {
+"ent": "",
+"focus": 40,
+"scene": ""
+},
+"41": {
+"ent": "screen",
+"focus": 41,
+"scene": "浆水浇在竹帘上，只剩纤维"
+},
+"42": {
+"ent": "",
+"focus": 42,
+"scene": ""
+},
+"43": {
+"ent": "dryer",
+"focus": 44,
+"scene": "纤维贴上晾板、晾干"
+},
+"44": {
+"ent": "dryer",
+"focus": 44,
+"scene": "纤维贴上晾板、晾干"
+},
+"45": {
+"ent": "dryer",
+"focus": 47,
+"scene": "纤维贴上晾板、晾干"
+},
+"46": {
+"ent": "dryer",
+"focus": 47,
+"scene": "纤维贴上晾板、晾干"
+},
+"47": {
+"ent": "",
+"focus": 47,
+"scene": ""
+},
+"48": {
+"ent": "press",
+"focus": 48,
+"scene": "压石压下来，成了一叠纸"
+},
+"49": {
+"ent": "",
+"focus": 49,
+"scene": ""
+},
+"50": {
+"ent": "press",
+"focus": 51,
+"scene": "压石压下来，成了一叠纸"
+},
+"51": {
+"ent": "press",
+"focus": 51,
+"scene": "压石压下来，成了一叠纸"
+},
+"52": {
+"ent": "",
+"focus": 52,
+"scene": ""
+},
+"53": {
+"ent": "workers",
+"focus": 54,
+"scene": "作坊里的人吃了一惊"
+},
+"54": {
+"ent": "workers",
+"focus": 54,
+"scene": "作坊里的人吃了一惊"
+},
+"55": {
+"ent": "sheet",
+"focus": 56,
+"scene": "蔡伦手上的纸"
+},
+"56": {
+"ent": "sheet",
+"focus": 56,
+"scene": "蔡伦手上的纸"
+},
+"57": {
+"ent": "",
+"focus": 57,
+"scene": ""
+},
+"58": {
+"ent": "sheet",
+"focus": 58,
+"scene": "蔡伦手上的纸"
+},
+"59": {
+"ent": "sheet",
+"focus": 59,
+"scene": "蔡伦手上的纸"
+},
+"60": {
+"ent": "sheet",
+"focus": 64,
+"scene": "蔡伦手上的纸"
+},
+"61": {
+"ent": "",
+"focus": 61,
+"scene": ""
+},
+"62": {
+"ent": "sheet",
+"focus": 64,
+"scene": "蔡伦手上的纸"
+},
+"63": {
+"ent": "",
+"focus": 63,
+"scene": ""
+},
+"64": {
+"ent": "sheet",
+"focus": 64,
+"scene": "蔡伦手上的纸"
+},
+"65": {
+"ent": "",
+"focus": 65,
+"scene": ""
+},
+"66": {
+"ent": "coin",
+"focus": 68,
+"scene": "一枚铜钱"
+},
+"67": {
+"ent": "coin",
+"focus": 68,
+"scene": "一枚铜钱"
+},
+"68": {
+"ent": "coin",
+"focus": 68,
+"scene": "一枚铜钱"
+},
+"69": {
+"ent": "",
+"focus": 69,
+"scene": ""
+},
+"70": {
+"ent": "palace",
+"focus": 71,
+"scene": "汉代的宫殿"
+},
+"71": {
+"ent": "palace",
+"focus": 71,
+"scene": "汉代的宫殿"
+},
+"72": {
+"ent": "cailun",
+"focus": 74,
+"scene": "蔡伦"
+},
+"73": {
+"ent": "cailun",
+"focus": 74,
+"scene": "蔡伦"
+},
+"74": {
+"ent": "cailun",
+"focus": 76,
+"scene": "蔡伦"
+},
+"75": {
+"ent": "",
+"focus": 75,
+"scene": ""
+},
+"76": {
+"ent": "sheet",
+"focus": 76,
+"scene": "蔡伦手上的纸"
+},
+"77": {
+"ent": "",
+"focus": 77,
+"scene": ""
+},
+"78": {
+"ent": "",
+"focus": 78,
+"scene": ""
+},
+"79": {
+"ent": "emperor",
+"focus": 79,
+"scene": "皇帝"
+},
+"80": {
+"ent": "",
+"focus": 80,
+"scene": ""
+},
+"81": {
+"ent": "emperor",
+"focus": 81,
+"scene": "皇帝"
+},
+"82": {
+"ent": "",
+"focus": 82,
+"scene": ""
+},
+"83": {
+"ent": "emperor",
+"focus": 84,
+"scene": "皇帝"
+},
+"84": {
+"ent": "emperor",
+"focus": 84,
+"scene": "皇帝"
+},
+"85": {
+"ent": "",
+"focus": 85,
+"scene": ""
+},
+"86": {
+"ent": "emperor",
+"focus": 86,
+"scene": "皇帝"
+},
+"87": {
+"ent": "cailun",
+"focus": 88,
+"scene": "蔡伦"
+},
+"88": {
+"ent": "cailun",
+"focus": 88,
+"scene": "蔡伦"
+},
+"89": {
+"ent": "",
+"focus": 89,
+"scene": ""
+},
+"90": {
+"ent": "",
+"focus": 90,
+"scene": ""
+},
+"91": {
+"ent": "sheet",
+"focus": 92,
+"scene": "蔡伦手上的纸"
+},
+"92": {
+"ent": "sheet",
+"focus": 92,
+"scene": "蔡伦手上的纸"
+}
+},
+"pins": {
+"cailun": "Cai Lun · showed",
+"pot": "ingredients · mixed / boiled",
+"block": "material · beaten / cut up",
+"vat": "mixed with water again",
+"screen": "liquid · poured",
+"dryer": "fibre · dried",
+"press": "fibre · pressed",
+"workers": "everyone · surprised",
+"sheet": "paper · soft / light",
+"coin": "cheap",
+"emperor": "the emperor · praised"
+}
+},
+"p5": {
+"words": {
+"0": {
+"ent": "",
+"focus": 0,
+"scene": ""
+},
+"1": {
+"ent": "",
+"focus": 1,
+"scene": ""
+},
+"2": {
+"ent": "",
+"focus": 2,
+"scene": ""
+},
+"3": {
+"ent": "paper",
+"focus": 4,
+"scene": "一卷纸铺在它们脚下"
+},
+"4": {
+"ent": "paper",
+"focus": 4,
+"scene": "一卷纸铺在它们脚下"
+},
+"5": {
+"ent": "",
+"focus": 5,
+"scene": ""
+},
+"6": {
+"ent": "",
+"focus": 6,
+"scene": ""
+},
+"7": {
+"ent": "paper",
+"focus": 13,
+"scene": "一卷纸铺在它们脚下"
+},
+"8": {
+"ent": "paper",
+"focus": 13,
+"scene": "一卷纸铺在它们脚下"
+},
+"9": {
+"ent": "",
+"focus": 9,
+"scene": ""
+},
+"10": {
+"ent": "scrolls",
+"focus": 13,
+"scene": "书卷一下子堆高"
+},
+"11": {
+"ent": "",
+"focus": 11,
+"scene": ""
+},
+"12": {
+"ent": "china",
+"focus": 13,
+"scene": "中国"
+},
+"13": {
+"ent": "china",
+"focus": 13,
+"scene": "中国"
+},
+"14": {
+"ent": "",
+"focus": 14,
+"scene": ""
+},
+"15": {
+"ent": "",
+"focus": 15,
+"scene": ""
+},
+"16": {
+"ent": "paper",
+"focus": 20,
+"scene": "一卷纸铺在它们脚下"
+},
+"17": {
+"ent": "civs",
+"focus": 20,
+"scene": "远处的城一座座立起来"
+},
+"18": {
+"ent": "civs",
+"focus": 20,
+"scene": "远处的城一座座立起来"
+},
+"19": {
+"ent": "",
+"focus": 19,
+"scene": ""
+},
+"20": {
+"ent": "civs",
+"focus": 20,
+"scene": "远处的城一座座立起来"
+},
+"21": {
+"ent": "paper",
+"focus": 21,
+"scene": "一卷纸铺在它们脚下"
+},
+"22": {
+"ent": "paper",
+"focus": 27,
+"scene": "一卷纸铺在它们脚下"
+},
+"23": {
+"ent": "paper",
+"focus": 27,
+"scene": "一卷纸铺在它们脚下"
+},
+"24": {
+"ent": "",
+"focus": 24,
+"scene": ""
+},
+"25": {
+"ent": "neighbours",
+"focus": 27,
+"scene": "纸飞到邻国"
+},
+"26": {
+"ent": "neighbours",
+"focus": 27,
+"scene": "纸飞到邻国"
+},
+"27": {
+"ent": "neighbours",
+"focus": 27,
+"scene": "纸飞到邻国"
+},
+"28": {
+"ent": "",
+"focus": 28,
+"scene": ""
+},
+"29": {
+"ent": "route",
+"focus": 31,
+"scene": "纸沿着红线往西"
+},
+"30": {
+"ent": "route",
+"focus": 31,
+"scene": "纸沿着红线往西"
+},
+"31": {
+"ent": "europe",
+"focus": 31,
+"scene": "欧洲"
+},
+"32": {
+"ent": "route",
+"focus": 34,
+"scene": "纸沿着红线往西"
+},
+"33": {
+"ent": "arab",
+"focus": 34,
+"scene": "阿拉伯"
+},
+"34": {
+"ent": "arab",
+"focus": 34,
+"scene": "阿拉伯"
+},
+"35": {
+"ent": "",
+"focus": 35,
+"scene": ""
+},
+"36": {
+"ent": "",
+"focus": 36,
+"scene": ""
+},
+"37": {
+"ent": "route",
+"focus": 38,
+"scene": "纸沿着红线往西"
+},
+"38": {
+"ent": "route",
+"focus": 38,
+"scene": "纸沿着红线往西"
+},
+"39": {
+"ent": "",
+"focus": 39,
+"scene": ""
+},
+"40": {
+"ent": "",
+"focus": 40,
+"scene": ""
+},
+"41": {
+"ent": "printing",
+"focus": 43,
+"scene": "印版压到纸上"
+},
+"42": {
+"ent": "",
+"focus": 42,
+"scene": ""
+},
+"43": {
+"ent": "printing",
+"focus": 43,
+"scene": "印版压到纸上"
+},
+"44": {
+"ent": "",
+"focus": 44,
+"scene": ""
+},
+"45": {
+"ent": "printing",
+"focus": 45,
+"scene": "印版压到纸上"
+},
+"46": {
+"ent": "printing",
+"focus": 47,
+"scene": "印版压到纸上"
+},
+"47": {
+"ent": "printing",
+"focus": 47,
+"scene": "印版压到纸上"
+},
+"48": {
+"ent": "",
+"focus": 48,
+"scene": ""
+},
+"49": {
+"ent": "",
+"focus": 49,
+"scene": ""
+},
+"50": {
+"ent": "printing",
+"focus": 50,
+"scene": "印版压到纸上"
+},
+"51": {
+"ent": "printing",
+"focus": 51,
+"scene": "印版压到纸上"
+},
+"52": {
+"ent": "stacks",
+"focus": 56,
+"scene": "书一摞摞叠高、亮起来"
+},
+"53": {
+"ent": "",
+"focus": 53,
+"scene": ""
+},
+"54": {
+"ent": "",
+"focus": 54,
+"scene": ""
+},
+"55": {
+"ent": "stacks",
+"focus": 61,
+"scene": "书一摞摞叠高、亮起来"
+},
+"56": {
+"ent": "stacks",
+"focus": 61,
+"scene": "书一摞摞叠高、亮起来"
+},
+"57": {
+"ent": "",
+"focus": 57,
+"scene": ""
+},
+"58": {
+"ent": "",
+"focus": 58,
+"scene": ""
+},
+"59": {
+"ent": "stacks",
+"focus": 61,
+"scene": "书一摞摞叠高、亮起来"
+},
+"60": {
+"ent": "",
+"focus": 60,
+"scene": ""
+},
+"61": {
+"ent": "stacks",
+"focus": 61,
+"scene": "书一摞摞叠高、亮起来"
+},
+"62": {
+"ent": "stacks",
+"focus": 62,
+"scene": "书一摞摞叠高、亮起来"
+},
+"63": {
+"ent": "stacks",
+"focus": 69,
+"scene": "书一摞摞叠高、亮起来"
+},
+"64": {
+"ent": "",
+"focus": 64,
+"scene": ""
+},
+"65": {
+"ent": "",
+"focus": 65,
+"scene": ""
+},
+"66": {
+"ent": "stacks",
+"focus": 69,
+"scene": "书一摞摞叠高、亮起来"
+},
+"67": {
+"ent": "stacks",
+"focus": 69,
+"scene": "书一摞摞叠高、亮起来"
+},
+"68": {
+"ent": "",
+"focus": 68,
+"scene": ""
+},
+"69": {
+"ent": "stacks",
+"focus": 69,
+"scene": "书一摞摞叠高、亮起来"
+},
+"70": {
+"ent": "city",
+"focus": 73,
+"scene": "城市立起来、窗亮起来"
+},
+"71": {
+"ent": "",
+"focus": 71,
+"scene": ""
+},
+"72": {
+"ent": "city",
+"focus": 73,
+"scene": "城市立起来、窗亮起来"
+},
+"73": {
+"ent": "kid",
+"focus": 73,
+"scene": "读书的孩子"
+},
+"74": {
+"ent": "kid",
+"focus": 74,
+"scene": "读书的孩子"
+},
+"75": {
+"ent": "city",
+"focus": 75,
+"scene": "城市立起来、窗亮起来"
+}
+},
+"pins": {
+"neighbours": "neighbouring countries",
+"arab": "Arab countries",
+"europe": "Europe · reached",
+"route": "paper · spread",
+"printing": "printing · came together",
+"stacks": "books · increased",
+"city": "the world today",
+"kid": "we"
+}
+}
+}

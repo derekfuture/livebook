@@ -1,0 +1,1820 @@
+{
+ "p1": {
+  "0": {
+   "w": "It’s",
+   "lemma": "it",
+   "pos": "pron",
+   "zh": "它（指时间）",
+   "form": "it is 的缩写"
+  },
+  "1": {
+   "w": "almost",
+   "lemma": "almost",
+   "pos": "adv",
+   "zh": "几乎，快要",
+   "form": ""
+  },
+  "2": {
+   "w": "the",
+   "lemma": "the",
+   "pos": "det",
+   "zh": "特指",
+   "form": ""
+  },
+  "3": {
+   "w": "Spring",
+   "lemma": "spring",
+   "pos": "noun",
+   "zh": "春（春节）",
+   "form": ""
+  },
+  "4": {
+   "w": "Festival",
+   "lemma": "festival",
+   "pos": "noun",
+   "zh": "节日；春节",
+   "form": ""
+  },
+  "5": {
+   "w": "Can",
+   "lemma": "can",
+   "pos": "aux",
+   "zh": "可以（请求）",
+   "form": ""
+  },
+  "6": {
+   "w": "we",
+   "lemma": "we",
+   "pos": "pron",
+   "zh": "我们",
+   "form": ""
+  },
+  "7": {
+   "w": "go",
+   "lemma": "go",
+   "pos": "verb",
+   "zh": "去",
+   "form": ""
+  },
+  "8": {
+   "w": "to",
+   "lemma": "to",
+   "pos": "prep",
+   "zh": "到……去",
+   "form": ""
+  },
+  "9": {
+   "w": "Hainan",
+   "lemma": "hainan",
+   "pos": "noun",
+   "zh": "海南（地名）",
+   "form": ""
+  },
+  "10": {
+   "w": "for",
+   "lemma": "for",
+   "pos": "prep",
+   "zh": "为了；去度（假）",
+   "form": ""
+  },
+  "11": {
+   "w": "the",
+   "lemma": "the",
+   "pos": "det",
+   "zh": "特指",
+   "form": ""
+  },
+  "12": {
+   "w": "holiday",
+   "lemma": "holiday",
+   "pos": "noun",
+   "zh": "假期",
+   "form": ""
+  },
+  "13": {
+   "w": "Dad",
+   "lemma": "dad",
+   "pos": "noun",
+   "zh": "爸爸",
+   "form": ""
+  },
+  "14": {
+   "w": "Not",
+   "lemma": "not",
+   "pos": "adv",
+   "zh": "不",
+   "form": ""
+  },
+  "15": {
+   "w": "this",
+   "lemma": "this",
+   "pos": "det",
+   "zh": "这个",
+   "form": ""
+  },
+  "16": {
+   "w": "time",
+   "lemma": "time",
+   "pos": "noun",
+   "zh": "次，回",
+   "form": ""
+  },
+  "17": {
+   "w": "Dad",
+   "lemma": "dad",
+   "pos": "noun",
+   "zh": "爸爸",
+   "form": ""
+  },
+  "18": {
+   "w": "answered",
+   "lemma": "answer",
+   "pos": "verb",
+   "zh": "回答",
+   "form": "answer 的过去式"
+  },
+  "19": {
+   "w": "with",
+   "lemma": "with",
+   "pos": "prep",
+   "zh": "带着",
+   "form": ""
+  },
+  "20": {
+   "w": "a",
+   "lemma": "a",
+   "pos": "det",
+   "zh": "一个",
+   "form": ""
+  },
+  "21": {
+   "w": "smile",
+   "lemma": "smile",
+   "pos": "noun",
+   "zh": "微笑",
+   "form": ""
+  },
+  "22": {
+   "w": "We’re",
+   "lemma": "we",
+   "pos": "pron",
+   "zh": "我们（正）",
+   "form": "we are 的缩写"
+  },
+  "23": {
+   "w": "going",
+   "lemma": "go",
+   "pos": "verb",
+   "zh": "将要去",
+   "form": "be going to 表打算"
+  },
+  "24": {
+   "w": "to",
+   "lemma": "to",
+   "pos": "prep",
+   "zh": "到……去",
+   "form": ""
+  },
+  "25": {
+   "w": "your",
+   "lemma": "your",
+   "pos": "det",
+   "zh": "你的",
+   "form": ""
+  },
+  "26": {
+   "w": "mum’s",
+   "lemma": "mum",
+   "pos": "noun",
+   "zh": "妈妈的",
+   "form": "名词所有格"
+  },
+  "27": {
+   "w": "hometown",
+   "lemma": "hometown",
+   "pos": "noun",
+   "zh": "家乡，老家",
+   "form": ""
+  }
+ },
+ "p2": {
+  "0": {
+   "w": "Soon",
+   "lemma": "soon",
+   "pos": "adv",
+   "zh": "不久",
+   "form": ""
+  },
+  "1": {
+   "w": "the",
+   "lemma": "the",
+   "pos": "det",
+   "zh": "特指",
+   "form": ""
+  },
+  "2": {
+   "w": "day",
+   "lemma": "day",
+   "pos": "noun",
+   "zh": "日子",
+   "form": ""
+  },
+  "3": {
+   "w": "of",
+   "lemma": "of",
+   "pos": "prep",
+   "zh": "……的",
+   "form": ""
+  },
+  "4": {
+   "w": "our",
+   "lemma": "our",
+   "pos": "det",
+   "zh": "我们的",
+   "form": ""
+  },
+  "5": {
+   "w": "family",
+   "lemma": "family",
+   "pos": "noun",
+   "zh": "家庭",
+   "form": ""
+  },
+  "6": {
+   "w": "trip",
+   "lemma": "trip",
+   "pos": "noun",
+   "zh": "旅行",
+   "form": ""
+  },
+  "7": {
+   "w": "came",
+   "lemma": "come",
+   "pos": "verb",
+   "zh": "到来",
+   "form": "come 的过去式"
+  },
+  "8": {
+   "w": "We",
+   "lemma": "we",
+   "pos": "pron",
+   "zh": "我们",
+   "form": ""
+  },
+  "9": {
+   "w": "got",
+   "lemma": "get",
+   "pos": "verb",
+   "zh": "起（床）",
+   "form": "get 的过去式"
+  },
+  "10": {
+   "w": "up",
+   "lemma": "up",
+   "pos": "adv",
+   "zh": "起来",
+   "form": ""
+  },
+  "11": {
+   "w": "very",
+   "lemma": "very",
+   "pos": "adv",
+   "zh": "非常",
+   "form": ""
+  },
+  "12": {
+   "w": "early",
+   "lemma": "early",
+   "pos": "adv",
+   "zh": "早",
+   "form": ""
+  },
+  "13": {
+   "w": "in",
+   "lemma": "in",
+   "pos": "prep",
+   "zh": "在……里",
+   "form": ""
+  },
+  "14": {
+   "w": "the",
+   "lemma": "the",
+   "pos": "det",
+   "zh": "特指",
+   "form": ""
+  },
+  "15": {
+   "w": "morning",
+   "lemma": "morning",
+   "pos": "noun",
+   "zh": "早晨",
+   "form": ""
+  },
+  "16": {
+   "w": "to",
+   "lemma": "to",
+   "pos": "part",
+   "zh": "为了（不定式）",
+   "form": ""
+  },
+  "17": {
+   "w": "catch",
+   "lemma": "catch",
+   "pos": "verb",
+   "zh": "赶上",
+   "form": ""
+  },
+  "18": {
+   "w": "the",
+   "lemma": "the",
+   "pos": "det",
+   "zh": "特指",
+   "form": ""
+  },
+  "19": {
+   "w": "train",
+   "lemma": "train",
+   "pos": "noun",
+   "zh": "火车",
+   "form": ""
+  },
+  "20": {
+   "w": "The",
+   "lemma": "the",
+   "pos": "det",
+   "zh": "这趟",
+   "form": ""
+  },
+  "21": {
+   "w": "train",
+   "lemma": "train",
+   "pos": "noun",
+   "zh": "火车",
+   "form": ""
+  },
+  "22": {
+   "w": "journey",
+   "lemma": "journey",
+   "pos": "noun",
+   "zh": "旅程",
+   "form": ""
+  },
+  "23": {
+   "w": "took",
+   "lemma": "take",
+   "pos": "verb",
+   "zh": "花费（时间）",
+   "form": "take 的过去式"
+  },
+  "24": {
+   "w": "more",
+   "lemma": "more",
+   "pos": "adj",
+   "zh": "更多的",
+   "form": ""
+  },
+  "25": {
+   "w": "than",
+   "lemma": "than",
+   "pos": "conj",
+   "zh": "超过（比）",
+   "form": ""
+  },
+  "26": {
+   "w": "five",
+   "lemma": "five",
+   "pos": "num",
+   "zh": "五",
+   "form": ""
+  },
+  "27": {
+   "w": "hours",
+   "lemma": "hour",
+   "pos": "noun",
+   "zh": "小时",
+   "form": "名词复数"
+  },
+  "28": {
+   "w": "and",
+   "lemma": "and",
+   "pos": "conj",
+   "zh": "而且；接着",
+   "form": ""
+  },
+  "29": {
+   "w": "then",
+   "lemma": "then",
+   "pos": "adv",
+   "zh": "然后",
+   "form": ""
+  },
+  "30": {
+   "w": "we",
+   "lemma": "we",
+   "pos": "pron",
+   "zh": "我们",
+   "form": ""
+  },
+  "31": {
+   "w": "changed",
+   "lemma": "change",
+   "pos": "verb",
+   "zh": "换乘",
+   "form": "change 的过去式"
+  },
+  "32": {
+   "w": "to",
+   "lemma": "to",
+   "pos": "prep",
+   "zh": "换成",
+   "form": ""
+  },
+  "33": {
+   "w": "a",
+   "lemma": "a",
+   "pos": "det",
+   "zh": "一辆",
+   "form": ""
+  },
+  "34": {
+   "w": "bus",
+   "lemma": "bus",
+   "pos": "noun",
+   "zh": "公共汽车",
+   "form": ""
+  },
+  "35": {
+   "w": "to",
+   "lemma": "to",
+   "pos": "part",
+   "zh": "为了（不定式）",
+   "form": ""
+  },
+  "36": {
+   "w": "get",
+   "lemma": "get",
+   "pos": "verb",
+   "zh": "到达",
+   "form": ""
+  },
+  "37": {
+   "w": "to",
+   "lemma": "to",
+   "pos": "prep",
+   "zh": "到",
+   "form": ""
+  },
+  "38": {
+   "w": "my",
+   "lemma": "my",
+   "pos": "det",
+   "zh": "我的",
+   "form": ""
+  },
+  "39": {
+   "w": "grandparents’",
+   "lemma": "grandparent",
+   "pos": "noun",
+   "zh": "外公外婆的",
+   "form": "复数所有格"
+  },
+  "40": {
+   "w": "village",
+   "lemma": "village",
+   "pos": "noun",
+   "zh": "村庄",
+   "form": ""
+  },
+  "41": {
+   "w": "in",
+   "lemma": "in",
+   "pos": "prep",
+   "zh": "在……时",
+   "form": ""
+  },
+  "42": {
+   "w": "the",
+   "lemma": "the",
+   "pos": "det",
+   "zh": "特指",
+   "form": ""
+  },
+  "43": {
+   "w": "afternoon",
+   "lemma": "afternoon",
+   "pos": "noun",
+   "zh": "下午",
+   "form": ""
+  },
+  "44": {
+   "w": "At",
+   "lemma": "at",
+   "pos": "prep",
+   "zh": "在……（处）",
+   "form": ""
+  },
+  "45": {
+   "w": "the",
+   "lemma": "the",
+   "pos": "det",
+   "zh": "特指",
+   "form": ""
+  },
+  "46": {
+   "w": "end",
+   "lemma": "end",
+   "pos": "noun",
+   "zh": "尽头",
+   "form": ""
+  },
+  "47": {
+   "w": "of",
+   "lemma": "of",
+   "pos": "prep",
+   "zh": "……的",
+   "form": ""
+  },
+  "48": {
+   "w": "the",
+   "lemma": "the",
+   "pos": "det",
+   "zh": "特指",
+   "form": ""
+  },
+  "49": {
+   "w": "road",
+   "lemma": "road",
+   "pos": "noun",
+   "zh": "路",
+   "form": ""
+  },
+  "50": {
+   "w": "I",
+   "lemma": "I",
+   "pos": "pron",
+   "zh": "我（文文）",
+   "form": ""
+  },
+  "51": {
+   "w": "saw",
+   "lemma": "see",
+   "pos": "verb",
+   "zh": "看见",
+   "form": "see 的过去式"
+  },
+  "52": {
+   "w": "Grandpa",
+   "lemma": "grandpa",
+   "pos": "noun",
+   "zh": "外公",
+   "form": ""
+  },
+  "53": {
+   "w": "and",
+   "lemma": "and",
+   "pos": "conj",
+   "zh": "和",
+   "form": ""
+  },
+  "54": {
+   "w": "my",
+   "lemma": "my",
+   "pos": "det",
+   "zh": "我的",
+   "form": ""
+  },
+  "55": {
+   "w": "little",
+   "lemma": "little",
+   "pos": "adj",
+   "zh": "年幼的",
+   "form": ""
+  },
+  "56": {
+   "w": "cousin",
+   "lemma": "cousin",
+   "pos": "noun",
+   "zh": "表弟（妹）",
+   "form": ""
+  },
+  "57": {
+   "w": "standing",
+   "lemma": "stand",
+   "pos": "verb",
+   "zh": "站着",
+   "form": "现在分词"
+  },
+  "58": {
+   "w": "in",
+   "lemma": "in",
+   "pos": "prep",
+   "zh": "在……里",
+   "form": ""
+  },
+  "59": {
+   "w": "the",
+   "lemma": "the",
+   "pos": "det",
+   "zh": "特指",
+   "form": ""
+  },
+  "60": {
+   "w": "cold",
+   "lemma": "cold",
+   "pos": "adj",
+   "zh": "寒冷的",
+   "form": ""
+  },
+  "61": {
+   "w": "wind",
+   "lemma": "wind",
+   "pos": "noun",
+   "zh": "风",
+   "form": ""
+  },
+  "62": {
+   "w": "waiting",
+   "lemma": "wait",
+   "pos": "verb",
+   "zh": "等待",
+   "form": "现在分词"
+  },
+  "63": {
+   "w": "for",
+   "lemma": "for",
+   "pos": "prep",
+   "zh": "等（谁）",
+   "form": ""
+  },
+  "64": {
+   "w": "us",
+   "lemma": "we",
+   "pos": "pron",
+   "zh": "我们",
+   "form": "we 的宾格"
+  },
+  "65": {
+   "w": "We",
+   "lemma": "we",
+   "pos": "pron",
+   "zh": "我们",
+   "form": ""
+  },
+  "66": {
+   "w": "walked",
+   "lemma": "walk",
+   "pos": "verb",
+   "zh": "走",
+   "form": "walk 的过去式"
+  },
+  "67": {
+   "w": "quickly",
+   "lemma": "quickly",
+   "pos": "adv",
+   "zh": "快速地",
+   "form": ""
+  },
+  "68": {
+   "w": "to",
+   "lemma": "to",
+   "pos": "part",
+   "zh": "为了（不定式）",
+   "form": ""
+  },
+  "69": {
+   "w": "greet",
+   "lemma": "greet",
+   "pos": "verb",
+   "zh": "迎接",
+   "form": ""
+  },
+  "70": {
+   "w": "them",
+   "lemma": "they",
+   "pos": "pron",
+   "zh": "他们",
+   "form": "they 的宾格"
+  }
+ },
+ "p3": {
+  "0": {
+   "w": "Grandpa",
+   "lemma": "grandpa",
+   "pos": "noun",
+   "zh": "外公",
+   "form": ""
+  },
+  "1": {
+   "w": "helped",
+   "lemma": "help",
+   "pos": "verb",
+   "zh": "帮助",
+   "form": "help 的过去式"
+  },
+  "2": {
+   "w": "us",
+   "lemma": "we",
+   "pos": "pron",
+   "zh": "我们",
+   "form": "we 的宾格"
+  },
+  "3": {
+   "w": "pull",
+   "lemma": "pull",
+   "pos": "verb",
+   "zh": "拉",
+   "form": "动词原形"
+  },
+  "4": {
+   "w": "the",
+   "lemma": "the",
+   "pos": "det",
+   "zh": "特指",
+   "form": ""
+  },
+  "5": {
+   "w": "heavy",
+   "lemma": "heavy",
+   "pos": "adj",
+   "zh": "沉重的",
+   "form": ""
+  },
+  "6": {
+   "w": "luggage",
+   "lemma": "luggage",
+   "pos": "noun",
+   "zh": "行李",
+   "form": "不可数名词"
+  },
+  "7": {
+   "w": "into",
+   "lemma": "into",
+   "pos": "prep",
+   "zh": "到……里",
+   "form": ""
+  },
+  "8": {
+   "w": "the",
+   "lemma": "the",
+   "pos": "det",
+   "zh": "特指",
+   "form": ""
+  },
+  "9": {
+   "w": "house",
+   "lemma": "house",
+   "pos": "noun",
+   "zh": "房子",
+   "form": ""
+  },
+  "10": {
+   "w": "Ah",
+   "lemma": "ah",
+   "pos": "interj",
+   "zh": "啊",
+   "form": ""
+  },
+  "11": {
+   "w": "home",
+   "lemma": "home",
+   "pos": "adv",
+   "zh": "到家（回家）",
+   "form": ""
+  },
+  "12": {
+   "w": "again",
+   "lemma": "again",
+   "pos": "adv",
+   "zh": "又，再",
+   "form": ""
+  },
+  "13": {
+   "w": "said",
+   "lemma": "say",
+   "pos": "verb",
+   "zh": "说",
+   "form": "say 的过去式"
+  },
+  "14": {
+   "w": "Mum",
+   "lemma": "mum",
+   "pos": "noun",
+   "zh": "妈妈",
+   "form": ""
+  },
+  "15": {
+   "w": "with",
+   "lemma": "with",
+   "pos": "prep",
+   "zh": "带着",
+   "form": ""
+  },
+  "16": {
+   "w": "a",
+   "lemma": "a",
+   "pos": "det",
+   "zh": "一个",
+   "form": ""
+  },
+  "17": {
+   "w": "smile",
+   "lemma": "smile",
+   "pos": "noun",
+   "zh": "微笑",
+   "form": ""
+  },
+  "18": {
+   "w": "on",
+   "lemma": "on",
+   "pos": "prep",
+   "zh": "在……上",
+   "form": ""
+  },
+  "19": {
+   "w": "her",
+   "lemma": "her",
+   "pos": "det",
+   "zh": "她的",
+   "form": ""
+  },
+  "20": {
+   "w": "face",
+   "lemma": "face",
+   "pos": "noun",
+   "zh": "脸",
+   "form": ""
+  },
+  "21": {
+   "w": "Grandma",
+   "lemma": "grandma",
+   "pos": "noun",
+   "zh": "外婆",
+   "form": ""
+  },
+  "22": {
+   "w": "my",
+   "lemma": "my",
+   "pos": "det",
+   "zh": "我的",
+   "form": ""
+  },
+  "23": {
+   "w": "aunt",
+   "lemma": "aunt",
+   "pos": "noun",
+   "zh": "姨妈",
+   "form": ""
+  },
+  "24": {
+   "w": "and",
+   "lemma": "and",
+   "pos": "conj",
+   "zh": "和",
+   "form": ""
+  },
+  "25": {
+   "w": "my",
+   "lemma": "my",
+   "pos": "det",
+   "zh": "我的",
+   "form": ""
+  },
+  "26": {
+   "w": "uncle",
+   "lemma": "uncle",
+   "pos": "noun",
+   "zh": "舅舅",
+   "form": ""
+  },
+  "27": {
+   "w": "were",
+   "lemma": "be",
+   "pos": "verb",
+   "zh": "是；处于",
+   "form": "be 的过去式"
+  },
+  "28": {
+   "w": "busy",
+   "lemma": "busy",
+   "pos": "adj",
+   "zh": "忙碌的",
+   "form": ""
+  },
+  "29": {
+   "w": "cooking",
+   "lemma": "cook",
+   "pos": "verb",
+   "zh": "做（饭）",
+   "form": "现在分词"
+  },
+  "30": {
+   "w": "dinner",
+   "lemma": "dinner",
+   "pos": "noun",
+   "zh": "晚饭",
+   "form": ""
+  },
+  "31": {
+   "w": "in",
+   "lemma": "in",
+   "pos": "prep",
+   "zh": "在……里",
+   "form": ""
+  },
+  "32": {
+   "w": "the",
+   "lemma": "the",
+   "pos": "det",
+   "zh": "特指",
+   "form": ""
+  },
+  "33": {
+   "w": "kitchen",
+   "lemma": "kitchen",
+   "pos": "noun",
+   "zh": "厨房",
+   "form": ""
+  },
+  "34": {
+   "w": "They",
+   "lemma": "they",
+   "pos": "pron",
+   "zh": "他们",
+   "form": ""
+  },
+  "35": {
+   "w": "were",
+   "lemma": "be",
+   "pos": "verb",
+   "zh": "是",
+   "form": "be 的过去式"
+  },
+  "36": {
+   "w": "very",
+   "lemma": "very",
+   "pos": "adv",
+   "zh": "非常",
+   "form": ""
+  },
+  "37": {
+   "w": "happy",
+   "lemma": "happy",
+   "pos": "adj",
+   "zh": "高兴的",
+   "form": ""
+  },
+  "38": {
+   "w": "to",
+   "lemma": "to",
+   "pos": "part",
+   "zh": "（高兴）见到",
+   "form": ""
+  },
+  "39": {
+   "w": "see",
+   "lemma": "see",
+   "pos": "verb",
+   "zh": "见到",
+   "form": ""
+  },
+  "40": {
+   "w": "us",
+   "lemma": "we",
+   "pos": "pron",
+   "zh": "我们",
+   "form": "we 的宾格"
+  },
+  "41": {
+   "w": "After",
+   "lemma": "after",
+   "pos": "prep",
+   "zh": "在……之后",
+   "form": ""
+  },
+  "42": {
+   "w": "a",
+   "lemma": "a",
+   "pos": "det",
+   "zh": "一个",
+   "form": ""
+  },
+  "43": {
+   "w": "little",
+   "lemma": "little",
+   "pos": "adj",
+   "zh": "一点点",
+   "form": ""
+  },
+  "44": {
+   "w": "while",
+   "lemma": "while",
+   "pos": "noun",
+   "zh": "一段时间",
+   "form": ""
+  },
+  "45": {
+   "w": "my",
+   "lemma": "my",
+   "pos": "det",
+   "zh": "我的",
+   "form": ""
+  },
+  "46": {
+   "w": "parents",
+   "lemma": "parent",
+   "pos": "noun",
+   "zh": "父母",
+   "form": "名词复数"
+  },
+  "47": {
+   "w": "went",
+   "lemma": "go",
+   "pos": "verb",
+   "zh": "去",
+   "form": "go 的过去式"
+  },
+  "48": {
+   "w": "to",
+   "lemma": "to",
+   "pos": "prep",
+   "zh": "到",
+   "form": ""
+  },
+  "49": {
+   "w": "the",
+   "lemma": "the",
+   "pos": "det",
+   "zh": "特指",
+   "form": ""
+  },
+  "50": {
+   "w": "kitchen",
+   "lemma": "kitchen",
+   "pos": "noun",
+   "zh": "厨房",
+   "form": ""
+  },
+  "51": {
+   "w": "to",
+   "lemma": "to",
+   "pos": "part",
+   "zh": "为了（不定式）",
+   "form": ""
+  },
+  "52": {
+   "w": "help",
+   "lemma": "help",
+   "pos": "verb",
+   "zh": "帮忙",
+   "form": ""
+  }
+ },
+ "p4": {
+  "0": {
+   "w": "Could",
+   "lemma": "can",
+   "pos": "aux",
+   "zh": "能否（客气请求）",
+   "form": "can 的过去式（表委婉）"
+  },
+  "1": {
+   "w": "you",
+   "lemma": "you",
+   "pos": "pron",
+   "zh": "你（外公）",
+   "form": ""
+  },
+  "2": {
+   "w": "bring",
+   "lemma": "bring",
+   "pos": "verb",
+   "zh": "带来",
+   "form": ""
+  },
+  "3": {
+   "w": "Wenwen",
+   "lemma": "wenwen",
+   "pos": "noun",
+   "zh": "文文",
+   "form": ""
+  },
+  "4": {
+   "w": "her",
+   "lemma": "her",
+   "pos": "det",
+   "zh": "她的",
+   "form": ""
+  },
+  "5": {
+   "w": "favourite",
+   "lemma": "favourite",
+   "pos": "adj",
+   "zh": "最喜爱的",
+   "form": ""
+  },
+  "6": {
+   "w": "snacks",
+   "lemma": "snack",
+   "pos": "noun",
+   "zh": "零食",
+   "form": "名词复数"
+  },
+  "7": {
+   "w": "Grandma",
+   "lemma": "grandma",
+   "pos": "noun",
+   "zh": "外婆",
+   "form": ""
+  },
+  "8": {
+   "w": "asked",
+   "lemma": "ask",
+   "pos": "verb",
+   "zh": "请求；问",
+   "form": "ask 的过去式"
+  },
+  "9": {
+   "w": "Grandpa",
+   "lemma": "grandpa",
+   "pos": "noun",
+   "zh": "外公",
+   "form": ""
+  },
+  "10": {
+   "w": "I",
+   "lemma": "I",
+   "pos": "pron",
+   "zh": "我（文文）",
+   "form": ""
+  },
+  "11": {
+   "w": "shared",
+   "lemma": "share",
+   "pos": "verb",
+   "zh": "分享",
+   "form": "share 的过去式"
+  },
+  "12": {
+   "w": "the",
+   "lemma": "the",
+   "pos": "det",
+   "zh": "特指",
+   "form": ""
+  },
+  "13": {
+   "w": "snacks",
+   "lemma": "snack",
+   "pos": "noun",
+   "zh": "零食",
+   "form": "名词复数"
+  },
+  "14": {
+   "w": "with",
+   "lemma": "with",
+   "pos": "prep",
+   "zh": "和……一起",
+   "form": ""
+  },
+  "15": {
+   "w": "my",
+   "lemma": "my",
+   "pos": "det",
+   "zh": "我的",
+   "form": ""
+  },
+  "16": {
+   "w": "cousin",
+   "lemma": "cousin",
+   "pos": "noun",
+   "zh": "表弟（妹）",
+   "form": ""
+  },
+  "17": {
+   "w": "and",
+   "lemma": "and",
+   "pos": "conj",
+   "zh": "并且",
+   "form": ""
+  },
+  "18": {
+   "w": "told",
+   "lemma": "tell",
+   "pos": "verb",
+   "zh": "告诉",
+   "form": "tell 的过去式"
+  },
+  "19": {
+   "w": "Grandpa",
+   "lemma": "grandpa",
+   "pos": "noun",
+   "zh": "外公",
+   "form": ""
+  },
+  "20": {
+   "w": "about",
+   "lemma": "about",
+   "pos": "prep",
+   "zh": "关于",
+   "form": ""
+  },
+  "21": {
+   "w": "school",
+   "lemma": "school",
+   "pos": "noun",
+   "zh": "学校",
+   "form": ""
+  },
+  "22": {
+   "w": "He",
+   "lemma": "he",
+   "pos": "pron",
+   "zh": "他（外公）",
+   "form": ""
+  },
+  "23": {
+   "w": "was",
+   "lemma": "be",
+   "pos": "verb",
+   "zh": "是",
+   "form": "be 的过去式"
+  },
+  "24": {
+   "w": "happy",
+   "lemma": "happy",
+   "pos": "adj",
+   "zh": "高兴的",
+   "form": ""
+  },
+  "25": {
+   "w": "to",
+   "lemma": "to",
+   "pos": "part",
+   "zh": "（高兴）听到",
+   "form": ""
+  },
+  "26": {
+   "w": "hear",
+   "lemma": "hear",
+   "pos": "verb",
+   "zh": "听到",
+   "form": ""
+  },
+  "27": {
+   "w": "I",
+   "lemma": "I",
+   "pos": "pron",
+   "zh": "我",
+   "form": ""
+  },
+  "28": {
+   "w": "was",
+   "lemma": "be",
+   "pos": "aux",
+   "zh": "助动词（过去进行）",
+   "form": "be 的过去式"
+  },
+  "29": {
+   "w": "doing",
+   "lemma": "do",
+   "pos": "verb",
+   "zh": "做；表现",
+   "form": "现在分词"
+  },
+  "30": {
+   "w": "well",
+   "lemma": "well",
+   "pos": "adv",
+   "zh": "好",
+   "form": ""
+  },
+  "31": {
+   "w": "at",
+   "lemma": "at",
+   "pos": "prep",
+   "zh": "在",
+   "form": ""
+  },
+  "32": {
+   "w": "school",
+   "lemma": "school",
+   "pos": "noun",
+   "zh": "学校",
+   "form": ""
+  },
+  "33": {
+   "w": "When",
+   "lemma": "when",
+   "pos": "conj",
+   "zh": "当……时",
+   "form": ""
+  },
+  "34": {
+   "w": "dinner",
+   "lemma": "dinner",
+   "pos": "noun",
+   "zh": "晚饭",
+   "form": ""
+  },
+  "35": {
+   "w": "was",
+   "lemma": "be",
+   "pos": "verb",
+   "zh": "是",
+   "form": "be 的过去式"
+  },
+  "36": {
+   "w": "ready",
+   "lemma": "ready",
+   "pos": "adj",
+   "zh": "准备好的",
+   "form": ""
+  },
+  "37": {
+   "w": "I",
+   "lemma": "I",
+   "pos": "pron",
+   "zh": "我",
+   "form": ""
+  },
+  "38": {
+   "w": "asked",
+   "lemma": "ask",
+   "pos": "verb",
+   "zh": "问",
+   "form": "ask 的过去式"
+  },
+  "39": {
+   "w": "Can",
+   "lemma": "can",
+   "pos": "aux",
+   "zh": "可以（提出帮忙）",
+   "form": ""
+  },
+  "40": {
+   "w": "I",
+   "lemma": "I",
+   "pos": "pron",
+   "zh": "我",
+   "form": ""
+  },
+  "41": {
+   "w": "help",
+   "lemma": "help",
+   "pos": "verb",
+   "zh": "帮忙",
+   "form": ""
+  }
+ },
+ "p5": {
+  "0": {
+   "w": "You",
+   "lemma": "you",
+   "pos": "pron",
+   "zh": "你（文文）",
+   "form": ""
+  },
+  "1": {
+   "w": "can",
+   "lemma": "can",
+   "pos": "aux",
+   "zh": "可以（允许）",
+   "form": ""
+  },
+  "2": {
+   "w": "set",
+   "lemma": "set",
+   "pos": "verb",
+   "zh": "摆放",
+   "form": ""
+  },
+  "3": {
+   "w": "the",
+   "lemma": "the",
+   "pos": "det",
+   "zh": "特指",
+   "form": ""
+  },
+  "4": {
+   "w": "table",
+   "lemma": "table",
+   "pos": "noun",
+   "zh": "餐桌",
+   "form": ""
+  },
+  "5": {
+   "w": "Dad",
+   "lemma": "dad",
+   "pos": "noun",
+   "zh": "爸爸",
+   "form": ""
+  },
+  "6": {
+   "w": "said",
+   "lemma": "say",
+   "pos": "verb",
+   "zh": "说",
+   "form": "say 的过去式"
+  },
+  "7": {
+   "w": "We",
+   "lemma": "we",
+   "pos": "pron",
+   "zh": "我们",
+   "form": ""
+  },
+  "8": {
+   "w": "then",
+   "lemma": "then",
+   "pos": "adv",
+   "zh": "然后",
+   "form": ""
+  },
+  "9": {
+   "w": "enjoyed",
+   "lemma": "enjoy",
+   "pos": "verb",
+   "zh": "享用",
+   "form": "enjoy 的过去式"
+  },
+  "10": {
+   "w": "all",
+   "lemma": "all",
+   "pos": "det",
+   "zh": "所有的",
+   "form": ""
+  },
+  "11": {
+   "w": "the",
+   "lemma": "the",
+   "pos": "det",
+   "zh": "特指",
+   "form": ""
+  },
+  "12": {
+   "w": "delicious",
+   "lemma": "delicious",
+   "pos": "adj",
+   "zh": "美味的",
+   "form": ""
+  },
+  "13": {
+   "w": "food",
+   "lemma": "food",
+   "pos": "noun",
+   "zh": "食物",
+   "form": ""
+  },
+  "14": {
+   "w": "Mm",
+   "lemma": "mm",
+   "pos": "interj",
+   "zh": "嗯（满足）",
+   "form": ""
+  },
+  "15": {
+   "w": "the",
+   "lemma": "the",
+   "pos": "det",
+   "zh": "特指",
+   "form": ""
+  },
+  "16": {
+   "w": "familiar",
+   "lemma": "familiar",
+   "pos": "adj",
+   "zh": "熟悉的",
+   "form": ""
+  },
+  "17": {
+   "w": "taste",
+   "lemma": "taste",
+   "pos": "noun",
+   "zh": "味道",
+   "form": ""
+  },
+  "18": {
+   "w": "of",
+   "lemma": "of",
+   "pos": "prep",
+   "zh": "……的",
+   "form": ""
+  },
+  "19": {
+   "w": "home",
+   "lemma": "home",
+   "pos": "noun",
+   "zh": "家",
+   "form": ""
+  },
+  "20": {
+   "w": "said",
+   "lemma": "say",
+   "pos": "verb",
+   "zh": "说",
+   "form": "say 的过去式"
+  },
+  "21": {
+   "w": "Mum",
+   "lemma": "mum",
+   "pos": "noun",
+   "zh": "妈妈",
+   "form": ""
+  },
+  "22": {
+   "w": "During",
+   "lemma": "during",
+   "pos": "prep",
+   "zh": "在……期间",
+   "form": ""
+  },
+  "23": {
+   "w": "the",
+   "lemma": "the",
+   "pos": "det",
+   "zh": "特指",
+   "form": ""
+  },
+  "24": {
+   "w": "dinner",
+   "lemma": "dinner",
+   "pos": "noun",
+   "zh": "晚餐",
+   "form": ""
+  },
+  "25": {
+   "w": "my",
+   "lemma": "my",
+   "pos": "det",
+   "zh": "我的",
+   "form": ""
+  },
+  "26": {
+   "w": "uncle",
+   "lemma": "uncle",
+   "pos": "noun",
+   "zh": "舅舅",
+   "form": ""
+  },
+  "27": {
+   "w": "told",
+   "lemma": "tell",
+   "pos": "verb",
+   "zh": "讲，告诉",
+   "form": "tell 的过去式"
+  },
+  "28": {
+   "w": "us",
+   "lemma": "we",
+   "pos": "pron",
+   "zh": "我们",
+   "form": "we 的宾格"
+  },
+  "29": {
+   "w": "some",
+   "lemma": "some",
+   "pos": "det",
+   "zh": "一些",
+   "form": ""
+  },
+  "30": {
+   "w": "jokes",
+   "lemma": "joke",
+   "pos": "noun",
+   "zh": "笑话",
+   "form": "名词复数"
+  },
+  "31": {
+   "w": "and",
+   "lemma": "and",
+   "pos": "conj",
+   "zh": "并且",
+   "form": ""
+  },
+  "32": {
+   "w": "we",
+   "lemma": "we",
+   "pos": "pron",
+   "zh": "我们",
+   "form": ""
+  },
+  "33": {
+   "w": "had",
+   "lemma": "have",
+   "pos": "verb",
+   "zh": "有；进行",
+   "form": "have 的过去式"
+  },
+  "34": {
+   "w": "a",
+   "lemma": "a",
+   "pos": "det",
+   "zh": "一个",
+   "form": ""
+  },
+  "35": {
+   "w": "good",
+   "lemma": "good",
+   "pos": "adj",
+   "zh": "痛快的",
+   "form": ""
+  },
+  "36": {
+   "w": "laugh",
+   "lemma": "laugh",
+   "pos": "noun",
+   "zh": "笑",
+   "form": ""
+  }
+ },
+ "p6": {
+  "0": {
+   "w": "Several",
+   "lemma": "several",
+   "pos": "det",
+   "zh": "几个",
+   "form": ""
+  },
+  "1": {
+   "w": "days",
+   "lemma": "day",
+   "pos": "noun",
+   "zh": "天",
+   "form": "名词复数"
+  },
+  "2": {
+   "w": "later",
+   "lemma": "later",
+   "pos": "adv",
+   "zh": "以后",
+   "form": ""
+  },
+  "3": {
+   "w": "when",
+   "lemma": "when",
+   "pos": "conj",
+   "zh": "当……时",
+   "form": ""
+  },
+  "4": {
+   "w": "we",
+   "lemma": "we",
+   "pos": "pron",
+   "zh": "我们",
+   "form": ""
+  },
+  "5": {
+   "w": "were",
+   "lemma": "be",
+   "pos": "aux",
+   "zh": "助动词（过去进行）",
+   "form": "be 的过去式"
+  },
+  "6": {
+   "w": "leaving",
+   "lemma": "leave",
+   "pos": "verb",
+   "zh": "离开",
+   "form": "现在分词"
+  },
+  "7": {
+   "w": "Grandma",
+   "lemma": "grandma",
+   "pos": "noun",
+   "zh": "外婆",
+   "form": ""
+  },
+  "8": {
+   "w": "held",
+   "lemma": "hold",
+   "pos": "verb",
+   "zh": "握住",
+   "form": "hold 的过去式"
+  },
+  "9": {
+   "w": "my",
+   "lemma": "my",
+   "pos": "det",
+   "zh": "我的",
+   "form": ""
+  },
+  "10": {
+   "w": "hands",
+   "lemma": "hand",
+   "pos": "noun",
+   "zh": "手",
+   "form": "名词复数"
+  },
+  "11": {
+   "w": "and",
+   "lemma": "and",
+   "pos": "conj",
+   "zh": "并且",
+   "form": ""
+  },
+  "12": {
+   "w": "asked",
+   "lemma": "ask",
+   "pos": "verb",
+   "zh": "问",
+   "form": "ask 的过去式"
+  },
+  "13": {
+   "w": "us",
+   "lemma": "we",
+   "pos": "pron",
+   "zh": "我们",
+   "form": "we 的宾格"
+  },
+  "14": {
+   "w": "Will",
+   "lemma": "will",
+   "pos": "aux",
+   "zh": "会，愿意（询问）",
+   "form": ""
+  },
+  "15": {
+   "w": "you",
+   "lemma": "you",
+   "pos": "pron",
+   "zh": "你们",
+   "form": ""
+  },
+  "16": {
+   "w": "come",
+   "lemma": "come",
+   "pos": "verb",
+   "zh": "来；回",
+   "form": ""
+  },
+  "17": {
+   "w": "home",
+   "lemma": "home",
+   "pos": "adv",
+   "zh": "回家",
+   "form": ""
+  },
+  "18": {
+   "w": "more",
+   "lemma": "more",
+   "pos": "adv",
+   "zh": "更",
+   "form": ""
+  },
+  "19": {
+   "w": "often",
+   "lemma": "often",
+   "pos": "adv",
+   "zh": "经常",
+   "form": ""
+  },
+  "20": {
+   "w": "Mum",
+   "lemma": "mum",
+   "pos": "noun",
+   "zh": "妈妈",
+   "form": ""
+  },
+  "21": {
+   "w": "nodded",
+   "lemma": "nod",
+   "pos": "verb",
+   "zh": "点头",
+   "form": "nod 的过去式"
+  },
+  "22": {
+   "w": "with",
+   "lemma": "with",
+   "pos": "prep",
+   "zh": "带着",
+   "form": ""
+  },
+  "23": {
+   "w": "tears",
+   "lemma": "tear",
+   "pos": "noun",
+   "zh": "眼泪",
+   "form": "名词复数"
+  },
+  "24": {
+   "w": "in",
+   "lemma": "in",
+   "pos": "prep",
+   "zh": "在……里",
+   "form": ""
+  },
+  "25": {
+   "w": "her",
+   "lemma": "her",
+   "pos": "det",
+   "zh": "她的",
+   "form": ""
+  },
+  "26": {
+   "w": "eyes",
+   "lemma": "eye",
+   "pos": "noun",
+   "zh": "眼睛",
+   "form": "名词复数"
+  }
+ }
+}

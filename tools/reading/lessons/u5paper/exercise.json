@@ -1,0 +1,52 @@
+{
+ "ideas": [
+  [
+   "p1",
+   "Introduction to the topic"
+  ],
+  [
+   "p2",
+   "Early materials to write on"
+  ],
+  [
+   "p3",
+   "Cai Lun’s creative idea"
+  ],
+  [
+   "p4",
+   "Cai Lun’s experiment"
+  ],
+  [
+   "p5",
+   "How paper changed the world"
+  ]
+ ],
+ "tf": [
+  [
+   "Many materials were used for writing in ancient China, but all of them had problems.",
+   true,
+   "p2"
+  ],
+  [
+   "The early paper made from jute appeared in the Eastern Han Dynasty.",
+   false,
+   "p2"
+  ],
+  [
+   "Cai Lun got the idea that bark, plants and old clothes could be used to make a writing material.",
+   true,
+   "p3"
+  ],
+  [
+   "In Cai Lun’s experiment, the liquid was poured over a bamboo screen.",
+   true,
+   "p4"
+  ],
+  [
+   "Papermaking spread directly from China to Europe.",
+   false,
+   "p5"
+  ]
+ ],
+ "ex": "课本 1b · 读后练习"
+}

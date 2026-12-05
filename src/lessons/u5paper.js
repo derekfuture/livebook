@@ -1,4 +1,4 @@
-// An Invention That Changed the World（造纸术） · 用通用阅读引擎生成（tmp/rt/reader/make_lesson.py），场景在本课 scenes.js。
+// An Invention That Changed the World（造纸术） · 用通用阅读引擎生成（tools/reading/make_lesson.py），场景和数据在 tools/reading/lessons/u5paper/
 // 不切换场景：就在打开的这本课本上（第 66–67 页）。书中间稍微浮起一座小剧场，从空书页开始，跟着朗读一步步长出来：
 //   第一句：Polish folk music → 地面从书中间一圈圈铺开（石板广场、四周是草地），村舍和一棵椴树长起来，拉琴的人走进来，
 //           跳舞的一对转着进来；a kind of music → 两边浮起别的音乐（宫廷提琴手、沙龙歌手，淡淡的）；that some people

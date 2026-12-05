@@ -1,0 +1,56 @@
+{
+ "ideas": [
+  [
+   "p1",
+   "The family plans to visit Mum’s hometown"
+  ],
+  [
+   "p2",
+   "A long trip ends with a warm welcome"
+  ],
+  [
+   "p3",
+   "A busy, happy welcome at the house"
+  ],
+  [
+   "p4",
+   "Sharing snacks and offering to help"
+  ],
+  [
+   "p5",
+   "A dinner full of food and laughter"
+  ],
+  [
+   "p6",
+   "Grandma asks them to come back soon"
+  ]
+ ],
+ "tf": [
+  [
+   "Grandpa and the little cousin waited in the cold wind for the family.",
+   true,
+   "p2"
+  ],
+  [
+   "Grandma helped the family pull their luggage into the house.",
+   false,
+   "p3"
+  ],
+  [
+   "Grandma, the aunt and the uncle were busy cooking in the kitchen.",
+   true,
+   "p3"
+  ],
+  [
+   "Wenwen’s parents stayed in the living room while the others cooked.",
+   false,
+   "p3"
+  ],
+  [
+   "Grandpa brought Wenwen’s favourite snacks, and she shared them with her cousin.",
+   true,
+   "p4"
+  ]
+ ],
+ "ex": "课本 1c · 读后练习"
+}

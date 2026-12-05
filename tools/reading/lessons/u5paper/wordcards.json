@@ -1,0 +1,2448 @@
+{
+ "p1": {
+  "0": {
+   "w": "Can",
+   "lemma": "can",
+   "pos": "aux",
+   "zh": "能",
+   "form": ""
+  },
+  "1": {
+   "w": "you",
+   "lemma": "you",
+   "pos": "pron",
+   "zh": "你",
+   "form": ""
+  },
+  "2": {
+   "w": "imagine",
+   "lemma": "imagine",
+   "pos": "verb",
+   "zh": "想象",
+   "form": ""
+  },
+  "3": {
+   "w": "a",
+   "lemma": "a",
+   "pos": "det",
+   "zh": "一个",
+   "form": ""
+  },
+  "4": {
+   "w": "world",
+   "lemma": "world",
+   "pos": "noun",
+   "zh": "世界",
+   "form": ""
+  },
+  "5": {
+   "w": "without",
+   "lemma": "without",
+   "pos": "prep",
+   "zh": "没有",
+   "form": ""
+  },
+  "6": {
+   "w": "books",
+   "lemma": "book",
+   "pos": "noun",
+   "zh": "书",
+   "form": "名词复数"
+  },
+  "7": {
+   "w": "newspapers",
+   "lemma": "newspaper",
+   "pos": "noun",
+   "zh": "报纸",
+   "form": "名词复数"
+  },
+  "8": {
+   "w": "or",
+   "lemma": "or",
+   "pos": "conj",
+   "zh": "或者",
+   "form": ""
+  },
+  "9": {
+   "w": "magazines",
+   "lemma": "magazine",
+   "pos": "noun",
+   "zh": "杂志",
+   "form": "名词复数"
+  },
+  "10": {
+   "w": "All",
+   "lemma": "all",
+   "pos": "pron",
+   "zh": "全部",
+   "form": ""
+  },
+  "11": {
+   "w": "of",
+   "lemma": "of",
+   "pos": "prep",
+   "zh": "……中的",
+   "form": "all of 中的 of"
+  },
+  "12": {
+   "w": "these",
+   "lemma": "this",
+   "pos": "det",
+   "zh": "这些",
+   "form": "this 的复数"
+  },
+  "13": {
+   "w": "things",
+   "lemma": "thing",
+   "pos": "noun",
+   "zh": "东西",
+   "form": "名词复数"
+  },
+  "14": {
+   "w": "depend",
+   "lemma": "depend",
+   "pos": "verb",
+   "zh": "依靠",
+   "form": ""
+  },
+  "15": {
+   "w": "on",
+   "lemma": "on",
+   "pos": "prep",
+   "zh": "依靠",
+   "form": "与 depend 构成 depend on"
+  },
+  "16": {
+   "w": "one",
+   "lemma": "one",
+   "pos": "num",
+   "zh": "一项",
+   "form": ""
+  },
+  "17": {
+   "w": "invention—papermaking",
+   "lemma": "invention",
+   "pos": "noun",
+   "zh": "发明——造纸术",
+   "form": "与后面的 papermaking 连写"
+  },
+  "18": {
+   "w": "It",
+   "lemma": "it",
+   "pos": "pron",
+   "zh": "它（造纸术）",
+   "form": ""
+  },
+  "19": {
+   "w": "more",
+   "lemma": "more",
+   "pos": "adv",
+   "zh": "更……",
+   "form": "more than 比……更"
+  },
+  "20": {
+   "w": "than",
+   "lemma": "than",
+   "pos": "prep",
+   "zh": "比",
+   "form": ""
+  },
+  "21": {
+   "w": "any",
+   "lemma": "any",
+   "pos": "det",
+   "zh": "任何",
+   "form": ""
+  },
+  "22": {
+   "w": "other",
+   "lemma": "other",
+   "pos": "adj",
+   "zh": "其他的",
+   "form": ""
+  },
+  "23": {
+   "w": "invention",
+   "lemma": "invention",
+   "pos": "noun",
+   "zh": "发明",
+   "form": ""
+  },
+  "24": {
+   "w": "was",
+   "lemma": "be",
+   "pos": "verb",
+   "zh": "是",
+   "form": "be 的过去式"
+  },
+  "25": {
+   "w": "responsible",
+   "lemma": "responsible",
+   "pos": "adj",
+   "zh": "应负责的",
+   "form": ""
+  },
+  "26": {
+   "w": "for",
+   "lemma": "for",
+   "pos": "prep",
+   "zh": "对于",
+   "form": ""
+  },
+  "27": {
+   "w": "the",
+   "lemma": "the",
+   "pos": "det",
+   "zh": "（特指）",
+   "form": ""
+  },
+  "28": {
+   "w": "rapid",
+   "lemma": "rapid",
+   "pos": "adj",
+   "zh": "迅速的",
+   "form": ""
+  },
+  "29": {
+   "w": "spread",
+   "lemma": "spread",
+   "pos": "noun",
+   "zh": "传播",
+   "form": ""
+  },
+  "30": {
+   "w": "of",
+   "lemma": "of",
+   "pos": "prep",
+   "zh": "……的",
+   "form": ""
+  },
+  "31": {
+   "w": "information",
+   "lemma": "information",
+   "pos": "noun",
+   "zh": "信息",
+   "form": ""
+  },
+  "32": {
+   "w": "that",
+   "lemma": "that",
+   "pos": "pron",
+   "zh": "它（指信息）",
+   "form": "引导定语从句"
+  },
+  "33": {
+   "w": "shaped",
+   "lemma": "shape",
+   "pos": "verb",
+   "zh": "塑造",
+   "form": "shape 的过去式"
+  },
+  "34": {
+   "w": "our",
+   "lemma": "our",
+   "pos": "det",
+   "zh": "我们的",
+   "form": "we 的物主代词"
+  },
+  "35": {
+   "w": "modern",
+   "lemma": "modern",
+   "pos": "adj",
+   "zh": "现代的",
+   "form": ""
+  },
+  "36": {
+   "w": "world",
+   "lemma": "world",
+   "pos": "noun",
+   "zh": "世界",
+   "form": ""
+  }
+ },
+ "p2": {
+  "0": {
+   "w": "In",
+   "lemma": "in",
+   "pos": "prep",
+   "zh": "在……里",
+   "form": ""
+  },
+  "1": {
+   "w": "ancient",
+   "lemma": "ancient",
+   "pos": "adj",
+   "zh": "古代的",
+   "form": ""
+  },
+  "2": {
+   "w": "China",
+   "lemma": "China",
+   "pos": "noun",
+   "zh": "中国",
+   "form": ""
+  },
+  "3": {
+   "w": "many",
+   "lemma": "many",
+   "pos": "det",
+   "zh": "许多",
+   "form": ""
+  },
+  "4": {
+   "w": "different",
+   "lemma": "different",
+   "pos": "adj",
+   "zh": "不同的",
+   "form": ""
+  },
+  "5": {
+   "w": "materials",
+   "lemma": "material",
+   "pos": "noun",
+   "zh": "材料",
+   "form": "名词复数"
+  },
+  "6": {
+   "w": "were",
+   "lemma": "be",
+   "pos": "aux",
+   "zh": "被",
+   "form": "be 的过去式，与 used 构成被动语态"
+  },
+  "7": {
+   "w": "used",
+   "lemma": "use",
+   "pos": "verb",
+   "zh": "使用",
+   "form": "use 的过去分词"
+  },
+  "8": {
+   "w": "to",
+   "lemma": "to",
+   "pos": "part",
+   "zh": "用来",
+   "form": "不定式符号"
+  },
+  "9": {
+   "w": "write",
+   "lemma": "write",
+   "pos": "verb",
+   "zh": "写",
+   "form": ""
+  },
+  "10": {
+   "w": "on",
+   "lemma": "on",
+   "pos": "prep",
+   "zh": "在……上",
+   "form": "write on 的介词"
+  },
+  "11": {
+   "w": "such",
+   "lemma": "such",
+   "pos": "det",
+   "zh": "诸如",
+   "form": "such as 例如"
+  },
+  "12": {
+   "w": "as",
+   "lemma": "as",
+   "pos": "prep",
+   "zh": "如",
+   "form": ""
+  },
+  "13": {
+   "w": "animal",
+   "lemma": "animal",
+   "pos": "noun",
+   "zh": "动物",
+   "form": ""
+  },
+  "14": {
+   "w": "bones",
+   "lemma": "bone",
+   "pos": "noun",
+   "zh": "骨头",
+   "form": "名词复数"
+  },
+  "15": {
+   "w": "bronze",
+   "lemma": "bronze",
+   "pos": "noun",
+   "zh": "青铜",
+   "form": ""
+  },
+  "16": {
+   "w": "ware",
+   "lemma": "ware",
+   "pos": "noun",
+   "zh": "器皿",
+   "form": ""
+  },
+  "17": {
+   "w": "stones",
+   "lemma": "stone",
+   "pos": "noun",
+   "zh": "石头",
+   "form": "名词复数"
+  },
+  "18": {
+   "w": "wood",
+   "lemma": "wood",
+   "pos": "noun",
+   "zh": "木头",
+   "form": ""
+  },
+  "19": {
+   "w": "bamboo",
+   "lemma": "bamboo",
+   "pos": "noun",
+   "zh": "竹子",
+   "form": ""
+  },
+  "20": {
+   "w": "and",
+   "lemma": "and",
+   "pos": "conj",
+   "zh": "和",
+   "form": ""
+  },
+  "21": {
+   "w": "even",
+   "lemma": "even",
+   "pos": "adv",
+   "zh": "甚至",
+   "form": ""
+  },
+  "22": {
+   "w": "silk",
+   "lemma": "silk",
+   "pos": "noun",
+   "zh": "丝绸",
+   "form": ""
+  },
+  "23": {
+   "w": "In",
+   "lemma": "in",
+   "pos": "prep",
+   "zh": "在……时期",
+   "form": ""
+  },
+  "24": {
+   "w": "the",
+   "lemma": "the",
+   "pos": "det",
+   "zh": "（特指）",
+   "form": ""
+  },
+  "25": {
+   "w": "Western",
+   "lemma": "western",
+   "pos": "adj",
+   "zh": "西（汉）",
+   "form": ""
+  },
+  "26": {
+   "w": "Han",
+   "lemma": "Han",
+   "pos": "noun",
+   "zh": "汉朝",
+   "form": ""
+  },
+  "27": {
+   "w": "Dynasty",
+   "lemma": "dynasty",
+   "pos": "noun",
+   "zh": "朝代",
+   "form": ""
+  },
+  "28": {
+   "w": "there",
+   "lemma": "there",
+   "pos": "adv",
+   "zh": "有",
+   "form": "there be 句型"
+  },
+  "29": {
+   "w": "was",
+   "lemma": "be",
+   "pos": "verb",
+   "zh": "有；存在",
+   "form": "be 的过去式"
+  },
+  "30": {
+   "w": "also",
+   "lemma": "also",
+   "pos": "adv",
+   "zh": "还",
+   "form": ""
+  },
+  "31": {
+   "w": "a",
+   "lemma": "a",
+   "pos": "det",
+   "zh": "一种",
+   "form": ""
+  },
+  "32": {
+   "w": "very",
+   "lemma": "very",
+   "pos": "adv",
+   "zh": "很",
+   "form": ""
+  },
+  "33": {
+   "w": "early",
+   "lemma": "early",
+   "pos": "adj",
+   "zh": "早期的",
+   "form": ""
+  },
+  "34": {
+   "w": "form",
+   "lemma": "form",
+   "pos": "noun",
+   "zh": "形式；种类",
+   "form": ""
+  },
+  "35": {
+   "w": "of",
+   "lemma": "of",
+   "pos": "prep",
+   "zh": "……的",
+   "form": ""
+  },
+  "36": {
+   "w": "paper",
+   "lemma": "paper",
+   "pos": "noun",
+   "zh": "纸",
+   "form": ""
+  },
+  "37": {
+   "w": "made",
+   "lemma": "make",
+   "pos": "verb",
+   "zh": "制成的",
+   "form": "make 的过去分词，作后置定语"
+  },
+  "38": {
+   "w": "from",
+   "lemma": "from",
+   "pos": "prep",
+   "zh": "由",
+   "form": ""
+  },
+  "39": {
+   "w": "jute—a",
+   "lemma": "jute",
+   "pos": "noun",
+   "zh": "黄麻",
+   "form": "与后面的 a 连写"
+  },
+  "40": {
+   "w": "fibre",
+   "lemma": "fibre",
+   "pos": "noun",
+   "zh": "纤维",
+   "form": ""
+  },
+  "41": {
+   "w": "that",
+   "lemma": "that",
+   "pos": "pron",
+   "zh": "它（指纤维）",
+   "form": "引导定语从句"
+  },
+  "42": {
+   "w": "comes",
+   "lemma": "come",
+   "pos": "verb",
+   "zh": "来自",
+   "form": "come 的第三人称单数"
+  },
+  "43": {
+   "w": "from",
+   "lemma": "from",
+   "pos": "prep",
+   "zh": "从",
+   "form": ""
+  },
+  "44": {
+   "w": "plants",
+   "lemma": "plant",
+   "pos": "noun",
+   "zh": "植物",
+   "form": "名词复数"
+  },
+  "45": {
+   "w": "However",
+   "lemma": "however",
+   "pos": "adv",
+   "zh": "然而",
+   "form": ""
+  },
+  "46": {
+   "w": "all",
+   "lemma": "all",
+   "pos": "pron",
+   "zh": "全部",
+   "form": ""
+  },
+  "47": {
+   "w": "of",
+   "lemma": "of",
+   "pos": "prep",
+   "zh": "……中的",
+   "form": ""
+  },
+  "48": {
+   "w": "these",
+   "lemma": "this",
+   "pos": "det",
+   "zh": "这些",
+   "form": "this 的复数"
+  },
+  "49": {
+   "w": "materials",
+   "lemma": "material",
+   "pos": "noun",
+   "zh": "材料",
+   "form": "名词复数"
+  },
+  "50": {
+   "w": "were",
+   "lemma": "be",
+   "pos": "verb",
+   "zh": "是",
+   "form": "be 的过去式"
+  },
+  "51": {
+   "w": "either",
+   "lemma": "either",
+   "pos": "conj",
+   "zh": "要么",
+   "form": "either … or … 搭配"
+  },
+  "52": {
+   "w": "difficult",
+   "lemma": "difficult",
+   "pos": "adj",
+   "zh": "困难的",
+   "form": ""
+  },
+  "53": {
+   "w": "to",
+   "lemma": "to",
+   "pos": "part",
+   "zh": "不定式符号",
+   "form": ""
+  },
+  "54": {
+   "w": "use",
+   "lemma": "use",
+   "pos": "verb",
+   "zh": "使用",
+   "form": ""
+  },
+  "55": {
+   "w": "and",
+   "lemma": "and",
+   "pos": "conj",
+   "zh": "和",
+   "form": ""
+  },
+  "56": {
+   "w": "store",
+   "lemma": "store",
+   "pos": "verb",
+   "zh": "储存",
+   "form": ""
+  },
+  "57": {
+   "w": "or",
+   "lemma": "or",
+   "pos": "conj",
+   "zh": "或者",
+   "form": "either … or … 搭配"
+  },
+  "58": {
+   "w": "very",
+   "lemma": "very",
+   "pos": "adv",
+   "zh": "非常",
+   "form": ""
+  },
+  "59": {
+   "w": "expensive",
+   "lemma": "expensive",
+   "pos": "adj",
+   "zh": "昂贵的",
+   "form": ""
+  }
+ },
+ "p3": {
+  "0": {
+   "w": "As",
+   "lemma": "as",
+   "pos": "prep",
+   "zh": "作为",
+   "form": ""
+  },
+  "1": {
+   "w": "the",
+   "lemma": "the",
+   "pos": "det",
+   "zh": "（特指）",
+   "form": ""
+  },
+  "2": {
+   "w": "head",
+   "lemma": "head",
+   "pos": "adj",
+   "zh": "首席的",
+   "form": ""
+  },
+  "3": {
+   "w": "officer",
+   "lemma": "officer",
+   "pos": "noun",
+   "zh": "官员",
+   "form": ""
+  },
+  "4": {
+   "w": "of",
+   "lemma": "of",
+   "pos": "prep",
+   "zh": "……的",
+   "form": ""
+  },
+  "5": {
+   "w": "the",
+   "lemma": "the",
+   "pos": "det",
+   "zh": "（特指）",
+   "form": ""
+  },
+  "6": {
+   "w": "palace",
+   "lemma": "palace",
+   "pos": "noun",
+   "zh": "皇宫",
+   "form": ""
+  },
+  "7": {
+   "w": "workshop",
+   "lemma": "workshop",
+   "pos": "noun",
+   "zh": "作坊",
+   "form": ""
+  },
+  "8": {
+   "w": "for",
+   "lemma": "for",
+   "pos": "prep",
+   "zh": "为",
+   "form": ""
+  },
+  "9": {
+   "w": "the",
+   "lemma": "the",
+   "pos": "det",
+   "zh": "（特指）",
+   "form": ""
+  },
+  "10": {
+   "w": "emperor",
+   "lemma": "emperor",
+   "pos": "noun",
+   "zh": "皇帝",
+   "form": ""
+  },
+  "11": {
+   "w": "in",
+   "lemma": "in",
+   "pos": "prep",
+   "zh": "在",
+   "form": ""
+  },
+  "12": {
+   "w": "the",
+   "lemma": "the",
+   "pos": "det",
+   "zh": "（特指）",
+   "form": ""
+  },
+  "13": {
+   "w": "Eastern",
+   "lemma": "eastern",
+   "pos": "adj",
+   "zh": "东（汉）",
+   "form": ""
+  },
+  "14": {
+   "w": "Han",
+   "lemma": "Han",
+   "pos": "noun",
+   "zh": "汉朝",
+   "form": ""
+  },
+  "15": {
+   "w": "Dynasty",
+   "lemma": "dynasty",
+   "pos": "noun",
+   "zh": "朝代",
+   "form": ""
+  },
+  "16": {
+   "w": "Cai",
+   "lemma": "Cai",
+   "pos": "noun",
+   "zh": "蔡（姓）",
+   "form": ""
+  },
+  "17": {
+   "w": "Lun",
+   "lemma": "Lun",
+   "pos": "noun",
+   "zh": "伦（名）",
+   "form": ""
+  },
+  "18": {
+   "w": "became",
+   "lemma": "become",
+   "pos": "verb",
+   "zh": "变得；成为",
+   "form": "become 的过去式"
+  },
+  "19": {
+   "w": "interested",
+   "lemma": "interested",
+   "pos": "adj",
+   "zh": "感兴趣的",
+   "form": ""
+  },
+  "20": {
+   "w": "in",
+   "lemma": "in",
+   "pos": "prep",
+   "zh": "对……",
+   "form": "interested in 搭配"
+  },
+  "21": {
+   "w": "trying",
+   "lemma": "try",
+   "pos": "verb",
+   "zh": "尝试",
+   "form": "try 的现在分词"
+  },
+  "22": {
+   "w": "to",
+   "lemma": "to",
+   "pos": "part",
+   "zh": "不定式符号",
+   "form": ""
+  },
+  "23": {
+   "w": "solve",
+   "lemma": "solve",
+   "pos": "verb",
+   "zh": "解决",
+   "form": ""
+  },
+  "24": {
+   "w": "the",
+   "lemma": "the",
+   "pos": "det",
+   "zh": "（特指）",
+   "form": ""
+  },
+  "25": {
+   "w": "problem",
+   "lemma": "problem",
+   "pos": "noun",
+   "zh": "问题",
+   "form": ""
+  },
+  "26": {
+   "w": "Different",
+   "lemma": "different",
+   "pos": "adj",
+   "zh": "不同的",
+   "form": ""
+  },
+  "27": {
+   "w": "methods",
+   "lemma": "method",
+   "pos": "noun",
+   "zh": "方法",
+   "form": "名词复数"
+  },
+  "28": {
+   "w": "for",
+   "lemma": "for",
+   "pos": "prep",
+   "zh": "用于",
+   "form": ""
+  },
+  "29": {
+   "w": "creating",
+   "lemma": "create",
+   "pos": "verb",
+   "zh": "制造",
+   "form": "create 的现在分词"
+  },
+  "30": {
+   "w": "something",
+   "lemma": "something",
+   "pos": "pron",
+   "zh": "某物",
+   "form": ""
+  },
+  "31": {
+   "w": "to",
+   "lemma": "to",
+   "pos": "part",
+   "zh": "不定式符号",
+   "form": ""
+  },
+  "32": {
+   "w": "write",
+   "lemma": "write",
+   "pos": "verb",
+   "zh": "写",
+   "form": ""
+  },
+  "33": {
+   "w": "on",
+   "lemma": "on",
+   "pos": "prep",
+   "zh": "在……上",
+   "form": "write on 的介词"
+  },
+  "34": {
+   "w": "were",
+   "lemma": "be",
+   "pos": "aux",
+   "zh": "被",
+   "form": "be 的过去式，与 tried 构成被动语态"
+  },
+  "35": {
+   "w": "tried",
+   "lemma": "try",
+   "pos": "verb",
+   "zh": "尝试",
+   "form": "try 的过去分词"
+  },
+  "36": {
+   "w": "but",
+   "lemma": "but",
+   "pos": "conj",
+   "zh": "但是",
+   "form": ""
+  },
+  "37": {
+   "w": "none",
+   "lemma": "none",
+   "pos": "pron",
+   "zh": "没有一个",
+   "form": ""
+  },
+  "38": {
+   "w": "were",
+   "lemma": "be",
+   "pos": "verb",
+   "zh": "是",
+   "form": "be 的过去式"
+  },
+  "39": {
+   "w": "ideal",
+   "lemma": "ideal",
+   "pos": "adj",
+   "zh": "理想的",
+   "form": ""
+  },
+  "40": {
+   "w": "In",
+   "lemma": "in",
+   "pos": "prep",
+   "zh": "在",
+   "form": ""
+  },
+  "41": {
+   "w": "his",
+   "lemma": "his",
+   "pos": "det",
+   "zh": "他的",
+   "form": ""
+  },
+  "42": {
+   "w": "time",
+   "lemma": "time",
+   "pos": "noun",
+   "zh": "时代",
+   "form": ""
+  },
+  "43": {
+   "w": "some",
+   "lemma": "some",
+   "pos": "det",
+   "zh": "一些",
+   "form": ""
+  },
+  "44": {
+   "w": "kinds",
+   "lemma": "kind",
+   "pos": "noun",
+   "zh": "种类",
+   "form": "名词复数"
+  },
+  "45": {
+   "w": "of",
+   "lemma": "of",
+   "pos": "prep",
+   "zh": "……的",
+   "form": ""
+  },
+  "46": {
+   "w": "bark—the",
+   "lemma": "bark",
+   "pos": "noun",
+   "zh": "树皮",
+   "form": "与后面的 the 连写"
+  },
+  "47": {
+   "w": "outer",
+   "lemma": "outer",
+   "pos": "adj",
+   "zh": "外层的",
+   "form": ""
+  },
+  "48": {
+   "w": "part",
+   "lemma": "part",
+   "pos": "noun",
+   "zh": "部分",
+   "form": ""
+  },
+  "49": {
+   "w": "of",
+   "lemma": "of",
+   "pos": "prep",
+   "zh": "……的",
+   "form": ""
+  },
+  "50": {
+   "w": "trees—were",
+   "lemma": "tree",
+   "pos": "noun",
+   "zh": "树木",
+   "form": "与 were 连写，were 与 used 构成被动"
+  },
+  "51": {
+   "w": "used",
+   "lemma": "use",
+   "pos": "verb",
+   "zh": "被用来",
+   "form": "use 的过去分词，被动语态"
+  },
+  "52": {
+   "w": "to",
+   "lemma": "to",
+   "pos": "part",
+   "zh": "为了",
+   "form": "不定式符号"
+  },
+  "53": {
+   "w": "make",
+   "lemma": "make",
+   "pos": "verb",
+   "zh": "制作",
+   "form": ""
+  },
+  "54": {
+   "w": "clothes",
+   "lemma": "clothes",
+   "pos": "noun",
+   "zh": "衣服",
+   "form": ""
+  },
+  "55": {
+   "w": "From",
+   "lemma": "from",
+   "pos": "prep",
+   "zh": "根据",
+   "form": ""
+  },
+  "56": {
+   "w": "past",
+   "lemma": "past",
+   "pos": "adj",
+   "zh": "过去的",
+   "form": ""
+  },
+  "57": {
+   "w": "experiences",
+   "lemma": "experience",
+   "pos": "noun",
+   "zh": "经验",
+   "form": "名词复数"
+  },
+  "58": {
+   "w": "Cai",
+   "lemma": "Cai",
+   "pos": "noun",
+   "zh": "蔡（姓）",
+   "form": ""
+  },
+  "59": {
+   "w": "Lun",
+   "lemma": "Lun",
+   "pos": "noun",
+   "zh": "伦（名）",
+   "form": ""
+  },
+  "60": {
+   "w": "got",
+   "lemma": "get",
+   "pos": "verb",
+   "zh": "想到；得到",
+   "form": "get 的过去式"
+  },
+  "61": {
+   "w": "the",
+   "lemma": "the",
+   "pos": "det",
+   "zh": "（特指）",
+   "form": ""
+  },
+  "62": {
+   "w": "idea",
+   "lemma": "idea",
+   "pos": "noun",
+   "zh": "主意",
+   "form": ""
+  },
+  "63": {
+   "w": "that",
+   "lemma": "that",
+   "pos": "conj",
+   "zh": "（引导从句）",
+   "form": "引导同位语从句"
+  },
+  "64": {
+   "w": "bark",
+   "lemma": "bark",
+   "pos": "noun",
+   "zh": "树皮",
+   "form": ""
+  },
+  "65": {
+   "w": "certain",
+   "lemma": "certain",
+   "pos": "adj",
+   "zh": "某些",
+   "form": ""
+  },
+  "66": {
+   "w": "plants",
+   "lemma": "plant",
+   "pos": "noun",
+   "zh": "植物",
+   "form": "名词复数"
+  },
+  "67": {
+   "w": "and",
+   "lemma": "and",
+   "pos": "conj",
+   "zh": "和",
+   "form": ""
+  },
+  "68": {
+   "w": "old",
+   "lemma": "old",
+   "pos": "adj",
+   "zh": "旧的",
+   "form": ""
+  },
+  "69": {
+   "w": "clothes",
+   "lemma": "clothes",
+   "pos": "noun",
+   "zh": "衣服",
+   "form": ""
+  },
+  "70": {
+   "w": "could",
+   "lemma": "could",
+   "pos": "aux",
+   "zh": "能够",
+   "form": "can 的过去式"
+  },
+  "71": {
+   "w": "be",
+   "lemma": "be",
+   "pos": "aux",
+   "zh": "被",
+   "form": "与 used 构成被动语态"
+  },
+  "72": {
+   "w": "used",
+   "lemma": "use",
+   "pos": "verb",
+   "zh": "被使用",
+   "form": "use 的过去分词"
+  },
+  "73": {
+   "w": "to",
+   "lemma": "to",
+   "pos": "part",
+   "zh": "为了",
+   "form": "不定式符号"
+  },
+  "74": {
+   "w": "make",
+   "lemma": "make",
+   "pos": "verb",
+   "zh": "制造",
+   "form": ""
+  },
+  "75": {
+   "w": "a",
+   "lemma": "a",
+   "pos": "det",
+   "zh": "一种",
+   "form": ""
+  },
+  "76": {
+   "w": "special",
+   "lemma": "special",
+   "pos": "adj",
+   "zh": "特殊的",
+   "form": ""
+  },
+  "77": {
+   "w": "material",
+   "lemma": "material",
+   "pos": "noun",
+   "zh": "材料",
+   "form": ""
+  },
+  "78": {
+   "w": "suitable",
+   "lemma": "suitable",
+   "pos": "adj",
+   "zh": "适合的",
+   "form": ""
+  },
+  "79": {
+   "w": "to",
+   "lemma": "to",
+   "pos": "part",
+   "zh": "不定式符号",
+   "form": ""
+  },
+  "80": {
+   "w": "write",
+   "lemma": "write",
+   "pos": "verb",
+   "zh": "写",
+   "form": ""
+  },
+  "81": {
+   "w": "on",
+   "lemma": "on",
+   "pos": "prep",
+   "zh": "在……上",
+   "form": "write on 的介词"
+  }
+ },
+ "p4": {
+  "0": {
+   "w": "In",
+   "lemma": "in",
+   "pos": "prep",
+   "zh": "在……中",
+   "form": ""
+  },
+  "1": {
+   "w": "the",
+   "lemma": "the",
+   "pos": "det",
+   "zh": "（特指）",
+   "form": ""
+  },
+  "2": {
+   "w": "first",
+   "lemma": "first",
+   "pos": "adj",
+   "zh": "第一",
+   "form": ""
+  },
+  "3": {
+   "w": "step",
+   "lemma": "step",
+   "pos": "noun",
+   "zh": "步骤",
+   "form": ""
+  },
+  "4": {
+   "w": "of",
+   "lemma": "of",
+   "pos": "prep",
+   "zh": "……的",
+   "form": ""
+  },
+  "5": {
+   "w": "Cai",
+   "lemma": "Cai",
+   "pos": "noun",
+   "zh": "蔡（姓）",
+   "form": ""
+  },
+  "6": {
+   "w": "Lun’s",
+   "lemma": "Lun",
+   "pos": "noun",
+   "zh": "蔡伦的",
+   "form": "名词所有格"
+  },
+  "7": {
+   "w": "experiment",
+   "lemma": "experiment",
+   "pos": "noun",
+   "zh": "实验",
+   "form": ""
+  },
+  "8": {
+   "w": "all",
+   "lemma": "all",
+   "pos": "det",
+   "zh": "所有的",
+   "form": ""
+  },
+  "9": {
+   "w": "the",
+   "lemma": "the",
+   "pos": "det",
+   "zh": "（特指）",
+   "form": ""
+  },
+  "10": {
+   "w": "ingredients",
+   "lemma": "ingredient",
+   "pos": "noun",
+   "zh": "原料",
+   "form": "名词复数"
+  },
+  "11": {
+   "w": "were",
+   "lemma": "be",
+   "pos": "aux",
+   "zh": "被",
+   "form": "be 的过去式，与 mixed 构成被动语态"
+  },
+  "12": {
+   "w": "mixed",
+   "lemma": "mix",
+   "pos": "verb",
+   "zh": "混合",
+   "form": "mix 的过去分词"
+  },
+  "13": {
+   "w": "and",
+   "lemma": "and",
+   "pos": "conj",
+   "zh": "和",
+   "form": ""
+  },
+  "14": {
+   "w": "boiled",
+   "lemma": "boil",
+   "pos": "verb",
+   "zh": "煮",
+   "form": "boil 的过去分词"
+  },
+  "15": {
+   "w": "in",
+   "lemma": "in",
+   "pos": "prep",
+   "zh": "在……里",
+   "form": ""
+  },
+  "16": {
+   "w": "water",
+   "lemma": "water",
+   "pos": "noun",
+   "zh": "水",
+   "form": ""
+  },
+  "17": {
+   "w": "Then",
+   "lemma": "then",
+   "pos": "adv",
+   "zh": "然后",
+   "form": ""
+  },
+  "18": {
+   "w": "this",
+   "lemma": "this",
+   "pos": "det",
+   "zh": "这种",
+   "form": ""
+  },
+  "19": {
+   "w": "material",
+   "lemma": "material",
+   "pos": "noun",
+   "zh": "材料",
+   "form": ""
+  },
+  "20": {
+   "w": "was",
+   "lemma": "be",
+   "pos": "aux",
+   "zh": "被",
+   "form": "be 的过去式，被动语态"
+  },
+  "21": {
+   "w": "beaten",
+   "lemma": "beat",
+   "pos": "verb",
+   "zh": "捣碎",
+   "form": "beat 的过去分词"
+  },
+  "22": {
+   "w": "cut",
+   "lemma": "cut",
+   "pos": "verb",
+   "zh": "切",
+   "form": "cut 的过去分词（同原形）"
+  },
+  "23": {
+   "w": "up",
+   "lemma": "up",
+   "pos": "adv",
+   "zh": "成碎块",
+   "form": "cut up 切碎"
+  },
+  "24": {
+   "w": "and",
+   "lemma": "and",
+   "pos": "conj",
+   "zh": "和",
+   "form": ""
+  },
+  "25": {
+   "w": "mixed",
+   "lemma": "mix",
+   "pos": "verb",
+   "zh": "混合",
+   "form": "mix 的过去分词"
+  },
+  "26": {
+   "w": "with",
+   "lemma": "with",
+   "pos": "prep",
+   "zh": "与",
+   "form": ""
+  },
+  "27": {
+   "w": "water",
+   "lemma": "water",
+   "pos": "noun",
+   "zh": "水",
+   "form": ""
+  },
+  "28": {
+   "w": "again",
+   "lemma": "again",
+   "pos": "adv",
+   "zh": "再次",
+   "form": ""
+  },
+  "29": {
+   "w": "Next",
+   "lemma": "next",
+   "pos": "adv",
+   "zh": "接着",
+   "form": ""
+  },
+  "30": {
+   "w": "the",
+   "lemma": "the",
+   "pos": "det",
+   "zh": "（特指）",
+   "form": ""
+  },
+  "31": {
+   "w": "liquid",
+   "lemma": "liquid",
+   "pos": "noun",
+   "zh": "液体",
+   "form": ""
+  },
+  "32": {
+   "w": "was",
+   "lemma": "be",
+   "pos": "aux",
+   "zh": "被",
+   "form": "be 的过去式，被动语态"
+  },
+  "33": {
+   "w": "poured",
+   "lemma": "pour",
+   "pos": "verb",
+   "zh": "倒",
+   "form": "pour 的过去分词"
+  },
+  "34": {
+   "w": "over",
+   "lemma": "over",
+   "pos": "prep",
+   "zh": "在……上方",
+   "form": ""
+  },
+  "35": {
+   "w": "a",
+   "lemma": "a",
+   "pos": "det",
+   "zh": "一张",
+   "form": ""
+  },
+  "36": {
+   "w": "bamboo",
+   "lemma": "bamboo",
+   "pos": "noun",
+   "zh": "竹子",
+   "form": ""
+  },
+  "37": {
+   "w": "screen",
+   "lemma": "screen",
+   "pos": "noun",
+   "zh": "帘子",
+   "form": ""
+  },
+  "38": {
+   "w": "leaving",
+   "lemma": "leave",
+   "pos": "verb",
+   "zh": "留下",
+   "form": "leave 的现在分词"
+  },
+  "39": {
+   "w": "just",
+   "lemma": "just",
+   "pos": "adv",
+   "zh": "只",
+   "form": ""
+  },
+  "40": {
+   "w": "the",
+   "lemma": "the",
+   "pos": "det",
+   "zh": "（特指）",
+   "form": ""
+  },
+  "41": {
+   "w": "fibre",
+   "lemma": "fibre",
+   "pos": "noun",
+   "zh": "纤维",
+   "form": ""
+  },
+  "42": {
+   "w": "Finally",
+   "lemma": "finally",
+   "pos": "adv",
+   "zh": "最后",
+   "form": ""
+  },
+  "43": {
+   "w": "this",
+   "lemma": "this",
+   "pos": "det",
+   "zh": "这些",
+   "form": ""
+  },
+  "44": {
+   "w": "fibre",
+   "lemma": "fibre",
+   "pos": "noun",
+   "zh": "纤维",
+   "form": ""
+  },
+  "45": {
+   "w": "was",
+   "lemma": "be",
+   "pos": "aux",
+   "zh": "被",
+   "form": "be 的过去式，被动语态"
+  },
+  "46": {
+   "w": "dried",
+   "lemma": "dry",
+   "pos": "verb",
+   "zh": "晾干",
+   "form": "dry 的过去分词"
+  },
+  "47": {
+   "w": "and",
+   "lemma": "and",
+   "pos": "conj",
+   "zh": "和",
+   "form": ""
+  },
+  "48": {
+   "w": "pressed",
+   "lemma": "press",
+   "pos": "verb",
+   "zh": "压平",
+   "form": "press 的过去分词"
+  },
+  "49": {
+   "w": "to",
+   "lemma": "to",
+   "pos": "part",
+   "zh": "为了",
+   "form": "不定式符号"
+  },
+  "50": {
+   "w": "form",
+   "lemma": "form",
+   "pos": "verb",
+   "zh": "形成",
+   "form": ""
+  },
+  "51": {
+   "w": "paper",
+   "lemma": "paper",
+   "pos": "noun",
+   "zh": "纸",
+   "form": ""
+  },
+  "52": {
+   "w": "To",
+   "lemma": "to",
+   "pos": "prep",
+   "zh": "令……",
+   "form": "to one’s surprise"
+  },
+  "53": {
+   "w": "everyone’s",
+   "lemma": "everyone",
+   "pos": "pron",
+   "zh": "所有人的",
+   "form": "所有格"
+  },
+  "54": {
+   "w": "surprise",
+   "lemma": "surprise",
+   "pos": "noun",
+   "zh": "惊讶",
+   "form": ""
+  },
+  "55": {
+   "w": "this",
+   "lemma": "this",
+   "pos": "det",
+   "zh": "这种",
+   "form": ""
+  },
+  "56": {
+   "w": "paper",
+   "lemma": "paper",
+   "pos": "noun",
+   "zh": "纸",
+   "form": ""
+  },
+  "57": {
+   "w": "was",
+   "lemma": "be",
+   "pos": "verb",
+   "zh": "是",
+   "form": "be 的过去式"
+  },
+  "58": {
+   "w": "soft",
+   "lemma": "soft",
+   "pos": "adj",
+   "zh": "柔软的",
+   "form": ""
+  },
+  "59": {
+   "w": "light",
+   "lemma": "light",
+   "pos": "adj",
+   "zh": "轻薄的",
+   "form": ""
+  },
+  "60": {
+   "w": "easy",
+   "lemma": "easy",
+   "pos": "adj",
+   "zh": "容易的",
+   "form": ""
+  },
+  "61": {
+   "w": "to",
+   "lemma": "to",
+   "pos": "part",
+   "zh": "不定式符号",
+   "form": ""
+  },
+  "62": {
+   "w": "make",
+   "lemma": "make",
+   "pos": "verb",
+   "zh": "做",
+   "form": ""
+  },
+  "63": {
+   "w": "and",
+   "lemma": "and",
+   "pos": "conj",
+   "zh": "和",
+   "form": ""
+  },
+  "64": {
+   "w": "use",
+   "lemma": "use",
+   "pos": "verb",
+   "zh": "使用",
+   "form": ""
+  },
+  "65": {
+   "w": "and",
+   "lemma": "and",
+   "pos": "conj",
+   "zh": "并且",
+   "form": ""
+  },
+  "66": {
+   "w": "most",
+   "lemma": "most",
+   "pos": "adv",
+   "zh": "最",
+   "form": ""
+  },
+  "67": {
+   "w": "importantly",
+   "lemma": "importantly",
+   "pos": "adv",
+   "zh": "重要的是",
+   "form": ""
+  },
+  "68": {
+   "w": "cheap",
+   "lemma": "cheap",
+   "pos": "adj",
+   "zh": "便宜的",
+   "form": ""
+  },
+  "69": {
+   "w": "In",
+   "lemma": "in",
+   "pos": "prep",
+   "zh": "在",
+   "form": ""
+  },
+  "70": {
+   "w": "105",
+   "lemma": "105",
+   "pos": "num",
+   "zh": "105",
+   "form": ""
+  },
+  "71": {
+   "w": "CE",
+   "lemma": "CE",
+   "pos": "noun",
+   "zh": "公元",
+   "form": ""
+  },
+  "72": {
+   "w": "Cai",
+   "lemma": "Cai",
+   "pos": "noun",
+   "zh": "蔡（姓）",
+   "form": ""
+  },
+  "73": {
+   "w": "Lun",
+   "lemma": "Lun",
+   "pos": "noun",
+   "zh": "伦（名）",
+   "form": ""
+  },
+  "74": {
+   "w": "showed",
+   "lemma": "show",
+   "pos": "verb",
+   "zh": "展示给……看",
+   "form": "show 的过去式"
+  },
+  "75": {
+   "w": "his",
+   "lemma": "his",
+   "pos": "det",
+   "zh": "他的",
+   "form": ""
+  },
+  "76": {
+   "w": "creation",
+   "lemma": "creation",
+   "pos": "noun",
+   "zh": "发明",
+   "form": ""
+  },
+  "77": {
+   "w": "to",
+   "lemma": "to",
+   "pos": "prep",
+   "zh": "给",
+   "form": ""
+  },
+  "78": {
+   "w": "the",
+   "lemma": "the",
+   "pos": "det",
+   "zh": "（特指）",
+   "form": ""
+  },
+  "79": {
+   "w": "emperor",
+   "lemma": "emperor",
+   "pos": "noun",
+   "zh": "皇帝",
+   "form": ""
+  },
+  "80": {
+   "w": "The",
+   "lemma": "the",
+   "pos": "det",
+   "zh": "（特指）",
+   "form": ""
+  },
+  "81": {
+   "w": "emperor",
+   "lemma": "emperor",
+   "pos": "noun",
+   "zh": "皇帝",
+   "form": ""
+  },
+  "82": {
+   "w": "was",
+   "lemma": "be",
+   "pos": "verb",
+   "zh": "是",
+   "form": "be 的过去式"
+  },
+  "83": {
+   "w": "very",
+   "lemma": "very",
+   "pos": "adv",
+   "zh": "很",
+   "form": ""
+  },
+  "84": {
+   "w": "pleased",
+   "lemma": "pleased",
+   "pos": "adj",
+   "zh": "高兴的",
+   "form": ""
+  },
+  "85": {
+   "w": "and",
+   "lemma": "and",
+   "pos": "conj",
+   "zh": "并且",
+   "form": ""
+  },
+  "86": {
+   "w": "praised",
+   "lemma": "praise",
+   "pos": "verb",
+   "zh": "称赞",
+   "form": "praise 的过去式"
+  },
+  "87": {
+   "w": "Cai",
+   "lemma": "Cai",
+   "pos": "noun",
+   "zh": "蔡（姓）",
+   "form": ""
+  },
+  "88": {
+   "w": "Lun",
+   "lemma": "Lun",
+   "pos": "noun",
+   "zh": "伦（名）",
+   "form": ""
+  },
+  "89": {
+   "w": "for",
+   "lemma": "for",
+   "pos": "prep",
+   "zh": "因为",
+   "form": ""
+  },
+  "90": {
+   "w": "his",
+   "lemma": "his",
+   "pos": "det",
+   "zh": "他的",
+   "form": ""
+  },
+  "91": {
+   "w": "great",
+   "lemma": "great",
+   "pos": "adj",
+   "zh": "杰出的",
+   "form": ""
+  },
+  "92": {
+   "w": "work",
+   "lemma": "work",
+   "pos": "noun",
+   "zh": "成就",
+   "form": ""
+  }
+ },
+ "p5": {
+  "0": {
+   "w": "Later",
+   "lemma": "later",
+   "pos": "adv",
+   "zh": "后来",
+   "form": ""
+  },
+  "1": {
+   "w": "on",
+   "lemma": "on",
+   "pos": "adv",
+   "zh": "接着",
+   "form": "later on 后来"
+  },
+  "2": {
+   "w": "the",
+   "lemma": "the",
+   "pos": "det",
+   "zh": "（特指）",
+   "form": ""
+  },
+  "3": {
+   "w": "papermaking",
+   "lemma": "papermaking",
+   "pos": "noun",
+   "zh": "造纸",
+   "form": ""
+  },
+  "4": {
+   "w": "technique",
+   "lemma": "technique",
+   "pos": "noun",
+   "zh": "技术",
+   "form": ""
+  },
+  "5": {
+   "w": "not",
+   "lemma": "not",
+   "pos": "adv",
+   "zh": "不",
+   "form": "not only … but also …"
+  },
+  "6": {
+   "w": "only",
+   "lemma": "only",
+   "pos": "adv",
+   "zh": "仅仅",
+   "form": ""
+  },
+  "7": {
+   "w": "speeded",
+   "lemma": "speed",
+   "pos": "verb",
+   "zh": "加快",
+   "form": "speed 的过去式（speed up）"
+  },
+  "8": {
+   "w": "up",
+   "lemma": "up",
+   "pos": "adv",
+   "zh": "加快",
+   "form": "speed up 搭配"
+  },
+  "9": {
+   "w": "the",
+   "lemma": "the",
+   "pos": "det",
+   "zh": "（特指）",
+   "form": ""
+  },
+  "10": {
+   "w": "development",
+   "lemma": "development",
+   "pos": "noun",
+   "zh": "发展",
+   "form": ""
+  },
+  "11": {
+   "w": "of",
+   "lemma": "of",
+   "pos": "prep",
+   "zh": "……的",
+   "form": ""
+  },
+  "12": {
+   "w": "Chinese",
+   "lemma": "Chinese",
+   "pos": "adj",
+   "zh": "中国的",
+   "form": ""
+  },
+  "13": {
+   "w": "culture",
+   "lemma": "culture",
+   "pos": "noun",
+   "zh": "文化",
+   "form": ""
+  },
+  "14": {
+   "w": "but",
+   "lemma": "but",
+   "pos": "conj",
+   "zh": "而且",
+   "form": "not only … but also …"
+  },
+  "15": {
+   "w": "also",
+   "lemma": "also",
+   "pos": "adv",
+   "zh": "也",
+   "form": ""
+  },
+  "16": {
+   "w": "changed",
+   "lemma": "change",
+   "pos": "verb",
+   "zh": "改变",
+   "form": "change 的过去式"
+  },
+  "17": {
+   "w": "civilizations",
+   "lemma": "civilization",
+   "pos": "noun",
+   "zh": "文明",
+   "form": "名词复数"
+  },
+  "18": {
+   "w": "around",
+   "lemma": "around",
+   "pos": "prep",
+   "zh": "遍及",
+   "form": ""
+  },
+  "19": {
+   "w": "the",
+   "lemma": "the",
+   "pos": "det",
+   "zh": "（特指）",
+   "form": ""
+  },
+  "20": {
+   "w": "world",
+   "lemma": "world",
+   "pos": "noun",
+   "zh": "世界",
+   "form": ""
+  },
+  "21": {
+   "w": "It",
+   "lemma": "it",
+   "pos": "pron",
+   "zh": "它（造纸术）",
+   "form": ""
+  },
+  "22": {
+   "w": "first",
+   "lemma": "first",
+   "pos": "adv",
+   "zh": "最先",
+   "form": ""
+  },
+  "23": {
+   "w": "spread",
+   "lemma": "spread",
+   "pos": "verb",
+   "zh": "传播",
+   "form": "spread 的过去式"
+  },
+  "24": {
+   "w": "to",
+   "lemma": "to",
+   "pos": "prep",
+   "zh": "到",
+   "form": ""
+  },
+  "25": {
+   "w": "China’s",
+   "lemma": "China’s",
+   "pos": "noun",
+   "zh": "中国的",
+   "form": "名词所有格"
+  },
+  "26": {
+   "w": "neighbouring",
+   "lemma": "neighbouring",
+   "pos": "adj",
+   "zh": "邻近的",
+   "form": ""
+  },
+  "27": {
+   "w": "countries",
+   "lemma": "country",
+   "pos": "noun",
+   "zh": "国家",
+   "form": "名词复数"
+  },
+  "28": {
+   "w": "and",
+   "lemma": "and",
+   "pos": "conj",
+   "zh": "和",
+   "form": ""
+  },
+  "29": {
+   "w": "finally",
+   "lemma": "finally",
+   "pos": "adv",
+   "zh": "最后",
+   "form": ""
+  },
+  "30": {
+   "w": "reached",
+   "lemma": "reach",
+   "pos": "verb",
+   "zh": "到达",
+   "form": "reach 的过去式"
+  },
+  "31": {
+   "w": "Europe",
+   "lemma": "Europe",
+   "pos": "noun",
+   "zh": "欧洲",
+   "form": ""
+  },
+  "32": {
+   "w": "through",
+   "lemma": "through",
+   "pos": "prep",
+   "zh": "经由",
+   "form": ""
+  },
+  "33": {
+   "w": "Arab",
+   "lemma": "Arab",
+   "pos": "adj",
+   "zh": "阿拉伯的",
+   "form": ""
+  },
+  "34": {
+   "w": "countries",
+   "lemma": "country",
+   "pos": "noun",
+   "zh": "国家",
+   "form": "名词复数"
+  },
+  "35": {
+   "w": "in",
+   "lemma": "in",
+   "pos": "prep",
+   "zh": "在",
+   "form": ""
+  },
+  "36": {
+   "w": "the",
+   "lemma": "the",
+   "pos": "det",
+   "zh": "（特指）",
+   "form": ""
+  },
+  "37": {
+   "w": "12th",
+   "lemma": "twelfth",
+   "pos": "num",
+   "zh": "第十二",
+   "form": "序数词"
+  },
+  "38": {
+   "w": "century",
+   "lemma": "century",
+   "pos": "noun",
+   "zh": "世纪",
+   "form": ""
+  },
+  "39": {
+   "w": "When",
+   "lemma": "when",
+   "pos": "conj",
+   "zh": "当……时",
+   "form": ""
+  },
+  "40": {
+   "w": "the",
+   "lemma": "the",
+   "pos": "det",
+   "zh": "（特指）",
+   "form": ""
+  },
+  "41": {
+   "w": "use",
+   "lemma": "use",
+   "pos": "noun",
+   "zh": "使用",
+   "form": ""
+  },
+  "42": {
+   "w": "of",
+   "lemma": "of",
+   "pos": "prep",
+   "zh": "……的",
+   "form": ""
+  },
+  "43": {
+   "w": "paper",
+   "lemma": "paper",
+   "pos": "noun",
+   "zh": "纸",
+   "form": ""
+  },
+  "44": {
+   "w": "and",
+   "lemma": "and",
+   "pos": "conj",
+   "zh": "和",
+   "form": ""
+  },
+  "45": {
+   "w": "printing",
+   "lemma": "printing",
+   "pos": "noun",
+   "zh": "印刷术",
+   "form": ""
+  },
+  "46": {
+   "w": "came",
+   "lemma": "come",
+   "pos": "verb",
+   "zh": "来到",
+   "form": "come 的过去式（came together）"
+  },
+  "47": {
+   "w": "together",
+   "lemma": "together",
+   "pos": "adv",
+   "zh": "一起",
+   "form": ""
+  },
+  "48": {
+   "w": "in",
+   "lemma": "in",
+   "pos": "prep",
+   "zh": "在",
+   "form": ""
+  },
+  "49": {
+   "w": "later",
+   "lemma": "later",
+   "pos": "adj",
+   "zh": "后来的",
+   "form": ""
+  },
+  "50": {
+   "w": "centuries",
+   "lemma": "century",
+   "pos": "noun",
+   "zh": "世纪",
+   "form": "名词复数"
+  },
+  "51": {
+   "w": "it",
+   "lemma": "it",
+   "pos": "pron",
+   "zh": "它（指两者结合）",
+   "form": ""
+  },
+  "52": {
+   "w": "led",
+   "lemma": "lead",
+   "pos": "verb",
+   "zh": "导致",
+   "form": "lead 的过去式"
+  },
+  "53": {
+   "w": "to",
+   "lemma": "to",
+   "pos": "prep",
+   "zh": "导致",
+   "form": "led to 搭配"
+  },
+  "54": {
+   "w": "a",
+   "lemma": "a",
+   "pos": "det",
+   "zh": "一个",
+   "form": ""
+  },
+  "55": {
+   "w": "rapid",
+   "lemma": "rapid",
+   "pos": "adj",
+   "zh": "迅速的",
+   "form": ""
+  },
+  "56": {
+   "w": "increase",
+   "lemma": "increase",
+   "pos": "noun",
+   "zh": "增加",
+   "form": ""
+  },
+  "57": {
+   "w": "in",
+   "lemma": "in",
+   "pos": "prep",
+   "zh": "在……方面",
+   "form": ""
+  },
+  "58": {
+   "w": "the",
+   "lemma": "the",
+   "pos": "det",
+   "zh": "（特指）",
+   "form": ""
+  },
+  "59": {
+   "w": "number",
+   "lemma": "number",
+   "pos": "noun",
+   "zh": "数量",
+   "form": ""
+  },
+  "60": {
+   "w": "of",
+   "lemma": "of",
+   "pos": "prep",
+   "zh": "……的",
+   "form": ""
+  },
+  "61": {
+   "w": "books",
+   "lemma": "book",
+   "pos": "noun",
+   "zh": "书",
+   "form": "名词复数"
+  },
+  "62": {
+   "w": "This",
+   "lemma": "this",
+   "pos": "pron",
+   "zh": "这（指上句）",
+   "form": ""
+  },
+  "63": {
+   "w": "resulted",
+   "lemma": "result",
+   "pos": "verb",
+   "zh": "导致",
+   "form": "result 的过去式"
+  },
+  "64": {
+   "w": "in",
+   "lemma": "in",
+   "pos": "prep",
+   "zh": "导致",
+   "form": "result in 搭配"
+  },
+  "65": {
+   "w": "a",
+   "lemma": "a",
+   "pos": "det",
+   "zh": "一个",
+   "form": ""
+  },
+  "66": {
+   "w": "new",
+   "lemma": "new",
+   "pos": "adj",
+   "zh": "新的",
+   "form": ""
+  },
+  "67": {
+   "w": "birth",
+   "lemma": "birth",
+   "pos": "noun",
+   "zh": "诞生",
+   "form": ""
+  },
+  "68": {
+   "w": "of",
+   "lemma": "of",
+   "pos": "prep",
+   "zh": "……的",
+   "form": ""
+  },
+  "69": {
+   "w": "knowledge",
+   "lemma": "knowledge",
+   "pos": "noun",
+   "zh": "知识",
+   "form": ""
+  },
+  "70": {
+   "w": "creating",
+   "lemma": "create",
+   "pos": "verb",
+   "zh": "创造",
+   "form": "create 的现在分词"
+  },
+  "71": {
+   "w": "the",
+   "lemma": "the",
+   "pos": "det",
+   "zh": "（特指）",
+   "form": ""
+  },
+  "72": {
+   "w": "world",
+   "lemma": "world",
+   "pos": "noun",
+   "zh": "世界",
+   "form": ""
+  },
+  "73": {
+   "w": "we",
+   "lemma": "we",
+   "pos": "pron",
+   "zh": "我们",
+   "form": ""
+  },
+  "74": {
+   "w": "have",
+   "lemma": "have",
+   "pos": "verb",
+   "zh": "拥有",
+   "form": ""
+  },
+  "75": {
+   "w": "today",
+   "lemma": "today",
+   "pos": "adv",
+   "zh": "今天",
+   "form": ""
+  }
+ }
+}
