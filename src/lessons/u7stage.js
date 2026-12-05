@@ -1793,9 +1793,8 @@ function rain(ctx, dest, { level = 0.4 } = {}) {
     const playOf = (p) => { const e = entOf(p), W = wordOf(p); if (!e || e.play === false) return null; if (e.play != null) return { from: e.play, lead: 0.25 }; return W && W.pos === 'verb' && e.ent ? { from: p, lead: 0.9 } : null; };          // 这个词点下去要不要把那一下重新演一遍、从哪儿演起
     const playEnd = (p, b) => { const ns = SENT[sentOf(p) + 1]; return Math.min(TOTAL, b, ns ? startOf(ns[0]) - 0.05 : TOTAL); };          // 重新演到这一句结束为止，不演进下一句
     let QUIET = false;
-    const wordClick = (p, rect) => {          // 点段落卡或词卡里的词：动词（和标了 play 的词）把那一下重新演一遍，其余的词场景回到它演完整的那一刻；再弹出它的词卡
+    const wordClick = (p, rect) => {          // 点段落卡或词卡里的词：场景直接停在这个词演完整的那一刻（不放朗读、不往下演），再弹出它的词卡；要看动作过程点词卡里的“再演一遍”
       if (!ready) return;
-      const pl = playOf(p); if (pl) { const a = Math.max(0, startOf(pl.from) - pl.lead), b = playEnd(p, focusT(p) + 0.3); S.stopT = b; seekTo(a, 'play'); S.stopT = b; QUIET = true; try { tapPiece(p, rect); } finally { QUIET = false; } return; }
       const tw = focusT(p);
       if (S.mode !== 'freeze' || Math.abs((S.readPos ?? 0) - tw) > 0.25) seekTo(tw, 'stop');
       tapPiece(p, rect);
