@@ -2227,6 +2227,8 @@ function rain(ctx, dest, { level = 0.4 } = {}) {
 .u7wc.v2 .wc-tk.dim>b{color:#a9aeb5;font-size:12.5px}
 .u7wc.v2 .wc-gap{color:#a9aeb5;font:13px/1.6 Georgia,serif}
 .u7wc.v2 .wc-strip-wrap .wc-lks{margin-top:6px}
+.u7wc.v2 .wc-mean{margin:2px 0 0;font-size:17px;line-height:1.5;font-weight:600;color:#1e2128}
+.u7wc.v2 .wc-tk.me>i{color:var(--pc);font-weight:600}
 .u7wc.v2 .wc-b2{flex:0 0 auto;border:0;border-radius:9px;padding:8px 14px;background:rgba(30,34,44,.07);color:#30343d;font:600 12.5px/1 system-ui,-apple-system,"PingFang SC",sans-serif;cursor:pointer}
 .u7wcs{position:fixed;right:20px;top:72px;z-index:45;display:flex;flex-direction:column;gap:10px;width:272px;pointer-events:none}
 .u7wc{pointer-events:auto;padding:12px 14px 10px;border-radius:12px;background:rgba(255,255,255,.9);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 6px 22px rgba(20,24,32,.12);color:#2a2d34;font:13.5px/1.5 system-ui,-apple-system,"PingFang SC",sans-serif;animation:u7wcIn .16s ease-out}
@@ -2408,13 +2410,13 @@ function rain(ctx, dest, { level = 0.4 } = {}) {
         const flush = () => { if (!dimRun.length) return; if (dimRun.length > 2) row.append(mk('span', 'wc-gap', '…')); else for (const i of dimRun) { const t = mk('span', 'wc-tk dim'); t.append(mk('b', '', clean(i))); row.append(t); } dimRun = []; };
         for (let i = lo; i <= hi; i++) {
           const g = groups.find((x) => x.a === i);
-          if (i === p) { flush(); const t = mk('span', 'wc-tk me'); t.append(mk('b', '', clean(i)), mk('i', '', ' ')); row.append(t); continue; }
-          if (g) { flush(); const wd = wordOf(g.q), col = (POS[wd?.pos === 'aux' ? 'verb' : wd?.pos] || POS.phr)[1], t = mk('button', 'wc-tk rel'); t.style.setProperty('--c', col); const words = []; for (let k = g.a; k <= g.b; k++) words.push(clean(k)); const [en, zh] = String(g.rel).split(' · '); t.title = en || ''; t.append(mk('b', '', words.join(' ')), mk('i', '', zh || en)); t.onclick = (ev) => { ev.stopPropagation(); wordClick(g.q, null); }; row.append(t); i = g.b; continue; }
+          if (i === p) { flush(); const t = mk('span', 'wc-tk me'); t.append(mk('b', '', clean(i)), mk('i', '', W.se || ' ')); row.append(t); continue; }
+          if (g) { flush(); const wd = wordOf(g.q), col = (POS[wd?.pos === 'aux' ? 'verb' : wd?.pos] || POS.phr)[1], t = mk('button', 'wc-tk rel'); t.style.setProperty('--c', col); const words = []; for (let k = g.a; k <= g.b; k++) words.push(clean(k)); const [en, zh0] = String(g.rel).split(' · '), zh = W.mean && wd?.se ? wd.se : zh0; t.title = en || ''; t.append(mk('b', '', words.join(' ')), mk('i', '', zh || en)); t.onclick = (ev) => { ev.stopPropagation(); wordClick(g.q, null); }; row.append(t); i = g.b; continue; }
           if (groups.some((x) => i > x.a && i <= x.b)) continue;
           dimRun.push(i);
         }
         flush(); box.append(row);
-      }
+      } else if (W.se) { const t = mk('span', 'wc-tk me'); t.append(mk('b', '', clean(p)), mk('i', '', W.se)); row.append(t); box.append(row); }
       if (out.length) { const r2 = mk('div', 'wc-lks'); for (const [q, rel, txt] of out) { const b = mk('button', 'wc-lk'); b.append(mk('b', '', txt || clean(q)), mk('span', '', rel)); b.onclick = (ev) => { ev.stopPropagation(); wordClick(q, null); }; r2.append(b); } box.append(r2); }
       return box;
     };
@@ -2422,11 +2424,11 @@ function rain(ctx, dest, { level = 0.4 } = {}) {
       const el = mk('div', 'u7wc v2 agy'); el.style.setProperty('--pc', pcol);
       const hd = mk('div', 'wc-hd'), sp = mk('button', 'wc-say'), tools = mk('span', 'wc-tools'); sp.title = '读这个词'; sp.innerHTML = '<svg viewBox="0 0 20 20"><path d="M3 8v4h3l4 3V5L6 8z" fill="currentColor"/><path d="M13 7.5c1 .9 1 4.1 0 5M15.3 5.5c2 1.8 2 7.2 0 9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>'; sp.onclick = (e) => { e.stopPropagation(); sayItem(W.w); };
       hd.append(mk('b', 'wc-w', W.w.replace(/[.,;:!?”“"]+$/g, '')), sp, tools);
-      const chips = mk('div', 'wc-chips'); chips.append(mk('span', 'wc-c1', W.posL)); if (W.roleL) chips.append(mk('span', 'wc-c2', W.roleL)); el.append(hd, chips);
+      const chips = mk('div', 'wc-chips'); chips.append(mk('span', 'wc-c1', W.posL)); if (W.roleL && !W.mean) chips.append(mk('span', 'wc-c2', W.roleL)); el.append(hd, chips); if (W.mean) el.append(mk('p', 'wc-mean', W.mean));
       const sec = (t) => { const d = mk('div', 'wc-sec'); d.append(mk('div', 'wc-sl', t)); el.append(d); return d; };
-      { const d = sec('意思和画面 · MEANING & SCENE'); if (W.en) d.append(mk('p', 'wc-en', W.en)); d.append(mk('p', 'wc-zh2', W.zh2 || W.zh || '')); }
+      if (!W.mean) { const d = sec('意思和画面 · MEANING & SCENE'); if (W.en) d.append(mk('p', 'wc-en', W.en)); d.append(mk('p', 'wc-zh2', W.zh2 || W.zh || '')); }
       const lk = (W.lk || []).filter((l) => wordOf(l[0]));
-      if (lk.length) { const d = sec('语法关系 · GRAMMAR LINKS'); d.append(wcStrip(p, W, lk)); }
+      if (lk.length || W.se) { const d = sec(W.mean ? '在句子里 · IN THE SENTENCE' : '语法关系 · GRAMMAR LINKS'); d.append(wcStrip(p, W, lk)); }
       const act = mk('div', 'wc-act2'), again = mk('button', 'wc-b1'), say1 = mk('button', 'wc-b2', '读一遍'); again.innerHTML = '<svg viewBox="0 0 16 16"><path d="M4 3l9 5-9 5z" fill="currentColor"/></svg>再演一遍'; again.title = '把这个词那一下的画面再演一遍';
       say1.onclick = (e) => { e.stopPropagation(); sayItem(W.w); }; again.onclick = (e) => { e.stopPropagation(); replayWord(p); }; act.append(again, say1); el.append(act);
       const pin = mk('button', 'wc-pin'), x = mk('button', 'wc-x');
