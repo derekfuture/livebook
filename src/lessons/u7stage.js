@@ -1665,7 +1665,7 @@ function rain(ctx, dest, { level = 0.4 } = {}) {
     const tapSpan = (p) => { const key = NOTE_OF[p], s = sentOf(p); return ORDER.filter((q) => NOTE_OF[q] === key && sentOf(q) === s); };
     const tapPiece = (p, rect) => {
       clearFX();
-      const span = tapSpan(p), wd = wordOf(p); OV.tap = S.L.wcard && wd ? [p] : span; OV.sel = refOf(p); syncOverlay(); if (!(wd && sayItem(wd.w)) && !sayItem(NOTE[NOTE_OF[p]]?.[0])) say(span);
+      const span = tapSpan(p), wd = wordOf(p); OV.tap = S.L.wcard && wd ? [p] : span; OV.sel = refOf(p); syncOverlay(); if (!QUIET && !(wd && sayItem(wd.w)) && !sayItem(NOTE[NOTE_OF[p]]?.[0])) say(span);
       let at = null; if (S.L.wcard && wordOf(p)) wordsOut(); else { TAPPING = true; at = runRoute(routeOf(p), 'tap'); TAPPING = false; }          // 词卡开着：点词只出词卡和那样东西，不再飘短语          // 点到的词：不管“飘出的英文”开没开，都把它的英文、音标和中文写出来
       if (S.L.wcard) { if (wordOf(p)) wcWord(p, NOTE_OF[p], span); else wcOpen(NOTE_OF[p], span, p, rect, at); } else showInfo(NOTE_OF[p], span, at || folkHead().add(new V3(0, -0.08, 0.05)));
     };
@@ -1677,30 +1677,20 @@ function rain(ctx, dest, { level = 0.4 } = {}) {
       TAPPING = true; const at = IS5(CUR) ? PH.noun(k, main[2], 'tap') : PH.phrase(k, main[2], 'tap'); TAPPING = false;          // 点到的人：同上，总是写出它的英文
       if (S.L.wcard) wcOpen(main[0], main[1], main[1][0], null, at); else showInfo(main[0], main[1], at);
     };
-    const clearTap = () => { clearFX(); OV.tap = null; OV.sel = null; syncOverlay(); wcClose(false); hlClear(); WC.rel = null; };
+    const vizSet = (name) => { if (typeof LESSON_VIZ === 'function') LESSON_VIZ(name || null); };          // 这一课给某个词做的专门效果（比如把 100 米一段扫出来）
+    const clearTap = () => { vizSet(null); clearFX(); OV.tap = null; OV.sel = null; syncOverlay(); wcClose(false); hlClear(); WC.rel = null; };
     const REL = { g: null, t: 0, n: 0 };
     const RIMC = {};
     const relClear = () => { for (const k in RIMC) { RIM[k]?.U.uRimC.value.copy(RIMC[k]); delete RIMC[k]; } if (REL.ring) { TH.remove(REL.ring); REL.ring.geometry.dispose(); REL.ring.material.dispose(); REL.ring = null; } if (REL.g) { TH.remove(REL.g); REL.g.traverse((o) => { o.geometry?.dispose(); o.material?.dispose(); }); REL.g = null; } };
     const relTick = (dt) => { if (REL.ring) { REL.rt += dt; const k = 1 + 0.08 * Math.sin(REL.rt * 4); REL.ring.scale.set(k, k, 1); REL.ring.material.opacity = Math.min(0.85, REL.rt * 2.5); } if (!REL.g) return; REL.t = Math.min(1, REL.t + dt / 0.55); const k = ease(REL.t); REL.tube.geometry.setDrawRange(0, Math.floor(REL.n * k / 3) * 3); REL.head.visible = k > 0.96; };
     const entAt = (k) => { const A = !IS5(CUR) && PX[CUR]?.anchors; if (A && A[k]) { try { return A[k]('').clone(); } catch { return null; } } return null; };
     const entOfKey = (key) => { for (let i = 0; i < WORDS.words.length; i++) if (NOTE_OF[i] === key) { const r = refOf(i); if (r) return r; } return null; };
-    const relShow = (pos, links, self) => {          // 动词：一道弧线从做动作的人指向它的对象；代词：它指的那个人亮起来
+    const relShow = (pos, links, self) => {          // 点到的词：它说的那个人亮成词性颜色；代词：它指的那个人亮起来（不画箭头、不画圈）
       relClear(); if (!S.L.light) return;
       const glowE = (e, col) => { if (!e || !RIM[e]) return; RIMC[e] ??= RIM[e].U.uRimC.value.clone(); RIM[e].U.uRimC.value.set(col); rimOn(e, 1); };          // 点到的词说的是谁：他亮成这个词的词性颜色
       glowE(self, (POS[pos] || POS.phr)[1]);
-      if (pos === 'prep') { const tgt = links.map((l) => entOfKey(l[0])).find(Boolean) || self, a = tgt && entAt(tgt); if (a) {          // 介词：在它指向的那个人脚下画一个圈（在……旁边 / 由……）
-        const m = new THREE.MeshBasicMaterial({ color: POS.prep[1], transparent: true, opacity: 0, depthWrite: false, toneMapped: false, side: THREE.DoubleSide }), r = new THREE.Mesh(new THREE.RingGeometry(0.075, 0.088, 48), m);
-        r.rotation.x = -Math.PI / 2; r.position.set(a.x, 0.012 + (SX.pianoLift && tgt === 'chopin' ? SX.pianoLift : 0), a.z); r.renderOrder = 35; r.userData.noFrame = true; r.raycast = () => {}; TH.add(r); REL.ring = r; REL.rt = 0; } }
       const subj = links.find((l) => l[1] === '主语'), obj = links.find((l) => /宾语/.test(l[1])), ante = links.find((l) => l[1] === '指代');
       if (ante) { const e = entOfKey(ante[0]); if (e) { OV.sel = e; glowE(e, POS.pron[1]); } }
-      if (pos !== 'verb' || !subj) return;
-      const es = entOfKey(subj[0]) || self, eo = obj ? entOfKey(obj[0]) : null; if (!es || !eo || es === eo) return;
-      const a = entAt(es), b = entAt(eo); if (!a || !b) return;
-      a.y = Math.min(a.y, 0.36) - 0.06; b.y = Math.min(b.y, 0.36) - 0.06; const mid = a.clone().add(b).multiplyScalar(0.5); mid.y += 0.12 + a.distanceTo(b) * 0.25;
-      const cv = new THREE.QuadraticBezierCurve3(a, mid, b), col = new THREE.Color(POS.verb[1]), m = new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.92, depthTest: false, toneMapped: false });
-      const g = new THREE.Group(), tube = new THREE.Mesh(new THREE.TubeGeometry(cv, 64, 0.0035, 8, false), m); tube.renderOrder = 40; g.add(tube);
-      const head = new THREE.Mesh(new THREE.ConeGeometry(0.011, 0.028, 12), m); head.renderOrder = 40; head.position.copy(b); head.quaternion.setFromUnitVectors(new V3(0, 1, 0), cv.getTangent(1).normalize()); g.add(head);
-      g.traverse((o) => { o.userData.noFrame = true; o.raycast = () => {}; }); TH.add(g); Object.assign(REL, { g, tube, head, t: 0, n: tube.geometry.index.count });
     };
     const hitTest = (ray) => {
       if (!overlay) return null;
@@ -1800,8 +1790,12 @@ function rain(ctx, dest, { level = 0.4 } = {}) {
       else { S.mode = 'freeze'; S.endFreeze = false; S.tsTo = 0; S.ts = 0; S.readPos = tt; OV.chunk = -1; OV.upto = null; }
       OV.sig = ''; syncOverlay(); setBtn();
     };
-    const wordClick = (p, rect) => {          // 点段落卡或词卡里的词：场景回到读到这个词的那一刻，再弹出它的词卡
+    const playOf = (p) => { const e = entOf(p), W = wordOf(p); if (!e || e.play === false) return null; if (e.play != null) return { from: e.play, lead: 0.25 }; return W && W.pos === 'verb' && e.ent ? { from: p, lead: 0.9 } : null; };          // 这个词点下去要不要把那一下重新演一遍、从哪儿演起
+    const playEnd = (p, b) => { const ns = SENT[sentOf(p) + 1]; return Math.min(TOTAL, b, ns ? startOf(ns[0]) - 0.05 : TOTAL); };          // 重新演到这一句结束为止，不演进下一句
+    let QUIET = false;
+    const wordClick = (p, rect) => {          // 点段落卡或词卡里的词：动词（和标了 play 的词）把那一下重新演一遍，其余的词场景回到它演完整的那一刻；再弹出它的词卡
       if (!ready) return;
+      const pl = playOf(p); if (pl) { const a = Math.max(0, startOf(pl.from) - pl.lead), b = playEnd(p, focusT(p) + 0.3); S.stopT = b; seekTo(a, 'play'); S.stopT = b; QUIET = true; try { tapPiece(p, rect); } finally { QUIET = false; } return; }
       const tw = focusT(p);
       if (S.mode !== 'freeze' || Math.abs((S.readPos ?? 0) - tw) > 0.25) seekTo(tw, 'stop');
       tapPiece(p, rect);
@@ -2330,10 +2324,10 @@ function rain(ctx, dest, { level = 0.4 } = {}) {
       tools.append(pin, x); el.addEventListener('pointerdown', (e) => e.stopPropagation());
       wcBox().append(el); WC.live = card;
       relShow(posKey, (C0.pos === W.pos ? links : []), refOf(p));
-      WC.col = pcol; hlEnt(E0 && E0.ent, pcol);
+      WC.col = pcol; hlEnt(E0 && E0.ent, pcol); vizSet(E0 && E0.viz);
       const rel = new Set(); for (const [k2] of links) for (const q of WORDS.words.keys()) if (NOTE_OF[q] === k2) rel.add(q); if (E0 && E0.ent) for (const q of wordsOfEnt(E0.ent)) rel.add(q); rel.delete(p); WC.rel = rel; panelSync();
     };
-    const replayWord = (p) => { const e = entOf(p), f = e && Number.isInteger(e.focus) ? e.focus : p, a = Math.max(0, Math.min(startOf(p), startOf(f)) - 1.2), b = Math.min(TOTAL, focusT(p) + 0.4); S.stopT = b; seekTo(a, 'play'); S.stopT = b; };          // 再演一遍：只演这个词的那一下
+    const replayWord = (p) => { const e = entOf(p), f = e && Number.isInteger(e.focus) ? e.focus : p, pl = playOf(p), a = pl ? Math.max(0, startOf(pl.from) - pl.lead) : Math.max(0, Math.min(startOf(p), startOf(f)) - 1.2), b = playEnd(p, focusT(p) + 0.4); S.stopT = b; seekTo(a, 'play'); S.stopT = b; };          // 再演一遍：只演这个词的那一下
     const wcOpen = (key, span, p, rect, at) => {          // 词卡：浅色半透明，浮在点到的词或东西旁边
       const N = NOTE[key]; if (!N) return; wcClose(false);
       const C = (CARDS[CUR] || {})[key] || {}, pos = C.pos || POS_OF[N[2]] || 'phr', [pzh, pcol] = POS[pos] || POS.phr, links = (C.links || []).filter((l) => NOTE[l[0]]);
