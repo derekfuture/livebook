@@ -1744,10 +1744,22 @@ function rain(ctx, dest, { level = 0.4 } = {}) {
       const subj = links.find((l) => l[1] === '主语'), obj = links.find((l) => /宾语/.test(l[1])), ante = links.find((l) => l[1] === '指代');
       if (ante) { const e = entOfKey(ante[0]); if (e) { OV.sel = e; glowE(e, POS.pron[1]); } }
     };
+    const isReading = () => typeof LESSON_ENTS === 'function';          // 用通用引擎生成的读课文的课：画面里点的是“哪样东西”
+    const entPick = (ray) => {          // 画面里点到的东西：每样东西实时的包围盒，点中的里面取最小的那个（人在跑道前面、跑道在地面前面）
+      const E = ENTS(), M = (ENTMAP[CUR] || {}).words || {}, used = new Set(Object.values(M).map((e) => e.ent).filter(Boolean)), bx = new THREE.Box3(), hit = new V3(); let best = null;
+      for (const k of used) { const objs = E[k]; if (!objs) continue; let hv = Infinity, tot = 0;
+        for (const o of objs) { if (!o || !shown(o) || (o.isMesh && o.userData.noFrame)) continue;          // 贴在地上的亮痕、扫光不算能点的东西
+          bx.setFromObject(o); if (bx.isEmpty()) continue; const sz = bx.getSize(new V3()), vol = Math.max(sz.x, 0.01) * Math.max(sz.y, 0.01) * Math.max(sz.z, 0.01); tot += vol;
+          if (ray.ray.intersectBox(bx, hit)) hv = Math.min(hv, vol); }
+        if (hv === Infinity) continue;
+        if (!best || hv < best.vol * 0.95 || (hv <= best.vol * 1.05 && tot < best.tot)) best = { k, vol: hv, tot }; }          // 同一样东西属于几组时，取总体最小、最具体的那组（博尔特 → Usain Bolt，而不是“她和博尔特”）
+      return best;
+    };
+    const entWord = (k) => { const ws = wordsOfEnt(k).filter((i) => startOf(i) <= Math.max(OV.readT, 0) + 0.02); const nm = String(((ENTMAP[CUR] || {}).pins || {})[k] || '').split('·')[0].trim().toLowerCase(), cl = (q) => (wordOf(q)?.w || '').replace(/[.,;:!?”“"’']+/g, '').toLowerCase(), byName = nm ? ws.filter((q) => cl(q) && nm.split(/\s+/).includes(cl(q))) : []; if (byName.length) return byName[byName.length - 1]; return ws.find((q) => ['noun', 'pron'].includes(wordOf(q)?.pos)) ?? ws[0] ?? null; };          // 指这样东西的那个词：先找它的名字（标签上写的名字，取最近读到的那次），再退到第一个名词或代词
     const hitTest = (ray) => {
       if (!overlay) return null;
       if (EXP.on) { for (const h of ray.intersectObjects(EXP.nodes.map((n) => n.s), false)) return { exp: h.object.userData.expNode }; return null; }          // 拆开的时候只能点拆开的那几块
-      const objs = [overlay, ...PICK.filter((m) => { let o = m.parent; while (o && o !== Wd) { if (!o.visible) return false; o = o.parent; } return true; })];
+      const objs = isReading() ? [overlay] : [overlay, ...PICK.filter((m) => { let o = m.parent; while (o && o !== Wd) { if (!o.visible) return false; o = o.parent; } return true; })];
       if (INFO.s && INFO.a > 0.5 && ray.camera) objs.unshift(INFO.s);
       for (const h of ray.intersectObjects(objs, false)) {
         if (h.object === INFO.s) return { info: true };
@@ -2714,11 +2726,12 @@ function rain(ctx, dest, { level = 0.4 } = {}) {
       mount(u) { buildPanel(u); buildBar(u); },
       pointer: {
         down(ray) { LASTCAM = ray.camera || LASTCAM; if (!ready) return false;
-          if (!EXP.on && S.L.wcard) { const E = ENTS(), cand = []; for (const k in E) for (const r of E[k]) if (shown(r)) r.traverse((o) => { if (o.isMesh && !o.userData.lbwHull && o.visible) cand.push([o, k]); }); const hits = ray.intersectObjects(cand.map((c) => c[0]), false); if (hits.length) { const k = cand.find((c) => c[0] === hits[0].object)[1], ws = wordsOfEnt(k).filter((i) => startOf(i) <= Math.max(OV.readT, 0) + 0.02); const i = ws.find((q) => ['noun', 'pron'].includes(wordOf(q)?.pos)) ?? ws[0]; if (i != null) { if (S.mode === 'play') pause(); tapPiece(i); return true; } } }          // 点画面里的东西：选中说它的那个词
+          if (!EXP.on && S.L.wcard && isReading()) { const e = entPick(ray), i = e ? entWord(e.k) : null; if (i != null) { if (S.mode === 'play') pause(); tapPiece(i); return true; } }
+          else if (!EXP.on && S.L.wcard) { const E = ENTS(), cand = []; for (const k in E) for (const r of E[k]) if (shown(r)) r.traverse((o) => { if (o.isMesh && !o.userData.lbwHull && o.visible) cand.push([o, k]); }); const hits = ray.intersectObjects(cand.map((c) => c[0]), false); if (hits.length) { const k = cand.find((c) => c[0] === hits[0].object)[1], ws = wordsOfEnt(k).filter((i) => startOf(i) <= Math.max(OV.readT, 0) + 0.02); const i = ws.find((q) => ['noun', 'pron'].includes(wordOf(q)?.pos)) ?? ws[0]; if (i != null) { if (S.mode === 'play') pause(); tapPiece(i); return true; } } }          // 点画面里的东西：选中说它的那个词
           if (S.mode !== 'freeze') return false; const h = hitTest(ray); if (EXP.on) { if (h?.exp) { expTap(h.exp); return true; } if (EXP.sel) expTap(EXP.sel); return false; } if (!h) { if (OV.tap || OV.sel) clearTap(); return false; } if (h.star != null) expOpen(h.star); else if (h.info) say(INFO.span); else if (h.piece != null) tapPiece(h.piece); else tapActor(h.actor); return true; },
         move(ray) {
           const c = document.getElementById('c'); if (!c) return false;
-          const h = ready && S.mode === 'freeze' ? hitTest(ray) : null, on = !!h;
+          const h = ready && S.mode === 'freeze' ? hitTest(ray) : null, on = !!h || (ready && isReading() && S.L.wcard && (() => { const e = entPick(ray); return !!(e && entWord(e.k) != null); })());
           if (on !== S.hover) { c.style.cursor = on ? 'help' : ''; S.hover = on; }          // 能点的地方只换个光标，不浮提示纸条（作者：鼠标移入的提示最 low）
           return false;
         },
