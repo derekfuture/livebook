@@ -4956,6 +4956,12 @@
     "fig": "Section B 1b",
     "sec": "Unit 8 More than a Game",
     "cap": "Section B 1b · 翻开活页"
+   },
+   "u8gamesB": {
+    "title": "Beijing Olympics（agy 做法 · 第 3 段对比）",
+    "fig": "Section B 1b",
+    "sec": "Unit 8 More than a Game",
+    "cap": "Section B 1b · agy 做法对比"
    }
   },
   "spots": [
@@ -5125,6 +5131,18 @@
      284
     ],
     "label": "Section B 1b · 翻开活页",
+    "noFigure": true
+   },
+   {
+    "lesson": "u8gamesB",
+    "page": 84,
+    "bbox": [
+     60,
+     290,
+     312,
+     314
+    ],
+    "label": "Section B 1b · agy 做法对比",
     "noFigure": true
    }
   ]
