@@ -4815,8 +4815,28 @@
   "id": "yingyu-7s",
   "title": "英语 七年级上册",
   "base": "/books/yingyu-7s/",
-  "lessons": {},
-  "spots": []
+  "lessons": {
+   "u7birthday": {
+    "title": "Birthday Celebrations（怎么过生日）",
+    "fig": "Section B 1b",
+    "sec": "Unit 7 Happy Birthday!",
+    "cap": "Section B 1b · 翻开活页"
+   }
+  },
+  "spots": [
+   {
+    "lesson": "u7birthday",
+    "page": 80,
+    "bbox": [
+     66,
+     276,
+     253,
+     305
+    ],
+    "label": "Section B 1b · 翻开活页",
+    "noFigure": true
+   }
+  ]
  },
  "yingyu-8s": {
   "id": "yingyu-8s",

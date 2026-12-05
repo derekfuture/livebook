@@ -1,0 +1,16 @@
+{
+ "ideas": [
+  ["p1", "Xiaoming: noodles, a family photo and a new tree"],
+  ["p2", "Judy: a party, a cake, gifts and marks on the door"]
+ ],
+ "tf": [
+  ["Xiaoming’s birthday is on 13th June.", true, "p1"],
+  ["Xiaoming eats birthday noodles because long noodles are a symbol of long life.", true, "p1"],
+  ["Xiaoming and his family take photos in a park every year.", false, "p1"],
+  ["Judy thinks it’s a great idea to plant a tree for a birthday.", true, "p2"],
+  ["Judy’s birthday is on 28th June.", false, "p2"],
+  ["Judy’s mother makes a chocolate cake because it is Judy’s favourite.", true, "p2"],
+  ["Judy’s father marks her height on the wall every year.", false, "p2"]
+ ],
+ "ex": "课本 1c、1d · 读后练习"
+}
