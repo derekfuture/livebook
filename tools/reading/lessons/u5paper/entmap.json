@@ -186,7 +186,7 @@
     "ent": "materials",
     "focus": 5,
     "play": false,
-    "ground": "room"
+    "ground": ""
    },
    "1": {
     "ent": "",
@@ -495,7 +495,7 @@
     "ent": "cailun",
     "focus": 7,
     "play": false,
-    "ground": "palace"
+    "ground": "workArea"
    },
    "5": {
     "ent": "workArea",
@@ -510,7 +510,7 @@
     "focus": 18
    },
    "8": {
-    "ent": "cailun",
+    "ent": "workArea",
     "focus": 10,
     "play": false,
     "ground": "emperor"
@@ -1104,7 +1104,7 @@
     "focus": 51
    },
    "52": {
-    "ent": "workers",
+    "ent": "",
     "focus": 54,
     "play": false,
     "ground": ""

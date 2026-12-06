@@ -211,7 +211,7 @@
    "posL": "Pronoun · 代词",
    "ipa": "/ɔːl/",
    "mean": "全部（三种读物）",
-   "se": "主语",
+   "se": "主语中心词",
    "lk": [
     [
      13,
@@ -234,7 +234,7 @@
    "lk": [
     [
      10,
-     "subject · 主语"
+     "subject head · 主语中心词"
     ],
     [
      13,
@@ -268,7 +268,7 @@
    "lk": [
     [
      10,
-     "subject · 主语"
+     "subject head · 主语中心词"
     ],
     [
      11,
@@ -345,7 +345,7 @@
    "w": "invention—papermaking.",
    "pos": "noun",
    "posL": "Noun · 名词",
-   "ipa": "/ɪnˈvenʃən ˈpeɪpəmeɪkɪŋ/",
+   "ipa": "/ɪnˈvenʃən ˈpeɪpəˌmeɪkɪŋ/",
    "mean": "发明——造纸术",
    "se": "介词宾语、同位语",
    "lk": [
@@ -370,7 +370,9 @@
    "lk": [
     [
      17,
-     "object and appositive · 介词宾语、同位语"
+     "antecedent · 指代对象",
+     "one invention—papermaking",
+     "指代对象"
     ],
     [
      24,
@@ -397,6 +399,10 @@
     [
      25,
      "complement · 表语"
+    ],
+    [
+     18,
+     "subject · 主语"
     ]
    ],
    "ch": "more than any other invention 比其他任何一项发明都更……"
@@ -416,6 +422,10 @@
     [
      23,
      "object of preposition · 介词宾语"
+    ],
+    [
+     18,
+     "subject · 主语"
     ]
    ],
    "ch": "more than any other invention 比其他任何一项发明都更……"
@@ -677,7 +687,7 @@
    "posL": "Possessive determiner · 物主限定词",
    "ipa": "/ˈaʊə/",
    "mean": "我们的",
-   "se": "定语",
+   "se": "限定词",
    "lk": [
     [
      36,
@@ -713,7 +723,7 @@
     ],
     [
      34,
-     "modifier · 定语"
+     "possessive determiner · 物主限定词"
     ],
     [
      35,
@@ -862,7 +872,9 @@
     ],
     [
      9,
-     "purpose · 目的状语"
+     "purpose adjunct · 目的状语",
+     "to write on",
+     "目的状语"
     ]
    ],
    "ch": "be used to do sth. 被用来做某事"
@@ -923,7 +935,7 @@
     ],
     [
      5,
-     "subject · 主语"
+     "understood object · 省略的介词宾语所指"
     ]
    ],
    "ch": "be used to do sth. 被用来做某事"
@@ -934,11 +946,11 @@
    "posL": "Determiner · 限定词",
    "ipa": "/sʌtʃ/",
    "mean": "与 as 连用，表示举例",
-   "se": "举例短语的一部分",
+   "se": "举例标记（such as）",
    "lk": [
     [
      12,
-     "preposition · 介词"
+     "example marker · 举例标记（such as）"
     ],
     [
      14,
@@ -953,11 +965,11 @@
    "posL": "Preposition · 介词",
    "ipa": "/æz/",
    "mean": "例如",
-   "se": "介词",
+   "se": "举例标记（such as）",
    "lk": [
     [
      11,
-     "example marker · 举例短语的一部分"
+     "example marker · 举例标记（such as）"
     ],
     [
      14,
@@ -991,15 +1003,19 @@
    "posL": "Plural noun · 复数名词",
    "ipa": "/bəʊnz/",
    "mean": "骨头",
-   "se": "例举的材料",
+   "se": "举例短语中的名词",
    "lk": [
     [
      12,
-     "preposition · 介词"
+     "example marker · 举例标记（such as）"
     ],
     [
      13,
      "modifier · 定语"
+    ],
+    [
+     5,
+     "subject · 主语"
     ]
    ],
    "ch": "animal bones 动物骨头",
@@ -1025,16 +1041,20 @@
    "pos": "noun",
    "posL": "Noun · 名词",
    "ipa": "/weə/",
-   "mean": "器皿",
-   "se": "例举的材料",
+   "mean": "器皿（bronze ware 指青铜器）",
+   "se": "举例短语中的名词",
    "lk": [
     [
      12,
-     "preposition · 介词"
+     "example marker · 举例标记（such as）"
     ],
     [
      15,
      "modifier · 定语"
+    ],
+    [
+     5,
+     "subject · 主语"
     ]
    ],
    "ch": "bronze ware 青铜器"
@@ -1045,7 +1065,7 @@
    "posL": "Plural noun · 复数名词",
    "ipa": "/stəʊnz/",
    "mean": "石头",
-   "se": "例举的材料",
+   "se": "举例短语中的名词",
    "lk": [
     [
      5,
@@ -1054,6 +1074,10 @@
     [
      18,
      "example · 例举的材料"
+    ],
+    [
+     12,
+     "example marker · 举例标记（such as）"
     ]
    ]
   },
@@ -1063,7 +1087,7 @@
    "posL": "Noun · 名词",
    "ipa": "/wʊd/",
    "mean": "木材",
-   "se": "例举的材料",
+   "se": "举例短语中的名词",
    "lk": [
     [
      5,
@@ -1072,6 +1096,10 @@
     [
      19,
      "example · 例举的材料"
+    ],
+    [
+     12,
+     "example marker · 举例标记（such as）"
     ]
    ]
   },
@@ -1081,7 +1109,7 @@
    "posL": "Noun · 名词",
    "ipa": "/bæmˈbuː/",
    "mean": "竹子",
-   "se": "例举的材料",
+   "se": "举例短语中的名词",
    "lk": [
     [
      5,
@@ -1090,6 +1118,10 @@
     [
      22,
      "example · 例举的材料"
+    ],
+    [
+     12,
+     "example marker · 举例标记（such as）"
     ]
    ]
   },
@@ -1131,7 +1163,7 @@
    "posL": "Noun · 名词",
    "ipa": "/sɪlk/",
    "mean": "丝绸",
-   "se": "例举的材料",
+   "se": "举例短语中的名词",
    "lk": [
     [
      5,
@@ -1140,6 +1172,10 @@
     [
      21,
      "adverbial · 状语"
+    ],
+    [
+     12,
+     "example marker · 举例标记（such as）"
     ]
    ]
   },
@@ -1184,7 +1220,7 @@
    "pos": "noun",
    "posL": "Proper noun · 专有名词",
    "ipa": "/ˌwestən hæn ˈdɪnəsti/",
-   "mean": "西汉",
+   "mean": "西汉（西汉王朝）",
    "se": "介词宾语",
    "lk": [
     [
@@ -1209,7 +1245,7 @@
    "pos": "noun",
    "posL": "Proper noun · 专有名词",
    "ipa": "/ˌwestən hæn ˈdɪnəsti/",
-   "mean": "西汉",
+   "mean": "西汉（西汉王朝）",
    "se": "介词宾语",
    "lk": [
     [
@@ -1233,7 +1269,7 @@
    "pos": "noun",
    "posL": "Proper noun · 专有名词",
    "ipa": "/ˌwestən hæn ˈdɪnəsti/",
-   "mean": "西汉",
+   "mean": "西汉（西汉王朝）",
    "se": "介词宾语",
    "lk": [
     [
@@ -1255,10 +1291,10 @@
   "28": {
    "w": "there",
    "pos": "pron",
-   "posL": "Pronoun · 代词",
+   "posL": "Existential there · 存在句形式主语",
    "ipa": "/ðeə/",
-   "mean": "引出某物的存在",
-   "se": "存在句引导词",
+   "mean": "引出早期纸的存在；本身不表示地点",
+   "se": "形式主语",
    "lk": [
     [
      29,
@@ -1266,7 +1302,9 @@
     ],
     [
      34,
-     "subject · 真正的主语"
+     "notional subject · 真正的主语",
+     "a very early form of paper",
+     "真正的主语"
     ]
    ],
    "ch": "there was … 当时有……"
@@ -1281,11 +1319,13 @@
    "lk": [
     [
      28,
-     "introductory there · 存在句引导词"
+     "dummy subject · 形式主语"
     ],
     [
      34,
-     "subject · 真正的主语"
+     "notional subject · 真正的主语",
+     "a very early form of paper",
+     "真正的主语"
     ]
    ],
    "ch": "there was … 当时有……"
@@ -1314,7 +1354,7 @@
    "lk": [
     [
      34,
-     "subject · 真正的主语"
+     "notional subject · 真正的主语"
     ]
    ]
   },
@@ -1346,7 +1386,7 @@
     ],
     [
      34,
-     "subject · 真正的主语"
+     "notional subject · 真正的主语"
     ]
    ]
   },
@@ -1360,7 +1400,7 @@
    "lk": [
     [
      28,
-     "introductory there · 存在句引导词"
+     "dummy subject · 形式主语"
     ],
     [
      29,
@@ -1383,7 +1423,7 @@
    "lk": [
     [
      34,
-     "subject · 真正的主语"
+     "notional subject · 真正的主语"
     ],
     [
      36,
@@ -1457,11 +1497,11 @@
    "ch": "made from jute 用黄麻制成的"
   },
   "39": {
-   "w": "jute",
+   "w": "jute—a",
    "pos": "noun",
    "posL": "Noun · 名词",
    "ipa": "/dʒuːt/",
-   "mean": "黄麻；破折号后补充说明它是一种纤维",
+   "mean": "黄麻；破折号后的 a 引出同位语 a fibre",
    "se": "介词宾语；a 为限定词",
    "lk": [
     [
@@ -1473,7 +1513,8 @@
      "appositive · 同位语"
     ]
    ],
-   "ch": "made from jute 用黄麻制成的"
+   "ch": "made from jute 用黄麻制成的",
+   "head": "jute"
   },
   "40": {
    "w": "fibre",
@@ -1602,7 +1643,7 @@
    "posL": "Pronoun · 代词",
    "ipa": "/ɔːl/",
    "mean": "全部",
-   "se": "主语",
+   "se": "主语中心词",
    "lk": [
     [
      49,
@@ -1624,7 +1665,7 @@
    "lk": [
     [
      46,
-     "subject · 主语"
+     "subject head · 主语中心词"
     ],
     [
      49,
@@ -1656,7 +1697,7 @@
    "lk": [
     [
      46,
-     "subject · 主语"
+     "subject head · 主语中心词"
     ],
     [
      47,
@@ -1674,7 +1715,9 @@
    "lk": [
     [
      46,
-     "subject · 主语"
+     "subject · 主语",
+     "all of these materials",
+     "主语"
     ],
     [
      52,
@@ -1722,12 +1765,10 @@
      "linking verb · 系动词"
     ],
     [
-     54,
-     "adjective complement · 形容词的补足语"
-    ],
-    [
      56,
-     "adjective complement · 形容词的补足语"
+     "adjective complement · 形容词补足语",
+     "to use and store",
+     "形容词补足语"
     ]
    ],
    "ch": "difficult to use and store 难以使用和存放"
@@ -1746,7 +1787,7 @@
     ],
     [
      54,
-     "adjective complement · 形容词的补足语"
+     "infinitive · 不定式动词"
     ]
    ],
    "ch": "difficult to use and store 难以使用和存放"
@@ -1757,7 +1798,7 @@
    "posL": "Verb · 动词",
    "ipa": "/juːz/",
    "mean": "使用",
-   "se": "形容词的补足语",
+   "se": "不定式动词",
    "lk": [
     [
      52,
@@ -1769,7 +1810,11 @@
     ],
     [
      56,
-     "adjective complement · 形容词的补足语"
+     "infinitive · 不定式动词"
+    ],
+    [
+     49,
+     "understood object · 省略的宾语所指"
     ]
    ],
    "ch": "difficult to use and store 难以使用和存放"
@@ -1784,11 +1829,11 @@
    "lk": [
     [
      54,
-     "adjective complement · 形容词的补足语"
+     "infinitive · 不定式动词"
     ],
     [
      56,
-     "adjective complement · 形容词的补足语"
+     "infinitive · 不定式动词"
     ]
    ],
    "ch": "difficult to use and store 难以使用和存放"
@@ -1799,7 +1844,7 @@
    "posL": "Verb · 动词",
    "ipa": "/stɔː/",
    "mean": "存放",
-   "se": "形容词的补足语",
+   "se": "不定式动词",
    "lk": [
     [
      52,
@@ -1807,7 +1852,11 @@
     ],
     [
      54,
-     "adjective complement · 形容词的补足语"
+     "infinitive · 不定式动词"
+    ],
+    [
+     49,
+     "understood object · 省略的宾语所指"
     ]
    ],
    "ch": "difficult to use and store 难以使用和存放"
@@ -2023,11 +2072,15 @@
    "lk": [
     [
      7,
-     "object of preposition · 介词宾语"
+     "object of preposition · 介词宾语",
+     "the palace workshop",
+     "所修饰的名词短语"
     ],
     [
      10,
-     "object of preposition · 介词宾语"
+     "object of preposition · 介词宾语",
+     "the emperor",
+     "介词宾语"
     ]
    ]
   },
@@ -2254,7 +2307,9 @@
     ],
     [
      21,
-     "object of preposition · 介词宾语"
+     "object of preposition · 介词宾语",
+     "trying to solve the problem",
+     "介词宾语"
     ]
    ],
    "ch": "become interested in doing sth. 开始对做某事感兴趣"
@@ -2273,7 +2328,9 @@
     ],
     [
      21,
-     "object of preposition · 介词宾语"
+     "object of preposition · 介词宾语",
+     "trying to solve the problem",
+     "介词宾语"
     ]
    ],
    "ch": "become interested in doing sth. 开始对做某事感兴趣"
@@ -2284,7 +2341,7 @@
    "posL": "-ing form · 动词 -ing 形式",
    "ipa": "/ˈtraɪɪŋ/",
    "mean": "尝试",
-   "se": "介词宾语",
+   "se": "动名词短语中心词",
    "lk": [
     [
      20,
@@ -2292,7 +2349,9 @@
     ],
     [
      23,
-     "object · 宾语（不定式）"
+     "infinitival complement · 不定式补足语",
+     "to solve the problem",
+     "不定式补足语"
     ]
    ],
    "ch": "try to solve … 尝试解决……",
@@ -2308,11 +2367,11 @@
    "lk": [
     [
      21,
-     "object of preposition · 介词宾语"
+     "gerund · 动名词短语中心词"
     ],
     [
      23,
-     "object · 宾语（不定式）"
+     "infinitive · 不定式动词"
     ]
    ],
    "ch": "try to solve … 尝试解决……"
@@ -2323,11 +2382,11 @@
    "posL": "Verb · 动词",
    "ipa": "/sɒlv/",
    "mean": "解决",
-   "se": "宾语（不定式）",
+   "se": "不定式动词",
    "lk": [
     [
      21,
-     "object of preposition · 介词宾语"
+     "gerund · 动名词短语中心词"
     ],
     [
      22,
@@ -2463,7 +2522,9 @@
     ],
     [
      32,
-     "modifier · 后置定语"
+     "infinitival postmodifier · 不定式后置定语",
+     "to write on",
+     "后置定语"
     ]
    ],
    "ch": "something to write on 可以在上面写字的东西"
@@ -2520,7 +2581,7 @@
    "lk": [
     [
      30,
-     "object · 宾语"
+     "understood object · 省略的介词宾语所指"
     ],
     [
      32,
@@ -2589,7 +2650,7 @@
    "pos": "pron",
    "posL": "Pronoun · 代词",
    "ipa": "/nʌn/",
-   "mean": "一个办法也没有",
+   "mean": "没有一种（指试过的方法）",
    "se": "主语",
    "lk": [
     [
@@ -2652,7 +2713,7 @@
    "lk": [
     [
      41,
-     "modifier · 定语"
+     "possessive determiner · 物主限定词"
     ],
     [
      42,
@@ -2667,7 +2728,7 @@
    "posL": "Possessive determiner · 物主限定词",
    "ipa": "/hɪz/",
    "mean": "他的（蔡伦的）",
-   "se": "定语",
+   "se": "限定词",
    "lk": [
     [
      42,
@@ -2675,9 +2736,9 @@
     ],
     [
      16,
-     "subject · 主语",
+     "antecedent · 指代对象",
      "Cai Lun",
-     "主语"
+     "指代对象"
     ]
    ],
    "ch": "in his time 在他所处的时代"
@@ -2696,7 +2757,7 @@
     ],
     [
      41,
-     "modifier · 定语"
+     "possessive determiner · 物主限定词"
     ]
    ],
    "ch": "in his time 在他所处的时代"
@@ -2759,11 +2820,11 @@
    "ch": "some kinds of … 几种……"
   },
   "46": {
-   "w": "bark",
+   "w": "bark—the",
    "pos": "noun",
    "posL": "Noun · 名词",
    "ipa": "/bɑːk/",
-   "mean": "树皮；破折号后解释它是树的外层",
+   "mean": "树皮；破折号后的 the 引出解释树皮的同位语",
    "se": "介词宾语；the 为限定词",
    "lk": [
     [
@@ -2774,7 +2835,8 @@
      48,
      "appositive · 同位语"
     ]
-   ]
+   ],
+   "head": "bark"
   },
   "47": {
    "w": "outer",
@@ -2834,11 +2896,11 @@
    "ch": "the outer part of trees 树的外层"
   },
   "50": {
-   "w": "trees",
+   "w": "trees—were",
    "pos": "noun",
    "posL": "Plural noun · 复数名词",
    "ipa": "/triːz/",
-   "mean": "树木；破折号后的 were 接回主句",
+   "mean": "树木；破折号后的 were 与 used 构成主句的过去时被动语态",
    "se": "介词宾语；were 为助动词",
    "lk": [
     [
@@ -2854,7 +2916,8 @@
      "predicate · 谓语"
     ]
    ],
-   "ch": "the outer part of trees 树的外层"
+   "ch": "the outer part of trees 树的外层",
+   "head": "trees"
   },
   "51": {
    "w": "used",
@@ -2874,7 +2937,9 @@
     ],
     [
      53,
-     "purpose · 目的状语"
+     "purpose adjunct · 目的状语",
+     "to make clothes",
+     "目的状语"
     ]
    ],
    "ch": "be used to make clothes 被用来做衣服"
@@ -2975,7 +3040,7 @@
    "pos": "noun",
    "posL": "Plural noun · 复数名词",
    "ipa": "/ɪkˈspɪəriənsɪz/",
-   "mean": "亲身经历",
+   "mean": "过去的经历（蔡伦据此想出了办法）",
    "se": "介词宾语",
    "lk": [
     [
@@ -3045,6 +3110,12 @@
     [
      62,
      "object · 宾语"
+    ],
+    [
+     57,
+     "source adjunct · 来源状语",
+     "From past experiences",
+     "来源状语"
     ]
    ],
    "ch": "get the idea that … 想到……",
@@ -3275,7 +3346,9 @@
     ],
     [
      74,
-     "purpose · 目的状语"
+     "purpose adjunct · 目的状语",
+     "to make a special material",
+     "目的状语的开头"
     ]
    ],
    "ch": "could be used to make … 可以被用来制作……"
@@ -3294,7 +3367,7 @@
     ],
     [
      74,
-     "purpose · 目的状语"
+     "infinitive · 不定式动词"
     ]
    ],
    "ch": "could be used to make … 可以被用来制作……"
@@ -3305,7 +3378,7 @@
    "posL": "Verb · 动词",
    "ipa": "/meɪk/",
    "mean": "制成",
-   "se": "目的状语",
+   "se": "不定式动词",
    "lk": [
     [
      72,
@@ -3362,7 +3435,7 @@
    "lk": [
     [
      74,
-     "purpose · 目的状语"
+     "infinitive · 不定式动词"
     ],
     [
      76,
@@ -3388,7 +3461,9 @@
     ],
     [
      80,
-     "adjective complement · 形容词的补足语"
+     "adjective complement · 形容词补足语",
+     "to write on",
+     "形容词补足语"
     ]
    ],
    "ch": "suitable to write on 适合在上面书写的"
@@ -3407,7 +3482,7 @@
     ],
     [
      80,
-     "adjective complement · 形容词的补足语"
+     "infinitive · 不定式动词"
     ]
    ],
    "ch": "suitable to write on 适合在上面书写的"
@@ -3418,7 +3493,7 @@
    "posL": "Verb · 动词",
    "ipa": "/raɪt/",
    "mean": "书写",
-   "se": "形容词的补足语",
+   "se": "不定式动词",
    "lk": [
     [
      78,
@@ -3445,11 +3520,11 @@
    "lk": [
     [
      77,
-     "object · 宾语"
+     "understood object · 省略的介词宾语所指"
     ],
     [
      80,
-     "adjective complement · 形容词的补足语"
+     "infinitive · 不定式动词"
     ]
    ],
    "ch": "suitable to write on 适合在上面书写的"
@@ -3692,7 +3767,9 @@
    "lk": [
     [
      10,
-     "subject · 主语"
+     "subject · 主语",
+     "all the ingredients",
+     "主语"
     ],
     [
      11,
@@ -3728,7 +3805,7 @@
    "pos": "verb",
    "posL": "Past participle · 过去分词",
    "ipa": "/bɔɪld/",
-   "mean": "被水煮过",
+   "mean": "被煮（在水中煮沸原料）",
    "se": "谓语（并列）",
    "lk": [
     [
@@ -3890,7 +3967,7 @@
    "pos": "verb",
    "posL": "Past participle · 过去分词",
    "ipa": "/kʌt/",
-   "mean": "被切",
+   "mean": "被切碎（和 up 连用）",
    "se": "谓语（并列）",
    "lk": [
     [
@@ -3934,7 +4011,9 @@
    "lk": [
     [
      22,
-     "predicate · 谓语（并列）"
+     "verb · 谓语",
+     "cut up",
+     "并列谓语"
     ],
     [
      25,
@@ -3947,7 +4026,7 @@
    "pos": "verb",
    "posL": "Past participle · 过去分词",
    "ipa": "/mɪkst/",
-   "mean": "被搅拌到一起",
+   "mean": "被混合（这里指再次与水混合）",
    "se": "谓语（并列）",
    "lk": [
     [
@@ -4013,7 +4092,9 @@
    "lk": [
     [
      25,
-     "predicate · 谓语（并列）"
+     "verb · 谓语",
+     "mixed with water",
+     "并列谓语部分"
     ]
    ],
    "ch": "mix … with water 把……和水混合"
@@ -4107,6 +4188,12 @@
     [
      34,
      "preposition · 介词"
+    ],
+    [
+     38,
+     "result adjunct · 结果状语",
+     "leaving just the fibre",
+     "结果状语"
     ]
    ],
    "ch": "pour … over … 把……浇在……上"
@@ -4187,7 +4274,7 @@
    "posL": "-ing form · 动词 -ing 形式",
    "ipa": "/ˈliːvɪŋ/",
    "mean": "结果留下",
-   "se": "结果状语",
+   "se": "结果状语的中心词",
    "lk": [
     [
      33,
@@ -4389,7 +4476,9 @@
     ],
     [
      50,
-     "purpose · 目的状语"
+     "purpose adjunct · 目的状语",
+     "to form paper",
+     "目的状语"
     ]
    ],
    "ch": "dried and pressed 晾干后压实"
@@ -4408,7 +4497,7 @@
     ],
     [
      50,
-     "purpose · 目的状语"
+     "infinitive · 不定式动词"
     ]
    ],
    "ch": "to form paper 以制成纸张"
@@ -4419,7 +4508,7 @@
    "posL": "Verb · 动词",
    "ipa": "/fɔːm/",
    "mean": "形成、制成",
-   "se": "目的状语",
+   "se": "不定式动词",
    "lk": [
     [
      48,
@@ -4446,7 +4535,7 @@
    "lk": [
     [
      50,
-     "purpose · 目的状语"
+     "infinitive · 不定式动词"
     ]
    ],
    "ch": "to form paper 以制成纸张"
@@ -4461,7 +4550,7 @@
    "lk": [
     [
      53,
-     "modifier · 定语"
+     "genitive determiner · 所有格限定词"
     ],
     [
      54,
@@ -4476,7 +4565,7 @@
    "posL": "Pronoun · 代词",
    "ipa": "/ˈevriwʌnz/",
    "mean": "每个人的",
-   "se": "定语",
+   "se": "限定词",
    "lk": [
     [
      54,
@@ -4500,7 +4589,7 @@
     ],
     [
      53,
-     "modifier · 定语"
+     "genitive determiner · 所有格限定词"
     ]
    ],
    "ch": "to everyone’s surprise 令大家惊讶的是"
@@ -4568,6 +4657,12 @@
     [
      68,
      "complement · 表语"
+    ],
+    [
+     54,
+     "comment adjunct · 评注状语",
+     "To everyone’s surprise",
+     "评注状语"
     ]
    ]
   },
@@ -4628,12 +4723,10 @@
      "linking verb · 系动词"
     ],
     [
-     62,
-     "adjective complement · 形容词的补足语"
-    ],
-    [
      64,
-     "adjective complement · 形容词的补足语"
+     "adjective complement · 形容词补足语",
+     "to make and use",
+     "形容词补足语"
     ]
    ],
    "ch": "easy to make and use 容易制作和使用"
@@ -4652,7 +4745,7 @@
     ],
     [
      62,
-     "adjective complement · 形容词的补足语"
+     "infinitive · 不定式动词"
     ]
    ],
    "ch": "easy to make and use 容易制作和使用"
@@ -4663,7 +4756,7 @@
    "posL": "Verb · 动词",
    "ipa": "/meɪk/",
    "mean": "制作",
-   "se": "形容词的补足语",
+   "se": "不定式动词",
    "lk": [
     [
      60,
@@ -4675,7 +4768,11 @@
     ],
     [
      64,
-     "adjective complement · 形容词的补足语"
+     "infinitive · 不定式动词"
+    ],
+    [
+     56,
+     "understood object · 省略的宾语所指"
     ]
    ],
    "ch": "easy to make and use 容易制作和使用"
@@ -4690,11 +4787,11 @@
    "lk": [
     [
      62,
-     "adjective complement · 形容词的补足语"
+     "infinitive · 不定式动词"
     ],
     [
      64,
-     "adjective complement · 形容词的补足语"
+     "infinitive · 不定式动词"
     ]
    ],
    "ch": "easy to make and use 容易制作和使用"
@@ -4705,7 +4802,7 @@
    "posL": "Verb · 动词",
    "ipa": "/juːz/",
    "mean": "使用",
-   "se": "形容词的补足语",
+   "se": "不定式动词",
    "lk": [
     [
      60,
@@ -4713,7 +4810,11 @@
     ],
     [
      62,
-     "adjective complement · 形容词的补足语"
+     "infinitive · 不定式动词"
+    ],
+    [
+     56,
+     "understood object · 省略的宾语所指"
     ]
    ],
    "ch": "easy to make and use 容易制作和使用"
@@ -4803,7 +4904,9 @@
    "lk": [
     [
      70,
-     "object of preposition · 介词宾语"
+     "object of preposition · 介词宾语",
+     "105 CE",
+     "介词宾语"
     ],
     [
      71,
@@ -4817,8 +4920,8 @@
    "pos": "num",
    "posL": "Numeral · 数词",
    "ipa": "one hundred and five · /wʌn ˈhʌndrəd ən faɪv/",
-   "mean": "一百零五（年份）",
-   "se": "介词宾语",
+   "mean": "公元 105 年（与 CE 连用）",
+   "se": "介词宾语的中心词",
    "lk": [
     [
      69,
@@ -4845,7 +4948,7 @@
     ],
     [
      70,
-     "object of preposition · 介词宾语"
+     "head of prepositional object · 介词宾语的中心词"
     ]
    ],
    "ch": "in 105 CE 在公元 105 年",
@@ -4930,7 +5033,7 @@
    "posL": "Possessive determiner · 物主限定词",
    "ipa": "/hɪz/",
    "mean": "他的（蔡伦的）",
-   "se": "定语",
+   "se": "限定词",
    "lk": [
     [
      72,
@@ -4958,7 +5061,7 @@
     ],
     [
      75,
-     "modifier · 定语"
+     "possessive determiner · 物主限定词"
     ],
     [
      77,
@@ -5120,12 +5223,14 @@
    "se": "连词",
    "lk": [
     [
-     82,
-     "linking verb · 系动词"
-    ],
-    [
      86,
      "predicate · 谓语（并列）"
+    ],
+    [
+     84,
+     "first predicate · 并列谓语第一项",
+     "was very pleased",
+     "并列谓语第一项"
     ]
    ]
   },
@@ -5225,7 +5330,7 @@
    "posL": "Possessive determiner · 物主限定词",
    "ipa": "/hɪz/",
    "mean": "他的（蔡伦的）",
-   "se": "定语",
+   "se": "限定词",
    "lk": [
     [
      87,
@@ -5267,7 +5372,7 @@
     ],
     [
      90,
-     "modifier · 定语"
+     "possessive determiner · 物主限定词"
     ],
     [
      91,
@@ -5329,7 +5434,7 @@
    "w": "papermaking",
    "pos": "noun",
    "posL": "Noun · 名词",
-   "ipa": "/ˈpeɪpəmeɪkɪŋ/",
+   "ipa": "/ˈpeɪpəˌmeɪkɪŋ/",
    "mean": "造纸",
    "se": "定语",
    "lk": [
@@ -5678,12 +5783,14 @@
    "pos": "pron",
    "posL": "Pronoun · 代词",
    "ipa": "/ɪt/",
-   "mean": "它（造纸技术）",
+   "mean": "它（上一句的造纸技术）",
    "se": "主语",
    "lk": [
     [
      4,
-     "subject · 主语"
+     "antecedent · 指代对象",
+     "the papermaking technique",
+     "指代对象"
     ],
     [
      23,
@@ -6039,7 +6146,9 @@
     ],
     [
      46,
-     "verb of clause · 从句谓语"
+     "verb of clause · 从句谓语",
+     "came together",
+     "从句谓语"
     ],
     [
      52,
@@ -6079,7 +6188,9 @@
     ],
     [
      46,
-     "verb of clause · 从句谓语"
+     "verb of clause · 从句谓语",
+     "came together",
+     "从句谓语"
     ]
    ],
    "wb": "名词 use 末尾读 /s/，动词 use 末尾读 /z/"
@@ -6156,7 +6267,9 @@
     ],
     [
      46,
-     "verb of clause · 从句谓语"
+     "verb of clause · 从句谓语",
+     "came together",
+     "从句谓语"
     ]
    ]
   },
@@ -6263,16 +6376,14 @@
    "se": "主语",
    "lk": [
     [
-     46,
-     "verb of clause · 从句谓语"
-    ],
-    [
-     47,
-     "adverbial · 状语"
-    ],
-    [
      52,
      "predicate · 谓语"
+    ],
+    [
+     43,
+     "antecedent · 指代事件",
+     "the use of paper and printing came together",
+     "指代事件"
     ]
    ],
    "ch": "come together 结合起来"
@@ -6480,11 +6591,9 @@
    "lk": [
     [
      56,
-     "object of preposition · 介词宾语"
-    ],
-    [
-     61,
-     "object of preposition · 介词宾语"
+     "antecedent · 指代事件",
+     "a rapid increase in the number of books",
+     "指代事件"
     ],
     [
      63,
@@ -6511,6 +6620,12 @@
     [
      67,
      "object of preposition · 介词宾语"
+    ],
+    [
+     70,
+     "result adjunct · 结果状语",
+     "creating the world we have today",
+     "结果状语"
     ]
    ],
    "ch": "result in … 导致……"
@@ -6630,7 +6745,7 @@
    "posL": "-ing form · 动词 -ing 形式",
    "ipa": "/kriˈeɪtɪŋ/",
    "mean": "从而创造出",
-   "se": "结果状语",
+   "se": "结果状语的中心词",
    "lk": [
     [
      63,
@@ -6669,12 +6784,10 @@
      "result · 结果状语"
     ],
     [
-     73,
-     "subject of clause · 从句主语"
-    ],
-    [
      74,
-     "verb of clause · 从句谓语"
+     "relative clause · 定语从句",
+     "we have today",
+     "后置定语"
     ]
    ]
   },
@@ -6688,7 +6801,7 @@
    "lk": [
     [
      72,
-     "object · 宾语"
+     "antecedent · 先行词"
     ],
     [
      74,
@@ -6706,7 +6819,7 @@
    "lk": [
     [
      72,
-     "object · 宾语"
+     "understood object · 省略的关系词所指的宾语"
     ],
     [
      73,
