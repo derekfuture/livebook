@@ -3,7 +3,8 @@
   "words": {
    "0": {
     "ent": "",
-    "focus": 2
+    "focus": 2,
+    "ground": ""
    },
    "1": {
     "ent": "",
@@ -57,14 +58,15 @@
    "13": {
     "ent": "mary",
     "focus": 13,
-    "play": 11
+    "play": false
    },
    "14": {
-    "ent": "maryUncle",
-    "focus": 16
+    "ent": "mary",
+    "focus": 16,
+    "ground": "uncle"
    },
    "15": {
-    "ent": "uncle",
+    "ent": "mary",
     "focus": 16
    },
    "16": {
@@ -84,7 +86,7 @@
     "focus": 19
    },
    "20": {
-    "ent": "",
+    "ent": "mary",
     "focus": 21
    },
    "21": {
@@ -92,17 +94,17 @@
     "focus": 21
    },
    "22": {
-    "ent": "mary",
+    "ent": "",
     "focus": 23,
     "play": false
    },
    "23": {
-    "ent": "mary",
+    "ent": "",
     "focus": 23,
     "play": false
    },
    "24": {
-    "ent": "uncle",
+    "ent": "mary",
     "focus": 25
    },
    "25": {
@@ -136,12 +138,12 @@
     "focus": 31
    },
    "32": {
-    "ent": "uncle",
-    "focus": 34,
+    "ent": "",
+    "focus": 32,
     "play": false
    },
    "33": {
-    "ent": "uncle",
+    "ent": "house",
     "focus": 34,
     "play": 30
    },
@@ -159,19 +161,20 @@
     "play": false
    },
    "37": {
-    "ent": "mary",
+    "ent": "",
     "focus": 41
    },
    "38": {
-    "ent": "mary",
+    "ent": "",
     "focus": 41
    },
    "39": {
-    "ent": "mary",
-    "focus": 41
+    "ent": "",
+    "focus": 41,
+    "ground": ""
    },
    "40": {
-    "ent": "mary",
+    "ent": "",
     "focus": 41
    },
    "41": {
@@ -193,7 +196,8 @@
    },
    "45": {
     "ent": "",
-    "focus": 46
+    "focus": 46,
+    "ground": ""
    },
    "46": {
     "ent": "",
@@ -221,7 +225,8 @@
    },
    "52": {
     "ent": "",
-    "focus": 53
+    "focus": 53,
+    "ground": ""
    },
    "53": {
     "ent": "",
@@ -229,8 +234,8 @@
    }
   },
   "pins": {
-   "mary": "Mary Lennox",
-   "uncle": "Mr Craven",
+   "mary": "Mary",
+   "uncle": "uncle",
    "house": "house"
   },
   "pick": [
@@ -259,9 +264,10 @@
     "play": false
    },
    "4": {
-    "ent": "mary",
-    "focus": 4,
-    "play": false
+    "ent": "garden",
+    "focus": 7,
+    "play": false,
+    "ground": ""
    },
    "5": {
     "ent": "garden",
@@ -285,16 +291,17 @@
     "play": false
    },
    "10": {
-    "ent": "gardenWife",
+    "ent": "garden",
     "focus": 13,
-    "play": false
+    "play": false,
+    "ground": "wife"
    },
    "11": {
-    "ent": "wife",
+    "ent": "",
     "focus": 13
    },
    "12": {
-    "ent": "wife",
+    "ent": "",
     "focus": 13
    },
    "13": {
@@ -310,7 +317,7 @@
     "focus": 15
    },
    "16": {
-    "ent": "garden",
+    "ent": "wife",
     "focus": 16,
     "play": 16
    },
@@ -341,7 +348,8 @@
    },
    "23": {
     "ent": "uncle",
-    "focus": 24
+    "focus": 24,
+    "ground": ""
    },
    "24": {
     "ent": "uncle",
@@ -392,7 +400,8 @@
    "35": {
     "ent": "door",
     "focus": 37,
-    "play": 32
+    "play": 32,
+    "ground": ""
    },
    "36": {
     "ent": "door",
@@ -504,8 +513,9 @@
     "focus": 62
    },
    "62": {
-    "ent": "",
-    "focus": 62
+    "ent": "plants",
+    "focus": 64,
+    "ground": ""
    },
    "63": {
     "ent": "plants",
@@ -529,7 +539,8 @@
    },
    "68": {
     "ent": "garden",
-    "focus": 69
+    "focus": 69,
+    "ground": ""
    },
    "69": {
     "ent": "garden",
@@ -541,7 +552,8 @@
    },
    "71": {
     "ent": "state",
-    "focus": 74
+    "focus": 74,
+    "ground": ""
    },
    "72": {
     "ent": "state",
@@ -558,17 +570,15 @@
   },
   "pins": {
    "mary": "Mary",
-   "garden": "garden",
-   "door": "door",
-   "key": "key",
    "wife": "wife",
-   "uncle": "uncle",
+   "garden": "garden",
+   "key": "key",
+   "door": "door",
    "plants": "plants"
   },
   "pick": [
    "mary",
    "wife",
-   "uncle",
    "key",
    "door",
    "garden",
@@ -591,27 +601,28 @@
     "play": 2
    },
    "3": {
-    "ent": "garden",
+    "ent": "mary",
     "focus": 4
    },
    "4": {
-    "ent": "garden",
+    "ent": "gardenSecret",
     "focus": 4
    },
    "5": {
-    "ent": "dickon",
-    "focus": 9
+    "ent": "mary",
+    "focus": 5,
+    "ground": "dickon"
    },
    "6": {
-    "ent": "dickon",
+    "ent": "friend",
     "focus": 9
    },
    "7": {
-    "ent": "dickon",
+    "ent": "friend",
     "focus": 9
    },
    "8": {
-    "ent": "dickon",
+    "ent": "friend",
     "focus": 9
    },
    "9": {
@@ -636,16 +647,17 @@
     "play": false
    },
    "14": {
-    "ent": "dickon",
+    "ent": "",
     "focus": 17
    },
    "15": {
-    "ent": "dickon",
+    "ent": "",
     "focus": 17
    },
    "16": {
-    "ent": "dickon",
-    "focus": 17
+    "ent": "rose0",
+    "focus": 17,
+    "ground": ""
    },
    "17": {
     "ent": "rose0",
@@ -737,7 +749,7 @@
     "focus": 37
    },
    "38": {
-    "ent": "colin",
+    "ent": "mary",
     "focus": 39
    },
    "39": {
@@ -773,7 +785,7 @@
     "focus": 46
    },
    "47": {
-    "ent": "colin",
+    "ent": "",
     "focus": 48,
     "play": false
    },
@@ -787,8 +799,9 @@
     "focus": 49
    },
    "50": {
-    "ent": "room",
-    "focus": 53
+    "ent": "colin",
+    "focus": 53,
+    "ground": "room"
    },
    "51": {
     "ent": "room",
@@ -803,11 +816,12 @@
     "focus": 53
    },
    "54": {
-    "ent": "",
-    "focus": 54
+    "ent": "colin",
+    "focus": 57,
+    "ground": "portrait"
    },
    "55": {
-    "ent": "portrait",
+    "ent": "colin",
     "focus": 57
    },
    "56": {
@@ -823,7 +837,7 @@
     "focus": 58
    },
    "59": {
-    "ent": "colinChair",
+    "ent": "",
     "focus": 61,
     "play": false
    },
@@ -839,7 +853,8 @@
    },
    "62": {
     "ent": "",
-    "focus": 63
+    "focus": 63,
+    "ground": ""
    },
    "63": {
     "ent": "",
@@ -854,7 +869,7 @@
     "focus": 65
    },
    "66": {
-    "ent": "colin",
+    "ent": "",
     "focus": 66,
     "play": false
    },
@@ -900,8 +915,9 @@
     "focus": 77
    },
    "77": {
-    "ent": "",
-    "focus": 77
+    "ent": "garden",
+    "focus": 79,
+    "ground": ""
    },
    "78": {
     "ent": "garden",
@@ -917,7 +933,7 @@
    },
    "81": {
     "ent": "colinChair",
-    "focus": 82,
+    "focus": 86,
     "play": 81
    },
    "82": {
@@ -962,7 +978,8 @@
   "words": {
    "0": {
     "ent": "",
-    "focus": 1
+    "focus": 1,
+    "ground": ""
    },
    "1": {
     "ent": "",
@@ -1015,8 +1032,9 @@
     "focus": 13
    },
    "13": {
-    "ent": "",
-    "focus": 13
+    "ent": "colin",
+    "focus": 14,
+    "ground": ""
    },
    "14": {
     "ent": "colin",
@@ -1071,7 +1089,8 @@
    "26": {
     "ent": "colin",
     "focus": 28,
-    "play": 23
+    "play": 23,
+    "ground": ""
    },
    "27": {
     "ent": "colin",
@@ -1085,7 +1104,8 @@
    },
    "29": {
     "ent": "",
-    "focus": 34
+    "focus": 34,
+    "ground": ""
    },
    "30": {
     "ent": "",
@@ -1101,7 +1121,8 @@
    },
    "33": {
     "ent": "",
-    "focus": 34
+    "focus": 34,
+    "ground": ""
    },
    "34": {
     "ent": "",
@@ -1125,7 +1146,7 @@
     "play": false
    },
    "39": {
-    "ent": "three",
+    "ent": "",
     "focus": 40,
     "play": false
    },
@@ -1135,8 +1156,9 @@
     "play": false
    },
    "41": {
-    "ent": "garden",
-    "focus": 43
+    "ent": "three",
+    "focus": 43,
+    "ground": "garden"
    },
    "42": {
     "ent": "garden",
@@ -1168,7 +1190,8 @@
    "48": {
     "ent": "roses",
     "focus": 49,
-    "play": 45
+    "play": 45,
+    "ground": ""
    },
    "49": {
     "ent": "roses",
@@ -1178,7 +1201,6 @@
   },
   "pins": {
    "colin": "Colin",
-   "three": "friends",
    "garden": "garden"
   },
   "pick": [
@@ -1190,7 +1212,8 @@
   "words": {
    "0": {
     "ent": "",
-    "focus": 2
+    "focus": 2,
+    "ground": ""
    },
    "1": {
     "ent": "",
@@ -1201,7 +1224,7 @@
     "focus": 2
    },
    "3": {
-    "ent": "uncle",
+    "ent": "mary",
     "focus": 4
    },
    "4": {
@@ -1218,8 +1241,9 @@
     "focus": 6
    },
    "7": {
-    "ent": "",
-    "focus": 7
+    "ent": "uncle",
+    "focus": 10,
+    "ground": ""
    },
    "8": {
     "ent": "uncle",
@@ -1258,7 +1282,7 @@
    "16": {
     "ent": "colin",
     "focus": 16,
-    "play": 14
+    "play": 16
    },
    "17": {
     "ent": "",
@@ -1290,7 +1314,7 @@
     "focus": 23
    },
    "24": {
-    "ent": "garden",
+    "ent": "",
     "focus": 29,
     "play": false
    },
@@ -1335,8 +1359,7 @@
   "pins": {
    "uncle": "uncle",
    "colin": "Colin",
-   "garden": "garden",
-   "house": "home"
+   "garden": "garden"
   },
   "pick": [
    "uncle",

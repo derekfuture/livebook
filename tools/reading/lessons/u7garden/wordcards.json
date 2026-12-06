@@ -58,7 +58,8 @@
     [
      10,
      "appositive · 同位语",
-     "a spoiled and selfish 10-year-old girl"
+     "a spoiled and selfish 10-year-old girl",
+     "同位语"
     ],
     [
      11,
@@ -84,7 +85,8 @@
     [
      10,
      "appositive · 同位语",
-     "a spoiled and selfish 10-year-old girl"
+     "a spoiled and selfish 10-year-old girl",
+     "同位语"
     ],
     [
      11,
@@ -193,7 +195,8 @@
     [
      3,
      "subject · 主语",
-     "Mary Lennox"
+     "Mary Lennox",
+     "主语"
     ]
    ],
    "ch": "Mary Lennox, a … girl：后面这段说明玛丽是个怎样的女孩"
@@ -209,12 +212,14 @@
     [
      3,
      "subject · 主语",
-     "Mary Lennox"
+     "Mary Lennox",
+     "主语"
     ],
     [
      13,
      "purpose · 目的状语",
-     "to live"
+     "to live",
+     "目的状语"
     ]
    ],
    "ch": "go to do sth 去做某事"
@@ -266,7 +271,8 @@
     [
      16,
      "object of prep · 介词宾语",
-     "her uncle"
+     "her uncle",
+     "介词宾语"
     ]
    ],
    "ch": "live with sb 和某人一起生活"
@@ -302,7 +308,8 @@
     [
      18,
      "appositive · 同位语",
-     "Mr Craven"
+     "Mr Craven",
+     "同位语"
     ]
    ],
    "wb": "uncle 可以是叔叔、伯伯、舅舅、姑父、姨父；故事里克雷文太太是玛丽父亲的姐妹，所以是姑父"
@@ -360,7 +367,8 @@
     [
      22,
      "clause verb · 从句谓语",
-     "pass away"
+     "pass away",
+     "从句谓语"
     ],
     [
      11,
@@ -396,7 +404,8 @@
     [
      22,
      "verb · 谓语",
-     "pass away"
+     "pass away",
+     "谓语"
     ]
    ],
    "wb": "parent（父亲或母亲）+ -s → 父母"
@@ -469,7 +478,8 @@
     [
      29,
      "object · 宾语",
-     "a huge house"
+     "a huge house",
+     "宾语"
     ]
    ]
   },
@@ -484,12 +494,14 @@
     [
      25,
      "subject · 主语",
-     "Her uncle"
+     "Her uncle",
+     "主语"
     ],
     [
      29,
      "object · 宾语",
-     "a huge house"
+     "a huge house",
+     "宾语"
     ]
    ],
    "wb": "have 的第三人称单数"
@@ -666,7 +678,8 @@
     [
      40,
      "object · 宾语",
-     "a lot of time"
+     "a lot of time",
+     "宾语"
     ]
    ],
    "ch": "spend time … 花时间……"
@@ -906,7 +919,8 @@
     [
      51,
      "complement · 宾语补足语",
-     "coming from somewhere"
+     "coming from somewhere",
+     "宾语补足语"
     ]
    ],
    "wb": "cry（哭）+ -ing → crying"
@@ -1008,7 +1022,8 @@
     [
      3,
      "verb · 谓语",
-     "hears about"
+     "hears about",
+     "谓语"
     ]
    ]
   },
@@ -1028,7 +1043,8 @@
     [
      7,
      "object of prep · 介词宾语",
-     "a beautiful garden"
+     "a beautiful garden",
+     "介词宾语"
     ]
    ],
    "ch": "hear about sth 听说某事"
@@ -1044,7 +1060,8 @@
     [
      7,
      "object of prep · 介词宾语",
-     "a beautiful garden"
+     "a beautiful garden",
+     "介词宾语"
     ]
    ],
    "ch": "hear about sth 听说某事"
@@ -1106,7 +1123,8 @@
     [
      9,
      "verb · 谓语",
-     "belonged to"
+     "belonged to",
+     "谓语"
     ],
     [
      7,
@@ -1131,7 +1149,8 @@
     [
      13,
      "object of prep · 介词宾语",
-     "her uncle’s wife"
+     "her uncle’s wife",
+     "介词宾语"
     ]
    ],
    "ch": "belong to sb 属于某人（不用进行时）"
@@ -1147,7 +1166,8 @@
     [
      13,
      "object of prep · 介词宾语",
-     "her uncle’s wife"
+     "her uncle’s wife",
+     "介词宾语"
     ]
    ],
    "ch": "belong to sb 属于某人"
@@ -1291,12 +1311,14 @@
     [
      18,
      "subject · 主语",
-     "the garden"
+     "the garden",
+     "主语"
     ],
     [
      22,
      "complement · 表语",
-     "a painful memory"
+     "a painful memory",
+     "表语"
     ]
    ],
    "wb": "become → became → become"
@@ -1504,7 +1526,8 @@
     [
      33,
      "verb · 谓语",
-     "has seen"
+     "has seen",
+     "谓语"
     ]
    ],
    "ch": "no one 没有人，后面的动词用单数"
@@ -1536,7 +1559,8 @@
     [
      31,
      "subject · 主语",
-     "No one"
+     "No one",
+     "主语"
     ],
     [
      34,
@@ -1577,7 +1601,8 @@
     [
      37,
      "object of prep · 介词宾语",
-     "ten years"
+     "ten years",
+     "介词宾语"
     ]
    ],
    "ch": "for + 一段时间，常和现在完成时一起用"
@@ -1674,7 +1699,8 @@
     [
      44,
      "object · 宾语",
-     "an old key"
+     "an old key",
+     "宾语"
     ]
    ],
    "ch": "find 说结果（找到）；look for 说过程（找）"
@@ -1724,7 +1750,7 @@
      "finds"
     ]
    ],
-   "ch": "the key to … ……的钥匙"
+   "ch": "an old key 一把旧钥匙"
   },
   "45": {
    "w": "When",
@@ -1782,7 +1808,8 @@
     [
      50,
      "object · 宾语",
-     "a half-hidden door"
+     "a half-hidden door",
+     "宾语"
     ]
    ],
    "wb": "un-（相反）+ lock（锁上）→ 开锁"
@@ -1807,7 +1834,7 @@
    "pos": "adj",
    "posL": "Adjective · 形容词",
    "ipa": "/ˌhɑːf ˈhɪdn/",
-   "mean": "半掩着的；被遮住一半的",
+   "mean": "被遮住一半的",
    "se": "定语",
    "lk": [
     [
@@ -1864,10 +1891,11 @@
     [
      55,
      "object · 宾语",
-     "the secret garden"
+     "the secret garden",
+     "宾语"
     ]
    ],
-   "wb": "dis-（去掉）+ cover（盖子）→ 揭开 → 发现"
+   "wb": "dis- + cover（遮盖）→ 揭开 → 发现"
   },
   "53": {
    "w": "the",
@@ -1945,7 +1973,8 @@
     [
      60,
      "verb · 谓语",
-     "has taken care of"
+     "has taken care of",
+     "谓语"
     ]
    ],
    "wb": "un-（不）+ fortunate（幸运的）+ -ly"
@@ -1961,7 +1990,8 @@
     [
      60,
      "verb · 谓语",
-     "has taken care of"
+     "has taken care of",
+     "谓语"
     ]
    ],
    "ch": "nobody = no one，后面的动词用单数"
@@ -1997,7 +2027,8 @@
     [
      64,
      "object of prep · 介词宾语",
-     "the plants"
+     "the plants",
+     "介词宾语"
     ]
    ],
    "ch": "take care of 照顾；照料",
@@ -2009,7 +2040,7 @@
    "posL": "Noun · 名词",
    "ipa": "/keə/",
    "mean": "照料（take care of 的一部分）",
-   "se": "谓语",
+   "se": "宾语（take 的宾语）",
    "lk": [
     [
      60,
@@ -2030,7 +2061,8 @@
     [
      64,
      "object of prep · 介词宾语",
-     "the plants"
+     "the plants",
+     "介词宾语"
     ]
    ],
    "ch": "take care of 照顾；照料"
@@ -2163,12 +2195,14 @@
     [
      67,
      "subject · 主语",
-     "much of it"
+     "much of it",
+     "主语"
     ],
     [
      74,
      "complement · 表语",
-     "in a bad state"
+     "in a bad state",
+     "表语"
     ]
    ]
   },
@@ -2183,7 +2217,8 @@
     [
      74,
      "object of prep · 介词宾语",
-     "a bad state"
+     "a bad state",
+     "介词宾语"
     ]
    ],
    "ch": "in a bad state 状况很糟"
@@ -2282,7 +2317,8 @@
     [
      4,
      "object · 宾语",
-     "her secret"
+     "her secret",
+     "宾语"
     ],
     [
      8,
@@ -2334,7 +2370,8 @@
     [
      8,
      "object of prep · 介词宾语",
-     "a new friend"
+     "a new friend",
+     "介词宾语"
     ]
    ]
   },
@@ -2464,12 +2501,14 @@
     [
      12,
      "subject · 主语",
-     "The young boy"
+     "The young boy",
+     "主语"
     ],
     [
      15,
      "object · 宾语",
-     "a lot"
+     "a lot",
+     "宾语"
     ]
    ],
    "ch": "know a lot about … 很懂……"
@@ -2484,7 +2523,7 @@
    "lk": [
     [
      15,
-     "pronoun · 代词",
+     "noun · 名词",
      "lot"
     ]
    ],
@@ -2492,8 +2531,8 @@
   },
   "15": {
    "w": "lot",
-   "pos": "pron",
-   "posL": "Pronoun · 代词（a lot 很多）",
+   "pos": "noun",
+   "posL": "Noun · 名词",
    "ipa": "/lɒt/",
    "mean": "很多",
    "se": "宾语",
@@ -2540,7 +2579,7 @@
      "about"
     ]
    ],
-   "wb": "garden（花园）+ -ing → 照料花园这件事"
+   "wb": "garden（从事园艺）+ -ing → 园艺活动"
   },
   "18": {
    "w": "and",
@@ -2598,7 +2637,8 @@
     [
      23,
      "purpose · 目的状语",
-     "to make"
+     "to make",
+     "目的状语"
     ]
    ]
   },
@@ -2648,7 +2688,8 @@
     [
      25,
      "object · 宾语",
-     "the garden"
+     "the garden",
+     "宾语"
     ],
     [
      26,
@@ -2699,7 +2740,8 @@
     [
      25,
      "object · 宾语",
-     "the garden"
+     "the garden",
+     "宾语"
     ],
     [
      23,
@@ -2846,9 +2888,9 @@
    "se": "状语",
    "lk": [
     [
-     33,
-     "verb · 动词",
-     "crying"
+     31,
+     "verb · 谓语",
+     "hears"
     ]
    ],
    "ch": "第 1 段她就常在夜里听到哭声，这里是“又”听到"
@@ -2909,7 +2951,8 @@
     [
      39,
      "appositive · 同位语",
-     "her cousin"
+     "her cousin",
+     "同位语"
     ]
    ]
   },
@@ -2975,7 +3018,8 @@
     [
      44,
      "complement · 表语",
-     "unhappy and weak"
+     "unhappy and weak",
+     "表语"
     ]
    ]
   },
@@ -3047,7 +3091,8 @@
     [
      48,
      "clause verb · 从句谓语",
-     "has lived"
+     "has lived",
+     "从句谓语"
     ]
    ]
   },
@@ -3062,7 +3107,8 @@
     [
      48,
      "verb · 谓语",
-     "has lived"
+     "has lived",
+     "谓语"
     ]
    ]
   },
@@ -3133,7 +3179,8 @@
     [
      53,
      "object of prep · 介词宾语",
-     "a hidden room"
+     "a hidden room",
+     "介词宾语"
     ]
    ]
   },
@@ -3194,7 +3241,8 @@
     [
      57,
      "object of prep · 介词宾语",
-     "his mother’s death"
+     "his mother’s death",
+     "介词宾语"
     ],
     [
      48,
@@ -3261,7 +3309,8 @@
     [
      61,
      "verb · 谓语",
-     "has not walked"
+     "has not walked",
+     "谓语"
     ]
    ]
   },
@@ -3398,7 +3447,8 @@
     [
      70,
      "object clause · 宾语从句",
-     "he has an illness"
+     "he has an illness",
+     "宾语从句"
     ]
    ],
    "ch": "think + 句子（省略了 that）"
@@ -3434,7 +3484,8 @@
     [
      70,
      "object · 宾语",
-     "an illness"
+     "an illness",
+     "宾语"
     ]
    ]
   },
@@ -3530,7 +3581,8 @@
     [
      73,
      "subject · 主语",
-     "Mary and Dickon"
+     "Mary and Dickon",
+     "主语"
     ],
     [
      75,
@@ -3592,7 +3644,8 @@
     [
      79,
      "object of prep · 介词宾语",
-     "the garden"
+     "the garden",
+     "介词宾语"
     ]
    ]
   },
@@ -3662,7 +3715,8 @@
     [
      85,
      "purpose · 目的状语",
-     "to see it"
+     "to see it",
+     "目的状语"
     ]
    ],
    "ch": "take sb to do sth 带某人去做某事"
@@ -3940,7 +3994,8 @@
     [
      7,
      "subject · 主语",
-     "The fresh air"
+     "The fresh air",
+     "主语"
     ],
     [
      12,
@@ -4052,7 +4107,8 @@
     [
      22,
      "object clause · 宾语从句",
-     "he is not ill"
+     "he is not ill",
+     "宾语从句"
     ]
    ],
    "wb": "prove（动）→ proof（名）证据"
@@ -4206,7 +4262,8 @@
     [
      28,
      "object of prep · 介词宾语",
-     "his feet"
+     "his feet",
+     "介词宾语"
     ]
    ],
    "ch": "get to one’s feet 站起来"
@@ -4253,7 +4310,8 @@
     [
      32,
      "object of prep · 介词宾语",
-     "the first time"
+     "the first time",
+     "介词宾语"
     ]
    ],
    "ch": "for the first time 第一次"
@@ -4309,7 +4367,7 @@
    "pos": "prep",
    "posL": "Preposition · 介词",
    "ipa": "/ɪn/",
-   "mean": "在……之内",
+   "mean": "在过去的……里（in years 多年来）",
    "se": "介词",
    "lk": [
     [
@@ -4396,7 +4454,8 @@
     [
      37,
      "subject · 主语",
-     "The three friends"
+     "The three friends",
+     "主语"
     ],
     [
      39,
@@ -4447,7 +4506,8 @@
     [
      43,
      "object of prep · 介词宾语",
-     "the garden"
+     "the garden",
+     "介词宾语"
     ]
    ]
   },
@@ -4512,7 +4572,8 @@
     [
      37,
      "subject · 主语",
-     "The three friends"
+     "The three friends",
+     "主语"
     ],
     [
      46,
@@ -4576,8 +4637,13 @@
    "posL": "Noun · 名词",
    "ipa": "/deɪ/",
    "mean": "天",
-   "se": "状语",
+   "se": "介词宾语",
    "lk": [
+    [
+     48,
+     "preposition · 介词",
+     "by"
+    ],
     [
      45,
      "verb · 谓语",
@@ -4676,7 +4742,8 @@
     [
      4,
      "subject · 主语",
-     "Mary’s uncle"
+     "Mary’s uncle",
+     "主语"
     ],
     [
      6,
@@ -4713,7 +4780,8 @@
     [
      10,
      "object of prep · 介词宾语",
-     "his great surprise"
+     "his great surprise",
+     "介词宾语"
     ]
    ],
    "ch": "to one’s surprise 令某人吃惊的是"
@@ -4805,7 +4873,8 @@
     [
      16,
      "object complement · 宾语补足语",
-     "walking and running"
+     "walking and running",
+     "宾语补足语"
     ]
    ],
    "ch": "see sb doing 看见某人正在做某事"
@@ -4826,7 +4895,8 @@
     [
      16,
      "object complement · 宾语补足语",
-     "walking and running"
+     "walking and running",
+     "宾语补足语"
     ]
    ]
   },
@@ -4932,7 +5002,8 @@
     [
      25,
      "object clause · 宾语从句",
-     "the secret garden has become"
+     "the secret garden has become",
+     "宾语从句"
     ]
    ]
   },
@@ -4992,7 +5063,8 @@
     [
      25,
      "verb · 谓语",
-     "has become"
+     "has become",
+     "谓语"
     ]
    ]
   },
@@ -5022,12 +5094,14 @@
     [
      23,
      "subject · 主语",
-     "the secret garden"
+     "the secret garden",
+     "主语"
     ],
     [
      29,
      "complement · 表语",
-     "alive and beautiful"
+     "alive and beautiful",
+     "表语"
     ]
    ],
    "wb": "become → became → become"

@@ -11,6 +11,8 @@
     //     迪肯也来了，两人给他讲花园，他笑了；天亮，科林坐上轮椅，迪肯推着他从门里进花园，玛丽竖起手指：嘘
     //   4 科林坐在轮椅上，叶子更多了；风吹过，花瓣飘，他张开手吸气，玫瑰开了几朵；他撑着扶手站起来——第一次；两个朋友欢呼；三个人在花园里一起；天黑天亮两回，玫瑰一天比一天多
     //   5 姑父提着包回来，走向花园门；科林从门里走出来、跑起来，扑到他面前；姑父大吃一惊；满园的玫瑰一下子都开了，和第 2 段开头一样
+    const LESSON_SKY = true;
+    const LESSON_PHRASE = 0.47;
     const SX = { pops: new Set(), movers: [] };
     const sgV = (x, y, z) => new V3(x, y, z);
     const sgInk = (...ms) => { for (const m of ms) m.userData.inkFg = true; return ms[0]; };
@@ -19,8 +21,10 @@
     // ── 位置（台面 0.88 × 0.68）
     const GZ0 = -0.245, GZ1 = 0.06, GX = 0.42;          // 花园：后墙、前墙、两侧
     const HZ = -0.3;          // 大房子的正面
-    const ROSE = [[-0.19, -0.07], [0.15, -0.09], [0.31, -0.15]];          // 三丛玫瑰
+    const ROSE = [[-0.19, -0.07], [0.2, -0.155], [0.31, -0.15]];          // 三丛玫瑰
     const BEN2 = sgV(-0.04, 0, -0.185), BEN1 = sgV(0.17, 0, 0.15);          // 花园深处的石凳（前面没有东西挡着）；第 1 段房前的石凳
+    const chairStop = sgV(0.18, 0, -0.045);
+    const chairYaw = 0.18;
     const DOOR = sgV(0, 0, GZ1), KEYP = sgV(-0.035, 0, 0.165);          // 花园门；钥匙埋的地方
     const ROOM = { x0: -0.43, x1: -0.07, z0: 0.04, z1: 0.28, tap: -0.12, bed: sgV(-0.32, 0, 0.165), chair: sgV(-0.21, 0, 0.225) };          // 科林的房间（夜里在前面左边升起来）
     // ── 地面：一块草地，前面一条碎石路
@@ -94,7 +98,11 @@
           for (let q = 0; q < 2; q++) { const lf = mesh(new THREE.IcosahedronGeometry(0.008, 0), leaf, R.g, x + (q ? 0.012 : -0.012), y + (q ? 0.02 : -0.015), 0.004); lf.scale.set(1, 0.6, 0.5); lf.userData.th = ((i + q * 4) % 9) / 11; R.leaves.push(lf); }
           const fg = joint(R.g, x + 0.006, y + 0.03, 0.006); mesh(new THREE.SphereGeometry(0.0095, 10, 8), rose, fg); fg.userData.th = 0.3 + ((i * 4) % 9) / 14; R.flowers.push(fg); }
         SX.roses.push(R); }
-      return g;
+      // 花园的标签随花床和围墙定位；老树另外随花园整组升降。
+      SX.gardenPlot = g;
+      const garden = new THREE.Group();
+      garden.add(g, SX.tree);
+      return garden;
     };
     // ── 前墙和门：左右两段墙（揭开花园时降下去），中间的门洞一直立着；门上一帘常春藤
     const sgFront = () => {
@@ -102,13 +110,13 @@
       SX.low = joint(g, 0, 0, 0);
       for (const s of [-1, 1]) { const cx = s * (0.06 + (GX - 0.06) / 2); mesh(new THREE.BoxGeometry(GX - 0.06 + 0.013, 0.17, 0.028), wall, SX.low, cx, 0.085, GZ1); mesh(new THREE.BoxGeometry(GX - 0.06 + 0.02, 0.008, 0.036), cap, SX.low, cx, 0.174, GZ1); }
       SX.wallIvy = joint(SX.low, 0, 0, 0); for (let i = 0; i < 30; i++) { const s = i % 2 ? 1 : -1, u = (i * 0.618) % 1, b = mesh(new THREE.IcosahedronGeometry(0.016 + (i % 3) * 0.005, 0), ivyE, SX.wallIvy, s * (0.08 + u * (GX - 0.1)), 0.02 + ((i * 0.41) % 1) * 0.14, GZ1 + 0.016); b.scale.set(1.3, 1, 0.4); }
-      for (const s of [-1, 1]) { mesh(new THREE.BoxGeometry(0.032, 0.2, 0.044), wall, g, s * 0.062, 0.1, GZ1); mesh(new THREE.BoxGeometry(0.04, 0.01, 0.05), cap, g, s * 0.062, 0.205, GZ1); }
-      mesh(new THREE.BoxGeometry(0.16, 0.03, 0.044), wall, g, 0, 0.185, GZ1);
+      for (const s of [-1, 1]) { mesh(new THREE.BoxGeometry(0.032, 0.245, 0.044), wall, g, s * 0.062, 0.1225, GZ1); mesh(new THREE.BoxGeometry(0.04, 0.01, 0.05), cap, g, s * 0.062, 0.25, GZ1); }
+      mesh(new THREE.BoxGeometry(0.16, 0.03, 0.044), wall, g, 0, 0.235, GZ1);
       const wood = sgInk(M(0x6a4a32, 0.7)), iron = sgInk(M(0x2a2826, 0.4)); SX.doorMats = [wood, iron];
-      SX.doorJ = joint(g, -0.046, 0, GZ1 + 0.004); mesh(new THREE.BoxGeometry(0.092, 0.168, 0.008), wood, SX.doorJ, 0.046, 0.084, 0); for (const y of [0.04, 0.13]) mesh(new THREE.BoxGeometry(0.094, 0.006, 0.01), iron, SX.doorJ, 0.046, y, 0);
+      SX.doorJ = joint(g, -0.046, 0, GZ1 + 0.004); mesh(new THREE.BoxGeometry(0.092, 0.22, 0.008), wood, SX.doorJ, 0.046, 0.11, 0); for (const y of [0.04, 0.13]) mesh(new THREE.BoxGeometry(0.094, 0.006, 0.01), iron, SX.doorJ, 0.046, y, 0);
       mesh(new THREE.SphereGeometry(0.005, 8, 6), iron, SX.doorJ, 0.08, 0.085, 0.006); mesh(new THREE.BoxGeometry(0.003, 0.008, 0.002), sgInk(M(0x111111, 0.5)), SX.doorJ, 0.08, 0.07, 0.006);          // 门把手、锁眼
       SX.doorIvy = []; const ivy = sgInk(M(0x3f5a3a, 0.8)); SX.ivyMats = [ivy];          // 门上那一帘常春藤（半掩着门）
-      for (let i = 0; i < 46; i++) { const u = ((i * 0.618) % 1) - 0.5, v = (i * 0.381966) % 1, m = mesh(new THREE.CircleGeometry(0.011 + (i % 3) * 0.003, 5), ivy, g, u * 0.11, 0.195 - v * 0.17, GZ1 + 0.016 + (i % 4) * 0.0015); m.rotation.z = i; m.userData.u = u; m.userData.v = v; SX.doorIvy.push(m); }
+      for (let i = 0; i < 46; i++) { const u = ((i * 0.618) % 1) - 0.5, v = (i * 0.414214) % 1, m = mesh(new THREE.CircleGeometry(0.011 + (i % 3) * 0.003, 5), ivy, SX.doorJ, 0.046 + u * 0.085, 0.211 - v * 0.18, 0.008 + (i % 4) * 0.0015); m.rotation.z = i; m.userData.u = u; m.userData.v = v; SX.doorIvy.push(m); }
       return g;
     };
     const sgKey = () => { const g = new THREE.Group(), m = sgInk(M(0xb38a2e, 0.35, { metalness: 0.5 })); SX.keyMats = [m];
@@ -122,7 +130,11 @@
     const sgRoom = () => {
       const g = new THREE.Group(), cx = (ROOM.x0 + ROOM.x1) / 2, W = ROOM.x1 - ROOM.x0, wallM = envM(0xb9afa3, 0.9), rug = envM(0x7e6a62, 0.9), wood = envM(0x6e5848, 0.8);
       mesh(new THREE.BoxGeometry(W, 0.006, ROOM.z1 - ROOM.z0), rug, g, cx, 0.003, (ROOM.z0 + ROOM.z1) / 2);
-      mesh(new THREE.BoxGeometry(W, 0.21, 0.04), wallM, g, cx, 0.105, ROOM.z0 + 0.02); mesh(new THREE.BoxGeometry(W + 0.004, 0.012, 0.044), wood, g, cx, 0.006, ROOM.z0 + 0.02);
+      for (const [left, right] of [[ROOM.x0, ROOM.tap - 0.035], [ROOM.tap + 0.035, ROOM.x1]]) {
+        const middle = (left + right) / 2;
+        mesh(new THREE.BoxGeometry(right - left, 0.21, 0.04), wallM, g, middle, 0.105, ROOM.z0 + 0.02);
+        mesh(new THREE.BoxGeometry(right - left, 0.012, 0.044), wood, g, middle, 0.006, ROOM.z0 + 0.02);
+      }
       const tap = sgInk(M(0x7a5a52, 0.85)), tapB = sgInk(M(0xb89a5a, 0.8)); SX.tapJ = joint(g, ROOM.tap, 0.19, ROOM.z0 + 0.043); mesh(new THREE.BoxGeometry(0.065, 0.18, 0.004), tap, SX.tapJ, 0, -0.09, 0); mesh(new THREE.BoxGeometry(0.067, 0.006, 0.005), tapB, SX.tapJ, 0, -0.176, 0); mesh(new THREE.BoxGeometry(0.05, 0.12, 0.002), tapB, SX.tapJ, 0, -0.09, 0.0025).scale.set(1, 1, 1);          // 挂毯
       SX.tapMats = [tap, tapB];
       const fr = sgInk(M(0xb08a4a, 0.5)), pm = sgInk(M(0xffffff, 0.8, { map: sgLady })); pm.userData.inkKeepTextures = true; SX.portrait = joint(g, -0.22, 0.135, ROOM.z0 + 0.042);          // 画像：就是第 2 段坐在花园里的那位姑妈
@@ -170,6 +182,11 @@
     const sgPose = (F, t, dt) => {          // 姿势：抱胳膊、坐、托下巴、拿蜡烛、听、捂脸、蹲、跪、拔草、伸手开门、说话、悄悄话、嘘、抬头、惊讶、欢呼、推车、吸气、提包、靠床坐
       const K = F.pk, Z = F.pz, H = F.H; for (const q in Z) K[q] = damp(K[q] ?? 0, Z[q], 6, dt); for (const q in K) if (!(q in Z)) K[q] = damp(K[q], 0, 6, dt);
       const k = (q) => K[q] || 0;
+      if (F.skirt) {
+        const seated = Math.max(k('sit'), k('chin'));
+        F.skirt.rotation.x = -0.62 * seated;
+        F.skirt.scale.y = 1 - 0.27 * seated;
+      }
       F.lookY = damp(F.lookY, F.lookTo, 4, dt);
       if (!F.walking) {
         const si = Math.max(k('sit'), k('chin')), cr = k('crouch'), kn = Math.max(k('kneel'), k('dig')), sl = k('sitL');
@@ -203,6 +220,10 @@
       sgArm(F, 1, sgV(0.07 * H, 0.38 * H, 0.17 * H), sgV(1, -1, 0), k('show'));          // 举起钥匙
       sgArm(F, 1, sgV(0.075 * H, 0.04 * H, 0.03 * H), sgV(1, -1, 0), k('bag'));          // 提着箱子
       sgArm(F, 0, sgV(-0.05 * H, 0.18 * H, 0.2 * H), sgV(-1, -1, 0), k('touch'));          // 摸摸身边的人
+      if (k('reach') && (SX.keyMode === 'lock' || SX.keyMode === 'turn')) {
+        const lock = toTH(SX.doorJ, 0.08, 0.07, 0.016);
+        for (const i of [0, 1]) sgArm(F, i, sgWT(F, lock), sgV(i ? 1 : -1, -1, 0), k('reach'));
+      }
       if (F.pointT && k('point') > 0.001) sgArm(F, 1, sgWT(F, F.pointT), sgV(1, -1, 0), k('point'));
     };
     // ── 走：沿一串点走（平地），到了以后转向；run 跑起来
@@ -214,7 +235,7 @@
     const sgFace = (F, x, z) => { F.root.rotation.y = Math.atan2(x - F.root.position.x, z - F.root.position.z); F.sxYaw = null; };
     const sgIn = (F, d = 0) => { F.root.visible = true; F.root.scale.setScalar(0.001); F.sxPop = { t: -d / 0.5, out: false }; SX.pops.add(F); };
     const sgOut = (F, d = 0, dur = 0.4) => { if (!F.root.visible) { F.sxPop = null; return; } F.sxPop = { t: -d / dur, out: true, dur }; F.mv = null; SX.pops.add(F); };
-    const sgPut = (F, x, z, face, d = 0, baseY = 0) => { F.root.position.set(x, 0, z); F.baseY = baseY; F.mv = null; F.walking = false; F.ride = null; if (face) sgFace(F, face[0], face[1]); if (!F.root.visible || F.sxPop?.out) sgIn(F, d); };
+    const sgPut = (F, x, z, face, d = 0, baseY = 0) => { F.root.position.set(x, 0, z); F.baseY = baseY; F.mv = null; F.walking = false; F.ride = null; if (face) (F.root.visible && !F.sxPop?.out ? sgTurn : sgFace)(F, face[0], face[1]); if (!F.root.visible || F.sxPop?.out) sgIn(F, d); };
     const CAMV = (F) => [F.root.position.x * 0.6, 1.4];          // 朝着镜头
     const sgSeat = (F, y) => { F.baseY = y - 0.26 * F.H; };
     const CAM = { framed: false };
@@ -248,13 +269,26 @@
       SX.dickon = P(0.21, { top: 0x6a5a3e, legs: 0x3e3a34, hair: 0xa5502e, curly: true, patch: 0x8a7a5a, skin: 0xe8c2a0 });          // 迪肯：十二岁，锈红色卷发，带补丁的旧外套
       SX.colin = P(0.2, { top: 0xf0eee8, legs: 0x8f949c, hair: 0x1a1614, bob: true, skin: 0xf2e6da });          // 科林：苍白、浓黑的头发、白睡衣
       SX.all = [SX.mary, SX.uncle, SX.wife, SX.dickon, SX.colin];
-      for (const F of SX.all) { BA.push(...F.mats); setFace(F, 'neutral'); }
+      // 让拾取射线先碰到人物表面，挡住身后细小的枝叶。
+      for (const F of SX.all) {
+        F.root.traverse((part) => {
+          if (part.isMesh && !part.material.transparent) part.raycast = THREE.Mesh.prototype.raycast;
+        });
+        BA.push(...F.mats);
+        setFace(F, 'neutral');
+      }
       SX.mary.hand[1].add(SX.case); SX.uncle.hand[1].add(SX.bag); SX.mary.hand[1].add(SX.candle);
     };
     const ensurePaper = () => {};
-    const sgReset = () => {          // 这一课自己的动画状态回到起点
+    const sgReset = () => {
+      const keepHouse = !FF && SX.pc.house.t > 0;
+      const oldNight = SX.nightK, oldDoor = SX.hDoorK;
+      const keepGarden = !FF && SX.pc.garden.t > 0;
+      const gardenState = keepGarden && { lf: [...SX.lf], bramK: SX.bramK, bloomK: SX.bloomK, treeK: SX.treeK };          // 这一课自己的动画状态回到起点
       Object.assign(SX, { wingK: 0, wingTo: 0, nightK: 0, nightTo: 0, hDoorK: 0, hDoorTo: 0, wallK: 1, wallTo: 1, doorK: 1, doorTo: 1, ivyK: 0, ivyTo: 0, partK: 0, partTo: 0, bramK: 0, bramTo: 0, treeK: 1, treeTo: 1,
         bloomK: 0, bloomTo: 0, lf: [0, 0, 0, 0], lfTo: [0, 0, 0, 0], keyMode: 'off', keyT: 0, robinT: -1, petalK: 0, petalTo: 0, tapK: 0, tapTo: 0, cart: null, standT: -1, dayT: -1, flameOn: false, vz: null });
+      if (keepHouse) { SX.nightK = oldNight; SX.hDoorK = oldDoor; }
+      SX.carryGarden = gardenState;
       SX.key.visible = false; SX.robin.visible = false; SX.case.visible = false; SX.bag.visible = false; SX.candle.visible = false; SX.petals.visible = false; SX.stars.visible = false; SX.cGlow.material.opacity = 0;
       SX.pc.chair.g.position.set(ROOM.chair.x, 0, ROOM.chair.z); SX.pc.chair.g.rotation.y = 0;
     };
@@ -266,9 +300,12 @@
     const KEEP = { p1: [], p2: ['lawn', 'house'], p3: ['lawn', 'house', 'garden', 'front'], p4: ['lawn', 'house', 'garden', 'front'], p5: ['lawn', 'house', 'garden', 'front'] };          // 草地和大房子一直在；第 2 段起花园和门一直在
     const sceneTo = (key) => {          // 换段：草地、房子、花园不动，用不着的依次沉回去，人一个个退场
       const pc = SX.pc, keep = new Set((KEEP[key] || []).map((k) => pc[k]));
+      const sameChair = key === 'p4' && SX.cart && SX.pc.chair.g.position.distanceTo(chairStop) < 0.005;
+      const sameFriends = key === 'p5' && SX.pc.garden.g.visible && !SX.colin.ride && SX.colin.root.position.distanceTo(sgV(0.205, 0, 0.018)) < 0.02;
+      if (sameChair) keep.add(pc.chair);
       PIECES.forEach((P, i) => { if (!keep.has(P) && P.to > 0) sink(P, (i % 5) * 0.06); });
       G.growTo = 0; G.floorTo = 0; OBJ.chandTo = 0;
-      { let n = 0; for (const F of [...OBJ.all, OBJ.altA, OBJ.altB, ...SX.all]) { if (F.root.visible) sgOut(F, Math.min(0.4, 0.07 * n++)); else sgOut(F); } }
+      { let n = 0; for (const F of [...OBJ.all, OBJ.altA, OBJ.altB, ...SX.all]) { if ((sameChair || sameFriends) && [SX.mary, SX.colin, SX.dickon].includes(F)) continue; if (F.root.visible) sgOut(F, Math.min(0.4, 0.07 * n++)); else sgOut(F); } }
       Object.assign(SX, { vz: null, nightTo: 0, petalTo: 0, cart: null, keyMode: 'off', robinT: -1 }); SX.key.visible = false; SX.robin.visible = false;
       wordsOut(); ghostsOut(); REPLAY.kind = null; for (const k in TMP_ST) delete TMP_ST[k];
       for (const k of MAIN) { RIM[k].to = 0; RIM[k].pulse = -1; RINGS[k].holdTo = 0; } GZ.to = 0; GZ.until = 0; WAVE.t = -1; WAVE.m.material.opacity = 0;
@@ -285,12 +322,14 @@
     const auto2 = (ref, text) => { for (const g of GW) if (!g.tap) g.out = true; PH.phrase(ref, text, 'auto'); };          // 读到关键短语：它从它说的那个人、那样东西身上升起来
     const sgStart = () => { G.growTo = 0; G.floorTo = 0; blob.userData.to = 0; OBJ.chandTo = 0; };
     const sgSet = (o) => { for (const k in o) { const to = k.endsWith('K') ? k.slice(0, -1) + 'To' : k + 'To'; if (Array.isArray(o[k])) { SX[k] = [...o[k]]; SX[to] = [...o[k]]; } else { SX[k] = o[k]; SX[to] = o[k]; } } };          // 这一段开头的状态（读到这里直接是这样）
-    const sgGarden0 = (o) => { rise(SX.pc.lawn, 0); rise(SX.pc.house, 0); SX.wingK = SX.wingTo = 1; rise(SX.pc.garden, 0); rise(SX.pc.front, 0.1); sgSet({ wallK: 0, doorK: 1, ivyK: 1, partK: 1, ...o }); };
+    const sgGarden0 = (o) => { rise(SX.pc.lawn, 0); rise(SX.pc.house, 0); SX.wingK = SX.wingTo = 1; rise(SX.pc.garden, 0); rise(SX.pc.front, 0.1); sgSet({ wallK: 0, doorK: 1, ivyK: 1, partK: 1, ...o });
+      if (SX.carryGarden) { Object.assign(SX, SX.carryGarden); SX.carryGarden = null; }
+    };
     const GC = () => sgV(0.02, 0.06, -0.1);          // 花园正中
     const ROSEP = (i, dy = 0.05) => sgV(ROSE[i][0], dy, ROSE[i][1]);
     const PX = {
       p1: {
-        anchors: { bal: (t) => (/seldom/.test(t || '') ? sgTop(SX.uncle, 0.05) : sgTop(SX.mary, 0.06)), chopin: () => sgV(0.0, 0.47, HZ), folk: () => sgV(-0.14, 0.33, HZ + 0.05) },
+        anchors: { bal: (t) => (/seldom/.test(t || '') ? sgTop(SX.uncle, 0.05) : sgTop(SX.mary, 0.06)), chopin: () => sgV(0.0, 0.33, HZ), folk: () => sgV(-0.14, 0.33, HZ + 0.05) },
         beats: [
           { at: 0, run: () => { sgStart(); sgReset(); mood('day'); rise(SX.pc.lawn, 0); rise(SX.pc.house, 0.35); look('chopin', () => sgV(0, 0.15, HZ), { ang: 0.5, I: 0.6 }); } },          // In this story：草地铺开，大房子立起来（两翼还藏在后面）
           { at: 3, run: () => { const F = SX.mary; sgPut(F, -0.2, 0.13, [-0.05, 1.4]); SX.case.visible = true; sgPoseSet(F, { bag: 1 }); setFace(F, 'neutral'); look('bal', () => sgMid(F), { ang: 0.18, I: 0.9 }); } },          // Mary Lennox：玛丽站在前面，提着箱子
@@ -303,11 +342,11 @@
           { at: 26, run: () => { look('chopin', () => sgV(0, 0.2, HZ), { ang: 0.6, I: 0.7 }); } },          // has a huge house
           { at: 28, run: () => { SX.wingTo = 1; } },          // huge：两翼往两边展开，房子一下子大了
           { at: 29, run: () => { auto2('chopin', 'a huge house'); } },
-          { at: 30, run: () => { const F = SX.uncle; SX.bag.visible = true; sgPoseSet(F, { bag: 1 }); sgGo(F, [[0.12, -0.18], [0.3, -0.06], [0.46, 0.0]], 2.4, 0.1, { then: (G2) => sgOut(G2, 0) }); look('bal', () => sgMid(F), { ang: 0.3, I: 0.8 }); } },          // but he is seldom there：他提着包走了
+          { at: 30, run: () => { const F = SX.uncle; SX.bag.visible = true; sgPoseSet(F, { bag: 1 }); sgGo(F, [[0.05, -0.166], [0.28, -0.06], [0.43, 0.0]], 1.55, 0, { then: (G2) => sgOut(G2, 0) }); look('bal', () => sgMid(F), { ang: 0.3, I: 0.8 }); } },          // but he is seldom there：他提着包走了
           { at: 35, run: () => { const F = SX.mary; rise(SX.pc.bench1, 0); SX.case.visible = false; sgPoseSet(F, {}); setFace(F, 'neutral'); sgGo(F, [[0.05, 0.05], [BEN1.x, BEN1.z + 0.012]], 1.1, 0, { face: [0.1, 1.4], then: (G2) => { sgSeat(G2, 0.052); sgPoseSet(G2, { sit: 1 }); } }); look('bal', () => sgMid(F), { ang: 0.2, I: 0.9 }); } },          // Mary spends a lot of time：她走到前面的石凳坐下
           { at: 40, run: () => { auto2('bal', 'alone'); setFace(SX.mary, 'sad'); } },          // alone：只有她一个人
           { at: 43, run: () => { sgSeat(SX.mary, 0.052); sgPoseSet(SX.mary, { chin: 1 }); setFace(SX.mary, 'focus'); } },          // gets bored：托着下巴
-          { at: 45, run: () => { const F = SX.mary; SX.nightTo = 1; SX.hDoorTo = 1; F.baseY = 0; sgPoseSet(F, {}); setFace(F, 'neutral'); SX.candle.visible = true; sgGo(F, [[0.04, 0.0], [0.0, HZ + 0.06]], 1.2, 0, { face: [0, 1], then: (G2) => { G2.baseY = 0.051; sgPoseSet(G2, { candle: 1 }); } }); look('bal', () => sgMid(F), { ang: 0.3, I: 0.8 }); } },          // At night：天黑，窗子亮了几扇；她拿着蜡烛站到门口
+          { at: 45, run: () => { const F = SX.mary; SX.nightTo = 1; mood('night', 1.2); SX.hDoorTo = 1; F.baseY = 0; sgPoseSet(F, {}); setFace(F, 'neutral'); SX.candle.visible = true; sgGo(F, [[0.04, 0.0], [0.0, HZ + 0.06]], 1.2, 0, { face: [0, 1], then: (G2) => { G2.baseY = 0.051; sgPoseSet(G2, { candle: 1, listen: 1 }); } }); look('bal', () => sgMid(F), { ang: 0.3, I: 0.8 }); } },          // At night：天黑，窗子亮了几扇；她拿着蜡烛站到门口
           { at: 49, run: () => { sgPoseSet(SX.mary, { candle: 1, listen: 1 }); setFace(SX.mary, 'listen'); } },          // hears：侧着头听
           { at: 50, run: () => { auto2('folk', 'crying coming from somewhere'); SX.mary.lookTo = -0.6; } },          // crying：往左找
           { at: 52, run: () => { SX.mary.lookTo = 0.6; } },          // from somewhere：又往右找
@@ -315,13 +354,13 @@
         tableau: [() => {}, () => {}, () => {}, () => {}],
       },
       p2: {
-        anchors: { folk: (t) => (/bad/.test(t || '') ? sgV(0.0, 0.2, -0.05) : GC().add(sgV(0, 0.2, 0))), chopin: (t) => (/door/.test(t || '') ? sgV(0, 0.3, GZ1) : (SX.key.visible ? toTH(SX.key, 0, 0.07, 0) : sgV(-0.03, 0.2, 0.16))), bal: () => sgTop(SX.uncle, 0.05) },
+        anchors: { folk: (t) => (/bad/.test(t || '') ? sgV(0.0, 0.31, -0.05) : GC().add(sgV(0.19, 0.29, 0))), chopin: (t) => (/door/.test(t || '') ? sgV(0, 0.3, GZ1) : (SX.key.visible ? toTH(SX.key, 0, 0, 0).add(sgV(0.095, 0.075, 0)) : sgV(-0.03, 0.2, 0.16))), bal: () => sgTop(SX.uncle, 0.05) },
         beats: [
           { at: 0, run: () => { sgStart(); sgReset(); mood('day'); rise(SX.pc.lawn, 0); rise(SX.pc.house, 0); SX.wingK = SX.wingTo = 1; const F = SX.mary; sgPut(F, -0.26, 0.17, [0.1, 1.4]); sgPoseSet(F, {}); setFace(F, 'neutral'); look('bal', () => sgMid(F), { ang: 0.2, I: 0.8 }); } },          // One day：玛丽在前面
           { at: 3, run: () => { sgPoseSet(SX.mary, { listen: 1 }); setFace(SX.mary, 'listen'); } },          // hears about：她侧着头听人说
           { at: 5, run: () => { rise(SX.pc.garden, 0); sgSet({ bloomK: 1, lf: [1, 1, 1, 1], treeK: 1, bramK: 0 }); look('folk', () => GC(), { ang: 0.55, I: 0.7 }); } },          // a beautiful garden：花园在她面前长出来，玫瑰满开
           { at: 6, run: () => { auto2('folk', 'a beautiful garden'); } },
-          { at: 8, run: () => { sgOut(SX.mary, 0); const F = SX.wife; F.root.position.set(BEN2.x, 0, BEN2.z + 0.012); sgFace(F, 0.05, 1.4); sgSeat(F, 0.06); sgPoseSet(F, { sit: 1 }); setFace(F, 'smile'); sgIn(F, 0.1); look('bal', () => sgMid(F), { ang: 0.2, I: 0.9 }); } },          // It belonged to her uncle’s wife：姑妈坐在花园深处的石凳上
+          { at: 8, run: () => { sgOut(SX.mary, 0); const F = SX.wife; F.root.position.set(BEN2.x, 0, BEN2.z + 0.012); sgFace(F, 0.75, 0.4); sgSeat(F, 0.06); sgPoseSet(F, { sit: 1 }); setFace(F, 'smile'); sgIn(F, 0.1); look('bal', () => sgMid(F), { ang: 0.2, I: 0.9 }); } },          // It belonged to her uncle’s wife：姑妈坐在花园深处的石凳上
           { at: 16, run: () => { sgOut(SX.wife, 0.5, 1.4); SX.bloomTo = 0; SX.lfTo = [0.1, 0.1, 0.1, 0.1]; SX.treeTo = 0.15; SX.petalTo = 1; look('folk', () => GC(), { ang: 0.5, I: 0.6 }); } },          // After she died：她淡去，玫瑰谢了，花瓣落下
           { at: 17, run: () => { SX.petalTo = 0; const F = SX.uncle; sgPut(F, 0.075, 0.115, [0, -1]); sgPoseSet(F, {}); setFace(F, 'sad'); look('bal', () => sgMid(F), { ang: 0.2, I: 0.9 }); } },          // the garden became：姑父站在花园门口，背对着我们望着花园
           { at: 20, run: () => { sgTurn(SX.uncle, -0.15, 1.4); sgPoseSet(SX.uncle, { grief: 1 }); } },          // a painful memory for him：他转过身，捂着脸
@@ -334,20 +373,20 @@
           { at: 41, run: () => { sgPoseSet(SX.mary, { crouch: 1 }); SX.keyMode = 'dig'; SX.keyT = 0; } },          // finds：她蹲下，从土里捡起钥匙
           { at: 43, run: () => { sgPoseSet(SX.mary, { show: 1 }); setFace(SX.mary, 'surprise'); look('chopin', () => toTH(SX.key, 0, 0, 0), { ang: 0.18, I: 1 }); } },          // an old key：她站起来举着钥匙
           { at: 44, run: () => { auto2('chopin', 'an old key'); } },
-          { at: 45, run: () => { const F = SX.mary; SX.partTo = 1; sgPoseSet(F, {}); setFace(F, 'focus'); sgGo(F, [[0.06, 0.135]], 0.7, 0, { face: [0.01, GZ1] }); look('chopin', () => sgV(0, 0.1, GZ1), { ang: 0.22, I: 0.9 }); } },          // When it unlocks：风把常春藤吹开，她走到门前
-          { at: 47, run: () => { sgPoseSet(SX.mary, { reach: 1 }); SX.keyMode = 'turn'; SX.keyT = 0; } },          // unlocks：两只手转动钥匙
-          { at: 49, run: () => { SX.doorTo = 1; auto2('chopin', 'a half-hidden door'); } },          // a half-hidden door：门开了
-          { at: 51, run: () => { const F = SX.mary; SX.keyMode = 'hand'; sgPoseSet(F, {}); SX.wallTo = 0; sgGo(F, [[0.0, 0.08], [0.0, -0.03]], 1.1, 0.1, { face: [0, 1.4], then: (G2) => { sgPoseSet(G2, { surprise: 1 }); setFace(G2, 'surprise'); } }); look('folk', () => GC(), { ang: 0.5, I: 0.8 }); } },          // she discovers：前面的墙降下去，她走进花园
+          { at: 45, run: () => { const F = SX.mary; SX.partTo = 1; sgPoseSet(F, {}); setFace(F, 'focus'); sgGo(F, [[0.086, 0.105]], 0.46, 0, { face: [0.01, GZ1] }); look('chopin', () => sgV(0, 0.1, GZ1), { ang: 0.22, I: 0.9 }); } },          // When it unlocks：风把常春藤吹开，她走到门前
+          { at: 47, run: () => { sgPoseSet(SX.mary, { reach: 1, crouch: 0.6 }); SX.keyMode = 'turn'; SX.keyT = 0; } },          // unlocks：两只手转动钥匙
+          { at: 50, run: () => { SX.doorTo = 1; SX.keyMode = 'hand'; auto2('chopin', 'a half-hidden door'); } },          // a half-hidden door：门开了
+          { at: 51, run: () => { const F = SX.mary; SX.keyMode = 'hand'; sgPoseSet(F, {}); SX.wallTo = 0; sgGo(F, [[0.0, 0.105], [0.0, -0.015], [0.12, -0.036]], 1.25, 0.1, { face: [0, 1.4], then: (G2) => { sgPoseSet(G2, { surprise: 1, bag: 1 }); setFace(G2, 'surprise'); } }); look('folk', () => GC(), { ang: 0.5, I: 0.8 }); } },          // she discovers：前面的墙降下去，她走进花园
           { at: 53, run: () => { auto2('folk', 'the secret garden'); } },
           { at: 57, run: () => { const F = SX.mary; SX.keyMode = 'off'; sgPoseSet(F, { down: 1 }); setFace(F, 'sad'); } },          // Unfortunately：她的脸沉下来
-          { at: 58, run: () => { const F = SX.mary; sgGo(F, [[ROSE[0][0] + 0.095, ROSE[0][1] + 0.04]], 0.9, 0, { face: [ROSE[0][0], ROSE[0][1]], then: (G2) => { G2.pointT = ROSEP(0, 0.06); sgPoseSet(G2, { point: 1, down: 0.5 }); } }); SX.robinT = 100; look('folk', () => ROSEP(0), { ang: 0.3, I: 0.9 }); } },          // nobody has taken care of the plants：她走到灰枝前，知更鸟跳上枝头
+          { at: 58, run: () => { const F = SX.mary; sgGo(F, [[0, -0.025], [ROSE[0][0] + 0.075, ROSE[0][1] + 0.04]], 1.0, 0, { face: [ROSE[0][0], ROSE[0][1]], then: (G2) => { G2.pointT = ROSEP(0, 0.06); sgPoseSet(G2, { point: 1, down: 0.5 }); } }); SX.robinT = 100; look('folk', () => ROSEP(0), { ang: 0.3, I: 0.9 }); } },          // nobody has taken care of the plants：她走到灰枝前，知更鸟跳上枝头
           { at: 66, run: () => { look('folk', () => GC(), { ang: 0.55, I: 0.75 }); } },          // therefore, much of it is in a bad state：满园的荆棘、灰枝
           { at: 71, run: () => { auto2('folk', 'in a bad state'); } },
         ],
         tableau: [() => {}, () => {}, () => {}, () => {}, () => {}, () => {}, () => {}],
       },
       p3: {
-        anchors: { bal: (t) => (/Dickon/.test(t || '') ? sgTop(SX.dickon, 0.05) : /Colin/.test(t || '') ? sgV(ROOM.bed.x, 0.26, ROOM.bed.z - 0.04) : sgTop(SX.mary, 0.06)), folk: () => GC().add(sgV(0, 0.18, 0)), chopin: () => sgV(ROOM.tap, 0.3, ROOM.z0 + 0.05) },
+        anchors: { bal: (t) => (/secretly/.test(t || '') ? sgV(0.295, 0.30, 0.015) : /Dickon/.test(t || '') ? sgTop(SX.dickon, 0.12) : /Colin/.test(t || '') ? sgV(ROOM.bed.x + 0.045, 0.29, ROOM.bed.z - 0.04) : sgTop(SX.mary, 0.06)), folk: () => GC().add(sgV(0, 0.26, 0)), chopin: () => sgV(ROOM.tap, 0.3, ROOM.z0 + 0.05) },
         beats: [
           { at: 0, run: () => { sgStart(); sgReset(); mood('day'); sgGarden0({ bramK: 1, lf: [0, 0, 0, 0], treeK: 0, bloomK: 0 }); const F = SX.mary; sgPut(F, 0.0, -0.03, [0, 1.4]); sgPoseSet(F, {}); setFace(F, 'neutral'); look('bal', () => sgMid(F), { ang: 0.2, I: 0.8 }); } },          // Later, Mary：玛丽在花园里
           { at: 1, run: () => { const F = SX.dickon; sgPut(F, 0.25, 0.19, [0.1, 0.15], 0.1); sgPoseSet(F, {}); setFace(F, 'smile'); const M2 = SX.mary; sgGo(M2, [[0.0, 0.12], [0.15, 0.17]], 1.2, 0.1, { face: [0.25, 0.19] }); } },          // 门外来了迪肯，玛丽走出去
@@ -357,7 +396,7 @@
           { at: 15, run: () => { SX.lfTo[0] = 0.35; look('folk', () => ROSEP(0), { ang: 0.2, I: 1 }); } },          // knows a lot about gardening：他一摸，枝上冒出绿芽
           { at: 18, run: () => { const F = SX.mary; sgGo(F, [[0.04, 0.12], [0.03, 0.03], [ROSE[1][0] - 0.06, ROSE[1][1] + 0.05]], 1.0, 0, { face: [ROSE[1][0], ROSE[1][1]], then: (G2) => sgPoseSet(G2, { dig: 1 }) }); sgPoseSet(SX.dickon, { dig: 1 }); setFace(SX.dickon, 'focus'); } },          // and they work together：玛丽也过来，两人跪着拔草
           { at: 22, run: () => { SX.bramTo = 0; SX.lfTo = [0.55, 0.5, 0.45, 0.35]; look('folk', () => GC(), { ang: 0.5, I: 0.8 }); auto2('folk', 'make the garden beautiful again'); } },          // to make the garden beautiful again：荆棘退下去，叶子回来
-          { at: 28, run: () => { SX.nightTo = 1; sgOut(SX.dickon, 0); const F = SX.mary; sgPoseSet(F, {}); setFace(F, 'neutral'); SX.candle.visible = true; sgGo(F, [[-0.06, -0.02], [-0.11, 0.0]], 0.9, 0.1, { face: [-0.13, 1], then: (G2) => sgPoseSet(G2, { candle: 1 }) }); look('bal', () => sgMid(F), { ang: 0.3, I: 0.85 }); } },          // One night：天黑，她拿着蜡烛
+          { at: 28, run: () => { SX.nightTo = 1; mood('night', 1.2); sgOut(SX.dickon, 0); const F = SX.mary; sgPoseSet(F, {}); setFace(F, 'neutral'); SX.candle.visible = true; sgGo(F, [[-0.06, -0.02], [-0.11, 0.0]], 0.9, 0.1, { face: [-0.13, 1], then: (G2) => sgPoseSet(G2, { candle: 1 }) }); look('bal', () => sgMid(F), { ang: 0.3, I: 0.85 }); } },          // One night：天黑，她拿着蜡烛
           { at: 31, run: () => { sgPoseSet(SX.mary, { candle: 1, listen: 1 }); setFace(SX.mary, 'listen'); SX.mary.lookTo = -0.5; } },          // hears someone crying again：侧着头听
           { at: 35, run: () => { rise(SX.pc.room, 0); const C = SX.colin; C.root.position.set(ROOM.bed.x, 0, ROOM.bed.z - 0.045); sgFace(C, ROOM.bed.x, 1); C.baseY = 0.04; sgPoseSet(C, { sitL: 1, weak: 1 }); setFace(C, 'sad'); sgIn(C, 0.3); } },          // 前面左边升起一间屋子，床上坐着一个男孩
           { at: 36, run: () => { const F = SX.mary; SX.tapTo = 1; F.lookTo = 0; sgPoseSet(F, { candle: 1 }); sgGo(F, [[ROOM.tap, ROOM.z0 + 0.04], [-0.17, 0.17]], 0.9, 0, { face: [ROOM.bed.x, ROOM.bed.z] }); } },          // discovers：挂毯掀开，她走进去
@@ -368,21 +407,22 @@
           { at: 55, run: () => { look('chopin', () => toTH(SX.portrait, 0, 0, 0), { ang: 0.18, I: 1 }); } },          // his mother’s death：墙上是他母亲的画像
           { at: 58, run: () => { rise(SX.pc.chair, 0); look('bal', () => sgMid(SX.colin), { ang: 0.3, I: 0.9 }); } },          // He has not walked for years：腿盖在毯子下，床边一把空轮椅
           { at: 66, run: () => { setFace(SX.colin, 'sad'); SX.colin.lookTo = 0.4; } },          // thinks he has an illness
-          { at: 71, run: () => { const D = SX.dickon; sgPut(D, ROOM.tap, ROOM.z0 + 0.05, [ROOM.bed.x, ROOM.bed.z], 0); sgPoseSet(D, {}); setFace(D, 'smile'); sgGo(D, [[-0.13, 0.13]], 0.5, 0.1, { face: [ROOM.bed.x, ROOM.bed.z] }); setFace(SX.mary, 'smile'); SX.candle.visible = false; sgPoseSet(SX.mary, {}); } },          // Mary and Dickon：迪肯也来了
+          { at: 71, run: () => { const D = SX.dickon; sgPut(D, ROOM.tap, ROOM.z0 + 0.08, [ROOM.bed.x, ROOM.bed.z], 0); sgPoseSet(D, {}); setFace(D, 'smile'); sgGo(D, [[-0.092, 0.17]], 0.5, 0.1, { face: [ROOM.bed.x, ROOM.bed.z] }); setFace(SX.mary, 'smile'); SX.candle.visible = false; sgPoseSet(SX.mary, {}); } },          // Mary and Dickon：迪肯也来了
           { at: 74, run: () => { sgPoseSet(SX.mary, { talk: 1 }); sgPoseSet(SX.dickon, { talk: 1 }); look('bal', () => sgMid(SX.colin), { ang: 0.4, I: 0.85 }); } },          // tell him stories：两个人比画着讲
           { at: 77, run: () => { sgPoseSet(SX.colin, { sitL: 1 }); setFace(SX.colin, 'smile'); SX.colin.lookTo = 0; } },          // about the garden：他坐直，笑了
-          { at: 81, run: () => { SX.nightTo = 0; SX.cart = { mode: 'board', t: 0 }; sgPoseSet(SX.mary, {}); sgPoseSet(SX.dickon, {}); } },          // take him：天亮，科林坐上轮椅，迪肯推着他往花园去
-          { at: 83, run: () => { const F = SX.mary; sgGo(F, [[-0.06, 0.2], [0.07, 0.18]], 0.8, 0, { face: [-0.1, 1.2], then: (G2) => { sgPoseSet(G2, { hush: 1 }); setFace(G2, 'smile'); G2.lookTo = 0.5; } }); auto2('bal', 'secretly'); } },          // secretly：玛丽竖起手指，嘘
-          { at: 84, run: () => { sink(SX.pc.room, 0.5); look('folk', () => GC(), { ang: 0.5, I: 0.8 }); } },          // to see it：屋子沉下去
+          { at: 79, run: () => { SX.nightTo = 0; mood('day', 1.5); SX.cart = { bed: SX.colin.root.position.clone(), start: SX.pc.chair.g.position.clone(), pusher: SX.dickon.root.position.clone() }; sgPoseSet(SX.mary, {}); sgPoseSet(SX.dickon, {}); } },          // take him：天亮，科林坐上轮椅，迪肯推着他往花园去
+          { at: 82, run: () => { sink(SX.pc.room, 0); look('folk', () => GC(), { ang: 0.5, I: 0.8 }); } },          // to see it：屋子沉下去
+          { at: 83, run: () => { const F = SX.mary; sgGo(F, [[-0.045, 0.23], [0.245, 0.12], [0.296, 0.015]], 0.90, 0, { face: [-0.1, 1.2], then: (G2) => { sgPoseSet(G2, { hush: 1 }); setFace(G2, 'smile'); G2.lookTo = 0.5; } }); } },          // secretly：玛丽竖起手指，嘘
+          { at: 85, run: () => auto2('bal', 'secretly') },
         ],
         tableau: [() => {}, () => {}, () => {}, () => {}, () => {}, () => {}],
       },
       p4: {
-        anchors: { bal: (t) => (/three|happier/.test(t || '') ? sgTop(SX.colin, 0.1) : /feet/.test(t || '') ? sgTop(SX.colin, 0.14) : sgTop(SX.colin, 0.05)), folk: () => GC().add(sgV(0, 0.18, 0.05)) },
+        anchors: { bal: (t) => (/three|happier/.test(t || '') ? sgTop(SX.colin, 0.1) : /feet/.test(t || '') ? sgTop(SX.colin, 0.14) : sgTop(SX.colin, 0.12)), folk: () => GC().add(sgV(0, 0.32, 0.05)) },
         beats: [
-          { at: 0, run: () => { sgStart(); sgReset(); mood('day'); sgGarden0({ bramK: 0, lf: [0.6, 0.55, 0.5, 0.4], treeK: 0.5, bloomK: 0 }); const pc = SX.pc; rise(pc.chair, 0); pc.chair.g.position.set(-0.02, 0, 0.0); pc.chair.g.rotation.y = 0;
-              const C = SX.colin; C.ride = 'chair'; C.root.position.set(-0.02, 0, 0.004); sgFace(C, -0.02, 1); sgSeat(C, 0.06); if (!C.root.visible || C.sxPop?.out) sgIn(C, 0.1); sgPoseSet(C, { sit: 1, weak: 0.5 }); setFace(C, 'neutral');
-              sgPut(SX.dickon, -0.02, -0.075, [-0.02, 1], 0.15); sgPoseSet(SX.dickon, { push: 1 }); setFace(SX.dickon, 'smile'); sgPut(SX.mary, 0.12, 0.03, [0.0, 0.3], 0.2); sgPoseSet(SX.mary, {}); setFace(SX.mary, 'smile'); look('bal', () => sgMid(C), { ang: 0.25, I: 0.85 }); } },          // Over time：科林坐在轮椅上
+          { at: 0, run: () => { sgStart(); sgReset(); mood('day'); sgGarden0({ bramK: 0, lf: [0.6, 0.55, 0.5, 0.4], treeK: 0.5, bloomK: 0 }); const pc = SX.pc; rise(pc.chair, 0); pc.chair.g.position.copy(chairStop); pc.chair.g.rotation.y = chairYaw;
+              const C = SX.colin; C.ride = 'chair'; C.root.position.copy(chairStop); C.root.rotation.y = chairYaw; C.sxYaw = null; sgSeat(C, 0.06); if (!C.root.visible || C.sxPop?.out) sgIn(C, 0.1); sgPoseSet(C, { sit: 1, weak: 0.5 }); setFace(C, 'neutral');
+              sgPut(SX.dickon, chairStop.x - Math.sin(chairYaw) * 0.068 - 0.018, chairStop.z - Math.cos(chairYaw) * 0.068, [chairStop.x, chairStop.z], 0.15); sgPoseSet(SX.dickon, { push: 1 }); setFace(SX.dickon, 'smile'); sgPut(SX.mary, 0.296, 0.015, [0.0, 0.3], 0.2); sgPoseSet(SX.mary, {}); setFace(SX.mary, 'smile'); look('bal', () => sgMid(C), { ang: 0.25, I: 0.85 }); } },          // Over time：科林坐在轮椅上
           { at: 2, run: () => { sgPoseSet(SX.colin, { sit: 1 }); setFace(SX.colin, 'smile'); SX.lfTo = [0.85, 0.8, 0.75, 0.6]; SX.treeTo = 0.85; } },          // Colin grows stronger：他坐直了，叶子更密
           { at: 3, run: () => { auto2('bal', 'grows stronger'); } },
           { at: 5, run: () => { SX.petalTo = 1; sgPoseSet(SX.colin, { sit: 1, breathe: 1 }); setFace(SX.colin, 'focus'); sgPoseSet(SX.dickon, {}); } },          // The fresh air：风吹过，他张开手深吸一口气
@@ -392,7 +432,7 @@
           { at: 23, run: () => { sgPoseSet(SX.colin, { sit: 1, push: 0.6 }); setFace(SX.colin, 'focus'); } },          // when：他撑住扶手
           { at: 25, run: () => { SX.standT = 0; setFace(SX.colin, 'proud'); auto2('bal', 'gets to his feet'); } },          // gets to his feet：他站起来了
           { at: 29, run: () => { sink(SX.pc.chair, 0.6); SX.bloomTo = 0.42; for (const F of [SX.mary, SX.dickon]) { sgPoseSet(F, { cheer: 1 }); setFace(F, 'joy'); } setFace(SX.colin, 'joy'); } },          // for the first time in years：两个朋友欢呼，又开了几朵
-          { at: 35, run: () => { for (const F of [SX.mary, SX.dickon]) sgPoseSet(F, {}); sgGo(SX.colin, [[0.0, 0.06]], 1.3, 0, { face: [0, 1.4] }); sgGo(SX.mary, [[0.08, 0.07]], 1.0, 0.1, { face: [0, 0.07] }); sgGo(SX.dickon, [[-0.08, 0.07]], 1.2, 0.2, { face: [0, 0.07] }); look('bal', () => sgMid(SX.colin), { ang: 0.4, I: 0.85 }); } },          // The three friends：三个人走到一起
+          { at: 35, run: () => { for (const F of [SX.mary, SX.dickon]) sgPoseSet(F, {}); sgGo(SX.colin, [[0.205, 0.018]], 1.3, 0, { face: [0, 1.4] }); sgGo(SX.mary, [[0.295, 0.008]], 1.0, 0.1, { face: [0, 0.07] }); sgGo(SX.dickon, [[0.112, -0.036]], 1.2, 0.2, { face: [0, 0.07] }); look('bal', () => sgMid(SX.colin), { ang: 0.4, I: 0.85 }); } },          // The three friends：三个人走到一起
           { at: 39, run: () => { for (const F of [SX.mary, SX.dickon, SX.colin]) { sgTurn(F, F.root.position.x * 0.5, 1.4); setFace(F, 'smile'); } sgPoseSet(SX.mary, { touch: 1 }); } },          // spend time together in the garden
           { at: 45, run: () => { SX.dayT = 0; for (const F of [SX.mary, SX.dickon, SX.colin]) setFace(F, 'joy'); look('folk', () => GC(), { ang: 0.55, I: 0.8 }); } },          // grow happier day by day：天黑天亮两回，玫瑰一天比一天多
           { at: 46, run: () => { auto2('bal', 'happier day by day'); } },
@@ -400,16 +440,17 @@
         tableau: [() => {}, () => {}, () => {}],
       },
       p5: {
-        anchors: { bal: (t) => (/walking/.test(t || '') ? sgTop(SX.colin, 0.05) : sgTop(SX.uncle, 0.05)), folk: () => GC().add(sgV(0, 0.2, 0)) },
+        anchors: { bal: (t) => (/walking|running/.test(t || '') ? sgTop(SX.colin, 0.05) : sgV(-0.15, 0.36, 0.15)), folk: () => GC().add(sgV(0, 0.26, 0)) },
         beats: [
-          { at: 0, run: () => { sgStart(); sgReset(); mood('day'); sgGarden0({ bramK: 0, lf: [0.95, 0.9, 0.9, 0.8], treeK: 1, bloomK: 0.62 }); sgPut(SX.colin, -0.02, -0.04, [0.1, -0.06]); sgPut(SX.mary, 0.12, -0.03, [0, -0.04], 0.1); sgPut(SX.dickon, 0.24, -0.05, [0.1, -0.04], 0.2);
+          { at: 0, run: () => { sgStart(); sgReset(); mood('day'); sgGarden0({ bramK: 0, lf: [0.95, 0.9, 0.9, 0.8], treeK: 1, bloomK: 0.62 }); sgPut(SX.colin, 0.205, 0.018, [0.1, -0.06]); sgPut(SX.mary, 0.295, 0.008, [0, -0.04], 0.1); sgPut(SX.dickon, 0.112, -0.036, [0.1, -0.04], 0.2);
               for (const F of [SX.mary, SX.dickon, SX.colin]) { sgPoseSet(F, {}); setFace(F, 'joy'); } look('folk', () => GC(), { ang: 0.5, I: 0.7 }); } },          // In the end：花园里三个孩子在玩
-          { at: 3, run: () => { const F = SX.uncle; sgPut(F, -0.4, 0.21, [0.5, 0.2]); SX.bag.visible = true; sgPoseSet(F, { bag: 1 }); setFace(F, 'sad'); sgGo(F, [[-0.13, 0.19]], 1.6, 0.1, { face: [0, 0.1] }); look('bal', () => sgMid(F), { ang: 0.22, I: 0.9 }); } },          // Mary’s uncle returns home：姑父提着包走回来
+          { at: 3, run: () => { const F = SX.uncle; sgPut(F, -0.4, 0.21, [0.5, 0.2]); SX.bag.visible = true; sgPoseSet(F, { bag: 1 }); setFace(F, 'sad'); sgGo(F, [[-0.13, 0.19]], 1.4, 0.04, { face: [0, 0.1] }); look('bal', () => sgMid(F), { ang: 0.22, I: 0.9 }); } },          // Mary’s uncle returns home：姑父提着包走回来
           { at: 5, run: () => { auto2('bal', 'returns home'); } },
-          { at: 7, run: () => { sgGo(SX.colin, [[0.0, 0.04]], 1.0, 0, {}); } },          // To his great surprise：科林往门口走
+          { at: 7, run: () => { sgGo(SX.colin, [[0.12, -0.018], [0, -0.024], [0, 0.126]], 4.05, 0, {}); } },          // To his great surprise：科林往门口走
           { at: 9, run: () => { const F = SX.uncle; SX.bag.visible = false; sgPoseSet(F, { surprise: 1 }); setFace(F, 'surprise'); look('bal', () => sgMid(F), { ang: 0.2, I: 1 }); } },          // great surprise：姑父大吃一惊
           { at: 13, run: () => { look('bal', () => sgMid(SX.colin), { ang: 0.25, I: 1 }); } },          // he sees Colin
-          { at: 14, run: () => { auto2('bal', 'walking and running'); sgGo(SX.colin, [[0.0, 0.1], [-0.07, 0.17]], 0.9, 0.2, { run: true, face: [-0.13, 0.19] }); } },          // walking and running：从门里跑出来，跑到他面前
+          { at: 14, run: () => { auto2('bal', 'walking'); } },
+          { at: 17, run: () => { auto2('bal', 'running'); sgGo(SX.colin, [[0, 0.182], [-0.073, 0.207]], 0.48, 0.32, { run: true, face: [-0.13, 0.19] }); } },          // walking and running：从门里跑出来，跑到他面前
           { at: 18, run: () => { const F = SX.uncle; sgPoseSet(F, { touch: 1 }); setFace(F, 'joy'); setFace(SX.colin, 'joy'); } },          // and he：他扶住科林
           { at: 19, run: () => { const F = SX.uncle; sgTurn(F, 0.1, -0.2); SX.bloomTo = 1; SX.petalTo = 1; for (const G2 of [SX.mary, SX.dickon]) sgPoseSet(G2, { cheer: 1 }); look('folk', () => GC(), { ang: 0.6, I: 0.9 }); } },          // discovers that the secret garden：满园的玫瑰一下子都开了
           { at: 26, run: () => { auto2('folk', 'as alive and beautiful as it ever was'); sgPoseSet(SX.uncle, { touch: 1, up: 0.3 }); } },          // as alive and beautiful as it ever was
@@ -428,23 +469,27 @@
         w.t += dt / w.dur; if (w.t < 0) continue; const k = clamp01(w.t), u = ease(k) * 0.3 + k * 0.7, d = u * w.L; let j = 1; while (j < w.cum.length - 1 && w.cum[j] < d) j++;
         const a = w.P[j - 1], b = w.P[j], f = clamp01((d - w.cum[j - 1]) / Math.max(1e-6, w.cum[j] - w.cum[j - 1]));
         F.root.position.x = a.x + (b.x - a.x) * f; F.root.position.z = a.z + (b.z - a.z) * f; F.walking = k < 1;
-        if (F.walking) { const dx = b.x - a.x, dz = b.z - a.z; if (dx * dx + dz * dz > 1e-8) { F.root.rotation.y = Math.atan2(dx, dz); F.sxYaw = null; } F.baseY = 0; F.pz = sgKeep(F); walkLegs(F, t * (w.run ? 15 : 9), w.run ? 1.5 : 0.9); if (w.run) F.spine.rotation.x = 0.25; }
+        if (F.walking) { const dx = b.x - a.x, dz = b.z - a.z; if (dx * dx + dz * dz > 1e-8) { F.root.rotation.y = Math.atan2(dx, dz); F.sxYaw = null; } F.baseY = CUR === 'p1' && Math.abs(F.root.position.x) < 0.08
+            ? 0.051 * clamp01((HZ + 0.13 - F.root.position.z) / 0.07) : 0;
+          F.pz = sgKeep(F); walkLegs(F, t * (w.run ? 15 : 9), w.run ? 1.5 : 0.9); if (w.run) F.spine.rotation.x = 0.25; }
         if (k >= 1) { F.mv = null; F.walking = false; SX.movers.splice(i, 1); walkLegs(F, 0, 0); F.pz = sgKeep(F); if (w.face) sgTurn(F, w.face[0], w.face[1]); if (w.then) w.then(F); } }
       for (const F of SX.all) { if (F.sxYaw != null) { const dd = Math.atan2(Math.sin(F.sxYaw - F.root.rotation.y), Math.cos(F.sxYaw - F.root.rotation.y)); F.root.rotation.y += dd * Math.min(1, dt * 5); if (Math.abs(dd) < 0.002) F.sxYaw = null; } if (F.root.visible) sgPose(F, t, dt); }
       // 房子：两翼展开；夜里窗子和门里亮起来
       SX.wingK = damp(SX.wingK, SX.wingTo, 2.2, dt); for (const w of SX.wings) w.j.position.x = w.s * (0.1 + 0.13 * ease(clamp01(SX.wingK)));
       SX.nightK = damp(SX.nightK, SX.nightTo, 1.6, dt);
-      let night = SX.nightK; if (SX.dayT >= 0) { SX.dayT += dt; const u = SX.dayT; night = Math.max(night, Math.max(0, Math.sin(clamp01(u / 0.9) * Math.PI)), Math.max(0, Math.sin(clamp01((u - 1.2) / 0.9) * Math.PI))); if (u > 0.5 && SX.bloomTo < 0.55) SX.bloomTo = 0.55; if (u > 1.7 && SX.bloomTo < 0.72) SX.bloomTo = 0.72; if (u > 1.7) SX.lfTo = [1, 1, 0.95, 0.9]; if (u > 2.4) SX.dayT = -1; }
+      let night = SX.nightK; if (SX.dayT >= 0) { SX.dayT += dt; const u = SX.dayT; night = Math.max(night, Math.max(0, Math.sin(clamp01(u / 0.9) * Math.PI)), Math.max(0, Math.sin(clamp01((u - 1.2) / 0.9) * Math.PI))); if (u > 0.5 && SX.bloomTo < 0.55) SX.bloomTo = 0.55; if (u > 1.7 && SX.bloomTo < 0.72) SX.bloomTo = 0.72; if (u > 1.7) SX.lfTo = [1, 1, 0.95, 0.9]; const phase = u < 0.38 || (u > 0.72 && u < 1.08) ? 'dusk' : 'day';
+        if (moodKey !== phase) mood(phase, 4);
+        if (u > 2.4) SX.dayT = -1; }
       const hv = SX.pc.house.g.visible; SX.stars.visible = night > 0.02 && hv; if (SX.stars.visible) for (const sp of SX.stars.children) sp.material.opacity = night * (0.65 + 0.35 * Math.sin(t * 2.3 + sp.userData.tw));
       for (const m of SX.glows) { m.material.opacity = hv ? night * 0.9 : 0; m.visible = m.material.opacity > 0.01; if (m.userData.wing >= 0) m.position.x = m.userData.x0 + (m.userData.wing ? 1 : -1) * 0.13 * (1 - ease(clamp01(SX.wingK))); m.scale.y = Math.max(0.001, SX.pc.house.g.scale.y); }
       SX.hDoorK = damp(SX.hDoorK, SX.hDoorTo, 2, dt); for (const d of SX.hDoor) d.hj.rotation.y = d.s * 1.2 * SX.hDoorK; SX.hLight.material.opacity = Math.min(SX.hDoorK, night) * 0.95;
       // 蜡烛的光
       { const on = SX.candle.visible && SX.mary.root.visible; const tgt = on ? 0.75 * Math.max(0.3, night) : 0; SX.cGlow.material.opacity = damp(SX.cGlow.material.opacity, tgt, 6, dtR); SX.cGlow.visible = SX.cGlow.material.opacity > 0.01; if (on) { SX.mary.root.updateMatrixWorld(true); SX.cGlow.position.copy(toTH(SX.candle, 0, 0, 0.006)); SX.cGlow.scale.setScalar(0.07 + 0.006 * Math.sin(t * 13)); } }
       // 花园：前墙升降、门、常春藤、荆棘、树叶、玫瑰
-      SX.wallK = damp(SX.wallK, SX.wallTo, 2.4, dt); SX.low.scale.y = Math.max(0.001, 0.2 + 0.8 * SX.wallK); SX.wallIvy.visible = SX.wallK > 0.3;
+      SX.wallK = damp(SX.wallK, SX.wallTo, 2.4, dt); SX.low.scale.y = Math.max(0.001, 0.012 + 0.988 * SX.wallK); SX.wallIvy.visible = SX.low.scale.y > 0.02;
       SX.doorK = damp(SX.doorK, SX.doorTo, 2.5, dt); SX.doorJ.rotation.y = -1.6 * ease(clamp01(SX.doorK));
       SX.ivyK = damp(SX.ivyK, SX.ivyTo, 1.4, dt); SX.partK = damp(SX.partK, SX.partTo, 2.2, dt);
-      for (const m of SX.doorIvy) { const u = m.userData.u, v = m.userData.v, s = clamp01(SX.ivyK * 1.4 - v * 0.5) * (1 - 0.35 * SX.partK); m.scale.setScalar(Math.max(0.001, s)); m.position.x = u * 0.11 + Math.sign(u || 1) * SX.partK * (0.05 + 0.02 * Math.abs(u)); }
+      for (const m of SX.doorIvy) { const u = m.userData.u, v = m.userData.v, s = clamp01(SX.ivyK * 1.4 - v * 0.5) * (1 - 0.35 * SX.partK); m.scale.setScalar(Math.max(0.001, s)); m.position.x = (0.046 + u * 0.085) * (1 - 0.65 * SX.partK); }
       SX.bramK = damp(SX.bramK, SX.bramTo, 1.3, dt); for (const b of SX.bram.children) b.scale.set(1.2 * SX.bramK + 0.001, 0.7 * SX.bramK + 0.001, 1.1 * SX.bramK + 0.001); SX.bram.visible = SX.bramK > 0.01;
       SX.treeK = damp(SX.treeK, SX.treeTo, 1.2, dt); SX.leafG.scale.setScalar(Math.max(0.001, SX.treeK)); SX.leafG.visible = SX.treeK > 0.01;
       SX.bloomK = damp(SX.bloomK, SX.bloomTo, 1.6, dt);
@@ -456,7 +501,7 @@
       // 钥匙：锁门 → 埋进土里 → 被挖出来 → 举在手里 → 插进锁眼转一下
       { const K = SX.key; SX.keyT += dt; const kt = SX.keyT;
         if (SX.keyMode === 'off') K.visible = false;
-        else if (SX.keyMode === 'lock' || SX.keyMode === 'turn') { K.visible = true; const F = SX.keyMode === 'lock' ? SX.uncle : SX.mary; K.position.set(0.034, 0.07, GZ1 + 0.026); K.rotation.set(0, 0, kt > 0.25 ? Math.min(1, (kt - 0.25) / 0.4) * (Math.PI / 2) * (SX.keyMode === 'lock' ? -1 : 1) : 0); K.scale.setScalar(1); void F; }
+        else if (SX.keyMode === 'lock' || SX.keyMode === 'turn') { K.visible = true; const F = SX.keyMode === 'lock' ? SX.uncle : SX.mary; K.position.copy(toTH(SX.doorJ, 0.08, 0.07, 0.023)); K.rotation.set(0, 0, kt > 0.25 ? Math.min(1, (kt - 0.25) / 0.4) * (Math.PI / 2) * (SX.keyMode === 'lock' ? -1 : 1) : 0); K.scale.setScalar(1); void F; }
         else if (SX.keyMode === 'bury') { const F = SX.uncle, k = clamp01(kt / 0.6); K.visible = k < 1; if (K.visible) { F.root.updateMatrixWorld(true); const h = toTH(F.hand[1], 0, -0.01, 0); K.position.lerpVectors(h, sgV(KEYP.x, 0.0, KEYP.z), k); K.rotation.set(Math.PI / 2, 0, 0.4); } }
         else if (SX.keyMode === 'dig') { const F = SX.mary, k = clamp01(kt / 0.7); K.visible = true; K.rotation.set(Math.PI / 2 * (1 - k), 0, 0.4 * (1 - k)); if (k < 0.5) { K.position.set(KEYP.x, -0.006 + 0.012 * k * 2, KEYP.z); } else { F.root.updateMatrixWorld(true); K.position.lerpVectors(sgV(KEYP.x, 0.006, KEYP.z), toTH(F.hand[1], 0, -0.012, 0.004), (k - 0.5) * 2); } if (k >= 1) SX.keyMode = 'hand'; }
         else if (SX.keyMode === 'hand') { const F = SX.mary; K.visible = F.root.visible; if (K.visible) { F.root.updateMatrixWorld(true); K.position.copy(toTH(F.hand[1], 0, -0.012, 0.004)); K.rotation.set(-0.5, F.root.rotation.y, 0.6); } } }
@@ -464,24 +509,41 @@
       if (SX.robinT >= 0) { const r = SX.robin; r.visible = SX.pc.garden.g.visible || SX.pc.front.g.visible; if (SX.robinT < 50) { SX.robinT += dt; const u = SX.robinT, hop = Math.abs(Math.sin(u * 7)) * 0.012; r.position.set(KEYP.x + 0.04 + 0.02 * Math.sin(u * 1.3), hop, KEYP.z - 0.005); r.rotation.y = u < 2 ? -1.2 : -2.2; if (u > 3.2) r.rotation.y = -1.8; }
         else { SX.robinT += dt; const k = clamp01((SX.robinT - 100) / 0.8); r.position.lerpVectors(sgV(KEYP.x + 0.04, 0, KEYP.z), ROSEP(0, 0.09), ease(k)); r.position.y += Math.sin(k * Math.PI) * 0.06; r.rotation.y = 0.8; } }
       // 挂毯掀起来
-      SX.tapK = damp(SX.tapK, SX.tapTo, 4, dt); SX.tapJ.rotation.x = -1.3 * SX.tapK;
+      SX.tapK = damp(SX.tapK, SX.tapTo, 4, dt); SX.tapJ.scale.y = 1 - 0.96 * SX.tapK;
       // 科林：坐上轮椅、被推进花园；在花园里站起来
-      if (SX.cart) { const c = SX.cart, C = SX.colin, D = SX.dickon, ch = SX.pc.chair.g; c.t += dt;
-        if (c.mode === 'board') { const k = clamp01(c.t / 0.7); C.ride = 'chair'; const a = sgV(ROOM.bed.x, 0, ROOM.bed.z - 0.045), b = ch.position.clone().add(sgV(0, 0, 0.004)); C.root.position.lerpVectors(a, b, ease(k)); C.root.position.y = 0.04 * (1 - k) + (0.06 - 0.26 * C.H) * k - sgLegDrop(C) + Math.sin(k * Math.PI) * 0.02; sgPoseSet(C, { sit: 1 }); setFace(C, 'smile');
-          if (k >= 1) { c.mode = 'go'; c.t = 0; sgPut(D, ch.position.x, ch.position.z - 0.07, [ch.position.x, 1]); sgPoseSet(D, { push: 1 }); c.P = [ch.position.clone(), sgV(-0.05, 0, 0.21), sgV(0.0, 0, 0.14), sgV(0.0, 0, 0.0)]; } }
-        else if (c.mode === 'go') { const P = c.P, k = clamp01(c.t / 1.8), n = P.length - 1, s = ease(k) * n, j = Math.min(n - 1, Math.floor(s)), f = s - j, p = P[j].clone().lerp(P[j + 1], f), dir = P[j + 1].clone().sub(P[j]).normalize(), yaw = Math.atan2(dir.x, dir.z);
-          ch.position.copy(p); ch.rotation.y = yaw; C.root.position.set(p.x + Math.sin(yaw) * 0.004, 0.06 - 0.26 * C.H - sgLegDrop(C), p.z + Math.cos(yaw) * 0.004); C.root.rotation.y = yaw; C.sxYaw = null;
-          D.root.position.set(p.x - Math.sin(yaw) * 0.075, 0, p.z - Math.cos(yaw) * 0.075); D.root.rotation.y = yaw; D.sxYaw = null; D.walking = k < 1; if (D.walking) walkLegs(D, t * 9, 0.8); else { walkLegs(D, 0, 0); c.mode = 'turn'; c.t = 0; c.y0 = yaw; } }
-        else if (c.mode === 'turn') { const k = ease(clamp01(c.t / 0.7)), yaw = c.y0 * (1 - k), p = ch.position;          // 到了花园中间，轮椅转过来，科林面朝我们，迪肯在后面
-          ch.rotation.y = yaw; C.root.position.set(p.x + Math.sin(yaw) * 0.004, 0.06 - 0.26 * C.H - sgLegDrop(C), p.z + Math.cos(yaw) * 0.004); C.root.rotation.y = yaw; D.root.position.set(p.x - Math.sin(yaw) * 0.075, 0, p.z - Math.cos(yaw) * 0.075); D.root.rotation.y = yaw; if (k >= 1) c.mode = 'done'; } }
+      if (SX.cart) {
+        const c = SX.cart, C = SX.colin, D = SX.dickon, ch = SX.pc.chair.g;
+        const elapsed = Math.max(0, tNow() - startOf(79));
+        const board = ease(clamp01(elapsed / (startOf(81) - startOf(79))));
+        if (!c.path) {
+          c.path = new THREE.CatmullRomCurve3([c.start, sgV(-0.1, 0, 0.232), sgV(0, 0, 0.157),
+            sgV(0, 0, 0.035), sgV(0.03, 0, -0.047), chairStop]);
+          c.path.curveType = 'centripetal';
+        }
+        const travel = ease(clamp01((tNow() - startOf(81)) / (startOf(86) - startOf(81))));
+        const p = c.path.getPointAt(travel), dir = c.path.getTangentAt(travel);
+        const turn = ease(clamp01((travel - 0.74) / 0.26));
+        const yaw = Math.atan2(dir.x, dir.z) * (1 - turn) + chairYaw * turn;
+        ch.position.copy(p); ch.rotation.y = yaw * board;
+        C.ride = 'chair'; sgPoseSet(C, { sit: 1 }); C.root.rotation.y = ch.rotation.y;
+        C.root.position.lerpVectors(c.bed, sgV(p.x + Math.sin(yaw) * 0.004,
+          0.06 - 0.26 * C.H - sgLegDrop(C), p.z + Math.cos(yaw) * 0.004), board);
+        C.root.position.y += Math.sin(board * Math.PI) * 0.015;
+        D.root.position.lerpVectors(c.pusher, sgV(p.x - Math.sin(yaw) * 0.068 - 0.018 * turn, 0,
+          p.z - Math.cos(yaw) * 0.068), board);
+        D.root.rotation.y = yaw; D.sxYaw = null; sgPoseSet(D, { push: 1 });
+        walkLegs(D, t * 10, travel > 0 && travel < 1 ? 0.8 : 0);
+      }
       if (SX.colin.ride === 'chair' && !SX.cart && SX.standT < 0) { const C = SX.colin, ch = SX.pc.chair.g; C.root.position.set(ch.position.x + Math.sin(ch.rotation.y) * 0.004, 0.06 - 0.26 * C.H - sgLegDrop(C), ch.position.z + Math.cos(ch.rotation.y) * 0.004); }
-      if (SX.standT >= 0) { const C = SX.colin; SX.standT += dt; const k = clamp01(SX.standT / 1.1); if (C.ride) { C.ride = null; } C.pz = { sit: 1 - ease(k), push: 0.6 * (1 - k) }; C.pk.sit = 1 - ease(k); C.root.position.z = 0.004 + 0.07 * ease(k); C.baseY = (0.06 - 0.26 * C.H) * (1 - ease(k)); if (k >= 1) { SX.standT = -1; C.pz = {}; C.baseY = 0; } }
+      if (SX.standT >= 0) { const C = SX.colin; SX.standT += dt; const k = clamp01(SX.standT / 1.1); if (C.ride) { C.ride = null; } C.pz = { sit: 1 - ease(k), push: 0.6 * (1 - k) }; C.pk.sit = 1 - ease(k); const step = 0.004 + 0.065 * ease(k);
+        C.root.position.x = chairStop.x + Math.sin(chairYaw) * step;
+        C.root.position.z = chairStop.z + Math.cos(chairYaw) * step; C.baseY = (0.06 - 0.26 * C.H) * (1 - ease(k)); if (k >= 1) { SX.standT = -1; C.pz = {}; C.baseY = 0; } }
     };
     const LESSON_VIZ = (name) => { SX.vz = name; };          // 这一课没有另做的关系效果
     const LESSON_ENTS = () => { const pc = SX.pc, roses = SX.roses.map((R) => R.g); return {          // 画面里能点、能亮的东西
-      mary: [SX.mary.root], uncle: [SX.uncle.root], wife: [SX.wife.root], dickon: [SX.dickon.root], colin: [SX.colin.root],
-      house: [pc.house.g], garden: [pc.garden.g], roses, rose0: [roses[0]], plants: [...roses, SX.bram], state: [SX.bram, ...roses], tree: [SX.tree],
-      door: [SX.doorJ, ...SX.doorIvy], key: [SX.key], keyMary: [SX.key, SX.mary.root], lockDoor: [SX.uncle.root, SX.doorJ], frontWall: [SX.low],
+      mary: [SX.mary.root], uncle: [SX.uncle.root], wife: [SX.wife.root], dickon: [SX.dickon.root], friend: [SX.dickon.root], colin: [SX.colin.root],
+      house: [pc.house.g], garden: [SX.gardenPlot], gardenSecret: [SX.gardenPlot], roses, rose0: [roses[0]], plants: [...roses, SX.bram], state: [SX.bram, ...roses], tree: [SX.tree],
+      door: [SX.doorJ], key: S.wi >= 44 ? [SX.key] : [], keyMary: [SX.key, SX.mary.root], lockDoor: [SX.uncle.root, SX.doorJ], frontWall: [SX.low],
       md: [SX.mary.root, SX.dickon.root], three: [SX.mary.root, SX.dickon.root, SX.colin.root], room: [pc.room.g], portrait: [SX.portrait], chair: [pc.chair.g], colinChair: [SX.colin.root, pc.chair.g],
       whisper: [SX.mary.root, SX.dickon.root], dig: [SX.mary.root, SX.dickon.root, ...roses],
       maryUncle: [SX.mary.root, SX.uncle.root], uncleGrief: [SX.uncle.root], gardenWife: [pc.garden.g, SX.wife.root], keyDoor: [SX.key, SX.doorJ], maryGarden: [SX.mary.root, pc.garden.g], maryColin: [SX.mary.root, SX.colin.root], uncleColin: [SX.uncle.root, SX.colin.root], uncleGarden: [SX.uncle.root, pc.garden.g],
