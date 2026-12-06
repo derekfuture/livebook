@@ -2,1819 +2,4805 @@
  "p1": {
   "0": {
    "w": "It’s",
-   "lemma": "it",
    "pos": "pron",
-   "zh": "它（指时间）",
-   "form": "it is 的缩写"
+   "posL": "Pronoun + Linking Verb · 代词＋系动词",
+   "ipa": "/ɪts/",
+   "mean": "现在是……（it 指时间）",
+   "ch": "It’s almost … 快到……了",
+   "wb": "it is 的缩写。it 用来谈时间。",
+   "se": "主语＋系动词",
+   "lk": [
+    [
+     1,
+     "adverbial · 状语"
+    ],
+    [
+     4,
+     "predicative · 表语",
+     "Spring Festival",
+     "表语"
+    ]
+   ]
   },
   "1": {
    "w": "almost",
-   "lemma": "almost",
    "pos": "adv",
-   "zh": "几乎，快要",
-   "form": ""
+   "posL": "Adverb · 副词",
+   "ipa": "/ˈɔːlməʊst/",
+   "mean": "快到（春节）了",
+   "se": "状语",
+   "lk": [
+    [
+     0,
+     "subject and linking verb · 主语＋系动词"
+    ],
+    [
+     4,
+     "predicative · 表语",
+     "Spring Festival",
+     "表语"
+    ]
+   ]
   },
   "2": {
    "w": "the",
-   "lemma": "the",
    "pos": "det",
-   "zh": "特指",
-   "form": ""
+   "posL": "Definite Article · 定冠词",
+   "ipa": "/ðə/",
+   "mean": "指春节这个节日",
+   "se": "限定词",
+   "lk": [
+    [
+     4,
+     "predicative · 表语",
+     "Spring Festival",
+     "表语"
+    ]
+   ]
   },
   "3": {
    "w": "Spring",
-   "lemma": "spring",
    "pos": "noun",
-   "zh": "春（春节）",
-   "form": ""
+   "posL": "Proper Noun · 专有名词",
+   "ipa": "/ˌsprɪŋ ˈfestɪvəl/",
+   "mean": "春节",
+   "ch": "the Spring Festival 春节",
+   "se": "表语",
+   "lk": [
+    [
+     0,
+     "subject and linking verb · 主语＋系动词"
+    ],
+    [
+     1,
+     "adverbial · 状语"
+    ],
+    [
+     2,
+     "determiner · 限定词"
+    ]
+   ],
+   "grp": [
+    3,
+    4
+   ],
+   "head": "Spring Festival"
   },
   "4": {
    "w": "Festival",
-   "lemma": "festival",
    "pos": "noun",
-   "zh": "节日；春节",
-   "form": ""
+   "posL": "Proper Noun · 专有名词",
+   "ipa": "/ˌsprɪŋ ˈfestɪvəl/",
+   "mean": "春节",
+   "ch": "the Spring Festival 春节",
+   "se": "表语",
+   "lk": [
+    [
+     0,
+     "subject and linking verb · 主语＋系动词"
+    ],
+    [
+     1,
+     "adverbial · 状语"
+    ],
+    [
+     2,
+     "determiner · 限定词"
+    ]
+   ],
+   "grp": [
+    3,
+    4
+   ],
+   "head": "Spring Festival"
   },
   "5": {
    "w": "Can",
-   "lemma": "can",
    "pos": "aux",
-   "zh": "可以（请求）",
-   "form": ""
+   "posL": "Modal Verb · 情态动词",
+   "ipa": "/kæn/",
+   "mean": "可以……吗",
+   "ch": "Can we …? 我们可以……吗？",
+   "se": "情态动词",
+   "lk": [
+    [
+     6,
+     "subject · 主语"
+    ],
+    [
+     7,
+     "verb · 谓语"
+    ]
+   ]
   },
   "6": {
    "w": "we",
-   "lemma": "we",
    "pos": "pron",
-   "zh": "我们",
-   "form": ""
+   "posL": "Personal Pronoun · 人称代词",
+   "ipa": "/wiː/",
+   "mean": "我们一家",
+   "se": "主语",
+   "lk": [
+    [
+     5,
+     "modal · 情态动词"
+    ],
+    [
+     7,
+     "verb · 谓语"
+    ]
+   ]
   },
   "7": {
    "w": "go",
-   "lemma": "go",
    "pos": "verb",
-   "zh": "去",
-   "form": ""
+   "posL": "Verb · 动词原形",
+   "ipa": "/ɡəʊ/",
+   "mean": "去（海南）",
+   "ch": "go to Hainan 去海南",
+   "se": "谓语",
+   "lk": [
+    [
+     5,
+     "modal · 情态动词"
+    ],
+    [
+     6,
+     "subject · 主语"
+    ],
+    [
+     9,
+     "place · 地点状语",
+     "to Hainan",
+     "地点状语"
+    ]
+   ]
   },
   "8": {
    "w": "to",
-   "lemma": "to",
    "pos": "prep",
-   "zh": "到……去",
-   "form": ""
+   "posL": "Preposition · 介词",
+   "ipa": "/tə/",
+   "mean": "到、往（海南）",
+   "ch": "go to + 地点 去某地",
+   "se": "介词",
+   "lk": [
+    [
+     7,
+     "verb · 谓语"
+    ],
+    [
+     9,
+     "object of preposition · 介词宾语"
+    ]
+   ]
   },
   "9": {
    "w": "Hainan",
-   "lemma": "hainan",
    "pos": "noun",
-   "zh": "海南（地名）",
-   "form": ""
+   "posL": "Proper Noun · 专有名词",
+   "ipa": "/ˌhaɪˈnæn/",
+   "mean": "海南",
+   "se": "介词宾语",
+   "lk": [
+    [
+     7,
+     "verb · 谓语"
+    ],
+    [
+     8,
+     "preposition · 介词"
+    ]
+   ]
   },
   "10": {
    "w": "for",
-   "lemma": "for",
    "pos": "prep",
-   "zh": "为了；去度（假）",
-   "form": ""
+   "posL": "Preposition · 介词",
+   "ipa": "/fə/",
+   "mean": "为了（过节）",
+   "ch": "for the holiday 去过节",
+   "se": "介词",
+   "lk": [
+    [
+     7,
+     "verb · 谓语"
+    ],
+    [
+     12,
+     "object of preposition · 介词宾语",
+     "the holiday",
+     "介词宾语"
+    ]
+   ]
   },
   "11": {
    "w": "the",
-   "lemma": "the",
    "pos": "det",
-   "zh": "特指",
-   "form": ""
+   "posL": "Definite Article · 定冠词",
+   "ipa": "/ðə/",
+   "mean": "指前面说的春节假期",
+   "se": "限定词",
+   "lk": [
+    [
+     12,
+     "object of preposition · 介词宾语"
+    ]
+   ]
   },
   "12": {
    "w": "holiday",
-   "lemma": "holiday",
    "pos": "noun",
-   "zh": "假期",
-   "form": ""
+   "posL": "Noun · 名词",
+   "ipa": "/ˈhɒlədeɪ/",
+   "mean": "假期",
+   "ch": "for the holiday 去过节",
+   "se": "介词宾语",
+   "lk": [
+    [
+     10,
+     "preposition · 介词"
+    ],
+    [
+     11,
+     "determiner · 限定词"
+    ]
+   ]
   },
   "13": {
    "w": "Dad",
-   "lemma": "dad",
    "pos": "noun",
-   "zh": "爸爸",
-   "form": ""
+   "posL": "Noun · 名词",
+   "ipa": "/dæd/",
+   "mean": "爸爸（文文在叫他）",
+   "se": "称呼语",
+   "lk": [
+    [
+     5,
+     "modal · 情态动词"
+    ],
+    [
+     6,
+     "subject · 主语"
+    ]
+   ]
   },
   "14": {
    "w": "Not",
-   "lemma": "not",
    "pos": "adv",
-   "zh": "不",
-   "form": ""
+   "posL": "Adverb · 副词",
+   "ipa": "/nɒt/",
+   "mean": "不行",
+   "ch": "Not this time. 这次不行。",
+   "se": "否定状语",
+   "lk": [
+    [
+     16,
+     "time · 时间状语",
+     "this time",
+     "时间状语"
+    ]
+   ]
   },
   "15": {
    "w": "this",
-   "lemma": "this",
    "pos": "det",
-   "zh": "这个",
-   "form": ""
+   "posL": "Determiner · 限定词",
+   "ipa": "/ðɪs/",
+   "mean": "这（一次）",
+   "se": "限定词",
+   "lk": [
+    [
+     16,
+     "time · 时间状语的中心词"
+    ]
+   ]
   },
   "16": {
    "w": "time",
-   "lemma": "time",
    "pos": "noun",
-   "zh": "次，回",
-   "form": ""
+   "posL": "Noun · 名词",
+   "ipa": "/taɪm/",
+   "mean": "次、回",
+   "ch": "this time 这一次",
+   "se": "时间状语的中心词",
+   "lk": [
+    [
+     14,
+     "negation · 否定状语"
+    ],
+    [
+     15,
+     "determiner · 限定词"
+    ]
+   ]
   },
   "17": {
    "w": "Dad",
-   "lemma": "dad",
    "pos": "noun",
-   "zh": "爸爸",
-   "form": ""
+   "posL": "Noun · 名词",
+   "ipa": "/dæd/",
+   "mean": "爸爸",
+   "se": "主语",
+   "lk": [
+    [
+     18,
+     "verb · 谓语"
+    ]
+   ]
   },
   "18": {
    "w": "answered",
-   "lemma": "answer",
    "pos": "verb",
-   "zh": "回答",
-   "form": "answer 的过去式"
+   "posL": "Verb · 动词过去式",
+   "ipa": "/ˈɑːnsəd/",
+   "mean": "回答说",
+   "ch": "answer with a smile 微笑着回答",
+   "wb": "answer → answered",
+   "se": "谓语",
+   "lk": [
+    [
+     17,
+     "subject · 主语"
+    ],
+    [
+     19,
+     "preposition · 介词"
+    ]
+   ]
   },
   "19": {
    "w": "with",
-   "lemma": "with",
    "pos": "prep",
-   "zh": "带着",
-   "form": ""
+   "posL": "Preposition · 介词",
+   "ipa": "/wɪð/",
+   "mean": "带着（笑容）",
+   "ch": "with a smile 微笑着",
+   "se": "介词",
+   "lk": [
+    [
+     18,
+     "verb · 谓语"
+    ],
+    [
+     21,
+     "object of preposition · 介词宾语",
+     "a smile",
+     "介词宾语"
+    ]
+   ]
   },
   "20": {
    "w": "a",
-   "lemma": "a",
    "pos": "det",
-   "zh": "一个",
-   "form": ""
+   "posL": "Indefinite Article · 不定冠词",
+   "ipa": "/ə/",
+   "mean": "一个（笑容）",
+   "se": "限定词",
+   "lk": [
+    [
+     21,
+     "object of preposition · 介词宾语"
+    ]
+   ]
   },
   "21": {
    "w": "smile",
-   "lemma": "smile",
    "pos": "noun",
-   "zh": "微笑",
-   "form": ""
+   "posL": "Noun · 名词",
+   "ipa": "/smaɪl/",
+   "mean": "微笑",
+   "ch": "with a smile 微笑着",
+   "se": "介词宾语",
+   "lk": [
+    [
+     19,
+     "preposition · 介词"
+    ],
+    [
+     20,
+     "determiner · 限定词"
+    ]
+   ]
   },
   "22": {
    "w": "We’re",
-   "lemma": "we",
    "pos": "pron",
-   "zh": "我们（正）",
-   "form": "we are 的缩写"
+   "posL": "Pronoun + Auxiliary Verb · 代词＋助动词",
+   "ipa": "/wɪə/",
+   "mean": "我们要（去）",
+   "ch": "We’re going to … 我们要去……",
+   "wb": "we are 的缩写",
+   "se": "主语＋助动词",
+   "lk": [
+    [
+     23,
+     "verb · 谓语的一部分"
+    ],
+    [
+     27,
+     "object of preposition · 介词宾语"
+    ]
+   ]
   },
   "23": {
    "w": "going",
-   "lemma": "go",
    "pos": "verb",
-   "zh": "将要去",
-   "form": "be going to 表打算"
+   "posL": "Verb · 动词 -ing 形式",
+   "ipa": "/ˈɡəʊɪŋ/",
+   "mean": "要去（妈妈的老家）",
+   "ch": "be going to + 地点 要去某地",
+   "wb": "go → going，进行时表示已安排的行程",
+   "se": "谓语的一部分",
+   "lk": [
+    [
+     22,
+     "subject and auxiliary · 主语＋助动词"
+    ],
+    [
+     24,
+     "preposition · 介词"
+    ],
+    [
+     27,
+     "object of preposition · 介词宾语",
+     "your mum’s hometown",
+     "介词宾语"
+    ]
+   ]
   },
   "24": {
    "w": "to",
-   "lemma": "to",
    "pos": "prep",
-   "zh": "到……去",
-   "form": ""
+   "posL": "Preposition · 介词",
+   "ipa": "/tə/",
+   "mean": "去往",
+   "se": "介词",
+   "lk": [
+    [
+     23,
+     "verb · 谓语的一部分"
+    ],
+    [
+     27,
+     "object of preposition · 介词宾语",
+     "your mum’s hometown",
+     "介词宾语"
+    ]
+   ]
   },
   "25": {
    "w": "your",
-   "lemma": "your",
    "pos": "det",
-   "zh": "你的",
-   "form": ""
+   "posL": "Possessive Determiner · 形容词性物主代词",
+   "ipa": "/jɔː/",
+   "mean": "你的（爸爸对文文说）",
+   "se": "定语",
+   "lk": [
+    [
+     26,
+     "modifier · 定语"
+    ]
+   ]
   },
   "26": {
    "w": "mum’s",
-   "lemma": "mum",
    "pos": "noun",
-   "zh": "妈妈的",
-   "form": "名词所有格"
+   "posL": "Possessive Noun · 名词所有格",
+   "ipa": "/mʌmz/",
+   "mean": "妈妈的",
+   "wb": "mum + ’s 表示所属",
+   "se": "定语",
+   "lk": [
+    [
+     25,
+     "modifier · 定语"
+    ],
+    [
+     27,
+     "object of preposition · 介词宾语"
+    ]
+   ]
   },
   "27": {
    "w": "hometown",
-   "lemma": "hometown",
    "pos": "noun",
-   "zh": "家乡，老家",
-   "form": ""
+   "posL": "Noun · 名词",
+   "ipa": "/ˈhəʊmtaʊn/",
+   "mean": "老家、家乡",
+   "ch": "your mum’s hometown 你妈妈的老家",
+   "wb": "home（家）＋ town（城镇）",
+   "se": "介词宾语",
+   "lk": [
+    [
+     24,
+     "preposition · 介词"
+    ],
+    [
+     26,
+     "modifier · 定语"
+    ]
+   ]
   }
  },
  "p2": {
   "0": {
    "w": "Soon",
-   "lemma": "soon",
    "pos": "adv",
-   "zh": "不久",
-   "form": ""
+   "posL": "Adverb · 副词",
+   "ipa": "/suːn/",
+   "mean": "不久",
+   "se": "时间状语",
+   "lk": [
+    [
+     2,
+     "subject · 主语"
+    ],
+    [
+     7,
+     "verb · 谓语"
+    ]
+   ]
   },
   "1": {
    "w": "the",
-   "lemma": "the",
    "pos": "det",
-   "zh": "特指",
-   "form": ""
+   "posL": "Definite Article · 定冠词",
+   "ipa": "/ðə/",
+   "mean": "指全家出行的那一天",
+   "se": "限定词",
+   "lk": [
+    [
+     2,
+     "subject · 主语"
+    ]
+   ]
   },
   "2": {
    "w": "day",
-   "lemma": "day",
    "pos": "noun",
-   "zh": "日子",
-   "form": ""
+   "posL": "Noun · 名词",
+   "ipa": "/deɪ/",
+   "mean": "日子",
+   "ch": "the day of our family trip 全家出行的日子",
+   "se": "主语",
+   "lk": [
+    [
+     3,
+     "preposition · 介词"
+    ],
+    [
+     7,
+     "verb · 谓语"
+    ]
+   ]
   },
   "3": {
    "w": "of",
-   "lemma": "of",
    "pos": "prep",
-   "zh": "……的",
-   "form": ""
+   "posL": "Preposition · 介词",
+   "ipa": "/əv/",
+   "mean": "……的（说明是哪一天）",
+   "se": "介词",
+   "lk": [
+    [
+     2,
+     "subject · 主语"
+    ],
+    [
+     6,
+     "object of preposition · 介词宾语",
+     "our family trip",
+     "介词宾语"
+    ]
+   ]
   },
   "4": {
    "w": "our",
-   "lemma": "our",
    "pos": "det",
-   "zh": "我们的",
-   "form": ""
+   "posL": "Possessive Determiner · 形容词性物主代词",
+   "ipa": "/aʊə/",
+   "mean": "我们家的",
+   "se": "定语",
+   "lk": [
+    [
+     5,
+     "modifier · 定语"
+    ],
+    [
+     6,
+     "object of preposition · 介词宾语"
+    ]
+   ]
   },
   "5": {
    "w": "family",
-   "lemma": "family",
    "pos": "noun",
-   "zh": "家庭",
-   "form": ""
+   "posL": "Noun · 名词",
+   "ipa": "/ˈfæməli/",
+   "mean": "全家的",
+   "ch": "family trip 家庭旅行",
+   "se": "定语",
+   "lk": [
+    [
+     6,
+     "object of preposition · 介词宾语"
+    ]
+   ]
   },
   "6": {
    "w": "trip",
-   "lemma": "trip",
    "pos": "noun",
-   "zh": "旅行",
-   "form": ""
+   "posL": "Noun · 名词",
+   "ipa": "/trɪp/",
+   "mean": "出行、旅行",
+   "ch": "our family trip 我们的全家之旅",
+   "se": "介词宾语",
+   "lk": [
+    [
+     3,
+     "preposition · 介词"
+    ],
+    [
+     5,
+     "modifier · 定语"
+    ]
+   ]
   },
   "7": {
    "w": "came",
-   "lemma": "come",
    "pos": "verb",
-   "zh": "到来",
-   "form": "come 的过去式"
+   "posL": "Verb · 动词过去式",
+   "ipa": "/keɪm/",
+   "mean": "（日子）到了",
+   "wb": "come → came",
+   "se": "谓语",
+   "lk": [
+    [
+     2,
+     "subject · 主语"
+    ],
+    [
+     0,
+     "time · 时间状语"
+    ]
+   ]
   },
   "8": {
    "w": "We",
-   "lemma": "we",
    "pos": "pron",
-   "zh": "我们",
-   "form": ""
+   "posL": "Personal Pronoun · 人称代词",
+   "ipa": "/wiː/",
+   "mean": "我们一家三口",
+   "se": "主语",
+   "lk": [
+    [
+     9,
+     "verb · 谓语"
+    ],
+    [
+     10,
+     "particle · 小品词"
+    ]
+   ]
   },
   "9": {
    "w": "got",
-   "lemma": "get",
    "pos": "verb",
-   "zh": "起（床）",
-   "form": "get 的过去式"
+   "posL": "Verb · 动词过去式",
+   "ipa": "/ɡɒt/",
+   "mean": "起（床）了",
+   "ch": "get up 起床",
+   "wb": "get → got",
+   "se": "谓语",
+   "lk": [
+    [
+     8,
+     "subject · 主语"
+    ],
+    [
+     10,
+     "particle · 小品词"
+    ],
+    [
+     12,
+     "time · 时间状语"
+    ]
+   ]
   },
   "10": {
    "w": "up",
-   "lemma": "up",
    "pos": "adv",
-   "zh": "起来",
-   "form": ""
+   "posL": "Particle · 小品词",
+   "ipa": "/ʌp/",
+   "mean": "和 got 连用，表示起床",
+   "ch": "got up 起床了",
+   "se": "小品词",
+   "lk": [
+    [
+     9,
+     "verb · 谓语"
+    ]
+   ]
   },
   "11": {
    "w": "very",
-   "lemma": "very",
    "pos": "adv",
-   "zh": "非常",
-   "form": ""
+   "posL": "Adverb · 副词",
+   "ipa": "/ˈveri/",
+   "mean": "很、非常",
+   "se": "程度状语",
+   "lk": [
+    [
+     12,
+     "time · 时间状语"
+    ]
+   ]
   },
   "12": {
    "w": "early",
-   "lemma": "early",
    "pos": "adv",
-   "zh": "早",
-   "form": ""
+   "posL": "Adverb · 副词",
+   "ipa": "/ˈɜːli/",
+   "mean": "早",
+   "ch": "very early 很早",
+   "se": "时间状语",
+   "lk": [
+    [
+     9,
+     "verb · 谓语"
+    ],
+    [
+     11,
+     "degree · 程度状语"
+    ]
+   ]
   },
   "13": {
    "w": "in",
-   "lemma": "in",
    "pos": "prep",
-   "zh": "在……里",
-   "form": ""
+   "posL": "Preposition · 介词",
+   "ipa": "/ɪn/",
+   "mean": "在（早晨）",
+   "ch": "in the morning 在早晨",
+   "se": "介词",
+   "lk": [
+    [
+     9,
+     "verb · 谓语"
+    ],
+    [
+     15,
+     "object of preposition · 介词宾语",
+     "the morning",
+     "介词宾语"
+    ]
+   ]
   },
   "14": {
    "w": "the",
-   "lemma": "the",
    "pos": "det",
-   "zh": "特指",
-   "form": ""
+   "posL": "Definite Article · 定冠词",
+   "ipa": "/ðə/",
+   "mean": "用在 morning 前，指那天早上",
+   "se": "限定词",
+   "lk": [
+    [
+     13,
+     "preposition · 介词"
+    ],
+    [
+     15,
+     "object of preposition · 介词宾语"
+    ]
+   ]
   },
   "15": {
    "w": "morning",
-   "lemma": "morning",
    "pos": "noun",
-   "zh": "早晨",
-   "form": ""
+   "posL": "Noun · 名词",
+   "ipa": "/ˈmɔːnɪŋ/",
+   "mean": "早晨",
+   "se": "介词宾语",
+   "lk": [
+    [
+     13,
+     "preposition · 介词"
+    ],
+    [
+     14,
+     "determiner · 限定词"
+    ]
+   ]
   },
   "16": {
    "w": "to",
-   "lemma": "to",
-   "pos": "part",
-   "zh": "为了（不定式）",
-   "form": ""
+   "pos": "prep",
+   "posL": "Infinitive Marker · 不定式符号",
+   "ipa": "/tə/",
+   "mean": "为了（赶火车）",
+   "ch": "to catch the train 为了赶上火车",
+   "se": "不定式符号",
+   "lk": [
+    [
+     9,
+     "verb · 谓语"
+    ],
+    [
+     17,
+     "purpose · 目的状语的中心词"
+    ]
+   ]
   },
   "17": {
    "w": "catch",
-   "lemma": "catch",
    "pos": "verb",
-   "zh": "赶上",
-   "form": ""
+   "posL": "Verb · 动词原形",
+   "ipa": "/kætʃ/",
+   "mean": "赶上（火车）",
+   "ch": "catch the train 赶火车",
+   "se": "目的状语的中心词",
+   "lk": [
+    [
+     9,
+     "verb · 谓语"
+    ],
+    [
+     16,
+     "infinitive marker · 不定式符号"
+    ],
+    [
+     19,
+     "object · 宾语",
+     "the train",
+     "宾语"
+    ]
+   ]
   },
   "18": {
    "w": "the",
-   "lemma": "the",
    "pos": "det",
-   "zh": "特指",
-   "form": ""
+   "posL": "Definite Article · 定冠词",
+   "ipa": "/ðə/",
+   "mean": "指一家人要乘的那趟车",
+   "se": "限定词",
+   "lk": [
+    [
+     19,
+     "object · 宾语"
+    ]
+   ]
   },
   "19": {
    "w": "train",
-   "lemma": "train",
    "pos": "noun",
-   "zh": "火车",
-   "form": ""
+   "posL": "Noun · 名词",
+   "ipa": "/treɪn/",
+   "mean": "火车",
+   "se": "宾语",
+   "lk": [
+    [
+     17,
+     "purpose · 目的状语的中心词"
+    ],
+    [
+     18,
+     "determiner · 限定词"
+    ]
+   ]
   },
   "20": {
    "w": "The",
-   "lemma": "the",
    "pos": "det",
-   "zh": "这趟",
-   "form": ""
+   "posL": "Definite Article · 定冠词",
+   "ipa": "/ðə/",
+   "mean": "指刚说到的这段行程",
+   "se": "限定词",
+   "lk": [
+    [
+     22,
+     "subject · 主语"
+    ]
+   ]
   },
   "21": {
    "w": "train",
-   "lemma": "train",
    "pos": "noun",
-   "zh": "火车",
-   "form": ""
+   "posL": "Noun · 名词",
+   "ipa": "/treɪn/",
+   "mean": "乘火车的",
+   "ch": "train journey 火车行程",
+   "se": "定语",
+   "lk": [
+    [
+     22,
+     "subject · 主语"
+    ]
+   ]
   },
   "22": {
    "w": "journey",
-   "lemma": "journey",
    "pos": "noun",
-   "zh": "旅程",
-   "form": ""
+   "posL": "Noun · 名词",
+   "ipa": "/ˈdʒɜːni/",
+   "mean": "旅程",
+   "se": "主语",
+   "lk": [
+    [
+     21,
+     "modifier · 定语"
+    ],
+    [
+     23,
+     "verb · 谓语"
+    ]
+   ]
   },
   "23": {
    "w": "took",
-   "lemma": "take",
    "pos": "verb",
-   "zh": "花费（时间）",
-   "form": "take 的过去式"
+   "posL": "Verb · 动词过去式",
+   "ipa": "/tʊk/",
+   "mean": "花了（多少时间）",
+   "ch": "the journey took … 这段路程花了……时间",
+   "wb": "take → took",
+   "se": "谓语",
+   "lk": [
+    [
+     22,
+     "subject · 主语",
+     "The train journey",
+     "主语"
+    ],
+    [
+     27,
+     "object · 宾语",
+     "more than five hours",
+     "宾语"
+    ]
+   ]
   },
   "24": {
    "w": "more",
-   "lemma": "more",
-   "pos": "adj",
-   "zh": "更多的",
-   "form": ""
+   "pos": "adv",
+   "posL": "Comparative Adverb · 副词比较级",
+   "ipa": "/mɔː/",
+   "mean": "多于（五小时）",
+   "ch": "more than five hours 五个多小时",
+   "se": "数量修饰语",
+   "lk": [
+    [
+     25,
+     "preposition · 介词"
+    ],
+    [
+     27,
+     "duration · 时长",
+     "five hours",
+     "时长"
+    ]
+   ]
   },
   "25": {
    "w": "than",
-   "lemma": "than",
-   "pos": "conj",
-   "zh": "超过（比）",
-   "form": ""
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/ðæn/",
+   "mean": "与 more 连用，表示超过",
+   "ch": "more than 超过",
+   "se": "介词",
+   "lk": [
+    [
+     24,
+     "quantity · 数量修饰语"
+    ],
+    [
+     27,
+     "quantity · 比较的数量",
+     "five hours",
+     "比较的数量"
+    ]
+   ]
   },
   "26": {
    "w": "five",
-   "lemma": "five",
    "pos": "num",
-   "zh": "五",
-   "form": ""
+   "posL": "Cardinal Number · 基数词",
+   "ipa": "/faɪv/",
+   "mean": "五",
+   "se": "定语",
+   "lk": [
+    [
+     27,
+     "object head · 宾语的中心词"
+    ]
+   ]
   },
   "27": {
    "w": "hours",
-   "lemma": "hour",
    "pos": "noun",
-   "zh": "小时",
-   "form": "名词复数"
+   "posL": "Plural Noun · 名词复数",
+   "ipa": "/ˈaʊəz/",
+   "mean": "小时",
+   "ch": "five hours 五小时",
+   "wb": "hour → hours",
+   "se": "宾语的中心词",
+   "lk": [
+    [
+     23,
+     "verb · 谓语"
+    ],
+    [
+     26,
+     "modifier · 定语"
+    ]
+   ]
   },
   "28": {
    "w": "and",
-   "lemma": "and",
    "pos": "conj",
-   "zh": "而且；接着",
-   "form": ""
+   "posL": "Coordinating Conjunction · 并列连词",
+   "ipa": "/ænd/",
+   "mean": "接着（连接两段行程）",
+   "se": "连词",
+   "lk": [
+    [
+     23,
+     "verb · 谓语"
+    ],
+    [
+     31,
+     "verb · 谓语"
+    ]
+   ]
   },
   "29": {
    "w": "then",
-   "lemma": "then",
    "pos": "adv",
-   "zh": "然后",
-   "form": ""
+   "posL": "Adverb · 副词",
+   "ipa": "/ðen/",
+   "mean": "然后",
+   "ch": "and then 然后",
+   "se": "时间状语",
+   "lk": [
+    [
+     31,
+     "verb · 谓语"
+    ]
+   ]
   },
   "30": {
    "w": "we",
-   "lemma": "we",
    "pos": "pron",
-   "zh": "我们",
-   "form": ""
+   "posL": "Personal Pronoun · 人称代词",
+   "ipa": "/wiː/",
+   "mean": "我们一家",
+   "se": "主语",
+   "lk": [
+    [
+     31,
+     "verb · 谓语"
+    ]
+   ]
   },
   "31": {
    "w": "changed",
-   "lemma": "change",
    "pos": "verb",
-   "zh": "换乘",
-   "form": "change 的过去式"
+   "posL": "Verb · 动词过去式",
+   "ipa": "/tʃeɪndʒd/",
+   "mean": "换乘了",
+   "ch": "change to a bus 换乘公共汽车",
+   "wb": "change → changed",
+   "se": "谓语",
+   "lk": [
+    [
+     30,
+     "subject · 主语"
+    ],
+    [
+     32,
+     "preposition · 介词"
+    ],
+    [
+     34,
+     "object of preposition · 介词宾语",
+     "a bus",
+     "介词宾语"
+    ]
+   ]
   },
   "32": {
    "w": "to",
-   "lemma": "to",
    "pos": "prep",
-   "zh": "换成",
-   "form": ""
+   "posL": "Preposition · 介词",
+   "ipa": "/tuː/",
+   "mean": "换成（另一种交通工具）",
+   "se": "介词",
+   "lk": [
+    [
+     31,
+     "verb · 谓语"
+    ],
+    [
+     34,
+     "object of preposition · 介词宾语"
+    ]
+   ]
   },
   "33": {
    "w": "a",
-   "lemma": "a",
    "pos": "det",
-   "zh": "一辆",
-   "form": ""
+   "posL": "Indefinite Article · 不定冠词",
+   "ipa": "/ə/",
+   "mean": "一辆",
+   "se": "限定词",
+   "lk": [
+    [
+     34,
+     "object of preposition · 介词宾语"
+    ]
+   ]
   },
   "34": {
    "w": "bus",
-   "lemma": "bus",
    "pos": "noun",
-   "zh": "公共汽车",
-   "form": ""
+   "posL": "Noun · 名词",
+   "ipa": "/bʌs/",
+   "mean": "公共汽车",
+   "se": "介词宾语",
+   "lk": [
+    [
+     31,
+     "verb · 谓语"
+    ],
+    [
+     32,
+     "preposition · 介词"
+    ],
+    [
+     33,
+     "determiner · 限定词"
+    ]
+   ]
   },
   "35": {
    "w": "to",
-   "lemma": "to",
-   "pos": "part",
-   "zh": "为了（不定式）",
-   "form": ""
+   "pos": "prep",
+   "posL": "Infinitive Marker · 不定式符号",
+   "ipa": "/tə/",
+   "mean": "为了（到村里去）",
+   "ch": "to get to … 为了到达……",
+   "se": "不定式符号",
+   "lk": [
+    [
+     31,
+     "verb · 谓语"
+    ],
+    [
+     36,
+     "purpose · 目的状语的中心词"
+    ]
+   ]
   },
   "36": {
    "w": "get",
-   "lemma": "get",
    "pos": "verb",
-   "zh": "到达",
-   "form": ""
+   "posL": "Verb · 动词原形",
+   "ipa": "/ɡet/",
+   "mean": "到达",
+   "ch": "get to a place 到达某地",
+   "se": "目的状语的中心词",
+   "lk": [
+    [
+     35,
+     "infinitive marker · 不定式符号"
+    ],
+    [
+     37,
+     "preposition · 介词"
+    ],
+    [
+     40,
+     "object of preposition · 介词宾语",
+     "my grandparents’ village",
+     "介词宾语"
+    ]
+   ]
   },
   "37": {
    "w": "to",
-   "lemma": "to",
    "pos": "prep",
-   "zh": "到",
-   "form": ""
+   "posL": "Preposition · 介词",
+   "ipa": "/tə/",
+   "mean": "到（村里）",
+   "se": "介词",
+   "lk": [
+    [
+     36,
+     "purpose · 目的状语的中心词"
+    ],
+    [
+     40,
+     "object of preposition · 介词宾语",
+     "my grandparents’ village",
+     "介词宾语"
+    ]
+   ]
   },
   "38": {
    "w": "my",
-   "lemma": "my",
    "pos": "det",
-   "zh": "我的",
-   "form": ""
+   "posL": "Possessive Determiner · 形容词性物主代词",
+   "ipa": "/maɪ/",
+   "mean": "我的",
+   "se": "定语",
+   "lk": [
+    [
+     39,
+     "modifier · 定语"
+    ]
+   ]
   },
   "39": {
    "w": "grandparents’",
-   "lemma": "grandparent",
    "pos": "noun",
-   "zh": "外公外婆的",
-   "form": "复数所有格"
+   "posL": "Plural Possessive Noun · 复数名词所有格",
+   "ipa": "/ˈɡrænpeərənts/",
+   "mean": "外公外婆的",
+   "wb": "grandparent → grandparents → grandparents’（复数所有格）",
+   "se": "定语",
+   "lk": [
+    [
+     38,
+     "modifier · 定语"
+    ],
+    [
+     40,
+     "object of preposition · 介词宾语"
+    ]
+   ]
   },
   "40": {
    "w": "village",
-   "lemma": "village",
    "pos": "noun",
-   "zh": "村庄",
-   "form": ""
+   "posL": "Noun · 名词",
+   "ipa": "/ˈvɪlɪdʒ/",
+   "mean": "村子",
+   "ch": "my grandparents’ village 外公外婆的村子",
+   "se": "介词宾语",
+   "lk": [
+    [
+     37,
+     "preposition · 介词"
+    ],
+    [
+     39,
+     "modifier · 定语"
+    ]
+   ]
   },
   "41": {
    "w": "in",
-   "lemma": "in",
    "pos": "prep",
-   "zh": "在……时",
-   "form": ""
+   "posL": "Preposition · 介词",
+   "ipa": "/ɪn/",
+   "mean": "在（下午）",
+   "ch": "in the afternoon 在下午",
+   "se": "介词",
+   "lk": [
+    [
+     36,
+     "purpose · 目的状语的中心词"
+    ],
+    [
+     43,
+     "object of preposition · 介词宾语",
+     "the afternoon",
+     "介词宾语"
+    ]
+   ]
   },
   "42": {
    "w": "the",
-   "lemma": "the",
    "pos": "det",
-   "zh": "特指",
-   "form": ""
+   "posL": "Definite Article · 定冠词",
+   "ipa": "/ði/",
+   "mean": "用在 afternoon 前，指那天下午",
+   "se": "限定词",
+   "lk": [
+    [
+     41,
+     "preposition · 介词"
+    ],
+    [
+     43,
+     "object of preposition · 介词宾语"
+    ]
+   ]
   },
   "43": {
    "w": "afternoon",
-   "lemma": "afternoon",
    "pos": "noun",
-   "zh": "下午",
-   "form": ""
+   "posL": "Noun · 名词",
+   "ipa": "/ˌɑːftəˈnuːn/",
+   "mean": "下午",
+   "se": "介词宾语",
+   "lk": [
+    [
+     41,
+     "preposition · 介词"
+    ],
+    [
+     42,
+     "determiner · 限定词"
+    ]
+   ]
   },
   "44": {
    "w": "At",
-   "lemma": "at",
    "pos": "prep",
-   "zh": "在……（处）",
-   "form": ""
+   "posL": "Preposition · 介词",
+   "ipa": "/æt/",
+   "mean": "在（路的尽头）",
+   "ch": "at the end of … 在……的尽头",
+   "se": "介词",
+   "lk": [
+    [
+     46,
+     "object of preposition · 介词宾语"
+    ],
+    [
+     51,
+     "verb · 谓语"
+    ]
+   ]
   },
   "45": {
    "w": "the",
-   "lemma": "the",
    "pos": "det",
-   "zh": "特指",
-   "form": ""
+   "posL": "Definite Article · 定冠词",
+   "ipa": "/ði/",
+   "mean": "指这条路的尽头",
+   "se": "限定词",
+   "lk": [
+    [
+     46,
+     "object of preposition · 介词宾语"
+    ]
+   ]
   },
   "46": {
    "w": "end",
-   "lemma": "end",
    "pos": "noun",
-   "zh": "尽头",
-   "form": ""
+   "posL": "Noun · 名词",
+   "ipa": "/end/",
+   "mean": "尽头",
+   "ch": "at the end of the road 在路的尽头",
+   "se": "介词宾语",
+   "lk": [
+    [
+     44,
+     "preposition · 介词"
+    ],
+    [
+     47,
+     "preposition · 介词"
+    ],
+    [
+     49,
+     "object of preposition · 介词宾语"
+    ]
+   ]
   },
   "47": {
    "w": "of",
-   "lemma": "of",
    "pos": "prep",
-   "zh": "……的",
-   "form": ""
+   "posL": "Preposition · 介词",
+   "ipa": "/əv/",
+   "mean": "……的（指出哪条路）",
+   "se": "介词",
+   "lk": [
+    [
+     46,
+     "object of preposition · 介词宾语"
+    ],
+    [
+     49,
+     "object of preposition · 介词宾语",
+     "the road",
+     "介词宾语"
+    ]
+   ]
   },
   "48": {
    "w": "the",
-   "lemma": "the",
    "pos": "det",
-   "zh": "特指",
-   "form": ""
+   "posL": "Definite Article · 定冠词",
+   "ipa": "/ðə/",
+   "mean": "指他们走的那条路",
+   "se": "限定词",
+   "lk": [
+    [
+     49,
+     "object of preposition · 介词宾语"
+    ]
+   ]
   },
   "49": {
    "w": "road",
-   "lemma": "road",
    "pos": "noun",
-   "zh": "路",
-   "form": ""
+   "posL": "Noun · 名词",
+   "ipa": "/rəʊd/",
+   "mean": "路",
+   "se": "介词宾语",
+   "lk": [
+    [
+     47,
+     "preposition · 介词"
+    ],
+    [
+     48,
+     "determiner · 限定词"
+    ]
+   ]
   },
   "50": {
    "w": "I",
-   "lemma": "I",
    "pos": "pron",
-   "zh": "我（文文）",
-   "form": ""
+   "posL": "Personal Pronoun · 人称代词",
+   "ipa": "/aɪ/",
+   "mean": "我（文文）",
+   "se": "主语",
+   "lk": [
+    [
+     51,
+     "verb · 谓语"
+    ]
+   ]
   },
   "51": {
    "w": "saw",
-   "lemma": "see",
    "pos": "verb",
-   "zh": "看见",
-   "form": "see 的过去式"
+   "posL": "Verb · 动词过去式",
+   "ipa": "/sɔː/",
+   "mean": "看见了",
+   "ch": "see somebody doing something 看见某人正在做某事",
+   "wb": "see → saw",
+   "se": "谓语",
+   "lk": [
+    [
+     50,
+     "subject · 主语"
+    ],
+    [
+     52,
+     "object · 宾语"
+    ],
+    [
+     56,
+     "coordinated object · 并列宾语",
+     "my little cousin",
+     "并列宾语"
+    ],
+    [
+     57,
+     "object complement · 宾语补足语"
+    ]
+   ]
   },
   "52": {
    "w": "Grandpa",
-   "lemma": "grandpa",
    "pos": "noun",
-   "zh": "外公",
-   "form": ""
+   "posL": "Noun · 名词",
+   "ipa": "/ˈɡrænpɑː/",
+   "mean": "外公",
+   "se": "宾语",
+   "lk": [
+    [
+     51,
+     "verb · 谓语"
+    ],
+    [
+     53,
+     "conjunction · 连词"
+    ],
+    [
+     56,
+     "coordinated object · 并列宾语"
+    ]
+   ]
   },
   "53": {
    "w": "and",
-   "lemma": "and",
    "pos": "conj",
-   "zh": "和",
-   "form": ""
+   "posL": "Coordinating Conjunction · 并列连词",
+   "ipa": "/ænd/",
+   "mean": "和",
+   "se": "连词",
+   "lk": [
+    [
+     52,
+     "object · 宾语"
+    ],
+    [
+     56,
+     "coordinated object · 并列宾语",
+     "my little cousin",
+     "并列宾语"
+    ]
+   ]
   },
   "54": {
    "w": "my",
-   "lemma": "my",
    "pos": "det",
-   "zh": "我的",
-   "form": ""
+   "posL": "Possessive Determiner · 形容词性物主代词",
+   "ipa": "/maɪ/",
+   "mean": "我的",
+   "se": "定语",
+   "lk": [
+    [
+     56,
+     "coordinated object · 并列宾语"
+    ]
+   ]
   },
   "55": {
    "w": "little",
-   "lemma": "little",
    "pos": "adj",
-   "zh": "年幼的",
-   "form": ""
+   "posL": "Adjective · 形容词",
+   "ipa": "/ˈlɪtəl/",
+   "mean": "年幼的",
+   "ch": "my little cousin 我年幼的表亲",
+   "se": "定语",
+   "lk": [
+    [
+     56,
+     "coordinated object · 并列宾语"
+    ]
+   ]
   },
   "56": {
    "w": "cousin",
-   "lemma": "cousin",
    "pos": "noun",
-   "zh": "表弟（妹）",
-   "form": ""
+   "posL": "Noun · 名词",
+   "ipa": "/ˈkʌzən/",
+   "mean": "表弟或表妹",
+   "se": "并列宾语",
+   "lk": [
+    [
+     51,
+     "verb · 谓语"
+    ],
+    [
+     54,
+     "modifier · 定语"
+    ],
+    [
+     55,
+     "modifier · 定语"
+    ]
+   ]
   },
   "57": {
    "w": "standing",
-   "lemma": "stand",
    "pos": "verb",
-   "zh": "站着",
-   "form": "现在分词"
+   "posL": "Verb · 动词 -ing 形式",
+   "ipa": "/ˈstændɪŋ/",
+   "mean": "站着",
+   "ch": "see somebody standing 看见某人站着",
+   "wb": "stand → standing",
+   "se": "宾语补足语",
+   "lk": [
+    [
+     52,
+     "object · 宾语"
+    ],
+    [
+     56,
+     "coordinated object · 并列宾语"
+    ],
+    [
+     58,
+     "preposition · 介词"
+    ]
+   ]
   },
   "58": {
    "w": "in",
-   "lemma": "in",
    "pos": "prep",
-   "zh": "在……里",
-   "form": ""
+   "posL": "Preposition · 介词",
+   "ipa": "/ɪn/",
+   "mean": "在（寒风）中",
+   "ch": "in the cold wind 在寒风中",
+   "se": "介词",
+   "lk": [
+    [
+     57,
+     "object complement · 宾语补足语"
+    ],
+    [
+     61,
+     "object of preposition · 介词宾语",
+     "the cold wind",
+     "介词宾语"
+    ]
+   ]
   },
   "59": {
    "w": "the",
-   "lemma": "the",
    "pos": "det",
-   "zh": "特指",
-   "form": ""
+   "posL": "Definite Article · 定冠词",
+   "ipa": "/ðə/",
+   "mean": "指当时吹着的寒风",
+   "se": "限定词",
+   "lk": [
+    [
+     61,
+     "object of preposition · 介词宾语"
+    ]
+   ]
   },
   "60": {
    "w": "cold",
-   "lemma": "cold",
    "pos": "adj",
-   "zh": "寒冷的",
-   "form": ""
+   "posL": "Adjective · 形容词",
+   "ipa": "/kəʊld/",
+   "mean": "寒冷的",
+   "se": "定语",
+   "lk": [
+    [
+     61,
+     "object of preposition · 介词宾语"
+    ]
+   ]
   },
   "61": {
    "w": "wind",
-   "lemma": "wind",
    "pos": "noun",
-   "zh": "风",
-   "form": ""
+   "posL": "Noun · 名词",
+   "ipa": "/wɪnd/",
+   "mean": "风",
+   "se": "介词宾语",
+   "lk": [
+    [
+     58,
+     "preposition · 介词"
+    ],
+    [
+     60,
+     "modifier · 定语"
+    ]
+   ]
   },
   "62": {
    "w": "waiting",
-   "lemma": "wait",
    "pos": "verb",
-   "zh": "等待",
-   "form": "现在分词"
+   "posL": "Verb · 动词 -ing 形式",
+   "ipa": "/ˈweɪtɪŋ/",
+   "mean": "正等着",
+   "ch": "wait for somebody 等某人",
+   "wb": "wait → waiting",
+   "se": "伴随状语",
+   "lk": [
+    [
+     57,
+     "object complement · 宾语补足语"
+    ],
+    [
+     63,
+     "preposition · 介词"
+    ],
+    [
+     64,
+     "object of preposition · 介词宾语"
+    ]
+   ]
   },
   "63": {
    "w": "for",
-   "lemma": "for",
    "pos": "prep",
-   "zh": "等（谁）",
-   "form": ""
+   "posL": "Preposition · 介词",
+   "ipa": "/fə/",
+   "mean": "引出所等的人",
+   "ch": "wait for us 等我们",
+   "se": "介词",
+   "lk": [
+    [
+     62,
+     "accompanying action · 伴随状语"
+    ],
+    [
+     64,
+     "object of preposition · 介词宾语"
+    ]
+   ]
   },
   "64": {
    "w": "us",
-   "lemma": "we",
    "pos": "pron",
-   "zh": "我们",
-   "form": "we 的宾格"
+   "posL": "Personal Pronoun · 人称代词",
+   "ipa": "/ʌs/",
+   "mean": "我们一家",
+   "wb": "we 的宾格",
+   "se": "介词宾语",
+   "lk": [
+    [
+     62,
+     "accompanying action · 伴随状语"
+    ],
+    [
+     63,
+     "preposition · 介词"
+    ]
+   ]
   },
   "65": {
    "w": "We",
-   "lemma": "we",
    "pos": "pron",
-   "zh": "我们",
-   "form": ""
+   "posL": "Personal Pronoun · 人称代词",
+   "ipa": "/wiː/",
+   "mean": "我们一家",
+   "se": "主语",
+   "lk": [
+    [
+     66,
+     "verb · 谓语"
+    ]
+   ]
   },
   "66": {
    "w": "walked",
-   "lemma": "walk",
    "pos": "verb",
-   "zh": "走",
-   "form": "walk 的过去式"
+   "posL": "Verb · 动词过去式",
+   "ipa": "/wɔːkt/",
+   "mean": "走了过去",
+   "ch": "walk quickly 快步走",
+   "wb": "walk → walked",
+   "se": "谓语",
+   "lk": [
+    [
+     65,
+     "subject · 主语"
+    ],
+    [
+     67,
+     "manner · 方式状语"
+    ],
+    [
+     69,
+     "purpose · 目的状语的中心词"
+    ]
+   ]
   },
   "67": {
    "w": "quickly",
-   "lemma": "quickly",
    "pos": "adv",
-   "zh": "快速地",
-   "form": ""
+   "posL": "Adverb · 副词",
+   "ipa": "/ˈkwɪkli/",
+   "mean": "快步地",
+   "wb": "quick（快的）＋ -ly",
+   "se": "方式状语",
+   "lk": [
+    [
+     66,
+     "verb · 谓语"
+    ]
+   ]
   },
   "68": {
    "w": "to",
-   "lemma": "to",
-   "pos": "part",
-   "zh": "为了（不定式）",
-   "form": ""
+   "pos": "prep",
+   "posL": "Infinitive Marker · 不定式符号",
+   "ipa": "/tə/",
+   "mean": "为了（打招呼）",
+   "se": "不定式符号",
+   "lk": [
+    [
+     66,
+     "verb · 谓语"
+    ],
+    [
+     69,
+     "purpose · 目的状语的中心词"
+    ]
+   ]
   },
   "69": {
    "w": "greet",
-   "lemma": "greet",
    "pos": "verb",
-   "zh": "迎接",
-   "form": ""
+   "posL": "Verb · 动词原形",
+   "ipa": "/ɡriːt/",
+   "mean": "向……打招呼",
+   "ch": "greet somebody 向某人问好",
+   "se": "目的状语的中心词",
+   "lk": [
+    [
+     66,
+     "verb · 谓语"
+    ],
+    [
+     68,
+     "infinitive marker · 不定式符号"
+    ],
+    [
+     70,
+     "object · 宾语"
+    ]
+   ]
   },
   "70": {
    "w": "them",
-   "lemma": "they",
    "pos": "pron",
-   "zh": "他们",
-   "form": "they 的宾格"
+   "posL": "Personal Pronoun · 人称代词",
+   "ipa": "/ðem/",
+   "mean": "他们（外公和小表亲）",
+   "wb": "they 的宾格",
+   "se": "宾语",
+   "lk": [
+    [
+     69,
+     "purpose · 目的状语的中心词"
+    ]
+   ]
   }
  },
  "p3": {
   "0": {
    "w": "Grandpa",
-   "lemma": "grandpa",
    "pos": "noun",
-   "zh": "外公",
-   "form": ""
+   "posL": "Noun · 名词",
+   "ipa": "/ˈɡrænpɑː/",
+   "mean": "外公",
+   "se": "主语",
+   "lk": [
+    [
+     1,
+     "verb · 谓语"
+    ]
+   ]
   },
   "1": {
    "w": "helped",
-   "lemma": "help",
    "pos": "verb",
-   "zh": "帮助",
-   "form": "help 的过去式"
+   "posL": "Verb · 动词过去式",
+   "ipa": "/helpt/",
+   "mean": "帮着（我们）",
+   "ch": "help somebody (to) do something 帮某人做某事",
+   "wb": "help → helped",
+   "se": "谓语",
+   "lk": [
+    [
+     0,
+     "subject · 主语"
+    ],
+    [
+     2,
+     "object · 宾语"
+    ],
+    [
+     3,
+     "object complement · 宾语补足语"
+    ]
+   ]
   },
   "2": {
    "w": "us",
-   "lemma": "we",
    "pos": "pron",
-   "zh": "我们",
-   "form": "we 的宾格"
+   "posL": "Personal Pronoun · 人称代词",
+   "ipa": "/ʌs/",
+   "mean": "我们一家",
+   "wb": "we 的宾格",
+   "se": "宾语",
+   "lk": [
+    [
+     1,
+     "verb · 谓语"
+    ],
+    [
+     3,
+     "object complement · 宾语补足语"
+    ]
+   ]
   },
   "3": {
    "w": "pull",
-   "lemma": "pull",
    "pos": "verb",
-   "zh": "拉",
-   "form": "动词原形"
+   "posL": "Verb · 动词原形",
+   "ipa": "/pʊl/",
+   "mean": "拉、拖",
+   "ch": "pull the luggage into the house 把行李拉进屋",
+   "se": "宾语补足语",
+   "lk": [
+    [
+     1,
+     "verb · 谓语"
+    ],
+    [
+     2,
+     "object · 宾语"
+    ],
+    [
+     6,
+     "object · 宾语",
+     "the heavy luggage",
+     "宾语"
+    ],
+    [
+     7,
+     "preposition · 介词"
+    ]
+   ]
   },
   "4": {
    "w": "the",
-   "lemma": "the",
    "pos": "det",
-   "zh": "特指",
-   "form": ""
+   "posL": "Definite Article · 定冠词",
+   "ipa": "/ðə/",
+   "mean": "指我们带来的行李",
+   "se": "限定词",
+   "lk": [
+    [
+     6,
+     "object · 宾语"
+    ]
+   ]
   },
   "5": {
    "w": "heavy",
-   "lemma": "heavy",
    "pos": "adj",
-   "zh": "沉重的",
-   "form": ""
+   "posL": "Adjective · 形容词",
+   "ipa": "/ˈhevi/",
+   "mean": "沉重的",
+   "se": "定语",
+   "lk": [
+    [
+     6,
+     "object · 宾语"
+    ]
+   ]
   },
   "6": {
    "w": "luggage",
-   "lemma": "luggage",
    "pos": "noun",
-   "zh": "行李",
-   "form": "不可数名词"
+   "posL": "Uncountable Noun · 不可数名词",
+   "ipa": "/ˈlʌɡɪdʒ/",
+   "mean": "行李",
+   "ch": "heavy luggage 沉重的行李",
+   "se": "宾语",
+   "lk": [
+    [
+     3,
+     "object complement · 宾语补足语"
+    ],
+    [
+     5,
+     "modifier · 定语"
+    ]
+   ]
   },
   "7": {
    "w": "into",
-   "lemma": "into",
    "pos": "prep",
-   "zh": "到……里",
-   "form": ""
+   "posL": "Preposition · 介词",
+   "ipa": "/ˈɪntuː/",
+   "mean": "到……里面去",
+   "ch": "pull … into … 把……拉进……",
+   "se": "介词",
+   "lk": [
+    [
+     3,
+     "object complement · 宾语补足语"
+    ],
+    [
+     6,
+     "object · 宾语"
+    ],
+    [
+     9,
+     "object of preposition · 介词宾语",
+     "the house",
+     "介词宾语"
+    ]
+   ]
   },
   "8": {
    "w": "the",
-   "lemma": "the",
    "pos": "det",
-   "zh": "特指",
-   "form": ""
+   "posL": "Definite Article · 定冠词",
+   "ipa": "/ðə/",
+   "mean": "指外公外婆的房子",
+   "se": "限定词",
+   "lk": [
+    [
+     9,
+     "object of preposition · 介词宾语"
+    ]
+   ]
   },
   "9": {
    "w": "house",
-   "lemma": "house",
    "pos": "noun",
-   "zh": "房子",
-   "form": ""
+   "posL": "Noun · 名词",
+   "ipa": "/haʊs/",
+   "mean": "房子",
+   "se": "介词宾语",
+   "lk": [
+    [
+     7,
+     "preposition · 介词"
+    ],
+    [
+     8,
+     "determiner · 限定词"
+    ]
+   ]
   },
   "10": {
    "w": "Ah",
-   "lemma": "ah",
-   "pos": "interj",
-   "zh": "啊",
-   "form": ""
+   "pos": "phr",
+   "posL": "Interjection · 感叹词",
+   "ipa": "/ɑː/",
+   "mean": "啊（回到家时的感叹）",
+   "se": "感叹语",
+   "lk": [
+    [
+     11,
+     "place · 地点状语"
+    ],
+    [
+     12,
+     "adverbial · 状语"
+    ]
+   ]
   },
   "11": {
    "w": "home",
-   "lemma": "home",
    "pos": "adv",
-   "zh": "到家（回家）",
-   "form": ""
+   "posL": "Adverb · 副词",
+   "ipa": "/həʊm/",
+   "mean": "到家了",
+   "ch": "home again 又到家了",
+   "se": "地点状语",
+   "lk": [
+    [
+     10,
+     "interjection · 感叹语"
+    ],
+    [
+     12,
+     "adverbial · 状语"
+    ]
+   ]
   },
   "12": {
    "w": "again",
-   "lemma": "again",
    "pos": "adv",
-   "zh": "又，再",
-   "form": ""
+   "posL": "Adverb · 副词",
+   "ipa": "/əˈɡen/",
+   "mean": "又、再一次",
+   "se": "状语",
+   "lk": [
+    [
+     11,
+     "place · 地点状语"
+    ]
+   ]
   },
   "13": {
    "w": "said",
-   "lemma": "say",
    "pos": "verb",
-   "zh": "说",
-   "form": "say 的过去式"
+   "posL": "Verb · 动词过去式",
+   "ipa": "/sed/",
+   "mean": "说道",
+   "wb": "say → said",
+   "se": "谓语",
+   "lk": [
+    [
+     14,
+     "subject · 主语"
+    ],
+    [
+     17,
+     "manner · 方式状语",
+     "with a smile",
+     "方式状语"
+    ]
+   ]
   },
   "14": {
    "w": "Mum",
-   "lemma": "mum",
    "pos": "noun",
-   "zh": "妈妈",
-   "form": ""
+   "posL": "Noun · 名词",
+   "ipa": "/mʌm/",
+   "mean": "妈妈",
+   "se": "主语",
+   "lk": [
+    [
+     13,
+     "verb · 谓语"
+    ]
+   ]
   },
   "15": {
    "w": "with",
-   "lemma": "with",
    "pos": "prep",
-   "zh": "带着",
-   "form": ""
+   "posL": "Preposition · 介词",
+   "ipa": "/wɪð/",
+   "mean": "带着（笑容）",
+   "ch": "with a smile 微笑着",
+   "se": "介词",
+   "lk": [
+    [
+     13,
+     "verb · 谓语"
+    ],
+    [
+     17,
+     "object of preposition · 介词宾语",
+     "a smile",
+     "介词宾语"
+    ]
+   ]
   },
   "16": {
    "w": "a",
-   "lemma": "a",
    "pos": "det",
-   "zh": "一个",
-   "form": ""
+   "posL": "Indefinite Article · 不定冠词",
+   "ipa": "/ə/",
+   "mean": "一个（笑容）",
+   "se": "限定词",
+   "lk": [
+    [
+     17,
+     "object of preposition · 介词宾语"
+    ]
+   ]
   },
   "17": {
    "w": "smile",
-   "lemma": "smile",
    "pos": "noun",
-   "zh": "微笑",
-   "form": ""
+   "posL": "Noun · 名词",
+   "ipa": "/smaɪl/",
+   "mean": "笑容",
+   "ch": "a smile on her face 她脸上的笑容",
+   "se": "介词宾语",
+   "lk": [
+    [
+     15,
+     "preposition · 介词"
+    ],
+    [
+     18,
+     "preposition · 介词"
+    ]
+   ]
   },
   "18": {
    "w": "on",
-   "lemma": "on",
    "pos": "prep",
-   "zh": "在……上",
-   "form": ""
+   "posL": "Preposition · 介词",
+   "ipa": "/ɒn/",
+   "mean": "在（脸）上",
+   "ch": "on her face 在她脸上",
+   "se": "介词",
+   "lk": [
+    [
+     17,
+     "object of preposition · 介词宾语"
+    ],
+    [
+     20,
+     "object of preposition · 介词宾语",
+     "her face",
+     "介词宾语"
+    ]
+   ]
   },
   "19": {
    "w": "her",
-   "lemma": "her",
    "pos": "det",
-   "zh": "她的",
-   "form": ""
+   "posL": "Possessive Determiner · 形容词性物主代词",
+   "ipa": "/hɜː/",
+   "mean": "她的（妈妈的）",
+   "se": "定语",
+   "lk": [
+    [
+     20,
+     "object of preposition · 介词宾语"
+    ]
+   ]
   },
   "20": {
    "w": "face",
-   "lemma": "face",
    "pos": "noun",
-   "zh": "脸",
-   "form": ""
+   "posL": "Noun · 名词",
+   "ipa": "/feɪs/",
+   "mean": "脸",
+   "se": "介词宾语",
+   "lk": [
+    [
+     18,
+     "preposition · 介词"
+    ],
+    [
+     19,
+     "modifier · 定语"
+    ]
+   ]
   },
   "21": {
    "w": "Grandma",
-   "lemma": "grandma",
    "pos": "noun",
-   "zh": "外婆",
-   "form": ""
+   "posL": "Noun · 名词",
+   "ipa": "/ˈɡrænmɑː/",
+   "mean": "外婆",
+   "se": "主语",
+   "lk": [
+    [
+     23,
+     "coordinated subject · 并列主语"
+    ],
+    [
+     26,
+     "coordinated subject · 并列主语"
+    ],
+    [
+     27,
+     "linking verb · 系动词"
+    ]
+   ]
   },
   "22": {
    "w": "my",
-   "lemma": "my",
    "pos": "det",
-   "zh": "我的",
-   "form": ""
+   "posL": "Possessive Determiner · 形容词性物主代词",
+   "ipa": "/maɪ/",
+   "mean": "我的",
+   "se": "定语",
+   "lk": [
+    [
+     23,
+     "coordinated subject · 并列主语"
+    ]
+   ]
   },
   "23": {
    "w": "aunt",
-   "lemma": "aunt",
    "pos": "noun",
-   "zh": "姨妈",
-   "form": ""
+   "posL": "Noun · 名词",
+   "ipa": "/ɑːnt/",
+   "mean": "姨妈或舅妈",
+   "se": "并列主语",
+   "lk": [
+    [
+     22,
+     "modifier · 定语"
+    ],
+    [
+     26,
+     "coordinated subject · 并列主语"
+    ],
+    [
+     27,
+     "linking verb · 系动词"
+    ]
+   ]
   },
   "24": {
    "w": "and",
-   "lemma": "and",
    "pos": "conj",
-   "zh": "和",
-   "form": ""
+   "posL": "Coordinating Conjunction · 并列连词",
+   "ipa": "/ænd/",
+   "mean": "和",
+   "se": "连词",
+   "lk": [
+    [
+     23,
+     "coordinated subject · 并列主语"
+    ],
+    [
+     26,
+     "coordinated subject · 并列主语"
+    ]
+   ]
   },
   "25": {
    "w": "my",
-   "lemma": "my",
    "pos": "det",
-   "zh": "我的",
-   "form": ""
+   "posL": "Possessive Determiner · 形容词性物主代词",
+   "ipa": "/maɪ/",
+   "mean": "我的",
+   "se": "定语",
+   "lk": [
+    [
+     26,
+     "coordinated subject · 并列主语"
+    ]
+   ]
   },
   "26": {
    "w": "uncle",
-   "lemma": "uncle",
    "pos": "noun",
-   "zh": "舅舅",
-   "form": ""
+   "posL": "Noun · 名词",
+   "ipa": "/ˈʌŋkəl/",
+   "mean": "舅舅或姨父",
+   "se": "并列主语",
+   "lk": [
+    [
+     25,
+     "modifier · 定语"
+    ],
+    [
+     27,
+     "linking verb · 系动词"
+    ]
+   ]
   },
   "27": {
    "w": "were",
-   "lemma": "be",
    "pos": "verb",
-   "zh": "是；处于",
-   "form": "be 的过去式"
+   "posL": "Linking Verb · 系动词过去式",
+   "ipa": "/wɜː/",
+   "mean": "当时处于（忙碌的状态）",
+   "wb": "are → were",
+   "se": "系动词",
+   "lk": [
+    [
+     21,
+     "subject · 主语"
+    ],
+    [
+     23,
+     "coordinated subject · 并列主语"
+    ],
+    [
+     26,
+     "coordinated subject · 并列主语"
+    ],
+    [
+     28,
+     "predicative · 表语"
+    ]
+   ]
   },
   "28": {
    "w": "busy",
-   "lemma": "busy",
    "pos": "adj",
-   "zh": "忙碌的",
-   "form": ""
+   "posL": "Adjective · 形容词",
+   "ipa": "/ˈbɪzi/",
+   "mean": "忙着的",
+   "ch": "be busy doing something 忙着做某事",
+   "se": "表语",
+   "lk": [
+    [
+     27,
+     "linking verb · 系动词"
+    ],
+    [
+     29,
+     "supplement to busy · 补充说明 busy"
+    ]
+   ]
   },
   "29": {
    "w": "cooking",
-   "lemma": "cook",
    "pos": "verb",
-   "zh": "做（饭）",
-   "form": "现在分词"
+   "posL": "Verb · 动词 -ing 形式",
+   "ipa": "/ˈkʊkɪŋ/",
+   "mean": "做（晚饭）",
+   "ch": "be busy cooking dinner 忙着做晚饭",
+   "wb": "cook → cooking",
+   "se": "补充说明 busy",
+   "lk": [
+    [
+     28,
+     "predicative · 表语"
+    ],
+    [
+     30,
+     "object · 宾语"
+    ]
+   ]
   },
   "30": {
    "w": "dinner",
-   "lemma": "dinner",
    "pos": "noun",
-   "zh": "晚饭",
-   "form": ""
+   "posL": "Noun · 名词",
+   "ipa": "/ˈdɪnə/",
+   "mean": "晚饭",
+   "se": "宾语",
+   "lk": [
+    [
+     29,
+     "supplement to busy · 补充说明 busy"
+    ]
+   ]
   },
   "31": {
    "w": "in",
-   "lemma": "in",
    "pos": "prep",
-   "zh": "在……里",
-   "form": ""
+   "posL": "Preposition · 介词",
+   "ipa": "/ɪn/",
+   "mean": "在（厨房）里",
+   "ch": "in the kitchen 在厨房里",
+   "se": "介词",
+   "lk": [
+    [
+     29,
+     "supplement to busy · 补充说明 busy"
+    ],
+    [
+     33,
+     "object of preposition · 介词宾语",
+     "the kitchen",
+     "介词宾语"
+    ]
+   ]
   },
   "32": {
    "w": "the",
-   "lemma": "the",
    "pos": "det",
-   "zh": "特指",
-   "form": ""
+   "posL": "Definite Article · 定冠词",
+   "ipa": "/ðə/",
+   "mean": "指家里的那间厨房",
+   "se": "限定词",
+   "lk": [
+    [
+     33,
+     "object of preposition · 介词宾语"
+    ]
+   ]
   },
   "33": {
    "w": "kitchen",
-   "lemma": "kitchen",
    "pos": "noun",
-   "zh": "厨房",
-   "form": ""
+   "posL": "Noun · 名词",
+   "ipa": "/ˈkɪtʃɪn/",
+   "mean": "厨房",
+   "se": "介词宾语",
+   "lk": [
+    [
+     31,
+     "preposition · 介词"
+    ],
+    [
+     32,
+     "determiner · 限定词"
+    ]
+   ]
   },
   "34": {
    "w": "They",
-   "lemma": "they",
    "pos": "pron",
-   "zh": "他们",
-   "form": ""
+   "posL": "Personal Pronoun · 人称代词",
+   "ipa": "/ðeɪ/",
+   "mean": "他们（在厨房做饭的三位长辈）",
+   "se": "主语",
+   "lk": [
+    [
+     35,
+     "linking verb · 系动词"
+    ],
+    [
+     37,
+     "predicative · 表语"
+    ]
+   ]
   },
   "35": {
    "w": "were",
-   "lemma": "be",
    "pos": "verb",
-   "zh": "是",
-   "form": "be 的过去式"
+   "posL": "Linking Verb · 系动词过去式",
+   "ipa": "/wɜː/",
+   "mean": "（他们当时）感到",
+   "wb": "are → were",
+   "se": "系动词",
+   "lk": [
+    [
+     34,
+     "subject · 主语"
+    ],
+    [
+     37,
+     "predicative · 表语"
+    ]
+   ]
   },
   "36": {
    "w": "very",
-   "lemma": "very",
    "pos": "adv",
-   "zh": "非常",
-   "form": ""
+   "posL": "Adverb · 副词",
+   "ipa": "/ˈveri/",
+   "mean": "很、非常",
+   "se": "程度状语",
+   "lk": [
+    [
+     37,
+     "predicative · 表语"
+    ]
+   ]
   },
   "37": {
    "w": "happy",
-   "lemma": "happy",
    "pos": "adj",
-   "zh": "高兴的",
-   "form": ""
+   "posL": "Adjective · 形容词",
+   "ipa": "/ˈhæpi/",
+   "mean": "高兴的",
+   "ch": "be happy to see somebody 见到某人很高兴",
+   "se": "表语",
+   "lk": [
+    [
+     35,
+     "linking verb · 系动词"
+    ],
+    [
+     36,
+     "degree · 程度状语"
+    ],
+    [
+     39,
+     "reason · 原因状语的中心词"
+    ]
+   ]
   },
   "38": {
    "w": "to",
-   "lemma": "to",
-   "pos": "part",
-   "zh": "（高兴）见到",
-   "form": ""
+   "pos": "prep",
+   "posL": "Infinitive Marker · 不定式符号",
+   "ipa": "/tə/",
+   "mean": "引出高兴的原因",
+   "se": "不定式符号",
+   "lk": [
+    [
+     37,
+     "predicative · 表语"
+    ],
+    [
+     39,
+     "reason · 原因状语的中心词"
+    ]
+   ]
   },
   "39": {
    "w": "see",
-   "lemma": "see",
    "pos": "verb",
-   "zh": "见到",
-   "form": ""
+   "posL": "Verb · 动词原形",
+   "ipa": "/siː/",
+   "mean": "见到",
+   "ch": "happy to see us 见到我们很高兴",
+   "se": "原因状语的中心词",
+   "lk": [
+    [
+     37,
+     "predicative · 表语"
+    ],
+    [
+     38,
+     "infinitive marker · 不定式符号"
+    ],
+    [
+     40,
+     "object · 宾语"
+    ]
+   ]
   },
   "40": {
    "w": "us",
-   "lemma": "we",
    "pos": "pron",
-   "zh": "我们",
-   "form": "we 的宾格"
+   "posL": "Personal Pronoun · 人称代词",
+   "ipa": "/ʌs/",
+   "mean": "我们一家",
+   "wb": "we 的宾格",
+   "se": "宾语",
+   "lk": [
+    [
+     39,
+     "reason · 原因状语的中心词"
+    ]
+   ]
   },
   "41": {
    "w": "After",
-   "lemma": "after",
    "pos": "prep",
-   "zh": "在……之后",
-   "form": ""
+   "posL": "Preposition · 介词",
+   "ipa": "/ˈɑːftə/",
+   "mean": "在……之后",
+   "ch": "after a little while 过了一小会儿",
+   "se": "介词",
+   "lk": [
+    [
+     44,
+     "object of preposition · 介词宾语",
+     "a little while",
+     "介词宾语"
+    ],
+    [
+     47,
+     "verb · 谓语"
+    ]
+   ]
   },
   "42": {
    "w": "a",
-   "lemma": "a",
    "pos": "det",
-   "zh": "一个",
-   "form": ""
+   "posL": "Indefinite Article · 不定冠词",
+   "ipa": "/ə/",
+   "mean": "一（小会儿）",
+   "se": "限定词",
+   "lk": [
+    [
+     44,
+     "object of preposition · 介词宾语"
+    ]
+   ]
   },
   "43": {
    "w": "little",
-   "lemma": "little",
    "pos": "adj",
-   "zh": "一点点",
-   "form": ""
+   "posL": "Adjective · 形容词",
+   "ipa": "/ˈlɪtəl/",
+   "mean": "短短的",
+   "se": "定语",
+   "lk": [
+    [
+     44,
+     "object of preposition · 介词宾语"
+    ]
+   ]
   },
   "44": {
    "w": "while",
-   "lemma": "while",
    "pos": "noun",
-   "zh": "一段时间",
-   "form": ""
+   "posL": "Noun · 名词",
+   "ipa": "/waɪl/",
+   "mean": "一段时间",
+   "ch": "a little while 一小会儿",
+   "se": "介词宾语",
+   "lk": [
+    [
+     41,
+     "preposition · 介词"
+    ],
+    [
+     43,
+     "modifier · 定语"
+    ]
+   ]
   },
   "45": {
    "w": "my",
-   "lemma": "my",
    "pos": "det",
-   "zh": "我的",
-   "form": ""
+   "posL": "Possessive Determiner · 形容词性物主代词",
+   "ipa": "/maɪ/",
+   "mean": "我的",
+   "se": "定语",
+   "lk": [
+    [
+     46,
+     "subject · 主语"
+    ]
+   ]
   },
   "46": {
    "w": "parents",
-   "lemma": "parent",
    "pos": "noun",
-   "zh": "父母",
-   "form": "名词复数"
+   "posL": "Plural Noun · 名词复数",
+   "ipa": "/ˈpeərənts/",
+   "mean": "父母",
+   "wb": "parent → parents",
+   "se": "主语",
+   "lk": [
+    [
+     45,
+     "modifier · 定语"
+    ],
+    [
+     47,
+     "verb · 谓语"
+    ]
+   ]
   },
   "47": {
    "w": "went",
-   "lemma": "go",
    "pos": "verb",
-   "zh": "去",
-   "form": "go 的过去式"
+   "posL": "Verb · 动词过去式",
+   "ipa": "/went/",
+   "mean": "去了",
+   "ch": "go to the kitchen 去厨房",
+   "wb": "go → went",
+   "se": "谓语",
+   "lk": [
+    [
+     46,
+     "subject · 主语"
+    ],
+    [
+     48,
+     "preposition · 介词"
+    ],
+    [
+     52,
+     "purpose · 目的状语的中心词"
+    ]
+   ]
   },
   "48": {
    "w": "to",
-   "lemma": "to",
    "pos": "prep",
-   "zh": "到",
-   "form": ""
+   "posL": "Preposition · 介词",
+   "ipa": "/tə/",
+   "mean": "往、到（厨房）",
+   "se": "介词",
+   "lk": [
+    [
+     47,
+     "verb · 谓语"
+    ],
+    [
+     50,
+     "object of preposition · 介词宾语",
+     "the kitchen",
+     "介词宾语"
+    ]
+   ]
   },
   "49": {
    "w": "the",
-   "lemma": "the",
    "pos": "det",
-   "zh": "特指",
-   "form": ""
+   "posL": "Definite Article · 定冠词",
+   "ipa": "/ðə/",
+   "mean": "指长辈正在做饭的厨房",
+   "se": "限定词",
+   "lk": [
+    [
+     50,
+     "object of preposition · 介词宾语"
+    ]
+   ]
   },
   "50": {
    "w": "kitchen",
-   "lemma": "kitchen",
    "pos": "noun",
-   "zh": "厨房",
-   "form": ""
+   "posL": "Noun · 名词",
+   "ipa": "/ˈkɪtʃɪn/",
+   "mean": "厨房",
+   "se": "介词宾语",
+   "lk": [
+    [
+     48,
+     "preposition · 介词"
+    ],
+    [
+     49,
+     "determiner · 限定词"
+    ]
+   ]
   },
   "51": {
    "w": "to",
-   "lemma": "to",
-   "pos": "part",
-   "zh": "为了（不定式）",
-   "form": ""
+   "pos": "prep",
+   "posL": "Infinitive Marker · 不定式符号",
+   "ipa": "/tə/",
+   "mean": "为了（帮忙）",
+   "se": "不定式符号",
+   "lk": [
+    [
+     47,
+     "verb · 谓语"
+    ],
+    [
+     52,
+     "purpose · 目的状语的中心词"
+    ]
+   ]
   },
   "52": {
    "w": "help",
-   "lemma": "help",
    "pos": "verb",
-   "zh": "帮忙",
-   "form": ""
+   "posL": "Verb · 动词原形",
+   "ipa": "/help/",
+   "mean": "帮忙",
+   "ch": "went to the kitchen to help 去厨房帮忙",
+   "se": "目的状语的中心词",
+   "lk": [
+    [
+     47,
+     "verb · 谓语"
+    ],
+    [
+     51,
+     "infinitive marker · 不定式符号"
+    ]
+   ]
   }
  },
  "p4": {
   "0": {
    "w": "Could",
-   "lemma": "can",
    "pos": "aux",
-   "zh": "能否（客气请求）",
-   "form": "can 的过去式（表委婉）"
+   "posL": "Modal Verb · 情态动词",
+   "ipa": "/kʊd/",
+   "mean": "能请你……吗",
+   "ch": "Could you …? 能请你……吗？（委婉请求）",
+   "se": "情态动词",
+   "lk": [
+    [
+     1,
+     "subject · 主语"
+    ],
+    [
+     2,
+     "verb · 谓语"
+    ]
+   ]
   },
   "1": {
    "w": "you",
-   "lemma": "you",
    "pos": "pron",
-   "zh": "你（外公）",
-   "form": ""
+   "posL": "Personal Pronoun · 人称代词",
+   "ipa": "/juː/",
+   "mean": "你（外婆在对外公说）",
+   "se": "主语",
+   "lk": [
+    [
+     0,
+     "modal · 情态动词"
+    ],
+    [
+     2,
+     "verb · 谓语"
+    ]
+   ]
   },
   "2": {
    "w": "bring",
-   "lemma": "bring",
    "pos": "verb",
-   "zh": "带来",
-   "form": ""
+   "posL": "Verb · 动词原形",
+   "ipa": "/brɪŋ/",
+   "mean": "拿来、带来",
+   "ch": "bring somebody something 给某人拿来某物",
+   "se": "谓语",
+   "lk": [
+    [
+     0,
+     "modal · 情态动词"
+    ],
+    [
+     3,
+     "indirect object · 间接宾语"
+    ],
+    [
+     6,
+     "direct object · 直接宾语",
+     "her favourite snacks",
+     "直接宾语"
+    ]
+   ]
   },
   "3": {
    "w": "Wenwen",
-   "lemma": "wenwen",
    "pos": "noun",
-   "zh": "文文",
-   "form": ""
+   "posL": "Proper Noun · 人名",
+   "ipa": "Wenwen（拼音）",
+   "mean": "文文（收到零食的人）",
+   "se": "间接宾语",
+   "lk": [
+    [
+     2,
+     "verb · 谓语"
+    ],
+    [
+     6,
+     "direct object · 直接宾语",
+     "her favourite snacks",
+     "直接宾语"
+    ]
+   ]
   },
   "4": {
    "w": "her",
-   "lemma": "her",
    "pos": "det",
-   "zh": "她的",
-   "form": ""
+   "posL": "Possessive Determiner · 形容词性物主代词",
+   "ipa": "/hɜː/",
+   "mean": "她的（文文的）",
+   "se": "定语",
+   "lk": [
+    [
+     3,
+     "indirect object · 间接宾语"
+    ],
+    [
+     6,
+     "direct object · 直接宾语"
+    ]
+   ]
   },
   "5": {
    "w": "favourite",
-   "lemma": "favourite",
    "pos": "adj",
-   "zh": "最喜爱的",
-   "form": ""
+   "posL": "Adjective · 形容词",
+   "ipa": "/ˈfeɪvərɪt/",
+   "mean": "最喜欢的",
+   "ch": "her favourite snacks 她最喜欢的零食",
+   "se": "定语",
+   "lk": [
+    [
+     6,
+     "direct object · 直接宾语"
+    ]
+   ]
   },
   "6": {
    "w": "snacks",
-   "lemma": "snack",
    "pos": "noun",
-   "zh": "零食",
-   "form": "名词复数"
+   "posL": "Plural Noun · 名词复数",
+   "ipa": "/snæks/",
+   "mean": "零食",
+   "wb": "snack → snacks",
+   "se": "直接宾语",
+   "lk": [
+    [
+     2,
+     "verb · 谓语"
+    ],
+    [
+     3,
+     "indirect object · 间接宾语"
+    ],
+    [
+     5,
+     "modifier · 定语"
+    ]
+   ]
   },
   "7": {
    "w": "Grandma",
-   "lemma": "grandma",
    "pos": "noun",
-   "zh": "外婆",
-   "form": ""
+   "posL": "Noun · 名词",
+   "ipa": "/ˈɡrænmɑː/",
+   "mean": "外婆",
+   "se": "主语",
+   "lk": [
+    [
+     8,
+     "verb · 谓语"
+    ],
+    [
+     9,
+     "object · 宾语"
+    ]
+   ]
   },
   "8": {
    "w": "asked",
-   "lemma": "ask",
    "pos": "verb",
-   "zh": "请求；问",
-   "form": "ask 的过去式"
+   "posL": "Verb · 动词过去式",
+   "ipa": "/ɑːskt/",
+   "mean": "开口请（外公帮忙）",
+   "wb": "ask → asked",
+   "se": "谓语",
+   "lk": [
+    [
+     7,
+     "subject · 主语"
+    ],
+    [
+     9,
+     "object · 宾语"
+    ],
+    [
+     2,
+     "verb · 谓语"
+    ]
+   ]
   },
   "9": {
    "w": "Grandpa",
-   "lemma": "grandpa",
    "pos": "noun",
-   "zh": "外公",
-   "form": ""
+   "posL": "Noun · 名词",
+   "ipa": "/ˈɡrænpɑː/",
+   "mean": "外公",
+   "se": "宾语",
+   "lk": [
+    [
+     7,
+     "subject · 主语"
+    ],
+    [
+     8,
+     "verb · 谓语"
+    ]
+   ]
   },
   "10": {
    "w": "I",
-   "lemma": "I",
    "pos": "pron",
-   "zh": "我（文文）",
-   "form": ""
+   "posL": "Personal Pronoun · 人称代词",
+   "ipa": "/aɪ/",
+   "mean": "我（文文）",
+   "se": "主语",
+   "lk": [
+    [
+     11,
+     "verb · 谓语"
+    ],
+    [
+     18,
+     "coordinated verb · 并列谓语"
+    ]
+   ]
   },
   "11": {
    "w": "shared",
-   "lemma": "share",
    "pos": "verb",
-   "zh": "分享",
-   "form": "share 的过去式"
+   "posL": "Verb · 动词过去式",
+   "ipa": "/ʃeəd/",
+   "mean": "分给……一起吃",
+   "ch": "share something with somebody 和某人分享某物",
+   "wb": "share → shared",
+   "se": "谓语",
+   "lk": [
+    [
+     10,
+     "subject · 主语"
+    ],
+    [
+     13,
+     "object · 宾语",
+     "the snacks",
+     "宾语"
+    ],
+    [
+     16,
+     "sharing partner · 分享对象",
+     "with my cousin",
+     "分享对象"
+    ]
+   ]
   },
   "12": {
    "w": "the",
-   "lemma": "the",
    "pos": "det",
-   "zh": "特指",
-   "form": ""
+   "posL": "Definite Article · 定冠词",
+   "ipa": "/ðə/",
+   "mean": "指外公拿来的那些零食",
+   "se": "限定词",
+   "lk": [
+    [
+     13,
+     "object · 宾语"
+    ]
+   ]
   },
   "13": {
    "w": "snacks",
-   "lemma": "snack",
    "pos": "noun",
-   "zh": "零食",
-   "form": "名词复数"
+   "posL": "Plural Noun · 名词复数",
+   "ipa": "/snæks/",
+   "mean": "零食",
+   "wb": "snack → snacks",
+   "se": "宾语",
+   "lk": [
+    [
+     11,
+     "verb · 谓语"
+    ],
+    [
+     12,
+     "determiner · 限定词"
+    ],
+    [
+     14,
+     "preposition · 介词"
+    ]
+   ]
   },
   "14": {
    "w": "with",
-   "lemma": "with",
    "pos": "prep",
-   "zh": "和……一起",
-   "form": ""
+   "posL": "Preposition · 介词",
+   "ipa": "/wɪð/",
+   "mean": "和……一起（分享）",
+   "ch": "share the snacks with my cousin 和小表亲分享零食",
+   "se": "介词",
+   "lk": [
+    [
+     11,
+     "verb · 谓语"
+    ],
+    [
+     13,
+     "object · 宾语"
+    ],
+    [
+     16,
+     "object of preposition · 介词宾语",
+     "my cousin",
+     "介词宾语"
+    ]
+   ]
   },
   "15": {
    "w": "my",
-   "lemma": "my",
    "pos": "det",
-   "zh": "我的",
-   "form": ""
+   "posL": "Possessive Determiner · 形容词性物主代词",
+   "ipa": "/maɪ/",
+   "mean": "我的",
+   "se": "定语",
+   "lk": [
+    [
+     16,
+     "object of preposition · 介词宾语"
+    ]
+   ]
   },
   "16": {
    "w": "cousin",
-   "lemma": "cousin",
    "pos": "noun",
-   "zh": "表弟（妹）",
-   "form": ""
+   "posL": "Noun · 名词",
+   "ipa": "/ˈkʌzən/",
+   "mean": "表弟或表妹",
+   "se": "介词宾语",
+   "lk": [
+    [
+     14,
+     "preposition · 介词"
+    ],
+    [
+     15,
+     "modifier · 定语"
+    ]
+   ]
   },
   "17": {
    "w": "and",
-   "lemma": "and",
    "pos": "conj",
-   "zh": "并且",
-   "form": ""
+   "posL": "Coordinating Conjunction · 并列连词",
+   "ipa": "/ænd/",
+   "mean": "并且、还",
+   "se": "连词",
+   "lk": [
+    [
+     11,
+     "verb · 谓语"
+    ],
+    [
+     18,
+     "coordinated verb · 并列谓语"
+    ]
+   ]
   },
   "18": {
    "w": "told",
-   "lemma": "tell",
    "pos": "verb",
-   "zh": "告诉",
-   "form": "tell 的过去式"
+   "posL": "Verb · 动词过去式",
+   "ipa": "/təʊld/",
+   "mean": "向……讲起",
+   "ch": "tell somebody about something 跟某人讲某事",
+   "wb": "tell → told",
+   "se": "并列谓语",
+   "lk": [
+    [
+     10,
+     "subject · 主语"
+    ],
+    [
+     19,
+     "object · 宾语"
+    ],
+    [
+     21,
+     "topic · 话题",
+     "about school",
+     "话题"
+    ]
+   ]
   },
   "19": {
    "w": "Grandpa",
-   "lemma": "grandpa",
    "pos": "noun",
-   "zh": "外公",
-   "form": ""
+   "posL": "Noun · 名词",
+   "ipa": "/ˈɡrænpɑː/",
+   "mean": "外公",
+   "se": "宾语",
+   "lk": [
+    [
+     18,
+     "coordinated verb · 并列谓语"
+    ],
+    [
+     20,
+     "preposition · 介词"
+    ]
+   ]
   },
   "20": {
    "w": "about",
-   "lemma": "about",
    "pos": "prep",
-   "zh": "关于",
-   "form": ""
+   "posL": "Preposition · 介词",
+   "ipa": "/əˈbaʊt/",
+   "mean": "关于",
+   "ch": "tell Grandpa about school 给外公讲学校的事",
+   "se": "介词",
+   "lk": [
+    [
+     18,
+     "coordinated verb · 并列谓语"
+    ],
+    [
+     21,
+     "object of preposition · 介词宾语"
+    ]
+   ]
   },
   "21": {
    "w": "school",
-   "lemma": "school",
    "pos": "noun",
-   "zh": "学校",
-   "form": ""
+   "posL": "Noun · 名词",
+   "ipa": "/skuːl/",
+   "mean": "学校生活",
+   "se": "介词宾语",
+   "lk": [
+    [
+     18,
+     "coordinated verb · 并列谓语"
+    ],
+    [
+     20,
+     "preposition · 介词"
+    ]
+   ]
   },
   "22": {
    "w": "He",
-   "lemma": "he",
    "pos": "pron",
-   "zh": "他（外公）",
-   "form": ""
+   "posL": "Personal Pronoun · 人称代词",
+   "ipa": "/hiː/",
+   "mean": "他（外公）",
+   "se": "主语",
+   "lk": [
+    [
+     23,
+     "linking verb · 系动词"
+    ],
+    [
+     24,
+     "predicative · 表语"
+    ]
+   ]
   },
   "23": {
    "w": "was",
-   "lemma": "be",
    "pos": "verb",
-   "zh": "是",
-   "form": "be 的过去式"
+   "posL": "Linking Verb · 系动词过去式",
+   "ipa": "/wɒz/",
+   "mean": "（他当时）感到",
+   "wb": "is → was",
+   "se": "系动词",
+   "lk": [
+    [
+     22,
+     "subject · 主语"
+    ],
+    [
+     24,
+     "predicative · 表语"
+    ]
+   ]
   },
   "24": {
    "w": "happy",
-   "lemma": "happy",
    "pos": "adj",
-   "zh": "高兴的",
-   "form": ""
+   "posL": "Adjective · 形容词",
+   "ipa": "/ˈhæpi/",
+   "mean": "高兴的",
+   "ch": "be happy to hear … 听说……很高兴",
+   "se": "表语",
+   "lk": [
+    [
+     23,
+     "linking verb · 系动词"
+    ],
+    [
+     26,
+     "reason · 原因状语的中心词"
+    ]
+   ]
   },
   "25": {
    "w": "to",
-   "lemma": "to",
-   "pos": "part",
-   "zh": "（高兴）听到",
-   "form": ""
+   "pos": "prep",
+   "posL": "Infinitive Marker · 不定式符号",
+   "ipa": "/tə/",
+   "mean": "引出高兴的原因",
+   "se": "不定式符号",
+   "lk": [
+    [
+     24,
+     "predicative · 表语"
+    ],
+    [
+     26,
+     "reason · 原因状语的中心词"
+    ]
+   ]
   },
   "26": {
    "w": "hear",
-   "lemma": "hear",
    "pos": "verb",
-   "zh": "听到",
-   "form": ""
+   "posL": "Verb · 动词原形",
+   "ipa": "/hɪə/",
+   "mean": "听说、得知",
+   "ch": "hear (that) … 听说……（这里省略了 that）",
+   "se": "原因状语的中心词",
+   "lk": [
+    [
+     24,
+     "predicative · 表语"
+    ],
+    [
+     25,
+     "infinitive marker · 不定式符号"
+    ],
+    [
+     29,
+     "object clause · 宾语从句",
+     "I was doing well at school",
+     "宾语从句"
+    ]
+   ]
   },
   "27": {
    "w": "I",
-   "lemma": "I",
    "pos": "pron",
-   "zh": "我",
-   "form": ""
+   "posL": "Personal Pronoun · 人称代词",
+   "ipa": "/aɪ/",
+   "mean": "我（文文）",
+   "se": "从句主语",
+   "lk": [
+    [
+     28,
+     "auxiliary · 助动词"
+    ],
+    [
+     29,
+     "clause verb · 从句谓语的一部分"
+    ]
+   ]
   },
   "28": {
    "w": "was",
-   "lemma": "be",
    "pos": "aux",
-   "zh": "助动词（过去进行）",
-   "form": "be 的过去式"
+   "posL": "Auxiliary Verb · 助动词",
+   "ipa": "/wɒz/",
+   "mean": "与 doing 连用，表示当时的情况",
+   "ch": "was doing 过去进行时",
+   "se": "助动词",
+   "lk": [
+    [
+     27,
+     "clause subject · 从句主语"
+    ],
+    [
+     29,
+     "clause verb · 从句谓语的一部分"
+    ]
+   ]
   },
   "29": {
    "w": "doing",
-   "lemma": "do",
    "pos": "verb",
-   "zh": "做；表现",
-   "form": "现在分词"
+   "posL": "Verb · 动词 -ing 形式",
+   "ipa": "/ˈduːɪŋ/",
+   "mean": "（在学校）表现",
+   "ch": "do well at school 在学校表现好",
+   "wb": "do → doing",
+   "se": "从句谓语的一部分",
+   "lk": [
+    [
+     28,
+     "auxiliary · 助动词"
+    ],
+    [
+     30,
+     "manner · 方式状语"
+    ]
+   ]
   },
   "30": {
    "w": "well",
-   "lemma": "well",
    "pos": "adv",
-   "zh": "好",
-   "form": ""
+   "posL": "Adverb · 副词",
+   "ipa": "/wel/",
+   "mean": "好、出色",
+   "ch": "do well 表现好",
+   "se": "方式状语",
+   "lk": [
+    [
+     29,
+     "clause verb · 从句谓语的一部分"
+    ]
+   ]
   },
   "31": {
    "w": "at",
-   "lemma": "at",
    "pos": "prep",
-   "zh": "在",
-   "form": ""
+   "posL": "Preposition · 介词",
+   "ipa": "/æt/",
+   "mean": "在（学校）",
+   "ch": "at school 在学校",
+   "se": "介词",
+   "lk": [
+    [
+     29,
+     "clause verb · 从句谓语的一部分"
+    ],
+    [
+     32,
+     "object of preposition · 介词宾语"
+    ]
+   ]
   },
   "32": {
    "w": "school",
-   "lemma": "school",
    "pos": "noun",
-   "zh": "学校",
-   "form": ""
+   "posL": "Noun · 名词",
+   "ipa": "/skuːl/",
+   "mean": "学校",
+   "ch": "do well at school 在校表现好",
+   "se": "介词宾语",
+   "lk": [
+    [
+     31,
+     "preposition · 介词"
+    ]
+   ]
   },
   "33": {
    "w": "When",
-   "lemma": "when",
    "pos": "conj",
-   "zh": "当……时",
-   "form": ""
+   "posL": "Subordinating Conjunction · 从属连词",
+   "ipa": "/wen/",
+   "mean": "当……的时候",
+   "ch": "when dinner was ready 晚饭做好时",
+   "se": "连词",
+   "lk": [
+    [
+     34,
+     "clause subject · 从句主语"
+    ],
+    [
+     36,
+     "predicative · 表语"
+    ],
+    [
+     38,
+     "verb · 谓语"
+    ]
+   ]
   },
   "34": {
    "w": "dinner",
-   "lemma": "dinner",
    "pos": "noun",
-   "zh": "晚饭",
-   "form": ""
+   "posL": "Noun · 名词",
+   "ipa": "/ˈdɪnə/",
+   "mean": "晚饭",
+   "se": "从句主语",
+   "lk": [
+    [
+     35,
+     "linking verb · 系动词"
+    ],
+    [
+     36,
+     "predicative · 表语"
+    ]
+   ]
   },
   "35": {
    "w": "was",
-   "lemma": "be",
    "pos": "verb",
-   "zh": "是",
-   "form": "be 的过去式"
+   "posL": "Linking Verb · 系动词过去式",
+   "ipa": "/wɒz/",
+   "mean": "处于……状态（指当时晚饭做好了）",
+   "wb": "is → was",
+   "se": "系动词",
+   "lk": [
+    [
+     34,
+     "clause subject · 从句主语"
+    ],
+    [
+     36,
+     "predicative · 表语"
+    ]
+   ]
   },
   "36": {
    "w": "ready",
-   "lemma": "ready",
    "pos": "adj",
-   "zh": "准备好的",
-   "form": ""
+   "posL": "Adjective · 形容词",
+   "ipa": "/ˈredi/",
+   "mean": "准备好了的",
+   "ch": "dinner was ready 晚饭做好了",
+   "se": "表语",
+   "lk": [
+    [
+     34,
+     "clause subject · 从句主语"
+    ],
+    [
+     35,
+     "linking verb · 系动词"
+    ]
+   ]
   },
   "37": {
    "w": "I",
-   "lemma": "I",
    "pos": "pron",
-   "zh": "我",
-   "form": ""
+   "posL": "Personal Pronoun · 人称代词",
+   "ipa": "/aɪ/",
+   "mean": "我（文文）",
+   "se": "主语",
+   "lk": [
+    [
+     38,
+     "verb · 谓语"
+    ]
+   ]
   },
   "38": {
    "w": "asked",
-   "lemma": "ask",
    "pos": "verb",
-   "zh": "问",
-   "form": "ask 的过去式"
+   "posL": "Verb · 动词过去式",
+   "ipa": "/ɑːskt/",
+   "mean": "问道",
+   "wb": "ask → asked",
+   "se": "谓语",
+   "lk": [
+    [
+     37,
+     "subject · 主语"
+    ],
+    [
+     41,
+     "direct speech · 直接引语",
+     "Can I help",
+     "直接引语"
+    ]
+   ]
   },
   "39": {
    "w": "Can",
-   "lemma": "can",
    "pos": "aux",
-   "zh": "可以（提出帮忙）",
-   "form": ""
+   "posL": "Modal Verb · 情态动词",
+   "ipa": "/kæn/",
+   "mean": "我可以……吗",
+   "ch": "Can I help? 我能帮忙吗？",
+   "se": "情态动词",
+   "lk": [
+    [
+     40,
+     "subject · 主语"
+    ],
+    [
+     41,
+     "verb · 谓语"
+    ]
+   ]
   },
   "40": {
    "w": "I",
-   "lemma": "I",
    "pos": "pron",
-   "zh": "我",
-   "form": ""
+   "posL": "Personal Pronoun · 人称代词",
+   "ipa": "/aɪ/",
+   "mean": "我（文文）",
+   "se": "主语",
+   "lk": [
+    [
+     39,
+     "modal · 情态动词"
+    ],
+    [
+     41,
+     "verb · 谓语"
+    ]
+   ]
   },
   "41": {
    "w": "help",
-   "lemma": "help",
    "pos": "verb",
-   "zh": "帮忙",
-   "form": ""
+   "posL": "Verb · 动词原形",
+   "ipa": "/help/",
+   "mean": "帮忙",
+   "ch": "Can I help? 我能帮忙吗？",
+   "se": "谓语",
+   "lk": [
+    [
+     39,
+     "modal · 情态动词"
+    ],
+    [
+     40,
+     "subject · 主语"
+    ]
+   ]
   }
  },
  "p5": {
   "0": {
    "w": "You",
-   "lemma": "you",
    "pos": "pron",
-   "zh": "你（文文）",
-   "form": ""
+   "posL": "Personal Pronoun · 人称代词",
+   "ipa": "/juː/",
+   "mean": "你（爸爸对文文说）",
+   "se": "主语",
+   "lk": [
+    [
+     1,
+     "modal · 情态动词"
+    ],
+    [
+     2,
+     "verb · 谓语"
+    ]
+   ]
   },
   "1": {
    "w": "can",
-   "lemma": "can",
    "pos": "aux",
-   "zh": "可以（允许）",
-   "form": ""
+   "posL": "Modal Verb · 情态动词",
+   "ipa": "/kæn/",
+   "mean": "可以（爸爸同意她帮忙）",
+   "se": "情态动词",
+   "lk": [
+    [
+     0,
+     "subject · 主语"
+    ],
+    [
+     2,
+     "verb · 谓语"
+    ]
+   ]
   },
   "2": {
    "w": "set",
-   "lemma": "set",
    "pos": "verb",
-   "zh": "摆放",
-   "form": ""
+   "posL": "Verb · 动词原形",
+   "ipa": "/set/",
+   "mean": "摆好（餐具）",
+   "ch": "set the table 摆好餐具",
+   "se": "谓语",
+   "lk": [
+    [
+     0,
+     "subject · 主语"
+    ],
+    [
+     1,
+     "modal · 情态动词"
+    ],
+    [
+     4,
+     "object · 宾语",
+     "the table",
+     "宾语"
+    ]
+   ]
   },
   "3": {
    "w": "the",
-   "lemma": "the",
    "pos": "det",
-   "zh": "特指",
-   "form": ""
+   "posL": "Definite Article · 定冠词",
+   "ipa": "/ðə/",
+   "mean": "指家里要摆餐具的那张桌子",
+   "se": "限定词",
+   "lk": [
+    [
+     4,
+     "object · 宾语"
+    ]
+   ]
   },
   "4": {
    "w": "table",
-   "lemma": "table",
    "pos": "noun",
-   "zh": "餐桌",
-   "form": ""
+   "posL": "Noun · 名词",
+   "ipa": "/ˈteɪbəl/",
+   "mean": "餐桌",
+   "ch": "set the table 摆餐具、准备开饭",
+   "se": "宾语",
+   "lk": [
+    [
+     2,
+     "verb · 谓语"
+    ],
+    [
+     3,
+     "determiner · 限定词"
+    ]
+   ]
   },
   "5": {
    "w": "Dad",
-   "lemma": "dad",
    "pos": "noun",
-   "zh": "爸爸",
-   "form": ""
+   "posL": "Noun · 名词",
+   "ipa": "/dæd/",
+   "mean": "爸爸",
+   "se": "主语",
+   "lk": [
+    [
+     6,
+     "verb · 谓语"
+    ]
+   ]
   },
   "6": {
    "w": "said",
-   "lemma": "say",
    "pos": "verb",
-   "zh": "说",
-   "form": "say 的过去式"
+   "posL": "Verb · 动词过去式",
+   "ipa": "/sed/",
+   "mean": "说道",
+   "wb": "say → said",
+   "se": "谓语",
+   "lk": [
+    [
+     5,
+     "subject · 主语"
+    ],
+    [
+     2,
+     "verb · 谓语"
+    ]
+   ]
   },
   "7": {
    "w": "We",
-   "lemma": "we",
    "pos": "pron",
-   "zh": "我们",
-   "form": ""
+   "posL": "Personal Pronoun · 人称代词",
+   "ipa": "/wiː/",
+   "mean": "我们全家",
+   "se": "主语",
+   "lk": [
+    [
+     9,
+     "verb · 谓语"
+    ]
+   ]
   },
   "8": {
    "w": "then",
-   "lemma": "then",
    "pos": "adv",
-   "zh": "然后",
-   "form": ""
+   "posL": "Adverb · 副词",
+   "ipa": "/ðen/",
+   "mean": "接着、随后",
+   "se": "时间状语",
+   "lk": [
+    [
+     9,
+     "verb · 谓语"
+    ]
+   ]
   },
   "9": {
    "w": "enjoyed",
-   "lemma": "enjoy",
    "pos": "verb",
-   "zh": "享用",
-   "form": "enjoy 的过去式"
+   "posL": "Verb · 动词过去式",
+   "ipa": "/ɪnˈdʒɔɪd/",
+   "mean": "尽情享用了",
+   "ch": "enjoy the food 享用美食",
+   "wb": "enjoy → enjoyed",
+   "se": "谓语",
+   "lk": [
+    [
+     7,
+     "subject · 主语"
+    ],
+    [
+     13,
+     "object · 宾语",
+     "all the delicious food",
+     "宾语"
+    ]
+   ]
   },
   "10": {
    "w": "all",
-   "lemma": "all",
    "pos": "det",
-   "zh": "所有的",
-   "form": ""
+   "posL": "Determiner · 限定词",
+   "ipa": "/ɔːl/",
+   "mean": "所有的",
+   "ch": "all the food 所有的食物",
+   "se": "限定词",
+   "lk": [
+    [
+     11,
+     "determiner · 限定词"
+    ],
+    [
+     13,
+     "object · 宾语"
+    ]
+   ]
   },
   "11": {
    "w": "the",
-   "lemma": "the",
    "pos": "det",
-   "zh": "特指",
-   "form": ""
+   "posL": "Definite Article · 定冠词",
+   "ipa": "/ðə/",
+   "mean": "指桌上这顿饭的菜肴",
+   "se": "限定词",
+   "lk": [
+    [
+     13,
+     "object · 宾语"
+    ]
+   ]
   },
   "12": {
    "w": "delicious",
-   "lemma": "delicious",
    "pos": "adj",
-   "zh": "美味的",
-   "form": ""
+   "posL": "Adjective · 形容词",
+   "ipa": "/dɪˈlɪʃəs/",
+   "mean": "美味的",
+   "se": "定语",
+   "lk": [
+    [
+     13,
+     "object · 宾语"
+    ]
+   ]
   },
   "13": {
    "w": "food",
-   "lemma": "food",
    "pos": "noun",
-   "zh": "食物",
-   "form": ""
+   "posL": "Uncountable Noun · 不可数名词",
+   "ipa": "/fuːd/",
+   "mean": "饭菜",
+   "se": "宾语",
+   "lk": [
+    [
+     9,
+     "verb · 谓语"
+    ],
+    [
+     12,
+     "modifier · 定语"
+    ]
+   ]
   },
   "14": {
    "w": "Mm",
-   "lemma": "mm",
-   "pos": "interj",
-   "zh": "嗯（满足）",
-   "form": ""
+   "pos": "phr",
+   "posL": "Interjection · 感叹词",
+   "ipa": "/m̩/",
+   "mean": "嗯（吃到熟悉味道时的感叹）",
+   "se": "感叹语",
+   "lk": [
+    [
+     17,
+     "exclamation · 感叹语的中心词"
+    ]
+   ]
   },
   "15": {
    "w": "the",
-   "lemma": "the",
    "pos": "det",
-   "zh": "特指",
-   "form": ""
+   "posL": "Definite Article · 定冠词",
+   "ipa": "/ðə/",
+   "mean": "指妈妈认出来的那种味道",
+   "se": "限定词",
+   "lk": [
+    [
+     17,
+     "exclamation · 感叹语的中心词"
+    ]
+   ]
   },
   "16": {
    "w": "familiar",
-   "lemma": "familiar",
    "pos": "adj",
-   "zh": "熟悉的",
-   "form": ""
+   "posL": "Adjective · 形容词",
+   "ipa": "/fəˈmɪliə/",
+   "mean": "熟悉的",
+   "se": "定语",
+   "lk": [
+    [
+     17,
+     "exclamation · 感叹语的中心词"
+    ]
+   ]
   },
   "17": {
    "w": "taste",
-   "lemma": "taste",
    "pos": "noun",
-   "zh": "味道",
-   "form": ""
+   "posL": "Noun · 名词",
+   "ipa": "/teɪst/",
+   "mean": "味道",
+   "ch": "the familiar taste of home 熟悉的家的味道",
+   "se": "感叹语的中心词",
+   "lk": [
+    [
+     16,
+     "modifier · 定语"
+    ],
+    [
+     18,
+     "preposition · 介词"
+    ],
+    [
+     19,
+     "object of preposition · 介词宾语"
+    ]
+   ]
   },
   "18": {
    "w": "of",
-   "lemma": "of",
    "pos": "prep",
-   "zh": "……的",
-   "form": ""
+   "posL": "Preposition · 介词",
+   "ipa": "/əv/",
+   "mean": "……的（说明是哪种味道）",
+   "ch": "the taste of home 家的味道",
+   "se": "介词",
+   "lk": [
+    [
+     17,
+     "exclamation · 感叹语的中心词"
+    ],
+    [
+     19,
+     "object of preposition · 介词宾语"
+    ]
+   ]
   },
   "19": {
    "w": "home",
-   "lemma": "home",
    "pos": "noun",
-   "zh": "家",
-   "form": ""
+   "posL": "Noun · 名词",
+   "ipa": "/həʊm/",
+   "mean": "家",
+   "se": "介词宾语",
+   "lk": [
+    [
+     17,
+     "exclamation · 感叹语的中心词"
+    ],
+    [
+     18,
+     "preposition · 介词"
+    ]
+   ]
   },
   "20": {
    "w": "said",
-   "lemma": "say",
    "pos": "verb",
-   "zh": "说",
-   "form": "say 的过去式"
+   "posL": "Verb · 动词过去式",
+   "ipa": "/sed/",
+   "mean": "说道",
+   "wb": "say → said",
+   "se": "谓语",
+   "lk": [
+    [
+     21,
+     "subject · 主语"
+    ],
+    [
+     17,
+     "exclamation · 感叹语的中心词"
+    ]
+   ]
   },
   "21": {
    "w": "Mum",
-   "lemma": "mum",
    "pos": "noun",
-   "zh": "妈妈",
-   "form": ""
+   "posL": "Noun · 名词",
+   "ipa": "/mʌm/",
+   "mean": "妈妈",
+   "se": "主语",
+   "lk": [
+    [
+     20,
+     "verb · 谓语"
+    ]
+   ]
   },
   "22": {
    "w": "During",
-   "lemma": "during",
    "pos": "prep",
-   "zh": "在……期间",
-   "form": ""
+   "posL": "Preposition · 介词",
+   "ipa": "/ˈdjʊərɪŋ/",
+   "mean": "在……期间",
+   "ch": "during the dinner 吃晚饭的时候",
+   "se": "介词",
+   "lk": [
+    [
+     24,
+     "object of preposition · 介词宾语",
+     "the dinner",
+     "介词宾语"
+    ],
+    [
+     27,
+     "verb · 谓语"
+    ]
+   ]
   },
   "23": {
    "w": "the",
-   "lemma": "the",
    "pos": "det",
-   "zh": "特指",
-   "form": ""
+   "posL": "Definite Article · 定冠词",
+   "ipa": "/ðə/",
+   "mean": "指这顿团圆饭",
+   "se": "限定词",
+   "lk": [
+    [
+     24,
+     "object of preposition · 介词宾语"
+    ]
+   ]
   },
   "24": {
    "w": "dinner",
-   "lemma": "dinner",
    "pos": "noun",
-   "zh": "晚餐",
-   "form": ""
+   "posL": "Noun · 名词",
+   "ipa": "/ˈdɪnə/",
+   "mean": "晚餐",
+   "se": "介词宾语",
+   "lk": [
+    [
+     22,
+     "preposition · 介词"
+    ],
+    [
+     23,
+     "determiner · 限定词"
+    ]
+   ]
   },
   "25": {
    "w": "my",
-   "lemma": "my",
    "pos": "det",
-   "zh": "我的",
-   "form": ""
+   "posL": "Possessive Determiner · 形容词性物主代词",
+   "ipa": "/maɪ/",
+   "mean": "我的",
+   "se": "定语",
+   "lk": [
+    [
+     26,
+     "subject · 主语"
+    ]
+   ]
   },
   "26": {
    "w": "uncle",
-   "lemma": "uncle",
    "pos": "noun",
-   "zh": "舅舅",
-   "form": ""
+   "posL": "Noun · 名词",
+   "ipa": "/ˈʌŋkəl/",
+   "mean": "舅舅或姨父",
+   "se": "主语",
+   "lk": [
+    [
+     25,
+     "modifier · 定语"
+    ],
+    [
+     27,
+     "verb · 谓语"
+    ]
+   ]
   },
   "27": {
    "w": "told",
-   "lemma": "tell",
    "pos": "verb",
-   "zh": "讲，告诉",
-   "form": "tell 的过去式"
+   "posL": "Verb · 动词过去式",
+   "ipa": "/təʊld/",
+   "mean": "讲了（笑话）",
+   "ch": "tell somebody a joke 给某人讲个笑话",
+   "wb": "tell → told",
+   "se": "谓语",
+   "lk": [
+    [
+     26,
+     "subject · 主语",
+     "my uncle",
+     "主语"
+    ],
+    [
+     28,
+     "indirect object · 间接宾语"
+    ],
+    [
+     30,
+     "direct object · 直接宾语",
+     "some jokes",
+     "直接宾语"
+    ]
+   ]
   },
   "28": {
    "w": "us",
-   "lemma": "we",
    "pos": "pron",
-   "zh": "我们",
-   "form": "we 的宾格"
+   "posL": "Personal Pronoun · 人称代词",
+   "ipa": "/ʌs/",
+   "mean": "我们（听笑话的人）",
+   "wb": "we 的宾格",
+   "se": "间接宾语",
+   "lk": [
+    [
+     27,
+     "verb · 谓语"
+    ],
+    [
+     30,
+     "direct object · 直接宾语",
+     "some jokes",
+     "直接宾语"
+    ]
+   ]
   },
   "29": {
    "w": "some",
-   "lemma": "some",
    "pos": "det",
-   "zh": "一些",
-   "form": ""
+   "posL": "Determiner · 限定词",
+   "ipa": "/sʌm/",
+   "mean": "几个",
+   "se": "限定词",
+   "lk": [
+    [
+     30,
+     "direct object · 直接宾语"
+    ]
+   ]
   },
   "30": {
    "w": "jokes",
-   "lemma": "joke",
    "pos": "noun",
-   "zh": "笑话",
-   "form": "名词复数"
+   "posL": "Plural Noun · 名词复数",
+   "ipa": "/dʒəʊks/",
+   "mean": "笑话",
+   "ch": "tell jokes 讲笑话",
+   "wb": "joke → jokes",
+   "se": "直接宾语",
+   "lk": [
+    [
+     27,
+     "verb · 谓语"
+    ],
+    [
+     28,
+     "indirect object · 间接宾语"
+    ],
+    [
+     29,
+     "determiner · 限定词"
+    ]
+   ]
   },
   "31": {
    "w": "and",
-   "lemma": "and",
    "pos": "conj",
-   "zh": "并且",
-   "form": ""
+   "posL": "Coordinating Conjunction · 并列连词",
+   "ipa": "/ænd/",
+   "mean": "于是、接着",
+   "se": "连词",
+   "lk": [
+    [
+     27,
+     "verb · 谓语"
+    ],
+    [
+     33,
+     "verb · 谓语"
+    ]
+   ]
   },
   "32": {
    "w": "we",
-   "lemma": "we",
    "pos": "pron",
-   "zh": "我们",
-   "form": ""
+   "posL": "Personal Pronoun · 人称代词",
+   "ipa": "/wiː/",
+   "mean": "我们大家",
+   "se": "主语",
+   "lk": [
+    [
+     33,
+     "verb · 谓语"
+    ]
+   ]
   },
   "33": {
    "w": "had",
-   "lemma": "have",
    "pos": "verb",
-   "zh": "有；进行",
-   "form": "have 的过去式"
+   "posL": "Verb · 动词过去式",
+   "ipa": "/hæd/",
+   "mean": "尽情地笑了（与 a good laugh 连用）",
+   "ch": "have a good laugh 痛痛快快地笑一场",
+   "wb": "have → had",
+   "se": "谓语",
+   "lk": [
+    [
+     32,
+     "subject · 主语"
+    ],
+    [
+     36,
+     "object · 宾语",
+     "a good laugh",
+     "宾语"
+    ]
+   ]
   },
   "34": {
    "w": "a",
-   "lemma": "a",
    "pos": "det",
-   "zh": "一个",
-   "form": ""
+   "posL": "Indefinite Article · 不定冠词",
+   "ipa": "/ə/",
+   "mean": "一（场）",
+   "se": "限定词",
+   "lk": [
+    [
+     36,
+     "object · 宾语"
+    ]
+   ]
   },
   "35": {
    "w": "good",
-   "lemma": "good",
    "pos": "adj",
-   "zh": "痛快的",
-   "form": ""
+   "posL": "Adjective · 形容词",
+   "ipa": "/ɡʊd/",
+   "mean": "痛快的、尽兴的",
+   "ch": "a good laugh 一场开怀大笑",
+   "se": "定语",
+   "lk": [
+    [
+     36,
+     "object · 宾语"
+    ]
+   ]
   },
   "36": {
    "w": "laugh",
-   "lemma": "laugh",
    "pos": "noun",
-   "zh": "笑",
-   "form": ""
+   "posL": "Noun · 名词",
+   "ipa": "/lɑːf/",
+   "mean": "大笑",
+   "ch": "have a good laugh 开怀大笑",
+   "se": "宾语",
+   "lk": [
+    [
+     33,
+     "verb · 谓语"
+    ],
+    [
+     35,
+     "modifier · 定语"
+    ]
+   ]
   }
  },
  "p6": {
   "0": {
    "w": "Several",
-   "lemma": "several",
    "pos": "det",
-   "zh": "几个",
-   "form": ""
+   "posL": "Determiner · 限定词",
+   "ipa": "/ˈsevrəl/",
+   "mean": "几（天）",
+   "se": "限定词",
+   "lk": [
+    [
+     1,
+     "time · 时间状语的一部分"
+    ]
+   ]
   },
   "1": {
    "w": "days",
-   "lemma": "day",
    "pos": "noun",
-   "zh": "天",
-   "form": "名词复数"
+   "posL": "Plural Noun · 名词复数",
+   "ipa": "/deɪz/",
+   "mean": "天",
+   "ch": "several days later 几天以后",
+   "wb": "day → days",
+   "se": "时间状语的一部分",
+   "lk": [
+    [
+     0,
+     "determiner · 限定词"
+    ],
+    [
+     2,
+     "time · 时间状语"
+    ]
+   ]
   },
   "2": {
    "w": "later",
-   "lemma": "later",
    "pos": "adv",
-   "zh": "以后",
-   "form": ""
+   "posL": "Adverb · 副词",
+   "ipa": "/ˈleɪtə/",
+   "mean": "以后",
+   "ch": "several days later 几天以后",
+   "se": "时间状语",
+   "lk": [
+    [
+     1,
+     "duration · 时长",
+     "Several days",
+     "时长"
+    ],
+    [
+     8,
+     "verb · 谓语"
+    ]
+   ]
   },
   "3": {
    "w": "when",
-   "lemma": "when",
    "pos": "conj",
-   "zh": "当……时",
-   "form": ""
+   "posL": "Subordinating Conjunction · 从属连词",
+   "ipa": "/wen/",
+   "mean": "当……的时候",
+   "ch": "when we were leaving 在我们要离开的时候",
+   "se": "连词",
+   "lk": [
+    [
+     6,
+     "clause verb · 从句谓语的一部分"
+    ],
+    [
+     8,
+     "verb · 谓语"
+    ]
+   ]
   },
   "4": {
    "w": "we",
-   "lemma": "we",
    "pos": "pron",
-   "zh": "我们",
-   "form": ""
+   "posL": "Personal Pronoun · 人称代词",
+   "ipa": "/wiː/",
+   "mean": "我们一家三口",
+   "se": "从句主语",
+   "lk": [
+    [
+     5,
+     "auxiliary · 助动词"
+    ],
+    [
+     6,
+     "clause verb · 从句谓语的一部分"
+    ]
+   ]
   },
   "5": {
    "w": "were",
-   "lemma": "be",
    "pos": "aux",
-   "zh": "助动词（过去进行）",
-   "form": "be 的过去式"
+   "posL": "Auxiliary Verb · 助动词",
+   "ipa": "/wɜː/",
+   "mean": "和 leaving 连用，表示当时正要离开",
+   "ch": "were leaving 当时正要离开",
+   "se": "助动词",
+   "lk": [
+    [
+     4,
+     "clause subject · 从句主语"
+    ],
+    [
+     6,
+     "clause verb · 从句谓语的一部分"
+    ]
+   ]
   },
   "6": {
    "w": "leaving",
-   "lemma": "leave",
    "pos": "verb",
-   "zh": "离开",
-   "form": "现在分词"
+   "posL": "Verb · 动词 -ing 形式",
+   "ipa": "/ˈliːvɪŋ/",
+   "mean": "要离开了",
+   "wb": "leave → leaving（去 e 加 -ing）",
+   "se": "从句谓语的一部分",
+   "lk": [
+    [
+     4,
+     "clause subject · 从句主语"
+    ],
+    [
+     5,
+     "auxiliary · 助动词"
+    ]
+   ]
   },
   "7": {
    "w": "Grandma",
-   "lemma": "grandma",
    "pos": "noun",
-   "zh": "外婆",
-   "form": ""
+   "posL": "Noun · 名词",
+   "ipa": "/ˈɡrænmɑː/",
+   "mean": "外婆",
+   "se": "主语",
+   "lk": [
+    [
+     8,
+     "verb · 谓语"
+    ],
+    [
+     12,
+     "coordinated verb · 并列谓语"
+    ]
+   ]
   },
   "8": {
    "w": "held",
-   "lemma": "hold",
    "pos": "verb",
-   "zh": "握住",
-   "form": "hold 的过去式"
+   "posL": "Verb · 动词过去式",
+   "ipa": "/held/",
+   "mean": "握住了",
+   "ch": "hold somebody’s hands 握住某人的双手",
+   "wb": "hold → held",
+   "se": "谓语",
+   "lk": [
+    [
+     7,
+     "subject · 主语"
+    ],
+    [
+     10,
+     "object · 宾语",
+     "my hands",
+     "宾语"
+    ]
+   ]
   },
   "9": {
    "w": "my",
-   "lemma": "my",
    "pos": "det",
-   "zh": "我的",
-   "form": ""
+   "posL": "Possessive Determiner · 形容词性物主代词",
+   "ipa": "/maɪ/",
+   "mean": "我的（文文的）",
+   "se": "定语",
+   "lk": [
+    [
+     10,
+     "object · 宾语"
+    ]
+   ]
   },
   "10": {
    "w": "hands",
-   "lemma": "hand",
    "pos": "noun",
-   "zh": "手",
-   "form": "名词复数"
+   "posL": "Plural Noun · 名词复数",
+   "ipa": "/hændz/",
+   "mean": "双手",
+   "wb": "hand → hands",
+   "se": "宾语",
+   "lk": [
+    [
+     8,
+     "verb · 谓语"
+    ],
+    [
+     9,
+     "modifier · 定语"
+    ]
+   ]
   },
   "11": {
    "w": "and",
-   "lemma": "and",
    "pos": "conj",
-   "zh": "并且",
-   "form": ""
+   "posL": "Coordinating Conjunction · 并列连词",
+   "ipa": "/ænd/",
+   "mean": "并且",
+   "se": "连词",
+   "lk": [
+    [
+     8,
+     "verb · 谓语"
+    ],
+    [
+     12,
+     "coordinated verb · 并列谓语"
+    ]
+   ]
   },
   "12": {
    "w": "asked",
-   "lemma": "ask",
    "pos": "verb",
-   "zh": "问",
-   "form": "ask 的过去式"
+   "posL": "Verb · 动词过去式",
+   "ipa": "/ɑːskt/",
+   "mean": "问道",
+   "wb": "ask → asked",
+   "se": "并列谓语",
+   "lk": [
+    [
+     7,
+     "subject · 主语"
+    ],
+    [
+     13,
+     "object · 宾语"
+    ],
+    [
+     14,
+     "modal · 情态动词"
+    ]
+   ]
   },
   "13": {
    "w": "us",
-   "lemma": "we",
    "pos": "pron",
-   "zh": "我们",
-   "form": "we 的宾格"
+   "posL": "Personal Pronoun · 人称代词",
+   "ipa": "/ʌs/",
+   "mean": "我们一家",
+   "wb": "we 的宾格",
+   "se": "宾语",
+   "lk": [
+    [
+     12,
+     "coordinated verb · 并列谓语"
+    ]
+   ]
   },
   "14": {
    "w": "Will",
-   "lemma": "will",
    "pos": "aux",
-   "zh": "会，愿意（询问）",
-   "form": ""
+   "posL": "Modal Verb · 情态动词",
+   "ipa": "/wɪl/",
+   "mean": "愿意……吗",
+   "ch": "Will you …? 你们愿意……吗？",
+   "se": "情态动词",
+   "lk": [
+    [
+     15,
+     "subject · 主语"
+    ],
+    [
+     16,
+     "verb · 谓语"
+    ]
+   ]
   },
   "15": {
    "w": "you",
-   "lemma": "you",
    "pos": "pron",
-   "zh": "你们",
-   "form": ""
+   "posL": "Personal Pronoun · 人称代词",
+   "ipa": "/juː/",
+   "mean": "你们（外婆对文文一家说）",
+   "se": "主语",
+   "lk": [
+    [
+     14,
+     "modal · 情态动词"
+    ],
+    [
+     16,
+     "verb · 谓语"
+    ]
+   ]
   },
   "16": {
    "w": "come",
-   "lemma": "come",
    "pos": "verb",
-   "zh": "来；回",
-   "form": ""
+   "posL": "Verb · 动词原形",
+   "ipa": "/kʌm/",
+   "mean": "回来",
+   "ch": "come home 回家",
+   "se": "谓语",
+   "lk": [
+    [
+     15,
+     "subject · 主语"
+    ],
+    [
+     17,
+     "place · 地点状语"
+    ],
+    [
+     19,
+     "frequency · 频率状语",
+     "more often",
+     "频率状语"
+    ]
+   ]
   },
   "17": {
    "w": "home",
-   "lemma": "home",
    "pos": "adv",
-   "zh": "回家",
-   "form": ""
+   "posL": "Adverb · 副词",
+   "ipa": "/həʊm/",
+   "mean": "回家、到家",
+   "ch": "come home 回家（home 前不用 to）",
+   "se": "地点状语",
+   "lk": [
+    [
+     16,
+     "verb · 谓语"
+    ]
+   ]
   },
   "18": {
    "w": "more",
-   "lemma": "more",
    "pos": "adv",
-   "zh": "更",
-   "form": ""
+   "posL": "Comparative Adverb · 副词比较级",
+   "ipa": "/mɔː/",
+   "mean": "更（经常）",
+   "ch": "more often 更经常",
+   "se": "程度状语",
+   "lk": [
+    [
+     19,
+     "frequency · 频率状语"
+    ]
+   ]
   },
   "19": {
    "w": "often",
-   "lemma": "often",
    "pos": "adv",
-   "zh": "经常",
-   "form": ""
+   "posL": "Adverb · 副词",
+   "ipa": "/ˈɒfən/",
+   "mean": "经常",
+   "ch": "come home more often 更经常地回家",
+   "se": "频率状语",
+   "lk": [
+    [
+     16,
+     "verb · 谓语"
+    ],
+    [
+     18,
+     "degree · 程度状语"
+    ]
+   ]
   },
   "20": {
    "w": "Mum",
-   "lemma": "mum",
    "pos": "noun",
-   "zh": "妈妈",
-   "form": ""
+   "posL": "Noun · 名词",
+   "ipa": "/mʌm/",
+   "mean": "妈妈",
+   "se": "主语",
+   "lk": [
+    [
+     21,
+     "verb · 谓语"
+    ]
+   ]
   },
   "21": {
    "w": "nodded",
-   "lemma": "nod",
    "pos": "verb",
-   "zh": "点头",
-   "form": "nod 的过去式"
+   "posL": "Verb · 动词过去式",
+   "ipa": "/ˈnɒdɪd/",
+   "mean": "点了点头",
+   "wb": "nod → nodded（双写 d 加 -ed）",
+   "se": "谓语",
+   "lk": [
+    [
+     20,
+     "subject · 主语"
+    ],
+    [
+     22,
+     "preposition · 介词"
+    ]
+   ]
   },
   "22": {
    "w": "with",
-   "lemma": "with",
    "pos": "prep",
-   "zh": "带着",
-   "form": ""
+   "posL": "Preposition · 介词",
+   "ipa": "/wɪð/",
+   "mean": "眼里带着（泪水）",
+   "ch": "with tears in her eyes 眼里含着泪水",
+   "se": "介词",
+   "lk": [
+    [
+     21,
+     "verb · 谓语"
+    ],
+    [
+     23,
+     "object of preposition · 介词宾语"
+    ],
+    [
+     26,
+     "place · 地点",
+     "in her eyes",
+     "地点"
+    ]
+   ]
   },
   "23": {
    "w": "tears",
-   "lemma": "tear",
    "pos": "noun",
-   "zh": "眼泪",
-   "form": "名词复数"
+   "posL": "Plural Noun · 名词复数",
+   "ipa": "/tɪəz/",
+   "mean": "泪水",
+   "wb": "tear → tears",
+   "se": "介词宾语",
+   "lk": [
+    [
+     22,
+     "preposition · 介词"
+    ],
+    [
+     24,
+     "preposition · 介词"
+    ]
+   ]
   },
   "24": {
    "w": "in",
-   "lemma": "in",
    "pos": "prep",
-   "zh": "在……里",
-   "form": ""
+   "posL": "Preposition · 介词",
+   "ipa": "/ɪn/",
+   "mean": "在（眼睛）里",
+   "ch": "in her eyes 在她眼里",
+   "se": "介词",
+   "lk": [
+    [
+     23,
+     "object of preposition · 介词宾语"
+    ],
+    [
+     26,
+     "object of preposition · 介词宾语",
+     "her eyes",
+     "介词宾语"
+    ]
+   ]
   },
   "25": {
    "w": "her",
-   "lemma": "her",
    "pos": "det",
-   "zh": "她的",
-   "form": ""
+   "posL": "Possessive Determiner · 形容词性物主代词",
+   "ipa": "/hɜː/",
+   "mean": "她的（妈妈的）",
+   "se": "定语",
+   "lk": [
+    [
+     26,
+     "object of preposition · 介词宾语"
+    ]
+   ]
   },
   "26": {
    "w": "eyes",
-   "lemma": "eye",
    "pos": "noun",
-   "zh": "眼睛",
-   "form": "名词复数"
+   "posL": "Plural Noun · 名词复数",
+   "ipa": "/aɪz/",
+   "mean": "眼睛",
+   "wb": "eye → eyes",
+   "se": "介词宾语",
+   "lk": [
+    [
+     24,
+     "preposition · 介词"
+    ],
+    [
+     25,
+     "modifier · 定语"
+    ]
+   ]
   }
  }
 }

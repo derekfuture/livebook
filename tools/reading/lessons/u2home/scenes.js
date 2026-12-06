@@ -6,6 +6,7 @@
     //   4 同一间屋：外婆喊外公拿零食；外公从柜子上拿来一盒糖给文文；她分给表弟；讲学校的事（地上长出一座小学校，红旗升起来）；饭好了，圆桌长出来；文文举手。
     //   5 圆桌：文文绕着桌子摆碗筷；一家人坐下，一盘盘菜长出来、冒热气；妈妈尝一口：家的味道；舅舅站起来讲笑话，大家笑成一团。
     //   6 屋外雪地：天黑天亮几回（几天以后）；要走了，外婆握着文文的手问；妈妈点头，眼里含着泪。
+    const LESSON_PHRASE = 0.52;
     const SX = { pops: new Set(), walks: [], all: [], hideAfter: null };
     const popIn = (F, d = 0) => { F.root.visible = true; F.root.scale.setScalar(0.001); F.sxPop = { t: -d / 0.5, out: false }; if (F.pop) F.pop.t = 1; SX.pops.add(F); };          // 人长出来：从脚下弹起来
     const popOut = (F, d = 0) => { if (!F.root.visible) { F.sxPop = null; return; } F.sxPop = { t: -d / 0.4, out: true }; F.sxWalk = null; if (F.pop) F.pop.t = -1; SX.pops.add(F); };          // 人退场：缩回去
@@ -43,7 +44,7 @@
     const vText = (txt) => redPaper(64, 320, (x) => { x.fillStyle = '#ecc65c'; x.font = 'bold 50px "Songti SC", "STSong", serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; [...txt].forEach((c, i) => x.fillText(c, 32, 36 + i * 62)); });
     const coupL = vText('春回大地暖'), coupR = vText('福满万家欢');
     const bannerTex = canvasTex(256, 64, (x, w, h) => { x.fillStyle = '#c3232b'; x.fillRect(0, 0, w, h); x.fillStyle = '#ecc65c'; x.font = 'bold 44px "Songti SC", "STSong", serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('辞旧迎新', w / 2, h / 2 + 2); });
-    const fuTex = canvasTex(128, 128, (x, w, h) => { x.fillStyle = '#c3232b'; x.fillRect(0, 0, w, h); x.strokeStyle = 'rgba(232,194,90,0.9)'; x.lineWidth = 4; x.strokeRect(8, 8, w - 16, h - 16); x.save(); x.translate(w / 2, h / 2); x.rotate(-Math.PI / 4); x.fillStyle = '#1d1414'; x.font = 'bold 76px "Songti SC", "STSong", serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('福', 0, 4); x.restore(); });
+    const fuTex = canvasTex(128, 128, (x, w, h) => { x.fillStyle = '#c3232b'; x.fillRect(0, 0, w, h); x.strokeStyle = 'rgba(232,194,90,0.9)'; x.lineWidth = 4; x.strokeRect(8, 8, w - 16, h - 16); x.save(); x.translate(w / 2, h / 2); x.rotate(Math.PI / 4); x.fillStyle = '#1d1414'; x.font = 'bold 76px "Songti SC", "STSong", serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('福', 0, 4); x.restore(); });
     const cutTex = canvasTex(128, 128, (x, w, h) => { x.clearRect(0, 0, w, h); x.fillStyle = '#c3232b'; x.beginPath(); x.arc(64, 64, 60, 0, 7); x.fill(); x.globalCompositeOperation = 'destination-out'; for (let i = 0; i < 8; i++) { const a = (i / 8) * Math.PI * 2; x.beginPath(); x.ellipse(64 + Math.cos(a) * 34, 64 + Math.sin(a) * 34, 12, 6, a, 0, 7); x.fill(); x.beginPath(); x.arc(64 + Math.cos(a + 0.39) * 50, 64 + Math.sin(a + 0.39) * 50, 4, 0, 7); x.fill(); } x.beginPath(); x.arc(64, 64, 14, 0, 7); x.fill(); x.globalCompositeOperation = 'source-over'; x.fillStyle = '#c3232b'; x.beginPath(); x.arc(64, 64, 7, 0, 7); x.fill(); });          // 窗花：一张红纸剪的团花
     const lanTex = canvasTex(128, 64, (x, w, h) => { x.fillStyle = '#c8242c'; x.fillRect(0, 0, w, h); for (let i = 0; i < 12; i++) { x.fillStyle = 'rgba(110,10,16,0.45)'; x.fillRect(i * (w / 12), 0, 2.4, h); } x.fillStyle = '#e8b84a'; x.fillRect(0, 0, w, 5); x.fillRect(0, h - 5, w, 5); });
     const clockTex = canvasTex(256, 256, (x, w, h) => { x.fillStyle = '#f7f5ee'; x.beginPath(); x.arc(128, 128, 126, 0, 7); x.fill(); x.strokeStyle = '#2a2a2e'; x.lineWidth = 10; x.beginPath(); x.arc(128, 128, 120, 0, 7); x.stroke(); x.fillStyle = '#2a2a2e'; x.font = 'bold 30px Georgia, serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; for (let i = 1; i <= 12; i++) { const a = (i / 12) * Math.PI * 2 - Math.PI / 2; x.fillText(String(i), 128 + Math.cos(a) * 92, 128 + Math.sin(a) * 92); } for (let i = 0; i < 60; i++) { const a = (i / 60) * Math.PI * 2, r0 = i % 5 ? 108 : 102; x.lineWidth = i % 5 ? 2 : 4; x.beginPath(); x.moveTo(128 + Math.cos(a) * r0, 128 + Math.sin(a) * r0); x.lineTo(128 + Math.cos(a) * 114, 128 + Math.sin(a) * 114); x.stroke(); } });
@@ -97,6 +98,34 @@
       if (o.tail) { const hm = P.mats.find((m) => m.userData.base.getHex() === o.hair); const tl = joint(P.head, 0, 0.03 * H, -0.05 * H); for (let i = 0; i < 4; i++) { const b = mesh(new THREE.SphereGeometry(0.017 * H * (1 - i * 0.15), 10, 8), hm, tl, 0, -i * 0.024 * H, -0.012 * H - i * 0.004 * H); b.scale.set(1, 1.4, 0.9); } mesh(new THREE.TorusGeometry(0.012 * H, 0.004 * H, 6, 12), redM, tl, 0, 0.006 * H, -0.01 * H).rotation.x = Math.PI / 2; }          // 文文的马尾，红头绳
       if (o.apron != null) { const am = mk(o.apron); const ap = mesh(new THREE.BoxGeometry(0.075 * H, 0.2 * H, 0.004 * H), am, P.spine, 0, 0.12 * H, 0.052 * H); ap.rotation.x = -0.06; }          // 围裙
     };
+    // 眼睛和嘴原本与整张脸共用一张表情贴图。按原 UV 分出已有三角面，眨眼、表情和外形都沿用原图。
+    const faceParts = (P) => {
+      const patch = P.head.children.find((m) => m.material === P.faceM);
+      const geo = patch.geometry, ids = geo.index.array, uv = geo.attributes.uv;
+      const groups = { leftEye: [], rightEye: [], mouth: [], rest: [] };
+      for (let i = 0; i < ids.length; i += 3) {
+        const tri = [ids[i], ids[i + 1], ids[i + 2]];
+        const x = tri.reduce((v, j) => v + uv.getX(j), 0) / 3;
+        const y = tri.reduce((v, j) => v + uv.getY(j), 0) / 3;
+        const eye = Math.abs(Math.abs(x - 0.5) - 0.117) < 0.062 && y > 0.51 && y < 0.67;
+        const mouth = Math.abs(x - 0.5) < 0.105 && y > 0.17 && y < 0.37;
+        groups[eye ? (x < 0.5 ? 'leftEye' : 'rightEye') : mouth ? 'mouth' : 'rest'].push(...tri);
+      }
+      const parts = {};
+      for (const [key, indices] of Object.entries(groups)) {
+        const piece = geo.clone();
+        piece.setIndex(indices);
+        const m = patch.clone(false);
+        m.geometry = piece.toNonIndexed();
+        piece.dispose();
+        m.raycast = patch.raycast;
+        P.head.add(m);
+        parts[key] = m;
+      }
+      P.head.remove(patch);
+      geo.dispose();
+      return parts;
+    };
     const person = (kind, H, o, role) => {
       const P = figure(kind, H, { coat: o.coat, gown: o.gown, hair: o.hair }); dress(P, o);
       P.role = role; P.sit = 0; P.sitTo = 0; P.lean0 = o.lean || 0; P.lean = 0; P.act = null; P.aw = 0; P.nod = -1; P.shake = -1; P.hop = 0; P.laugh = 0; P.laughTo = 0; P.seatH = o.seatH || 0.075;
@@ -104,7 +133,33 @@
       P.root.visible = false; TH.add(P.root); ACT[role].mats.push(...P.mats); pickBox(role, P.root, 0.11 * H / 0.33, H, 0.1 * H / 0.33, 0, H / 2, 0);
       return P;
     };
+    // 碗底紧贴桌面，通用拾取盒的余量比这道缝大。只在碗筷命中时按实物表面确定前后。
+    const protectPlaceSettings = () => {
+      const down = SELF.pointer.down;
+      SELF.pointer.down = (ray, event) => {
+        if (CUR === 'p5' && !EXP.on && S.L.wcard && SX.table.g.visible) {
+          const hit = ray.intersectObjects([SX.bowls, SX.chops], false)[0];
+          if (hit) {
+            const front = [];
+            for (const g of [SX.tableBody, SX.food.g, ...SX.all.map((P) => P.root)]) {
+              if (!shown(g)) continue;
+              g.traverseVisible((m) => {
+                if (m.isMesh && !m.userData.pick && m.material?.visible !== false) {
+                  THREE.Mesh.prototype.raycast.call(m, ray, front);
+                }
+              });
+            }
+            if (!front.some((v) => v.distance < hit.distance)) {
+              if (OV.tap || OV.sel) clearTap();
+              return true;
+            }
+          }
+        }
+        return down(ray, event);
+      };
+    };
     const buildMore = () => {
+      OBJ.ground.layers.disableAll();          // 六段都有自己的地面，介词淡化材质时不能让模板圆台与地板共面显出来。
       frameBox('stage', -0.02, 0.23, 0.0, 0.8, 0.41, 0.85, TH); frameBox('stageC', -0.02, 0.21, 0.09, 0.8, 0.45, 1.03, TH);          // 六段共用的取景：整个小世界是主体，书在它四周
       // 一家人
       SX.wen = person('nobleWoman', 0.255, { gown: 0xb02a2e, hair: 0x1a1412, scarf: 0xf1ece2, tail: true, seatH: 0.085, coatLen: 0.5 }, 'chopin');
@@ -115,6 +170,7 @@
       SX.aunt = person('nobleWoman', 0.32, { gown: 0x2e5652, hair: 0x2a1d15, apron: 0xe9e3d6, coatLen: 0.7 }, 'bal');
       SX.unc = person('nobleMan', 0.34, { coat: 0x33402f, hair: 0x18130f, collar: 0x33402f }, 'bal');
       SX.cou = person('nobleMan', 0.2, { coat: 0x2f5e93, hair: 0x18130f, collar: 0x2f5e93, knit: 0xe9e3d6, scarf: 0xd8b84a, seatH: 0.112 }, 'bal');
+      SX.mumFace = faceParts(SX.mum); SX.dadFace = faceParts(SX.dad);
       SX.all = [SX.wen, SX.mum, SX.dad, SX.gpa, SX.gma, SX.aunt, SX.unc, SX.cou]; SX.cooks = [SX.gma, SX.aunt, SX.unc];
       for (const P of SX.all) setFace(P, 'smile');
       // 第 1 段：城里的家（木地板、带大窗的后墙、一截左墙、沙发）；快过年时挂起的灯笼和福字
@@ -140,8 +196,20 @@
         SX.roadC = new THREE.CatmullRomCurve3(ROAD); const N = 140, half = 0.042, pos = [], uv = [], idx = [];
         for (let i = 0; i <= N; i++) { const u = i / N, p = SX.roadC.getPointAt(u), tg = SX.roadC.getTangentAt(u), l = Math.hypot(tg.x, tg.z) || 1, nx = -tg.z / l, nz = tg.x / l; pos.push(p.x + nx * half, 0.0025, p.z + nz * half, p.x - nx * half, 0.0025, p.z - nz * half); uv.push(0, u * 6, 1, u * 6); }
         for (let i = 0; i < N; i++) { const a = i * 2; idx.push(a, a + 2, a + 1, a + 1, a + 2, a + 3); }
-        const rg = new THREE.BufferGeometry(); rg.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); rg.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); rg.setIndex(idx); rg.computeVertexNormals();
-        SX.road = new THREE.Mesh(rg, envM(0xffffff, 0.92, { map: roadTex, side: THREE.DoubleSide })); SX.road.receiveShadow = true; SX.road.raycast = () => {}; SX.road.userData.noFrame = true; SX.road.userData.noOutline = true; g.add(SX.road); SX.roadN = N; SX.roadK = 0; SX.roadTo = 0;
+        // 每十个截面保留一段真实路面，弯道外的雪地不会落进整条路的包围盒。
+        SX.roadParts = [];
+        const surface = envM(0xffffff, 0.92, { map: roadTex, side: THREE.DoubleSide });
+        for (let i = 0; i < N; i += 10) {
+          const rg = new THREE.BufferGeometry(), first = i * 2, last = (i + 11) * 2;
+          rg.setAttribute('position', new THREE.Float32BufferAttribute(pos.slice(first * 3, last * 3), 3));
+          rg.setAttribute('uv', new THREE.Float32BufferAttribute(uv.slice(first * 2, last * 2), 2));
+          rg.setIndex(idx.slice(i * 6, (i + 10) * 6).map((j) => j - first));
+          rg.computeVertexNormals();
+          const part = new THREE.Mesh(rg, surface);
+          part.receiveShadow = true; part.userData.noFrame = true; part.userData.noOutline = true;
+          g.add(part); SX.roadParts.push(part);
+        }
+        SX.roadN = N; SX.roadK = 0; SX.roadTo = 0;
         SX.snow = piece(g, 0, 0, false); }
       SX.mtnL = piece(mountain(), -0.4, -0.25, false); SX.mtnR = piece(mountain(), 0.4, -0.25, false); SX.mtnR.g.rotation.y = Math.PI;
       for (const m of [SX.mtnL, SX.mtnR]) { const p = portal(); p.position.set(0.181, 0, 0); m.g.add(p); } { const p = portal(); p.position.set(0.0, 0, 0.181); p.rotation.y = -Math.PI / 2; SX.mtnL.g.add(p); }          // 两座山各一个火车隧道口，左边的山朝前还有一个公路隧道口
@@ -172,24 +240,25 @@
       { const g = (SX.suit = joint(TH, 0, 0, 0)), sm = envM(0x46607a, 0.55), dk = envM(0x1f2226, 0.6); mesh(new THREE.BoxGeometry(0.07, 0.095, 0.036), sm, g, 0, 0.056, 0); for (const y of [0.03, 0.08]) mesh(new THREE.BoxGeometry(0.072, 0.004, 0.038), dk, g, 0, y, 0); for (const s of [-1, 1]) mesh(new THREE.CylinderGeometry(0.0022, 0.0022, 0.06, 5), dk, g, s * 0.018, 0.13, -0.012); mesh(new THREE.BoxGeometry(0.04, 0.005, 0.006), dk, g, 0, 0.16, -0.012); for (const s of [-1, 1]) mesh(new THREE.SphereGeometry(0.006, 8, 6), dk, g, s * 0.026, 0.006, -0.012); bake(g); g.visible = false; noPick(g); pickBox('folk', g, 0.08, 0.17, 0.05, 0, 0.085, 0); SX.suitK = 0; SX.suitTo = 0; SX.suitBy = null; }
       // 第 3–5 段：外婆家的屋里（灰砖地、白墙、左墙一道门、后墙一扇贴窗花的窗、灯笼、长凳、柜子、右边灶台）
       { const g = new THREE.Group(), floorM = envM(0xffffff, 0.9, { map: tileFloorTex }), wallM = envM(0xefeae0, 0.9, { map: loadTex('wall', 2, 1) }), trim = envM(0xb9a58a, 0.8), wood = envM(0x8a6446, 0.75), woodD = envM(0x6a4a34, 0.75), paper = envM(0xf4eedf, 0.9, { emissive: 0xfff1d0, emissiveIntensity: 0.25 }), W = 0.98, Dp = 0.74, Hh = 0.42, bz = -Dp / 2, lx = -W / 2;
-        mesh(new THREE.BoxGeometry(W, 0.012, Dp), floorM, g, 0, -0.006, 0);
-        mesh(new THREE.BoxGeometry(W, Hh, 0.022), wallM, g, 0, Hh / 2, bz + 0.011); mesh(new THREE.BoxGeometry(W, 0.03, 0.028), trim, g, 0, 0.015, bz + 0.025);
-        const D0 = 0.1, D1 = 0.24; mesh(new THREE.BoxGeometry(0.022, Hh, D0 - bz), wallM, g, lx + 0.011, Hh / 2, (bz + D0) / 2); mesh(new THREE.BoxGeometry(0.022, Hh, Dp / 2 - D1), wallM, g, lx + 0.011, Hh / 2, (D1 + Dp / 2) / 2); mesh(new THREE.BoxGeometry(0.022, Hh - 0.2, D1 - D0), wallM, g, lx + 0.011, 0.2 + (Hh - 0.2) / 2, (D0 + D1) / 2);          // 左墙，中间一道门
-        for (const z of [D0, D1]) mesh(new THREE.BoxGeometry(0.03, 0.2, 0.012), woodD, g, lx + 0.015, 0.1, z); mesh(new THREE.BoxGeometry(0.03, 0.014, D1 - D0 + 0.012), woodD, g, lx + 0.015, 0.205, (D0 + D1) / 2);
-        { const lt = mesh(new THREE.PlaneGeometry(D1 - D0, 0.2), new THREE.MeshBasicMaterial({ color: 0xeef3f8, toneMapped: false }), g, lx + 0.002, 0.1, (D0 + D1) / 2); lt.rotation.y = Math.PI / 2; lt.castShadow = false; }          // 门外雪地的亮光
-        { const dl = mesh(new THREE.BoxGeometry(0.07, 0.19, 0.006), envM(0x9a2026, 0.55), g, lx + 0.045, 0.098, D1 + 0.005); dl.rotation.y = 0.0; const fu = paperQuad(g, fuTex, 0.03, 0.03, lx + 0.045, 0.12, D1 + 0.0087); fu.rotation.z = Math.PI / 4; SX.inDoor = dl.material; }          // 开着的红门扇，门上一个福
-        const wx = -0.27, ww = 0.22, wh = 0.15, wy = 0.15; mesh(new THREE.BoxGeometry(ww, wh, 0.004), paper, g, wx, wy + wh / 2, bz + 0.023); for (let i = 0; i <= 4; i++) mesh(new THREE.BoxGeometry(0.006, wh, 0.01), woodD, g, wx - ww / 2 + (i * ww) / 4, wy + wh / 2, bz + 0.027); for (let i = 0; i <= 3; i++) mesh(new THREE.BoxGeometry(ww, 0.006, 0.01), woodD, g, wx, wy + (i * wh) / 3, bz + 0.027);
-        for (const dx of [-0.055, 0.055]) paperQuad(g, cutTex, 0.05, 0.05, wx + dx, wy + wh / 2, bz + 0.0325);          // 窗：木格子、窗纸、两张窗花
-        { const fu = paperQuad(g, fuTex, 0.06, 0.06, 0.04, 0.33, bz + 0.023); fu.rotation.z = Math.PI / 4; }
-        for (const x of [-0.42, -0.12]) { mesh(new THREE.BoxGeometry(0.006, 0.006, 0.05), woodD, g, x, 0.37, bz + 0.047); lantern(g, x, 0.37, bz + 0.07, 1.05); }          // 后墙上挑出来的一对红灯笼
-        { const cg = joint(g, lx + 0.055, 0, -0.2); mesh(new THREE.BoxGeometry(0.07, 0.15, 0.16), wood, cg, 0, 0.075, 0); mesh(new THREE.BoxGeometry(0.004, 0.13, 0.07), woodD, cg, 0.036, 0.075, -0.038); mesh(new THREE.BoxGeometry(0.004, 0.13, 0.07), woodD, cg, 0.036, 0.075, 0.038); mesh(new THREE.BoxGeometry(0.076, 0.008, 0.166), woodD, cg, 0, 0.154, 0); }          // 柜子（上面放着零食盒）
+        const shell = joint(g, 0, 0, 0), furnishings = joint(g, 0, 0, 0);
+        mesh(new THREE.BoxGeometry(W, 0.012, Dp), floorM, shell, 0, -0.006, 0);
+        mesh(new THREE.BoxGeometry(W, Hh, 0.022), wallM, shell, 0, Hh / 2, bz + 0.011); mesh(new THREE.BoxGeometry(W, 0.03, 0.028), trim, shell, 0, 0.015, bz + 0.025);
+        const D0 = 0.1, D1 = 0.24; mesh(new THREE.BoxGeometry(0.022, Hh, D0 - bz), wallM, shell, lx + 0.011, Hh / 2, (bz + D0) / 2); mesh(new THREE.BoxGeometry(0.022, Hh, Dp / 2 - D1), wallM, shell, lx + 0.011, Hh / 2, (D1 + Dp / 2) / 2); mesh(new THREE.BoxGeometry(0.022, Hh - 0.2, D1 - D0), wallM, shell, lx + 0.011, 0.2 + (Hh - 0.2) / 2, (D0 + D1) / 2);          // 左墙，中间一道门
+        for (const z of [D0, D1]) mesh(new THREE.BoxGeometry(0.03, 0.2, 0.012), woodD, shell, lx + 0.015, 0.1, z); mesh(new THREE.BoxGeometry(0.03, 0.014, D1 - D0 + 0.012), woodD, shell, lx + 0.015, 0.205, (D0 + D1) / 2);
+        { const lt = mesh(new THREE.PlaneGeometry(D1 - D0, 0.2), new THREE.MeshBasicMaterial({ color: 0xeef3f8, toneMapped: false }), shell, lx + 0.002, 0.1, (D0 + D1) / 2); lt.rotation.y = Math.PI / 2; lt.castShadow = false; }          // 门外雪地的亮光
+        { const dl = mesh(new THREE.BoxGeometry(0.07, 0.19, 0.006), envM(0x9a2026, 0.55), shell, lx + 0.045, 0.098, D1 + 0.005); dl.rotation.y = 0.0; const fu = paperQuad(furnishings, fuTex, 0.03, 0.03, lx + 0.045, 0.12, D1 + 0.0087); fu.rotation.z = Math.PI / 4; SX.doorPanel = dl; SX.inDoor = dl.material; }          // 开着的红门扇，门上一个福
+        const wx = -0.27, ww = 0.22, wh = 0.15, wy = 0.15; mesh(new THREE.BoxGeometry(ww, wh, 0.004), paper, shell, wx, wy + wh / 2, bz + 0.023); for (let i = 0; i <= 4; i++) mesh(new THREE.BoxGeometry(0.006, wh, 0.01), woodD, shell, wx - ww / 2 + (i * ww) / 4, wy + wh / 2, bz + 0.027); for (let i = 0; i <= 3; i++) mesh(new THREE.BoxGeometry(ww, 0.006, 0.01), woodD, shell, wx, wy + (i * wh) / 3, bz + 0.027);
+        for (const dx of [-0.055, 0.055]) paperQuad(furnishings, cutTex, 0.05, 0.05, wx + dx, wy + wh / 2, bz + 0.0325);          // 窗：木格子、窗纸、两张窗花
+        { const fu = paperQuad(furnishings, fuTex, 0.06, 0.06, 0.04, 0.33, bz + 0.023); fu.rotation.z = Math.PI / 4; }
+        for (const x of [-0.42, -0.12]) { mesh(new THREE.BoxGeometry(0.006, 0.006, 0.05), woodD, furnishings, x, 0.37, bz + 0.047); lantern(furnishings, x, 0.37, bz + 0.07, 1.05); }          // 后墙上挑出来的一对红灯笼
+        { const cg = joint(furnishings, lx + 0.055, 0, -0.2); mesh(new THREE.BoxGeometry(0.07, 0.15, 0.16), wood, cg, 0, 0.075, 0); mesh(new THREE.BoxGeometry(0.004, 0.13, 0.07), woodD, cg, 0.036, 0.075, -0.038); mesh(new THREE.BoxGeometry(0.004, 0.13, 0.07), woodD, cg, 0.036, 0.075, 0.038); mesh(new THREE.BoxGeometry(0.076, 0.008, 0.166), woodD, cg, 0, 0.154, 0); }          // 柜子（上面放着零食盒）
         // 灶台：砖砌的底、白瓷砖台面；左边一块面板，中间一口大铁锅（底下灶膛的火），切菜板，右边一摞蒸笼
         const kc = (SX.kitchen = joint(g, 0, 0, 0)), brick = envM(0xffffff, 0.9, { map: brickT('#7c6a5c', [168, 120, 96], [186, 138, 110], [2.4, 1]) }), top = envM(0xece8e0, 0.5), iron = envM(0x26272b, 0.4, { metalness: 0.3 }), bam = envM(0xc9a874, 0.8), board = envM(0xb48a5c, 0.8), dough = envM(0xf3eee2, 0.9);
         const X0 = -0.02, X1 = 0.38, Z0 = -0.23, Z1 = -0.13, CH = 0.13; SX.CNT = { X0, X1, Z0, Z1, CH };
-        mesh(new THREE.BoxGeometry(X1 - X0, CH, Z1 - Z0), brick, kc, (X0 + X1) / 2, CH / 2, (Z0 + Z1) / 2); mesh(new THREE.BoxGeometry(X1 - X0 + 0.012, 0.01, Z1 - Z0 + 0.012), top, kc, (X0 + X1) / 2, CH + 0.005, (Z0 + Z1) / 2);
-        SX.wok = new V3(0.08, CH + 0.01, -0.18); { const wk = lathe([[0.001, 0], [0.03, 0.004], [0.046, 0.016], [0.052, 0.028], [0.05, 0.03], [0.044, 0.018], [0.028, 0.007], [0.001, 0.003]], 22); mesh(wk, iron, kc, SX.wok.x, SX.wok.y - 0.004, SX.wok.z); mesh(new THREE.CylinderGeometry(0.044, 0.044, 0.004, 22), envM(0xb5703a, 0.7), kc, SX.wok.x, SX.wok.y + 0.016, SX.wok.z); }          // 锅里是正在炒的菜
+        SX.counterBase = mesh(new THREE.BoxGeometry(X1 - X0, CH, Z1 - Z0), brick, kc, (X0 + X1) / 2, CH / 2, (Z0 + Z1) / 2); mesh(new THREE.BoxGeometry(X1 - X0 + 0.012, 0.01, Z1 - Z0 + 0.012), top, kc, (X0 + X1) / 2, CH + 0.005, (Z0 + Z1) / 2);
+        SX.supperPrep = []; SX.wok = new V3(0.08, CH + 0.01, -0.18); { const wk = lathe([[0.001, 0], [0.03, 0.004], [0.046, 0.016], [0.052, 0.028], [0.05, 0.03], [0.044, 0.018], [0.028, 0.007], [0.001, 0.003]], 22); mesh(wk, iron, kc, SX.wok.x, SX.wok.y - 0.004, SX.wok.z); SX.supperPrep.push(mesh(new THREE.CylinderGeometry(0.044, 0.044, 0.004, 22), envM(0xb5703a, 0.7), kc, SX.wok.x, SX.wok.y + 0.016, SX.wok.z)); }          // 锅里是正在炒的菜
         SX.fire = envM(0xff9a3c, 0.9, { emissive: 0xff6a18, emissiveIntensity: 1.2 }); { const sh = new THREE.Shape(); sh.moveTo(-0.022, 0); sh.lineTo(0.022, 0); sh.lineTo(0.022, 0.026); sh.absarc(0, 0.026, 0.022, 0, Math.PI, false); sh.closePath(); mesh(new THREE.ShapeGeometry(sh, 10), SX.fire, kc, 0.08, 0.025, Z1 + 0.0015).castShadow = false; }          // 灶膛里的火
-        mesh(new THREE.BoxGeometry(0.075, 0.008, 0.055), board, kc, 0.2, CH + 0.014, -0.18); [[0.188, -0.182], [0.205, -0.172], [0.214, -0.19]].forEach(([x, z], i) => { const v = mesh(new THREE.SphereGeometry(0.011, 10, 8), envM(i ? 0x6f9a5a : 0xd8e6c4, 0.8), kc, x, CH + 0.025, z); v.scale.y = 0.7; });          // 切菜板上的菜
+        mesh(new THREE.BoxGeometry(0.075, 0.008, 0.055), board, kc, 0.2, CH + 0.014, -0.18); [[0.188, -0.182], [0.205, -0.172], [0.214, -0.19]].forEach(([x, z], i) => { const v = mesh(new THREE.SphereGeometry(0.011, 10, 8), envM(i ? 0x6f9a5a : 0xd8e6c4, 0.8), kc, x, CH + 0.025, z); v.scale.y = 0.7; SX.supperPrep.push(v); });          // 切菜板上的菜
         SX.knife = mesh(new THREE.BoxGeometry(0.004, 0.022, 0.03), envM(0xb8bcc2, 0.3, { metalness: 0.6 }), kc, 0.228, CH + 0.03, -0.18);
         SX.stm = new V3(0.32, CH + 0.01, -0.18); for (let i = 0; i < 2; i++) mesh(new THREE.CylinderGeometry(0.04, 0.04, 0.026, 22), bam, kc, SX.stm.x, SX.stm.y + 0.013 + i * 0.027, SX.stm.z);
         SX.lid = new THREE.Group(); mesh(new THREE.CylinderGeometry(0.03, 0.041, 0.018, 22), bam, SX.lid, 0, 0.009, 0); mesh(new THREE.TorusGeometry(0.008, 0.002, 6, 12), woodD, SX.lid, 0, 0.02, 0).rotation.x = Math.PI / 2; SX.lid.position.set(SX.stm.x, SX.stm.y + 0.054, SX.stm.z); kc.add(SX.lid); SX.lid0 = SX.lid.position.clone();          // 蒸笼盖
@@ -197,7 +266,12 @@
         mesh(new THREE.CylinderGeometry(0.03, 0.026, 0.008, 18), envM(0xf3f1ec, 0.4), kc, 0.36, CH + 0.014, -0.18);
         mesh(new THREE.CylinderGeometry(0.013, 0.013, Hh - CH - 0.05, 10), envM(0x6f6a64, 0.7), kc, 0.32, CH + (Hh - CH - 0.05) / 2, bz + 0.04);          // 烟筒顺着后墙上去
         pickBox('folk', kc, 0.42, 0.2, 0.12, 0.18, 0.1, -0.18);
-        bake(SX.kitchen, [SX.lid, ...SX.dumps]); SX.room = piece(bake(g, [SX.kitchen]), 0, 0, false); }
+        bake(SX.kitchen, [SX.counterBase, SX.lid, ...SX.dumps, ...SX.supperPrep]);
+        // 各面墙和地板单独命中，L 形墙的总包围盒会把悬在墙前的灯笼也算进屋子。
+        SX.roomFurniture = bake(furnishings);
+        SX.room = piece(g, 0, 0, false);
+        SX.houseShell = [SX.doorPanel, ...shell.children.filter((m) => m !== SX.doorPanel)];
+        SX.cookingArea = [SX.counterBase, ...kc.children.filter((m) => m !== SX.counterBase)]; }
       // 零食：一只红色的铁盒（盖子能打开）、一颗糖
       { const g = (SX.tin = new THREE.Group()), tm = M(0xc0262e, 0.45, { metalness: 0.3 }), lm = M(0xd9a83e, 0.4, { metalness: 0.5 }); mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.024, 22), tm, g, 0, 0.012, 0); SX.tinLid = joint(g, 0, 0.024, -0.03); mesh(new THREE.CylinderGeometry(0.031, 0.031, 0.006, 22), lm, SX.tinLid, 0, 0.003, 0.03); const cand = M(0xe8a23a, 0.5); for (let i = 0; i < 5; i++) mesh(new THREE.SphereGeometry(0.006, 8, 6), i % 2 ? cand : redM, g, Math.cos(i * 1.3) * 0.015, 0.024, Math.sin(i * 1.3) * 0.015); SX.tinMats = [tm, lm]; ACT.folk.mats.push(tm, lm); bake(g, [SX.tinLid]); noPick(g); pickBox('folk', g, 0.07, 0.05, 0.07, 0, 0.02, 0);
         SX.room.g.add(g); g.position.set(-0.49 + 0.055, 0.158, -0.2); g.scale.setScalar(0.7); SX.tinHome = g.position.clone();
@@ -210,26 +284,39 @@
         SX.school = piece(bake(g, [SX.flag]), -0.29, 0.2, false); pickBox('bal', g, 0.2, 0.14, 0.14, 0, 0.07, 0); }
       // 第 4–5 段：圆桌（八个凳子、八副碗筷）、一桌菜
       { const g = new THREE.Group(), wood = envM(0x8a5a3c, 0.6), woodD = envM(0x6a4430, 0.7), cloth = envM(0xb8262d, 0.75);
-        mesh(new THREE.CylinderGeometry(TABLE_R, TABLE_R, 0.012, 40), wood, g, 0, TABLE_H - 0.006, 0); mesh(new THREE.CylinderGeometry(TABLE_R * 0.62, TABLE_R * 0.62, 0.002, 36), cloth, g, 0, TABLE_H + 0.001, 0).castShadow = false; mesh(new THREE.CylinderGeometry(0.014, 0.02, TABLE_H - 0.012, 10), woodD, g, 0, (TABLE_H - 0.012) / 2, 0); mesh(new THREE.CylinderGeometry(0.06, 0.07, 0.008, 20), woodD, g, 0, 0.004, 0);          // 圆桌，中间一块红桌布
-        const m4 = new THREE.Matrix4(); SX.stools = []; for (let k = 0; k < 8; k++) { const p = seatAt(k).sub(TC), h = k === 1 ? 0.11 : 0.075; const st = joint(g, p.x, 0, p.z); mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.008, 14), wood, st, 0, h - 0.004, 0); mesh(new THREE.CylinderGeometry(0.008, 0.012, h - 0.008, 8), woodD, st, 0, (h - 0.008) / 2, 0); SX.stools.push(st); }          // 八个圆凳（小表弟的高一点）
+        const tableBody = joint(g, 0, 0, 0), seats = joint(g, 0, 0, 0);
+        mesh(new THREE.CylinderGeometry(TABLE_R, TABLE_R, 0.012, 40), wood, tableBody, 0, TABLE_H - 0.006, 0); mesh(new THREE.CylinderGeometry(TABLE_R * 0.62, TABLE_R * 0.62, 0.002, 36), cloth, tableBody, 0, TABLE_H + 0.001, 0).castShadow = false; mesh(new THREE.CylinderGeometry(0.014, 0.02, TABLE_H - 0.012, 10), woodD, tableBody, 0, (TABLE_H - 0.012) / 2, 0); mesh(new THREE.CylinderGeometry(0.06, 0.07, 0.008, 20), woodD, tableBody, 0, 0.004, 0);          // 圆桌，中间一块红桌布
+        const m4 = new THREE.Matrix4(); SX.stools = []; for (let k = 0; k < 8; k++) { const p = seatAt(k).sub(TC), h = k === 1 ? 0.11 : 0.075; const st = joint(seats, p.x, 0, p.z); mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.008, 14), wood, st, 0, h - 0.004, 0); mesh(new THREE.CylinderGeometry(0.008, 0.012, h - 0.008, 8), woodD, st, 0, (h - 0.008) / 2, 0); SX.stools.push(st); }          // 八个圆凳（小表弟的高一点）
         const bowlG = lathe([[0.001, 0], [0.008, 0], [0.013, 0.004], [0.016, 0.014], [0.0145, 0.0145], [0.011, 0.006], [0.001, 0.004]], 14);
         SX.bowls = new THREE.InstancedMesh(bowlG, envM(0xf6f4ee, 0.35), 8); SX.chops = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.0013, 0.0016, 0.05, 5), envM(0xb8262d, 0.5), 16);
-        for (const im of [SX.bowls, SX.chops]) { im.castShadow = true; im.raycast = () => {}; im.userData.noFrame = true; im.frustumCulled = false; g.add(im); }
+        for (const im of [SX.bowls, SX.chops]) { im.castShadow = true; im.boundingSphere = new THREE.Sphere(new V3(0, TABLE_H, 0), TABLE_R + 0.04); im.userData.noFrame = true; im.frustumCulled = false; g.add(im); }
         SX.bowlAt = SEATA.map((a) => { const r = TABLE_R - 0.03; return new V3(Math.sin(a) * r, TABLE_H, -Math.cos(a) * r); }); SX.bowlK = new Array(8).fill(0); SX.bowlTo = new Array(8).fill(0);
-        SX.table = piece(bake(g), TC.x, TC.z, false); pickBox('folk', g, 0.26, 0.14, 0.26, 0, 0.07, 0); SX.tableMats = [cloth]; }
+        SX.tableBody = bake(tableBody);
+        SX.roundSeats = bake(seats);
+        SX.table = piece(g, TC.x, TC.z, false); pickBox('folk', g, 0.26, 0.14, 0.26, 0, 0.07, 0); SX.tableMats = [cloth]; }
       { const g = new THREE.Group(), plate = envM(0xf4f2ec, 0.35), fish = envM(0xa33a24, 0.5), dump = envM(0xf1ebdc, 0.85), chick = envM(0xb8783e, 0.6), veg = envM(0x5f9450, 0.7), soup = envM(0xd9873a, 0.4), pot = envM(0xe9e4d8, 0.4); SX.foodMats = [fish, dump, chick, veg, soup];
         { const p = mesh(new THREE.CylinderGeometry(0.04, 0.036, 0.006, 24), plate, g, -0.03, 0.003, 0.03); p.scale.z = 0.62; const f = mesh(new THREE.SphereGeometry(0.03, 16, 10), fish, g, -0.033, 0.01, 0.03); f.scale.set(1.1, 0.32, 0.36); const tl = mesh(new THREE.ConeGeometry(0.012, 0.018, 4), fish, g, 0.006, 0.01, 0.03); tl.rotation.z = Math.PI / 2; tl.scale.z = 0.3; }          // 红烧鱼（年年有余）
         { mesh(new THREE.CylinderGeometry(0.03, 0.026, 0.006, 22), plate, g, 0.045, 0.003, -0.015); for (let i = 0; i < 7; i++) { const a = (i / 7) * Math.PI * 2, d = mesh(new THREE.SphereGeometry(0.0085, 10, 6), dump, g, 0.045 + Math.cos(a) * 0.014, 0.01, -0.015 + Math.sin(a) * 0.014); d.scale.set(1.25, 0.62, 0.8); d.rotation.y = -a; } }          // 饺子
         { mesh(new THREE.CylinderGeometry(0.028, 0.024, 0.006, 22), plate, g, -0.04, 0.003, -0.04); for (let i = 0; i < 5; i++) { const c = mesh(new THREE.SphereGeometry(0.009, 8, 6), chick, g, -0.04 + Math.cos(i * 1.7) * 0.011, 0.011, -0.04 + Math.sin(i * 1.7) * 0.011); c.scale.y = 0.75; } }          // 鸡块
         { mesh(new THREE.CylinderGeometry(0.026, 0.022, 0.006, 22), plate, g, 0.035, 0.003, 0.05); for (let i = 0; i < 6; i++) { const v = mesh(new THREE.SphereGeometry(0.008, 8, 6), veg, g, 0.035 + Math.cos(i * 1.1) * 0.01, 0.01, 0.05 + Math.sin(i * 1.1) * 0.01); v.scale.y = 0.6; } }          // 青菜
         { const b = lathe([[0.001, 0], [0.018, 0], [0.024, 0.02], [0.026, 0.026], [0.001, 0.026]], 20); mesh(b, pot, g, 0.004, 0, 0.004); mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.002, 20), soup, g, 0.004, 0.022, 0.004); }          // 一碗汤
-        SX.food = piece(bake(g), TC.x, TC.z, false); g.position.y = TABLE_H + 0.002; pickBox('folk', g, 0.16, 0.05, 0.14, 0, 0.02, 0); }
+        SX.food = piece(bake(g), TC.x, TC.z, false); SX.servedFood = g.children.filter((m) => SX.foodMats.includes(m.material)); g.position.y = TABLE_H + 0.002; pickBox('folk', g, 0.16, 0.05, 0.14, 0, 0.02, 0); }
       // 热气、雪花、妈妈的眼泪
       SX.steam = []; const stM = () => new THREE.SpriteMaterial({ map: soft, color: 0xffffff, transparent: true, opacity: 0, depthWrite: false, toneMapped: false });
       for (let i = 0; i < 18; i++) { const sp = new THREE.Sprite(stM()); sp.raycast = () => {}; sp.userData.noFrame = true; sp.renderOrder = 22; sp.visible = false; TH.add(sp); SX.steam.push({ sp, src: i % 3, ph: (i * 0.37) % 1 }); } SX.stOn = [0, 0, 0]; SX.stTo = [0, 0, 0];
       { const N = 240, pos = new Float32Array(N * 3); SX.flakes = []; for (let i = 0; i < N; i++) SX.flakes.push([-0.47 + Math.random() * 0.94, Math.random() * 0.5, -0.35 + Math.random() * 0.7, Math.random() * 6.3]); const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); SX.snowP = new THREE.Points(g, new THREE.PointsMaterial({ map: soft, size: 0.009, color: 0xffffff, transparent: true, opacity: 0, depthWrite: false, toneMapped: false })); SX.snowP.frustumCulled = false; SX.snowP.userData.noFrame = true; SX.snowP.raycast = () => {}; SX.snowP.renderOrder = 21; SX.snowP.visible = false; TH.add(SX.snowP); SX.snowK = 0; SX.snowTo = 0; SX.wind = 0; SX.windTo = 0; SX.windX = 0; }
       { const tm = new THREE.MeshStandardMaterial({ color: 0xe6f4ff, roughness: 0.1, emissive: 0xb8e0ff, emissiveIntensity: 0.9 }); tm.userData.base = new THREE.Color(0xe6f4ff); SX.tears = []; const H = SX.mum.H; for (const s of [-1, 1]) { const t = new THREE.Mesh(new THREE.SphereGeometry(0.0085 * H, 10, 8), tm); t.raycast = () => {}; t.userData.noFrame = true; t.userData.noOutline = true; t.visible = false; t.userData.s = s; SX.mum.head.add(t); SX.tears.push(t); } SX.tearT = -1; }          // 妈妈的眼泪（脸上的两颗亮珠）
       SX.homeGlow = 0; SX.homeGlowTo = 0; SX.lg = 0.15; SX.lgTo = 0.15; SX.festK = 0; SX.festTo = 0; SX.days = -1; SX.warm = 0; SX.warmTo = 0;
+      // 灶台前壁、台上的菜要挡住厨师在它们后面的腿，避免点硬物时穿过去选中人。
+      for (const m of [SX.counterBase, ...SX.supperPrep, ...SX.servedFood]) m.raycast = THREE.Mesh.prototype.raycast;
+      for (const root of [SX.roomFurniture, SX.bench.g, SX.roundSeats, SX.bowls, SX.chops]) {
+        root.traverse((m) => {
+          if (!m.isMesh) return;
+          m.userData.noFrame = false;
+          m.raycast = m.isInstancedMesh ? THREE.InstancedMesh.prototype.raycast : THREE.Mesh.prototype.raycast;
+        });
+      }
+      protectPlaceSettings();
       // 表情的底子：一家人带着笑
       setFace(SX.gpa, 'smile'); setFace(SX.cou, 'smile');
     };
@@ -245,7 +332,7 @@
       for (const P of SX.all) { P.root.visible = false; P.root.scale.setScalar(1); P.root.position.y = 0; P.sxPop = null; P.sxWalk = null; P.sxYaw = null; P.act = null; P.aw = 0; P.lastA = null; P.sit = P.sitTo = 0; P.nod = P.shake = -1; P.lean = 0; P.leanK = 0; P.laugh = P.laughTo = 0; P.hop = 0; P.talkT = -1; P.head.rotation.z = 0; setFace(P, 'smile'); }
       SX.pops.clear(); SX.walks.length = 0; SX.hideAfter = null;
       propsOff(); tinHome(); SX.clockK = SX.clockTo = 0; SX.sectors.forEach((s) => { s.material.opacity = 0; }); SX.lid.position.copy(SX.lid0); SX.lidUpK = 0; SX.flagK = SX.flagTo = 0; SX.dumps.forEach((d) => { d.visible = false; }); SX.dumpN = 0; SX.bowlK.fill(0); SX.bowlTo.fill(0);
-      SX.suit.visible = false; SX.suitK = SX.suitTo = 0; SX.suitBy = null; SX.roadK = SX.roadTo = 0; SX.road.geometry.setDrawRange(0, 0);
+      SX.suit.visible = false; SX.suitK = SX.suitTo = 0; SX.suitBy = null; SX.roadK = SX.roadTo = 0; SX.roadParts.forEach((p) => { p.visible = false; p.geometry.setDrawRange(0, 0); });
       SX.stOn = [0, 0, 0]; SX.stTo = [0, 0, 0]; SX.snowK = SX.snowTo = 0; SX.wind = SX.windTo = 0; SX.lg = SX.lgTo = 0.15; SX.festK = SX.festTo = 0; SX.fest.visible = false; SX.fest.scale.setScalar(0.001); SX.warm = SX.warmTo = 0; SX.homeGlow = SX.homeGlowTo = 0;
     };
     const sceneTo = (key) => {          // 换段：世界不清空——上一段用不着的沉回书里、人一个个退场，这一段要的留着
@@ -306,12 +393,12 @@
           { at: 0, run: () => { startSet('p2'); mood('dim'); SX.snowTo = 0.5; SX.lgTo = 0.6; put(SX.mum, -0.13, -0.11, 0.15); put(SX.wen, -0.04, -0.1, 0, 0.1); put(SX.dad, 0.05, -0.11, -0.12, 0.2); SX.suitBy = null; SX.suit.position.set(0.105, 0.008, -0.095); SX.suit.rotation.set(0, 0, 0); SX.suitTo = 1; look('chopin', () => head(SX.wen, -0.1), { ang: 0.26, I: 0.9 }); } },          // 天还没亮：一家三口拖着箱子站在站台上
           { at: 5, run: () => { auto2('folk', 'family trip'); } },
           { at: 9, run: () => { act(SX.wen, 'stretch'); setFace(SX.wen, 'focus'); } },          // got up very early：文文伸个懒腰、还闭着眼
-          { at: 13, run: () => { act(SX.wen, 'none'); setFace(SX.wen, 'smile'); } },
-          { at: 16, run: () => { SX.train.visible = true; SX.trainGo = { x0: 0.62, x1: -0.1, t: 0, dur: 2.0 }; look('folk', () => toTH(SX.train, 0.1, 0.06, 0), { ang: 0.3, I: 0.8 }); } },          // to catch the train：火车从右边的山里开出来，停在站台边
+          { at: 15, run: () => { act(SX.wen, 'none'); setFace(SX.wen, 'smile'); } },
+          { at: 16, run: () => { SX.train.visible = true; SX.trainGo = { x0: 0.62, x1: -0.1, t: 0, dur: 1.05 }; look('folk', () => toTH(SX.train, 0.1, 0.06, 0), { ang: 0.3, I: 0.8 }); } },          // to catch the train：火车从右边的山里开出来，停在站台边
           { at: 20, run: () => { [SX.wen, SX.mum, SX.dad].forEach((P, i) => popOut(P, 0.15 + i * 0.18)); SX.suitTo = 0; } },          // 一家人上了车
           { at: 21, run: () => { SX.trainGo = { x0: -0.1, x1: -0.66, t: -0.35, dur: 2.4 }; SX.clockTo = 1; mood('day'); look('folk', () => toTH(SX.clockG, 0, 0.24, 0), { ang: 0.2, I: 0.9 }); } },          // The train journey took …：火车钻进左边的山；钟走过五个多小时，一格一格染红
           { at: 26, run: () => { auto2('folk', 'more than five hours'); } },
-          { at: 29, run: () => { sink(SX.track, 0); sink(SX.plat, 0.1); sink(SX.mtnR, 0.2); SX.bus.visible = true; SX.busK = 1; SX.busGo = { u0: 0, u1: 0.46, t: 0, dur: 3.2 }; SX.roadTo = 0.6; look('chopin', () => toTH(SX.bus, 0, 0.05, 0), { ang: 0.3, I: 0.8 }); } },          // and then we changed to a bus：一辆汽车从山里开出来，雪路一段段露出来
+          { at: 29, run: () => { sink(SX.track, 0); sink(SX.plat, 0.65); sink(SX.mtnR, 0.2); SX.bus.visible = true; SX.busK = 1; SX.busGo = { u0: 0, u1: 0.46, t: 0, dur: 3.2 }; SX.roadTo = 0.6; look('chopin', () => toTH(SX.bus, 0, 0.05, 0), { ang: 0.3, I: 0.8 }); } },          // and then we changed to a bus：一辆汽车从山里开出来，雪路一段段露出来
           { at: 35, run: () => { rise(SX.house, 0.1); rise(SX.house2, 0.3); rise(SX.trees, 0.45); SX.roadTo = 1; } },          // to get to my grandparents' village：村子长出来
           { at: 39, run: () => { auto2('folk', 'grandparents’ village'); look('folk', () => toTH(SX.house.g, 0, 0.06, 0), { ang: 0.3, I: 0.8 }); } },
           { at: 41, run: () => { mood('gold'); SX.lgTo = 0.4; } },          // in the afternoon：下午的光
@@ -332,8 +419,8 @@
       p3: {
         anchors: {
           chopin: () => head(SX.wen, 0.07),
-          bal: (t) => (/Mum|parents/.test(t || '') ? (/parents/.test(t) ? mid(SX.mum, SX.dad, 0.1) : head(SX.mum, 0.07)) : /Grandma/.test(t || '') ? head(SX.gma, 0.07) : /aunt/.test(t || '') ? head(SX.aunt, 0.07) : /uncle/.test(t || '') ? head(SX.unc, 0.07) : head(SX.gpa, 0.07)),
-          folk: (t) => (/kitchen/.test(t || '') ? toTH(SX.kitchen, 0.18, 0.36, -0.18) : new V3(-0.27, 0.44, -0.3)),
+          bal: (t) => (/Mum|parents/.test(t || '') ? (/parents/.test(t) ? mid(SX.mum, SX.dad, 0.22) : head(SX.mum, 0.07)) : /Grandma/.test(t || '') ? head(SX.gma, 0.07) : /aunt/.test(t || '') ? head(SX.aunt, 0.07) : /uncle/.test(t || '') ? head(SX.unc, 0.07) : head(SX.gpa, 0.07)),
+          folk: (t) => (/kitchen/.test(t || '') ? toTH(SX.kitchen, 0.18, 0.46, -0.18) : new V3(-0.27, 0.44, -0.3)),
         },
         beats: [
           { at: 0, run: () => { startSet('p3'); mood('day'); SX.lgTo = 0.25; SX.stTo = [0.5, 0.25, 0]; const door = (F, x, z, yaw, d, dur) => { F.sxWalk = null; F.sit = F.sitTo = 0; F.root.position.set(-0.47, 0, 0.17); F.root.rotation.y = Math.PI / 2; popIn(F, d); walkTo(F, new V3(x, 0, z), dur, d + 0.15, yaw); };
@@ -352,7 +439,7 @@
           { at: 34, run: () => { SX.cooks.forEach((P, i) => { setFace(P, 'joy'); P.sxYaw = -0.55 + i * 0.05; }); act(SX.aunt, 'wave', { hand: 1 }); SX.lidUp = 0; act(SX.unc, 'none'); SX.stTo = [1, 0.5, 0]; } },          // They were very happy to see us：三个人转过来笑，姨妈挥手
           { at: 40, run: () => { setFace(SX.wen, 'joy'); setFace(SX.cou, 'joy'); } },
           { at: 41, run: () => { act(SX.aunt, 'chop'); SX.cooks.forEach((P) => { P.sxYaw = 0; }); setFace(SX.aunt, 'smile'); setFace(SX.unc, 'smile'); } },
-          { at: 46, run: () => { walkTo(SX.mum, new V3(-0.12, 0, -0.06), 0.9, 0, null, (F) => walkTo(F, new V3(-0.085, 0, -0.18), 0.6, 0, 1.25)); walkTo(SX.dad, new V3(0.44, 0, -0.06), 1.8, 0.1, null, (F) => walkTo(F, new V3(0.445, 0, -0.12), 0.5, 0, -0.9)); look('bal', () => mid(SX.mum, SX.dad, -0.1), { ang: 0.34, I: 0.8 }); } },          // my parents went to the kitchen：爸爸妈妈走到灶台两头
+          { at: 44, run: () => { walkTo(SX.mum, new V3(-0.12, 0, -0.06), 0.68, 0, null, (F) => walkTo(F, new V3(-0.085, 0, -0.18), 0.38, 0, 1.25)); walkTo(SX.dad, new V3(0.44, 0, -0.06), 1.12, 0.08, null, (F) => walkTo(F, new V3(0.445, 0, -0.12), 0.27, 0, -0.9)); look('bal', () => mid(SX.mum, SX.dad, -0.1), { ang: 0.34, I: 0.8 }); } },          // my parents went to the kitchen：爸爸妈妈走到灶台两头
           { at: 47, run: () => { auto2('bal', 'my parents'); } },
           { at: 51, run: () => { act(SX.mum, 'knead'); act(SX.dad, 'w', { hand: 0, at: (i, P, t) => new V3(0.36, 0.16 + Math.max(0, Math.sin(t * 6)) * 0.02, -0.18) }); SX.dumpN = 1; } },          // to help：妈妈包饺子，爸爸摆盘
         ],
@@ -371,19 +458,19 @@
             act(SX.aunt, 'chop'); act(SX.mum, 'knead'); act(SX.dad, 'w', { hand: 0, at: (i, P, t) => new V3(0.36, 0.16 + Math.max(0, Math.sin(t * 6)) * 0.02, -0.18) }); act(SX.gma, 'talk', { hand: 1 }); SX.gma.sxYaw = -0.7; setFace(SX.gma, 'smile'); look('bal', () => head(SX.gma, -0.12), { ang: 0.26, I: 0.9 }); } },          // “Could you bring …?”：外婆转过身对外公说
           { at: 2, run: () => { walkTo(SX.gpa, new V3(-0.36, 0, -0.2), 0.9, 0.1, -Math.PI / 2, (F) => { act(F, 'w', { hand: 2, at: (i) => tinW().add(new V3(0, 0.004, i ? 0.03 : -0.03).applyAxisAngle(new V3(0, 1, 0), F.root.rotation.y)) }); SX.tinGo = { t: 0, by: F }; walkTo(F, new V3(-0.115, 0, 0.015), 0.9, 0.4, -1.35); }); } },          // bring：外公去柜子上拿零食，捧着走到文文身边
           { at: 4, run: () => { auto2('folk', 'favourite snacks'); } },
-          { at: 7, run: () => { act(SX.gma, 'w', { hand: 0, at: (i, P, t) => SX.wok.clone().add(new V3(Math.cos(t * 5) * 0.018, 0.03, Math.sin(t * 5) * 0.012)) }); SX.gma.sxYaw = 0; } },
           { at: 8, run: () => { look('bal', () => head(SX.gpa, -0.12), { ang: 0.26, I: 0.9 }); } },
+          { at: 10, run: () => { act(SX.gma, 'w', { hand: 0, at: (i, P, t) => SX.wok.clone().add(new V3(Math.cos(t * 5) * 0.018, 0.03, Math.sin(t * 5) * 0.012)) }); SX.gma.sxYaw = 0; } },
           { at: 10, run: () => { SX.tinGo = { t: 1, give: SX.wen }; act(SX.wen, 'w', { hand: 2, at: (i) => tinW().add(new V3(i ? 0.03 : -0.03, 0.004, 0).applyAxisAngle(new V3(0, 1, 0), SX.wen.root.rotation.y)) }); setFace(SX.wen, 'joy'); look('chopin', () => head(SX.wen, -0.08), { ang: 0.22, I: 0.9 }); } },          // 外公把糖盒递到文文手里
           { at: 11, run: () => { act(SX.gpa, 'none'); SX.tinLid.rotation.x = -1.7; } },          // shared：她打开盖子
           { at: 13, run: () => { SX.candyT = 0; act(SX.cou, 'w', { hand: 1, at: () => toTH(SX.cou.spine, 0.07 * SX.cou.H, 0.17 * SX.cou.H, 0.2 * SX.cou.H) }); setFace(SX.cou, 'surprise'); } },          // the snacks with my cousin：一颗糖从盒子里递到表弟手里
           { at: 15, run: () => { setFace(SX.cou, 'joy'); auto2('folk', 'the snacks'); } },
-          { at: 18, run: () => { turnTo(SX.wen, -0.115, 0.1); act(SX.wen, 'talk', { hand: 1 }); rise(SX.school, 0.1); act(SX.cou, 'none'); look('chopin', () => toTH(SX.school.g, 0, 0.05, 0), { ang: 0.26, I: 0.9 }); } },          // told Grandpa about school：她讲起学校，地上长出一座小学校
+          { at: 19, run: () => { turnTo(SX.wen, -0.115, 0.1); act(SX.wen, 'talk', { hand: 1 }); rise(SX.school, 0.1); act(SX.cou, 'none'); look('chopin', () => toTH(SX.school.g, 0, 0.05, 0), { ang: 0.26, I: 0.9 }); } },          // told Grandpa about school：她讲起学校，地上长出一座小学校
           { at: 19, run: () => { auto2('bal', 'Grandpa'); } },
           { at: 22, run: () => { setFace(SX.gpa, 'joy'); look('bal', () => head(SX.gpa, -0.12), { ang: 0.24, I: 0.9 }); } },          // He was happy
           { at: 26, run: () => { SX.flagTo = 1; act(SX.gpa, 'thumb', { hand: 0 }); } },          // to hear I was doing well at school：学校的红旗升到顶，外公竖起大拇指
           { at: 33, run: () => { rise(SX.table, 0); SX.lidUp = 1; act(SX.unc, 'w', { hand: 1, at: () => toTH(SX.lid, 0, 0.012, 0.03) }); SX.stTo = [0.6, 1, 0]; sink(SX.school, 0.6); act(SX.wen, 'none'); act(SX.gpa, 'none'); look('folk', () => toTH(SX.table.g, 0, 0.1, 0), { ang: 0.3, I: 0.8 }); } },          // When dinner was ready：蒸笼一揭，圆桌长出来
           { at: 37, run: () => { tinDrop(); SX.tin.position.set(-0.245, 0.086, -0.005); SX.tin.rotation.set(0, 0, 0); SX.wen.sitTo = 0; act(SX.wen, 'up', { hand: 1 }); setFace(SX.wen, 'joy'); look('chopin', () => head(SX.wen, -0.1), { ang: 0.22, I: 1 }); } },          // I asked, “Can I help?”：文文把糖盒放在凳上，站起来举手
-          { at: 39, run: () => { auto2('chopin', 'Can I help?'); walkTo(SX.wen, new V3(-0.16, 0, 0.09), 0.8, 0.25, 1.0); } },          // 往桌子那边走
+          { at: 39, run: () => { auto2('chopin', 'Can I help?'); walkTo(SX.wen, new V3(-0.16, 0, 0.09), 0.46, 0.06, 1.0); } },          // 往桌子那边走
         ],
         tableau: [() => { RIM.bal.to = 0.4; RIM.folk.to = 0.3; }, () => { RIM.chopin.to = 0.4; }, () => { RIM.bal.to = 0.4; }, () => { RIM.chopin.to = 0.45; }],
       },
@@ -391,7 +478,7 @@
         anchors: {
           chopin: (t) => (/^(we|us)$/i.test(t || '') ? toTH(SX.table.g, 0, 0.36, 0) : head(SX.wen, 0.07)),
           bal: (t) => (/Mum/.test(t || '') ? head(SX.mum, 0.07) : /uncle/.test(t || '') ? head(SX.unc, 0.07) : head(SX.dad, 0.07)),
-          folk: () => toTH(SX.table.g, 0, 0.2, 0.17),
+          folk: () => toTH(SX.table.g, 0, 0.12, 0.23),
         },
         beats: [
           { at: 0, run: () => { startSet('p5'); mood('candle'); SX.lgTo = 1; SX.warmTo = 0.6; SX.stTo = [0.4, 0.4, 0];
@@ -400,7 +487,7 @@
             act(SX.dad, 'w', { hand: 0, at: () => toTH(SX.table.g, 0, 0.14, 0) }); SX.dad.sxYaw = -1.0; setFace(SX.dad, 'smile'); look('bal', () => head(SX.dad, -0.12), { ang: 0.24, I: 0.9 });
             const W = SX.wen, A0r = -1.72, st = new V3(TC.x + Math.sin(A0r) * 0.245, 0, TC.z - Math.cos(A0r) * 0.245); if (vis(W)) walkTo(W, st, 0.45, 0.05, null, () => ARC(W, 0.245, A0r, SEATA[7] + 0.12, 1.75)); else { W.root.position.copy(st); W.sit = W.sitTo = 0; popIn(W); ARC(W, 0.245, A0r, SEATA[7] + 0.12, 1.75, 0.3); } } },          // “You can set the table”：爸爸指着桌子；文文沿着桌子后面走过去，走到哪个座位，哪儿就摆好一副碗筷
           { at: 5, run: () => { auto2('bal', 'Dad'); } },
-          { at: 7, run: () => { act(SX.dad, 'none'); const ord = [SX.gpa, SX.cou, SX.gma, SX.mum, SX.wen, SX.aunt, SX.unc, SX.dad], V = (x, z) => new V3(x, 0, z), via = new Map([[SX.gma, [V(-0.08, -0.29), V(-0.08, -0.09)]], [SX.aunt, [V(0.43, -0.29), V(0.44, -0.04)]], [SX.unc, [V(0.43, -0.29), V(0.45, -0.02)]]]); ord.forEach((P, k) => { const s = seatAt(k), yaw = Math.atan2(TC.x - s.x, TC.z - s.z), sit = (F) => { F.root.rotation.y = yaw; F.sxYaw = null; F.sitTo = 1; act(F, 'eat', { off: k * 1.3, sp: 2 + (k % 3) * 0.4 }); }; P.act = null; P.seatH = P === SX.cou ? 0.11 : 0.075; if (!vis(P)) { put(P, s.x, s.z, yaw); P.sit = P.sitTo = 1; act(P, 'eat', { off: k * 1.3, sp: 2 }); return; } const pts = [...(via.get(P) || []), s], d = P === SX.aunt ? 0.35 : P === SX.unc ? 0.75 : 0.05 * k, up = P.sit > 0.05 ? 0.45 : 0; P.sitTo = 0; const go = (j) => (F) => { if (j >= pts.length) return sit(F); const p = pts[j], dist = F.root.position.clone().setY(0).distanceTo(p); walkTo(F, p, Math.max(0.3, dist * 3.6), j ? 0 : d + up, null, go(j + 1)); }; go(0)(P); }); rise(SX.food, 0.4); SX.stTo = [0, 0, 1]; SX.arc = null; SX.bowlTo.fill(1); look('chopin', () => toTH(SX.table.g, 0, 0.1, 0), { ang: 0.32, I: 0.9 }); } },          // We then enjoyed all the delicious food：一家人围着坐下，一桌菜长出来、冒着热气
+          { at: 7, run: () => { act(SX.dad, 'none'); const ord = [SX.gpa, SX.cou, SX.gma, SX.mum, SX.wen, SX.aunt, SX.unc, SX.dad], V = (x, z) => new V3(x, 0, z), via = new Map([[SX.gma, [V(-0.08, -0.29), V(-0.08, -0.09)]], [SX.aunt, [V(0.43, -0.29), V(0.44, -0.04)]], [SX.unc, [V(0.43, -0.29), V(0.45, -0.02)]]]); ord.forEach((P, k) => { const s = seatAt(k), yaw = Math.atan2(TC.x - s.x, TC.z - s.z), sit = (F) => { F.root.rotation.y = yaw; F.sxYaw = null; F.sitTo = 1; act(F, 'eat', { off: k * 1.3, sp: 2 + (k % 3) * 0.4 }); }; P.act = null; P.seatH = P === SX.cou ? 0.11 : 0.075; if (!vis(P)) { put(P, s.x, s.z, yaw); P.sit = P.sitTo = 1; act(P, 'eat', { off: k * 1.3, sp: 2 }); return; } const pts = [...(via.get(P) || []), s], d = P === SX.aunt ? 0.32 : P === SX.unc ? 0 : 0.05 * k, up = P.sit > 0.05 ? 0.45 : 0; P.sitTo = 0; const go = (j) => (F) => { if (j >= pts.length) return sit(F); const p = pts[j], dist = F.root.position.clone().setY(0).distanceTo(p); walkTo(F, p, Math.max(0.18, dist * (P === SX.aunt || P === SX.unc ? 2.45 : 3.6)), j ? 0 : d + up, null, go(j + 1)); }; go(0)(P); }); rise(SX.food, 0.4); SX.stTo = [0, 0, 1]; SX.arc = null; SX.bowlTo.fill(1); look('chopin', () => toTH(SX.table.g, 0, 0.1, 0), { ang: 0.32, I: 0.9 }); } },          // We then enjoyed all the delicious food：一家人围着坐下，一桌菜长出来、冒着热气
           { at: 12, run: () => { auto2('folk', 'delicious food'); } },
           { at: 14, run: () => { act(SX.mum, 'w', { hand: 0, at: () => head(SX.mum, -0.11).add(new V3(0, 0, 0.01)) }); setFace(SX.mum, 'joy'); SX.warmTo = 1; SX.homeGlowTo = 1; look('folk', () => toTH(SX.table.g, 0, 0.12, 0), { ang: 0.3, I: 1 }); } },          // “Mm, the familiar taste of home!”：妈妈尝了一口，闭上眼笑；一桌菜和灯笼一起暖起来
           { at: 17, run: () => { auto2('folk', 'taste of home'); } },
@@ -408,13 +495,13 @@
           { at: 21, run: () => { look('bal', () => head(SX.mum, -0.12), { ang: 0.22, I: 0.9 }); } },
           { at: 25, run: () => { SX.unc.sitTo = 0; act(SX.unc, 'talk', { hand: 2, sp: 1.6 }); SX.unc.talkT = 0; look('bal', () => head(SX.unc, -0.12), { ang: 0.24, I: 1 }); for (const P of SX.all) if (P !== SX.unc) { P.act = { k: 'eat', off: 0, sp: 0.6 }; } } },          // my uncle told us some jokes：舅舅站起来，比划着讲笑话
           { at: 26, run: () => { auto2('bal', 'my uncle'); } },
-          { at: 32, run: () => { SX.unc.talkT = -1; for (const P of SX.all) { P.laughTo = 1; setFace(P, 'joy'); act(P, 'laugh'); } SX.unc.sitTo = 1; look('chopin', () => toTH(SX.table.g, 0, 0.12, 0), { ang: 0.34, I: 1 }); } },          // we had a good laugh：大家笑成一团
+          { at: 35, run: () => { SX.unc.talkT = -1; for (const P of SX.all) { P.laughTo = 1; setFace(P, 'joy'); act(P, 'laugh'); } SX.unc.sitTo = 1; look('chopin', () => toTH(SX.table.g, 0, 0.12, 0), { ang: 0.34, I: 1 }); } },          // we had a good laugh：大家笑成一团
         ],
         tableau: [() => { RIM.bal.to = 0.35; }, () => { RIM.folk.to = 0.4; RIM.chopin.to = 0.3; }, () => { RIM.folk.to = 0.45; RIM.bal.to = 0.25; }, () => { RIM.chopin.to = 0.4; RIM.bal.to = 0.3; }],
       },
       p6: {
         anchors: {
-          chopin: (t) => (/hand/.test(t || '') ? mid(SX.wen, SX.gma, -0.12) : head(SX.wen, 0.07)),
+          chopin: (t) => (/hand/.test(t || '') ? mid(SX.wen, SX.gma, 0.14) : head(SX.wen, 0.07)),
           bal: (t) => (/Mum|you/.test(t || '') ? head(SX.mum, 0.07) : head(SX.gma, 0.07)),
           folk: (t) => (/tear/.test(t || '') ? head(SX.mum, 0.15) : toTH(SX.house.g, 0, 0.32, 0.05)),
         },
@@ -501,10 +588,11 @@
       // 第 2 段：火车、钟、汽车、雪路、箱子
       if (SX.trainGo) { const g = SX.trainGo; g.t += dt / g.dur; if (g.t >= 0) { const k = clamp01(g.t), e = g.x1 > g.x0 ? ease(k) : g.x0 > g.x1 && g.x0 > 0.3 ? 1 - (1 - k) ** 2 : k * k; SX.trainX = g.x0 + (g.x1 - g.x0) * e; if (k >= 1) SX.trainGo = null; } }
       if (SX.train.visible) { SX.train.position.x = SX.trainX; SX.cars.forEach((c, i) => { const f = SX.trainX + i * (CAR + 0.006) - CAR / 2, b = f + CAR; c.visible = f < PORT_R && b > PORT_L; }); if (SX.trainX < -0.6) SX.train.visible = false; }          // 车厢只在两座山之间露出来（在山肚子里时藏着）
-      SX.clockK = SX.clockTo > SX.clockK ? Math.min(SX.clockTo, SX.clockK + dt / 3.4) : SX.clockTo; { const h = 7 + SX.clockK * (16 / 3); SX.hourH.rotation.z = -(h / 12) * Math.PI * 2; SX.minH.rotation.z = -(h - 7) * Math.PI * 2; SX.sectors.forEach((s, k) => { const end = 8 + k + (k < 5 ? 0 : -2 / 3); s.material.opacity = damp(s.material.opacity, h >= end - 0.02 ? 0.85 : 0, 8, dt); }); }          // 钟：7 点走到 12 点 20，走过的每个钟头染红一格
+      SX.clockK = SX.clockTo > SX.clockK ? Math.min(SX.clockTo, SX.clockK + dt / 2.05) : SX.clockTo; { const h = 7 + SX.clockK * (16 / 3); SX.hourH.rotation.z = -(h / 12) * Math.PI * 2; SX.minH.rotation.z = -(h - 7) * Math.PI * 2; SX.sectors.forEach((s, k) => { const end = 8 + k + (k < 5 ? 0 : -2 / 3); s.material.opacity = damp(s.material.opacity, h >= end - 0.02 ? 0.85 : 0, 8, dt); }); }          // 钟：7 点走到 12 点 20，走过的每个钟头染红一格
       if (SX.busGo) { const g = SX.busGo; g.t += dt / g.dur; if (g.t >= 0) { const k = clamp01(g.t); SX.busU = g.u0 + (g.u1 - g.u0) * (g.sinkAt != null ? k * k : 1 - (1 - k) ** 2); if (g.sinkAt != null && k > g.sinkAt) SX.busK = Math.max(0.001, 1 - (k - g.sinkAt) / (1 - g.sinkAt)); if (k >= 1) { SX.busGo = null; if (g.sinkAt != null) SX.bus.visible = false; } } }
       if (SX.bus.visible) { const u = Math.max(0.001, Math.min(0.999, SX.busU)), p = SX.roadC.getPointAt(u), tg = SX.roadC.getTangentAt(u); SX.bus.position.set(p.x, 0, p.z); SX.bus.rotation.y = Math.atan2(tg.x, tg.z); SX.bus.scale.set(1, SX.busK, 1); if (SX.busGo && SX.busU + 0.14 > SX.roadTo) SX.roadTo = Math.min(1, SX.busU + 0.14); }
-      SX.roadK = damp(SX.roadK, SX.roadTo, 1.5, dt); SX.road.geometry.setDrawRange(0, Math.floor(SX.roadN * clamp01(SX.roadK)) * 6);
+      SX.roadK = damp(SX.roadK, SX.roadTo, 1.5, dt); const roadSteps = Math.round(SX.roadN * clamp01(SX.roadK));
+      SX.roadParts.forEach((part, i) => { const n = Math.max(0, Math.min(10, roadSteps - i * 10)); part.visible = n > 0; part.geometry.setDrawRange(0, n * 6); });
       SX.suitK = damp(SX.suitK, SX.suitTo, 5, dt); SX.suit.visible = SX.suitK > 0.01; if (SX.suit.visible) { SX.suit.scale.setScalar(Math.max(0.001, SX.suitK)); const B = SX.suitBy; if (B && vis(B)) { const yaw = B.root.rotation.y, side = B === SX.gpa ? -1 : 1, bx = B.root.position.x - Math.sin(yaw) * 0.075 + Math.cos(yaw) * 0.025 * side, bz = B.root.position.z - Math.cos(yaw) * 0.075 - Math.sin(yaw) * 0.025 * side; SX.suit.position.x = damp(SX.suit.position.x, bx, 10, dt); SX.suit.position.z = damp(SX.suit.position.z, bz, 10, dt); SX.suit.rotation.set(0, yaw + Math.PI, 0); SX.suit.rotateX(B.walking ? -0.38 : -0.12); SX.suit.position.y = 0; } }          // 拉着走的时候箱子斜着跟在后面
       // 第 3–5 段：灶台的火、热气、蒸笼盖、饺子
       if (SX.room.g.visible) { SX.fire.emissiveIntensity = 0.9 + 0.35 * Math.sin(t * 11) * Math.sin(t * 7.3); SX.lidUpK = damp(SX.lidUpK || 0, SX.lidUp || 0, 4, dt); SX.lid.position.set(SX.lid0.x - 0.012 * SX.lidUpK, SX.lid0.y + 0.07 * SX.lidUpK, SX.lid0.z + 0.012 * SX.lidUpK); SX.lid.rotation.x = SX.lidUpK * 0.5;
@@ -528,7 +616,10 @@
     const auto2 = (ref, text) => { for (const g of GW) if (!g.tap) g.out = true; PH.phrase(ref, text, 'auto'); };          // 读到关键短语：它从它说的那个人、那样东西身上升起来
     const LESSON_ENTS = () => ({          // 画面里能点、能亮的东西（这一课）
       wenwen: [SX.wen.root], dad: [SX.dad.root], mum: [SX.mum.root], grandpa: [SX.gpa.root], grandma: [SX.gma.root], aunt: [SX.aunt.root], uncle: [SX.unc.root], cousin: [SX.cou.root],
-      family: [SX.wen.root, SX.mum.root, SX.dad.root], parents: [SX.mum.root, SX.dad.root], cooks: SX.cooks.map((P) => P.root), elders: [SX.gpa.root, SX.cou.root], everyone: SX.all.map((P) => P.root),
-      festival: [SX.fest], hainan: [SX.island.g], hometown: CUR === 'p1' ? [SX.homeM.g] : [SX.house.g], train: [SX.train], clock: [SX.clockG], bus: [SX.bus], village: [SX.house.g, SX.house2.g, SX.trees.g], road: [SX.road],
-      luggage: [SX.suit], house: CUR === 'p2' || CUR === 'p6' ? [SX.house.g] : [SX.room.g], kitchen: [SX.kitchen], snacks: [SX.tin, SX.candy], school: [SX.school.g], table: [SX.table.g], food: [SX.food.g], tears: SX.tears, hands: [SX.wen.root, SX.gma.root],
+      addressedMum: [SX.mum.root],          // your mum’s 的限定词随妈妈亮；人名没读到前，点妈妈不弹 your
+      family: [SX.wen.root, SX.mum.root, SX.dad.root], parents: [SX.dad.root, SX.mum.root], cooks: SX.cooks.map((P) => P.root), elders: [SX.gpa.root, SX.cou.root], everyone: SX.all.map((P) => P.root),
+      festival: [SX.fest], hainan: [SX.island.g], hometown: CUR === 'p1' ? [SX.homeM.g] : [SX.house.g], train: [SX.train], clock: [SX.clockG], bus: [SX.bus], village: [SX.house.g, SX.house2.g, SX.trees.g], road: [...SX.roadParts.slice(7), ...SX.roadParts.slice(0, 7)], roadEnd: SX.roadParts.slice(-2),
+      scarves: [SX.gpa.scarfT, SX.cou.scarfT].filter(Boolean), listeners: SX.all.filter((P) => P !== SX.unc).map((P) => P.root),
+      supperPrep: [...SX.supperPrep.slice(1), SX.supperPrep[0], ...SX.dumps], eyes: [SX.mumFace.leftEye, SX.mumFace.rightEye], face: [SX.mum.head], dadMouth: [SX.dadFace.mouth], mumMouth: [SX.mumFace.mouth],
+      luggage: [SX.suit], house: CUR === 'p2' || CUR === 'p6' ? [SX.house.g] : SX.houseShell, kitchen: SX.cookingArea, snacks: [SX.tin, SX.candy], school: [SX.school.g], table: [SX.tableBody], food: SX.servedFood, tears: SX.tears, hands: SX.wen.hand,
     });

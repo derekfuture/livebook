@@ -2,11 +2,11 @@
  "p1": {
   "0": {
    "w": "My",
-   "pos": "pron",
-   "posL": "Possessive Pronoun · 形容词性物主代词",
+   "pos": "det",
+   "posL": "Possessive determiner · 形容词性物主代词",
    "ipa": "/maɪ/",
    "mean": "我的",
-   "se": "定语",
+   "se": "限定词",
    "lk": [
     [
      1,
@@ -48,7 +48,8 @@
     [
      3,
      "complement · 表语",
-     "on 13th June"
+     "on 13th June",
+     "表语"
     ]
    ]
   },
@@ -60,6 +61,10 @@
    "mean": "在（某一天）",
    "se": "介词",
    "lk": [
+    [
+     1,
+     "subject · 主语"
+    ],
     [
      5,
      "object of prep · 介词宾语",
@@ -108,6 +113,10 @@
    "mean": "在（那天）",
    "se": "介词",
    "lk": [
+    [
+     11,
+     "predicate · 谓语"
+    ],
     [
      8,
      "object of prep · 介词宾语",
@@ -234,7 +243,8 @@
     [
      14,
      "prep phrase · 介词",
-     "with eggs"
+     "with eggs",
+     "定语"
     ]
    ],
    "ch": "birthday noodles 生日面（长寿面）",
@@ -461,11 +471,11 @@
   },
   "26": {
    "w": "my",
-   "pos": "pron",
-   "posL": "Possessive Pronoun · 形容词性物主代词",
+   "pos": "det",
+   "posL": "Possessive determiner · 形容词性物主代词",
    "ipa": "/maɪ/",
    "mean": "我的",
-   "se": "定语",
+   "se": "限定词",
    "lk": [
     [
      27,
@@ -671,7 +681,8 @@
     [
      38,
      "prep phrase · 介词",
-     "in our village"
+     "in our village",
+     "定语"
     ]
    ],
    "ch": "under the big tree 在大树下"
@@ -698,11 +709,11 @@
   },
   "39": {
    "w": "our",
-   "pos": "pron",
-   "posL": "Possessive Pronoun · 形容词性物主代词",
+   "pos": "det",
+   "posL": "Possessive determiner · 形容词性物主代词",
    "ipa": "/ˈaʊə(r)/",
    "mean": "我们的",
-   "se": "定语",
+   "se": "限定词",
    "lk": [
     [
      40,
@@ -881,7 +892,7 @@
    "posL": "Verb (Base) · 动词原形",
    "ipa": "/rɪˈmembə(r)/",
    "mean": "记住；想起",
-   "se": "宾补",
+   "se": "宾语补足语",
    "lk": [
     [
      47,
@@ -939,6 +950,12 @@
    "se": "介词",
    "lk": [
     [
+     51,
+     "noun · 中心词",
+     "fun times",
+     "宾语"
+    ],
+    [
      54,
      "object of prep · 介词宾语",
      "my family"
@@ -948,11 +965,11 @@
   },
   "53": {
    "w": "my",
-   "pos": "pron",
-   "posL": "Possessive Pronoun · 形容词性物主代词",
+   "pos": "det",
+   "posL": "Possessive determiner · 形容词性物主代词",
    "ipa": "/maɪ/",
    "mean": "我的",
-   "se": "定语",
+   "se": "限定词",
    "lk": [
     [
      54,
@@ -1068,7 +1085,7 @@
    "posL": "Verb (Base) · 动词原形",
    "ipa": "/plɑːnt/",
    "mean": "种；栽",
-   "se": "宾语",
+   "se": "不定式短语作宾语",
    "lk": [
     [
      58,
@@ -1140,6 +1157,10 @@
    "se": "介词",
    "lk": [
     [
+     60,
+     "verb · 动作"
+    ],
+    [
      67,
      "object of prep · 介词宾语",
      "my 14th birthday"
@@ -1149,11 +1170,11 @@
   },
   "65": {
    "w": "my",
-   "pos": "pron",
-   "posL": "Possessive Pronoun · 形容词性物主代词",
+   "pos": "det",
+   "posL": "Possessive determiner · 形容词性物主代词",
    "ipa": "/maɪ/",
    "mean": "我的",
-   "se": "定语",
+   "se": "限定词",
    "lk": [
     [
      67,
@@ -1258,7 +1279,7 @@
    "posL": "Verb (Base) · 动词原形",
    "ipa": "/wɒtʃ/",
    "mean": "看着",
-   "se": "宾语",
+   "se": "不定式短语作宾语",
    "lk": [
     [
      69,
@@ -1300,7 +1321,7 @@
    "posL": "Verb (Base) · 动词原形",
    "ipa": "/ɡrəʊ/",
    "mean": "生长；长大",
-   "se": "宾补",
+   "se": "宾语补足语",
    "lk": [
     [
      71,
@@ -1354,7 +1375,7 @@
    "posL": "Question Word · 疑问副词",
    "ipa": "/wen/",
    "mean": "什么时候",
-   "se": "状语",
+   "se": "表语",
    "lk": [
     [
      77,
@@ -1385,11 +1406,11 @@
   },
   "78": {
    "w": "your",
-   "pos": "pron",
-   "posL": "Possessive Pronoun · 形容词性物主代词",
+   "pos": "det",
+   "posL": "Possessive determiner · 形容词性物主代词",
    "ipa": "/jɔː(r)/",
    "mean": "你的",
-   "se": "定语",
+   "se": "限定词",
    "lk": [
     [
      79,
@@ -1598,7 +1619,7 @@
    "posL": "Verb (Base) · 动词原形",
    "ipa": "/plɑːnt/",
    "mean": "种",
-   "se": "真正的主语",
+   "se": "不定式短语作真正主语",
    "lk": [
     [
      0,
@@ -1650,6 +1671,10 @@
    "se": "介词",
    "lk": [
     [
+     5,
+     "verb · 动作"
+    ],
+    [
      10,
      "object of prep · 介词宾语",
      "your birthday"
@@ -1659,11 +1684,11 @@
   },
   "9": {
    "w": "your",
-   "pos": "pron",
-   "posL": "Possessive Pronoun · 形容词性物主代词",
+   "pos": "det",
+   "posL": "Possessive determiner · 形容词性物主代词",
    "ipa": "/jɔː(r)/",
    "mean": "你的（指于小明）",
-   "se": "定语",
+   "se": "限定词",
    "lk": [
     [
      10,
@@ -1692,11 +1717,11 @@
   },
   "11": {
    "w": "My",
-   "pos": "pron",
-   "posL": "Possessive Pronoun · 形容词性物主代词",
+   "pos": "det",
+   "posL": "Possessive determiner · 形容词性物主代词",
    "ipa": "/maɪ/",
    "mean": "我的",
-   "se": "定语",
+   "se": "限定词",
    "lk": [
     [
      12,
@@ -1737,7 +1762,8 @@
     [
      14,
      "complement · 表语",
-     "on 28th July"
+     "on 28th July",
+     "表语"
     ]
    ]
   },
@@ -1749,6 +1775,10 @@
    "mean": "在（某一天）",
    "se": "介词",
    "lk": [
+    [
+     12,
+     "subject · 主语"
+    ],
     [
      16,
      "object of prep · 介词宾语",
@@ -1877,6 +1907,10 @@
    "se": "介词",
    "lk": [
     [
+     19,
+     "verb · 动作"
+    ],
+    [
      24,
      "object of prep · 介词宾语",
      "my friends"
@@ -1886,11 +1920,11 @@
   },
   "23": {
    "w": "my",
-   "pos": "pron",
-   "posL": "Possessive Pronoun · 形容词性物主代词",
+   "pos": "det",
+   "posL": "Possessive determiner · 形容词性物主代词",
    "ipa": "/maɪ/",
    "mean": "我的",
-   "se": "定语",
+   "se": "限定词",
    "lk": [
     [
      24,
@@ -1938,7 +1972,7 @@
    "posL": "Verb (Base) · 动词原形",
    "ipa": "/ˈselɪbreɪt/",
    "mean": "庆祝",
-   "se": "状语",
+   "se": "目的状语",
    "lk": [
     [
      19,
@@ -1949,11 +1983,11 @@
   },
   "27": {
    "w": "My",
-   "pos": "pron",
-   "posL": "Possessive Pronoun · 形容词性物主代词",
+   "pos": "det",
+   "posL": "Possessive determiner · 形容词性物主代词",
    "ipa": "/maɪ/",
    "mean": "我的",
-   "se": "定语",
+   "se": "限定词",
    "lk": [
     [
      28,
@@ -2016,11 +2050,11 @@
   },
   "31": {
    "w": "my",
-   "pos": "pron",
-   "posL": "Possessive Pronoun · 形容词性物主代词",
+   "pos": "det",
+   "posL": "Possessive determiner · 形容词性物主代词",
    "ipa": "/maɪ/",
    "mean": "我的",
-   "se": "定语",
+   "se": "限定词",
    "lk": [
     [
      34,
@@ -2150,7 +2184,7 @@
     38,
     39
    ],
-   "head": "“Happy Birthday”"
+   "head": "Happy Birthday"
   },
   "39": {
    "w": "Birthday”",
@@ -2171,7 +2205,7 @@
     38,
     39
    ],
-   "head": "“Happy Birthday”"
+   "head": "Happy Birthday"
   },
   "40": {
    "w": "song,",
@@ -2526,11 +2560,11 @@
   },
   "61": {
    "w": "my",
-   "pos": "pron",
-   "posL": "Possessive Pronoun · 形容词性物主代词",
+   "pos": "det",
+   "posL": "Possessive determiner · 形容词性物主代词",
    "ipa": "/maɪ/",
    "mean": "我的",
-   "se": "定语",
+   "se": "限定词",
    "lk": [
     [
      62,
@@ -2563,11 +2597,11 @@
   },
   "63": {
    "w": "My",
-   "pos": "pron",
-   "posL": "Possessive Pronoun · 形容词性物主代词",
+   "pos": "det",
+   "posL": "Possessive determiner · 形容词性物主代词",
    "ipa": "/maɪ/",
    "mean": "我的",
-   "se": "定语",
+   "se": "限定词",
    "lk": [
     [
      64,
@@ -2613,7 +2647,8 @@
     [
      68,
      "prep phrase · 介词",
-     "on the door"
+     "on the door",
+     "地点状语"
     ]
    ],
    "ch": "mark my height 给我量身高、画记号",
@@ -2621,11 +2656,11 @@
   },
   "66": {
    "w": "my",
-   "pos": "pron",
-   "posL": "Possessive Pronoun · 形容词性物主代词",
+   "pos": "det",
+   "posL": "Possessive determiner · 形容词性物主代词",
    "ipa": "/maɪ/",
    "mean": "我的",
-   "se": "定语",
+   "se": "限定词",
    "lk": [
     [
      67,
@@ -2660,6 +2695,10 @@
    "mean": "在……上",
    "se": "介词",
    "lk": [
+    [
+     65,
+     "predicate · 谓语"
+    ],
     [
      70,
      "object of prep · 介词宾语",
@@ -2787,7 +2826,7 @@
    "posL": "Verb (Base) · 动词原形",
    "ipa": "/lʊk/",
    "mean": "看",
-   "se": "真正的主语",
+   "se": "不定式短语作真正主语",
    "lk": [
     [
      73,
@@ -2966,7 +3005,7 @@
    "posL": "Verb (Base) · 动词原形",
    "ipa": "/duː/",
    "mean": "做",
-   "se": "宾语",
+   "se": "不定式短语作宾语",
    "lk": [
     [
      85,
@@ -2985,7 +3024,7 @@
    "pos": "pron",
    "posL": "Indefinite Pronoun · 不定代词",
    "ipa": "/ˈsʌmθɪŋ/",
-   "mean": "某件事；一些事",
+   "mean": "某件事",
    "se": "宾语",
    "lk": [
     [
@@ -3019,7 +3058,7 @@
    "pos": "det",
    "posL": "Determiner · 限定词",
    "ipa": "/ˈeni/",
-   "mean": "任何；一些（用在问句里）",
+   "mean": "什么（好主意）",
    "se": "限定词",
    "lk": [
     [

@@ -2,8 +2,8 @@
  "p1": {
   "words": {
    "0": {
-    "ent": "boy",
-    "focus": 1
+    "ent": "cal",
+    "focus": 5
    },
    "1": {
     "ent": "cal",
@@ -14,8 +14,10 @@
     "focus": 2
    },
    "3": {
-    "ent": "cal",
-    "focus": 5
+    "ent": "boy",
+    "focus": 5,
+    "ground": "cal",
+    "play": false
    },
    "4": {
     "ent": "cal",
@@ -26,8 +28,10 @@
     "focus": 5
    },
    "6": {
-    "ent": "cal",
-    "focus": 8
+    "ent": "eating",
+    "focus": 15,
+    "ground": "cal",
+    "play": false
    },
    "7": {
     "ent": "cal",
@@ -59,8 +63,10 @@
     "focus": 13
    },
    "14": {
-    "ent": "eggs",
-    "focus": 15
+    "ent": "noodles",
+    "focus": 15,
+    "ground": "eggs",
+    "play": false
    },
    "15": {
     "ent": "eggs",
@@ -88,7 +94,9 @@
    },
    "21": {
     "ent": "",
-    "focus": 21
+    "focus": 21,
+    "ground": "",
+    "play": false
    },
    "22": {
     "ent": "",
@@ -115,16 +123,16 @@
     "focus": 29
    },
    "28": {
-    "ent": "family",
-    "focus": 29
+    "ent": "",
+    "focus": 28
    },
    "29": {
     "ent": "boy",
     "focus": 29
    },
    "30": {
-    "ent": "camera",
-    "focus": 32,
+    "ent": "shot",
+    "focus": 33,
     "play": 30
    },
    "31": {
@@ -136,13 +144,15 @@
     "focus": 33
    },
    "33": {
-    "ent": "family",
+    "ent": "together",
     "focus": 33
    },
    "34": {
-    "ent": "under",
+    "ent": "together",
     "focus": 37,
-    "viz": "under"
+    "viz": "under",
+    "ground": "tree",
+    "play": false
    },
    "35": {
     "ent": "tree",
@@ -157,8 +167,10 @@
     "focus": 37
    },
    "38": {
-    "ent": "village",
-    "focus": 40
+    "ent": "tree",
+    "focus": 40,
+    "ground": "village",
+    "play": false
    },
    "39": {
     "ent": "village",
@@ -178,7 +190,7 @@
     "play": false
    },
    "43": {
-    "ent": "camera",
+    "ent": "photo",
     "focus": 44,
     "play": false
    },
@@ -217,8 +229,10 @@
     "focus": 51
    },
    "52": {
-    "ent": "family",
-    "focus": 54
+    "ent": "photo",
+    "focus": 54,
+    "ground": "family",
+    "play": false
    },
    "53": {
     "ent": "family",
@@ -241,8 +255,8 @@
     "focus": 57
    },
    "58": {
-    "ent": "boy",
-    "focus": 59,
+    "ent": "",
+    "focus": 58,
     "play": false
    },
    "59": {
@@ -251,7 +265,7 @@
    },
    "60": {
     "ent": "planting",
-    "focus": 63,
+    "focus": 62,
     "play": 60
    },
    "61": {
@@ -267,8 +281,10 @@
     "focus": 63
    },
    "64": {
-    "ent": "tag",
-    "focus": 67
+    "ent": "sapling",
+    "focus": 67,
+    "ground": "tag",
+    "play": false
    },
    "65": {
     "ent": "tag",
@@ -309,8 +325,10 @@
     "play": 73
    },
    "74": {
-    "ent": "growWith",
-    "focus": 75
+    "ent": "sapling",
+    "focus": 75,
+    "ground": "boy",
+    "play": false
    },
    "75": {
     "ent": "boy",
@@ -355,29 +373,23 @@
   },
   "pins": {
    "boy": "I",
-   "cal": "13th June",
    "tree": "big tree",
    "sapling": "small tree",
+   "cal": "13th June",
    "noodles": "birthday noodles",
    "eggs": "eggs",
    "strand": "Long noodles",
    "family": "my family",
-   "camera": "take a photo",
    "photo": "photo",
-   "under": "under",
    "village": "our village",
-   "tag": "14th birthday",
-   "planting": "plant",
-   "watching": "watch",
-   "growWith": "grow with me",
-   "lookphoto": "remember",
-   "eating": "eat"
+   "tag": "14th birthday"
   },
   "pick": [
    "boy",
    "cal",
    "noodles",
    "eggs",
+   "strand",
    "family",
    "photo",
    "tree",
@@ -393,8 +405,8 @@
     "focus": 0
    },
    "1": {
-    "ent": "",
-    "focus": 1
+    "ent": "idea",
+    "focus": 7
    },
    "2": {
     "ent": "judy",
@@ -422,20 +434,22 @@
     "focus": 7
    },
    "8": {
-    "ent": "",
-    "focus": 8
+    "ent": "sapling",
+    "focus": 10,
+    "ground": "tag",
+    "play": false
    },
    "9": {
     "ent": "xm",
     "focus": 9
    },
    "10": {
-    "ent": "",
+    "ent": "tag",
     "focus": 10
    },
    "11": {
-    "ent": "judy",
-    "focus": 11
+    "ent": "cal",
+    "focus": 16
    },
    "12": {
     "ent": "cal",
@@ -446,8 +460,10 @@
     "focus": 13
    },
    "14": {
-    "ent": "cal",
-    "focus": 16
+    "ent": "judy",
+    "focus": 16,
+    "ground": "cal",
+    "play": false
    },
    "15": {
     "ent": "cal",
@@ -479,8 +495,10 @@
     "focus": 24
    },
    "22": {
-    "ent": "friends",
-    "focus": 24
+    "ent": "judy",
+    "focus": 24,
+    "ground": "friends",
+    "play": false
    },
    "23": {
     "ent": "friends",
@@ -512,9 +530,9 @@
     "focus": 29
    },
    "30": {
-    "ent": "mom",
+    "ent": "madeCake",
     "focus": 34,
-    "play": 27
+    "play": false
    },
    "31": {
     "ent": "cake",
@@ -538,21 +556,21 @@
    },
    "36": {
     "ent": "everyone",
-    "focus": 40,
+    "focus": 38,
     "play": 35
    },
    "37": {
-    "ent": "",
+    "ent": "everyone",
     "focus": 37
    },
    "38": {
     "ent": "everyone",
-    "focus": 40,
+    "focus": 38,
     "play": false
    },
    "39": {
     "ent": "everyone",
-    "focus": 40,
+    "focus": 39,
     "play": false
    },
    "40": {
@@ -574,12 +592,12 @@
    },
    "44": {
     "ent": "judy",
-    "focus": 46,
+    "focus": 44,
     "play": 43
    },
    "45": {
     "ent": "judy",
-    "focus": 46
+    "focus": 45
    },
    "46": {
     "ent": "judy",
@@ -616,7 +634,7 @@
    },
    "54": {
     "ent": "eat",
-    "focus": 56,
+    "focus": 54,
     "play": 52
    },
    "55": {
@@ -662,7 +680,7 @@
    },
    "65": {
     "ent": "marking",
-    "focus": 70,
+    "focus": 65,
     "play": 63
    },
    "66": {
@@ -674,8 +692,10 @@
     "focus": 67
    },
    "68": {
-    "ent": "door",
-    "focus": 70
+    "ent": "newMark",
+    "focus": 70,
+    "ground": "door",
+    "play": false
    },
    "69": {
     "ent": "door",
@@ -713,9 +733,10 @@
     "play": 75
    },
    "77": {
-    "ent": "lookMarks",
+    "ent": "judy",
     "focus": 80,
-    "play": false
+    "play": false,
+    "ground": "marks"
    },
    "78": {
     "ent": "marks",
@@ -754,8 +775,8 @@
     "focus": 86
    },
    "87": {
-    "ent": "judy",
-    "focus": 89,
+    "ent": "",
+    "focus": 87,
     "play": false
    },
    "88": {
@@ -781,27 +802,18 @@
   },
   "pins": {
    "judy": "I",
+   "mom": "mother",
+   "dad": "father",
+   "friends": "friends",
+   "xm": "your",
+   "sapling": "tree",
    "cal": "28th July",
    "cake": "cake",
-   "marks": "marks",
-   "xm": "your",
-   "idea": "idea",
-   "sapling": "tree",
-   "party": "party",
-   "friends": "friends",
-   "mom": "mother",
-   "everyone": "Everyone · sings",
    "candles": "candles",
-   "blow": "blow out",
-   "kids": "we",
-   "eat": "enjoy",
    "gifts": "gifts",
-   "opening": "open",
-   "dad": "father",
-   "marking": "marks",
-   "height": "height",
    "door": "door",
-   "lookMarks": "look at"
+   "marks": "marks",
+   "tag": "birthday"
   },
   "pick": [
    "xm",
@@ -815,7 +827,8 @@
    "gifts",
    "dad",
    "door",
-   "marks"
+   "marks",
+   "tag"
   ]
  }
 }
