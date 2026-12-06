@@ -71,6 +71,9 @@ export function createWorldStyle(THREE, opts = {}) {
     lbwHatchQ: { value: new V4(O.hatchMid, O.crease * 2, O.redKeep, O.fgKeep) },
     lbwRimP: { value: new V4(O.rimBand, O.rimMix, 2, O.rimAdd) },
     lbwBg: { value: new V4(O.bgLine, O.brush, 0, 0) },
+    lbwSkyF: { value: new V3(1, 1, 1) },          // 天色：前景（人物、主角）、背景各乘一个颜色；默认 1 = 不变。夜里前景暗得少、背景暗得多
+    lbwSkyB: { value: new V3(1, 1, 1) },
+    lbwAcc: { value: new V4(1, 0, 0, 0) },          // 强调色：w = 0 用原来的红色判断；w = 1 换成 rgb 这个色相
     lbwHA: { value: new V3(-0.29, 0.86, 0.42).normalize() },
     lbwHB: { value: new V3(1, 0, 0) },
     lbwHC: { value: new V3(0, 0, 1) },
@@ -99,6 +102,9 @@ uniform vec4 lbwHatchP;
 uniform vec4 lbwHatchQ;
 uniform vec4 lbwRimP;
 uniform vec4 lbwBg;
+uniform vec3 lbwSkyF;
+uniform vec3 lbwSkyB;
+uniform vec4 lbwAcc;
 uniform vec3 lbwHA;
 uniform vec3 lbwHB;
 uniform vec3 lbwHC;
@@ -202,7 +208,8 @@ ${LIGHT_LOOPS}
   float lbwT = mix(lbwPal.w, mix(lbwPal.z, 1.0, lbwLit), lbwNd);
   vec3 lbwInkS = lbwToS(lbwInk);
   vec3 lbwC = lbwToS(diffuseColor.rgb);
-  float lbwRed = clamp((lbwC.r - max(lbwC.g, lbwC.b)) * 3.0 - 0.15, 0.0, 1.0) * lbwHatchQ.z;          // redKeep：红色不去饱和、不提白（一片灰里只留几处红）
+  float lbwRed = clamp((lbwC.r - max(lbwC.g, lbwC.b)) * 3.0 - 0.15, 0.0, 1.0) * lbwHatchQ.z;
+  if (lbwAcc.w > 0.5) { vec3 lbwCd = lbwC - vec3(lbwLuma(lbwC)), lbwAd = lbwAcc.rgb - vec3(lbwLuma(lbwAcc.rgb)); float lbwCh = max(max(lbwC.r, lbwC.g), lbwC.b) - min(min(lbwC.r, lbwC.g), lbwC.b); lbwRed = clamp(lbwCh * 3.0 - 0.15, 0.0, 1.0) * smoothstep(0.8, 0.93, dot(normalize(lbwCd + 1e-5), normalize(lbwAd + 1e-5))) * lbwHatchQ.z; }          // 换了强调色：只留和它同一色相、够鲜艳的颜色          // redKeep：红色不去饱和、不提白（一片灰里只留几处红）
 #ifdef LBW_FG
   float lbwKeep = max(lbwRed, lbwHatchQ.w);          // 前景（人物、琴）：fgKeep 时颜色原样、不提白，黑是黑、白是白
 #else
@@ -256,7 +263,12 @@ ${LIGHT_LOOPS}
   lbwC = mix(lbwC, lbwToS(lbwRim / max(lbwRm, 1e-4)), lbwRb * lbwRimP.y);
   vec2 lbwPx = gl_FragCoord.xy / max(lbwRimP.z, 1.0);
   lbwC *= 1.0 + lbwHatchP.w * (0.6 * (lbwHash2(floor(lbwPx)) - 0.5) + (lbwNoise3(vec3(lbwPx * 0.2, 0.5)) - 0.5));
-  outgoingLight = lbwToL(lbwC) + lbwEm0 + lbwRim * lbwRimP.w;
+#ifdef LBW_FG
+  lbwC *= lbwSkyF;
+#else
+  lbwC *= lbwSkyB;
+#endif
+  outgoingLight = lbwToL(lbwC) + lbwEm0 + lbwRim * lbwRimP.w;          // 发光的（窗、灯、火）在天色之后加：夜里照样亮
 }
 `;
   const VERT_P = /* glsl */`

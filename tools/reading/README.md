@@ -14,7 +14,7 @@
 | `cards.json` | 旧格式词卡，每个 note key 一条，引擎还要 | 设计这一课的模型 |
 | `entmap.json` | 每个词 → `{ent, focus, play?, viz?}`；`pins`；`pick` | 设计这一课的模型 |
 | `scenes.js` | 这一课的场景代码（约定见下） | 设计这一课的模型 |
-| `exercise.json` | 读后练习：`ideas`（段意配对）、`tf`（判断）、`ex`（抽屉上的字） | 设计这一课的模型 |
+| `exercise.json` | 读后练习：`ideas`（段意配对）、`tf`（判断）、`more`（任意两列配对、选词填空）、`no`（题号）、`notes`（每段的段意）、`ex`（抽屉上的字） | 设计这一课的模型 |
 | `wordaud.json` | 单词、短语发音在音频里的位置 | `wordtts.py` |
 
 `scenes.js` 和各个 json 就是源文件，直接改它们，再重新组装。只算正文：标题、署名、日期不进 `spec.json`，不朗读，也不能点。
@@ -68,7 +68,21 @@ python3 tools/reading/check/flash.py <目录>/meta.json  # 按帧找闪烁
 - 颜色槽 `ACT.chopin / bal / folk` 的名字是历史遗留：点到某个槽里的词，这个槽里所有的材质都会描边。每个槽只放这一段的主角，别把大背景放进去。
 - `piece(g, x, z)` 每帧会重设缩放，要改大小写 `P.s`。贴地的大块会被当成地面，换段时旧地面等新地面铺满再收。
 - 画风给每个物体配的描边壳不在物体自己的组里：藏一个组时，它的描边壳不会跟着藏。
-- 引擎有身体 `body()`、手臂反解 `reach()`，没有姿势库。姿势混合可以参考 `lessons/u7birthday/scenes.js` 的 `bdPose`。
+- 人物：`figure(kind, H)` 或自己用 `body()` 搭；手臂反解 `reach()`。
+- 动作库：`poseSet(F, {键: 权重})` 定这一拍的姿势，`poseTick(F, t, dt)` 在 `sxUpdate` 里每帧调用，几个键可以叠。腿 `sit crouch kneel walk run climb slope`；身子和头 `lean bow up back pant brace`；手 `hold carry reach raise cheer wave point push pull hug clap think ask talk touch`（`point` 的目标写在 `F.pointT`，TH 坐标）；`F.lookTo` 头左右转。库里没有的动作再自己写，写法照 `poseTick`。
+- 表情：`setFace(P, e)` 硬换，`exprTo(P, e)` 先眨一下眼再换。表情有 `neutral listen smile joy surprise sad focus proud sing`。
+- 主角（人、山、建筑、主要道具）的材质设 `userData.inkFg = true`：雾灰里保住颜色、有描线；只有真正的环境才不设。
+
+**天色、强调色、光**
+- 在 `scenes.js` 里写 `const LESSON_SKY = true;`，`mood('night' | 'dusk' | 'dawn' | 'day')` 在雾灰里才看得出：前景暗得少、背景暗得多、远处沉进夜色，发光的东西（`emissive`）不受影响。不写就是旧的行为（参考课不变）。
+- `glowPool(r, 颜色, 不透明度)` 地上一圈暖光，`glowHalo(r, 颜色, 不透明度)` 灯、火、窗周围的光晕；`nightness()` 是现在的夜色程度（0…1），用来调灯、星星、光圈。
+- 强调色：`const LESSON_ACCENT = 0x…;` 换掉默认的红；雾灰里只有和它同一色相、够鲜艳的颜色留着。
+
+**底座**
+- `pageBase({ rx, rz, h(x, z), wob, seed, color, wash })` 做一块从书页上隆起的不规则地形：边缘弯曲、高度在边上落回书页、下面垫一层晕开的淡色；`.heightAt(x, z)` 给人站。也可以不要底座，或按内容做成别的形状。不要默认一块方板。
+
+**环境声**
+- `PX[段].amb = { wind: 0.3, birds: 0.15 }`：这一段朗读时响，压在朗读下面。有 `wind birds crickets crowd water fire rain`。节拍里 `ambSet({...})` 临时换，`ambSet(null)` 静音，换段自动回到这一段的。
 
 **`paras_def.py` 的字段**（参考 `lessons/u8games/paras_def.py`）
 - `sent`：每句的词序号范围。
@@ -91,10 +105,14 @@ python3 tools/reading/check/flash.py <目录>/meta.json  # 按帧找闪烁
 - `pins`：`{ent: '名字'}`，只写名字。点画面时用它找回词；暂停且没选词时，前 4 个会作为名字小标签浮在东西头上，所以前 4 个放一直在场的主角。
 - `pick`：画面里能点的东西。
 
-**读后练习**：目前只支持段意配对和判断题，工具栏上写死“1c / 1d”。段意配对必须一段一条（面板上每段的段意也取这一条），几段合一个大意时，每段各写一条、用同一个开头。课本题是问答或表格时，改写成判断题，不编新内容；开放讨论题不放。
+**读后练习**（`exercise.json`）
+- `ideas`：段意配对，一段一条（`[段, 大意]`）。几段合一个大意时，用 `more` 的配对来做，`ideas` 留空。
+- `tf`：判断题 `[句子, 对错, 段]`。
+- `more`：`{type: 'match', no, q, zh, pairs: [[左, 右, 段?], …]}` 任意两列配对；`{type: 'cloze', no, q, zh, items: [['带 ___ 的句子', '答案', 段?], …], extra: [干扰词…]}` 选词填空。
+- `no`：`{ideas: '1c', tf: '1d'}` 题号；`notes`：每段一条段意，面板上显示（不写就用 `ideas` 那条）。
+- 课本的表格题按内容改成配对或填空；问答题能改成填空的改，开放讨论题不放；不编新内容。
 
 **其他已知限制**
-- 雾灰画风下 `mood()` 没有效果，天色变暗看不出来；要表示夜里，只能靠星星、灯光这类东西。
 - 点词时只有 MeshStandardMaterial 能亮；Sprite、InstancedMesh、MeshBasic 做的东西（云、雪、光束）亮不了，不要把它们当成词指的东西。
 - 点画面按包围盒算，命中的东西里，叫它名字的词还没读到的会跳过；有 `pins` 名字的东西，只会弹出叫这个名字的词，不会用沾边的词凑。
 - 包围盒：又长又斜的东西（光束、长路）包围盒很大，会抢别的东西，不要放进 `pick`。一样东西如果比叫它名字的词先出现，在那个词读到之前点它什么也不出；需要的话，给它挂一个更早出现的词。
