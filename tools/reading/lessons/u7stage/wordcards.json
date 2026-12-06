@@ -1,0 +1,2389 @@
+{
+ "p1": {
+  "0": {
+   "w": "When",
+   "lemma": "when",
+   "pos": "conj",
+   "zh": "当……的时候",
+   "form": ""
+  },
+  "1": {
+   "w": "the",
+   "lemma": "the",
+   "pos": "det",
+   "zh": "特指舒曼这位作曲家",
+   "form": ""
+  },
+  "2": {
+   "w": "great",
+   "lemma": "great",
+   "pos": "adj",
+   "zh": "伟大的",
+   "form": ""
+  },
+  "3": {
+   "w": "composer",
+   "lemma": "composer",
+   "pos": "noun",
+   "zh": "作曲家",
+   "form": ""
+  },
+  "4": {
+   "w": "Robert",
+   "lemma": "Robert",
+   "pos": "noun",
+   "zh": "罗伯特（人名）",
+   "form": ""
+  },
+  "5": {
+   "w": "Schumann",
+   "lemma": "Schumann",
+   "pos": "noun",
+   "zh": "舒曼（人名）",
+   "form": ""
+  },
+  "6": {
+   "w": "first",
+   "lemma": "first",
+   "pos": "adv",
+   "zh": "第一次",
+   "form": ""
+  },
+  "7": {
+   "w": "heard",
+   "lemma": "hear",
+   "pos": "verb",
+   "zh": "听到",
+   "form": "hear 的过去式"
+  },
+  "8": {
+   "w": "a",
+   "lemma": "a",
+   "pos": "det",
+   "zh": "一（首）",
+   "form": ""
+  },
+  "9": {
+   "w": "work",
+   "lemma": "work",
+   "pos": "noun",
+   "zh": "作品",
+   "form": "可数名词"
+  },
+  "10": {
+   "w": "which",
+   "lemma": "which",
+   "pos": "pron",
+   "zh": "指前面的那部作品",
+   "form": "关系代词，指 a work"
+  },
+  "11": {
+   "w": "was",
+   "lemma": "be",
+   "pos": "aux",
+   "zh": "被",
+   "form": "was 是 be 的过去式，构成被动"
+  },
+  "12": {
+   "w": "written",
+   "lemma": "write",
+   "pos": "verb",
+   "zh": "写",
+   "form": "write 的过去分词（被动）"
+  },
+  "13": {
+   "w": "by",
+   "lemma": "by",
+   "pos": "prep",
+   "zh": "由……",
+   "form": "引出动作的执行者"
+  },
+  "14": {
+   "w": "young",
+   "lemma": "young",
+   "pos": "adj",
+   "zh": "年轻的",
+   "form": ""
+  },
+  "15": {
+   "w": "Chopin",
+   "lemma": "Chopin",
+   "pos": "noun",
+   "zh": "肖邦",
+   "form": ""
+  },
+  "16": {
+   "w": "he",
+   "lemma": "he",
+   "pos": "pron",
+   "zh": "他（指舒曼）",
+   "form": "主格"
+  },
+  "17": {
+   "w": "said",
+   "lemma": "say",
+   "pos": "verb",
+   "zh": "说",
+   "form": "say 的过去式"
+  },
+  "18": {
+   "w": "Hats",
+   "lemma": "hat",
+   "pos": "noun",
+   "zh": "帽子",
+   "form": "名词复数"
+  },
+  "19": {
+   "w": "off",
+   "lemma": "off",
+   "pos": "adv",
+   "zh": "脱下",
+   "form": "Hats off 即脱帽致敬"
+  },
+  "20": {
+   "w": "gentlemen",
+   "lemma": "gentleman",
+   "pos": "noun",
+   "zh": "先生们",
+   "form": "名词复数"
+  },
+  "21": {
+   "w": "A",
+   "lemma": "a",
+   "pos": "det",
+   "zh": "一个",
+   "form": ""
+  },
+  "22": {
+   "w": "genius",
+   "lemma": "genius",
+   "pos": "noun",
+   "zh": "天才",
+   "form": ""
+  }
+ },
+ "p2": {
+  "0": {
+   "w": "Frédéric",
+   "lemma": "Frédéric",
+   "pos": "noun",
+   "zh": "弗雷德里克（人名）",
+   "form": ""
+  },
+  "1": {
+   "w": "Chopin",
+   "lemma": "Chopin",
+   "pos": "noun",
+   "zh": "肖邦",
+   "form": ""
+  },
+  "2": {
+   "w": "1810–1849",
+   "lemma": "1810–1849",
+   "pos": "num",
+   "zh": "1810至1849年",
+   "form": "表示生卒年份"
+  },
+  "3": {
+   "w": "is",
+   "lemma": "be",
+   "pos": "aux",
+   "zh": "被",
+   "form": "be 的第三人称单数，与 considered 构成被动语态"
+  },
+  "4": {
+   "w": "considered",
+   "lemma": "consider",
+   "pos": "verb",
+   "zh": "认为",
+   "form": "consider 的过去分词，is considered 意为“被认为是”"
+  },
+  "5": {
+   "w": "one",
+   "lemma": "one",
+   "pos": "num",
+   "zh": "之一",
+   "form": ""
+  },
+  "6": {
+   "w": "of",
+   "lemma": "of",
+   "pos": "prep",
+   "zh": "……当中",
+   "form": ""
+  },
+  "7": {
+   "w": "the",
+   "lemma": "the",
+   "pos": "det",
+   "zh": "用在最高级前",
+   "form": ""
+  },
+  "8": {
+   "w": "greatest",
+   "lemma": "great",
+   "pos": "adj",
+   "zh": "最伟大的",
+   "form": "最高级"
+  },
+  "9": {
+   "w": "musicians",
+   "lemma": "musician",
+   "pos": "noun",
+   "zh": "音乐家",
+   "form": "名词复数"
+  },
+  "10": {
+   "w": "in",
+   "lemma": "in",
+   "pos": "prep",
+   "zh": "在……中",
+   "form": ""
+  },
+  "11": {
+   "w": "history",
+   "lemma": "history",
+   "pos": "noun",
+   "zh": "历史",
+   "form": ""
+  },
+  "12": {
+   "w": "During",
+   "lemma": "during",
+   "pos": "prep",
+   "zh": "在……期间",
+   "form": ""
+  },
+  "13": {
+   "w": "his",
+   "lemma": "his",
+   "pos": "det",
+   "zh": "他的（肖邦的）",
+   "form": "所有格"
+  },
+  "14": {
+   "w": "short",
+   "lemma": "short",
+   "pos": "adj",
+   "zh": "短暂的",
+   "form": ""
+  },
+  "15": {
+   "w": "lifetime",
+   "lemma": "lifetime",
+   "pos": "noun",
+   "zh": "一生",
+   "form": ""
+  },
+  "16": {
+   "w": "he",
+   "lemma": "he",
+   "pos": "pron",
+   "zh": "他（指肖邦）",
+   "form": "主格"
+  },
+  "17": {
+   "w": "was",
+   "lemma": "be",
+   "pos": "aux",
+   "zh": "被",
+   "form": "was 是 be 的过去式，构成被动"
+  },
+  "18": {
+   "w": "celebrated",
+   "lemma": "celebrate",
+   "pos": "verb",
+   "zh": "赞誉",
+   "form": "celebrate 的过去分词，was celebrated as 意为“被誉为”"
+  },
+  "19": {
+   "w": "as",
+   "lemma": "as",
+   "pos": "prep",
+   "zh": "为（被誉为）",
+   "form": ""
+  },
+  "20": {
+   "w": "one",
+   "lemma": "one",
+   "pos": "num",
+   "zh": "之一",
+   "form": ""
+  },
+  "21": {
+   "w": "of",
+   "lemma": "of",
+   "pos": "prep",
+   "zh": "……当中",
+   "form": ""
+  },
+  "22": {
+   "w": "the",
+   "lemma": "the",
+   "pos": "det",
+   "zh": "特指整个世界",
+   "form": ""
+  },
+  "23": {
+   "w": "world’s",
+   "lemma": "world",
+   "pos": "noun",
+   "zh": "世界的",
+   "form": "world’s 为所有格"
+  },
+  "24": {
+   "w": "greatest",
+   "lemma": "great",
+   "pos": "adj",
+   "zh": "最伟大的",
+   "form": "最高级"
+  },
+  "25": {
+   "w": "pianists",
+   "lemma": "pianist",
+   "pos": "noun",
+   "zh": "钢琴家",
+   "form": "名词复数"
+  },
+  "26": {
+   "w": "even",
+   "lemma": "even",
+   "pos": "adv",
+   "zh": "加强“尽管”的语气",
+   "form": "even though 表示“尽管”"
+  },
+  "27": {
+   "w": "though",
+   "lemma": "though",
+   "pos": "conj",
+   "zh": "尽管",
+   "form": "even though 引出让步，意为“尽管”"
+  },
+  "28": {
+   "w": "he",
+   "lemma": "he",
+   "pos": "pron",
+   "zh": "他（指肖邦）",
+   "form": "主格"
+  },
+  "29": {
+   "w": "only",
+   "lemma": "only",
+   "pos": "adv",
+   "zh": "只",
+   "form": ""
+  },
+  "30": {
+   "w": "gave",
+   "lemma": "give",
+   "pos": "verb",
+   "zh": "举办",
+   "form": "give 的过去式"
+  },
+  "31": {
+   "w": "around",
+   "lemma": "around",
+   "pos": "adv",
+   "zh": "大约",
+   "form": ""
+  },
+  "32": {
+   "w": "30",
+   "lemma": "30",
+   "pos": "num",
+   "zh": "三十",
+   "form": ""
+  },
+  "33": {
+   "w": "concerts",
+   "lemma": "concert",
+   "pos": "noun",
+   "zh": "音乐会",
+   "form": "名词复数"
+  },
+  "34": {
+   "w": "He",
+   "lemma": "he",
+   "pos": "pron",
+   "zh": "他（指肖邦）",
+   "form": "主格"
+  },
+  "35": {
+   "w": "was",
+   "lemma": "be",
+   "pos": "verb",
+   "zh": "是",
+   "form": "was 是 be 的过去式，作系动词"
+  },
+  "36": {
+   "w": "also",
+   "lemma": "also",
+   "pos": "adv",
+   "zh": "也",
+   "form": ""
+  },
+  "37": {
+   "w": "a",
+   "lemma": "a",
+   "pos": "det",
+   "zh": "一位",
+   "form": ""
+  },
+  "38": {
+   "w": "gifted",
+   "lemma": "gifted",
+   "pos": "adj",
+   "zh": "有天赋的",
+   "form": ""
+  },
+  "39": {
+   "w": "composer",
+   "lemma": "composer",
+   "pos": "noun",
+   "zh": "作曲家",
+   "form": ""
+  },
+  "40": {
+   "w": "who",
+   "lemma": "who",
+   "pos": "pron",
+   "zh": "指那位作曲家肖邦",
+   "form": "关系代词"
+  },
+  "41": {
+   "w": "left",
+   "lemma": "leave",
+   "pos": "verb",
+   "zh": "留下",
+   "form": "left 是 leave 的过去式"
+  },
+  "42": {
+   "w": "behind",
+   "lemma": "behind",
+   "pos": "adv",
+   "zh": "留下（与前词连用）",
+   "form": "leave behind 留下"
+  },
+  "43": {
+   "w": "more",
+   "lemma": "many",
+   "pos": "det",
+   "zh": "多于",
+   "form": "many 的比较级，more than 200 表示“超过二百”"
+  },
+  "44": {
+   "w": "than",
+   "lemma": "than",
+   "pos": "prep",
+   "zh": "引出比较的数量",
+   "form": "more than 200 意为“超过二百”"
+  },
+  "45": {
+   "w": "200",
+   "lemma": "200",
+   "pos": "num",
+   "zh": "两百",
+   "form": ""
+  },
+  "46": {
+   "w": "musical",
+   "lemma": "musical",
+   "pos": "adj",
+   "zh": "音乐的",
+   "form": ""
+  },
+  "47": {
+   "w": "works",
+   "lemma": "work",
+   "pos": "noun",
+   "zh": "作品",
+   "form": "名词复数"
+  }
+ },
+ "p3": {
+  "0": {
+   "w": "Chopin",
+   "lemma": "Chopin",
+   "pos": "noun",
+   "zh": "肖邦",
+   "form": ""
+  },
+  "1": {
+   "w": "was",
+   "lemma": "be",
+   "pos": "aux",
+   "zh": "与后词合译为出生",
+   "form": "be 的过去式，与 born 构成被动形式"
+  },
+  "2": {
+   "w": "born",
+   "lemma": "bear",
+   "pos": "verb",
+   "zh": "出生",
+   "form": "bear 的过去分词，was born 意为“出生”"
+  },
+  "3": {
+   "w": "in",
+   "lemma": "in",
+   "pos": "prep",
+   "zh": "在……里",
+   "form": ""
+  },
+  "4": {
+   "w": "a",
+   "lemma": "a",
+   "pos": "det",
+   "zh": "一个",
+   "form": ""
+  },
+  "5": {
+   "w": "village",
+   "lemma": "village",
+   "pos": "noun",
+   "zh": "村庄",
+   "form": ""
+  },
+  "6": {
+   "w": "in",
+   "lemma": "in",
+   "pos": "prep",
+   "zh": "在……（国家）",
+   "form": ""
+  },
+  "7": {
+   "w": "Poland",
+   "lemma": "Poland",
+   "pos": "noun",
+   "zh": "波兰",
+   "form": ""
+  },
+  "8": {
+   "w": "He",
+   "lemma": "he",
+   "pos": "pron",
+   "zh": "他（指肖邦）",
+   "form": "主格"
+  },
+  "9": {
+   "w": "didn’t",
+   "lemma": "do",
+   "pos": "aux",
+   "zh": "没有",
+   "form": "did not 的缩写。did 是 do 的过去式，后接动词原形。not … until 表示“直到……才”"
+  },
+  "10": {
+   "w": "attend",
+   "lemma": "attend",
+   "pos": "verb",
+   "zh": "就读",
+   "form": ""
+  },
+  "11": {
+   "w": "music",
+   "lemma": "music",
+   "pos": "noun",
+   "zh": "音乐",
+   "form": "作定语"
+  },
+  "12": {
+   "w": "school",
+   "lemma": "school",
+   "pos": "noun",
+   "zh": "学校",
+   "form": ""
+  },
+  "13": {
+   "w": "until",
+   "lemma": "until",
+   "pos": "conj",
+   "zh": "直到……才",
+   "form": "not … until 直到……才"
+  },
+  "14": {
+   "w": "he",
+   "lemma": "he",
+   "pos": "pron",
+   "zh": "他（指肖邦）",
+   "form": "主格"
+  },
+  "15": {
+   "w": "was",
+   "lemma": "be",
+   "pos": "verb",
+   "zh": "当时的年龄是",
+   "form": "was 是 be 的过去式，作系动词"
+  },
+  "16": {
+   "w": "16",
+   "lemma": "16",
+   "pos": "num",
+   "zh": "十六（岁）",
+   "form": ""
+  },
+  "17": {
+   "w": "but",
+   "lemma": "but",
+   "pos": "conj",
+   "zh": "但是",
+   "form": ""
+  },
+  "18": {
+   "w": "soon",
+   "lemma": "soon",
+   "pos": "adv",
+   "zh": "很快",
+   "form": ""
+  },
+  "19": {
+   "w": "outdid",
+   "lemma": "outdo",
+   "pos": "verb",
+   "zh": "超过",
+   "form": "outdid 是 outdo 的过去式"
+  },
+  "20": {
+   "w": "his",
+   "lemma": "his",
+   "pos": "det",
+   "zh": "他的（肖邦的）",
+   "form": "所有格"
+  },
+  "21": {
+   "w": "teachers",
+   "lemma": "teacher",
+   "pos": "noun",
+   "zh": "老师",
+   "form": "名词复数"
+  },
+  "22": {
+   "w": "His",
+   "lemma": "his",
+   "pos": "det",
+   "zh": "他的（肖邦的）",
+   "form": "所有格"
+  },
+  "23": {
+   "w": "parents",
+   "lemma": "parent",
+   "pos": "noun",
+   "zh": "父母",
+   "form": "名词复数"
+  },
+  "24": {
+   "w": "sent",
+   "lemma": "send",
+   "pos": "verb",
+   "zh": "送",
+   "form": "sent 是 send 的过去式"
+  },
+  "25": {
+   "w": "him",
+   "lemma": "he",
+   "pos": "pron",
+   "zh": "他（指肖邦）",
+   "form": "宾格 him"
+  },
+  "26": {
+   "w": "to",
+   "lemma": "to",
+   "pos": "prep",
+   "zh": "到……去",
+   "form": ""
+  },
+  "27": {
+   "w": "Vienna",
+   "lemma": "Vienna",
+   "pos": "noun",
+   "zh": "维也纳",
+   "form": ""
+  },
+  "28": {
+   "w": "in",
+   "lemma": "in",
+   "pos": "prep",
+   "zh": "在……年",
+   "form": ""
+  },
+  "29": {
+   "w": "1829",
+   "lemma": "1829",
+   "pos": "num",
+   "zh": "1829年",
+   "form": ""
+  },
+  "30": {
+   "w": "to",
+   "lemma": "to",
+   "pos": "part",
+   "zh": "为了",
+   "form": "不定式表目的"
+  },
+  "31": {
+   "w": "widen",
+   "lemma": "widen",
+   "pos": "verb",
+   "zh": "拓宽",
+   "form": ""
+  },
+  "32": {
+   "w": "his",
+   "lemma": "his",
+   "pos": "det",
+   "zh": "他的（肖邦的）",
+   "form": "所有格"
+  },
+  "33": {
+   "w": "musical",
+   "lemma": "musical",
+   "pos": "adj",
+   "zh": "音乐的",
+   "form": ""
+  },
+  "34": {
+   "w": "experience",
+   "lemma": "experience",
+   "pos": "noun",
+   "zh": "经验，阅历",
+   "form": "这里指积累的音乐阅历，是不可数名词"
+  },
+  "35": {
+   "w": "By",
+   "lemma": "by",
+   "pos": "prep",
+   "zh": "到……时（已经）",
+   "form": ""
+  },
+  "36": {
+   "w": "1832",
+   "lemma": "1832",
+   "pos": "num",
+   "zh": "1832年",
+   "form": ""
+  },
+  "37": {
+   "w": "he",
+   "lemma": "he",
+   "pos": "pron",
+   "zh": "他（指肖邦）",
+   "form": "主格"
+  },
+  "38": {
+   "w": "had",
+   "lemma": "have",
+   "pos": "aux",
+   "zh": "已经",
+   "form": "have 的过去式，与 made 构成过去完成时"
+  },
+  "39": {
+   "w": "made",
+   "lemma": "make",
+   "pos": "verb",
+   "zh": "前往（与后几词连用）",
+   "form": "make 的过去分词。had made his way to 表示“已经前往”"
+  },
+  "40": {
+   "w": "his",
+   "lemma": "his",
+   "pos": "det",
+   "zh": "他的",
+   "form": "物主限定词，与主语 he 对应。make one’s way to 意为“前往”"
+  },
+  "41": {
+   "w": "way",
+   "lemma": "way",
+   "pos": "noun",
+   "zh": "与前后词合译为前往",
+   "form": "make one’s way to 前往"
+  },
+  "42": {
+   "w": "to",
+   "lemma": "to",
+   "pos": "prep",
+   "zh": "到……去",
+   "form": ""
+  },
+  "43": {
+   "w": "Paris",
+   "lemma": "Paris",
+   "pos": "noun",
+   "zh": "巴黎",
+   "form": ""
+  },
+  "44": {
+   "w": "the",
+   "lemma": "the",
+   "pos": "det",
+   "zh": "这（特指）",
+   "form": ""
+  },
+  "45": {
+   "w": "city",
+   "lemma": "city",
+   "pos": "noun",
+   "zh": "城市",
+   "form": ""
+  },
+  "46": {
+   "w": "that",
+   "lemma": "that",
+   "pos": "pron",
+   "zh": "指前面说的那座城市",
+   "form": "关系代词，指 the city"
+  },
+  "47": {
+   "w": "he",
+   "lemma": "he",
+   "pos": "pron",
+   "zh": "他（指肖邦）",
+   "form": "主格"
+  },
+  "48": {
+   "w": "would",
+   "lemma": "will",
+   "pos": "aux",
+   "zh": "将会",
+   "form": "will 的过去式，表过去将来"
+  },
+  "49": {
+   "w": "call",
+   "lemma": "call",
+   "pos": "verb",
+   "zh": "把……称作",
+   "form": "call … home 把……当作家"
+  },
+  "50": {
+   "w": "home",
+   "lemma": "home",
+   "pos": "noun",
+   "zh": "家",
+   "form": ""
+  },
+  "51": {
+   "w": "for",
+   "lemma": "for",
+   "pos": "prep",
+   "zh": "持续（一段时间）",
+   "form": ""
+  },
+  "52": {
+   "w": "the",
+   "lemma": "the",
+   "pos": "det",
+   "zh": "特指余下的部分",
+   "form": ""
+  },
+  "53": {
+   "w": "rest",
+   "lemma": "rest",
+   "pos": "noun",
+   "zh": "剩余部分",
+   "form": ""
+  },
+  "54": {
+   "w": "of",
+   "lemma": "of",
+   "pos": "prep",
+   "zh": "……的",
+   "form": ""
+  },
+  "55": {
+   "w": "his",
+   "lemma": "his",
+   "pos": "det",
+   "zh": "他的（肖邦的）",
+   "form": "所有格"
+  },
+  "56": {
+   "w": "life",
+   "lemma": "life",
+   "pos": "noun",
+   "zh": "一生",
+   "form": ""
+  }
+ },
+ "p4": {
+  "0": {
+   "w": "Chopin",
+   "lemma": "Chopin",
+   "pos": "noun",
+   "zh": "肖邦",
+   "form": ""
+  },
+  "1": {
+   "w": "was",
+   "lemma": "be",
+   "pos": "verb",
+   "zh": "是",
+   "form": "was 是 be 的过去式，作系动词"
+  },
+  "2": {
+   "w": "not",
+   "lemma": "not",
+   "pos": "adv",
+   "zh": "与后词合译为不仅",
+   "form": ""
+  },
+  "3": {
+   "w": "only",
+   "lemma": "only",
+   "pos": "adv",
+   "zh": "与前词合译为不仅",
+   "form": "not only … but also"
+  },
+  "4": {
+   "w": "a",
+   "lemma": "a",
+   "pos": "det",
+   "zh": "一位",
+   "form": ""
+  },
+  "5": {
+   "w": "great",
+   "lemma": "great",
+   "pos": "adj",
+   "zh": "伟大的",
+   "form": ""
+  },
+  "6": {
+   "w": "pianist",
+   "lemma": "pianist",
+   "pos": "noun",
+   "zh": "钢琴家",
+   "form": ""
+  },
+  "7": {
+   "w": "but",
+   "lemma": "but",
+   "pos": "conj",
+   "zh": "与后词合译为而且",
+   "form": ""
+  },
+  "8": {
+   "w": "also",
+   "lemma": "also",
+   "pos": "adv",
+   "zh": "与前词合译为而且",
+   "form": ""
+  },
+  "9": {
+   "w": "a",
+   "lemma": "a",
+   "pos": "det",
+   "zh": "一位",
+   "form": ""
+  },
+  "10": {
+   "w": "respected",
+   "lemma": "respected",
+   "pos": "adj",
+   "zh": "受人尊敬的",
+   "form": "过去分词作形容词"
+  },
+  "11": {
+   "w": "piano",
+   "lemma": "piano",
+   "pos": "noun",
+   "zh": "钢琴",
+   "form": "作定语"
+  },
+  "12": {
+   "w": "teacher",
+   "lemma": "teacher",
+   "pos": "noun",
+   "zh": "老师",
+   "form": ""
+  },
+  "13": {
+   "w": "He",
+   "lemma": "he",
+   "pos": "pron",
+   "zh": "他（指肖邦）",
+   "form": "主格"
+  },
+  "14": {
+   "w": "often",
+   "lemma": "often",
+   "pos": "adv",
+   "zh": "经常",
+   "form": ""
+  },
+  "15": {
+   "w": "told",
+   "lemma": "tell",
+   "pos": "verb",
+   "zh": "告诉",
+   "form": "told 是 tell 的过去式"
+  },
+  "16": {
+   "w": "his",
+   "lemma": "his",
+   "pos": "det",
+   "zh": "他的（肖邦的）",
+   "form": "所有格"
+  },
+  "17": {
+   "w": "students",
+   "lemma": "student",
+   "pos": "noun",
+   "zh": "学生",
+   "form": "名词复数"
+  },
+  "18": {
+   "w": "Put",
+   "lemma": "put",
+   "pos": "verb",
+   "zh": "投入",
+   "form": "原形，用于祈使句"
+  },
+  "19": {
+   "w": "all",
+   "lemma": "all",
+   "pos": "det",
+   "zh": "所有的",
+   "form": ""
+  },
+  "20": {
+   "w": "your",
+   "lemma": "your",
+   "pos": "det",
+   "zh": "你的（指听话的学生）",
+   "form": "所有格"
+  },
+  "21": {
+   "w": "soul",
+   "lemma": "soul",
+   "pos": "noun",
+   "zh": "心思和感情",
+   "form": ""
+  },
+  "22": {
+   "w": "into",
+   "lemma": "into",
+   "pos": "prep",
+   "zh": "到……里",
+   "form": ""
+  },
+  "23": {
+   "w": "it",
+   "lemma": "it",
+   "pos": "pron",
+   "zh": "它（指演奏）",
+   "form": ""
+  },
+  "24": {
+   "w": "Play",
+   "lemma": "play",
+   "pos": "verb",
+   "zh": "演奏",
+   "form": "原形，用于祈使句"
+  },
+  "25": {
+   "w": "the",
+   "lemma": "the",
+   "pos": "det",
+   "zh": "特指后面说的方式",
+   "form": ""
+  },
+  "26": {
+   "w": "way",
+   "lemma": "way",
+   "pos": "noun",
+   "zh": "方式",
+   "form": "the way you feel 按你的感受"
+  },
+  "27": {
+   "w": "you",
+   "lemma": "you",
+   "pos": "pron",
+   "zh": "你（指听话的学生）",
+   "form": "主格"
+  },
+  "28": {
+   "w": "feel",
+   "lemma": "feel",
+   "pos": "verb",
+   "zh": "感受",
+   "form": ""
+  },
+  "29": {
+   "w": "This",
+   "lemma": "this",
+   "pos": "pron",
+   "zh": "刚才那两句叮嘱",
+   "form": ""
+  },
+  "30": {
+   "w": "is",
+   "lemma": "be",
+   "pos": "verb",
+   "zh": "是",
+   "form": "is 是 be 的第三人称单数"
+  },
+  "31": {
+   "w": "advice",
+   "lemma": "advice",
+   "pos": "noun",
+   "zh": "建议",
+   "form": "不可数名词"
+  },
+  "32": {
+   "w": "that",
+   "lemma": "that",
+   "pos": "pron",
+   "zh": "指前面说的建议",
+   "form": "关系代词，指 advice"
+  },
+  "33": {
+   "w": "is",
+   "lemma": "be",
+   "pos": "aux",
+   "zh": "被",
+   "form": "be 的第三人称单数，与 followed 构成被动语态"
+  },
+  "34": {
+   "w": "still",
+   "lemma": "still",
+   "pos": "adv",
+   "zh": "仍然",
+   "form": ""
+  },
+  "35": {
+   "w": "followed",
+   "lemma": "follow",
+   "pos": "verb",
+   "zh": "遵循",
+   "form": "follow 的过去分词（被动）"
+  },
+  "36": {
+   "w": "by",
+   "lemma": "by",
+   "pos": "prep",
+   "zh": "由……",
+   "form": "引出动作的执行者"
+  },
+  "37": {
+   "w": "musicians",
+   "lemma": "musician",
+   "pos": "noun",
+   "zh": "音乐家",
+   "form": "名词复数"
+  },
+  "38": {
+   "w": "today",
+   "lemma": "today",
+   "pos": "adv",
+   "zh": "如今",
+   "form": ""
+  }
+ },
+ "p5": {
+  "0": {
+   "w": "Polish",
+   "lemma": "Polish",
+   "pos": "adj",
+   "zh": "波兰的",
+   "form": ""
+  },
+  "1": {
+   "w": "folk",
+   "lemma": "folk",
+   "pos": "adj",
+   "zh": "民间的",
+   "form": "folk music 民间音乐"
+  },
+  "2": {
+   "w": "music",
+   "lemma": "music",
+   "pos": "noun",
+   "zh": "音乐",
+   "form": ""
+  },
+  "3": {
+   "w": "was",
+   "lemma": "be",
+   "pos": "verb",
+   "zh": "是",
+   "form": "was 是 be 的过去式，作系动词"
+  },
+  "4": {
+   "w": "a",
+   "lemma": "a",
+   "pos": "det",
+   "zh": "一种",
+   "form": ""
+  },
+  "5": {
+   "w": "kind",
+   "lemma": "kind",
+   "pos": "noun",
+   "zh": "种类",
+   "form": "a kind of 一种"
+  },
+  "6": {
+   "w": "of",
+   "lemma": "of",
+   "pos": "prep",
+   "zh": "与前两词合译为一种",
+   "form": ""
+  },
+  "7": {
+   "w": "music",
+   "lemma": "music",
+   "pos": "noun",
+   "zh": "音乐",
+   "form": ""
+  },
+  "8": {
+   "w": "that",
+   "lemma": "that",
+   "pos": "pron",
+   "zh": "指前面说的那种音乐",
+   "form": "关系代词，指 music"
+  },
+  "9": {
+   "w": "some",
+   "lemma": "some",
+   "pos": "det",
+   "zh": "一些",
+   "form": ""
+  },
+  "10": {
+   "w": "people",
+   "lemma": "person",
+   "pos": "noun",
+   "zh": "人们",
+   "form": "person 表示“人”时的常用复数"
+  },
+  "11": {
+   "w": "looked",
+   "lemma": "look",
+   "pos": "verb",
+   "zh": "看不起（与后两词连用）",
+   "form": "look 的过去式。look down on 意为“看不起”"
+  },
+  "12": {
+   "w": "down",
+   "lemma": "down",
+   "pos": "adv",
+   "zh": "与前后词合译为看不起",
+   "form": "look down on 看不起"
+  },
+  "13": {
+   "w": "on",
+   "lemma": "on",
+   "pos": "prep",
+   "zh": "引出被看不起的对象",
+   "form": "look down on 的一部分"
+  },
+  "14": {
+   "w": "at",
+   "lemma": "at",
+   "pos": "prep",
+   "zh": "在……",
+   "form": ""
+  },
+  "15": {
+   "w": "the",
+   "lemma": "the",
+   "pos": "det",
+   "zh": "特指当时",
+   "form": ""
+  },
+  "16": {
+   "w": "time—it",
+   "lemma": "time / it",
+   "pos": "noun",
+   "zh": "时候／它（指民间音乐）",
+   "form": "破折号前的 time 是名词，at the time 意为“当时”。后面的 it 是代词，指波兰民间音乐"
+  },
+  "17": {
+   "w": "was",
+   "lemma": "be",
+   "pos": "aux",
+   "zh": "被",
+   "form": "be 的过去式，与 seen 构成被动语态"
+  },
+  "18": {
+   "w": "seen",
+   "lemma": "see",
+   "pos": "verb",
+   "zh": "看作",
+   "form": "see 的过去分词，was seen as 意为“被看作”"
+  },
+  "19": {
+   "w": "as",
+   "lemma": "as",
+   "pos": "prep",
+   "zh": "引出人们当时的评价",
+   "form": "be seen as 被看作"
+  },
+  "20": {
+   "w": "too",
+   "lemma": "too",
+   "pos": "adv",
+   "zh": "太",
+   "form": ""
+  },
+  "21": {
+   "w": "simple",
+   "lemma": "simple",
+   "pos": "adj",
+   "zh": "简单的",
+   "form": ""
+  },
+  "22": {
+   "w": "and",
+   "lemma": "and",
+   "pos": "conj",
+   "zh": "和",
+   "form": ""
+  },
+  "23": {
+   "w": "common",
+   "lemma": "common",
+   "pos": "adj",
+   "zh": "普通的",
+   "form": ""
+  },
+  "24": {
+   "w": "But",
+   "lemma": "but",
+   "pos": "conj",
+   "zh": "但是",
+   "form": ""
+  },
+  "25": {
+   "w": "it",
+   "lemma": "it",
+   "pos": "pron",
+   "zh": "它",
+   "form": "指波兰民间音乐"
+  },
+  "26": {
+   "w": "became",
+   "lemma": "become",
+   "pos": "verb",
+   "zh": "成为",
+   "form": "became 是 become 的过去式"
+  },
+  "27": {
+   "w": "an",
+   "lemma": "a",
+   "pos": "det",
+   "zh": "一个",
+   "form": "不定冠词 a 在元音音素前的形式"
+  },
+  "28": {
+   "w": "important",
+   "lemma": "important",
+   "pos": "adj",
+   "zh": "重要的",
+   "form": ""
+  },
+  "29": {
+   "w": "characteristic",
+   "lemma": "characteristic",
+   "pos": "noun",
+   "zh": "特色",
+   "form": ""
+  },
+  "30": {
+   "w": "of",
+   "lemma": "of",
+   "pos": "prep",
+   "zh": "……的",
+   "form": ""
+  },
+  "31": {
+   "w": "Chopin’s",
+   "lemma": "Chopin",
+   "pos": "noun",
+   "zh": "肖邦的",
+   "form": "Chopin’s 为所有格"
+  },
+  "32": {
+   "w": "music",
+   "lemma": "music",
+   "pos": "noun",
+   "zh": "音乐",
+   "form": ""
+  },
+  "33": {
+   "w": "His",
+   "lemma": "his",
+   "pos": "det",
+   "zh": "他的（肖邦的）",
+   "form": "所有格"
+  },
+  "34": {
+   "w": "use",
+   "lemma": "use",
+   "pos": "noun",
+   "zh": "运用",
+   "form": "名词"
+  },
+  "35": {
+   "w": "of",
+   "lemma": "of",
+   "pos": "prep",
+   "zh": "引出所运用的音乐",
+   "form": ""
+  },
+  "36": {
+   "w": "Polish",
+   "lemma": "Polish",
+   "pos": "adj",
+   "zh": "波兰的",
+   "form": ""
+  },
+  "37": {
+   "w": "folk",
+   "lemma": "folk",
+   "pos": "adj",
+   "zh": "民间的",
+   "form": ""
+  },
+  "38": {
+   "w": "music",
+   "lemma": "music",
+   "pos": "noun",
+   "zh": "音乐",
+   "form": ""
+  },
+  "39": {
+   "w": "caused",
+   "lemma": "cause",
+   "pos": "verb",
+   "zh": "使得",
+   "form": "caused 是过去式"
+  },
+  "40": {
+   "w": "people",
+   "lemma": "person",
+   "pos": "noun",
+   "zh": "人们",
+   "form": "person 表示“人”时的常用复数"
+  },
+  "41": {
+   "w": "to",
+   "lemma": "to",
+   "pos": "part",
+   "zh": "不定式符号",
+   "form": "cause sb to do 使某人做"
+  },
+  "42": {
+   "w": "see",
+   "lemma": "see",
+   "pos": "verb",
+   "zh": "把……看作",
+   "form": ""
+  },
+  "43": {
+   "w": "it",
+   "lemma": "it",
+   "pos": "pron",
+   "zh": "它",
+   "form": "指波兰民间音乐"
+  },
+  "44": {
+   "w": "as",
+   "lemma": "as",
+   "pos": "prep",
+   "zh": "引出把它看作什么",
+   "form": "see … as 把……看作"
+  },
+  "45": {
+   "w": "a",
+   "lemma": "a",
+   "pos": "det",
+   "zh": "一种",
+   "form": ""
+  },
+  "46": {
+   "w": "valuable",
+   "lemma": "valuable",
+   "pos": "adj",
+   "zh": "有价值的",
+   "form": ""
+  },
+  "47": {
+   "w": "art",
+   "lemma": "art",
+   "pos": "noun",
+   "zh": "艺术",
+   "form": ""
+  },
+  "48": {
+   "w": "form",
+   "lemma": "form",
+   "pos": "noun",
+   "zh": "形式",
+   "form": ""
+  }
+ },
+ "p6": {
+  "0": {
+   "w": "His",
+   "lemma": "his",
+   "pos": "det",
+   "zh": "他的（肖邦的）",
+   "form": "所有格"
+  },
+  "1": {
+   "w": "music",
+   "lemma": "music",
+   "pos": "noun",
+   "zh": "音乐",
+   "form": ""
+  },
+  "2": {
+   "w": "also",
+   "lemma": "also",
+   "pos": "adv",
+   "zh": "也",
+   "form": ""
+  },
+  "3": {
+   "w": "helped",
+   "lemma": "help",
+   "pos": "verb",
+   "zh": "帮助",
+   "form": "helped 是过去式"
+  },
+  "4": {
+   "w": "build",
+   "lemma": "build",
+   "pos": "verb",
+   "zh": "建设（国家）",
+   "form": "原形，help 后省略 to"
+  },
+  "5": {
+   "w": "a",
+   "lemma": "a",
+   "pos": "det",
+   "zh": "一个",
+   "form": ""
+  },
+  "6": {
+   "w": "nation",
+   "lemma": "nation",
+   "pos": "noun",
+   "zh": "国家（指波兰）",
+   "form": ""
+  },
+  "7": {
+   "w": "which",
+   "lemma": "which",
+   "pos": "pron",
+   "zh": "指前面说的国家",
+   "form": "关系代词，指 a nation"
+  },
+  "8": {
+   "w": "was",
+   "lemma": "be",
+   "pos": "aux",
+   "zh": "被",
+   "form": "be 的过去式，与 divided 构成被动语态"
+  },
+  "9": {
+   "w": "divided",
+   "lemma": "divide",
+   "pos": "verb",
+   "zh": "瓜分",
+   "form": "divide 的过去分词，was divided up 意为“被瓜分”"
+  },
+  "10": {
+   "w": "up",
+   "lemma": "up",
+   "pos": "adv",
+   "zh": "成若干部分",
+   "form": "divide up 瓜分"
+  },
+  "11": {
+   "w": "by",
+   "lemma": "by",
+   "pos": "prep",
+   "zh": "由……",
+   "form": "引出动作的执行者"
+  },
+  "12": {
+   "w": "other",
+   "lemma": "other",
+   "pos": "adj",
+   "zh": "其他的",
+   "form": ""
+  },
+  "13": {
+   "w": "countries",
+   "lemma": "country",
+   "pos": "noun",
+   "zh": "国家",
+   "form": "名词复数"
+  },
+  "14": {
+   "w": "By",
+   "lemma": "by",
+   "pos": "prep",
+   "zh": "通过",
+   "form": ""
+  },
+  "15": {
+   "w": "using",
+   "lemma": "use",
+   "pos": "verb",
+   "zh": "使用",
+   "form": "using 是动名词"
+  },
+  "16": {
+   "w": "Polish",
+   "lemma": "Polish",
+   "pos": "adj",
+   "zh": "波兰的",
+   "form": ""
+  },
+  "17": {
+   "w": "folk",
+   "lemma": "folk",
+   "pos": "adj",
+   "zh": "民间的",
+   "form": ""
+  },
+  "18": {
+   "w": "music",
+   "lemma": "music",
+   "pos": "noun",
+   "zh": "音乐",
+   "form": ""
+  },
+  "19": {
+   "w": "Chopin",
+   "lemma": "Chopin",
+   "pos": "noun",
+   "zh": "肖邦",
+   "form": ""
+  },
+  "20": {
+   "w": "seemed",
+   "lemma": "seem",
+   "pos": "verb",
+   "zh": "似乎",
+   "form": "seemed 是过去式"
+  },
+  "21": {
+   "w": "to",
+   "lemma": "to",
+   "pos": "part",
+   "zh": "不定式符号",
+   "form": "to 是不定式标记。to be saying 表示说话的动作当时正在进行"
+  },
+  "22": {
+   "w": "be",
+   "lemma": "be",
+   "pos": "aux",
+   "zh": "正在",
+   "form": "be 的原形，与 saying 一起表示动作正在进行"
+  },
+  "23": {
+   "w": "saying",
+   "lemma": "say",
+   "pos": "verb",
+   "zh": "说",
+   "form": "saying 是现在分词"
+  },
+  "24": {
+   "w": "to",
+   "lemma": "to",
+   "pos": "prep",
+   "zh": "对……",
+   "form": ""
+  },
+  "25": {
+   "w": "the",
+   "lemma": "the",
+   "pos": "det",
+   "zh": "特指整个世界",
+   "form": ""
+  },
+  "26": {
+   "w": "world",
+   "lemma": "world",
+   "pos": "noun",
+   "zh": "世界",
+   "form": ""
+  },
+  "27": {
+   "w": "We",
+   "lemma": "we",
+   "pos": "pron",
+   "zh": "我们（指波兰人）",
+   "form": "主格"
+  },
+  "28": {
+   "w": "are",
+   "lemma": "be",
+   "pos": "verb",
+   "zh": "是",
+   "form": "are 是 be 的复数形式"
+  },
+  "29": {
+   "w": "our",
+   "lemma": "our",
+   "pos": "det",
+   "zh": "我们的（波兰人的）",
+   "form": "所有格"
+  },
+  "30": {
+   "w": "own",
+   "lemma": "own",
+   "pos": "adj",
+   "zh": "自己的",
+   "form": ""
+  },
+  "31": {
+   "w": "country",
+   "lemma": "country",
+   "pos": "noun",
+   "zh": "国家",
+   "form": ""
+  },
+  "32": {
+   "w": "with",
+   "lemma": "with",
+   "pos": "prep",
+   "zh": "拥有",
+   "form": ""
+  },
+  "33": {
+   "w": "our",
+   "lemma": "our",
+   "pos": "det",
+   "zh": "我们的（波兰人的）",
+   "form": "所有格"
+  },
+  "34": {
+   "w": "own",
+   "lemma": "own",
+   "pos": "adj",
+   "zh": "自己的",
+   "form": ""
+  },
+  "35": {
+   "w": "culture",
+   "lemma": "culture",
+   "pos": "noun",
+   "zh": "文化",
+   "form": ""
+  },
+  "36": {
+   "w": "We",
+   "lemma": "we",
+   "pos": "pron",
+   "zh": "我们（指波兰人）",
+   "form": "主格"
+  },
+  "37": {
+   "w": "are",
+   "lemma": "be",
+   "pos": "verb",
+   "zh": "是",
+   "form": "are 是 be 的复数形式"
+  },
+  "38": {
+   "w": "our",
+   "lemma": "our",
+   "pos": "det",
+   "zh": "我们的（波兰人的）",
+   "form": "所有格"
+  },
+  "39": {
+   "w": "own",
+   "lemma": "own",
+   "pos": "adj",
+   "zh": "自己的",
+   "form": ""
+  },
+  "40": {
+   "w": "people",
+   "lemma": "people",
+   "pos": "noun",
+   "zh": "民族",
+   "form": "people 在这里指一个民族"
+  },
+  "41": {
+   "w": "Chopin’s",
+   "lemma": "Chopin",
+   "pos": "noun",
+   "zh": "肖邦的",
+   "form": "Chopin’s 为所有格"
+  },
+  "42": {
+   "w": "music",
+   "lemma": "music",
+   "pos": "noun",
+   "zh": "音乐",
+   "form": ""
+  },
+  "43": {
+   "w": "encouraged",
+   "lemma": "encourage",
+   "pos": "verb",
+   "zh": "鼓舞",
+   "form": "encouraged 是过去式"
+  },
+  "44": {
+   "w": "his",
+   "lemma": "his",
+   "pos": "det",
+   "zh": "他的（肖邦的）",
+   "form": "所有格"
+  },
+  "45": {
+   "w": "people",
+   "lemma": "people",
+   "pos": "noun",
+   "zh": "同胞",
+   "form": "这里指肖邦的同胞，表示复数"
+  },
+  "46": {
+   "w": "and",
+   "lemma": "and",
+   "pos": "conj",
+   "zh": "并且",
+   "form": ""
+  },
+  "47": {
+   "w": "helped",
+   "lemma": "help",
+   "pos": "verb",
+   "zh": "帮助",
+   "form": "helped 是过去式"
+  },
+  "48": {
+   "w": "them",
+   "lemma": "they",
+   "pos": "pron",
+   "zh": "他们（指肖邦的同胞）",
+   "form": "宾格 them"
+  },
+  "49": {
+   "w": "keep",
+   "lemma": "keep",
+   "pos": "verb",
+   "zh": "继续，坚持",
+   "form": "help them 后接动词原形，keep going 意为“坚持下去”"
+  },
+  "50": {
+   "w": "going",
+   "lemma": "go",
+   "pos": "verb",
+   "zh": "下去（指坚持下去）",
+   "form": "go 的 -ing 形式。keep doing 表示继续做某事"
+  },
+  "51": {
+   "w": "through",
+   "lemma": "through",
+   "pos": "prep",
+   "zh": "经历",
+   "form": ""
+  },
+  "52": {
+   "w": "years",
+   "lemma": "year",
+   "pos": "noun",
+   "zh": "年",
+   "form": "名词复数"
+  },
+  "53": {
+   "w": "of",
+   "lemma": "of",
+   "pos": "prep",
+   "zh": "说明那些年很艰难",
+   "form": ""
+  },
+  "54": {
+   "w": "difficulty",
+   "lemma": "difficulty",
+   "pos": "noun",
+   "zh": "困难",
+   "form": ""
+  },
+  "55": {
+   "w": "Today",
+   "lemma": "today",
+   "pos": "adv",
+   "zh": "如今",
+   "form": ""
+  },
+  "56": {
+   "w": "the",
+   "lemma": "the",
+   "pos": "det",
+   "zh": "特指波兰人民",
+   "form": ""
+  },
+  "57": {
+   "w": "Polish",
+   "lemma": "Polish",
+   "pos": "adj",
+   "zh": "波兰的",
+   "form": ""
+  },
+  "58": {
+   "w": "people",
+   "lemma": "people",
+   "pos": "noun",
+   "zh": "人民",
+   "form": "这里指波兰人，用复数谓语 think"
+  },
+  "59": {
+   "w": "proudly",
+   "lemma": "proudly",
+   "pos": "adv",
+   "zh": "自豪地",
+   "form": ""
+  },
+  "60": {
+   "w": "think",
+   "lemma": "think",
+   "pos": "verb",
+   "zh": "把……看作",
+   "form": "think of … as 把……看作"
+  },
+  "61": {
+   "w": "of",
+   "lemma": "of",
+   "pos": "prep",
+   "zh": "引出被评价的对象",
+   "form": "think of 的一部分"
+  },
+  "62": {
+   "w": "Poland",
+   "lemma": "Poland",
+   "pos": "noun",
+   "zh": "波兰",
+   "form": ""
+  },
+  "63": {
+   "w": "as",
+   "lemma": "as",
+   "pos": "prep",
+   "zh": "引出把波兰看作什么",
+   "form": "think of … as"
+  },
+  "64": {
+   "w": "the",
+   "lemma": "the",
+   "pos": "det",
+   "zh": "特指肖邦的国度",
+   "form": ""
+  },
+  "65": {
+   "w": "country",
+   "lemma": "country",
+   "pos": "noun",
+   "zh": "国家",
+   "form": ""
+  },
+  "66": {
+   "w": "of",
+   "lemma": "of",
+   "pos": "prep",
+   "zh": "……的",
+   "form": ""
+  },
+  "67": {
+   "w": "Chopin",
+   "lemma": "Chopin",
+   "pos": "noun",
+   "zh": "肖邦",
+   "form": ""
+  }
+ },
+ "p7": {
+  "0": {
+   "w": "When",
+   "lemma": "when",
+   "pos": "conj",
+   "zh": "当……的时候",
+   "form": ""
+  },
+  "1": {
+   "w": "Chopin",
+   "lemma": "Chopin",
+   "pos": "noun",
+   "zh": "肖邦",
+   "form": ""
+  },
+  "2": {
+   "w": "died",
+   "lemma": "die",
+   "pos": "verb",
+   "zh": "去世",
+   "form": "died 是过去式"
+  },
+  "3": {
+   "w": "from",
+   "lemma": "from",
+   "pos": "prep",
+   "zh": "因为",
+   "form": "die from 死于"
+  },
+  "4": {
+   "w": "ill",
+   "lemma": "ill",
+   "pos": "adj",
+   "zh": "不佳的",
+   "form": "ill health 指健康状况不佳"
+  },
+  "5": {
+   "w": "health",
+   "lemma": "health",
+   "pos": "noun",
+   "zh": "健康状况",
+   "form": ""
+  },
+  "6": {
+   "w": "at",
+   "lemma": "at",
+   "pos": "prep",
+   "zh": "在……（岁）",
+   "form": ""
+  },
+  "7": {
+   "w": "39",
+   "lemma": "39",
+   "pos": "num",
+   "zh": "三十九（岁）",
+   "form": ""
+  },
+  "8": {
+   "w": "thousands",
+   "lemma": "thousand",
+   "pos": "noun",
+   "zh": "数以千计",
+   "form": "名词复数，thousands of 数以千计"
+  },
+  "9": {
+   "w": "of",
+   "lemma": "of",
+   "pos": "prep",
+   "zh": "与前词合译为成千上万的",
+   "form": ""
+  },
+  "10": {
+   "w": "people",
+   "lemma": "person",
+   "pos": "noun",
+   "zh": "人们",
+   "form": "person 表示“人”时的常用复数"
+  },
+  "11": {
+   "w": "travelled",
+   "lemma": "travel",
+   "pos": "verb",
+   "zh": "前往",
+   "form": "travelled 是过去式（英式拼写）"
+  },
+  "12": {
+   "w": "from",
+   "lemma": "from",
+   "pos": "prep",
+   "zh": "从……",
+   "form": ""
+  },
+  "13": {
+   "w": "faraway",
+   "lemma": "faraway",
+   "pos": "adj",
+   "zh": "遥远的",
+   "form": ""
+  },
+  "14": {
+   "w": "countries",
+   "lemma": "country",
+   "pos": "noun",
+   "zh": "国家",
+   "form": "名词复数"
+  },
+  "15": {
+   "w": "to",
+   "lemma": "to",
+   "pos": "part",
+   "zh": "为了",
+   "form": "不定式表目的"
+  },
+  "16": {
+   "w": "attend",
+   "lemma": "attend",
+   "pos": "verb",
+   "zh": "参加",
+   "form": ""
+  },
+  "17": {
+   "w": "his",
+   "lemma": "his",
+   "pos": "det",
+   "zh": "他的（肖邦的）",
+   "form": "所有格"
+  },
+  "18": {
+   "w": "funeral",
+   "lemma": "funeral",
+   "pos": "noun",
+   "zh": "葬礼",
+   "form": ""
+  },
+  "19": {
+   "w": "Today",
+   "lemma": "today",
+   "pos": "adv",
+   "zh": "如今",
+   "form": ""
+  },
+  "20": {
+   "w": "people",
+   "lemma": "person",
+   "pos": "noun",
+   "zh": "人们",
+   "form": "person 表示“人”时的常用复数"
+  },
+  "21": {
+   "w": "around",
+   "lemma": "around",
+   "pos": "prep",
+   "zh": "在……各地",
+   "form": ""
+  },
+  "22": {
+   "w": "the",
+   "lemma": "the",
+   "pos": "det",
+   "zh": "特指整个世界",
+   "form": ""
+  },
+  "23": {
+   "w": "world",
+   "lemma": "world",
+   "pos": "noun",
+   "zh": "世界",
+   "form": ""
+  },
+  "24": {
+   "w": "still",
+   "lemma": "still",
+   "pos": "adv",
+   "zh": "仍然",
+   "form": ""
+  },
+  "25": {
+   "w": "listen",
+   "lemma": "listen",
+   "pos": "verb",
+   "zh": "听",
+   "form": "listen to 听"
+  },
+  "26": {
+   "w": "to",
+   "lemma": "to",
+   "pos": "prep",
+   "zh": "引出所听的内容",
+   "form": "listen to 的一部分"
+  },
+  "27": {
+   "w": "his",
+   "lemma": "his",
+   "pos": "det",
+   "zh": "他的（肖邦的）",
+   "form": "所有格"
+  },
+  "28": {
+   "w": "moving",
+   "lemma": "moving",
+   "pos": "adj",
+   "zh": "动人的",
+   "form": "现在分词作形容词"
+  },
+  "29": {
+   "w": "and",
+   "lemma": "and",
+   "pos": "conj",
+   "zh": "和",
+   "form": ""
+  },
+  "30": {
+   "w": "often",
+   "lemma": "often",
+   "pos": "adv",
+   "zh": "常常",
+   "form": ""
+  },
+  "31": {
+   "w": "sad",
+   "lemma": "sad",
+   "pos": "adj",
+   "zh": "忧伤的",
+   "form": ""
+  },
+  "32": {
+   "w": "music",
+   "lemma": "music",
+   "pos": "noun",
+   "zh": "音乐",
+   "form": ""
+  },
+  "33": {
+   "w": "It",
+   "lemma": "it",
+   "pos": "pron",
+   "zh": "它",
+   "form": "指肖邦的音乐"
+  },
+  "34": {
+   "w": "is",
+   "lemma": "be",
+   "pos": "aux",
+   "zh": "被",
+   "form": "be 的第三人称单数，后接四个并列的过去分词，表示被动"
+  },
+  "35": {
+   "w": "studied",
+   "lemma": "study",
+   "pos": "verb",
+   "zh": "学习",
+   "form": "study 的过去分词，与 is 构成被动语态"
+  },
+  "36": {
+   "w": "in",
+   "lemma": "in",
+   "pos": "prep",
+   "zh": "在……里",
+   "form": ""
+  },
+  "37": {
+   "w": "music",
+   "lemma": "music",
+   "pos": "noun",
+   "zh": "音乐",
+   "form": "作定语"
+  },
+  "38": {
+   "w": "schools",
+   "lemma": "school",
+   "pos": "noun",
+   "zh": "学校",
+   "form": "名词复数"
+  },
+  "39": {
+   "w": "played",
+   "lemma": "play",
+   "pos": "verb",
+   "zh": "演奏",
+   "form": "play 的过去分词，与前面的 is 构成被动语态"
+  },
+  "40": {
+   "w": "by",
+   "lemma": "by",
+   "pos": "prep",
+   "zh": "由……",
+   "form": "引出动作的执行者"
+  },
+  "41": {
+   "w": "pianists",
+   "lemma": "pianist",
+   "pos": "noun",
+   "zh": "钢琴家",
+   "form": "名词复数"
+  },
+  "42": {
+   "w": "heard",
+   "lemma": "hear",
+   "pos": "verb",
+   "zh": "听到",
+   "form": "hear 的过去分词，与前面的 is 构成被动语态"
+  },
+  "43": {
+   "w": "in",
+   "lemma": "in",
+   "pos": "prep",
+   "zh": "在……中",
+   "form": ""
+  },
+  "44": {
+   "w": "films",
+   "lemma": "film",
+   "pos": "noun",
+   "zh": "电影",
+   "form": "名词复数"
+  },
+  "45": {
+   "w": "and",
+   "lemma": "and",
+   "pos": "conj",
+   "zh": "和",
+   "form": ""
+  },
+  "46": {
+   "w": "on",
+   "lemma": "on",
+   "pos": "prep",
+   "zh": "在……上",
+   "form": ""
+  },
+  "47": {
+   "w": "TV",
+   "lemma": "TV",
+   "pos": "noun",
+   "zh": "电视",
+   "form": ""
+  },
+  "48": {
+   "w": "and",
+   "lemma": "and",
+   "pos": "conj",
+   "zh": "和",
+   "form": ""
+  },
+  "49": {
+   "w": "loved",
+   "lemma": "love",
+   "pos": "verb",
+   "zh": "喜爱",
+   "form": "love 的过去分词，与前面的 is 构成被动语态"
+  },
+  "50": {
+   "w": "by",
+   "lemma": "by",
+   "pos": "prep",
+   "zh": "由……",
+   "form": "引出动作的执行者"
+  },
+  "51": {
+   "w": "listeners",
+   "lemma": "listener",
+   "pos": "noun",
+   "zh": "听众",
+   "form": "名词复数"
+  },
+  "52": {
+   "w": "young",
+   "lemma": "young",
+   "pos": "adj",
+   "zh": "年轻的",
+   "form": ""
+  },
+  "53": {
+   "w": "and",
+   "lemma": "and",
+   "pos": "conj",
+   "zh": "和",
+   "form": ""
+  },
+  "54": {
+   "w": "old",
+   "lemma": "old",
+   "pos": "adj",
+   "zh": "年老的",
+   "form": ""
+  }
+ }
+}
