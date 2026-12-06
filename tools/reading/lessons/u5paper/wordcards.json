@@ -2,2447 +2,6735 @@
  "p1": {
   "0": {
    "w": "Can",
-   "lemma": "can",
    "pos": "aux",
-   "zh": "能",
-   "form": ""
+   "posL": "Modal verb · 情态动词",
+   "ipa": "/kən/",
+   "mean": "能（询问读者能否想象）",
+   "se": "情态动词",
+   "lk": [
+    [
+     1,
+     "subject · 主语"
+    ],
+    [
+     2,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "Can you imagine …? 你能想象……吗？"
   },
   "1": {
    "w": "you",
-   "lemma": "you",
    "pos": "pron",
-   "zh": "你",
-   "form": ""
+   "posL": "Pronoun · 代词",
+   "ipa": "/juː/",
+   "mean": "你（读者）",
+   "se": "主语",
+   "lk": [
+    [
+     0,
+     "modal · 情态动词"
+    ],
+    [
+     2,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "Can you imagine …? 你能想象……吗？"
   },
   "2": {
    "w": "imagine",
-   "lemma": "imagine",
    "pos": "verb",
-   "zh": "想象",
-   "form": ""
+   "posL": "Verb · 动词",
+   "ipa": "/ɪˈmædʒɪn/",
+   "mean": "想象",
+   "se": "谓语",
+   "lk": [
+    [
+     1,
+     "subject · 主语"
+    ],
+    [
+     4,
+     "object · 宾语",
+     "a world",
+     "宾语"
+    ]
+   ],
+   "ch": "Can you imagine …? 你能想象……吗？"
   },
   "3": {
    "w": "a",
-   "lemma": "a",
    "pos": "det",
-   "zh": "一个",
-   "form": ""
+   "posL": "Article · 冠词",
+   "ipa": "/ə/",
+   "mean": "一个",
+   "se": "限定词",
+   "lk": [
+    [
+     4,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "a world without … 一个没有……的世界"
   },
   "4": {
    "w": "world",
-   "lemma": "world",
    "pos": "noun",
-   "zh": "世界",
-   "form": ""
+   "posL": "Noun · 名词",
+   "ipa": "/wɜːld/",
+   "mean": "世界",
+   "se": "宾语",
+   "lk": [
+    [
+     2,
+     "predicate · 谓语"
+    ],
+    [
+     5,
+     "preposition · 介词"
+    ]
+   ],
+   "ch": "a world without … 一个没有……的世界"
   },
   "5": {
    "w": "without",
-   "lemma": "without",
    "pos": "prep",
-   "zh": "没有",
-   "form": ""
+   "posL": "Preposition · 介词",
+   "ipa": "/wɪˈðaʊt/",
+   "mean": "没有",
+   "se": "介词",
+   "lk": [
+    [
+     4,
+     "object · 宾语"
+    ],
+    [
+     6,
+     "object of preposition · 介词宾语"
+    ],
+    [
+     7,
+     "object of preposition · 介词宾语"
+    ],
+    [
+     9,
+     "object of preposition · 介词宾语"
+    ]
+   ],
+   "ch": "a world without … 一个没有……的世界"
   },
   "6": {
-   "w": "books",
-   "lemma": "book",
+   "w": "books,",
    "pos": "noun",
-   "zh": "书",
-   "form": "名词复数"
+   "posL": "Plural noun · 复数名词",
+   "ipa": "/bʊks/",
+   "mean": "书籍",
+   "se": "介词宾语",
+   "lk": [
+    [
+     5,
+     "preposition · 介词"
+    ],
+    [
+     7,
+     "object of preposition · 介词宾语"
+    ],
+    [
+     9,
+     "object of preposition · 介词宾语"
+    ]
+   ]
   },
   "7": {
-   "w": "newspapers",
-   "lemma": "newspaper",
+   "w": "newspapers,",
    "pos": "noun",
-   "zh": "报纸",
-   "form": "名词复数"
+   "posL": "Plural noun · 复数名词",
+   "ipa": "/ˈnjuːzpeɪpəz/",
+   "mean": "报纸",
+   "se": "介词宾语",
+   "lk": [
+    [
+     5,
+     "preposition · 介词"
+    ],
+    [
+     6,
+     "object of preposition · 介词宾语"
+    ],
+    [
+     9,
+     "object of preposition · 介词宾语"
+    ]
+   ],
+   "wb": "news + paper → newspaper 报纸"
   },
   "8": {
    "w": "or",
-   "lemma": "or",
    "pos": "conj",
-   "zh": "或者",
-   "form": ""
+   "posL": "Conjunction · 连词",
+   "ipa": "/ɔː/",
+   "mean": "或（列举最后一种）",
+   "se": "连词",
+   "lk": [
+    [
+     7,
+     "object of preposition · 介词宾语"
+    ],
+    [
+     9,
+     "object of preposition · 介词宾语"
+    ]
+   ]
   },
   "9": {
-   "w": "magazines",
-   "lemma": "magazine",
+   "w": "magazines?",
    "pos": "noun",
-   "zh": "杂志",
-   "form": "名词复数"
+   "posL": "Plural noun · 复数名词",
+   "ipa": "/ˌmæɡəˈziːnz/",
+   "mean": "杂志",
+   "se": "介词宾语",
+   "lk": [
+    [
+     5,
+     "preposition · 介词"
+    ],
+    [
+     6,
+     "object of preposition · 介词宾语"
+    ],
+    [
+     7,
+     "object of preposition · 介词宾语"
+    ]
+   ]
   },
   "10": {
    "w": "All",
-   "lemma": "all",
    "pos": "pron",
-   "zh": "全部",
-   "form": ""
+   "posL": "Pronoun · 代词",
+   "ipa": "/ɔːl/",
+   "mean": "全部（三种读物）",
+   "se": "主语",
+   "lk": [
+    [
+     13,
+     "object of preposition · 介词宾语"
+    ],
+    [
+     14,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "all of these things 所有这些事物"
   },
   "11": {
    "w": "of",
-   "lemma": "of",
    "pos": "prep",
-   "zh": "……中的",
-   "form": "all of 中的 of"
+   "posL": "Preposition · 介词",
+   "ipa": "/əv/",
+   "mean": "在……之中（指出 all 的范围）",
+   "se": "介词",
+   "lk": [
+    [
+     10,
+     "subject · 主语"
+    ],
+    [
+     13,
+     "object of preposition · 介词宾语"
+    ]
+   ],
+   "ch": "all of these things 所有这些事物"
   },
   "12": {
    "w": "these",
-   "lemma": "this",
    "pos": "det",
-   "zh": "这些",
-   "form": "this 的复数"
+   "posL": "Determiner · 限定词",
+   "ipa": "/ðiːz/",
+   "mean": "这些（刚列举的）",
+   "se": "限定词",
+   "lk": [
+    [
+     13,
+     "object of preposition · 介词宾语"
+    ]
+   ],
+   "ch": "all of these things 所有这些事物"
   },
   "13": {
    "w": "things",
-   "lemma": "thing",
    "pos": "noun",
-   "zh": "东西",
-   "form": "名词复数"
+   "posL": "Plural noun · 复数名词",
+   "ipa": "/θɪŋz/",
+   "mean": "事物（书、报纸和杂志）",
+   "se": "介词宾语",
+   "lk": [
+    [
+     10,
+     "subject · 主语"
+    ],
+    [
+     11,
+     "preposition · 介词"
+    ],
+    [
+     12,
+     "determiner · 限定词"
+    ]
+   ],
+   "ch": "all of these things 所有这些事物"
   },
   "14": {
    "w": "depend",
-   "lemma": "depend",
    "pos": "verb",
-   "zh": "依靠",
-   "form": ""
+   "posL": "Verb · 动词",
+   "ipa": "/dɪˈpend/",
+   "mean": "依赖",
+   "se": "谓语",
+   "lk": [
+    [
+     10,
+     "subject · 主语",
+     "All of these things",
+     "主语"
+    ],
+    [
+     15,
+     "preposition · 介词"
+    ],
+    [
+     17,
+     "object and appositive · 介词宾语、同位语",
+     "one invention—papermaking",
+     "介词宾语"
+    ]
+   ],
+   "ch": "depend on … 依赖……"
   },
   "15": {
    "w": "on",
-   "lemma": "on",
    "pos": "prep",
-   "zh": "依靠",
-   "form": "与 depend 构成 depend on"
+   "posL": "Preposition · 介词",
+   "ipa": "/ɒn/",
+   "mean": "引出所依赖的事物",
+   "se": "介词",
+   "lk": [
+    [
+     14,
+     "predicate · 谓语"
+    ],
+    [
+     17,
+     "object and appositive · 介词宾语、同位语"
+    ]
+   ],
+   "ch": "depend on … 依赖……"
   },
   "16": {
    "w": "one",
-   "lemma": "one",
    "pos": "num",
-   "zh": "一项",
-   "form": ""
+   "posL": "Numeral · 数词",
+   "ipa": "/wʌn/",
+   "mean": "一项",
+   "se": "定语",
+   "lk": [
+    [
+     17,
+     "object and appositive · 介词宾语、同位语"
+    ]
+   ]
   },
   "17": {
-   "w": "invention—papermaking",
-   "lemma": "invention",
+   "w": "invention—papermaking.",
    "pos": "noun",
-   "zh": "发明——造纸术",
-   "form": "与后面的 papermaking 连写"
+   "posL": "Noun · 名词",
+   "ipa": "/ɪnˈvenʃən ˈpeɪpəmeɪkɪŋ/",
+   "mean": "发明——造纸术",
+   "se": "介词宾语、同位语",
+   "lk": [
+    [
+     15,
+     "preposition · 介词"
+    ],
+    [
+     16,
+     "modifier · 定语"
+    ]
+   ],
+   "wb": "invent → invention 发明；paper + making → papermaking 造纸"
   },
   "18": {
-   "w": "It",
-   "lemma": "it",
+   "w": "It,",
    "pos": "pron",
-   "zh": "它（造纸术）",
-   "form": ""
+   "posL": "Pronoun · 代词",
+   "ipa": "/ɪt/",
+   "mean": "它（上句的造纸术）",
+   "se": "主语",
+   "lk": [
+    [
+     17,
+     "object and appositive · 介词宾语、同位语"
+    ],
+    [
+     24,
+     "linking verb · 系动词"
+    ],
+    [
+     25,
+     "complement · 表语"
+    ]
+   ]
   },
   "19": {
    "w": "more",
-   "lemma": "more",
    "pos": "adv",
-   "zh": "更……",
-   "form": "more than 比……更"
+   "posL": "Adverb · 副词",
+   "ipa": "/mɔː/",
+   "mean": "更大程度上",
+   "se": "状语",
+   "lk": [
+    [
+     20,
+     "preposition · 介词"
+    ],
+    [
+     25,
+     "complement · 表语"
+    ]
+   ],
+   "ch": "more than any other invention 比其他任何一项发明都更……"
   },
   "20": {
    "w": "than",
-   "lemma": "than",
    "pos": "prep",
-   "zh": "比",
-   "form": ""
+   "posL": "Preposition · 介词",
+   "ipa": "/ðən/",
+   "mean": "比",
+   "se": "介词",
+   "lk": [
+    [
+     19,
+     "adverbial · 状语"
+    ],
+    [
+     23,
+     "object of preposition · 介词宾语"
+    ]
+   ],
+   "ch": "more than any other invention 比其他任何一项发明都更……"
   },
   "21": {
    "w": "any",
-   "lemma": "any",
    "pos": "det",
-   "zh": "任何",
-   "form": ""
+   "posL": "Determiner · 限定词",
+   "ipa": "/ˈeni/",
+   "mean": "任何一种",
+   "se": "限定词",
+   "lk": [
+    [
+     22,
+     "modifier · 定语"
+    ],
+    [
+     23,
+     "object of preposition · 介词宾语"
+    ]
+   ],
+   "ch": "more than any other invention 比其他任何一项发明都更……"
   },
   "22": {
    "w": "other",
-   "lemma": "other",
    "pos": "adj",
-   "zh": "其他的",
-   "form": ""
+   "posL": "Adjective · 形容词",
+   "ipa": "/ˈʌðə/",
+   "mean": "别的",
+   "se": "定语",
+   "lk": [
+    [
+     21,
+     "determiner · 限定词"
+    ],
+    [
+     23,
+     "object of preposition · 介词宾语"
+    ]
+   ],
+   "ch": "more than any other invention 比其他任何一项发明都更……"
   },
   "23": {
-   "w": "invention",
-   "lemma": "invention",
+   "w": "invention,",
    "pos": "noun",
-   "zh": "发明",
-   "form": ""
+   "posL": "Noun · 名词",
+   "ipa": "/ɪnˈvenʃən/",
+   "mean": "发明",
+   "se": "介词宾语",
+   "lk": [
+    [
+     20,
+     "preposition · 介词"
+    ],
+    [
+     21,
+     "determiner · 限定词"
+    ],
+    [
+     22,
+     "modifier · 定语"
+    ]
+   ],
+   "ch": "more than any other invention 比其他任何一项发明都更……"
   },
   "24": {
    "w": "was",
-   "lemma": "be",
    "pos": "verb",
-   "zh": "是",
-   "form": "be 的过去式"
+   "posL": "Linking verb · 系动词",
+   "ipa": "/wəz/",
+   "mean": "是（说明造纸术起的作用）",
+   "se": "系动词",
+   "lk": [
+    [
+     18,
+     "subject · 主语"
+    ],
+    [
+     25,
+     "complement · 表语"
+    ]
+   ],
+   "ch": "be responsible for … 是促成……的原因"
   },
   "25": {
    "w": "responsible",
-   "lemma": "responsible",
    "pos": "adj",
-   "zh": "应负责的",
-   "form": ""
+   "posL": "Adjective · 形容词",
+   "ipa": "/rɪˈspɒnsəbl/",
+   "mean": "促成……的",
+   "se": "表语",
+   "lk": [
+    [
+     18,
+     "subject · 主语"
+    ],
+    [
+     24,
+     "linking verb · 系动词"
+    ],
+    [
+     26,
+     "preposition · 介词"
+    ]
+   ],
+   "ch": "be responsible for … 是促成……的原因"
   },
   "26": {
    "w": "for",
-   "lemma": "for",
    "pos": "prep",
-   "zh": "对于",
-   "form": ""
+   "posL": "Preposition · 介词",
+   "ipa": "/fə/",
+   "mean": "引出造纸术所促成的结果",
+   "se": "介词",
+   "lk": [
+    [
+     25,
+     "complement · 表语"
+    ],
+    [
+     29,
+     "object of preposition · 介词宾语"
+    ]
+   ],
+   "ch": "be responsible for … 是促成……的原因"
   },
   "27": {
    "w": "the",
-   "lemma": "the",
    "pos": "det",
-   "zh": "（特指）",
-   "form": ""
+   "posL": "Article · 冠词",
+   "ipa": "/ðə/",
+   "mean": "指下文所说的这次传播",
+   "se": "限定词",
+   "lk": [
+    [
+     29,
+     "object of preposition · 介词宾语"
+    ]
+   ]
   },
   "28": {
    "w": "rapid",
-   "lemma": "rapid",
    "pos": "adj",
-   "zh": "迅速的",
-   "form": ""
+   "posL": "Adjective · 形容词",
+   "ipa": "/ˈræpɪd/",
+   "mean": "迅速的",
+   "se": "定语",
+   "lk": [
+    [
+     29,
+     "object of preposition · 介词宾语"
+    ]
+   ],
+   "ch": "the rapid spread of information 信息的迅速传播"
   },
   "29": {
    "w": "spread",
-   "lemma": "spread",
    "pos": "noun",
-   "zh": "传播",
-   "form": ""
+   "posL": "Noun · 名词",
+   "ipa": "/spred/",
+   "mean": "传播",
+   "se": "介词宾语",
+   "lk": [
+    [
+     26,
+     "preposition · 介词"
+    ],
+    [
+     28,
+     "modifier · 定语"
+    ],
+    [
+     31,
+     "object of preposition · 介词宾语"
+    ]
+   ],
+   "ch": "the rapid spread of information 信息的迅速传播"
   },
   "30": {
    "w": "of",
-   "lemma": "of",
    "pos": "prep",
-   "zh": "……的",
-   "form": ""
+   "posL": "Preposition · 介词",
+   "ipa": "/əv/",
+   "mean": "引出所传播的内容",
+   "se": "介词",
+   "lk": [
+    [
+     29,
+     "object of preposition · 介词宾语"
+    ],
+    [
+     31,
+     "object of preposition · 介词宾语"
+    ]
+   ],
+   "ch": "the rapid spread of information 信息的迅速传播"
   },
   "31": {
    "w": "information",
-   "lemma": "information",
    "pos": "noun",
-   "zh": "信息",
-   "form": ""
+   "posL": "Noun · 名词",
+   "ipa": "/ˌɪnfəˈmeɪʃən/",
+   "mean": "信息",
+   "se": "介词宾语",
+   "lk": [
+    [
+     30,
+     "preposition · 介词"
+    ],
+    [
+     32,
+     "subject of clause · 从句主语"
+    ]
+   ],
+   "ch": "the rapid spread of information 信息的迅速传播"
   },
   "32": {
    "w": "that",
-   "lemma": "that",
    "pos": "pron",
-   "zh": "它（指信息）",
-   "form": "引导定语从句"
+   "posL": "Relative pronoun · 关系代词",
+   "ipa": "/ðæt/",
+   "mean": "指前面的信息",
+   "se": "从句主语",
+   "lk": [
+    [
+     31,
+     "object of preposition · 介词宾语"
+    ],
+    [
+     33,
+     "verb of clause · 从句谓语"
+    ]
+   ]
   },
   "33": {
    "w": "shaped",
-   "lemma": "shape",
    "pos": "verb",
-   "zh": "塑造",
-   "form": "shape 的过去式"
+   "posL": "Past tense · 动词过去式",
+   "ipa": "/ʃeɪpt/",
+   "mean": "塑造了",
+   "se": "从句谓语",
+   "lk": [
+    [
+     32,
+     "subject of clause · 从句主语"
+    ],
+    [
+     36,
+     "object · 宾语",
+     "our modern world",
+     "宾语"
+    ]
+   ],
+   "wb": "shape + -d → shaped"
   },
   "34": {
    "w": "our",
-   "lemma": "our",
    "pos": "det",
-   "zh": "我们的",
-   "form": "we 的物主代词"
+   "posL": "Possessive determiner · 物主限定词",
+   "ipa": "/ˈaʊə/",
+   "mean": "我们的",
+   "se": "定语",
+   "lk": [
+    [
+     36,
+     "object · 宾语"
+    ]
+   ]
   },
   "35": {
    "w": "modern",
-   "lemma": "modern",
    "pos": "adj",
-   "zh": "现代的",
-   "form": ""
+   "posL": "Adjective · 形容词",
+   "ipa": "/ˈmɒdən/",
+   "mean": "现代的",
+   "se": "定语",
+   "lk": [
+    [
+     36,
+     "object · 宾语"
+    ]
+   ]
   },
   "36": {
-   "w": "world",
-   "lemma": "world",
+   "w": "world.",
    "pos": "noun",
-   "zh": "世界",
-   "form": ""
+   "posL": "Noun · 名词",
+   "ipa": "/wɜːld/",
+   "mean": "世界",
+   "se": "宾语",
+   "lk": [
+    [
+     33,
+     "verb of clause · 从句谓语"
+    ],
+    [
+     34,
+     "modifier · 定语"
+    ],
+    [
+     35,
+     "modifier · 定语"
+    ]
+   ]
   }
  },
  "p2": {
   "0": {
    "w": "In",
-   "lemma": "in",
    "pos": "prep",
-   "zh": "在……里",
-   "form": ""
+   "posL": "Preposition · 介词",
+   "ipa": "/ɪn/",
+   "mean": "在（古代中国）",
+   "se": "介词",
+   "lk": [
+    [
+     1,
+     "modifier · 定语"
+    ],
+    [
+     2,
+     "object of preposition · 介词宾语"
+    ]
+   ]
   },
   "1": {
    "w": "ancient",
-   "lemma": "ancient",
    "pos": "adj",
-   "zh": "古代的",
-   "form": ""
+   "posL": "Adjective · 形容词",
+   "ipa": "/ˈeɪnʃənt/",
+   "mean": "古代的",
+   "se": "定语",
+   "lk": [
+    [
+     2,
+     "object of preposition · 介词宾语"
+    ]
+   ]
   },
   "2": {
-   "w": "China",
-   "lemma": "China",
+   "w": "China,",
    "pos": "noun",
-   "zh": "中国",
-   "form": ""
+   "posL": "Proper noun · 专有名词",
+   "ipa": "/ˈtʃaɪnə/",
+   "mean": "中国",
+   "se": "介词宾语",
+   "lk": [
+    [
+     0,
+     "preposition · 介词"
+    ],
+    [
+     1,
+     "modifier · 定语"
+    ]
+   ]
   },
   "3": {
    "w": "many",
-   "lemma": "many",
    "pos": "det",
-   "zh": "许多",
-   "form": ""
+   "posL": "Determiner · 限定词",
+   "ipa": "/ˈmeni/",
+   "mean": "许多",
+   "se": "限定词",
+   "lk": [
+    [
+     5,
+     "subject · 主语"
+    ]
+   ]
   },
   "4": {
    "w": "different",
-   "lemma": "different",
    "pos": "adj",
-   "zh": "不同的",
-   "form": ""
+   "posL": "Adjective · 形容词",
+   "ipa": "/ˈdɪfrənt/",
+   "mean": "不同的",
+   "se": "定语",
+   "lk": [
+    [
+     5,
+     "subject · 主语"
+    ]
+   ]
   },
   "5": {
    "w": "materials",
-   "lemma": "material",
    "pos": "noun",
-   "zh": "材料",
-   "form": "名词复数"
+   "posL": "Plural noun · 复数名词",
+   "ipa": "/məˈtɪəriəlz/",
+   "mean": "书写材料",
+   "se": "主语",
+   "lk": [
+    [
+     4,
+     "modifier · 定语"
+    ],
+    [
+     6,
+     "auxiliary · 助动词"
+    ],
+    [
+     7,
+     "predicate · 谓语"
+    ]
+   ]
   },
   "6": {
    "w": "were",
-   "lemma": "be",
    "pos": "aux",
-   "zh": "被",
-   "form": "be 的过去式，与 used 构成被动语态"
+   "posL": "Auxiliary verb · 助动词",
+   "ipa": "/wə/",
+   "mean": "与 used 构成过去时的被动语态",
+   "se": "助动词",
+   "lk": [
+    [
+     5,
+     "subject · 主语"
+    ],
+    [
+     7,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "be used to do sth. 被用来做某事"
   },
   "7": {
    "w": "used",
-   "lemma": "use",
    "pos": "verb",
-   "zh": "使用",
-   "form": "use 的过去分词"
+   "posL": "Past participle · 过去分词",
+   "ipa": "/juːzd/",
+   "mean": "被使用",
+   "se": "谓语",
+   "lk": [
+    [
+     5,
+     "subject · 主语",
+     "many different materials",
+     "主语"
+    ],
+    [
+     6,
+     "auxiliary · 助动词"
+    ],
+    [
+     9,
+     "purpose · 目的状语"
+    ]
+   ],
+   "ch": "be used to do sth. 被用来做某事"
   },
   "8": {
    "w": "to",
-   "lemma": "to",
    "pos": "part",
-   "zh": "用来",
-   "form": "不定式符号"
+   "posL": "Infinitive marker · 不定式符号",
+   "ipa": "/tə/",
+   "mean": "引出用途",
+   "se": "不定式符号",
+   "lk": [
+    [
+     7,
+     "predicate · 谓语"
+    ],
+    [
+     9,
+     "purpose · 目的状语"
+    ]
+   ],
+   "ch": "be used to do sth. 被用来做某事"
   },
   "9": {
    "w": "write",
-   "lemma": "write",
    "pos": "verb",
-   "zh": "写",
-   "form": ""
+   "posL": "Verb · 动词",
+   "ipa": "/raɪt/",
+   "mean": "书写",
+   "se": "目的状语",
+   "lk": [
+    [
+     7,
+     "predicate · 谓语"
+    ],
+    [
+     8,
+     "infinitive marker · 不定式符号"
+    ],
+    [
+     10,
+     "preposition · 介词"
+    ]
+   ],
+   "ch": "be used to do sth. 被用来做某事"
   },
   "10": {
-   "w": "on",
-   "lemma": "on",
+   "w": "on,",
    "pos": "prep",
-   "zh": "在……上",
-   "form": "write on 的介词"
+   "posL": "Preposition · 介词",
+   "ipa": "/ɒn/",
+   "mean": "在……表面（指这些材料）",
+   "se": "介词",
+   "lk": [
+    [
+     9,
+     "purpose · 目的状语"
+    ],
+    [
+     5,
+     "subject · 主语"
+    ]
+   ],
+   "ch": "be used to do sth. 被用来做某事"
   },
   "11": {
    "w": "such",
-   "lemma": "such",
    "pos": "det",
-   "zh": "诸如",
-   "form": "such as 例如"
+   "posL": "Determiner · 限定词",
+   "ipa": "/sʌtʃ/",
+   "mean": "与 as 连用，表示举例",
+   "se": "举例短语的一部分",
+   "lk": [
+    [
+     12,
+     "preposition · 介词"
+    ],
+    [
+     14,
+     "example · 例举的材料"
+    ]
+   ],
+   "ch": "such as 例如"
   },
   "12": {
    "w": "as",
-   "lemma": "as",
    "pos": "prep",
-   "zh": "如",
-   "form": ""
+   "posL": "Preposition · 介词",
+   "ipa": "/æz/",
+   "mean": "例如",
+   "se": "介词",
+   "lk": [
+    [
+     11,
+     "example marker · 举例短语的一部分"
+    ],
+    [
+     14,
+     "example · 例举的材料"
+    ],
+    [
+     16,
+     "example · 例举的材料"
+    ]
+   ],
+   "ch": "such as 例如"
   },
   "13": {
    "w": "animal",
-   "lemma": "animal",
    "pos": "noun",
-   "zh": "动物",
-   "form": ""
+   "posL": "Noun · 名词",
+   "ipa": "/ˈænɪməl/",
+   "mean": "动物的",
+   "se": "定语",
+   "lk": [
+    [
+     14,
+     "example · 例举的材料"
+    ]
+   ],
+   "ch": "animal bones 动物骨头"
   },
   "14": {
-   "w": "bones",
-   "lemma": "bone",
+   "w": "bones,",
    "pos": "noun",
-   "zh": "骨头",
-   "form": "名词复数"
+   "posL": "Plural noun · 复数名词",
+   "ipa": "/bəʊnz/",
+   "mean": "骨头",
+   "se": "例举的材料",
+   "lk": [
+    [
+     12,
+     "preposition · 介词"
+    ],
+    [
+     13,
+     "modifier · 定语"
+    ]
+   ],
+   "ch": "animal bones 动物骨头",
+   "wb": "bone + -s → bones"
   },
   "15": {
    "w": "bronze",
-   "lemma": "bronze",
    "pos": "noun",
-   "zh": "青铜",
-   "form": ""
+   "posL": "Noun · 名词",
+   "ipa": "/brɒnz/",
+   "mean": "青铜",
+   "se": "定语",
+   "lk": [
+    [
+     16,
+     "example · 例举的材料"
+    ]
+   ],
+   "ch": "bronze ware 青铜器"
   },
   "16": {
-   "w": "ware",
-   "lemma": "ware",
+   "w": "ware,",
    "pos": "noun",
-   "zh": "器皿",
-   "form": ""
+   "posL": "Noun · 名词",
+   "ipa": "/weə/",
+   "mean": "器皿",
+   "se": "例举的材料",
+   "lk": [
+    [
+     12,
+     "preposition · 介词"
+    ],
+    [
+     15,
+     "modifier · 定语"
+    ]
+   ],
+   "ch": "bronze ware 青铜器"
   },
   "17": {
-   "w": "stones",
-   "lemma": "stone",
+   "w": "stones,",
    "pos": "noun",
-   "zh": "石头",
-   "form": "名词复数"
+   "posL": "Plural noun · 复数名词",
+   "ipa": "/stəʊnz/",
+   "mean": "石头",
+   "se": "例举的材料",
+   "lk": [
+    [
+     5,
+     "subject · 主语"
+    ],
+    [
+     18,
+     "example · 例举的材料"
+    ]
+   ]
   },
   "18": {
-   "w": "wood",
-   "lemma": "wood",
+   "w": "wood,",
    "pos": "noun",
-   "zh": "木头",
-   "form": ""
+   "posL": "Noun · 名词",
+   "ipa": "/wʊd/",
+   "mean": "木材",
+   "se": "例举的材料",
+   "lk": [
+    [
+     5,
+     "subject · 主语"
+    ],
+    [
+     19,
+     "example · 例举的材料"
+    ]
+   ]
   },
   "19": {
-   "w": "bamboo",
-   "lemma": "bamboo",
+   "w": "bamboo,",
    "pos": "noun",
-   "zh": "竹子",
-   "form": ""
+   "posL": "Noun · 名词",
+   "ipa": "/bæmˈbuː/",
+   "mean": "竹子",
+   "se": "例举的材料",
+   "lk": [
+    [
+     5,
+     "subject · 主语"
+    ],
+    [
+     22,
+     "example · 例举的材料"
+    ]
+   ]
   },
   "20": {
    "w": "and",
-   "lemma": "and",
    "pos": "conj",
-   "zh": "和",
-   "form": ""
+   "posL": "Conjunction · 连词",
+   "ipa": "/ənd/",
+   "mean": "和",
+   "se": "连词",
+   "lk": [
+    [
+     19,
+     "example · 例举的材料"
+    ],
+    [
+     22,
+     "example · 例举的材料"
+    ]
+   ]
   },
   "21": {
    "w": "even",
-   "lemma": "even",
    "pos": "adv",
-   "zh": "甚至",
-   "form": ""
+   "posL": "Adverb · 副词",
+   "ipa": "/ˈiːvən/",
+   "mean": "甚至",
+   "se": "状语",
+   "lk": [
+    [
+     22,
+     "example · 例举的材料"
+    ]
+   ]
   },
   "22": {
-   "w": "silk",
-   "lemma": "silk",
+   "w": "silk.",
    "pos": "noun",
-   "zh": "丝绸",
-   "form": ""
+   "posL": "Noun · 名词",
+   "ipa": "/sɪlk/",
+   "mean": "丝绸",
+   "se": "例举的材料",
+   "lk": [
+    [
+     5,
+     "subject · 主语"
+    ],
+    [
+     21,
+     "adverbial · 状语"
+    ]
+   ]
   },
   "23": {
    "w": "In",
-   "lemma": "in",
    "pos": "prep",
-   "zh": "在……时期",
-   "form": ""
+   "posL": "Preposition · 介词",
+   "ipa": "/ɪn/",
+   "mean": "在……时期",
+   "se": "介词",
+   "lk": [
+    [
+     27,
+     "object of preposition · 介词宾语",
+     "Western Han Dynasty",
+     "介词宾语"
+    ],
+    [
+     29,
+     "predicate · 谓语"
+    ]
+   ]
   },
   "24": {
    "w": "the",
-   "lemma": "the",
    "pos": "det",
-   "zh": "（特指）",
-   "form": ""
+   "posL": "Article · 冠词",
+   "ipa": "/ðə/",
+   "mean": "指西汉这个朝代",
+   "se": "限定词",
+   "lk": [
+    [
+     25,
+     "object of preposition · 介词宾语",
+     "Western Han Dynasty",
+     "介词宾语"
+    ]
+   ]
   },
   "25": {
    "w": "Western",
-   "lemma": "western",
-   "pos": "adj",
-   "zh": "西（汉）",
-   "form": ""
+   "pos": "noun",
+   "posL": "Proper noun · 专有名词",
+   "ipa": "/ˌwestən hæn ˈdɪnəsti/",
+   "mean": "西汉",
+   "se": "介词宾语",
+   "lk": [
+    [
+     23,
+     "preposition · 介词"
+    ],
+    [
+     29,
+     "predicate · 谓语"
+    ]
+   ],
+   "head": "Western Han Dynasty",
+   "grp": [
+    25,
+    26,
+    27
+   ],
+   "wb": "west + -ern → western"
   },
   "26": {
    "w": "Han",
-   "lemma": "Han",
    "pos": "noun",
-   "zh": "汉朝",
-   "form": ""
+   "posL": "Proper noun · 专有名词",
+   "ipa": "/ˌwestən hæn ˈdɪnəsti/",
+   "mean": "西汉",
+   "se": "介词宾语",
+   "lk": [
+    [
+     23,
+     "preposition · 介词"
+    ],
+    [
+     29,
+     "predicate · 谓语"
+    ]
+   ],
+   "head": "Western Han Dynasty",
+   "grp": [
+    25,
+    26,
+    27
+   ]
   },
   "27": {
-   "w": "Dynasty",
-   "lemma": "dynasty",
+   "w": "Dynasty,",
    "pos": "noun",
-   "zh": "朝代",
-   "form": ""
+   "posL": "Proper noun · 专有名词",
+   "ipa": "/ˌwestən hæn ˈdɪnəsti/",
+   "mean": "西汉",
+   "se": "介词宾语",
+   "lk": [
+    [
+     23,
+     "preposition · 介词"
+    ],
+    [
+     29,
+     "predicate · 谓语"
+    ]
+   ],
+   "head": "Western Han Dynasty",
+   "grp": [
+    25,
+    26,
+    27
+   ]
   },
   "28": {
    "w": "there",
-   "lemma": "there",
-   "pos": "adv",
-   "zh": "有",
-   "form": "there be 句型"
+   "pos": "pron",
+   "posL": "Pronoun · 代词",
+   "ipa": "/ðeə/",
+   "mean": "引出某物的存在",
+   "se": "存在句引导词",
+   "lk": [
+    [
+     29,
+     "predicate · 谓语"
+    ],
+    [
+     34,
+     "subject · 真正的主语"
+    ]
+   ],
+   "ch": "there was … 当时有……"
   },
   "29": {
    "w": "was",
-   "lemma": "be",
    "pos": "verb",
-   "zh": "有；存在",
-   "form": "be 的过去式"
+   "posL": "Verb · 动词",
+   "ipa": "/wəz/",
+   "mean": "有",
+   "se": "谓语",
+   "lk": [
+    [
+     28,
+     "introductory there · 存在句引导词"
+    ],
+    [
+     34,
+     "subject · 真正的主语"
+    ]
+   ],
+   "ch": "there was … 当时有……"
   },
   "30": {
    "w": "also",
-   "lemma": "also",
    "pos": "adv",
-   "zh": "还",
-   "form": ""
+   "posL": "Adverb · 副词",
+   "ipa": "/ˈɔːlsəʊ/",
+   "mean": "也",
+   "se": "状语",
+   "lk": [
+    [
+     29,
+     "predicate · 谓语"
+    ]
+   ]
   },
   "31": {
    "w": "a",
-   "lemma": "a",
    "pos": "det",
-   "zh": "一种",
-   "form": ""
+   "posL": "Article · 冠词",
+   "ipa": "/ə/",
+   "mean": "一种",
+   "se": "限定词",
+   "lk": [
+    [
+     34,
+     "subject · 真正的主语"
+    ]
+   ]
   },
   "32": {
    "w": "very",
-   "lemma": "very",
    "pos": "adv",
-   "zh": "很",
-   "form": ""
+   "posL": "Adverb · 副词",
+   "ipa": "/ˈveri/",
+   "mean": "很",
+   "se": "状语",
+   "lk": [
+    [
+     33,
+     "modifier · 定语"
+    ]
+   ]
   },
   "33": {
    "w": "early",
-   "lemma": "early",
    "pos": "adj",
-   "zh": "早期的",
-   "form": ""
+   "posL": "Adjective · 形容词",
+   "ipa": "/ˈɜːli/",
+   "mean": "早期的",
+   "se": "定语",
+   "lk": [
+    [
+     32,
+     "adverbial · 状语"
+    ],
+    [
+     34,
+     "subject · 真正的主语"
+    ]
+   ]
   },
   "34": {
    "w": "form",
-   "lemma": "form",
    "pos": "noun",
-   "zh": "形式；种类",
-   "form": ""
+   "posL": "Noun · 名词",
+   "ipa": "/fɔːm/",
+   "mean": "形式、种类",
+   "se": "真正的主语",
+   "lk": [
+    [
+     28,
+     "introductory there · 存在句引导词"
+    ],
+    [
+     29,
+     "predicate · 谓语"
+    ],
+    [
+     36,
+     "object of preposition · 介词宾语"
+    ]
+   ],
+   "ch": "a form of paper 一种纸"
   },
   "35": {
    "w": "of",
-   "lemma": "of",
    "pos": "prep",
-   "zh": "……的",
-   "form": ""
+   "posL": "Preposition · 介词",
+   "ipa": "/əv/",
+   "mean": "引出这种材料所属的类别",
+   "se": "介词",
+   "lk": [
+    [
+     34,
+     "subject · 真正的主语"
+    ],
+    [
+     36,
+     "object of preposition · 介词宾语"
+    ]
+   ],
+   "ch": "a form of paper 一种纸"
   },
   "36": {
    "w": "paper",
-   "lemma": "paper",
    "pos": "noun",
-   "zh": "纸",
-   "form": ""
+   "posL": "Noun · 名词",
+   "ipa": "/ˈpeɪpə/",
+   "mean": "纸",
+   "se": "介词宾语",
+   "lk": [
+    [
+     35,
+     "preposition · 介词"
+    ],
+    [
+     37,
+     "modifier · 后置定语"
+    ]
+   ],
+   "ch": "a form of paper 一种纸"
   },
   "37": {
    "w": "made",
-   "lemma": "make",
    "pos": "verb",
-   "zh": "制成的",
-   "form": "make 的过去分词，作后置定语"
+   "posL": "Past participle · 过去分词",
+   "ipa": "/meɪd/",
+   "mean": "制成的",
+   "se": "后置定语",
+   "lk": [
+    [
+     36,
+     "object of preposition · 介词宾语",
+     "paper",
+     "被修饰的名词"
+    ],
+    [
+     38,
+     "preposition · 介词"
+    ],
+    [
+     39,
+     "object and article · 介词宾语；a 为限定词"
+    ]
+   ],
+   "ch": "made from jute 用黄麻制成的",
+   "wb": "make → made（过去分词）"
   },
   "38": {
    "w": "from",
-   "lemma": "from",
    "pos": "prep",
-   "zh": "由",
-   "form": ""
+   "posL": "Preposition · 介词",
+   "ipa": "/frəm/",
+   "mean": "以……为原料",
+   "se": "介词",
+   "lk": [
+    [
+     37,
+     "modifier · 后置定语"
+    ],
+    [
+     39,
+     "object and article · 介词宾语；a 为限定词"
+    ]
+   ],
+   "ch": "made from jute 用黄麻制成的"
   },
   "39": {
-   "w": "jute—a",
-   "lemma": "jute",
+   "w": "jute",
    "pos": "noun",
-   "zh": "黄麻",
-   "form": "与后面的 a 连写"
+   "posL": "Noun · 名词",
+   "ipa": "/dʒuːt/",
+   "mean": "黄麻；破折号后补充说明它是一种纤维",
+   "se": "介词宾语；a 为限定词",
+   "lk": [
+    [
+     38,
+     "preposition · 介词"
+    ],
+    [
+     40,
+     "appositive · 同位语"
+    ]
+   ],
+   "ch": "made from jute 用黄麻制成的"
   },
   "40": {
    "w": "fibre",
-   "lemma": "fibre",
    "pos": "noun",
-   "zh": "纤维",
-   "form": ""
+   "posL": "Noun · 名词",
+   "ipa": "/ˈfaɪbə/",
+   "mean": "纤维",
+   "se": "同位语",
+   "lk": [
+    [
+     39,
+     "object and article · 介词宾语；a 为限定词"
+    ],
+    [
+     41,
+     "subject of clause · 从句主语"
+    ]
+   ]
   },
   "41": {
    "w": "that",
-   "lemma": "that",
    "pos": "pron",
-   "zh": "它（指纤维）",
-   "form": "引导定语从句"
+   "posL": "Relative pronoun · 关系代词",
+   "ipa": "/ðæt/",
+   "mean": "指这种纤维",
+   "se": "从句主语",
+   "lk": [
+    [
+     40,
+     "appositive · 同位语"
+    ],
+    [
+     42,
+     "verb of clause · 从句谓语"
+    ]
+   ],
+   "ch": "come from plants 来自植物"
   },
   "42": {
    "w": "comes",
-   "lemma": "come",
    "pos": "verb",
-   "zh": "来自",
-   "form": "come 的第三人称单数"
+   "posL": "Verb · 动词",
+   "ipa": "/kʌmz/",
+   "mean": "来自",
+   "se": "从句谓语",
+   "lk": [
+    [
+     41,
+     "subject of clause · 从句主语"
+    ],
+    [
+     43,
+     "preposition · 介词"
+    ],
+    [
+     44,
+     "object of preposition · 介词宾语"
+    ]
+   ],
+   "ch": "come from plants 来自植物",
+   "wb": "come + -s → comes"
   },
   "43": {
    "w": "from",
-   "lemma": "from",
    "pos": "prep",
-   "zh": "从",
-   "form": ""
+   "posL": "Preposition · 介词",
+   "ipa": "/frəm/",
+   "mean": "从……而来",
+   "se": "介词",
+   "lk": [
+    [
+     42,
+     "verb of clause · 从句谓语"
+    ],
+    [
+     44,
+     "object of preposition · 介词宾语"
+    ]
+   ],
+   "ch": "come from plants 来自植物"
   },
   "44": {
-   "w": "plants",
-   "lemma": "plant",
+   "w": "plants.",
    "pos": "noun",
-   "zh": "植物",
-   "form": "名词复数"
+   "posL": "Plural noun · 复数名词",
+   "ipa": "/plɑːnts/",
+   "mean": "植物",
+   "se": "介词宾语",
+   "lk": [
+    [
+     42,
+     "verb of clause · 从句谓语"
+    ],
+    [
+     43,
+     "preposition · 介词"
+    ]
+   ],
+   "ch": "come from plants 来自植物"
   },
   "45": {
-   "w": "However",
-   "lemma": "however",
+   "w": "However,",
    "pos": "adv",
-   "zh": "然而",
-   "form": ""
+   "posL": "Adverb · 副词",
+   "ipa": "/haʊˈevə/",
+   "mean": "然而",
+   "se": "状语",
+   "lk": [
+    [
+     49,
+     "object of preposition · 介词宾语"
+    ],
+    [
+     52,
+     "complement · 表语"
+    ],
+    [
+     59,
+     "complement · 表语"
+    ]
+   ]
   },
   "46": {
    "w": "all",
-   "lemma": "all",
    "pos": "pron",
-   "zh": "全部",
-   "form": ""
+   "posL": "Pronoun · 代词",
+   "ipa": "/ɔːl/",
+   "mean": "全部",
+   "se": "主语",
+   "lk": [
+    [
+     49,
+     "object of preposition · 介词宾语"
+    ],
+    [
+     50,
+     "linking verb · 系动词"
+    ]
+   ]
   },
   "47": {
    "w": "of",
-   "lemma": "of",
    "pos": "prep",
-   "zh": "……中的",
-   "form": ""
+   "posL": "Preposition · 介词",
+   "ipa": "/əv/",
+   "mean": "在……之中（限定范围）",
+   "se": "介词",
+   "lk": [
+    [
+     46,
+     "subject · 主语"
+    ],
+    [
+     49,
+     "object of preposition · 介词宾语"
+    ]
+   ]
   },
   "48": {
    "w": "these",
-   "lemma": "this",
    "pos": "det",
-   "zh": "这些",
-   "form": "this 的复数"
+   "posL": "Determiner · 限定词",
+   "ipa": "/ðiːz/",
+   "mean": "这些（上文列举的）",
+   "se": "限定词",
+   "lk": [
+    [
+     49,
+     "object of preposition · 介词宾语"
+    ]
+   ]
   },
   "49": {
    "w": "materials",
-   "lemma": "material",
    "pos": "noun",
-   "zh": "材料",
-   "form": "名词复数"
+   "posL": "Plural noun · 复数名词",
+   "ipa": "/məˈtɪəriəlz/",
+   "mean": "书写材料",
+   "se": "介词宾语",
+   "lk": [
+    [
+     46,
+     "subject · 主语"
+    ],
+    [
+     47,
+     "preposition · 介词"
+    ]
+   ]
   },
   "50": {
    "w": "were",
-   "lemma": "be",
    "pos": "verb",
-   "zh": "是",
-   "form": "be 的过去式"
+   "posL": "Linking verb · 系动词",
+   "ipa": "/wə/",
+   "mean": "是（说明材料的缺点）",
+   "se": "系动词",
+   "lk": [
+    [
+     46,
+     "subject · 主语"
+    ],
+    [
+     52,
+     "complement · 表语"
+    ],
+    [
+     59,
+     "complement · 表语"
+    ]
+   ]
   },
   "51": {
    "w": "either",
-   "lemma": "either",
    "pos": "conj",
-   "zh": "要么",
-   "form": "either … or … 搭配"
+   "posL": "Conjunction · 连词",
+   "ipa": "/ˈaɪðə/",
+   "mean": "要么",
+   "se": "连词",
+   "lk": [
+    [
+     52,
+     "complement · 表语"
+    ],
+    [
+     57,
+     "conjunction · 连词"
+    ],
+    [
+     59,
+     "complement · 表语"
+    ]
+   ],
+   "ch": "either … or … 要么……要么……"
   },
   "52": {
    "w": "difficult",
-   "lemma": "difficult",
    "pos": "adj",
-   "zh": "困难的",
-   "form": ""
+   "posL": "Adjective · 形容词",
+   "ipa": "/ˈdɪfɪkəlt/",
+   "mean": "难以使用和存放的",
+   "se": "表语",
+   "lk": [
+    [
+     50,
+     "linking verb · 系动词"
+    ],
+    [
+     54,
+     "adjective complement · 形容词的补足语"
+    ],
+    [
+     56,
+     "adjective complement · 形容词的补足语"
+    ]
+   ],
+   "ch": "difficult to use and store 难以使用和存放"
   },
   "53": {
    "w": "to",
-   "lemma": "to",
    "pos": "part",
-   "zh": "不定式符号",
-   "form": ""
+   "posL": "Infinitive marker · 不定式符号",
+   "ipa": "/tə/",
+   "mean": "引出难做的事",
+   "se": "不定式符号",
+   "lk": [
+    [
+     52,
+     "complement · 表语"
+    ],
+    [
+     54,
+     "adjective complement · 形容词的补足语"
+    ]
+   ],
+   "ch": "difficult to use and store 难以使用和存放"
   },
   "54": {
    "w": "use",
-   "lemma": "use",
    "pos": "verb",
-   "zh": "使用",
-   "form": ""
+   "posL": "Verb · 动词",
+   "ipa": "/juːz/",
+   "mean": "使用",
+   "se": "形容词的补足语",
+   "lk": [
+    [
+     52,
+     "complement · 表语"
+    ],
+    [
+     53,
+     "infinitive marker · 不定式符号"
+    ],
+    [
+     56,
+     "adjective complement · 形容词的补足语"
+    ]
+   ],
+   "ch": "difficult to use and store 难以使用和存放"
   },
   "55": {
    "w": "and",
-   "lemma": "and",
    "pos": "conj",
-   "zh": "和",
-   "form": ""
+   "posL": "Conjunction · 连词",
+   "ipa": "/ənd/",
+   "mean": "和",
+   "se": "连词",
+   "lk": [
+    [
+     54,
+     "adjective complement · 形容词的补足语"
+    ],
+    [
+     56,
+     "adjective complement · 形容词的补足语"
+    ]
+   ],
+   "ch": "difficult to use and store 难以使用和存放"
   },
   "56": {
-   "w": "store",
-   "lemma": "store",
+   "w": "store,",
    "pos": "verb",
-   "zh": "储存",
-   "form": ""
+   "posL": "Verb · 动词",
+   "ipa": "/stɔː/",
+   "mean": "存放",
+   "se": "形容词的补足语",
+   "lk": [
+    [
+     52,
+     "complement · 表语"
+    ],
+    [
+     54,
+     "adjective complement · 形容词的补足语"
+    ]
+   ],
+   "ch": "difficult to use and store 难以使用和存放"
   },
   "57": {
    "w": "or",
-   "lemma": "or",
    "pos": "conj",
-   "zh": "或者",
-   "form": "either … or … 搭配"
+   "posL": "Conjunction · 连词",
+   "ipa": "/ɔː/",
+   "mean": "要么（另一种缺点）",
+   "se": "连词",
+   "lk": [
+    [
+     51,
+     "conjunction · 连词"
+    ],
+    [
+     59,
+     "complement · 表语"
+    ]
+   ],
+   "ch": "either … or … 要么……要么……"
   },
   "58": {
    "w": "very",
-   "lemma": "very",
    "pos": "adv",
-   "zh": "非常",
-   "form": ""
+   "posL": "Adverb · 副词",
+   "ipa": "/ˈveri/",
+   "mean": "很",
+   "se": "状语",
+   "lk": [
+    [
+     59,
+     "complement · 表语"
+    ]
+   ]
   },
   "59": {
-   "w": "expensive",
-   "lemma": "expensive",
+   "w": "expensive.",
    "pos": "adj",
-   "zh": "昂贵的",
-   "form": ""
+   "posL": "Adjective · 形容词",
+   "ipa": "/ɪkˈspensɪv/",
+   "mean": "昂贵的",
+   "se": "表语",
+   "lk": [
+    [
+     50,
+     "linking verb · 系动词"
+    ],
+    [
+     57,
+     "conjunction · 连词"
+    ],
+    [
+     58,
+     "adverbial · 状语"
+    ]
+   ]
   }
  },
  "p3": {
   "0": {
    "w": "As",
-   "lemma": "as",
    "pos": "prep",
-   "zh": "作为",
-   "form": ""
+   "posL": "Preposition · 介词",
+   "ipa": "/æz/",
+   "mean": "作为（说明蔡伦的身份）",
+   "se": "介词",
+   "lk": [
+    [
+     3,
+     "object of preposition · 介词宾语"
+    ],
+    [
+     16,
+     "subject · 主语",
+     "Cai Lun",
+     "主语"
+    ]
+   ]
   },
   "1": {
    "w": "the",
-   "lemma": "the",
    "pos": "det",
-   "zh": "（特指）",
-   "form": ""
+   "posL": "Article · 冠词",
+   "ipa": "/ðə/",
+   "mean": "指作坊的那位主管",
+   "se": "限定词",
+   "lk": [
+    [
+     3,
+     "object of preposition · 介词宾语"
+    ]
+   ],
+   "ch": "the head officer 主管官员"
   },
   "2": {
    "w": "head",
-   "lemma": "head",
    "pos": "adj",
-   "zh": "首席的",
-   "form": ""
+   "posL": "Adjective · 形容词",
+   "ipa": "/hed/",
+   "mean": "最高级别的，主管的",
+   "se": "定语",
+   "lk": [
+    [
+     3,
+     "object of preposition · 介词宾语"
+    ]
+   ],
+   "ch": "the head officer 主管官员"
   },
   "3": {
    "w": "officer",
-   "lemma": "officer",
    "pos": "noun",
-   "zh": "官员",
-   "form": ""
+   "posL": "Noun · 名词",
+   "ipa": "/ˈɒfɪsə/",
+   "mean": "官员",
+   "se": "介词宾语",
+   "lk": [
+    [
+     0,
+     "preposition · 介词"
+    ],
+    [
+     2,
+     "modifier · 定语"
+    ],
+    [
+     7,
+     "object of preposition · 介词宾语"
+    ]
+   ],
+   "ch": "the head officer 主管官员"
   },
   "4": {
    "w": "of",
-   "lemma": "of",
    "pos": "prep",
-   "zh": "……的",
-   "form": ""
+   "posL": "Preposition · 介词",
+   "ipa": "/əv/",
+   "mean": "……的（说明主管哪个作坊）",
+   "se": "介词",
+   "lk": [
+    [
+     3,
+     "object of preposition · 介词宾语"
+    ],
+    [
+     7,
+     "object of preposition · 介词宾语"
+    ]
+   ]
   },
   "5": {
    "w": "the",
-   "lemma": "the",
    "pos": "det",
-   "zh": "（特指）",
-   "form": ""
+   "posL": "Article · 冠词",
+   "ipa": "/ðə/",
+   "mean": "指宫里的作坊",
+   "se": "限定词",
+   "lk": [
+    [
+     7,
+     "object of preposition · 介词宾语"
+    ]
+   ]
   },
   "6": {
    "w": "palace",
-   "lemma": "palace",
    "pos": "noun",
-   "zh": "皇宫",
-   "form": ""
+   "posL": "Noun · 名词",
+   "ipa": "/ˈpæləs/",
+   "mean": "宫廷",
+   "se": "定语",
+   "lk": [
+    [
+     7,
+     "object of preposition · 介词宾语"
+    ]
+   ],
+   "ch": "the palace workshop 宫廷作坊"
   },
   "7": {
    "w": "workshop",
-   "lemma": "workshop",
    "pos": "noun",
-   "zh": "作坊",
-   "form": ""
+   "posL": "Noun · 名词",
+   "ipa": "/ˈwɜːkʃɒp/",
+   "mean": "作坊",
+   "se": "介词宾语",
+   "lk": [
+    [
+     4,
+     "preposition · 介词"
+    ],
+    [
+     6,
+     "modifier · 定语"
+    ],
+    [
+     8,
+     "preposition · 介词"
+    ]
+   ],
+   "ch": "the palace workshop 宫廷作坊",
+   "wb": "work + shop → workshop"
   },
   "8": {
    "w": "for",
-   "lemma": "for",
    "pos": "prep",
-   "zh": "为",
-   "form": ""
+   "posL": "Preposition · 介词",
+   "ipa": "/fə/",
+   "mean": "为……服务",
+   "se": "介词",
+   "lk": [
+    [
+     7,
+     "object of preposition · 介词宾语"
+    ],
+    [
+     10,
+     "object of preposition · 介词宾语"
+    ]
+   ]
   },
   "9": {
    "w": "the",
-   "lemma": "the",
    "pos": "det",
-   "zh": "（特指）",
-   "form": ""
+   "posL": "Article · 冠词",
+   "ipa": "/ði/",
+   "mean": "指当时的皇帝",
+   "se": "限定词",
+   "lk": [
+    [
+     10,
+     "object of preposition · 介词宾语"
+    ]
+   ]
   },
   "10": {
    "w": "emperor",
-   "lemma": "emperor",
    "pos": "noun",
-   "zh": "皇帝",
-   "form": ""
+   "posL": "Noun · 名词",
+   "ipa": "/ˈempərə/",
+   "mean": "皇帝",
+   "se": "介词宾语",
+   "lk": [
+    [
+     8,
+     "preposition · 介词"
+    ],
+    [
+     9,
+     "determiner · 限定词"
+    ]
+   ]
   },
   "11": {
    "w": "in",
-   "lemma": "in",
    "pos": "prep",
-   "zh": "在",
-   "form": ""
+   "posL": "Preposition · 介词",
+   "ipa": "/ɪn/",
+   "mean": "在……时期",
+   "se": "介词",
+   "lk": [
+    [
+     15,
+     "object of preposition · 介词宾语",
+     "Eastern Han Dynasty",
+     "介词宾语"
+    ]
+   ]
   },
   "12": {
    "w": "the",
-   "lemma": "the",
    "pos": "det",
-   "zh": "（特指）",
-   "form": ""
+   "posL": "Article · 冠词",
+   "ipa": "/ði/",
+   "mean": "指东汉这个朝代",
+   "se": "限定词",
+   "lk": [
+    [
+     13,
+     "object of preposition · 介词宾语",
+     "Eastern Han Dynasty",
+     "介词宾语"
+    ]
+   ]
   },
   "13": {
    "w": "Eastern",
-   "lemma": "eastern",
-   "pos": "adj",
-   "zh": "东（汉）",
-   "form": ""
+   "pos": "noun",
+   "posL": "Proper noun · 专有名词",
+   "ipa": "/ˌiːstən hæn ˈdɪnəsti/",
+   "mean": "东汉",
+   "se": "介词宾语",
+   "lk": [
+    [
+     11,
+     "preposition · 介词"
+    ],
+    [
+     18,
+     "linking verb · 系动词"
+    ]
+   ],
+   "head": "Eastern Han Dynasty",
+   "grp": [
+    13,
+    14,
+    15
+   ],
+   "wb": "east + -ern → eastern"
   },
   "14": {
    "w": "Han",
-   "lemma": "Han",
    "pos": "noun",
-   "zh": "汉朝",
-   "form": ""
+   "posL": "Proper noun · 专有名词",
+   "ipa": "/ˌiːstən hæn ˈdɪnəsti/",
+   "mean": "东汉",
+   "se": "介词宾语",
+   "lk": [
+    [
+     11,
+     "preposition · 介词"
+    ],
+    [
+     18,
+     "linking verb · 系动词"
+    ]
+   ],
+   "head": "Eastern Han Dynasty",
+   "grp": [
+    13,
+    14,
+    15
+   ]
   },
   "15": {
-   "w": "Dynasty",
-   "lemma": "dynasty",
+   "w": "Dynasty,",
    "pos": "noun",
-   "zh": "朝代",
-   "form": ""
+   "posL": "Proper noun · 专有名词",
+   "ipa": "/ˌiːstən hæn ˈdɪnəsti/",
+   "mean": "东汉",
+   "se": "介词宾语",
+   "lk": [
+    [
+     11,
+     "preposition · 介词"
+    ],
+    [
+     18,
+     "linking verb · 系动词"
+    ]
+   ],
+   "head": "Eastern Han Dynasty",
+   "grp": [
+    13,
+    14,
+    15
+   ]
   },
   "16": {
    "w": "Cai",
-   "lemma": "Cai",
    "pos": "noun",
-   "zh": "蔡（姓）",
-   "form": ""
+   "posL": "Proper noun · 专有名词",
+   "ipa": "Cài Lún",
+   "mean": "蔡伦",
+   "se": "主语",
+   "lk": [
+    [
+     0,
+     "preposition · 介词"
+    ],
+    [
+     18,
+     "linking verb · 系动词"
+    ]
+   ],
+   "head": "Cai Lun",
+   "grp": [
+    16,
+    17
+   ]
   },
   "17": {
    "w": "Lun",
-   "lemma": "Lun",
    "pos": "noun",
-   "zh": "伦（名）",
-   "form": ""
+   "posL": "Proper noun · 专有名词",
+   "ipa": "Cài Lún",
+   "mean": "蔡伦",
+   "se": "主语",
+   "lk": [
+    [
+     0,
+     "preposition · 介词"
+    ],
+    [
+     18,
+     "linking verb · 系动词"
+    ]
+   ],
+   "head": "Cai Lun",
+   "grp": [
+    16,
+    17
+   ]
   },
   "18": {
    "w": "became",
-   "lemma": "become",
    "pos": "verb",
-   "zh": "变得；成为",
-   "form": "become 的过去式"
+   "posL": "Linking verb · 系动词",
+   "ipa": "/bɪˈkeɪm/",
+   "mean": "变得（开始感兴趣）",
+   "se": "系动词",
+   "lk": [
+    [
+     16,
+     "subject · 主语",
+     "Cai Lun",
+     "主语"
+    ],
+    [
+     19,
+     "complement · 表语"
+    ]
+   ],
+   "ch": "become interested in doing sth. 开始对做某事感兴趣",
+   "wb": "become → became（过去式）"
   },
   "19": {
    "w": "interested",
-   "lemma": "interested",
    "pos": "adj",
-   "zh": "感兴趣的",
-   "form": ""
+   "posL": "Adjective · 形容词",
+   "ipa": "/ˈɪntrəstɪd/",
+   "mean": "感兴趣的",
+   "se": "表语",
+   "lk": [
+    [
+     18,
+     "linking verb · 系动词"
+    ],
+    [
+     20,
+     "preposition · 介词"
+    ],
+    [
+     21,
+     "object of preposition · 介词宾语"
+    ]
+   ],
+   "ch": "become interested in doing sth. 开始对做某事感兴趣"
   },
   "20": {
    "w": "in",
-   "lemma": "in",
    "pos": "prep",
-   "zh": "对……",
-   "form": "interested in 搭配"
+   "posL": "Preposition · 介词",
+   "ipa": "/ɪn/",
+   "mean": "对……（引出感兴趣的事）",
+   "se": "介词",
+   "lk": [
+    [
+     19,
+     "complement · 表语"
+    ],
+    [
+     21,
+     "object of preposition · 介词宾语"
+    ]
+   ],
+   "ch": "become interested in doing sth. 开始对做某事感兴趣"
   },
   "21": {
    "w": "trying",
-   "lemma": "try",
    "pos": "verb",
-   "zh": "尝试",
-   "form": "try 的现在分词"
+   "posL": "-ing form · 动词 -ing 形式",
+   "ipa": "/ˈtraɪɪŋ/",
+   "mean": "尝试",
+   "se": "介词宾语",
+   "lk": [
+    [
+     20,
+     "preposition · 介词"
+    ],
+    [
+     23,
+     "object · 宾语（不定式）"
+    ]
+   ],
+   "ch": "try to solve … 尝试解决……",
+   "wb": "try + -ing → trying"
   },
   "22": {
    "w": "to",
-   "lemma": "to",
    "pos": "part",
-   "zh": "不定式符号",
-   "form": ""
+   "posL": "Infinitive marker · 不定式符号",
+   "ipa": "/tə/",
+   "mean": "引出尝试做的事",
+   "se": "不定式符号",
+   "lk": [
+    [
+     21,
+     "object of preposition · 介词宾语"
+    ],
+    [
+     23,
+     "object · 宾语（不定式）"
+    ]
+   ],
+   "ch": "try to solve … 尝试解决……"
   },
   "23": {
    "w": "solve",
-   "lemma": "solve",
    "pos": "verb",
-   "zh": "解决",
-   "form": ""
+   "posL": "Verb · 动词",
+   "ipa": "/sɒlv/",
+   "mean": "解决",
+   "se": "宾语（不定式）",
+   "lk": [
+    [
+     21,
+     "object of preposition · 介词宾语"
+    ],
+    [
+     22,
+     "infinitive marker · 不定式符号"
+    ],
+    [
+     25,
+     "object · 宾语",
+     "the problem",
+     "宾语"
+    ]
+   ],
+   "ch": "solve the problem 解决这个问题"
   },
   "24": {
    "w": "the",
-   "lemma": "the",
    "pos": "det",
-   "zh": "（特指）",
-   "form": ""
+   "posL": "Article · 冠词",
+   "ipa": "/ðə/",
+   "mean": "指上文提到的那个问题",
+   "se": "限定词",
+   "lk": [
+    [
+     25,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "solve the problem 解决这个问题"
   },
   "25": {
-   "w": "problem",
-   "lemma": "problem",
+   "w": "problem.",
    "pos": "noun",
-   "zh": "问题",
-   "form": ""
+   "posL": "Noun · 名词",
+   "ipa": "/ˈprɒbləm/",
+   "mean": "问题（旧材料难用、难存放或昂贵）",
+   "se": "宾语",
+   "lk": [
+    [
+     23,
+     "object · 宾语（不定式）"
+    ],
+    [
+     24,
+     "determiner · 限定词"
+    ]
+   ],
+   "ch": "solve the problem 解决这个问题"
   },
   "26": {
    "w": "Different",
-   "lemma": "different",
    "pos": "adj",
-   "zh": "不同的",
-   "form": ""
+   "posL": "Adjective · 形容词",
+   "ipa": "/ˈdɪfrənt/",
+   "mean": "不同的",
+   "se": "定语",
+   "lk": [
+    [
+     27,
+     "subject · 主语"
+    ]
+   ]
   },
   "27": {
    "w": "methods",
-   "lemma": "method",
    "pos": "noun",
-   "zh": "方法",
-   "form": "名词复数"
+   "posL": "Plural noun · 复数名词",
+   "ipa": "/ˈmeθədz/",
+   "mean": "方法",
+   "se": "主语",
+   "lk": [
+    [
+     26,
+     "modifier · 定语"
+    ],
+    [
+     34,
+     "auxiliary · 助动词"
+    ],
+    [
+     35,
+     "predicate · 谓语"
+    ]
+   ]
   },
   "28": {
    "w": "for",
-   "lemma": "for",
    "pos": "prep",
-   "zh": "用于",
-   "form": ""
+   "posL": "Preposition · 介词",
+   "ipa": "/fə/",
+   "mean": "用于（说明方法的用途）",
+   "se": "介词",
+   "lk": [
+    [
+     27,
+     "subject · 主语"
+    ],
+    [
+     29,
+     "object of preposition · 介词宾语"
+    ]
+   ]
   },
   "29": {
    "w": "creating",
-   "lemma": "create",
    "pos": "verb",
-   "zh": "制造",
-   "form": "create 的现在分词"
+   "posL": "-ing form · 动词 -ing 形式",
+   "ipa": "/kriˈeɪtɪŋ/",
+   "mean": "制出",
+   "se": "介词宾语",
+   "lk": [
+    [
+     28,
+     "preposition · 介词"
+    ],
+    [
+     30,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "something to write on 可以在上面写字的东西"
   },
   "30": {
    "w": "something",
-   "lemma": "something",
    "pos": "pron",
-   "zh": "某物",
-   "form": ""
+   "posL": "Pronoun · 代词",
+   "ipa": "/ˈsʌmθɪŋ/",
+   "mean": "某种东西（供书写的材料）",
+   "se": "宾语",
+   "lk": [
+    [
+     29,
+     "object of preposition · 介词宾语"
+    ],
+    [
+     32,
+     "modifier · 后置定语"
+    ]
+   ],
+   "ch": "something to write on 可以在上面写字的东西"
   },
   "31": {
    "w": "to",
-   "lemma": "to",
    "pos": "part",
-   "zh": "不定式符号",
-   "form": ""
+   "posL": "Infinitive marker · 不定式符号",
+   "ipa": "/tə/",
+   "mean": "引出这种东西的用途",
+   "se": "不定式符号",
+   "lk": [
+    [
+     30,
+     "object · 宾语"
+    ],
+    [
+     32,
+     "modifier · 后置定语"
+    ]
+   ],
+   "ch": "something to write on 可以在上面写字的东西"
   },
   "32": {
    "w": "write",
-   "lemma": "write",
    "pos": "verb",
-   "zh": "写",
-   "form": ""
+   "posL": "Verb · 动词",
+   "ipa": "/raɪt/",
+   "mean": "书写",
+   "se": "后置定语",
+   "lk": [
+    [
+     30,
+     "object · 宾语"
+    ],
+    [
+     31,
+     "infinitive marker · 不定式符号"
+    ],
+    [
+     33,
+     "preposition · 介词"
+    ]
+   ],
+   "ch": "something to write on 可以在上面写字的东西"
   },
   "33": {
    "w": "on",
-   "lemma": "on",
    "pos": "prep",
-   "zh": "在……上",
-   "form": "write on 的介词"
+   "posL": "Preposition · 介词",
+   "ipa": "/ɒn/",
+   "mean": "在……上（指这种材料）",
+   "se": "介词",
+   "lk": [
+    [
+     30,
+     "object · 宾语"
+    ],
+    [
+     32,
+     "modifier · 后置定语"
+    ]
+   ],
+   "ch": "something to write on 可以在上面写字的东西"
   },
   "34": {
    "w": "were",
-   "lemma": "be",
    "pos": "aux",
-   "zh": "被",
-   "form": "be 的过去式，与 tried 构成被动语态"
+   "posL": "Auxiliary verb · 助动词",
+   "ipa": "/wə/",
+   "mean": "与 tried 构成过去时的被动语态",
+   "se": "助动词",
+   "lk": [
+    [
+     27,
+     "subject · 主语"
+    ],
+    [
+     35,
+     "predicate · 谓语"
+    ]
+   ]
   },
   "35": {
-   "w": "tried",
-   "lemma": "try",
+   "w": "tried,",
    "pos": "verb",
-   "zh": "尝试",
-   "form": "try 的过去分词"
+   "posL": "Past participle · 过去分词",
+   "ipa": "/traɪd/",
+   "mean": "被试过",
+   "se": "谓语",
+   "lk": [
+    [
+     27,
+     "subject · 主语"
+    ],
+    [
+     34,
+     "auxiliary · 助动词"
+    ]
+   ],
+   "wb": "try → tried（过去分词）"
   },
   "36": {
    "w": "but",
-   "lemma": "but",
    "pos": "conj",
-   "zh": "但是",
-   "form": ""
+   "posL": "Conjunction · 连词",
+   "ipa": "/bʌt/",
+   "mean": "但是",
+   "se": "连词",
+   "lk": [
+    [
+     35,
+     "predicate · 谓语"
+    ],
+    [
+     39,
+     "complement · 表语"
+    ]
+   ]
   },
   "37": {
    "w": "none",
-   "lemma": "none",
    "pos": "pron",
-   "zh": "没有一个",
-   "form": ""
+   "posL": "Pronoun · 代词",
+   "ipa": "/nʌn/",
+   "mean": "一个办法也没有",
+   "se": "主语",
+   "lk": [
+    [
+     27,
+     "subject · 主语"
+    ],
+    [
+     38,
+     "linking verb · 系动词"
+    ],
+    [
+     39,
+     "complement · 表语"
+    ]
+   ]
   },
   "38": {
    "w": "were",
-   "lemma": "be",
    "pos": "verb",
-   "zh": "是",
-   "form": "be 的过去式"
+   "posL": "Linking verb · 系动词",
+   "ipa": "/wə/",
+   "mean": "是（说明试过的方法怎么样）",
+   "se": "系动词",
+   "lk": [
+    [
+     37,
+     "subject · 主语"
+    ],
+    [
+     39,
+     "complement · 表语"
+    ]
+   ]
   },
   "39": {
-   "w": "ideal",
-   "lemma": "ideal",
+   "w": "ideal.",
    "pos": "adj",
-   "zh": "理想的",
-   "form": ""
+   "posL": "Adjective · 形容词",
+   "ipa": "/aɪˈdɪəl/",
+   "mean": "理想的",
+   "se": "表语",
+   "lk": [
+    [
+     37,
+     "subject · 主语"
+    ],
+    [
+     38,
+     "linking verb · 系动词"
+    ]
+   ]
   },
   "40": {
    "w": "In",
-   "lemma": "in",
    "pos": "prep",
-   "zh": "在",
-   "form": ""
+   "posL": "Preposition · 介词",
+   "ipa": "/ɪn/",
+   "mean": "在……时期",
+   "se": "介词",
+   "lk": [
+    [
+     41,
+     "modifier · 定语"
+    ],
+    [
+     42,
+     "object of preposition · 介词宾语"
+    ]
+   ],
+   "ch": "in his time 在他所处的时代"
   },
   "41": {
    "w": "his",
-   "lemma": "his",
    "pos": "det",
-   "zh": "他的",
-   "form": ""
+   "posL": "Possessive determiner · 物主限定词",
+   "ipa": "/hɪz/",
+   "mean": "他的（蔡伦的）",
+   "se": "定语",
+   "lk": [
+    [
+     42,
+     "object of preposition · 介词宾语"
+    ],
+    [
+     16,
+     "subject · 主语",
+     "Cai Lun",
+     "主语"
+    ]
+   ],
+   "ch": "in his time 在他所处的时代"
   },
   "42": {
-   "w": "time",
-   "lemma": "time",
+   "w": "time,",
    "pos": "noun",
-   "zh": "时代",
-   "form": ""
+   "posL": "Noun · 名词",
+   "ipa": "/taɪm/",
+   "mean": "时代",
+   "se": "介词宾语",
+   "lk": [
+    [
+     40,
+     "preposition · 介词"
+    ],
+    [
+     41,
+     "modifier · 定语"
+    ]
+   ],
+   "ch": "in his time 在他所处的时代"
   },
   "43": {
    "w": "some",
-   "lemma": "some",
    "pos": "det",
-   "zh": "一些",
-   "form": ""
+   "posL": "Determiner · 限定词",
+   "ipa": "/sʌm/",
+   "mean": "有些",
+   "se": "限定词",
+   "lk": [
+    [
+     44,
+     "subject · 主语"
+    ]
+   ],
+   "ch": "some kinds of … 几种……"
   },
   "44": {
    "w": "kinds",
-   "lemma": "kind",
    "pos": "noun",
-   "zh": "种类",
-   "form": "名词复数"
+   "posL": "Plural noun · 复数名词",
+   "ipa": "/kaɪndz/",
+   "mean": "种类",
+   "se": "主语",
+   "lk": [
+    [
+     43,
+     "determiner · 限定词"
+    ],
+    [
+     45,
+     "preposition · 介词"
+    ],
+    [
+     51,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "some kinds of … 几种……"
   },
   "45": {
    "w": "of",
-   "lemma": "of",
    "pos": "prep",
-   "zh": "……的",
-   "form": ""
+   "posL": "Preposition · 介词",
+   "ipa": "/əv/",
+   "mean": "引出所分的类别",
+   "se": "介词",
+   "lk": [
+    [
+     44,
+     "subject · 主语"
+    ],
+    [
+     46,
+     "object and article · 介词宾语；the 为限定词"
+    ]
+   ],
+   "ch": "some kinds of … 几种……"
   },
   "46": {
-   "w": "bark—the",
-   "lemma": "bark",
+   "w": "bark",
    "pos": "noun",
-   "zh": "树皮",
-   "form": "与后面的 the 连写"
+   "posL": "Noun · 名词",
+   "ipa": "/bɑːk/",
+   "mean": "树皮；破折号后解释它是树的外层",
+   "se": "介词宾语；the 为限定词",
+   "lk": [
+    [
+     45,
+     "preposition · 介词"
+    ],
+    [
+     48,
+     "appositive · 同位语"
+    ]
+   ]
   },
   "47": {
    "w": "outer",
-   "lemma": "outer",
    "pos": "adj",
-   "zh": "外层的",
-   "form": ""
+   "posL": "Adjective · 形容词",
+   "ipa": "/ˈaʊtə/",
+   "mean": "外面的",
+   "se": "定语",
+   "lk": [
+    [
+     48,
+     "appositive · 同位语"
+    ]
+   ],
+   "ch": "the outer part of trees 树的外层"
   },
   "48": {
    "w": "part",
-   "lemma": "part",
    "pos": "noun",
-   "zh": "部分",
-   "form": ""
+   "posL": "Noun · 名词",
+   "ipa": "/pɑːt/",
+   "mean": "部分（这里指外层）",
+   "se": "同位语",
+   "lk": [
+    [
+     46,
+     "object and article · 介词宾语；the 为限定词"
+    ],
+    [
+     47,
+     "modifier · 定语"
+    ],
+    [
+     50,
+     "object and auxiliary · 介词宾语；were 为助动词"
+    ]
+   ],
+   "ch": "the outer part of trees 树的外层"
   },
   "49": {
    "w": "of",
-   "lemma": "of",
    "pos": "prep",
-   "zh": "……的",
-   "form": ""
+   "posL": "Preposition · 介词",
+   "ipa": "/əv/",
+   "mean": "……的（表示部分与整体）",
+   "se": "介词",
+   "lk": [
+    [
+     48,
+     "appositive · 同位语"
+    ],
+    [
+     50,
+     "object and auxiliary · 介词宾语；were 为助动词"
+    ]
+   ],
+   "ch": "the outer part of trees 树的外层"
   },
   "50": {
-   "w": "trees—were",
-   "lemma": "tree",
+   "w": "trees",
    "pos": "noun",
-   "zh": "树木",
-   "form": "与 were 连写，were 与 used 构成被动"
+   "posL": "Plural noun · 复数名词",
+   "ipa": "/triːz/",
+   "mean": "树木；破折号后的 were 接回主句",
+   "se": "介词宾语；were 为助动词",
+   "lk": [
+    [
+     49,
+     "preposition · 介词"
+    ],
+    [
+     44,
+     "subject · 主语"
+    ],
+    [
+     51,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "the outer part of trees 树的外层"
   },
   "51": {
    "w": "used",
-   "lemma": "use",
    "pos": "verb",
-   "zh": "被用来",
-   "form": "use 的过去分词，被动语态"
+   "posL": "Past participle · 过去分词",
+   "ipa": "/juːzd/",
+   "mean": "被用来",
+   "se": "谓语",
+   "lk": [
+    [
+     44,
+     "subject · 主语"
+    ],
+    [
+     50,
+     "object and auxiliary · 介词宾语；were 为助动词"
+    ],
+    [
+     53,
+     "purpose · 目的状语"
+    ]
+   ],
+   "ch": "be used to make clothes 被用来做衣服"
   },
   "52": {
    "w": "to",
-   "lemma": "to",
    "pos": "part",
-   "zh": "为了",
-   "form": "不定式符号"
+   "posL": "Infinitive marker · 不定式符号",
+   "ipa": "/tə/",
+   "mean": "引出树皮的用途",
+   "se": "不定式符号",
+   "lk": [
+    [
+     51,
+     "predicate · 谓语"
+    ],
+    [
+     53,
+     "purpose · 目的状语"
+    ]
+   ],
+   "ch": "be used to make clothes 被用来做衣服"
   },
   "53": {
    "w": "make",
-   "lemma": "make",
    "pos": "verb",
-   "zh": "制作",
-   "form": ""
+   "posL": "Verb · 动词",
+   "ipa": "/meɪk/",
+   "mean": "制作",
+   "se": "目的状语",
+   "lk": [
+    [
+     51,
+     "predicate · 谓语"
+    ],
+    [
+     52,
+     "infinitive marker · 不定式符号"
+    ],
+    [
+     54,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "be used to make clothes 被用来做衣服"
   },
   "54": {
-   "w": "clothes",
-   "lemma": "clothes",
+   "w": "clothes.",
    "pos": "noun",
-   "zh": "衣服",
-   "form": ""
+   "posL": "Plural noun · 复数名词",
+   "ipa": "/kləʊðz/",
+   "mean": "衣服",
+   "se": "宾语",
+   "lk": [
+    [
+     53,
+     "purpose · 目的状语"
+    ]
+   ],
+   "ch": "be used to make clothes 被用来做衣服"
   },
   "55": {
    "w": "From",
-   "lemma": "from",
    "pos": "prep",
-   "zh": "根据",
-   "form": ""
+   "posL": "Preposition · 介词",
+   "ipa": "/frəm/",
+   "mean": "根据，从……中",
+   "se": "介词",
+   "lk": [
+    [
+     57,
+     "object of preposition · 介词宾语"
+    ],
+    [
+     60,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "from past experiences 从以往经历中"
   },
   "56": {
    "w": "past",
-   "lemma": "past",
    "pos": "adj",
-   "zh": "过去的",
-   "form": ""
+   "posL": "Adjective · 形容词",
+   "ipa": "/pɑːst/",
+   "mean": "过去的",
+   "se": "定语",
+   "lk": [
+    [
+     57,
+     "object of preposition · 介词宾语"
+    ]
+   ],
+   "ch": "from past experiences 从以往经历中"
   },
   "57": {
-   "w": "experiences",
-   "lemma": "experience",
+   "w": "experiences,",
    "pos": "noun",
-   "zh": "经验",
-   "form": "名词复数"
+   "posL": "Plural noun · 复数名词",
+   "ipa": "/ɪkˈspɪəriənsɪz/",
+   "mean": "亲身经历",
+   "se": "介词宾语",
+   "lk": [
+    [
+     55,
+     "preposition · 介词"
+    ],
+    [
+     56,
+     "modifier · 定语"
+    ]
+   ],
+   "ch": "from past experiences 从以往经历中",
+   "wb": "experience + -s 指一件件经历"
   },
   "58": {
    "w": "Cai",
-   "lemma": "Cai",
    "pos": "noun",
-   "zh": "蔡（姓）",
-   "form": ""
+   "posL": "Proper noun · 专有名词",
+   "ipa": "Cài Lún",
+   "mean": "蔡伦",
+   "se": "主语",
+   "lk": [
+    [
+     60,
+     "predicate · 谓语"
+    ]
+   ],
+   "head": "Cai Lun",
+   "grp": [
+    58,
+    59
+   ]
   },
   "59": {
    "w": "Lun",
-   "lemma": "Lun",
    "pos": "noun",
-   "zh": "伦（名）",
-   "form": ""
+   "posL": "Proper noun · 专有名词",
+   "ipa": "Cài Lún",
+   "mean": "蔡伦",
+   "se": "主语",
+   "lk": [
+    [
+     60,
+     "predicate · 谓语"
+    ]
+   ],
+   "head": "Cai Lun",
+   "grp": [
+    58,
+    59
+   ]
   },
   "60": {
    "w": "got",
-   "lemma": "get",
    "pos": "verb",
-   "zh": "想到；得到",
-   "form": "get 的过去式"
+   "posL": "Past tense · 动词过去式",
+   "ipa": "/ɡɒt/",
+   "mean": "想到了",
+   "se": "谓语",
+   "lk": [
+    [
+     58,
+     "subject · 主语",
+     "Cai Lun",
+     "主语"
+    ],
+    [
+     62,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "get the idea that … 想到……",
+   "wb": "get → got（过去式）"
   },
   "61": {
    "w": "the",
-   "lemma": "the",
    "pos": "det",
-   "zh": "（特指）",
-   "form": ""
+   "posL": "Article · 冠词",
+   "ipa": "/ði/",
+   "mean": "指下文具体说明的想法",
+   "se": "限定词",
+   "lk": [
+    [
+     62,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "get the idea that … 想到……"
   },
   "62": {
    "w": "idea",
-   "lemma": "idea",
    "pos": "noun",
-   "zh": "主意",
-   "form": ""
+   "posL": "Noun · 名词",
+   "ipa": "/aɪˈdɪə/",
+   "mean": "想法",
+   "se": "宾语",
+   "lk": [
+    [
+     60,
+     "predicate · 谓语"
+    ],
+    [
+     63,
+     "clause marker · 同位语从句连词"
+    ]
+   ],
+   "ch": "get the idea that … 想到……"
   },
   "63": {
    "w": "that",
-   "lemma": "that",
    "pos": "conj",
-   "zh": "（引导从句）",
-   "form": "引导同位语从句"
+   "posL": "Conjunction · 连词",
+   "ipa": "/ðæt/",
+   "mean": "引出想法的具体内容",
+   "se": "同位语从句连词",
+   "lk": [
+    [
+     62,
+     "object · 宾语"
+    ],
+    [
+     64,
+     "subject of clause · 从句主语"
+    ],
+    [
+     72,
+     "verb of clause · 从句谓语"
+    ]
+   ],
+   "ch": "get the idea that … 想到……"
   },
   "64": {
-   "w": "bark",
-   "lemma": "bark",
+   "w": "bark,",
    "pos": "noun",
-   "zh": "树皮",
-   "form": ""
+   "posL": "Noun · 名词",
+   "ipa": "/bɑːk/",
+   "mean": "树皮",
+   "se": "从句主语",
+   "lk": [
+    [
+     66,
+     "coordinated subject · 从句并列主语"
+    ],
+    [
+     69,
+     "coordinated subject · 从句并列主语"
+    ],
+    [
+     72,
+     "verb of clause · 从句谓语"
+    ]
+   ]
   },
   "65": {
    "w": "certain",
-   "lemma": "certain",
    "pos": "adj",
-   "zh": "某些",
-   "form": ""
+   "posL": "Adjective · 形容词",
+   "ipa": "/ˈsɜːtən/",
+   "mean": "某些特定的",
+   "se": "定语",
+   "lk": [
+    [
+     66,
+     "coordinated subject · 从句并列主语"
+    ]
+   ]
   },
   "66": {
-   "w": "plants",
-   "lemma": "plant",
+   "w": "plants,",
    "pos": "noun",
-   "zh": "植物",
-   "form": "名词复数"
+   "posL": "Plural noun · 复数名词",
+   "ipa": "/plɑːnts/",
+   "mean": "植物",
+   "se": "从句并列主语",
+   "lk": [
+    [
+     64,
+     "subject of clause · 从句主语"
+    ],
+    [
+     65,
+     "modifier · 定语"
+    ],
+    [
+     69,
+     "coordinated subject · 从句并列主语"
+    ]
+   ]
   },
   "67": {
    "w": "and",
-   "lemma": "and",
    "pos": "conj",
-   "zh": "和",
-   "form": ""
+   "posL": "Conjunction · 连词",
+   "ipa": "/ənd/",
+   "mean": "和",
+   "se": "连词",
+   "lk": [
+    [
+     66,
+     "coordinated subject · 从句并列主语"
+    ],
+    [
+     69,
+     "coordinated subject · 从句并列主语"
+    ]
+   ]
   },
   "68": {
    "w": "old",
-   "lemma": "old",
    "pos": "adj",
-   "zh": "旧的",
-   "form": ""
+   "posL": "Adjective · 形容词",
+   "ipa": "/əʊld/",
+   "mean": "旧的",
+   "se": "定语",
+   "lk": [
+    [
+     69,
+     "coordinated subject · 从句并列主语"
+    ]
+   ]
   },
   "69": {
    "w": "clothes",
-   "lemma": "clothes",
    "pos": "noun",
-   "zh": "衣服",
-   "form": ""
+   "posL": "Plural noun · 复数名词",
+   "ipa": "/kləʊðz/",
+   "mean": "衣服",
+   "se": "从句并列主语",
+   "lk": [
+    [
+     64,
+     "subject of clause · 从句主语"
+    ],
+    [
+     66,
+     "coordinated subject · 从句并列主语"
+    ],
+    [
+     68,
+     "modifier · 定语"
+    ]
+   ]
   },
   "70": {
    "w": "could",
-   "lemma": "could",
    "pos": "aux",
-   "zh": "能够",
-   "form": "can 的过去式"
+   "posL": "Modal verb · 情态动词",
+   "ipa": "/kʊd/",
+   "mean": "可以（设想中的可能性）",
+   "se": "情态动词",
+   "lk": [
+    [
+     71,
+     "auxiliary · 助动词"
+    ],
+    [
+     72,
+     "verb of clause · 从句谓语"
+    ]
+   ],
+   "ch": "could be used to make … 可以被用来制作……"
   },
   "71": {
    "w": "be",
-   "lemma": "be",
    "pos": "aux",
-   "zh": "被",
-   "form": "与 used 构成被动语态"
+   "posL": "Auxiliary verb · 助动词",
+   "ipa": "/biː/",
+   "mean": "与 used 构成被动语态",
+   "se": "助动词",
+   "lk": [
+    [
+     70,
+     "modal · 情态动词"
+    ],
+    [
+     72,
+     "verb of clause · 从句谓语"
+    ]
+   ],
+   "ch": "could be used to make … 可以被用来制作……"
   },
   "72": {
    "w": "used",
-   "lemma": "use",
    "pos": "verb",
-   "zh": "被使用",
-   "form": "use 的过去分词"
+   "posL": "Past participle · 过去分词",
+   "ipa": "/juːzd/",
+   "mean": "被使用",
+   "se": "从句谓语",
+   "lk": [
+    [
+     70,
+     "modal · 情态动词"
+    ],
+    [
+     71,
+     "auxiliary · 助动词"
+    ],
+    [
+     74,
+     "purpose · 目的状语"
+    ]
+   ],
+   "ch": "could be used to make … 可以被用来制作……"
   },
   "73": {
    "w": "to",
-   "lemma": "to",
    "pos": "part",
-   "zh": "为了",
-   "form": "不定式符号"
+   "posL": "Infinitive marker · 不定式符号",
+   "ipa": "/tə/",
+   "mean": "引出这些原料的用途",
+   "se": "不定式符号",
+   "lk": [
+    [
+     72,
+     "verb of clause · 从句谓语"
+    ],
+    [
+     74,
+     "purpose · 目的状语"
+    ]
+   ],
+   "ch": "could be used to make … 可以被用来制作……"
   },
   "74": {
    "w": "make",
-   "lemma": "make",
    "pos": "verb",
-   "zh": "制造",
-   "form": ""
+   "posL": "Verb · 动词",
+   "ipa": "/meɪk/",
+   "mean": "制成",
+   "se": "目的状语",
+   "lk": [
+    [
+     72,
+     "verb of clause · 从句谓语"
+    ],
+    [
+     73,
+     "infinitive marker · 不定式符号"
+    ],
+    [
+     77,
+     "object · 宾语",
+     "a special material",
+     "宾语"
+    ]
+   ],
+   "ch": "could be used to make … 可以被用来制作……"
   },
   "75": {
    "w": "a",
-   "lemma": "a",
    "pos": "det",
-   "zh": "一种",
-   "form": ""
+   "posL": "Article · 冠词",
+   "ipa": "/ə/",
+   "mean": "一种",
+   "se": "限定词",
+   "lk": [
+    [
+     77,
+     "object · 宾语"
+    ]
+   ]
   },
   "76": {
    "w": "special",
-   "lemma": "special",
    "pos": "adj",
-   "zh": "特殊的",
-   "form": ""
+   "posL": "Adjective · 形容词",
+   "ipa": "/ˈspeʃəl/",
+   "mean": "特殊的",
+   "se": "定语",
+   "lk": [
+    [
+     77,
+     "object · 宾语"
+    ]
+   ]
   },
   "77": {
    "w": "material",
-   "lemma": "material",
    "pos": "noun",
-   "zh": "材料",
-   "form": ""
+   "posL": "Noun · 名词",
+   "ipa": "/məˈtɪəriəl/",
+   "mean": "材料",
+   "se": "宾语",
+   "lk": [
+    [
+     74,
+     "purpose · 目的状语"
+    ],
+    [
+     76,
+     "modifier · 定语"
+    ],
+    [
+     78,
+     "modifier · 后置定语"
+    ]
+   ]
   },
   "78": {
    "w": "suitable",
-   "lemma": "suitable",
    "pos": "adj",
-   "zh": "适合的",
-   "form": ""
+   "posL": "Adjective · 形容词",
+   "ipa": "/ˈsuːtəbl/",
+   "mean": "适合的",
+   "se": "后置定语",
+   "lk": [
+    [
+     77,
+     "object · 宾语"
+    ],
+    [
+     80,
+     "adjective complement · 形容词的补足语"
+    ]
+   ],
+   "ch": "suitable to write on 适合在上面书写的"
   },
   "79": {
    "w": "to",
-   "lemma": "to",
    "pos": "part",
-   "zh": "不定式符号",
-   "form": ""
+   "posL": "Infinitive marker · 不定式符号",
+   "ipa": "/tə/",
+   "mean": "引出适合做的事",
+   "se": "不定式符号",
+   "lk": [
+    [
+     78,
+     "modifier · 后置定语"
+    ],
+    [
+     80,
+     "adjective complement · 形容词的补足语"
+    ]
+   ],
+   "ch": "suitable to write on 适合在上面书写的"
   },
   "80": {
    "w": "write",
-   "lemma": "write",
    "pos": "verb",
-   "zh": "写",
-   "form": ""
+   "posL": "Verb · 动词",
+   "ipa": "/raɪt/",
+   "mean": "书写",
+   "se": "形容词的补足语",
+   "lk": [
+    [
+     78,
+     "modifier · 后置定语"
+    ],
+    [
+     79,
+     "infinitive marker · 不定式符号"
+    ],
+    [
+     81,
+     "preposition · 介词"
+    ]
+   ],
+   "ch": "suitable to write on 适合在上面书写的"
   },
   "81": {
-   "w": "on",
-   "lemma": "on",
+   "w": "on.",
    "pos": "prep",
-   "zh": "在……上",
-   "form": "write on 的介词"
+   "posL": "Preposition · 介词",
+   "ipa": "/ɒn/",
+   "mean": "在……表面（指这种材料）",
+   "se": "介词",
+   "lk": [
+    [
+     77,
+     "object · 宾语"
+    ],
+    [
+     80,
+     "adjective complement · 形容词的补足语"
+    ]
+   ],
+   "ch": "suitable to write on 适合在上面书写的"
   }
  },
  "p4": {
   "0": {
    "w": "In",
-   "lemma": "in",
    "pos": "prep",
-   "zh": "在……中",
-   "form": ""
+   "posL": "Preposition · 介词",
+   "ipa": "/ɪn/",
+   "mean": "在……步骤中",
+   "se": "介词",
+   "lk": [
+    [
+     2,
+     "modifier · 定语"
+    ],
+    [
+     3,
+     "object of preposition · 介词宾语"
+    ]
+   ],
+   "ch": "in the first step of … 在……的第一步"
   },
   "1": {
    "w": "the",
-   "lemma": "the",
    "pos": "det",
-   "zh": "（特指）",
-   "form": ""
+   "posL": "Article · 冠词",
+   "ipa": "/ðə/",
+   "mean": "指实验的第一步",
+   "se": "限定词",
+   "lk": [
+    [
+     3,
+     "object of preposition · 介词宾语"
+    ]
+   ],
+   "ch": "in the first step of … 在……的第一步"
   },
   "2": {
    "w": "first",
-   "lemma": "first",
-   "pos": "adj",
-   "zh": "第一",
-   "form": ""
+   "pos": "num",
+   "posL": "Numeral · 数词",
+   "ipa": "/fɜːst/",
+   "mean": "第一",
+   "se": "定语",
+   "lk": [
+    [
+     3,
+     "object of preposition · 介词宾语"
+    ]
+   ],
+   "ch": "in the first step of … 在……的第一步"
   },
   "3": {
    "w": "step",
-   "lemma": "step",
    "pos": "noun",
-   "zh": "步骤",
-   "form": ""
+   "posL": "Noun · 名词",
+   "ipa": "/step/",
+   "mean": "步骤",
+   "se": "介词宾语",
+   "lk": [
+    [
+     0,
+     "preposition · 介词"
+    ],
+    [
+     2,
+     "modifier · 定语"
+    ],
+    [
+     7,
+     "object of preposition · 介词宾语"
+    ]
+   ],
+   "ch": "in the first step of … 在……的第一步"
   },
   "4": {
    "w": "of",
-   "lemma": "of",
    "pos": "prep",
-   "zh": "……的",
-   "form": ""
+   "posL": "Preposition · 介词",
+   "ipa": "/əv/",
+   "mean": "……的（说明是哪个实验的步骤）",
+   "se": "介词",
+   "lk": [
+    [
+     3,
+     "object of preposition · 介词宾语"
+    ],
+    [
+     7,
+     "object of preposition · 介词宾语"
+    ]
+   ],
+   "ch": "in the first step of … 在……的第一步"
   },
   "5": {
    "w": "Cai",
-   "lemma": "Cai",
    "pos": "noun",
-   "zh": "蔡（姓）",
-   "form": ""
+   "posL": "Proper noun · 专有名词",
+   "ipa": "Cài Lún + /z/",
+   "mean": "蔡伦的",
+   "se": "定语",
+   "lk": [
+    [
+     7,
+     "object of preposition · 介词宾语"
+    ]
+   ],
+   "head": "Cai Lun’s",
+   "grp": [
+    5,
+    6
+   ]
   },
   "6": {
    "w": "Lun’s",
-   "lemma": "Lun",
    "pos": "noun",
-   "zh": "蔡伦的",
-   "form": "名词所有格"
+   "posL": "Proper noun · 专有名词",
+   "ipa": "Cài Lún + /z/",
+   "mean": "蔡伦的",
+   "se": "定语",
+   "lk": [
+    [
+     7,
+     "object of preposition · 介词宾语"
+    ]
+   ],
+   "head": "Cai Lun’s",
+   "grp": [
+    5,
+    6
+   ],
+   "wb": "人名 + ’s 表示所属"
   },
   "7": {
-   "w": "experiment",
-   "lemma": "experiment",
+   "w": "experiment,",
    "pos": "noun",
-   "zh": "实验",
-   "form": ""
+   "posL": "Noun · 名词",
+   "ipa": "/ɪkˈsperɪmənt/",
+   "mean": "实验",
+   "se": "介词宾语",
+   "lk": [
+    [
+     4,
+     "preposition · 介词"
+    ],
+    [
+     5,
+     "modifier · 定语",
+     "Cai Lun’s",
+     "定语"
+    ]
+   ]
   },
   "8": {
    "w": "all",
-   "lemma": "all",
    "pos": "det",
-   "zh": "所有的",
-   "form": ""
+   "posL": "Determiner · 限定词",
+   "ipa": "/ɔːl/",
+   "mean": "全部",
+   "se": "限定词",
+   "lk": [
+    [
+     9,
+     "determiner · 限定词"
+    ],
+    [
+     10,
+     "subject · 主语"
+    ]
+   ]
   },
   "9": {
    "w": "the",
-   "lemma": "the",
    "pos": "det",
-   "zh": "（特指）",
-   "form": ""
+   "posL": "Article · 冠词",
+   "ipa": "/ði/",
+   "mean": "指前段列出的原料",
+   "se": "限定词",
+   "lk": [
+    [
+     10,
+     "subject · 主语"
+    ]
+   ]
   },
   "10": {
    "w": "ingredients",
-   "lemma": "ingredient",
    "pos": "noun",
-   "zh": "原料",
-   "form": "名词复数"
+   "posL": "Plural noun · 复数名词",
+   "ipa": "/ɪnˈɡriːdiənts/",
+   "mean": "原料（树皮、植物和旧衣服）",
+   "se": "主语",
+   "lk": [
+    [
+     8,
+     "determiner · 限定词"
+    ],
+    [
+     12,
+     "predicate · 谓语"
+    ],
+    [
+     14,
+     "predicate · 谓语（并列）"
+    ]
+   ]
   },
   "11": {
    "w": "were",
-   "lemma": "be",
    "pos": "aux",
-   "zh": "被",
-   "form": "be 的过去式，与 mixed 构成被动语态"
+   "posL": "Auxiliary verb · 助动词",
+   "ipa": "/wə/",
+   "mean": "与 mixed 和 boiled 构成被动语态",
+   "se": "助动词",
+   "lk": [
+    [
+     10,
+     "subject · 主语"
+    ],
+    [
+     12,
+     "predicate · 谓语"
+    ],
+    [
+     14,
+     "predicate · 谓语（并列）"
+    ]
+   ]
   },
   "12": {
    "w": "mixed",
-   "lemma": "mix",
    "pos": "verb",
-   "zh": "混合",
-   "form": "mix 的过去分词"
+   "posL": "Past participle · 过去分词",
+   "ipa": "/mɪkst/",
+   "mean": "被混合在一起",
+   "se": "谓语",
+   "lk": [
+    [
+     10,
+     "subject · 主语"
+    ],
+    [
+     11,
+     "auxiliary · 助动词"
+    ],
+    [
+     14,
+     "predicate · 谓语（并列）"
+    ]
+   ],
+   "ch": "mixed and boiled in water 在水中混合、煮沸"
   },
   "13": {
    "w": "and",
-   "lemma": "and",
    "pos": "conj",
-   "zh": "和",
-   "form": ""
+   "posL": "Conjunction · 连词",
+   "ipa": "/ənd/",
+   "mean": "并且",
+   "se": "连词",
+   "lk": [
+    [
+     12,
+     "predicate · 谓语"
+    ],
+    [
+     14,
+     "predicate · 谓语（并列）"
+    ]
+   ]
   },
   "14": {
    "w": "boiled",
-   "lemma": "boil",
    "pos": "verb",
-   "zh": "煮",
-   "form": "boil 的过去分词"
+   "posL": "Past participle · 过去分词",
+   "ipa": "/bɔɪld/",
+   "mean": "被水煮过",
+   "se": "谓语（并列）",
+   "lk": [
+    [
+     11,
+     "auxiliary · 助动词"
+    ],
+    [
+     12,
+     "predicate · 谓语"
+    ],
+    [
+     16,
+     "object of preposition · 介词宾语"
+    ]
+   ],
+   "ch": "mixed and boiled in water 在水中混合、煮沸"
   },
   "15": {
    "w": "in",
-   "lemma": "in",
    "pos": "prep",
-   "zh": "在……里",
-   "form": ""
+   "posL": "Preposition · 介词",
+   "ipa": "/ɪn/",
+   "mean": "在……里面",
+   "se": "介词",
+   "lk": [
+    [
+     14,
+     "predicate · 谓语（并列）"
+    ],
+    [
+     16,
+     "object of preposition · 介词宾语"
+    ]
+   ],
+   "ch": "mixed and boiled in water 在水中混合、煮沸"
   },
   "16": {
-   "w": "water",
-   "lemma": "water",
+   "w": "water.",
    "pos": "noun",
-   "zh": "水",
-   "form": ""
+   "posL": "Noun · 名词",
+   "ipa": "/ˈwɔːtə/",
+   "mean": "水",
+   "se": "介词宾语",
+   "lk": [
+    [
+     14,
+     "predicate · 谓语（并列）"
+    ],
+    [
+     15,
+     "preposition · 介词"
+    ]
+   ],
+   "ch": "mixed and boiled in water 在水中混合、煮沸"
   },
   "17": {
-   "w": "Then",
-   "lemma": "then",
+   "w": "Then,",
    "pos": "adv",
-   "zh": "然后",
-   "form": ""
+   "posL": "Adverb · 副词",
+   "ipa": "/ðen/",
+   "mean": "然后",
+   "se": "状语",
+   "lk": [
+    [
+     19,
+     "subject · 主语"
+    ],
+    [
+     21,
+     "predicate · 谓语"
+    ]
+   ]
   },
   "18": {
    "w": "this",
-   "lemma": "this",
    "pos": "det",
-   "zh": "这种",
-   "form": ""
+   "posL": "Determiner · 限定词",
+   "ipa": "/ðɪs/",
+   "mean": "这批（刚煮过的）",
+   "se": "限定词",
+   "lk": [
+    [
+     19,
+     "subject · 主语"
+    ]
+   ]
   },
   "19": {
    "w": "material",
-   "lemma": "material",
    "pos": "noun",
-   "zh": "材料",
-   "form": ""
+   "posL": "Noun · 名词",
+   "ipa": "/məˈtɪəriəl/",
+   "mean": "原料",
+   "se": "主语",
+   "lk": [
+    [
+     18,
+     "determiner · 限定词"
+    ],
+    [
+     21,
+     "predicate · 谓语"
+    ],
+    [
+     22,
+     "predicate · 谓语（并列）"
+    ],
+    [
+     25,
+     "predicate · 谓语（并列）"
+    ]
+   ]
   },
   "20": {
    "w": "was",
-   "lemma": "be",
    "pos": "aux",
-   "zh": "被",
-   "form": "be 的过去式，被动语态"
+   "posL": "Auxiliary verb · 助动词",
+   "ipa": "/wəz/",
+   "mean": "构成被动语态，管到下列三个动作",
+   "se": "助动词",
+   "lk": [
+    [
+     21,
+     "predicate · 谓语"
+    ],
+    [
+     22,
+     "predicate · 谓语（并列）"
+    ],
+    [
+     25,
+     "predicate · 谓语（并列）"
+    ]
+   ]
   },
   "21": {
-   "w": "beaten",
-   "lemma": "beat",
+   "w": "beaten,",
    "pos": "verb",
-   "zh": "捣碎",
-   "form": "beat 的过去分词"
+   "posL": "Past participle · 过去分词",
+   "ipa": "/ˈbiːtən/",
+   "mean": "被捶打",
+   "se": "谓语",
+   "lk": [
+    [
+     19,
+     "subject · 主语",
+     "this material",
+     "主语"
+    ],
+    [
+     20,
+     "auxiliary · 助动词"
+    ]
+   ],
+   "wb": "beat → beat → beaten"
   },
   "22": {
    "w": "cut",
-   "lemma": "cut",
    "pos": "verb",
-   "zh": "切",
-   "form": "cut 的过去分词（同原形）"
+   "posL": "Past participle · 过去分词",
+   "ipa": "/kʌt/",
+   "mean": "被切",
+   "se": "谓语（并列）",
+   "lk": [
+    [
+     19,
+     "subject · 主语"
+    ],
+    [
+     20,
+     "auxiliary · 助动词"
+    ],
+    [
+     23,
+     "particle · 小品词"
+    ]
+   ],
+   "ch": "cut up 切碎",
+   "wb": "cut 的原形、过去式和过去分词同形"
   },
   "23": {
-   "w": "up",
-   "lemma": "up",
-   "pos": "adv",
-   "zh": "成碎块",
-   "form": "cut up 切碎"
+   "w": "up,",
+   "pos": "part",
+   "posL": "Particle · 小品词",
+   "ipa": "/ʌp/",
+   "mean": "成碎块",
+   "se": "小品词",
+   "lk": [
+    [
+     22,
+     "predicate · 谓语（并列）"
+    ]
+   ],
+   "ch": "cut up 切碎"
   },
   "24": {
    "w": "and",
-   "lemma": "and",
    "pos": "conj",
-   "zh": "和",
-   "form": ""
+   "posL": "Conjunction · 连词",
+   "ipa": "/ənd/",
+   "mean": "并且",
+   "se": "连词",
+   "lk": [
+    [
+     22,
+     "predicate · 谓语（并列）"
+    ],
+    [
+     25,
+     "predicate · 谓语（并列）"
+    ]
+   ]
   },
   "25": {
    "w": "mixed",
-   "lemma": "mix",
    "pos": "verb",
-   "zh": "混合",
-   "form": "mix 的过去分词"
+   "posL": "Past participle · 过去分词",
+   "ipa": "/mɪkst/",
+   "mean": "被搅拌到一起",
+   "se": "谓语（并列）",
+   "lk": [
+    [
+     19,
+     "subject · 主语"
+    ],
+    [
+     26,
+     "preposition · 介词"
+    ],
+    [
+     27,
+     "object of preposition · 介词宾语"
+    ]
+   ],
+   "ch": "mix … with water 把……和水混合"
   },
   "26": {
    "w": "with",
-   "lemma": "with",
    "pos": "prep",
-   "zh": "与",
-   "form": ""
+   "posL": "Preposition · 介词",
+   "ipa": "/wɪð/",
+   "mean": "与……一起",
+   "se": "介词",
+   "lk": [
+    [
+     25,
+     "predicate · 谓语（并列）"
+    ],
+    [
+     27,
+     "object of preposition · 介词宾语"
+    ]
+   ],
+   "ch": "mix … with water 把……和水混合"
   },
   "27": {
    "w": "water",
-   "lemma": "water",
    "pos": "noun",
-   "zh": "水",
-   "form": ""
+   "posL": "Noun · 名词",
+   "ipa": "/ˈwɔːtə/",
+   "mean": "水",
+   "se": "介词宾语",
+   "lk": [
+    [
+     25,
+     "predicate · 谓语（并列）"
+    ],
+    [
+     26,
+     "preposition · 介词"
+    ]
+   ],
+   "ch": "mix … with water 把……和水混合"
   },
   "28": {
-   "w": "again",
-   "lemma": "again",
+   "w": "again.",
    "pos": "adv",
-   "zh": "再次",
-   "form": ""
+   "posL": "Adverb · 副词",
+   "ipa": "/əˈɡen/",
+   "mean": "再次",
+   "se": "状语",
+   "lk": [
+    [
+     25,
+     "predicate · 谓语（并列）"
+    ]
+   ],
+   "ch": "mix … with water 把……和水混合"
   },
   "29": {
-   "w": "Next",
-   "lemma": "next",
+   "w": "Next,",
    "pos": "adv",
-   "zh": "接着",
-   "form": ""
+   "posL": "Adverb · 副词",
+   "ipa": "/nekst/",
+   "mean": "接下来",
+   "se": "状语",
+   "lk": [
+    [
+     33,
+     "predicate · 谓语"
+    ]
+   ]
   },
   "30": {
    "w": "the",
-   "lemma": "the",
    "pos": "det",
-   "zh": "（特指）",
-   "form": ""
+   "posL": "Article · 冠词",
+   "ipa": "/ðə/",
+   "mean": "指上一步制成的浆液",
+   "se": "限定词",
+   "lk": [
+    [
+     31,
+     "subject · 主语"
+    ]
+   ]
   },
   "31": {
    "w": "liquid",
-   "lemma": "liquid",
    "pos": "noun",
-   "zh": "液体",
-   "form": ""
+   "posL": "Noun · 名词",
+   "ipa": "/ˈlɪkwɪd/",
+   "mean": "浆液",
+   "se": "主语",
+   "lk": [
+    [
+     30,
+     "determiner · 限定词"
+    ],
+    [
+     32,
+     "auxiliary · 助动词"
+    ],
+    [
+     33,
+     "predicate · 谓语"
+    ]
+   ]
   },
   "32": {
    "w": "was",
-   "lemma": "be",
    "pos": "aux",
-   "zh": "被",
-   "form": "be 的过去式，被动语态"
+   "posL": "Auxiliary verb · 助动词",
+   "ipa": "/wəz/",
+   "mean": "与 poured 构成被动语态",
+   "se": "助动词",
+   "lk": [
+    [
+     31,
+     "subject · 主语"
+    ],
+    [
+     33,
+     "predicate · 谓语"
+    ]
+   ]
   },
   "33": {
    "w": "poured",
-   "lemma": "pour",
    "pos": "verb",
-   "zh": "倒",
-   "form": "pour 的过去分词"
+   "posL": "Past participle · 过去分词",
+   "ipa": "/pɔːd/",
+   "mean": "被倾倒",
+   "se": "谓语",
+   "lk": [
+    [
+     31,
+     "subject · 主语",
+     "the liquid",
+     "主语"
+    ],
+    [
+     32,
+     "auxiliary · 助动词"
+    ],
+    [
+     34,
+     "preposition · 介词"
+    ]
+   ],
+   "ch": "pour … over … 把……浇在……上"
   },
   "34": {
    "w": "over",
-   "lemma": "over",
    "pos": "prep",
-   "zh": "在……上方",
-   "form": ""
+   "posL": "Preposition · 介词",
+   "ipa": "/ˈəʊvə/",
+   "mean": "浇到……表面上",
+   "se": "介词",
+   "lk": [
+    [
+     33,
+     "predicate · 谓语"
+    ],
+    [
+     37,
+     "object of preposition · 介词宾语",
+     "a bamboo screen",
+     "介词宾语"
+    ]
+   ],
+   "ch": "pour … over … 把……浇在……上"
   },
   "35": {
    "w": "a",
-   "lemma": "a",
    "pos": "det",
-   "zh": "一张",
-   "form": ""
+   "posL": "Article · 冠词",
+   "ipa": "/ə/",
+   "mean": "一张",
+   "se": "限定词",
+   "lk": [
+    [
+     37,
+     "object of preposition · 介词宾语"
+    ]
+   ],
+   "ch": "a bamboo screen 一张竹帘"
   },
   "36": {
    "w": "bamboo",
-   "lemma": "bamboo",
    "pos": "noun",
-   "zh": "竹子",
-   "form": ""
+   "posL": "Noun · 名词",
+   "ipa": "/bæmˈbuː/",
+   "mean": "竹子（说明帘的材质）",
+   "se": "定语",
+   "lk": [
+    [
+     37,
+     "object of preposition · 介词宾语"
+    ]
+   ],
+   "ch": "a bamboo screen 一张竹帘"
   },
   "37": {
-   "w": "screen",
-   "lemma": "screen",
+   "w": "screen,",
    "pos": "noun",
-   "zh": "帘子",
-   "form": ""
+   "posL": "Noun · 名词",
+   "ipa": "/skriːn/",
+   "mean": "滤帘",
+   "se": "介词宾语",
+   "lk": [
+    [
+     34,
+     "preposition · 介词"
+    ],
+    [
+     36,
+     "modifier · 定语"
+    ]
+   ],
+   "ch": "a bamboo screen 一张竹帘"
   },
   "38": {
    "w": "leaving",
-   "lemma": "leave",
    "pos": "verb",
-   "zh": "留下",
-   "form": "leave 的现在分词"
+   "posL": "-ing form · 动词 -ing 形式",
+   "ipa": "/ˈliːvɪŋ/",
+   "mean": "结果留下",
+   "se": "结果状语",
+   "lk": [
+    [
+     33,
+     "predicate · 谓语"
+    ],
+    [
+     41,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "leaving just the fibre 结果只留下纤维"
   },
   "39": {
    "w": "just",
-   "lemma": "just",
    "pos": "adv",
-   "zh": "只",
-   "form": ""
+   "posL": "Adverb · 副词",
+   "ipa": "/dʒʌst/",
+   "mean": "只",
+   "se": "状语",
+   "lk": [
+    [
+     38,
+     "result · 结果状语"
+    ],
+    [
+     41,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "leaving just the fibre 结果只留下纤维"
   },
   "40": {
    "w": "the",
-   "lemma": "the",
    "pos": "det",
-   "zh": "（特指）",
-   "form": ""
+   "posL": "Article · 冠词",
+   "ipa": "/ðə/",
+   "mean": "指浆液里的纤维",
+   "se": "限定词",
+   "lk": [
+    [
+     41,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "leaving just the fibre 结果只留下纤维"
   },
   "41": {
-   "w": "fibre",
-   "lemma": "fibre",
+   "w": "fibre.",
    "pos": "noun",
-   "zh": "纤维",
-   "form": ""
+   "posL": "Noun · 名词",
+   "ipa": "/ˈfaɪbə/",
+   "mean": "纤维",
+   "se": "宾语",
+   "lk": [
+    [
+     38,
+     "result · 结果状语"
+    ],
+    [
+     39,
+     "adverbial · 状语"
+    ]
+   ],
+   "ch": "leaving just the fibre 结果只留下纤维"
   },
   "42": {
-   "w": "Finally",
-   "lemma": "finally",
+   "w": "Finally,",
    "pos": "adv",
-   "zh": "最后",
-   "form": ""
+   "posL": "Adverb · 副词",
+   "ipa": "/ˈfaɪnəli/",
+   "mean": "最后",
+   "se": "状语",
+   "lk": [
+    [
+     46,
+     "predicate · 谓语"
+    ],
+    [
+     48,
+     "predicate · 谓语（并列）"
+    ]
+   ]
   },
   "43": {
    "w": "this",
-   "lemma": "this",
    "pos": "det",
-   "zh": "这些",
-   "form": ""
+   "posL": "Determiner · 限定词",
+   "ipa": "/ðɪs/",
+   "mean": "这些（帘上留下的）",
+   "se": "限定词",
+   "lk": [
+    [
+     44,
+     "subject · 主语"
+    ]
+   ]
   },
   "44": {
    "w": "fibre",
-   "lemma": "fibre",
    "pos": "noun",
-   "zh": "纤维",
-   "form": ""
+   "posL": "Noun · 名词",
+   "ipa": "/ˈfaɪbə/",
+   "mean": "纤维",
+   "se": "主语",
+   "lk": [
+    [
+     43,
+     "determiner · 限定词"
+    ],
+    [
+     46,
+     "predicate · 谓语"
+    ],
+    [
+     48,
+     "predicate · 谓语（并列）"
+    ]
+   ]
   },
   "45": {
    "w": "was",
-   "lemma": "be",
    "pos": "aux",
-   "zh": "被",
-   "form": "be 的过去式，被动语态"
+   "posL": "Auxiliary verb · 助动词",
+   "ipa": "/wəz/",
+   "mean": "与 dried 和 pressed 构成被动语态",
+   "se": "助动词",
+   "lk": [
+    [
+     44,
+     "subject · 主语"
+    ],
+    [
+     46,
+     "predicate · 谓语"
+    ],
+    [
+     48,
+     "predicate · 谓语（并列）"
+    ]
+   ]
   },
   "46": {
    "w": "dried",
-   "lemma": "dry",
    "pos": "verb",
-   "zh": "晾干",
-   "form": "dry 的过去分词"
+   "posL": "Past participle · 过去分词",
+   "ipa": "/draɪd/",
+   "mean": "被晾干",
+   "se": "谓语",
+   "lk": [
+    [
+     44,
+     "subject · 主语"
+    ],
+    [
+     45,
+     "auxiliary · 助动词"
+    ],
+    [
+     48,
+     "predicate · 谓语（并列）"
+    ]
+   ],
+   "ch": "dried and pressed 晾干后压实",
+   "wb": "dry → dried（过去分词）"
   },
   "47": {
    "w": "and",
-   "lemma": "and",
    "pos": "conj",
-   "zh": "和",
-   "form": ""
+   "posL": "Conjunction · 连词",
+   "ipa": "/ənd/",
+   "mean": "并且",
+   "se": "连词",
+   "lk": [
+    [
+     46,
+     "predicate · 谓语"
+    ],
+    [
+     48,
+     "predicate · 谓语（并列）"
+    ]
+   ]
   },
   "48": {
    "w": "pressed",
-   "lemma": "press",
    "pos": "verb",
-   "zh": "压平",
-   "form": "press 的过去分词"
+   "posL": "Past participle · 过去分词",
+   "ipa": "/prest/",
+   "mean": "被压实",
+   "se": "谓语（并列）",
+   "lk": [
+    [
+     44,
+     "subject · 主语"
+    ],
+    [
+     45,
+     "auxiliary · 助动词"
+    ],
+    [
+     50,
+     "purpose · 目的状语"
+    ]
+   ],
+   "ch": "dried and pressed 晾干后压实"
   },
   "49": {
    "w": "to",
-   "lemma": "to",
    "pos": "part",
-   "zh": "为了",
-   "form": "不定式符号"
+   "posL": "Infinitive marker · 不定式符号",
+   "ipa": "/tə/",
+   "mean": "引出晾干和压实的目的",
+   "se": "不定式符号",
+   "lk": [
+    [
+     48,
+     "predicate · 谓语（并列）"
+    ],
+    [
+     50,
+     "purpose · 目的状语"
+    ]
+   ],
+   "ch": "to form paper 以制成纸张"
   },
   "50": {
    "w": "form",
-   "lemma": "form",
    "pos": "verb",
-   "zh": "形成",
-   "form": ""
+   "posL": "Verb · 动词",
+   "ipa": "/fɔːm/",
+   "mean": "形成、制成",
+   "se": "目的状语",
+   "lk": [
+    [
+     48,
+     "predicate · 谓语（并列）"
+    ],
+    [
+     49,
+     "infinitive marker · 不定式符号"
+    ],
+    [
+     51,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "to form paper 以制成纸张"
   },
   "51": {
-   "w": "paper",
-   "lemma": "paper",
+   "w": "paper.",
    "pos": "noun",
-   "zh": "纸",
-   "form": ""
+   "posL": "Noun · 名词",
+   "ipa": "/ˈpeɪpə/",
+   "mean": "纸",
+   "se": "宾语",
+   "lk": [
+    [
+     50,
+     "purpose · 目的状语"
+    ]
+   ],
+   "ch": "to form paper 以制成纸张"
   },
   "52": {
    "w": "To",
-   "lemma": "to",
    "pos": "prep",
-   "zh": "令……",
-   "form": "to one’s surprise"
+   "posL": "Preposition · 介词",
+   "ipa": "/tə/",
+   "mean": "令……感到",
+   "se": "介词",
+   "lk": [
+    [
+     53,
+     "modifier · 定语"
+    ],
+    [
+     54,
+     "object of preposition · 介词宾语"
+    ]
+   ],
+   "ch": "to everyone’s surprise 令大家惊讶的是"
   },
   "53": {
    "w": "everyone’s",
-   "lemma": "everyone",
    "pos": "pron",
-   "zh": "所有人的",
-   "form": "所有格"
+   "posL": "Pronoun · 代词",
+   "ipa": "/ˈevriwʌnz/",
+   "mean": "每个人的",
+   "se": "定语",
+   "lk": [
+    [
+     54,
+     "object of preposition · 介词宾语"
+    ]
+   ],
+   "ch": "to everyone’s surprise 令大家惊讶的是",
+   "wb": "everyone + ’s 表示所属"
   },
   "54": {
-   "w": "surprise",
-   "lemma": "surprise",
+   "w": "surprise,",
    "pos": "noun",
-   "zh": "惊讶",
-   "form": ""
+   "posL": "Noun · 名词",
+   "ipa": "/səˈpraɪz/",
+   "mean": "惊讶",
+   "se": "介词宾语",
+   "lk": [
+    [
+     52,
+     "preposition · 介词"
+    ],
+    [
+     53,
+     "modifier · 定语"
+    ]
+   ],
+   "ch": "to everyone’s surprise 令大家惊讶的是"
   },
   "55": {
    "w": "this",
-   "lemma": "this",
    "pos": "det",
-   "zh": "这种",
-   "form": ""
+   "posL": "Determiner · 限定词",
+   "ipa": "/ðɪs/",
+   "mean": "这种（蔡伦制成的）",
+   "se": "限定词",
+   "lk": [
+    [
+     56,
+     "subject · 主语"
+    ]
+   ]
   },
   "56": {
    "w": "paper",
-   "lemma": "paper",
    "pos": "noun",
-   "zh": "纸",
-   "form": ""
+   "posL": "Noun · 名词",
+   "ipa": "/ˈpeɪpə/",
+   "mean": "纸",
+   "se": "主语",
+   "lk": [
+    [
+     55,
+     "determiner · 限定词"
+    ],
+    [
+     57,
+     "linking verb · 系动词"
+    ],
+    [
+     58,
+     "complement · 表语"
+    ]
+   ]
   },
   "57": {
    "w": "was",
-   "lemma": "be",
    "pos": "verb",
-   "zh": "是",
-   "form": "be 的过去式"
+   "posL": "Linking verb · 系动词",
+   "ipa": "/wəz/",
+   "mean": "是（引出这种纸的特点）",
+   "se": "系动词",
+   "lk": [
+    [
+     56,
+     "subject · 主语"
+    ],
+    [
+     58,
+     "complement · 表语"
+    ],
+    [
+     59,
+     "complement · 表语"
+    ],
+    [
+     60,
+     "complement · 表语"
+    ],
+    [
+     68,
+     "complement · 表语"
+    ]
+   ]
   },
   "58": {
-   "w": "soft",
-   "lemma": "soft",
+   "w": "soft,",
    "pos": "adj",
-   "zh": "柔软的",
-   "form": ""
+   "posL": "Adjective · 形容词",
+   "ipa": "/sɒft/",
+   "mean": "柔软的",
+   "se": "表语",
+   "lk": [
+    [
+     56,
+     "subject · 主语"
+    ],
+    [
+     57,
+     "linking verb · 系动词"
+    ],
+    [
+     59,
+     "complement · 表语"
+    ]
+   ]
   },
   "59": {
-   "w": "light",
-   "lemma": "light",
+   "w": "light,",
    "pos": "adj",
-   "zh": "轻薄的",
-   "form": ""
+   "posL": "Adjective · 形容词",
+   "ipa": "/laɪt/",
+   "mean": "重量轻的",
+   "se": "表语",
+   "lk": [
+    [
+     56,
+     "subject · 主语"
+    ],
+    [
+     57,
+     "linking verb · 系动词"
+    ],
+    [
+     58,
+     "complement · 表语"
+    ]
+   ]
   },
   "60": {
    "w": "easy",
-   "lemma": "easy",
    "pos": "adj",
-   "zh": "容易的",
-   "form": ""
+   "posL": "Adjective · 形容词",
+   "ipa": "/ˈiːzi/",
+   "mean": "容易制作和使用的",
+   "se": "表语",
+   "lk": [
+    [
+     57,
+     "linking verb · 系动词"
+    ],
+    [
+     62,
+     "adjective complement · 形容词的补足语"
+    ],
+    [
+     64,
+     "adjective complement · 形容词的补足语"
+    ]
+   ],
+   "ch": "easy to make and use 容易制作和使用"
   },
   "61": {
    "w": "to",
-   "lemma": "to",
    "pos": "part",
-   "zh": "不定式符号",
-   "form": ""
+   "posL": "Infinitive marker · 不定式符号",
+   "ipa": "/tə/",
+   "mean": "引出容易做的事",
+   "se": "不定式符号",
+   "lk": [
+    [
+     60,
+     "complement · 表语"
+    ],
+    [
+     62,
+     "adjective complement · 形容词的补足语"
+    ]
+   ],
+   "ch": "easy to make and use 容易制作和使用"
   },
   "62": {
    "w": "make",
-   "lemma": "make",
    "pos": "verb",
-   "zh": "做",
-   "form": ""
+   "posL": "Verb · 动词",
+   "ipa": "/meɪk/",
+   "mean": "制作",
+   "se": "形容词的补足语",
+   "lk": [
+    [
+     60,
+     "complement · 表语"
+    ],
+    [
+     61,
+     "infinitive marker · 不定式符号"
+    ],
+    [
+     64,
+     "adjective complement · 形容词的补足语"
+    ]
+   ],
+   "ch": "easy to make and use 容易制作和使用"
   },
   "63": {
    "w": "and",
-   "lemma": "and",
    "pos": "conj",
-   "zh": "和",
-   "form": ""
+   "posL": "Conjunction · 连词",
+   "ipa": "/ənd/",
+   "mean": "和",
+   "se": "连词",
+   "lk": [
+    [
+     62,
+     "adjective complement · 形容词的补足语"
+    ],
+    [
+     64,
+     "adjective complement · 形容词的补足语"
+    ]
+   ],
+   "ch": "easy to make and use 容易制作和使用"
   },
   "64": {
-   "w": "use",
-   "lemma": "use",
+   "w": "use,",
    "pos": "verb",
-   "zh": "使用",
-   "form": ""
+   "posL": "Verb · 动词",
+   "ipa": "/juːz/",
+   "mean": "使用",
+   "se": "形容词的补足语",
+   "lk": [
+    [
+     60,
+     "complement · 表语"
+    ],
+    [
+     62,
+     "adjective complement · 形容词的补足语"
+    ]
+   ],
+   "ch": "easy to make and use 容易制作和使用"
   },
   "65": {
    "w": "and",
-   "lemma": "and",
    "pos": "conj",
-   "zh": "并且",
-   "form": ""
+   "posL": "Conjunction · 连词",
+   "ipa": "/ənd/",
+   "mean": "而且（引出最后一个特点）",
+   "se": "连词",
+   "lk": [
+    [
+     60,
+     "complement · 表语"
+    ],
+    [
+     68,
+     "complement · 表语"
+    ]
+   ]
   },
   "66": {
    "w": "most",
-   "lemma": "most",
    "pos": "adv",
-   "zh": "最",
-   "form": ""
+   "posL": "Adverb · 副词",
+   "ipa": "/məʊst/",
+   "mean": "最",
+   "se": "状语",
+   "lk": [
+    [
+     67,
+     "sentence adverbial · 评注状语"
+    ]
+   ],
+   "ch": "most importantly 最重要的是"
   },
   "67": {
-   "w": "importantly",
-   "lemma": "importantly",
+   "w": "importantly,",
    "pos": "adv",
-   "zh": "重要的是",
-   "form": ""
+   "posL": "Adverb · 副词",
+   "ipa": "/ɪmˈpɔːtəntli/",
+   "mean": "重要的是",
+   "se": "评注状语",
+   "lk": [
+    [
+     66,
+     "adverbial · 状语"
+    ],
+    [
+     68,
+     "complement · 表语"
+    ]
+   ],
+   "ch": "most importantly 最重要的是",
+   "wb": "important + -ly → importantly"
   },
   "68": {
-   "w": "cheap",
-   "lemma": "cheap",
+   "w": "cheap.",
    "pos": "adj",
-   "zh": "便宜的",
-   "form": ""
+   "posL": "Adjective · 形容词",
+   "ipa": "/tʃiːp/",
+   "mean": "便宜的",
+   "se": "表语",
+   "lk": [
+    [
+     56,
+     "subject · 主语"
+    ],
+    [
+     57,
+     "linking verb · 系动词"
+    ],
+    [
+     67,
+     "sentence adverbial · 评注状语"
+    ]
+   ]
   },
   "69": {
    "w": "In",
-   "lemma": "in",
    "pos": "prep",
-   "zh": "在",
-   "form": ""
+   "posL": "Preposition · 介词",
+   "ipa": "/ɪn/",
+   "mean": "在……年",
+   "se": "介词",
+   "lk": [
+    [
+     70,
+     "object of preposition · 介词宾语"
+    ],
+    [
+     71,
+     "era designation · 纪年标记"
+    ]
+   ],
+   "ch": "in 105 CE 在公元 105 年"
   },
   "70": {
    "w": "105",
-   "lemma": "105",
    "pos": "num",
-   "zh": "105",
-   "form": ""
+   "posL": "Numeral · 数词",
+   "ipa": "one hundred and five · /wʌn ˈhʌndrəd ən faɪv/",
+   "mean": "一百零五（年份）",
+   "se": "介词宾语",
+   "lk": [
+    [
+     69,
+     "preposition · 介词"
+    ],
+    [
+     71,
+     "era designation · 纪年标记"
+    ]
+   ],
+   "ch": "in 105 CE 在公元 105 年"
   },
   "71": {
-   "w": "CE",
-   "lemma": "CE",
+   "w": "CE,",
    "pos": "noun",
-   "zh": "公元",
-   "form": ""
+   "posL": "Noun · 名词",
+   "ipa": "/ˌsiː ˈiː/",
+   "mean": "公元",
+   "se": "纪年标记",
+   "lk": [
+    [
+     69,
+     "preposition · 介词"
+    ],
+    [
+     70,
+     "object of preposition · 介词宾语"
+    ]
+   ],
+   "ch": "in 105 CE 在公元 105 年",
+   "wb": "CE 是 Common Era 的缩写"
   },
   "72": {
    "w": "Cai",
-   "lemma": "Cai",
    "pos": "noun",
-   "zh": "蔡（姓）",
-   "form": ""
+   "posL": "Proper noun · 专有名词",
+   "ipa": "Cài Lún",
+   "mean": "蔡伦",
+   "se": "主语",
+   "lk": [
+    [
+     74,
+     "predicate · 谓语"
+    ],
+    [
+     76,
+     "object · 宾语"
+    ]
+   ],
+   "head": "Cai Lun",
+   "grp": [
+    72,
+    73
+   ]
   },
   "73": {
    "w": "Lun",
-   "lemma": "Lun",
    "pos": "noun",
-   "zh": "伦（名）",
-   "form": ""
+   "posL": "Proper noun · 专有名词",
+   "ipa": "Cài Lún",
+   "mean": "蔡伦",
+   "se": "主语",
+   "lk": [
+    [
+     74,
+     "predicate · 谓语"
+    ],
+    [
+     76,
+     "object · 宾语"
+    ]
+   ],
+   "head": "Cai Lun",
+   "grp": [
+    72,
+    73
+   ]
   },
   "74": {
    "w": "showed",
-   "lemma": "show",
    "pos": "verb",
-   "zh": "展示给……看",
-   "form": "show 的过去式"
+   "posL": "Past tense · 动词过去式",
+   "ipa": "/ʃəʊd/",
+   "mean": "展示了",
+   "se": "谓语",
+   "lk": [
+    [
+     72,
+     "subject · 主语",
+     "Cai Lun",
+     "主语"
+    ],
+    [
+     76,
+     "object · 宾语",
+     "his creation",
+     "宾语"
+    ],
+    [
+     79,
+     "object of preposition · 介词宾语"
+    ]
+   ],
+   "ch": "show sth. to sb. 把某物展示给某人看"
   },
   "75": {
    "w": "his",
-   "lemma": "his",
    "pos": "det",
-   "zh": "他的",
-   "form": ""
+   "posL": "Possessive determiner · 物主限定词",
+   "ipa": "/hɪz/",
+   "mean": "他的（蔡伦的）",
+   "se": "定语",
+   "lk": [
+    [
+     72,
+     "subject · 主语",
+     "Cai Lun",
+     "主语"
+    ],
+    [
+     76,
+     "object · 宾语"
+    ]
+   ]
   },
   "76": {
    "w": "creation",
-   "lemma": "creation",
    "pos": "noun",
-   "zh": "发明",
-   "form": ""
+   "posL": "Noun · 名词",
+   "ipa": "/kriˈeɪʃən/",
+   "mean": "发明成果（造出的纸）",
+   "se": "宾语",
+   "lk": [
+    [
+     74,
+     "predicate · 谓语"
+    ],
+    [
+     75,
+     "modifier · 定语"
+    ],
+    [
+     77,
+     "preposition · 介词"
+    ]
+   ],
+   "ch": "show sth. to sb. 把某物展示给某人看",
+   "wb": "create → creation 创造物"
   },
   "77": {
    "w": "to",
-   "lemma": "to",
    "pos": "prep",
-   "zh": "给",
-   "form": ""
+   "posL": "Preposition · 介词",
+   "ipa": "/tə/",
+   "mean": "给（引出展示的对象）",
+   "se": "介词",
+   "lk": [
+    [
+     74,
+     "predicate · 谓语"
+    ],
+    [
+     76,
+     "object · 宾语"
+    ],
+    [
+     79,
+     "object of preposition · 介词宾语",
+     "the emperor",
+     "介词宾语"
+    ]
+   ],
+   "ch": "show sth. to sb. 把某物展示给某人看"
   },
   "78": {
    "w": "the",
-   "lemma": "the",
    "pos": "det",
-   "zh": "（特指）",
-   "form": ""
+   "posL": "Article · 冠词",
+   "ipa": "/ði/",
+   "mean": "指蔡伦所侍奉的皇帝",
+   "se": "限定词",
+   "lk": [
+    [
+     79,
+     "object of preposition · 介词宾语"
+    ]
+   ]
   },
   "79": {
-   "w": "emperor",
-   "lemma": "emperor",
+   "w": "emperor.",
    "pos": "noun",
-   "zh": "皇帝",
-   "form": ""
+   "posL": "Noun · 名词",
+   "ipa": "/ˈempərə/",
+   "mean": "皇帝",
+   "se": "介词宾语",
+   "lk": [
+    [
+     74,
+     "predicate · 谓语"
+    ],
+    [
+     77,
+     "preposition · 介词"
+    ]
+   ]
   },
   "80": {
    "w": "The",
-   "lemma": "the",
    "pos": "det",
-   "zh": "（特指）",
-   "form": ""
+   "posL": "Article · 冠词",
+   "ipa": "/ði/",
+   "mean": "指上句的皇帝",
+   "se": "限定词",
+   "lk": [
+    [
+     81,
+     "subject · 主语"
+    ]
+   ]
   },
   "81": {
    "w": "emperor",
-   "lemma": "emperor",
    "pos": "noun",
-   "zh": "皇帝",
-   "form": ""
+   "posL": "Noun · 名词",
+   "ipa": "/ˈempərə/",
+   "mean": "皇帝",
+   "se": "主语",
+   "lk": [
+    [
+     82,
+     "linking verb · 系动词"
+    ],
+    [
+     86,
+     "predicate · 谓语（并列）"
+    ]
+   ]
   },
   "82": {
    "w": "was",
-   "lemma": "be",
    "pos": "verb",
-   "zh": "是",
-   "form": "be 的过去式"
+   "posL": "Linking verb · 系动词",
+   "ipa": "/wəz/",
+   "mean": "感到（引出皇帝的心情）",
+   "se": "系动词",
+   "lk": [
+    [
+     81,
+     "subject · 主语"
+    ],
+    [
+     84,
+     "complement · 表语"
+    ]
+   ]
   },
   "83": {
    "w": "very",
-   "lemma": "very",
    "pos": "adv",
-   "zh": "很",
-   "form": ""
+   "posL": "Adverb · 副词",
+   "ipa": "/ˈveri/",
+   "mean": "很",
+   "se": "状语",
+   "lk": [
+    [
+     84,
+     "complement · 表语"
+    ]
+   ]
   },
   "84": {
    "w": "pleased",
-   "lemma": "pleased",
    "pos": "adj",
-   "zh": "高兴的",
-   "form": ""
+   "posL": "Adjective · 形容词",
+   "ipa": "/pliːzd/",
+   "mean": "高兴的、满意的",
+   "se": "表语",
+   "lk": [
+    [
+     81,
+     "subject · 主语"
+    ],
+    [
+     82,
+     "linking verb · 系动词"
+    ],
+    [
+     83,
+     "adverbial · 状语"
+    ]
+   ]
   },
   "85": {
    "w": "and",
-   "lemma": "and",
    "pos": "conj",
-   "zh": "并且",
-   "form": ""
+   "posL": "Conjunction · 连词",
+   "ipa": "/ənd/",
+   "mean": "并且",
+   "se": "连词",
+   "lk": [
+    [
+     82,
+     "linking verb · 系动词"
+    ],
+    [
+     86,
+     "predicate · 谓语（并列）"
+    ]
+   ]
   },
   "86": {
    "w": "praised",
-   "lemma": "praise",
    "pos": "verb",
-   "zh": "称赞",
-   "form": "praise 的过去式"
+   "posL": "Past tense · 动词过去式",
+   "ipa": "/preɪzd/",
+   "mean": "称赞了",
+   "se": "谓语（并列）",
+   "lk": [
+    [
+     81,
+     "subject · 主语"
+    ],
+    [
+     87,
+     "object · 宾语",
+     "Cai Lun",
+     "宾语"
+    ],
+    [
+     89,
+     "preposition · 介词"
+    ]
+   ],
+   "ch": "praise sb. for sth. 因某事称赞某人"
   },
   "87": {
    "w": "Cai",
-   "lemma": "Cai",
    "pos": "noun",
-   "zh": "蔡（姓）",
-   "form": ""
+   "posL": "Proper noun · 专有名词",
+   "ipa": "Cài Lún",
+   "mean": "蔡伦",
+   "se": "宾语",
+   "lk": [
+    [
+     86,
+     "predicate · 谓语（并列）"
+    ],
+    [
+     89,
+     "preposition · 介词"
+    ]
+   ],
+   "head": "Cai Lun",
+   "grp": [
+    87,
+    88
+   ]
   },
   "88": {
    "w": "Lun",
-   "lemma": "Lun",
    "pos": "noun",
-   "zh": "伦（名）",
-   "form": ""
+   "posL": "Proper noun · 专有名词",
+   "ipa": "Cài Lún",
+   "mean": "蔡伦",
+   "se": "宾语",
+   "lk": [
+    [
+     86,
+     "predicate · 谓语（并列）"
+    ],
+    [
+     89,
+     "preposition · 介词"
+    ]
+   ],
+   "head": "Cai Lun",
+   "grp": [
+    87,
+    88
+   ]
   },
   "89": {
    "w": "for",
-   "lemma": "for",
    "pos": "prep",
-   "zh": "因为",
-   "form": ""
+   "posL": "Preposition · 介词",
+   "ipa": "/fə/",
+   "mean": "因为（引出称赞的原因）",
+   "se": "介词",
+   "lk": [
+    [
+     86,
+     "predicate · 谓语（并列）"
+    ],
+    [
+     92,
+     "object of preposition · 介词宾语"
+    ]
+   ],
+   "ch": "praise sb. for sth. 因某事称赞某人"
   },
   "90": {
    "w": "his",
-   "lemma": "his",
    "pos": "det",
-   "zh": "他的",
-   "form": ""
+   "posL": "Possessive determiner · 物主限定词",
+   "ipa": "/hɪz/",
+   "mean": "他的（蔡伦的）",
+   "se": "定语",
+   "lk": [
+    [
+     87,
+     "object · 宾语",
+     "Cai Lun",
+     "宾语"
+    ],
+    [
+     92,
+     "object of preposition · 介词宾语"
+    ]
+   ]
   },
   "91": {
    "w": "great",
-   "lemma": "great",
    "pos": "adj",
-   "zh": "杰出的",
-   "form": ""
+   "posL": "Adjective · 形容词",
+   "ipa": "/ɡreɪt/",
+   "mean": "杰出的",
+   "se": "定语",
+   "lk": [
+    [
+     92,
+     "object of preposition · 介词宾语"
+    ]
+   ]
   },
   "92": {
-   "w": "work",
-   "lemma": "work",
+   "w": "work.",
    "pos": "noun",
-   "zh": "成就",
-   "form": ""
+   "posL": "Noun · 名词",
+   "ipa": "/wɜːk/",
+   "mean": "工作成果（造纸的成就）",
+   "se": "介词宾语",
+   "lk": [
+    [
+     89,
+     "preposition · 介词"
+    ],
+    [
+     90,
+     "modifier · 定语"
+    ],
+    [
+     91,
+     "modifier · 定语"
+    ]
+   ]
   }
  },
  "p5": {
   "0": {
    "w": "Later",
-   "lemma": "later",
    "pos": "adv",
-   "zh": "后来",
-   "form": ""
+   "posL": "Adverb · 副词",
+   "ipa": "/ˈleɪtə/",
+   "mean": "后来",
+   "se": "状语",
+   "lk": [
+    [
+     1,
+     "adverbial · 状语"
+    ],
+    [
+     7,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "later on 后来"
   },
   "1": {
-   "w": "on",
-   "lemma": "on",
+   "w": "on,",
    "pos": "adv",
-   "zh": "接着",
-   "form": "later on 后来"
+   "posL": "Adverb · 副词",
+   "ipa": "/ɒn/",
+   "mean": "与 later 连用，指后来",
+   "se": "状语",
+   "lk": [
+    [
+     0,
+     "adverbial · 状语"
+    ]
+   ],
+   "ch": "later on 后来"
   },
   "2": {
    "w": "the",
-   "lemma": "the",
    "pos": "det",
-   "zh": "（特指）",
-   "form": ""
+   "posL": "Article · 冠词",
+   "ipa": "/ðə/",
+   "mean": "指前文介绍的技术",
+   "se": "限定词",
+   "lk": [
+    [
+     4,
+     "subject · 主语"
+    ]
+   ]
   },
   "3": {
    "w": "papermaking",
-   "lemma": "papermaking",
    "pos": "noun",
-   "zh": "造纸",
-   "form": ""
+   "posL": "Noun · 名词",
+   "ipa": "/ˈpeɪpəmeɪkɪŋ/",
+   "mean": "造纸",
+   "se": "定语",
+   "lk": [
+    [
+     4,
+     "subject · 主语"
+    ]
+   ],
+   "wb": "paper + making → papermaking"
   },
   "4": {
    "w": "technique",
-   "lemma": "technique",
    "pos": "noun",
-   "zh": "技术",
-   "form": ""
+   "posL": "Noun · 名词",
+   "ipa": "/tekˈniːk/",
+   "mean": "技术",
+   "se": "主语",
+   "lk": [
+    [
+     3,
+     "modifier · 定语"
+    ],
+    [
+     7,
+     "predicate · 谓语"
+    ],
+    [
+     16,
+     "predicate · 谓语（并列）"
+    ]
+   ]
   },
   "5": {
    "w": "not",
-   "lemma": "not",
    "pos": "adv",
-   "zh": "不",
-   "form": "not only … but also …"
+   "posL": "Adverb · 副词",
+   "ipa": "/nɒt/",
+   "mean": "与 only 连用，表示不只如此",
+   "se": "状语",
+   "lk": [
+    [
+     6,
+     "adverbial · 状语"
+    ],
+    [
+     14,
+     "conjunction · 连词"
+    ],
+    [
+     15,
+     "adverbial · 状语"
+    ]
+   ],
+   "ch": "not only … but also … 不但……而且……"
   },
   "6": {
    "w": "only",
-   "lemma": "only",
    "pos": "adv",
-   "zh": "仅仅",
-   "form": ""
+   "posL": "Adverb · 副词",
+   "ipa": "/ˈəʊnli/",
+   "mean": "仅仅",
+   "se": "状语",
+   "lk": [
+    [
+     5,
+     "adverbial · 状语"
+    ],
+    [
+     7,
+     "predicate · 谓语"
+    ],
+    [
+     15,
+     "adverbial · 状语"
+    ]
+   ],
+   "ch": "not only … but also … 不但……而且……"
   },
   "7": {
    "w": "speeded",
-   "lemma": "speed",
    "pos": "verb",
-   "zh": "加快",
-   "form": "speed 的过去式（speed up）"
+   "posL": "Past tense · 动词过去式",
+   "ipa": "/ˈspiːdɪd/",
+   "mean": "加快了",
+   "se": "谓语",
+   "lk": [
+    [
+     4,
+     "subject · 主语"
+    ],
+    [
+     8,
+     "particle · 小品词"
+    ],
+    [
+     10,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "speed up 加快",
+   "wb": "speed → speeded（过去式，也作 sped）"
   },
   "8": {
    "w": "up",
-   "lemma": "up",
-   "pos": "adv",
-   "zh": "加快",
-   "form": "speed up 搭配"
+   "pos": "part",
+   "posL": "Particle · 小品词",
+   "ipa": "/ʌp/",
+   "mean": "与 speeded 构成加快之意",
+   "se": "小品词",
+   "lk": [
+    [
+     7,
+     "predicate · 谓语"
+    ],
+    [
+     10,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "speed up 加快"
   },
   "9": {
    "w": "the",
-   "lemma": "the",
    "pos": "det",
-   "zh": "（特指）",
-   "form": ""
+   "posL": "Article · 冠词",
+   "ipa": "/ðə/",
+   "mean": "指中国文化的发展",
+   "se": "限定词",
+   "lk": [
+    [
+     10,
+     "object · 宾语"
+    ]
+   ]
   },
   "10": {
    "w": "development",
-   "lemma": "development",
    "pos": "noun",
-   "zh": "发展",
-   "form": ""
+   "posL": "Noun · 名词",
+   "ipa": "/dɪˈveləpmənt/",
+   "mean": "发展",
+   "se": "宾语",
+   "lk": [
+    [
+     7,
+     "predicate · 谓语"
+    ],
+    [
+     11,
+     "preposition · 介词"
+    ],
+    [
+     13,
+     "object of preposition · 介词宾语"
+    ]
+   ],
+   "wb": "develop + -ment → development"
   },
   "11": {
    "w": "of",
-   "lemma": "of",
    "pos": "prep",
-   "zh": "……的",
-   "form": ""
+   "posL": "Preposition · 介词",
+   "ipa": "/əv/",
+   "mean": "……的（说明什么得到发展）",
+   "se": "介词",
+   "lk": [
+    [
+     10,
+     "object · 宾语"
+    ],
+    [
+     13,
+     "object of preposition · 介词宾语"
+    ]
+   ]
   },
   "12": {
    "w": "Chinese",
-   "lemma": "Chinese",
    "pos": "adj",
-   "zh": "中国的",
-   "form": ""
+   "posL": "Adjective · 形容词",
+   "ipa": "/ˌtʃaɪˈniːz/",
+   "mean": "中国的",
+   "se": "定语",
+   "lk": [
+    [
+     13,
+     "object of preposition · 介词宾语"
+    ]
+   ]
   },
   "13": {
-   "w": "culture",
-   "lemma": "culture",
+   "w": "culture,",
    "pos": "noun",
-   "zh": "文化",
-   "form": ""
+   "posL": "Noun · 名词",
+   "ipa": "/ˈkʌltʃə/",
+   "mean": "文化",
+   "se": "介词宾语",
+   "lk": [
+    [
+     11,
+     "preposition · 介词"
+    ],
+    [
+     12,
+     "modifier · 定语"
+    ]
+   ]
   },
   "14": {
    "w": "but",
-   "lemma": "but",
    "pos": "conj",
-   "zh": "而且",
-   "form": "not only … but also …"
+   "posL": "Conjunction · 连词",
+   "ipa": "/bət/",
+   "mean": "而且",
+   "se": "连词",
+   "lk": [
+    [
+     5,
+     "adverbial · 状语"
+    ],
+    [
+     15,
+     "adverbial · 状语"
+    ],
+    [
+     16,
+     "predicate · 谓语（并列）"
+    ]
+   ],
+   "ch": "not only … but also … 不但……而且……"
   },
   "15": {
    "w": "also",
-   "lemma": "also",
    "pos": "adv",
-   "zh": "也",
-   "form": ""
+   "posL": "Adverb · 副词",
+   "ipa": "/ˈɔːlsəʊ/",
+   "mean": "也",
+   "se": "状语",
+   "lk": [
+    [
+     14,
+     "conjunction · 连词"
+    ],
+    [
+     16,
+     "predicate · 谓语（并列）"
+    ]
+   ],
+   "ch": "not only … but also … 不但……而且……"
   },
   "16": {
    "w": "changed",
-   "lemma": "change",
    "pos": "verb",
-   "zh": "改变",
-   "form": "change 的过去式"
+   "posL": "Past tense · 动词过去式",
+   "ipa": "/tʃeɪndʒd/",
+   "mean": "改变了",
+   "se": "谓语（并列）",
+   "lk": [
+    [
+     4,
+     "subject · 主语"
+    ],
+    [
+     7,
+     "predicate · 谓语"
+    ],
+    [
+     17,
+     "object · 宾语"
+    ]
+   ]
   },
   "17": {
    "w": "civilizations",
-   "lemma": "civilization",
    "pos": "noun",
-   "zh": "文明",
-   "form": "名词复数"
+   "posL": "Plural noun · 复数名词",
+   "ipa": "/ˌsɪvəlaɪˈzeɪʃənz/",
+   "mean": "各地的文明",
+   "se": "宾语",
+   "lk": [
+    [
+     16,
+     "predicate · 谓语（并列）"
+    ],
+    [
+     18,
+     "preposition · 介词"
+    ]
+   ]
   },
   "18": {
    "w": "around",
-   "lemma": "around",
    "pos": "prep",
-   "zh": "遍及",
-   "form": ""
+   "posL": "Preposition · 介词",
+   "ipa": "/əˈraʊnd/",
+   "mean": "遍及",
+   "se": "介词",
+   "lk": [
+    [
+     17,
+     "object · 宾语"
+    ],
+    [
+     20,
+     "object of preposition · 介词宾语"
+    ]
+   ],
+   "ch": "around the world 世界各地"
   },
   "19": {
    "w": "the",
-   "lemma": "the",
    "pos": "det",
-   "zh": "（特指）",
-   "form": ""
+   "posL": "Article · 冠词",
+   "ipa": "/ðə/",
+   "mean": "指整个世界",
+   "se": "限定词",
+   "lk": [
+    [
+     20,
+     "object of preposition · 介词宾语"
+    ]
+   ],
+   "ch": "around the world 世界各地"
   },
   "20": {
-   "w": "world",
-   "lemma": "world",
+   "w": "world.",
    "pos": "noun",
-   "zh": "世界",
-   "form": ""
+   "posL": "Noun · 名词",
+   "ipa": "/wɜːld/",
+   "mean": "世界",
+   "se": "介词宾语",
+   "lk": [
+    [
+     18,
+     "preposition · 介词"
+    ],
+    [
+     19,
+     "determiner · 限定词"
+    ]
+   ],
+   "ch": "around the world 世界各地"
   },
   "21": {
    "w": "It",
-   "lemma": "it",
    "pos": "pron",
-   "zh": "它（造纸术）",
-   "form": ""
+   "posL": "Pronoun · 代词",
+   "ipa": "/ɪt/",
+   "mean": "它（造纸技术）",
+   "se": "主语",
+   "lk": [
+    [
+     4,
+     "subject · 主语"
+    ],
+    [
+     23,
+     "predicate · 谓语"
+    ],
+    [
+     30,
+     "predicate · 谓语（并列）"
+    ]
+   ]
   },
   "22": {
    "w": "first",
-   "lemma": "first",
    "pos": "adv",
-   "zh": "最先",
-   "form": ""
+   "posL": "Adverb · 副词",
+   "ipa": "/fɜːst/",
+   "mean": "首先",
+   "se": "状语",
+   "lk": [
+    [
+     23,
+     "predicate · 谓语"
+    ],
+    [
+     29,
+     "adverbial · 状语"
+    ]
+   ]
   },
   "23": {
    "w": "spread",
-   "lemma": "spread",
    "pos": "verb",
-   "zh": "传播",
-   "form": "spread 的过去式"
+   "posL": "Past tense · 动词过去式",
+   "ipa": "/spred/",
+   "mean": "传播开来",
+   "se": "谓语",
+   "lk": [
+    [
+     21,
+     "subject · 主语"
+    ],
+    [
+     24,
+     "preposition · 介词"
+    ],
+    [
+     27,
+     "object of preposition · 介词宾语"
+    ]
+   ],
+   "ch": "spread to … 传播到……",
+   "wb": "spread 的原形、过去式和过去分词同形"
   },
   "24": {
    "w": "to",
-   "lemma": "to",
    "pos": "prep",
-   "zh": "到",
-   "form": ""
+   "posL": "Preposition · 介词",
+   "ipa": "/tə/",
+   "mean": "到（传播的目的地）",
+   "se": "介词",
+   "lk": [
+    [
+     23,
+     "predicate · 谓语"
+    ],
+    [
+     27,
+     "object of preposition · 介词宾语",
+     "China’s neighbouring countries",
+     "介词宾语"
+    ]
+   ],
+   "ch": "spread to … 传播到……"
   },
   "25": {
    "w": "China’s",
-   "lemma": "China’s",
    "pos": "noun",
-   "zh": "中国的",
-   "form": "名词所有格"
+   "posL": "Proper noun · 专有名词",
+   "ipa": "/ˈtʃaɪnəz/",
+   "mean": "中国的",
+   "se": "定语",
+   "lk": [
+    [
+     26,
+     "modifier · 定语"
+    ],
+    [
+     27,
+     "object of preposition · 介词宾语"
+    ]
+   ],
+   "ch": "China’s neighbouring countries 中国的邻国",
+   "wb": "China + ’s 表示所属"
   },
   "26": {
    "w": "neighbouring",
-   "lemma": "neighbouring",
    "pos": "adj",
-   "zh": "邻近的",
-   "form": ""
+   "posL": "Adjective · 形容词",
+   "ipa": "/ˈneɪbərɪŋ/",
+   "mean": "邻近的",
+   "se": "定语",
+   "lk": [
+    [
+     25,
+     "modifier · 定语"
+    ],
+    [
+     27,
+     "object of preposition · 介词宾语"
+    ]
+   ],
+   "ch": "China’s neighbouring countries 中国的邻国",
+   "wb": "neighbour + -ing → neighbouring"
   },
   "27": {
    "w": "countries",
-   "lemma": "country",
    "pos": "noun",
-   "zh": "国家",
-   "form": "名词复数"
+   "posL": "Plural noun · 复数名词",
+   "ipa": "/ˈkʌntriz/",
+   "mean": "国家",
+   "se": "介词宾语",
+   "lk": [
+    [
+     24,
+     "preposition · 介词"
+    ],
+    [
+     25,
+     "modifier · 定语"
+    ],
+    [
+     26,
+     "modifier · 定语"
+    ]
+   ],
+   "ch": "China’s neighbouring countries 中国的邻国"
   },
   "28": {
    "w": "and",
-   "lemma": "and",
    "pos": "conj",
-   "zh": "和",
-   "form": ""
+   "posL": "Conjunction · 连词",
+   "ipa": "/ənd/",
+   "mean": "并且",
+   "se": "连词",
+   "lk": [
+    [
+     23,
+     "predicate · 谓语"
+    ],
+    [
+     30,
+     "predicate · 谓语（并列）"
+    ]
+   ]
   },
   "29": {
    "w": "finally",
-   "lemma": "finally",
    "pos": "adv",
-   "zh": "最后",
-   "form": ""
+   "posL": "Adverb · 副词",
+   "ipa": "/ˈfaɪnəli/",
+   "mean": "最终",
+   "se": "状语",
+   "lk": [
+    [
+     22,
+     "adverbial · 状语"
+    ],
+    [
+     30,
+     "predicate · 谓语（并列）"
+    ]
+   ]
   },
   "30": {
    "w": "reached",
-   "lemma": "reach",
    "pos": "verb",
-   "zh": "到达",
-   "form": "reach 的过去式"
+   "posL": "Past tense · 动词过去式",
+   "ipa": "/riːtʃt/",
+   "mean": "传到了",
+   "se": "谓语（并列）",
+   "lk": [
+    [
+     21,
+     "subject · 主语"
+    ],
+    [
+     31,
+     "object · 宾语"
+    ],
+    [
+     32,
+     "preposition · 介词"
+    ]
+   ]
   },
   "31": {
    "w": "Europe",
-   "lemma": "Europe",
    "pos": "noun",
-   "zh": "欧洲",
-   "form": ""
+   "posL": "Proper noun · 专有名词",
+   "ipa": "/ˈjʊərəp/",
+   "mean": "欧洲",
+   "se": "宾语",
+   "lk": [
+    [
+     30,
+     "predicate · 谓语（并列）"
+    ],
+    [
+     32,
+     "preposition · 介词"
+    ]
+   ]
   },
   "32": {
    "w": "through",
-   "lemma": "through",
    "pos": "prep",
-   "zh": "经由",
-   "form": ""
+   "posL": "Preposition · 介词",
+   "ipa": "/θruː/",
+   "mean": "经过（传播的途经地）",
+   "se": "介词",
+   "lk": [
+    [
+     30,
+     "predicate · 谓语（并列）"
+    ],
+    [
+     34,
+     "object of preposition · 介词宾语",
+     "Arab countries",
+     "介词宾语"
+    ]
+   ],
+   "ch": "through Arab countries 经由阿拉伯国家"
   },
   "33": {
    "w": "Arab",
-   "lemma": "Arab",
    "pos": "adj",
-   "zh": "阿拉伯的",
-   "form": ""
+   "posL": "Adjective · 形容词",
+   "ipa": "/ˈærəb/",
+   "mean": "阿拉伯的",
+   "se": "定语",
+   "lk": [
+    [
+     34,
+     "object of preposition · 介词宾语"
+    ]
+   ],
+   "ch": "through Arab countries 经由阿拉伯国家"
   },
   "34": {
    "w": "countries",
-   "lemma": "country",
    "pos": "noun",
-   "zh": "国家",
-   "form": "名词复数"
+   "posL": "Plural noun · 复数名词",
+   "ipa": "/ˈkʌntriz/",
+   "mean": "国家",
+   "se": "介词宾语",
+   "lk": [
+    [
+     32,
+     "preposition · 介词"
+    ],
+    [
+     33,
+     "modifier · 定语"
+    ]
+   ],
+   "ch": "through Arab countries 经由阿拉伯国家"
   },
   "35": {
    "w": "in",
-   "lemma": "in",
    "pos": "prep",
-   "zh": "在",
-   "form": ""
+   "posL": "Preposition · 介词",
+   "ipa": "/ɪn/",
+   "mean": "在……时期",
+   "se": "介词",
+   "lk": [
+    [
+     37,
+     "modifier · 定语"
+    ],
+    [
+     38,
+     "object of preposition · 介词宾语"
+    ]
+   ],
+   "ch": "in the 12th century 在十二世纪"
   },
   "36": {
    "w": "the",
-   "lemma": "the",
    "pos": "det",
-   "zh": "（特指）",
-   "form": ""
+   "posL": "Article · 冠词",
+   "ipa": "/ðə/",
+   "mean": "指第十二世纪",
+   "se": "限定词",
+   "lk": [
+    [
+     38,
+     "object of preposition · 介词宾语"
+    ]
+   ],
+   "ch": "in the 12th century 在十二世纪"
   },
   "37": {
    "w": "12th",
-   "lemma": "twelfth",
    "pos": "num",
-   "zh": "第十二",
-   "form": "序数词"
+   "posL": "Numeral · 数词",
+   "ipa": "twelfth · /twelfθ/",
+   "mean": "第十二",
+   "se": "定语",
+   "lk": [
+    [
+     36,
+     "determiner · 限定词"
+    ],
+    [
+     38,
+     "object of preposition · 介词宾语"
+    ]
+   ],
+   "ch": "in the 12th century 在十二世纪",
+   "wb": "twelve → twelfth → 12th"
   },
   "38": {
-   "w": "century",
-   "lemma": "century",
+   "w": "century.",
    "pos": "noun",
-   "zh": "世纪",
-   "form": ""
+   "posL": "Noun · 名词",
+   "ipa": "/ˈsentʃəri/",
+   "mean": "世纪",
+   "se": "介词宾语",
+   "lk": [
+    [
+     35,
+     "preposition · 介词"
+    ],
+    [
+     37,
+     "modifier · 定语"
+    ]
+   ],
+   "ch": "in the 12th century 在十二世纪"
   },
   "39": {
    "w": "When",
-   "lemma": "when",
    "pos": "conj",
-   "zh": "当……时",
-   "form": ""
+   "posL": "Conjunction · 连词",
+   "ipa": "/wen/",
+   "mean": "当……时",
+   "se": "时间从句连词",
+   "lk": [
+    [
+     41,
+     "subject of clause · 从句主语"
+    ],
+    [
+     46,
+     "verb of clause · 从句谓语"
+    ],
+    [
+     52,
+     "predicate · 谓语"
+    ]
+   ]
   },
   "40": {
    "w": "the",
-   "lemma": "the",
    "pos": "det",
-   "zh": "（特指）",
-   "form": ""
+   "posL": "Article · 冠词",
+   "ipa": "/ðə/",
+   "mean": "指用纸这件事",
+   "se": "限定词",
+   "lk": [
+    [
+     41,
+     "subject of clause · 从句主语"
+    ]
+   ]
   },
   "41": {
    "w": "use",
-   "lemma": "use",
    "pos": "noun",
-   "zh": "使用",
-   "form": ""
+   "posL": "Noun · 名词",
+   "ipa": "/juːs/",
+   "mean": "使用",
+   "se": "从句主语",
+   "lk": [
+    [
+     42,
+     "preposition · 介词"
+    ],
+    [
+     43,
+     "object of preposition · 介词宾语"
+    ],
+    [
+     46,
+     "verb of clause · 从句谓语"
+    ]
+   ],
+   "wb": "名词 use 末尾读 /s/，动词 use 末尾读 /z/"
   },
   "42": {
    "w": "of",
-   "lemma": "of",
    "pos": "prep",
-   "zh": "……的",
-   "form": ""
+   "posL": "Preposition · 介词",
+   "ipa": "/əv/",
+   "mean": "引出所使用的材料",
+   "se": "介词",
+   "lk": [
+    [
+     41,
+     "subject of clause · 从句主语"
+    ],
+    [
+     43,
+     "object of preposition · 介词宾语"
+    ]
+   ]
   },
   "43": {
    "w": "paper",
-   "lemma": "paper",
    "pos": "noun",
-   "zh": "纸",
-   "form": ""
+   "posL": "Noun · 名词",
+   "ipa": "/ˈpeɪpə/",
+   "mean": "纸",
+   "se": "介词宾语",
+   "lk": [
+    [
+     41,
+     "subject of clause · 从句主语"
+    ],
+    [
+     42,
+     "preposition · 介词"
+    ]
+   ]
   },
   "44": {
    "w": "and",
-   "lemma": "and",
    "pos": "conj",
-   "zh": "和",
-   "form": ""
+   "posL": "Conjunction · 连词",
+   "ipa": "/ənd/",
+   "mean": "和",
+   "se": "连词",
+   "lk": [
+    [
+     41,
+     "subject of clause · 从句主语"
+    ],
+    [
+     45,
+     "coordinated subject · 从句并列主语"
+    ]
+   ]
   },
   "45": {
    "w": "printing",
-   "lemma": "printing",
    "pos": "noun",
-   "zh": "印刷术",
-   "form": ""
+   "posL": "Noun · 名词",
+   "ipa": "/ˈprɪntɪŋ/",
+   "mean": "印刷",
+   "se": "从句并列主语",
+   "lk": [
+    [
+     41,
+     "subject of clause · 从句主语"
+    ],
+    [
+     44,
+     "conjunction · 连词"
+    ],
+    [
+     46,
+     "verb of clause · 从句谓语"
+    ]
+   ]
   },
   "46": {
    "w": "came",
-   "lemma": "come",
    "pos": "verb",
-   "zh": "来到",
-   "form": "come 的过去式（came together）"
+   "posL": "Past tense · 动词过去式",
+   "ipa": "/keɪm/",
+   "mean": "结合到一起了（与 together 连用）",
+   "se": "从句谓语",
+   "lk": [
+    [
+     41,
+     "subject of clause · 从句主语"
+    ],
+    [
+     45,
+     "coordinated subject · 从句并列主语"
+    ],
+    [
+     47,
+     "adverbial · 状语"
+    ]
+   ],
+   "ch": "come together 结合起来",
+   "wb": "come → came（过去式）"
   },
   "47": {
    "w": "together",
-   "lemma": "together",
    "pos": "adv",
-   "zh": "一起",
-   "form": ""
+   "posL": "Adverb · 副词",
+   "ipa": "/təˈɡeðə/",
+   "mean": "在一起",
+   "se": "状语",
+   "lk": [
+    [
+     45,
+     "coordinated subject · 从句并列主语"
+    ],
+    [
+     46,
+     "verb of clause · 从句谓语"
+    ]
+   ],
+   "ch": "come together 结合起来"
   },
   "48": {
    "w": "in",
-   "lemma": "in",
    "pos": "prep",
-   "zh": "在",
-   "form": ""
+   "posL": "Preposition · 介词",
+   "ipa": "/ɪn/",
+   "mean": "在……期间",
+   "se": "介词",
+   "lk": [
+    [
+     49,
+     "modifier · 定语"
+    ],
+    [
+     50,
+     "object of preposition · 介词宾语"
+    ]
+   ]
   },
   "49": {
    "w": "later",
-   "lemma": "later",
    "pos": "adj",
-   "zh": "后来的",
-   "form": ""
+   "posL": "Adjective · 形容词",
+   "ipa": "/ˈleɪtə/",
+   "mean": "后来的",
+   "se": "定语",
+   "lk": [
+    [
+     50,
+     "object of preposition · 介词宾语"
+    ]
+   ]
   },
   "50": {
-   "w": "centuries",
-   "lemma": "century",
+   "w": "centuries,",
    "pos": "noun",
-   "zh": "世纪",
-   "form": "名词复数"
+   "posL": "Plural noun · 复数名词",
+   "ipa": "/ˈsentʃəriz/",
+   "mean": "若干世纪",
+   "se": "介词宾语",
+   "lk": [
+    [
+     48,
+     "preposition · 介词"
+    ],
+    [
+     49,
+     "modifier · 定语"
+    ]
+   ],
+   "wb": "century → centuries（复数）"
   },
   "51": {
    "w": "it",
-   "lemma": "it",
    "pos": "pron",
-   "zh": "它（指两者结合）",
-   "form": ""
+   "posL": "Pronoun · 代词",
+   "ipa": "/ɪt/",
+   "mean": "这件事（纸与印刷结合）",
+   "se": "主语",
+   "lk": [
+    [
+     46,
+     "verb of clause · 从句谓语"
+    ],
+    [
+     47,
+     "adverbial · 状语"
+    ],
+    [
+     52,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "come together 结合起来"
   },
   "52": {
    "w": "led",
-   "lemma": "lead",
    "pos": "verb",
-   "zh": "导致",
-   "form": "lead 的过去式"
+   "posL": "Past tense · 动词过去式",
+   "ipa": "/led/",
+   "mean": "导致了",
+   "se": "谓语",
+   "lk": [
+    [
+     51,
+     "subject · 主语"
+    ],
+    [
+     53,
+     "preposition · 介词"
+    ],
+    [
+     56,
+     "object of preposition · 介词宾语",
+     "a rapid increase",
+     "介词宾语"
+    ]
+   ],
+   "ch": "lead to … 导致……",
+   "wb": "lead → led（过去式）"
   },
   "53": {
    "w": "to",
-   "lemma": "to",
    "pos": "prep",
-   "zh": "导致",
-   "form": "led to 搭配"
+   "posL": "Preposition · 介词",
+   "ipa": "/tə/",
+   "mean": "引出所导致的结果",
+   "se": "介词",
+   "lk": [
+    [
+     52,
+     "predicate · 谓语"
+    ],
+    [
+     56,
+     "object of preposition · 介词宾语"
+    ]
+   ],
+   "ch": "lead to … 导致……"
   },
   "54": {
    "w": "a",
-   "lemma": "a",
    "pos": "det",
-   "zh": "一个",
-   "form": ""
+   "posL": "Article · 冠词",
+   "ipa": "/ə/",
+   "mean": "一次",
+   "se": "限定词",
+   "lk": [
+    [
+     56,
+     "object of preposition · 介词宾语"
+    ]
+   ]
   },
   "55": {
    "w": "rapid",
-   "lemma": "rapid",
    "pos": "adj",
-   "zh": "迅速的",
-   "form": ""
+   "posL": "Adjective · 形容词",
+   "ipa": "/ˈræpɪd/",
+   "mean": "迅速的",
+   "se": "定语",
+   "lk": [
+    [
+     56,
+     "object of preposition · 介词宾语"
+    ]
+   ],
+   "ch": "a rapid increase in … ……的快速增长"
   },
   "56": {
    "w": "increase",
-   "lemma": "increase",
    "pos": "noun",
-   "zh": "增加",
-   "form": ""
+   "posL": "Noun · 名词",
+   "ipa": "/ˈɪŋkriːs/",
+   "mean": "增长",
+   "se": "介词宾语",
+   "lk": [
+    [
+     53,
+     "preposition · 介词"
+    ],
+    [
+     55,
+     "modifier · 定语"
+    ],
+    [
+     57,
+     "preposition · 介词"
+    ]
+   ],
+   "ch": "a rapid increase in … ……的快速增长",
+   "wb": "名词 increase 重音在第一音节"
   },
   "57": {
    "w": "in",
-   "lemma": "in",
    "pos": "prep",
-   "zh": "在……方面",
-   "form": ""
+   "posL": "Preposition · 介词",
+   "ipa": "/ɪn/",
+   "mean": "在……方面（指出增长的是哪一项）",
+   "se": "介词",
+   "lk": [
+    [
+     56,
+     "object of preposition · 介词宾语"
+    ],
+    [
+     59,
+     "object of preposition · 介词宾语"
+    ]
+   ],
+   "ch": "a rapid increase in … ……的快速增长"
   },
   "58": {
    "w": "the",
-   "lemma": "the",
    "pos": "det",
-   "zh": "（特指）",
-   "form": ""
+   "posL": "Article · 冠词",
+   "ipa": "/ðə/",
+   "mean": "指书籍的数量",
+   "se": "限定词",
+   "lk": [
+    [
+     59,
+     "object of preposition · 介词宾语"
+    ]
+   ],
+   "ch": "the number of books 书籍的数量"
   },
   "59": {
    "w": "number",
-   "lemma": "number",
    "pos": "noun",
-   "zh": "数量",
-   "form": ""
+   "posL": "Noun · 名词",
+   "ipa": "/ˈnʌmbə/",
+   "mean": "数量",
+   "se": "介词宾语",
+   "lk": [
+    [
+     57,
+     "preposition · 介词"
+    ],
+    [
+     60,
+     "preposition · 介词"
+    ],
+    [
+     61,
+     "object of preposition · 介词宾语"
+    ]
+   ],
+   "ch": "the number of books 书籍的数量"
   },
   "60": {
    "w": "of",
-   "lemma": "of",
    "pos": "prep",
-   "zh": "……的",
-   "form": ""
+   "posL": "Preposition · 介词",
+   "ipa": "/əv/",
+   "mean": "引出所计数的事物",
+   "se": "介词",
+   "lk": [
+    [
+     59,
+     "object of preposition · 介词宾语"
+    ],
+    [
+     61,
+     "object of preposition · 介词宾语"
+    ]
+   ],
+   "ch": "the number of books 书籍的数量"
   },
   "61": {
-   "w": "books",
-   "lemma": "book",
+   "w": "books.",
    "pos": "noun",
-   "zh": "书",
-   "form": "名词复数"
+   "posL": "Plural noun · 复数名词",
+   "ipa": "/bʊks/",
+   "mean": "书籍",
+   "se": "介词宾语",
+   "lk": [
+    [
+     59,
+     "object of preposition · 介词宾语"
+    ],
+    [
+     60,
+     "preposition · 介词"
+    ]
+   ],
+   "ch": "the number of books 书籍的数量"
   },
   "62": {
    "w": "This",
-   "lemma": "this",
    "pos": "pron",
-   "zh": "这（指上句）",
-   "form": ""
+   "posL": "Pronoun · 代词",
+   "ipa": "/ðɪs/",
+   "mean": "这（上句所说的书籍数量迅速增长）",
+   "se": "主语",
+   "lk": [
+    [
+     56,
+     "object of preposition · 介词宾语"
+    ],
+    [
+     61,
+     "object of preposition · 介词宾语"
+    ],
+    [
+     63,
+     "predicate · 谓语"
+    ]
+   ]
   },
   "63": {
    "w": "resulted",
-   "lemma": "result",
    "pos": "verb",
-   "zh": "导致",
-   "form": "result 的过去式"
+   "posL": "Past tense · 动词过去式",
+   "ipa": "/rɪˈzʌltɪd/",
+   "mean": "导致了",
+   "se": "谓语",
+   "lk": [
+    [
+     62,
+     "subject · 主语"
+    ],
+    [
+     64,
+     "preposition · 介词"
+    ],
+    [
+     67,
+     "object of preposition · 介词宾语"
+    ]
+   ],
+   "ch": "result in … 导致……"
   },
   "64": {
    "w": "in",
-   "lemma": "in",
    "pos": "prep",
-   "zh": "导致",
-   "form": "result in 搭配"
+   "posL": "Preposition · 介词",
+   "ipa": "/ɪn/",
+   "mean": "引出产生的结果",
+   "se": "介词",
+   "lk": [
+    [
+     63,
+     "predicate · 谓语"
+    ],
+    [
+     67,
+     "object of preposition · 介词宾语"
+    ]
+   ],
+   "ch": "result in … 导致……"
   },
   "65": {
    "w": "a",
-   "lemma": "a",
    "pos": "det",
-   "zh": "一个",
-   "form": ""
+   "posL": "Article · 冠词",
+   "ipa": "/ə/",
+   "mean": "一次",
+   "se": "限定词",
+   "lk": [
+    [
+     67,
+     "object of preposition · 介词宾语"
+    ]
+   ]
   },
   "66": {
    "w": "new",
-   "lemma": "new",
    "pos": "adj",
-   "zh": "新的",
-   "form": ""
+   "posL": "Adjective · 形容词",
+   "ipa": "/njuː/",
+   "mean": "新的",
+   "se": "定语",
+   "lk": [
+    [
+     67,
+     "object of preposition · 介词宾语"
+    ]
+   ],
+   "ch": "a new birth of knowledge 知识的新生"
   },
   "67": {
    "w": "birth",
-   "lemma": "birth",
    "pos": "noun",
-   "zh": "诞生",
-   "form": ""
+   "posL": "Noun · 名词",
+   "ipa": "/bɜːθ/",
+   "mean": "新生（指知识重新蓬勃发展）",
+   "se": "介词宾语",
+   "lk": [
+    [
+     64,
+     "preposition · 介词"
+    ],
+    [
+     66,
+     "modifier · 定语"
+    ],
+    [
+     69,
+     "object of preposition · 介词宾语"
+    ]
+   ],
+   "ch": "a new birth of knowledge 知识的新生"
   },
   "68": {
    "w": "of",
-   "lemma": "of",
    "pos": "prep",
-   "zh": "……的",
-   "form": ""
+   "posL": "Preposition · 介词",
+   "ipa": "/əv/",
+   "mean": "引出获得新生的事物",
+   "se": "介词",
+   "lk": [
+    [
+     67,
+     "object of preposition · 介词宾语"
+    ],
+    [
+     69,
+     "object of preposition · 介词宾语"
+    ]
+   ],
+   "ch": "a new birth of knowledge 知识的新生"
   },
   "69": {
-   "w": "knowledge",
-   "lemma": "knowledge",
+   "w": "knowledge,",
    "pos": "noun",
-   "zh": "知识",
-   "form": ""
+   "posL": "Noun · 名词",
+   "ipa": "/ˈnɒlɪdʒ/",
+   "mean": "知识",
+   "se": "介词宾语",
+   "lk": [
+    [
+     67,
+     "object of preposition · 介词宾语"
+    ],
+    [
+     68,
+     "preposition · 介词"
+    ]
+   ],
+   "ch": "a new birth of knowledge 知识的新生"
   },
   "70": {
    "w": "creating",
-   "lemma": "create",
    "pos": "verb",
-   "zh": "创造",
-   "form": "create 的现在分词"
+   "posL": "-ing form · 动词 -ing 形式",
+   "ipa": "/kriˈeɪtɪŋ/",
+   "mean": "从而创造出",
+   "se": "结果状语",
+   "lk": [
+    [
+     63,
+     "predicate · 谓语"
+    ],
+    [
+     72,
+     "object · 宾语"
+    ]
+   ]
   },
   "71": {
    "w": "the",
-   "lemma": "the",
    "pos": "det",
-   "zh": "（特指）",
-   "form": ""
+   "posL": "Article · 冠词",
+   "ipa": "/ðə/",
+   "mean": "指我们今天生活的这个世界",
+   "se": "限定词",
+   "lk": [
+    [
+     72,
+     "object · 宾语"
+    ]
+   ]
   },
   "72": {
    "w": "world",
-   "lemma": "world",
    "pos": "noun",
-   "zh": "世界",
-   "form": ""
+   "posL": "Noun · 名词",
+   "ipa": "/wɜːld/",
+   "mean": "世界",
+   "se": "宾语",
+   "lk": [
+    [
+     70,
+     "result · 结果状语"
+    ],
+    [
+     73,
+     "subject of clause · 从句主语"
+    ],
+    [
+     74,
+     "verb of clause · 从句谓语"
+    ]
+   ]
   },
   "73": {
    "w": "we",
-   "lemma": "we",
    "pos": "pron",
-   "zh": "我们",
-   "form": ""
+   "posL": "Pronoun · 代词",
+   "ipa": "/wiː/",
+   "mean": "我们（今天的人们）",
+   "se": "从句主语",
+   "lk": [
+    [
+     72,
+     "object · 宾语"
+    ],
+    [
+     74,
+     "verb of clause · 从句谓语"
+    ]
+   ]
   },
   "74": {
    "w": "have",
-   "lemma": "have",
    "pos": "verb",
-   "zh": "拥有",
-   "form": ""
+   "posL": "Verb · 动词",
+   "ipa": "/hæv/",
+   "mean": "拥有",
+   "se": "从句谓语",
+   "lk": [
+    [
+     72,
+     "object · 宾语"
+    ],
+    [
+     73,
+     "subject of clause · 从句主语"
+    ],
+    [
+     75,
+     "adverbial · 状语"
+    ]
+   ]
   },
   "75": {
-   "w": "today",
-   "lemma": "today",
+   "w": "today.",
    "pos": "adv",
-   "zh": "今天",
-   "form": ""
+   "posL": "Adverb · 副词",
+   "ipa": "/təˈdeɪ/",
+   "mean": "如今",
+   "se": "状语",
+   "lk": [
+    [
+     74,
+     "verb of clause · 从句谓语"
+    ]
+   ]
   }
  }
 }
