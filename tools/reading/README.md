@@ -78,6 +78,7 @@ python3 tools/reading/check/flash.py <目录>/meta.json  # 按帧找闪烁
 - `glowPool(r, 颜色, 不透明度)` 地上一圈暖光，`glowHalo(r, 颜色, 不透明度)` 灯、火、窗周围的光晕；`nightness()` 是现在的夜色程度（0…1），用来调灯、星星、光圈。
 - 墨线：`inkLine(点列, 半粗细, 颜色)` 画一道和雾灰描边一样颜色的线（山脊、岩带边）。
 - 主角身上局部打亮（比如阳光扫过山坡）：用材质的 `emissive` / `emissiveMap`，它在画风之后叠加，雾灰里也看得见。
+- 飘出的短语字号：`const LESSON_PHRASE = 0.5;`（镜头拉得近、字在画面里显得太大时调小，默认 1）。
 - 强调色：`const LESSON_ACCENT = 0x…;` 换掉默认的红；雾灰里只有和它同一色相、够鲜艳的颜色留着。
 
 **底座**
