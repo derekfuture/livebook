@@ -4827,6 +4827,12 @@
     "fig": "Section B 1b",
     "sec": "Unit 3 My School",
     "cap": "Section B 1b · 翻开活页"
+   },
+   "u6timo": {
+    "title": "One of Timo’s School Days（Timo 的一天）",
+    "fig": "Section B 1b",
+    "sec": "Unit 6 A Day in the Life",
+    "cap": "Section B 1b · 翻开活页"
    }
   },
   "spots": [
@@ -4850,6 +4856,18 @@
      298,
      124,
      314
+    ],
+    "label": "Section B 1b · 翻开活页",
+    "noFigure": true
+   },
+   {
+    "lesson": "u6timo",
+    "page": 72,
+    "bbox": [
+     165,
+     208,
+     440,
+     222
     ],
     "label": "Section B 1b · 翻开活页",
     "noFigure": true
@@ -4893,6 +4911,18 @@
     "fig": "Section B 1b",
     "sec": "Unit 2 Home Sweet Home",
     "cap": "Section B 1b · 翻开活页"
+   },
+   "u8talk": {
+    "title": "How to Make a Better Conversation（怎样聊得更好）",
+    "fig": "Section B 1b",
+    "sec": "Unit 8 Let’s Communicate!",
+    "cap": "Section B 1b · 翻开活页"
+   },
+   "u7future": {
+    "title": "Ready for Tomorrow?（明天会怎样）",
+    "fig": "Section B 1b",
+    "sec": "Unit 7 When Tomorrow Comes",
+    "cap": "Section B 1b · 翻开活页"
    }
   },
   "spots": [
@@ -4904,6 +4934,30 @@
      151,
      440,
      177
+    ],
+    "label": "Section B 1b · 翻开活页",
+    "noFigure": true
+   },
+   {
+    "lesson": "u8talk",
+    "page": 84,
+    "bbox": [
+     144,
+     166,
+     362,
+     183
+    ],
+    "label": "Section B 1b · 翻开活页",
+    "noFigure": true
+   },
+   {
+    "lesson": "u7future",
+    "page": 74,
+    "bbox": [
+     165,
+     162,
+     350,
+     187
     ],
     "label": "Section B 1b · 翻开活页",
     "noFigure": true

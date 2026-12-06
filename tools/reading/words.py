@@ -39,8 +39,27 @@ if '--tts' in sys.argv:
     SR = 24000
     for key in W:
         pre = f'{L}tts/{key}'
-        generate_audio(text=speech(W[key]['words']), model='mlx-community/Kokoro-82M-bf16', voice='af_heart', speed=0.9, lang_code='a', save=True, file_prefix=pre, audio_format='wav', join_audio=True, verbose=False)
-        with wave.open(pre + '.wav') as w: a = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16)
+        VO = SP.get('voices')
+        if not VO:
+            generate_audio(text=speech(W[key]['words']), model='mlx-community/Kokoro-82M-bf16', voice='af_heart', speed=0.9, lang_code='a', save=True, file_prefix=pre, audio_format='wav', join_audio=True, verbose=False)
+            with wave.open(pre + '.wav') as w: a = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16)
+        else:          # 对话：按说话人标签分段，各用各的声音，段间留 0.3 秒
+            segs, cur, voice = [], [], 'af_heart'
+            WL = W[key]['words']
+            for xi, x in enumerate(WL):
+                if x['w'] in SP.get('label_pre', []) and xi + 1 < len(WL) and WL[xi + 1]['w'] in VO: continue          # 标签的前半（Dr Lu: 里的 Dr）
+                if x['w'] in VO:
+                    if cur: segs.append((voice, cur))
+                    cur, voice = [], VO[x['w']]
+                elif x['w'] in SP.get('silent', []): continue
+                else: cur.append(x)
+            if cur: segs.append((voice, cur))
+            parts = []
+            for n, (v, ws) in enumerate(segs):
+                generate_audio(text=speech(ws), model='mlx-community/Kokoro-82M-bf16', voice=v, speed=0.9, lang_code='a', save=True, file_prefix=f'{pre}_s{n}', audio_format='wav', join_audio=True, verbose=False)
+                with wave.open(f'{pre}_s{n}.wav') as w: parts.append(np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16))
+                parts.append(np.zeros(int(SR * 0.3), dtype=np.int16))
+            a = np.concatenate(parts[:-1])
         a = np.concatenate([np.zeros(int(SR * 0.25), dtype=np.int16), a, np.zeros(int(SR * 0.4), dtype=np.int16)])
         with wave.open(pre + 'p.wav', 'wb') as w: w.setnchannels(1); w.setsampwidth(2); w.setframerate(SR); w.writeframes(a.tobytes())
         subprocess.run(['afconvert', '-f', 'm4af', '-d', 'aac', '-b', '64000', pre + 'p.wav', f'{OUT}{key}.m4a'], check=True)
@@ -56,6 +75,7 @@ if '--align' in sys.argv:
         hw = [{'w': x['word'].strip(), 's': x['start'], 'e': x['end']} for s in r['segments'] for x in s.get('words', [])]
         page = W[key]['words']; spoken = []
         for i, x in enumerate(page):
+            if x['w'] in SP.get('voices', {}) or x['w'] in SP.get('silent', []) or (x['w'] in SP.get('label_pre', []) and i + 1 < len(page) and page[i + 1]['w'] in SP.get('voices', {})): continue          # 说话人标签不朗读
             for t in speech([x]).split(): spoken.append((i, norm(t)))
         sm = difflib.SequenceMatcher(a=[t for _, t in spoken], b=[norm(h['w']) for h in hw], autojunk=False); hit = {}
         for blk in sm.get_matching_blocks():
