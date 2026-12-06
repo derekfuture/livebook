@@ -4821,6 +4821,12 @@
     "fig": "Section B 1b",
     "sec": "Unit 7 Happy Birthday!",
     "cap": "Section B 1b · 翻开活页"
+   },
+   "u3school": {
+    "title": "My School（我的新学校）",
+    "fig": "Section B 1b",
+    "sec": "Unit 3 My School",
+    "cap": "Section B 1b · 翻开活页"
    }
   },
   "spots": [
@@ -4832,6 +4838,18 @@
      276,
      253,
      305
+    ],
+    "label": "Section B 1b · 翻开活页",
+    "noFigure": true
+   },
+   {
+    "lesson": "u3school",
+    "page": 48,
+    "bbox": [
+     84,
+     298,
+     124,
+     314
     ],
     "label": "Section B 1b · 翻开活页",
     "noFigure": true
