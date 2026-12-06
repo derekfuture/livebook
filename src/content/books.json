@@ -4838,6 +4838,33 @@
    }
   ]
  },
+ "yingyu-7x": {
+  "id": "yingyu-7x",
+  "title": "英语 七年级下册",
+  "base": "/books/yingyu-7x/",
+  "lessons": {
+   "u7trip": {
+    "title": "A Day to Remember（难忘的一天）",
+    "fig": "Section B 1b",
+    "sec": "Unit 7 A Day to Remember",
+    "cap": "Section B 1b · 翻开活页"
+   }
+  },
+  "spots": [
+   {
+    "lesson": "u7trip",
+    "page": 62,
+    "bbox": [
+     87,
+     273,
+     161,
+     287
+    ],
+    "label": "Section B 1b · 翻开活页",
+    "noFigure": true
+   }
+  ]
+ },
  "yingyu-8s": {
   "id": "yingyu-8s",
   "title": "英语 八年级上册",
@@ -4881,6 +4908,12 @@
     "fig": "Section B 1b",
     "sec": "Unit 7 A Good Read",
     "cap": "Section B 1b · 翻开活页"
+   },
+   "u4peak5": {
+    "title": "Reaching New Heights（登上珠峰）",
+    "fig": "Section B 1b",
+    "sec": "Unit 4 The Wonders of Nature",
+    "cap": "Section B 1b · 翻开活页（新版）"
    }
   },
   "spots": [
@@ -4906,6 +4939,18 @@
      230
     ],
     "label": "Section B 1b · 翻开活页",
+    "noFigure": true
+   },
+   {
+    "lesson": "u4peak5",
+    "page": 44,
+    "bbox": [
+     172,
+     308,
+     325,
+     330
+    ],
+    "label": "Section B 1b · 翻开活页（新版）",
     "noFigure": true
    }
   ]
