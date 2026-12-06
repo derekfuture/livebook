@@ -108,7 +108,7 @@ python3 tools/reading/check/flash.py <目录>/meta.json  # 按帧找闪烁
 - `play`：再演一遍从第几个词开始。动词只要有 `ent`，默认从它自己开始；没有可见过程的动词写 `play: false`。
 - `viz`：本课 `LESSON_VIZ(name)` 实现的关系效果。
 - `pins`：`{ent: '名字'}`，只写名字。点画面时用它找回词；暂停且没选词时，前 4 个会作为名字小标签浮在东西头上，所以前 4 个放一直在场的主角。
-- `pick`：画面里能点的东西。
+- `pick`：画面里能点的东西。肖邦（u7stage）也走这条：它的东西表在引擎里（ENTS0），有了 entmap 就按东西拾取。
 
 **读后练习**（`exercise.json`）
 - `ideas`：段意配对，一段一条（`[段, 大意]`）。几段合一个大意时，用 `more` 的配对来做，`ideas` 留空。
