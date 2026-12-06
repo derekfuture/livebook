@@ -20,8 +20,7 @@
     const evNoise = (x, y) => { const i = Math.floor(x), j = Math.floor(y), fx = x - i, fy = y - j, u = fx * fx * (3 - 2 * fx), v = fy * fy * (3 - 2 * fy), a = evHash(i, j), b = evHash(i + 1, j), c = evHash(i, j + 1), d = evHash(i + 1, j + 1); return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v; };
     const evFbm = (x, y) => evNoise(x, y) * 0.55 + evNoise(x * 2.1 + 5.2, y * 2.1 + 1.3) * 0.3 + evNoise(x * 4.3 + 9.1, y * 4.3 + 7.7) * 0.15;
     // ── 山的高度：峰顶金字塔（几块平面取最低 = 硬朗的面和棱）、东北山脊（下段、上段）、第二台阶（雪台、岩壁、台阶顶）取最高
-    const EVP = [[0, 1, 1.0], [-0.95, 0.31, 1.25], [1, 0.25, 0.55], [0, -1, 1.5]]          // 西边坡缓：峰顶往右是一道高高的山肩，一直伸出画面（看到的是走近了的山的上半截）
-.map(([dx, dz, s]) => { const l = Math.hypot(dx, dz); return [dx / l, dz / l, s]; });
+    const EVP = [[0, 1, 1.0], [-0.95, 0.31, 1.25], [1, 0.25, 1.35], [0, -1, 1.5]].map(([dx, dz, s]) => { const l = Math.hypot(dx, dz); return [dx / l, dz / l, s]; });
     const evPyr = (x, z) => { let h = 9; for (const [dx, dz, s] of EVP) h = Math.min(h, EV.A[1] - s * ((x - EV.A[0]) * dx + (z - EV.A[2]) * dz)); return h; };
     EV.S0 = evS(-0.30, 0); EV.T1 = evS(0.10, 0); EV.bird = [new V3(-0.1, 0.035, 0.44), new V3(-0.135, EV.ty - 0.05, 0.31), new V3(-0.06, 0.02, 0.5)];
     const EVLOW = [[EV.L0[0], EV.L0[1], -0.05, 0.012], [EV.L1[0], EV.L1[1], 0.05, 0.014], [EV.S0.x, EV.S0.z, EV.ly, 0.03]];          // 下段山脊：从左前方的云里一路上到雪台
@@ -40,7 +39,7 @@
     const EVC = { rockA: new THREE.Color(0x3d3834), rockB: new THREE.Color(0x5a534c), snowA: new THREE.Color(0xf3f6f8), snowB: new THREE.Color(0xd5dde6), yel: new THREE.Color(0xae8b58), yelB: new THREE.Color(0x8c6d45) };
     // ── 山（一）：峰顶金字塔和山体，大块的硬朗岩面（一面一个颜色：缓的积雪、陡的露岩、黄带）
     const evCoarse = (o = {}) => {
-      const X0 = -0.66, X1 = o.x1 ?? 0.74, Z0 = -0.52, Z1 = 0.46, st = 0.022, nx = Math.round((X1 - X0) / st), nz = Math.round((Z1 - Z0) / st), V = [];
+      const X0 = -0.66, X1 = 0.62, Z0 = -0.52, Z1 = 0.46, st = 0.022, nx = Math.round((X1 - X0) / st), nz = Math.round((Z1 - Z0) / st), V = [];
       const lowC = [EVLOW[0], EVLOW[1], [evS(-0.38, 0).x, evS(-0.38, 0).z, EV.ly - 0.02, 0.02]], upC = EVUP.map(([x, z, y, w]) => [x, z, y - 0.018, w]), ybf = o.yb || evYB, Ay = o.Ay ?? EV.A[1], snLo = o.snowLo ?? 0.52, snHi = o.snowHi ?? 0.76;
       const hf = o.hf || ((x, z, i, j) => { const p = evPyr(x, z), r = Math.max(evSeg(x, z, lowC), evSeg(x, z, upC)), pd = p >= r, near = Math.hypot(x - EV.A[0], z - EV.A[2]) < 0.03; return Math.max(p, r) + (pd && !near ? (evFbm(x * 9 + 2, z * 9 + 5) - 0.5) * 0.03 + (evHash(i * 7, j * 11) - 0.5) * 0.008 : 0); });
       for (let j = 0; j <= nz; j++) for (let i = 0; i <= nx; i++) {
@@ -73,7 +72,7 @@
     const evWhole = () => {
       const g = new THREE.Group();
       const hf = (x, z, i, j) => { const p = evPyrW(x, z), r = Math.max(evSeg(x, z, EVWNE), evSeg(x, z, EVWNW)), m = evMoundW(x, z), pd = p >= r && p >= m, near = Math.hypot(x - EVW.A[0], z - EVW.A[2]) < 0.03; return Math.max(p, r, m) + (pd && !near ? (evFbm(x * 9 + 7, z * 9 + 3) - 0.5) * 0.03 + (evHash(i * 5, j * 13) - 0.5) * 0.008 : 0); };
-      SX.massifW = evCoarse({ x1: 0.62, hf, yb: evYBW, Ay: EVW.A[1], snowLo: 0.6, snowHi: 0.82 }); g.add(SX.massifW);          // 北壁陡：露出更多深色岩石，雪斜着积在缓的岩层上
+      SX.massifW = evCoarse({ hf, yb: evYBW, Ay: EVW.A[1], snowLo: 0.6, snowHi: 0.82 }); g.add(SX.massifW);          // 北壁陡：露出更多深色岩石，雪斜着积在缓的岩层上
       { const cm = M(0xf2f5f8, 0.9, { flatShading: true }); cm.userData.inkFg = true; SX.capWM = cm; const cg = new THREE.ConeGeometry(0.046, 0.05, 7, 2); SX.capW = new THREE.Mesh(cg, cm); SX.capW.position.set(EVW.A[0], EVW.A[1] - 0.021, EVW.A[2]); SX.capW.castShadow = true; SX.capW.raycast = () => {}; SX.capW.userData.noFrame = true; g.add(SX.capW); }          // 峰顶一顶雪
       { const pts = []; for (let i = 0; i <= 30; i++) { const r = evAlong(EVWNE.map(([x, z]) => new V3(x, 0, z)), (i / 30) * 0.62); pts.push(new V3(r.p.x, evGroundW(r.p.x, r.p.z) + 0.002, r.p.z)); } g.add(inkLine(pts, 0.0011)); }          // 东北山脊的棱
       { const rm = M(0x4f4842, 0.92, { flatShading: true }); rm.userData.inkFg = true; [[-0.33, 0.21, 0.026], [-0.31, 0.33, 0.02], [-0.07, 0.2, 0.024], [-0.1, 0.33, 0.018], [-0.36, 0.27, 0.016]].forEach(([x, z, r], i) => { const b = evRock(r * 1.5, r, r * 1.2, 50 + i * 3, rm); b.position.set(x, evGroundW(x, z) + r * 0.3, z); b.rotation.y = i; b.castShadow = true; b.raycast = () => {}; b.userData.noFrame = true; g.add(b); }); }          // 雪坡边上的乱石
@@ -196,9 +195,6 @@
       SX.massif = evMassif(); mtn.add(SX.massif);
       { const cm = M(0xf2f5f8, 0.9, { flatShading: true }); cm.userData.inkFg = true; SX.capM = cm; const g = new THREE.ConeGeometry(0.044, 0.05, 7, 2), p = g.attributes.position; for (let i = 0; i < p.count; i++) if (p.getY(i) < 0.024) p.setXYZ(i, p.getX(i) * (0.9 + evHash(i, 2) * 0.25), p.getY(i), p.getZ(i) * (0.9 + evHash(i, 5) * 0.25)); g.computeVertexNormals(); SX.cap = new THREE.Mesh(g, cm); SX.cap.position.set(EV.A[0], EV.A[1] - 0.021, EV.A[2]); SX.cap.castShadow = true; SX.cap.raycast = () => {}; SX.cap.userData.noFrame = true; mtn.add(SX.cap); }          // 峰顶那一顶雪（“最高的地方”）
       SX.wall = evWall(); mtn.add(SX.wall); ACT.folk.mats.push(...SX.wallMats);
-      { const pm = envM(0xf4f6f8, 1.0), geo = new THREE.SphereGeometry(1, 16, 10); SX.bank = []; const add = (x, y, z, r) => { const m = new THREE.Mesh(geo, pm); m.scale.set(r * 1.15, r * 0.95, r); m.position.set(x, y, z); m.raycast = () => {}; m.userData.noFrame = true; m.userData.noOutline = true; m.receiveShadow = true; mtn.add(m); SX.bank.push({ m, x, z, ph: SX.bank.length * 1.7 }); };
-        for (let i = 0; i < 60; i++) { const z = -0.46 + evHash(i, 71) * 0.8, x = 0.42 + evHash(i, 72) * 0.32 + (z > 0.1 ? -0.04 : 0), top = evLerp(0.4, 0.15, evC((z + 0.4) / 0.75)) * evLerp(0.75, 1.05, evC((x - 0.42) / 0.3)); add(x, top * (0.5 + 0.45 * evHash(i, 73)), z, 0.035 + evHash(i, 74) * 0.04); }          // 右边一道高高的云墙：山往右没进云里，看不到山脚和完整的三角形
-        for (let i = 0; i < 22; i++) { const x = -0.02 + evHash(i, 75) * 0.5, z = 0.2 + evHash(i, 76) * 0.17; add(x, 0.07 + evHash(i, 77) * 0.07, z, 0.04 + evHash(i, 78) * 0.035); } }          // 前面一道云：北壁往下没进云海
       { const rm = M(0x4f4842, 0.92, { flatShading: true }); rm.userData.inkFg = true; const r = evAlong(EVUPP(), 0.13), d = r.dir.clone().normalize(), p = r.p.clone().add(new V3(d.z, 0, -d.x).multiplyScalar(-0.022)); SX.shelter = new THREE.Group(); [[0, 0, 0.024, 0.02, 0.02], [0.016, -0.004, 0.016, 0.014, 0.015]].forEach(([dx, dz, w, h, dd], i) => { const b = evRock(w, h, dd, 30 + i * 7, rm); b.position.set(dx, h / 2 - 0.004, dz); b.castShadow = true; b.raycast = () => {}; b.userData.noFrame = true; SX.shelter.add(b); }); SX.shelter.position.set(p.x, evGround(p.x, p.z), p.z); SX.shelter.rotation.y = Math.atan2(d.x, d.z); mtn.add(SX.shelter); SX.liuRest = r.p.clone().add(new V3(d.z, 0, -d.x).multiplyScalar(-0.004)).add(d.clone().multiplyScalar(-0.02)); }          // 上段山脊上一块避风的石头（刘连满留守的地方，约 8,700 米）
       { const R = [EV.T1.clone(), new V3(EV.U1[0], 0, EV.U1[1]), new V3(EV.U2[0], 0, EV.U2[1]), new V3(EV.A[0], 0, EV.A[2])], Lr = evPlen(R), pts = []; for (let i = 0; i <= 40; i++) { const r = evAlong(R, (i / 40) * Lr); pts.push(new V3(r.p.x, evH(r.p.x, r.p.z) + 0.002, r.p.z)); } SX.ridgeInk = inkLine(pts, 0.0011); mtn.add(SX.ridgeInk); }          // 东北山脊：从台阶顶一路通到峰顶的那道棱，描一道墨线
       // 雪旗：峰顶往左（东）拖出去的一道雪
@@ -547,7 +543,6 @@
       SX.whole.visible = (SX.wholeK || 0) > 0.002; SX.whole.scale.set(1, Math.max(0.001, evSS(SX.wholeK || 0)), 1); SX.wholeE = evSS(SX.wholeK || 0);
       for (const pk of SX.peaks) pk.scale.set(1, Math.max(0.001, evSS(evC(SX.placeK * 1.4 - 0.4))), 1);
       // 云慢慢飘
-      for (const q of SX.bank) { q.m.position.x = q.x + Math.sin(t * 0.1 + q.ph) * 0.008; }
       for (const q of SX.puffs) { q.m.position.x = q.x + Math.sin(t * 0.12 + q.ph) * 0.006; q.m.position.z = q.z + Math.cos(t * 0.1 + q.ph * 1.3) * 0.004; }
       // 第几段的戏：全部按朗读时间算（停、拨、点词都对得上）
       SX.t3 = t; SX.dt3 = dt; SX.fid = (SX.fid || 0) + 1; SX.gust = 0; for (const k in SX.props) SX.props[k].set = false;
