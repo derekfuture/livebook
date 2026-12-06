@@ -69,13 +69,15 @@ python3 tools/reading/check/flash.py <目录>/meta.json  # 按帧找闪烁
 - `piece(g, x, z)` 每帧会重设缩放，要改大小写 `P.s`。贴地的大块会被当成地面，换段时旧地面等新地面铺满再收。
 - 画风给每个物体配的描边壳不在物体自己的组里：藏一个组时，它的描边壳不会跟着藏。
 - 人物：`figure(kind, H)` 或自己用 `body()` 搭；手臂反解 `reach()`。
-- 动作库：`poseSet(F, {键: 权重})` 定这一拍的姿势，`poseTick(F, t, dt)` 在 `sxUpdate` 里每帧调用，几个键可以叠。腿 `sit crouch kneel walk run climb slope`；身子和头 `lean bow up back pant brace`；手 `hold carry reach raise cheer wave point push pull hug clap think ask talk touch`（`point` 的目标写在 `F.pointT`，TH 坐标）；`F.lookTo` 头左右转。库里没有的动作再自己写，写法照 `poseTick`。
+- 动作库：`poseSet(F, {键: 权重})` 定这一拍的姿势，`poseTick(F, t, dt)` 在 `sxUpdate` 里每帧调用，几个键可以叠。腿 `sit crouch kneel walk run climb slope`；身子和头 `lean bow up back pant brace`；手 `hold carry reach raise cheer wave point push pull hug clap think ask talk touch hammer plant`（`point` 的目标写在 `F.pointT`，TH 坐标）；`F.lookTo` 头左右转。库里没有的动作再自己写，写法照 `poseTick`。
 - 表情：`setFace(P, e)` 硬换，`exprTo(P, e)` 先眨一下眼再换。表情有 `neutral listen smile joy surprise sad focus proud sing`。
 - 主角（人、山、建筑、主要道具）的材质设 `userData.inkFg = true`：雾灰里保住颜色、有描线；只有真正的环境才不设。
 
 **天色、强调色、光**
-- 在 `scenes.js` 里写 `const LESSON_SKY = true;`，`mood('night' | 'dusk' | 'dawn' | 'day')` 在雾灰里才看得出：前景暗得少、背景暗得多、远处沉进夜色，发光的东西（`emissive`）不受影响。不写就是旧的行为（参考课不变）。
+- 在 `scenes.js` 里写 `const LESSON_SKY = true;`，`mood('night' | 'dusk' | 'dawn' | 'day')` 在雾灰里才看得出：前景暗得少、背景暗得多、远处沉进夜色，发光的东西（`emissive`）不受影响。不写就是旧的行为（参考课不变）。`mood(k, 快慢)` 的第二个参数是过渡快慢（默认 1.6；几秒入夜用 0.5，快速昼夜交替用 6）。
 - `glowPool(r, 颜色, 不透明度)` 地上一圈暖光，`glowHalo(r, 颜色, 不透明度)` 灯、火、窗周围的光晕；`nightness()` 是现在的夜色程度（0…1），用来调灯、星星、光圈。
+- 墨线：`inkLine(点列, 半粗细, 颜色)` 画一道和雾灰描边一样颜色的线（山脊、岩带边）。
+- 主角身上局部打亮（比如阳光扫过山坡）：用材质的 `emissive` / `emissiveMap`，它在画风之后叠加，雾灰里也看得见。
 - 强调色：`const LESSON_ACCENT = 0x…;` 换掉默认的红；雾灰里只有和它同一色相、够鲜艳的颜色留着。
 
 **底座**
@@ -83,6 +85,7 @@ python3 tools/reading/check/flash.py <目录>/meta.json  # 按帧找闪烁
 
 **环境声**
 - `PX[段].amb = { wind: 0.3, birds: 0.15 }`：这一段朗读时响，压在朗读下面。有 `wind birds crickets crowd water fire rain`。节拍里 `ambSet({...})` 临时换，`ambSet(null)` 静音，换段自动回到这一段的。
+- 单次音效：`ping('hammer' | 'clank' | 'rocks' | 'gust' | 'thud', 音量)`，只在朗读时响（拖动、快进时不响）。
 
 **`paras_def.py` 的字段**（参考 `lessons/u8games/paras_def.py`）
 - `sent`：每句的词序号范围。
