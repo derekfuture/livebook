@@ -1887,7 +1887,7 @@ function rain(ctx, dest, { level = 0.4 } = {}) {
     })();
     const SND = { ctx: null, out: null, rain: null };
     const AMB = { want: undefined, key: '', on: [] };
-    const ambSet = (o) => { AMB.want = o; };          // 节拍里临时换环境声；null = 没有声音；undefined = 回到这一段的 PX[段].amb
+    const ambSet = (o, secs) => { AMB.want = o; clearTimeout(AMB.tm); if (o && secs) AMB.tm = setTimeout(() => { AMB.want = undefined; }, secs * 1000); };          // 一阵声音：响 secs 秒后自己淡掉          // 节拍里临时换环境声；null = 没有声音；undefined = 回到这一段的 PX[段].amb
     const AMBS = (() => {          // 合成的环境声，每种返回 { stop }；音量都很低，压在朗读下面
       const noise = (c) => { const len = c.sampleRate * 2, b = c.createBuffer(1, len, c.sampleRate), d = b.getChannelData(0); for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1; const n = c.createBufferSource(); n.buffer = b; n.loop = true; return n; };
       const bed = (c, dest, lv, type, f, q) => { const g = c.createGain(); g.gain.setValueAtTime(0.0001, c.currentTime); g.gain.linearRampToValueAtTime(lv, c.currentTime + 1.2); g.connect(dest); const n = noise(c), fl = c.createBiquadFilter(); fl.type = type; fl.frequency.value = f; fl.Q.value = q; n.connect(fl).connect(g); n.start(); return { g, n, fl }; };
@@ -1917,10 +1917,10 @@ function rain(ctx, dest, { level = 0.4 } = {}) {
       else if (kind === 'thud') { tone(90, t, 0.25, 'sine', 0.6); burst(t, 0.06, 400, 1, 0.4, 'lowpass'); }
     };
     const ambSync = () => {
-      const spec = AMB.want !== undefined ? AMB.want : ((PX[CUR] || {}).amb || null), on = !FF && S.L.snd && S.mode === 'play' && spec, key = on ? JSON.stringify(spec) : '';
+      const base = (PX[CUR] || {}).amb, spec = AMB.want !== undefined ? AMB.want : (base && base.bed ? base : null), on = !FF && S.L.snd && S.mode === 'play' && spec, key = on ? JSON.stringify(spec) : '';
       if (key === AMB.key) return; AMB.key = key; for (const h of AMB.on) h.stop(); AMB.on = [];
       if (!on) return; const c = sndCtx(); if (!c) return;
-      for (const [k, lv] of Object.entries(spec)) if (AMBS[k] && lv > 0) { try { AMB.on.push(AMBS[k](c, SND.out, Math.min(0.6, lv) * 0.3)); } catch (e) { console.warn('[u7stage] amb', k, e); } }
+      for (const [k, lv] of Object.entries(spec)) if (AMBS[k] && typeof lv === 'number' && lv > 0) { try { AMB.on.push(AMBS[k](c, SND.out, Math.min(0.6, lv) * 0.3)); } catch (e) { console.warn('[u7stage] amb', k, e); } }
     };
     const rainSync = () => { const want = !FF && S.L.snd && S.mode === 'play' && SX.rain && SX.rain.visible; if (want && !SND.rain) { const c = sndCtx(); if (c) SND.rain = AGY.rain(c, SND.out, { level: 0.25 }); } else if (!want && SND.rain) { SND.rain.stop(); SND.rain = null; } };
     let btn = null, expBtn = null;

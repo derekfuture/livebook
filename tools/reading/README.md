@@ -84,9 +84,10 @@ python3 tools/reading/check/flash.py <目录>/meta.json  # 按帧找闪烁
 **底座**
 - `pageBase({ rx, rz, h(x, z), wob, seed, color, wash })` 做一块从书页上隆起的不规则地形：边缘弯曲、高度在边上落回书页、下面垫一层晕开的淡色；`.heightAt(x, z)` 给人站。也可以不要底座，或按内容做成别的形状。不要默认一块方板。
 
-**环境声**
-- `PX[段].amb = { wind: 0.3, birds: 0.15 }`：这一段朗读时响，压在朗读下面。有 `wind birds crickets crowd water fire rain`。节拍里 `ambSet({...})` 临时换，`ambSet(null)` 静音，换段自动回到这一段的。
-- 单次音效：`ping('hammer' | 'clank' | 'rocks' | 'gust' | 'thud', 音量)`，只在朗读时响（拖动、快进时不响）。
+**声音**
+- 声音只在有意义的那一刻出现，不一直铺着：节拍里 `ambSet({ wind: 0.6 }, 3)` 响 3 秒后自己淡掉，或用单次音效 `ping('hammer' | 'clank' | 'rocks' | 'gust' | 'thud', 音量)`。有 `wind birds crickets crowd water fire rain`。
+- `PX[段].amb` 默认不再整段铺底；真要整段一直响（比如整段都在下雨），写 `{ rain: 0.3, bed: true }`，很少用。
+- 单次音效只在朗读时响（拖动、快进时不响）。
 
 **`paras_def.py` 的字段**（参考 `lessons/u8games/paras_def.py`）
 - `sent`：每句的词序号范围。
