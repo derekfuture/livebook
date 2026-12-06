@@ -85,9 +85,8 @@ python3 tools/reading/check/flash.py <目录>/meta.json  # 按帧找闪烁
 - `pageBase({ rx, rz, h(x, z), wob, seed, color, wash })` 做一块从书页上隆起的不规则地形：边缘弯曲、高度在边上落回书页、下面垫一层晕开的淡色；`.heightAt(x, z)` 给人站。也可以不要底座，或按内容做成别的形状。不要默认一块方板。
 
 **声音**
-- 声音只在有意义的那一刻出现，不一直铺着：节拍里 `ambSet({ wind: 0.6 }, 3)` 响 3 秒后自己淡掉，或用单次音效 `ping('hammer' | 'clank' | 'rocks' | 'gust' | 'thud', 音量)`。有 `wind birds crickets crowd water fire rain`。
-- `PX[段].amb` 默认不再整段铺底；真要整段一直响（比如整段都在下雨），写 `{ rain: 0.3, bed: true }`，很少用。
-- 单次音效只在朗读时响（拖动、快进时不响）。
+- 声音是每一课自己的内容，在 scenes.js 里自己合成（Web Audio），引擎不带声音库。引擎只给发声出口：`sndCtx()` 拿音频上下文，接到 `SND.out`；响之前先看 `S.L.snd`（声音开着）、`S.mode === 'play'`（正在朗读）、`!FF`（不在快进）。
+- 只在有意义的那一刻响（一阵风、一声锤、几声鸟叫），过后就停，不一直铺着。
 
 **`paras_def.py` 的字段**（参考 `lessons/u8games/paras_def.py`）
 - `sent`：每句的词序号范围。

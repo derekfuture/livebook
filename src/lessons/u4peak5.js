@@ -1789,41 +1789,10 @@ function rain(ctx, dest, { level = 0.4 } = {}) {
       return { applause, bell, rain };
     })();
     const SND = { ctx: null, out: null, rain: null };
-    const AMB = { want: undefined, key: '', on: [] };
-    const ambSet = (o, secs) => { AMB.want = o; clearTimeout(AMB.tm); if (o && secs) AMB.tm = setTimeout(() => { AMB.want = undefined; }, secs * 1000); };          // 一阵声音：响 secs 秒后自己淡掉          // 节拍里临时换环境声；null = 没有声音；undefined = 回到这一段的 PX[段].amb
-    const AMBS = (() => {          // 合成的环境声，每种返回 { stop }；音量都很低，压在朗读下面
-      const noise = (c) => { const len = c.sampleRate * 2, b = c.createBuffer(1, len, c.sampleRate), d = b.getChannelData(0); for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1; const n = c.createBufferSource(); n.buffer = b; n.loop = true; return n; };
-      const bed = (c, dest, lv, type, f, q) => { const g = c.createGain(); g.gain.setValueAtTime(0.0001, c.currentTime); g.gain.linearRampToValueAtTime(lv, c.currentTime + 1.2); g.connect(dest); const n = noise(c), fl = c.createBiquadFilter(); fl.type = type; fl.frequency.value = f; fl.Q.value = q; n.connect(fl).connect(g); n.start(); return { g, n, fl }; };
-      const fadeStop = (c, g, extra) => { const t = c.currentTime; g.gain.cancelScheduledValues(t); g.gain.setValueAtTime(Math.max(0.0001, g.gain.value), t); g.gain.linearRampToValueAtTime(0.0001, t + 1.2); setTimeout(() => { try { extra?.(); g.disconnect(); } catch {} }, 1300); };
-      const wind = (c, dest, lv) => { const B = bed(c, dest, lv, 'bandpass', 420, 0.7); const lfo = c.createOscillator(), lg = c.createGain(); lfo.frequency.value = 0.13; lg.gain.value = 260; lfo.connect(lg).connect(B.fl.frequency); lfo.start(); const lfo2 = c.createOscillator(), lg2 = c.createGain(); lfo2.frequency.value = 0.07; lg2.gain.value = lv * 0.5; lfo2.connect(lg2).connect(B.g.gain); lfo2.start(); return { stop: () => fadeStop(c, B.g, () => { B.n.stop(); lfo.stop(); lfo2.stop(); }) }; };          // 风：一阵一阵
-      const chirps = (c, dest, lv, mk) => { const g = c.createGain(); g.gain.value = lv; g.connect(dest); let dead = false, tm = 0; const go = () => { if (dead) return; mk(c, g); tm = setTimeout(go, 400 + Math.random() * 1600); }; tm = setTimeout(go, 300); return { stop: () => { dead = true; clearTimeout(tm); fadeStop(c, g); } }; };
-      const birds = (c, dest, lv) => chirps(c, dest, lv, (c, g) => { const t = c.currentTime, n = 2 + Math.floor(Math.random() * 4), f0 = 2600 + Math.random() * 1800; for (let i = 0; i < n; i++) { const o = c.createOscillator(), e = c.createGain(), t0 = t + i * 0.09; o.type = 'sine'; o.frequency.setValueAtTime(f0, t0); o.frequency.exponentialRampToValueAtTime(f0 * (1.2 + Math.random() * 0.4), t0 + 0.05); e.gain.setValueAtTime(0.0001, t0); e.gain.linearRampToValueAtTime(0.25, t0 + 0.01); e.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.07); o.connect(e).connect(g); o.start(t0); o.stop(t0 + 0.08); } });          // 鸟叫：一串短促的啾啾
-      const crickets = (c, dest, lv) => chirps(c, dest, lv, (c, g) => { const t = c.currentTime; for (let i = 0; i < 3; i++) { const o = c.createOscillator(), e = c.createGain(), t0 = t + i * 0.06; o.frequency.value = 4400; e.gain.setValueAtTime(0.0001, t0); e.gain.linearRampToValueAtTime(0.18, t0 + 0.008); e.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.04); o.connect(e).connect(g); o.start(t0); o.stop(t0 + 0.05); } });          // 夜里的虫鸣
-      const crowd = (c, dest, lv) => { const B = bed(c, dest, lv, 'bandpass', 700, 0.9); const lfo = c.createOscillator(), lg = c.createGain(); lfo.frequency.value = 0.4; lg.gain.value = lv * 0.35; lfo.connect(lg).connect(B.g.gain); lfo.start(); return { stop: () => fadeStop(c, B.g, () => { B.n.stop(); lfo.stop(); }) }; };          // 人群的嗡嗡声
-      const water = (c, dest, lv) => { const B = bed(c, dest, lv, 'highpass', 1200, 0.5); return { stop: () => fadeStop(c, B.g, () => B.n.stop()) }; };          // 流水、海浪远处的沙沙
-      const fire = (c, dest, lv) => { const B = bed(c, dest, lv * 0.6, 'lowpass', 500, 0.5); const C = chirps(c, dest, lv, (c, g) => { const t = c.currentTime, n = noise(c), e = c.createGain(); e.gain.setValueAtTime(0.5, t); e.gain.exponentialRampToValueAtTime(0.0001, t + 0.03); n.connect(e).connect(g); n.start(t); n.stop(t + 0.04); }); return { stop: () => { C.stop(); fadeStop(c, B.g, () => B.n.stop()); } }; };          // 火：低低的呼呼声加噼啪
-      return { wind, birds, crickets, crowd, water, fire, rain: (c, dest, lv) => AGY.rain(c, dest, { level: lv }), applause: (c, dest, lv) => { AGY.applause(c, dest, { seconds: 4, people: 30 }); return { stop() {} }; } };
-    })();
     const sndCtx = () => { if (!SND.ctx) { try { SND.ctx = new (window.AudioContext || window.webkitAudioContext)(); SND.out = SND.ctx.createGain(); SND.out.gain.value = 1.0; SND.out.connect(SND.ctx.destination); } catch { return null; } } if (SND.ctx.state === 'suspended') SND.ctx.resume?.(); return SND.ctx; };
     const sfx = (kind) => {
       if (FF || !S.L.snd) return; const c = sndCtx(); if (!c) return;
       if (kind === 'applause') { const el = (SND.clap ??= Object.assign(new Audio(AUD + 'sfx_applause2.m4a'), { preload: 'auto' })); el.volume = 0.55; try { el.currentTime = 0; } catch {} el.play().catch(() => {}); } else if (kind === 'bell') AGY.bell(c, SND.out, { strikes: 2, distance: 0.7 });
-    };
-    const ping = (kind, lv = 0.5) => {          // 单次音效：hammer 锤钉、clank 金属扣上、rocks 碎石滚落、gust 一阵风、thud 落地；只在朗读时响
-      if (FF || !S.L.snd || S.mode !== 'play') return; const c = sndCtx(); if (!c) return; const t = c.currentTime + 0.01, g = c.createGain(); g.gain.value = lv; g.connect(SND.out);
-      const tone = (f, t0, dur, type = 'sine', a = 0.5) => { const o = c.createOscillator(), e = c.createGain(); o.type = type; o.frequency.setValueAtTime(f, t0); e.gain.setValueAtTime(0.0001, t0); e.gain.linearRampToValueAtTime(a, t0 + 0.003); e.gain.exponentialRampToValueAtTime(0.0001, t0 + dur); o.connect(e).connect(g); o.start(t0); o.stop(t0 + dur + 0.02); };
-      const burst = (t0, dur, f, q, a = 0.6, type = 'bandpass') => { const len = Math.ceil(c.sampleRate * dur), b = c.createBuffer(1, len, c.sampleRate), d = b.getChannelData(0); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2); const n = c.createBufferSource(), fl = c.createBiquadFilter(), e = c.createGain(); n.buffer = b; fl.type = type; fl.frequency.value = f; fl.Q.value = q; e.gain.value = a; n.connect(fl).connect(e).connect(g); n.start(t0); };
-      if (kind === 'hammer') { tone(2400, t, 0.18, 'triangle', 0.4); tone(3700, t, 0.1, 'sine', 0.2); burst(t, 0.03, 3000, 1, 0.5); }
-      else if (kind === 'clank') { tone(880, t, 0.3, 'triangle', 0.35); tone(1390, t, 0.22, 'sine', 0.2); burst(t, 0.02, 2000, 1.5, 0.4); }
-      else if (kind === 'rocks') { for (let i = 0; i < 7; i++) burst(t + i * (0.06 + Math.random() * 0.1), 0.05 + Math.random() * 0.05, 500 + Math.random() * 900, 2, 0.5 - i * 0.05); }
-      else if (kind === 'gust') { const len = Math.ceil(c.sampleRate * 1.8), b = c.createBuffer(1, len, c.sampleRate), d = b.getChannelData(0); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.sin((Math.PI * i) / len); const n = c.createBufferSource(), fl = c.createBiquadFilter(); n.buffer = b; fl.type = 'bandpass'; fl.frequency.setValueAtTime(300, t); fl.frequency.linearRampToValueAtTime(900, t + 0.9); fl.frequency.linearRampToValueAtTime(350, t + 1.8); fl.Q.value = 0.8; n.connect(fl).connect(g); n.start(t); }
-      else if (kind === 'thud') { tone(90, t, 0.25, 'sine', 0.6); burst(t, 0.06, 400, 1, 0.4, 'lowpass'); }
-    };
-    const ambSync = () => {
-      const base = (PX[CUR] || {}).amb, spec = AMB.want !== undefined ? AMB.want : (base && base.bed ? base : null), on = !FF && S.L.snd && S.mode === 'play' && spec, key = on ? JSON.stringify(spec) : '';
-      if (key === AMB.key) return; AMB.key = key; for (const h of AMB.on) h.stop(); AMB.on = [];
-      if (!on) return; const c = sndCtx(); if (!c) return;
-      for (const [k, lv] of Object.entries(spec)) if (AMBS[k] && typeof lv === 'number' && lv > 0) { try { AMB.on.push(AMBS[k](c, SND.out, Math.min(0.6, lv) * 0.3)); } catch (e) { console.warn('[u7stage] amb', k, e); } }
     };
     const rainSync = () => { const want = !FF && S.L.snd && S.mode === 'play' && SX.rain && SX.rain.visible; if (want && !SND.rain) { const c = sndCtx(); if (c) SND.rain = AGY.rain(c, SND.out, { level: 0.25 }); } else if (!want && SND.rain) { SND.rain.stop(); SND.rain = null; } };
     let btn = null, expBtn = null;
@@ -1931,7 +1900,7 @@ function rain(ctx, dest, { level = 0.4 } = {}) {
       WAVE.t = -1; WAVE.hit = false; WAVE.m.material.opacity = 0;
       Object.assign(OBJ, { fiddle: 0, fiddleTo: 0, spin: 0, spinTo: 0, lean: 0, leanTo: 0, clap: 0, clapTo: 0, pl: 0, plTo: 0, glow: 0, glowTo: 0, dais: 0, daisTo: 0, chand: 0, chandTo: 0, roof: 1, roofTo: 1 });
       Object.assign(OV, { readT: -1, chunk: -1, upto: null, marks: -1, tap: null, sel: null });
-      mood('day'); MOOD.setRGB(1, 1, 1); SKY.f.setRGB(1, 1, 1); SKY.b.setRGB(1, 1, 1); SKY.far = 0; AMB.want = undefined;
+      mood('day'); MOOD.setRGB(1, 1, 1); SKY.f.setRGB(1, 1, 1); SKY.b.setRGB(1, 1, 1); SKY.far = 0;
       SP.follow = null; SP.Ito = 0; S.bi = 0; S.wi = -1; S.si = 0; S.pulsed.clear(); S.sayEnd = 0; FZ = null;
       if (SX.all) { sxReset(); OBJ.piano.g.position.set(-0.27, 0, -0.16); OBJ.FG.position.set(0, OBJ.FG.position.y, 0.07); WAVE.m.position.set(-0.27, 0.006, -0.16); }
       syncOverlay();
@@ -2900,12 +2869,12 @@ function rain(ctx, dest, { level = 0.4 } = {}) {
           return false;
         },
       },
-      dispose() { perfRestore(); PINS.el?.remove(); hlClear(); if (SND.rain) SND.rain.stop(); for (const h of AMB.on) h.stop(); SND.ctx?.close?.(); if (TB.popClose) removeEventListener('pointerdown', TB.popClose); PNL.style?.remove(); TB.el?.remove(); TB.ex?.remove(); TB.pop?.remove(); PC.el?.remove(); WC.box?.remove(); wcClose(false); wcClose(true); removeEventListener('resize', pcPlace); dead = true; if (STY.ws) STY.ws.dispose(); removeEventListener('keydown', onKey); audio.pause(); audio.src = ''; spot.dispose?.(); candle.dispose?.(); const c = document.getElementById('c'); if (c && S.hover) c.style.cursor = ''; },
+      dispose() { perfRestore(); PINS.el?.remove(); hlClear(); if (SND.rain) SND.rain.stop(); SND.ctx?.close?.(); if (TB.popClose) removeEventListener('pointerdown', TB.popClose); PNL.style?.remove(); TB.el?.remove(); TB.ex?.remove(); TB.pop?.remove(); PC.el?.remove(); WC.box?.remove(); wcClose(false); wcClose(true); removeEventListener('resize', pcPlace); dead = true; if (STY.ws) STY.ws.dispose(); removeEventListener('keydown', onKey); audio.pause(); audio.src = ''; spot.dispose?.(); candle.dispose?.(); const c = document.getElementById('c'); if (c && S.hover) c.style.cursor = ''; },
       update(dtReal) {
         if (dead) return; SELF = this;
         if (!ready) { const b = bk(), A = globalThis.__lb?.live?.active; if (!b || !A?.to || A.inst?.group !== root) return; S1 = A.s; ORIGIN.copy(A.to); Wd.scale.setScalar(1 / S1); build(); ready = true; setPara(START, false); setStyle('mist'); warmAll(); setFrame('all', DIR.open); prewarm?.(); }          // 按活页最后摆好的位置和缩放算（打开时它正从书上的那一处飞过来、放大，不能用当时的世界坐标）
         S.ts = damp(S.ts, S.tsTo, S.tsTo < S.ts ? 2.4 : 4, dtReal); const dt = dtReal * S.ts; S.t += dt; const t = S.t;
-        const dtW = S.mode === 'freeze' ? dtReal : dt; faceTick(dtReal); relTick(dtReal); rainSync(); ambSync(); if (!FF) perfTick(dtReal); if (!FF && PC.el && (PC.n = (PC.n || 0) + 1) % 20 === 0) pcPlace(); if (!FF && S.mode === 'play' && PC.n % 6 === 0) tbSync(); if (!FF && PC.n % 3 === 0) pinsSync();          // 停下来以后点出来的变化（变灰、圆台、波）照常走
+        const dtW = S.mode === 'freeze' ? dtReal : dt; faceTick(dtReal); relTick(dtReal); rainSync(); if (!FF) perfTick(dtReal); if (!FF && PC.el && (PC.n = (PC.n || 0) + 1) % 20 === 0) pcPlace(); if (!FF && S.mode === 'play' && PC.n % 6 === 0) tbSync(); if (!FF && PC.n % 3 === 0) pinsSync();          // 停下来以后点出来的变化（变灰、圆台、波）照常走
         // 读到哪
         if (S.mode === 'play') {
           if (fake && !fake.paused) fake.t += dtReal * S.rate;
@@ -3000,7 +2969,7 @@ function rain(ctx, dest, { level = 0.4 } = {}) {
         get MEL() { return MEL; }, get perf() { return { lvl: PERF.lvl, pr: PERF.R?.getPixelRatio(), ema: +(PERF.ema * 1000).toFixed(1) }; },
         get G() { return { grow: G.grow, growTo: G.growTo, y: OBJ.ground.position.y, vis: OBJ.ground.visible, up: PIECES.filter((P) => P.to > 0).length, fl: PIECES.map((P, i) => P.fl ? i + ':' + P.area.toFixed(2) + ':' + P.to : '').filter(Boolean).join(' '), par: OBJ.ground.parent === TH, inTH: OBJ.ground.parent?.type, ru: GU.uGrow.value, fls: PIECES.filter((P) => P.fl).length, sc: OBJ.ground.scale.x, mat: OBJ.ground.material === groundMat }; },
         para: (k) => setPara(k),
-        ents: () => ENTS(), seek: (t) => seekTo(t, 'stop'), mood: (k) => mood(k), fx: { inkLine, ping, pageBase, sky: (v) => { SKY.on = !!v; }, restyle: () => { if (STY.ws) STY.ws.apply(TH); }, glowPool, glowHalo, figure, poseSet, poseTick, exprTo, ambSet, get PX() { return PX; }, get TH() { return TH; } }, get total() { return TOTAL; },          // 检查脚本用：这一课的东西、拨到第几秒
+        ents: () => ENTS(), seek: (t) => seekTo(t, 'stop'), mood: (k) => mood(k), fx: { inkLine, pageBase, sky: (v) => { SKY.on = !!v; }, restyle: () => { if (STY.ws) STY.ws.apply(TH); }, glowPool, glowHalo, figure, poseSet, poseTick, exprTo, get PX() { return PX; }, get TH() { return TH; } }, get total() { return TOTAL; },          // 检查脚本用：这一课的东西、拨到第几秒
         style: (m) => setStyle(m),
         exp: { open: (si) => expOpen(si), step: (d) => expStep(d), close: () => expClose(), tap: (id) => expTap(expBy(id)), set: (v) => expSet(v) },
         layer: (key, on) => { S.L[key] = on; layerSync(); },

@@ -1193,7 +1193,6 @@ export default {
     const PX = {
       p1: {
         anchors: { chopin: (t) => pkCl(/30/.test(t || '') ? toTH(SX.pc.therm.g, 0.03, 0.16, 0) : pkV(0.27, 0.48, -0.2)), bal: (t) => pkCl(/sky/.test(t || '') ? pkV(SUMX - 0.2, 0.56, SUMZ) : pkV(0.08, 0.5, -0.06)), folk: () => pkCl(wP(0.02, 0.0, TOPY + 0.12)) },
-        amb: { wind: 0.35 },
         beats: [
           { at: 0, run: () => { pkStart(); pkReset(); if (SX.cur !== 'A') { if (SX.cur) setNow('A'); else growTo('A'); } mood('day'); look('chopin', () => SUMA(), { ang: 0.5, I: 0.6 }); } },          // To most people：书页上晕开冷灰，乱石滩隆起，北坡升起
           { at: 3, run: () => { SX.plumeTo = 1; look('chopin', () => SUMA(), { ang: 0.32, I: 0.8 }); } },          // Mount Qomolangma：旗云从峰顶往左拉开
@@ -1205,20 +1204,19 @@ export default {
           { at: 31, run: () => { SX.c1.forEach((F, i) => { pkPut(F, 0.12 + 0.04 * i, RZ(0.12 + 0.04 * i) + 0.012, [SUMX, SUMZ], 0.1 * i); poseSet(F, {}); setFace(F, 'focus'); }); poseSet(SX.you, { up: 0.3 }); look('bal', () => pkTop(SX.c1[0], -0.05), { ang: 0.3, I: 0.8 }); } },          // But only the best climbers：峰顶雪坡上又上来两个人
           { at: 33, run: () => { auto2('bal', 'the best climbers'); pkGo(SX.c1[0], [[0.2, RZ(0.2) + 0.012], [SUMX - 0.045, SUMZ + 0.024]], 2.2, 0, { face: CAMV }); pkGo(SX.c1[1], [[0.2, RZ(0.2) + 0.016]], 1.6, 0.3); } },          // reach the top：前一个踏上峰顶
           { at: 38, run: () => { setFace(SX.c1[1], 'sad'); poseSet(SX.c1[1], { bow: 1 }); pkGo(SX.c1[1], [[0.11, RZ(0.11) + 0.014]], 1.6, 0.4); exprTo(SX.c1[0], 'joy'); } },          // 最后一个停下，低头，转身往回走
-          { at: 45, run: () => { SX.stormT = 0; ping('gust', 0.7); ambSet({ wind: 1 }); for (const F of [SX.you, SX.c1[0]]) { poseSet(F, { crouch: 1, brace: 1 }); exprTo(F, 'focus'); pkTurn(F, F.root.position.x + 0.4, F.root.position.z + 0.2); } poseSet(SX.c1[1], { brace: 1 }); look('bal', () => SUMB(), { ang: 0.3, I: 0.8 }); } },          // survive the terrible conditions：雪暴横扫峰顶（高光）
-          { at: 50, run: () => { ambSet(undefined); rise(SX.pc.therm, 0); look('chopin', () => toTH(SX.pc.therm.g, 0.02, 0.1, 0), { ang: 0.2, I: 0.95 }); } },          // On the mountain：冰镐和温度计
+          { at: 45, run: () => { SX.stormT = 0; for (const F of [SX.you, SX.c1[0]]) { poseSet(F, { crouch: 1, brace: 1 }); exprTo(F, 'focus'); pkTurn(F, F.root.position.x + 0.4, F.root.position.z + 0.2); } poseSet(SX.c1[1], { brace: 1 }); look('bal', () => SUMB(), { ang: 0.3, I: 0.8 }); } },          // survive the terrible conditions：雪暴横扫峰顶（高光）
+          { at: 50, run: () => { rise(SX.pc.therm, 0); look('chopin', () => toTH(SX.pc.therm.g, 0.02, 0.1, 0), { ang: 0.2, I: 0.95 }); } },          // On the mountain：冰镐和温度计
           { at: 53, run: () => { SX.colTo = 0; for (const F of [SX.you, SX.c1[0]]) poseSet(F, { brace: 0.6 }); } },          // temperatures can fall：红柱往下掉
           { at: 57, run: () => { SX.frostTo = 1; auto2('chopin', '–30 degrees'); } },          // –30 degrees：玻璃上结霜
           { at: 59, run: () => { pkOut(SX.c1[1], 0); SX.flow.slice(0, 2).forEach((F, i) => { pkPut(F, -0.5 + 0.05 * i, RZ(-0.5 + 0.05 * i), [1, 0], 0.08 * i); poseSet(F, {}); setFace(F, 'focus'); pkGo(F, [RIDGE(-0.3), LG(-0.07 - 0.03 * i, -0.03 + 0.05 * i)], 1.5, 0.05 * i, { face: [XS, ZS - 0.1] }); }); look('bal', () => pkTop(SX.flow[0], -0.05), { ang: 0.25, I: 0.85 }); } },          // Climbers：两个人沿山脊走到岩壁下
           { at: 64, run: () => { poseSet(SX.flow[0], { pant: 1 }); exprTo(SX.flow[0], 'sad'); SX.breathT = 0; } },          // thin air：前面那个弯腰喘
-          { at: 66, run: () => { poseSet(SX.flow[0], { up: 1 }); poseSet(SX.flow[1], { up: 1 }); exprTo(SX.flow[0], 'surprise'); SX.rocksT = 0; ping('rocks', 0.5); look('folk', () => wP(0, 0, TOPY - 0.1), { ang: 0.22, I: 1 }); } },          // high cliffs：仰头看岩壁，碎石掉下来
+          { at: 66, run: () => { poseSet(SX.flow[0], { up: 1 }); poseSet(SX.flow[1], { up: 1 }); exprTo(SX.flow[0], 'surprise'); SX.rocksT = 0; look('folk', () => wP(0, 0, TOPY - 0.1), { ang: 0.22, I: 1 }); } },          // high cliffs：仰头看岩壁，碎石掉下来
           { at: 69, run: () => { SX.weatherT = 0; auto2('folk', 'changeable weather'); look('chopin', () => SUMB(), { ang: 0.4, I: 0.7 }); } },          // changeable weather：云影压过来，暗下去，又被风吹开
         ],
         tableau: [() => {}, () => {}, () => {}, () => {}, () => {}],
       },
       p2: {
         anchors: { folk: (t) => pkCl(/1960/.test(t || '') ? pkV(-0.3, 0.36, -0.12) : pkV(-0.22, 0.52, -0.2)), chopin: () => pkCl(pkV(0.12, 0.3, -0.06)), bal: () => pkCl(pkTop(SX.wang, 0.05)) },
-        amb: { wind: 0.3 },
         beats: [
           { at: 0, run: () => { pkStart(); pkReset(); if (SX.cur !== 'B') setNow('B'); handTo('A'); mood('day'); SX.plumeTo = 0.8; look('chopin', () => SUMA(), { ang: 0.4, I: 0.6 }); } },          // 换段：山脊沉进云海，云退下，露出北坡
           { at: 0, run: () => { auto2('folk', 'Before 1960'); } },
@@ -1226,10 +1224,10 @@ export default {
           { at: 7, run: () => { look('chopin', () => SUMA(), { ang: 0.25, I: 0.85 }); } },          // reach the top：脚印到第二台阶下就断了；峰顶干干净净
           { at: 13, run: () => { SX.pulseT = 0; auto2('chopin', 'the northern side'); } },          // from the northern side：朝着我们这一面亮一下
           { at: 16, run: () => { SX.roadTo = 1; } },          // Mountain climbers even called that way：断掉的脚印连成一条暗线
-          { at: 23, run: () => { SX.avaT = 0; ping('gust', 0.8); ambSet({ wind: 0.9 }); auto2('folk', 'the “Death Road”'); look('folk', () => pkV(-0.25, 0.4, -0.2), { ang: 0.5, I: 0.7 }); } },          // “Death Road”：雪雾从峰顶沿着那条线倾泻下来（高光）
-          { at: 25, run: () => { ambSet(undefined); const xs = [[-0.27, 0.05], [-0.14, 0.06], [0.13, 0.055], [0.26, 0.05]]; [SX.liu, SX.wang, SX.qu, SX.gongbu].forEach((F, i) => { pkPut(F, xs[i][0], xs[i][1], [xs[i][0] * 0.4, -0.3], 0.1 * i); F.poseRate = 3; poseSet(F, { crouch: 1 }); }); look('bal', () => pkTop(SX.wang, -0.06), { ang: 0.3, I: 0.85 }); } },          // but a Chinese climbing team：石坎后面四个人
+          { at: 23, run: () => { SX.avaT = 0; auto2('folk', 'the “Death Road”'); look('folk', () => pkV(-0.25, 0.4, -0.2), { ang: 0.5, I: 0.7 }); } },          // “Death Road”：雪雾从峰顶沿着那条线倾泻下来（高光）
+          { at: 25, run: () => { const xs = [[-0.27, 0.05], [-0.14, 0.06], [0.13, 0.055], [0.26, 0.05]]; [SX.liu, SX.wang, SX.qu, SX.gongbu].forEach((F, i) => { pkPut(F, xs[i][0], xs[i][1], [xs[i][0] * 0.4, -0.3], 0.1 * i); F.poseRate = 3; poseSet(F, { crouch: 1 }); }); look('bal', () => pkTop(SX.wang, -0.06), { ang: 0.3, I: 0.85 }); } },          // but a Chinese climbing team：石坎后面四个人
           { at: 27, run: () => { for (const F of SX.t60) poseSet(F, {}); } },          // 站起来
-          { at: 30, run: () => { for (const F of SX.t60) { poseSet(F, { up: 1 }); exprTo(F, 'proud'); } poseSet(SX.wang, { up: 0.6, plant: 1 }); ping('thud', 0.5); } },          // was determined：抬头望山，王富洲把冰镐往地上一顿
+          { at: 30, run: () => { for (const F of SX.t60) { poseSet(F, { up: 1 }); exprTo(F, 'proud'); } poseSet(SX.wang, { up: 0.6, plant: 1 }); } },          // was determined：抬头望山，王富洲把冰镐往地上一顿
           { at: 31, run: () => { auto2('bal', 'determined to make the climb'); } },
           { at: 33, run: () => { SX.t60.forEach((F, i) => { F.poseRate = null; poseSet(F, {}); const [x, z] = [[-0.27, 0.05], [-0.14, 0.06], [0.13, 0.055], [0.26, 0.05]][i]; pkGo(F, [[x * 0.6, z - 0.05]], 2.4, 0.12 * i); }); } },          // to make the climb：迈步朝山走去
         ],
@@ -1237,7 +1235,6 @@ export default {
       },
       p3: {
         anchors: { folk: (t) => pkCl(/8,600/.test(t || '') ? wP(0.02, 0.06, TOPY + 0.1) : wP(0.02, 0.0, TOPY + 0.1)), bal: (t) => pkCl(/birds/.test(t || '') ? wP(-0.05, 0.1, TOPY - 0.02) : pkTop(SX.qu, 0.05)), chopin: () => pkCl(SUMB().add(pkV(-0.02, 0.2, 0))) },
-        amb: { wind: 0.2 },
         beats: [
           { at: 0, run: () => { pkStart(); pkReset(); if (SX.cur !== 'A') setNow('A'); handTo('B'); mood('day'); } },          // 换段：云海涌起，景 A 沉下，景 B 升起
           { at: 4, run: () => { [SX.liu, SX.wang, SX.qu, SX.gongbu].forEach((F, i) => { const x0 = -0.5, d = 0.15 + 0.75 * i; pkPut(F, x0, RZ(x0), [1, 0], d); const goal = [LG(-0.04, -0.01), LG(-0.06, 0.04), LG(-0.085, -0.04), LG(-0.1, 0.02)][i]; pkGo(F, [RIDGE(-0.36), goal], 4.0 - 0.55 * i, d, { face: [XS + 0.1, ZS - 0.15] }); }); look('bal', () => pkTop(SX.liu, -0.05), { ang: 0.35, I: 0.8 }); } },          // climbers Liu …：四人结着绳从左边一个接一个走进来
@@ -1255,7 +1252,7 @@ export default {
           { at: 50, run: () => { look('bal', () => pkTop(SX.gongbu, -0.03), { ang: 0.25, I: 0.9 }); } },          // the climbers pulled themselves up：屈银华上去以后放下绳子，贡布、王富洲顺着绳子上去（计时见 sxUpdate 的 upT）
           { at: 57, run: () => { look('bal', () => pkTop(SX.liu, -0.03), { ang: 0.25, I: 0.9 }); } },          // and they made it past：最后把刘连满拉上来
           { at: 59, run: () => { auto2('folk', 'the Second Step'); } },
-          { at: 63, run: () => { SX.ropeOn = null; SX.ropeFrom = null; for (const F of [SX.qu, SX.gongbu, SX.wang]) poseSet(F, {}); SX.nightT = 0; ambSet({ wind: 0.05 }); exprTo(SX.liu, 'sad');
+          { at: 63, run: () => { SX.ropeOn = null; SX.ropeFrom = null; for (const F of [SX.qu, SX.gongbu, SX.wang]) poseSet(F, {}); SX.nightT = 0; exprTo(SX.liu, 'sad');
               pkGo(SX.liu, [RIDGE(-0.06, 0.004), RIDGE(0.0, 0.02)], 1.8, 0, { face: [SUMX, SUMZ + 0.3], then: (F) => poseSet(F, { sit: 1 }) });
               pkGo(SX.gongbu, [RIDGE(0.1, 0.006), RIDGE(0.2, 0.01), [SUMX - 0.01, SUMZ + 0.014]], 3.4, 0.2, { face: CAMV }); pkGo(SX.qu, [RIDGE(0.1, 0.012), RIDGE(0.2, 0.016), [SUMX - 0.045, SUMZ + 0.022]], 3.5, 0.45, { face: CAMV }); pkGo(SX.wang, [RIDGE(0.1, 0.0), RIDGE(0.2, 0.004), [SUMX - 0.08, SUMZ + 0.026]], 3.6, 0.7, { face: CAMV }); look('bal', () => pkTop(SX.qu, -0.04), { ang: 0.4, I: 0.7 }); } },          // At 4:20 a.m.：天黑下来，银河升起；刘连满坐下，三人摸黑上顶（贡布在前）
           { at: 69, run: () => { poseSet(SX.gongbu, { raise: 1 }); look('chopin', () => SUMB().add(pkV(0, 0.08, 0)), { ang: 0.25, I: 1.0 }); auto2('chopin', 'the Chinese national flag'); } },          // the Chinese national flag：贡布举起旗杆
@@ -1267,7 +1264,6 @@ export default {
       },
       p4: {
         anchors: { chopin: (t) => pkCl(/ladder|Ladder/.test(t || '') ? wP(-0.02, 0.0, TOPY + 0.06) : SUMB().add(pkV(0, 0.28, 0))), bal: () => pkCl(pkV(0.0, 0.62, -0.08)), folk: () => pkCl(wP(0.02, 0.0, TOPY + 0.1)) },
-        amb: { wind: 0.4 },
         beats: [
           { at: 0, run: () => { pkStart(); pkReset(); if (SX.cur !== 'B') setNow('B'); mood('dawn', 0.7); sink(SX.pc.flag, 0);
               SX.t60.forEach((F, i) => { if (F.root.visible && !F.sxPop?.out) { F.pz = {}; pkGo(F, [RIDGE(XS + 0.08, 0.0)], 1.4, 0.25 * i, { then: (G2) => pkOut(G2, 0) }); } }); look('chopin', () => SUMB(), { ang: 0.4, I: 0.6 }); } },          // 天亮：国旗沉进峰顶碎石，1960 年的人往左依次离开
@@ -1275,16 +1271,14 @@ export default {
           { at: 2, run: () => { SX.t75.forEach((F, i) => { const team = i < 4 ? 0 : 1, j = team ? i - 4 : i, x0 = 0.1 + 0.035 * j - team * 0.03, z0 = RZ(x0) + (team ? -0.012 : 0.014); pkPut(F, x0, z0, [SUMX, SUMZ], 0.06 * i); poseSet(F, {}); setFace(F, 'focus');
               const gx = SUMX - 0.11 + (team ? 0.028 * j : 0.03 * j), gz = SUMZ + (team ? -0.014 : 0.024) + (team ? 0 : 0.003 * j); pkGo(F, [[gx, gz]], 2.6 + 0.08 * j, 0.15 + 0.1 * j + team * 0.25, { face: CAMV }); }); look('bal', () => pkTop(SX.t75[4], -0.05), { ang: 0.3, I: 0.85 }); } },          // another Chinese team climbed to the top：两组绳队走上峰顶
           { at: 12, run: () => { rise(SX.pc.mk75, 0); rise(SX.pc.pole, 0.3); poseSet(SX.t75[4], { plant: 1 }); exprTo(SX.t75[4], 'focus'); look('chopin', () => SUMB().add(pkV(0, 0.08, 0)), { ang: 0.2, I: 1.0 }); } },          // to do research：立起红色觇标；潘多把木杆插进雪里
-          { at: 14, run: () => { sink(SX.pc.pole, 0); sink(SX.pc.mk75, 0.2); SX.t75.forEach((F, i) => pkOut(F, 0.04 * i)); SX.windTo = 0.7; SX.snowTo = 0.25; ping('gust', 0.5);
-              SX.fixT = 0; look('bal', () => wP(-0.06, 0, LEDGE + 0.08), { ang: 0.3, I: 0.9 }); } },          // This time, they：四个人顶着风走到平台上，一人扛着折起来的梯子
+          { at: 14, run: () => { sink(SX.pc.pole, 0); sink(SX.pc.mk75, 0.2); SX.t75.forEach((F, i) => pkOut(F, 0.04 * i)); SX.windTo = 0.7; SX.snowTo = 0.25; SX.fixT = 0; look('bal', () => wP(-0.06, 0, LEDGE + 0.08), { ang: 0.3, I: 0.9 }); } },          // This time, they：四个人顶着风走到平台上，一人扛着折起来的梯子
           { at: 17, run: () => { SX.carryLad = null; poseSet(SX.t75[0], { crouch: 0.6 }); SX.ladNTo = 4; auto2('chopin', 'brought a ladder'); } },          // brought a ladder：四节梯子一节一节扣上（高光）
           { at: 20, run: () => { SX.ladUpTo = 1; poseSet(SX.t75[0], { push: 1 }); poseSet(SX.t75[1], { push: 1 }); look('chopin', () => wP(-0.04, -0.01, TOPY - 0.1), { ang: 0.22, I: 1.0 }); } },          // to the Second Step：梯子转起来，立到岩壁上
           { at: 24, run: () => { SX.t75.slice(0, 4).forEach((F, i) => pkOut(F, 0.06 * i)); SX.windTo = 0.3; SX.snowTo = 0; SX.lapseT = 0; } },          // Until 2007：天空开始快速昼夜交替
           { at: 26, run: () => { SX.flowT = 0; SX.flowN = 0; look('chopin', () => wP(-0.04, -0.01, TOPY - 0.1), { ang: 0.4, I: 0.85 }); } },          // almost all climbers ... used this “Chinese Ladder”：一个接一个很快地爬上梯子
           { at: 34, run: () => { auto2('chopin', 'the “Chinese Ladder”'); } },
           { at: 41, run: () => { auto2('bal', 'much faster'); } },
-          { at: 43, run: () => { SX.flowT = -1; sink(SX.pc.mk75, 0); mood('dim', 1.2); SX.plumeTo = 1.6; SX.windTo = 0.6; ambSet({ wind: 0.6 });
-              SX.t20.forEach((F, i) => { const team = i % 2, j = i >> 1, x0 = 0.12 + 0.03 * j, z0 = RZ(x0) + (team ? -0.01 : 0.014); pkPut(F, x0, z0, [SUMX, SUMZ], 0.05 * i); poseSet(F, {}); setFace(F, 'focus'); pkGo(F, [[SUMX - 0.105 + 0.03 * j, SUMZ + (team ? -0.014 : 0.024)]], 2.2 + 0.1 * j, 0.6 + 0.12 * j + 0.06 * team, { face: CAMV }); }); look('bal', () => SUMB(), { ang: 0.3, I: 0.85 }); } },          // In 2020, a Chinese research team：八个人站上峰顶
+          { at: 43, run: () => { SX.flowT = -1; sink(SX.pc.mk75, 0); mood('dim', 1.2); SX.plumeTo = 1.6; SX.windTo = 0.6; SX.t20.forEach((F, i) => { const team = i % 2, j = i >> 1, x0 = 0.12 + 0.03 * j, z0 = RZ(x0) + (team ? -0.01 : 0.014); pkPut(F, x0, z0, [SUMX, SUMZ], 0.05 * i); poseSet(F, {}); setFace(F, 'focus'); pkGo(F, [[SUMX - 0.105 + 0.03 * j, SUMZ + (team ? -0.014 : 0.024)]], 2.2 + 0.1 * j, 0.6 + 0.12 * j + 0.06 * team, { face: CAMV }); }); look('bal', () => SUMB(), { ang: 0.3, I: 0.85 }); } },          // In 2020, a Chinese research team：八个人站上峰顶
           { at: 52, run: () => { rise(SX.pc.mk20, 0); poseSet(SX.t20[0], { hold: 1 }); poseSet(SX.t20[1], { hold: 1 }); } },          // to measure：立起新觇标，顶上装卫星天线
           { at: 54, run: () => { SX.beamTo = 1; look('chopin', () => SUMB().add(pkV(0, 0.12, 0)), { ang: 0.22, I: 1.0 }); } },          // its height：六道细光从云海下面一道道汇到觇标顶上
           { at: 55, run: () => { SX.pulseT = 0; auto2('chopin', '8,848.86 metres'); } },          // 8,848.86 metres：觇标顶上闪一下
@@ -1293,23 +1287,22 @@ export default {
       },
       p5: {
         anchors: { bal: (t) => pkCl(/there/.test(t || '') ? pkTop(SX.mal, 0.06) : /many/.test(t || '') ? pkTop(SX.flow[3], 0.05) : /risk|curiosity/.test(t || '') ? pkTop(SX.lone, 0.06) : pkTop(SX.flow[0], 0.05)), chopin: () => pkCl(SUMB().add(pkV(0, 0.2, 0))) },
-        amb: { wind: 0.8 },
         beats: [
           { at: 0, run: () => { pkStart(); pkReset(); if (SX.cur !== 'B') setNow('B'); pkInstantProp(SX.pc.ladder); SX.ladN = SX.ladNTo = 4; SX.ladUp = SX.ladUpTo = 1; mood('dim', 1.2); SX.windTo = 1; SX.snowTo = 1; SX.plumeTo = 2; SX.shakeTo = 1; SX.stormT = 0; look('chopin', () => SUMB(), { ang: 0.6, I: 0.6 }); } },          // Climbing Qomolangma is dangerous：风暴横扫山脊，梯子在风里晃
-          { at: 4, run: () => { SX.windTo = 0.45; SX.snowTo = 0.25; SX.shakeTo = 0.3; mood('day', 1); ambSet({ wind: 0.4 }); SX.flow.slice(0, 2).forEach((F, i) => { const x0 = 0.16 + 0.04 * i; pkPut(F, x0, RZ(x0) + 0.012, [SUMX, SUMZ], 0.06 * i); poseSet(F, {}); setFace(F, 'focus'); pkGo(F, [[SUMX - 0.02 - 0.035 * i, SUMZ + 0.016 + 0.008 * i]], 1.5, 0.15 + 0.15 * i, { face: CAMV }); });
+          { at: 4, run: () => { SX.windTo = 0.45; SX.snowTo = 0.25; SX.shakeTo = 0.3; mood('day', 1); SX.flow.slice(0, 2).forEach((F, i) => { const x0 = 0.16 + 0.04 * i; pkPut(F, x0, RZ(x0) + 0.012, [SUMX, SUMZ], 0.06 * i); poseSet(F, {}); setFace(F, 'focus'); pkGo(F, [[SUMX - 0.02 - 0.035 * i, SUMZ + 0.016 + 0.008 * i]], 1.5, 0.15 + 0.15 * i, { face: CAMV }); });
               SX.flow.slice(2, 5).forEach((F, i) => { pkPut(F, ...LG(-0.04 - 0.03 * i, -0.04 + 0.045 * i), [XS + 0.1, ZS - 0.15], 0.06 * i); poseSet(F, { up: 0.5 }); setFace(F, 'focus'); }); look('bal', () => SUMB(), { ang: 0.3, I: 0.8 }); } },          // Some climbers reach the top：两人走上峰顶
           { at: 9, run: () => { for (const F of SX.flow.slice(0, 2)) { poseSet(F, { cheer: 1 }); exprTo(F, 'joy'); } } },          // successfully：举起双臂
           { at: 11, run: () => { SX.flow.slice(2, 5).forEach((F, i) => { exprTo(F, 'sad'); poseSet(F, { bow: 1 }); pkGo(F, [RIDGE(-0.32), RIDGE(-0.5)], 2.4, 0.25 * i, { then: (G2) => pkOut(G2, 0) }); }); look('bal', () => pkTop(SX.flow[3], -0.04), { ang: 0.35, I: 0.85 }); auto2('bal', 'many fail'); } },          // but many fail：三个人看看天，转身往左下撤
           { at: 15, run: () => { pkPut(SX.lone, -0.5, RZ(-0.5), [1, 0]); poseSet(SX.lone, {}); setFace(SX.lone, 'focus'); pkGo(SX.lone, [RIDGE(-0.34, 0.02), LG(-0.05, -0.012)], 1.6, 0, { face: [XS + 0.2, ZS - 0.27] }); look('bal', () => pkTop(SX.lone, -0.04), { ang: 0.3, I: 0.9 }); } },          // Why do people：一个人逆着下撤的人走到梯子下
-          { at: 17, run: () => { SX.windTo = 1; SX.snowTo = 0.8; SX.shakeTo = 1; SX.stormT = 0; ping('gust', 0.6); ambSet({ wind: 0.9 }); pkGo(SX.lone, [[...wXZ(-0.03, -0.01), LEDGE], [...wXZ(-0.024, -0.01), TOPY - 0.005], TOP(0.03, 0.01)], 4.2, 0.2, { steps: 7, face: [SUMX, SUMZ] }); auto2('bal', 'risk their lives'); } },          // risk their lives to climb：一阵雪雾扑来，他抓着梯子一级一级往上爬
+          { at: 17, run: () => { SX.windTo = 1; SX.snowTo = 0.8; SX.shakeTo = 1; SX.stormT = 0; pkGo(SX.lone, [[...wXZ(-0.03, -0.01), LEDGE], [...wXZ(-0.024, -0.01), TOPY - 0.005], TOP(0.03, 0.01)], 4.2, 0.2, { steps: 7, face: [SUMX, SUMZ] }); auto2('bal', 'risk their lives'); } },          // risk their lives to climb：一阵雪雾扑来，他抓着梯子一级一级往上爬
           { at: 22, run: () => { SX.plumeTo = 1.6; look('chopin', () => SUMB(), { ang: 0.3, I: 0.8 }); } },          // the highest mountain：旗云又亮又长
           { at: 28, run: () => { SX.windTo = 0.5; SX.snowTo = 0.2; SX.shakeTo = 0.2; poseSet(SX.lone, { up: 1 }); exprTo(SX.lone, 'listen'); look('bal', () => pkTop(SX.lone, -0.04), { ang: 0.22, I: 0.9 }); } },          // It is because：他翻上岩壁顶，抬头望峰顶
-          { at: 32, run: () => { auto2('bal', 'curiosity and ambition'); poseSet(SX.lone, {}); exprTo(SX.lone, 'focus'); SX.windTo = 0.3; SX.snowTo = 0; ambSet({ wind: 0.3 }); mood('day', 1); pkGo(SX.lone, [RIDGE(0.0, 0.006), RIDGE(0.1, 0.01)], 4.0, 0); } },          // curiosity and ambition：他朝峰顶迈步，风小下去
-          { at: 38, run: () => { handTo('A'); SX.plumeTo = 0.6; SX.shakeTo = 0; ambSet({ wind: 0.2 }); } },          // Or, as：山脊沉进云海，整座北坡露出来
+          { at: 32, run: () => { auto2('bal', 'curiosity and ambition'); poseSet(SX.lone, {}); exprTo(SX.lone, 'focus'); SX.windTo = 0.3; SX.snowTo = 0; mood('day', 1); pkGo(SX.lone, [RIDGE(0.0, 0.006), RIDGE(0.1, 0.01)], 4.0, 0); } },          // curiosity and ambition：他朝峰顶迈步，风小下去
+          { at: 38, run: () => { handTo('A'); SX.plumeTo = 0.6; SX.shakeTo = 0; } },          // Or, as：山脊沉进云海，整座北坡露出来
           { at: 43, run: () => { pkPut(SX.mal, -0.2, 0.045, [0.6, 1.4], 0.1); poseSet(SX.mal, {}); setFace(SX.mal, 'smile'); look('bal', () => pkTop(SX.mal, -0.04), { ang: 0.22, I: 1.0 }); } },          // George Mallory：前景乱石滩上站着马洛里
           { at: 45, run: () => { poseSet(SX.mal, { talk: 1 }); exprTo(SX.mal, 'joy'); } },          // put it：面向我们说
           { at: 48, run: () => { pkTurn(SX.mal, SAX + 0.1, SAZ); poseSet(SX.mal, {}); } },
-          { at: 50, run: () => { SX.sunTo = 1; mood('gold', 0.8); SX.plumeTo = 1; ambSet({ wind: 0.15 }); SX.mal.pointT = SUMA(); poseSet(SX.mal, { point: 1, up: 0.6 }); look('chopin', () => SUMA(), { ang: 0.3, I: 1.1 }); auto2('bal', '“because it’s there”'); } },          // because it’s there：他指向山，阳光从峰顶一路扫下北坡（高光）
+          { at: 50, run: () => { SX.sunTo = 1; mood('gold', 0.8); SX.plumeTo = 1; SX.mal.pointT = SUMA(); poseSet(SX.mal, { point: 1, up: 0.6 }); look('chopin', () => SUMA(), { ang: 0.3, I: 1.1 }); auto2('bal', '“because it’s there”'); } },          // because it’s there：他指向山，阳光从峰顶一路扫下北坡（高光）
         ],
         tableau: [() => {}, () => {}, () => {}, () => {}, () => {}],
       },
@@ -1350,7 +1343,7 @@ export default {
           const n = 4, st = (Math.floor(Math.min(0.999, k2) * n) + ease(clamp01(((k2 * n) % 1) * 1.5))) / n, mid = wP(-0.018, -0.035, TOPY - 0.08), top = wP(0.03, -0.03, TOPY);
           const p = k2 < 0.8 ? sh.clone().lerp(mid, Math.min(1, st / 0.8)) : mid.clone().lerp(top, clamp01((k2 - 0.8) / 0.2)); Q.root.position.copy(p); Q.root.rotation.y = WYAW; Q.climbing = k2 < 0.98;
           const ph = (k2 * n) % 1; Q.pz = ph < 0.35 && k2 < 0.55 ? { hammer: 1 } : { climb: 1 }; SX.pitons[0].visible = k2 > 0.12; SX.pitons[1].visible = k2 > 0.38;
-          if (!SX.ham0 && k2 > 0.05) { SX.ham0 = true; ping('hammer', 0.5); } if (!SX.ham1 && k2 > 0.3) { SX.ham1 = true; ping('hammer', 0.5); }
+          if (!SX.ham0 && k2 > 0.05) { SX.ham0 = true; } if (!SX.ham1 && k2 > 0.3) { SX.ham1 = true; }
           if (k2 >= 0.999) { Q.ride = null; Q.climbing = false; pkStand(Q, ...TOP(0.03, -0.03)); Q.root.rotation.y = 0.2; Q.pz = { pull: 1 }; SX.quOn = SX.quOnTo = 0; SX.ham0 = SX.ham1 = false; SX.upT = 0; SX.ropeFrom = Q; poseSet(SX.liu, {}); } }
         if (Q.climbing) for (const i of [0, 1]) { const ph = Math.sin(t * 6 + i * Math.PI); Q.thigh[i].rotation.set(-0.4 - 0.3 * ph, 0, 0); Q.shin[i].rotation.set(0.5 + 0.3 * ph, 0, 0); } }
       // 屈银华上去以后：贡布、王富洲顺着绳子上去，最后三人用绳子把刘连满拉上来
@@ -1395,7 +1388,7 @@ export default {
         const flap = dn > 0.05 ? 0.2 : Math.sin(t * (22 + 22 * up)) * (0.7 + 0.3 * up); SX.wings[0].rotation.z = flap; SX.wings[1].rotation.z = -flap; if (u >= 1) SX.birdT = -1; }
       // 梯子：扛在肩上 → 平台上一节节拉开 → 转起来靠到岩壁上；风大时晃
       { const g = SX.pc.ladder.g; SX.ladN = SX.ladNTo > SX.ladN ? Math.min(SX.ladNTo, SX.ladN + dt / 0.32) : SX.ladNTo; SX.ladUp = SX.ladUpTo > SX.ladUp ? Math.min(SX.ladUpTo, SX.ladUp + dt / 1.1) : SX.ladUpTo;
-        if (SX.ladNTo > 0) { for (let k = 1; k <= LADS; k++) { const key = 'clk' + k; if (SX.ladN >= k - 0.02 && !SX[key]) { SX[key] = true; if (k > 1) ping('clank', 0.55); } } } else for (let k = 1; k <= LADS; k++) SX['clk' + k] = false;
+        if (SX.ladNTo > 0) { for (let k = 1; k <= LADS; k++) { const key = 'clk' + k; if (SX.ladN >= k - 0.02 && !SX[key]) { SX[key] = true; } } } else for (let k = 1; k <= LADS; k++) SX['clk' + k] = false;
         if (SX.carryLad && SX.carryLad.root.visible) { const F = SX.carryLad; F.root.updateMatrixWorld(true); const sh = toTH(F.sh[1], 0, 0.012, 0), yaw = F.root.rotation.y; g.position.copy(sh).add(pkV(-Math.sin(yaw) * 0.04, 0, -Math.cos(yaw) * 0.04)); g.rotation.set(Math.PI / 2, yaw, 0); SX.ladSec.forEach((s, i) => { s.visible = true; s.position.y = i * LADL * 0.15; s.scale.y = 0.3; }); }
         else if (g.visible) pkLadPose(Math.max(1, SX.ladN), SX.ladUp);
         SX.shake = damp(SX.shake, SX.shakeTo, 2, dt); if (SX.ladUp >= 1 && SX.shake > 0.01) g.rotation.z = 0.025 * SX.shake * Math.sin(t * 13); }
@@ -1829,41 +1822,10 @@ function rain(ctx, dest, { level = 0.4 } = {}) {
       return { applause, bell, rain };
     })();
     const SND = { ctx: null, out: null, rain: null };
-    const AMB = { want: undefined, key: '', on: [] };
-    const ambSet = (o, secs) => { AMB.want = o; clearTimeout(AMB.tm); if (o && secs) AMB.tm = setTimeout(() => { AMB.want = undefined; }, secs * 1000); };          // 一阵声音：响 secs 秒后自己淡掉          // 节拍里临时换环境声；null = 没有声音；undefined = 回到这一段的 PX[段].amb
-    const AMBS = (() => {          // 合成的环境声，每种返回 { stop }；音量都很低，压在朗读下面
-      const noise = (c) => { const len = c.sampleRate * 2, b = c.createBuffer(1, len, c.sampleRate), d = b.getChannelData(0); for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1; const n = c.createBufferSource(); n.buffer = b; n.loop = true; return n; };
-      const bed = (c, dest, lv, type, f, q) => { const g = c.createGain(); g.gain.setValueAtTime(0.0001, c.currentTime); g.gain.linearRampToValueAtTime(lv, c.currentTime + 1.2); g.connect(dest); const n = noise(c), fl = c.createBiquadFilter(); fl.type = type; fl.frequency.value = f; fl.Q.value = q; n.connect(fl).connect(g); n.start(); return { g, n, fl }; };
-      const fadeStop = (c, g, extra) => { const t = c.currentTime; g.gain.cancelScheduledValues(t); g.gain.setValueAtTime(Math.max(0.0001, g.gain.value), t); g.gain.linearRampToValueAtTime(0.0001, t + 1.2); setTimeout(() => { try { extra?.(); g.disconnect(); } catch {} }, 1300); };
-      const wind = (c, dest, lv) => { const B = bed(c, dest, lv, 'bandpass', 420, 0.7); const lfo = c.createOscillator(), lg = c.createGain(); lfo.frequency.value = 0.13; lg.gain.value = 260; lfo.connect(lg).connect(B.fl.frequency); lfo.start(); const lfo2 = c.createOscillator(), lg2 = c.createGain(); lfo2.frequency.value = 0.07; lg2.gain.value = lv * 0.5; lfo2.connect(lg2).connect(B.g.gain); lfo2.start(); return { stop: () => fadeStop(c, B.g, () => { B.n.stop(); lfo.stop(); lfo2.stop(); }) }; };          // 风：一阵一阵
-      const chirps = (c, dest, lv, mk) => { const g = c.createGain(); g.gain.value = lv; g.connect(dest); let dead = false, tm = 0; const go = () => { if (dead) return; mk(c, g); tm = setTimeout(go, 400 + Math.random() * 1600); }; tm = setTimeout(go, 300); return { stop: () => { dead = true; clearTimeout(tm); fadeStop(c, g); } }; };
-      const birds = (c, dest, lv) => chirps(c, dest, lv, (c, g) => { const t = c.currentTime, n = 2 + Math.floor(Math.random() * 4), f0 = 2600 + Math.random() * 1800; for (let i = 0; i < n; i++) { const o = c.createOscillator(), e = c.createGain(), t0 = t + i * 0.09; o.type = 'sine'; o.frequency.setValueAtTime(f0, t0); o.frequency.exponentialRampToValueAtTime(f0 * (1.2 + Math.random() * 0.4), t0 + 0.05); e.gain.setValueAtTime(0.0001, t0); e.gain.linearRampToValueAtTime(0.25, t0 + 0.01); e.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.07); o.connect(e).connect(g); o.start(t0); o.stop(t0 + 0.08); } });          // 鸟叫：一串短促的啾啾
-      const crickets = (c, dest, lv) => chirps(c, dest, lv, (c, g) => { const t = c.currentTime; for (let i = 0; i < 3; i++) { const o = c.createOscillator(), e = c.createGain(), t0 = t + i * 0.06; o.frequency.value = 4400; e.gain.setValueAtTime(0.0001, t0); e.gain.linearRampToValueAtTime(0.18, t0 + 0.008); e.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.04); o.connect(e).connect(g); o.start(t0); o.stop(t0 + 0.05); } });          // 夜里的虫鸣
-      const crowd = (c, dest, lv) => { const B = bed(c, dest, lv, 'bandpass', 700, 0.9); const lfo = c.createOscillator(), lg = c.createGain(); lfo.frequency.value = 0.4; lg.gain.value = lv * 0.35; lfo.connect(lg).connect(B.g.gain); lfo.start(); return { stop: () => fadeStop(c, B.g, () => { B.n.stop(); lfo.stop(); }) }; };          // 人群的嗡嗡声
-      const water = (c, dest, lv) => { const B = bed(c, dest, lv, 'highpass', 1200, 0.5); return { stop: () => fadeStop(c, B.g, () => B.n.stop()) }; };          // 流水、海浪远处的沙沙
-      const fire = (c, dest, lv) => { const B = bed(c, dest, lv * 0.6, 'lowpass', 500, 0.5); const C = chirps(c, dest, lv, (c, g) => { const t = c.currentTime, n = noise(c), e = c.createGain(); e.gain.setValueAtTime(0.5, t); e.gain.exponentialRampToValueAtTime(0.0001, t + 0.03); n.connect(e).connect(g); n.start(t); n.stop(t + 0.04); }); return { stop: () => { C.stop(); fadeStop(c, B.g, () => B.n.stop()); } }; };          // 火：低低的呼呼声加噼啪
-      return { wind, birds, crickets, crowd, water, fire, rain: (c, dest, lv) => AGY.rain(c, dest, { level: lv }), applause: (c, dest, lv) => { AGY.applause(c, dest, { seconds: 4, people: 30 }); return { stop() {} }; } };
-    })();
     const sndCtx = () => { if (!SND.ctx) { try { SND.ctx = new (window.AudioContext || window.webkitAudioContext)(); SND.out = SND.ctx.createGain(); SND.out.gain.value = 1.0; SND.out.connect(SND.ctx.destination); } catch { return null; } } if (SND.ctx.state === 'suspended') SND.ctx.resume?.(); return SND.ctx; };
     const sfx = (kind) => {
       if (FF || !S.L.snd) return; const c = sndCtx(); if (!c) return;
       if (kind === 'applause') { const el = (SND.clap ??= Object.assign(new Audio(AUD + 'sfx_applause2.m4a'), { preload: 'auto' })); el.volume = 0.55; try { el.currentTime = 0; } catch {} el.play().catch(() => {}); } else if (kind === 'bell') AGY.bell(c, SND.out, { strikes: 2, distance: 0.7 });
-    };
-    const ping = (kind, lv = 0.5) => {          // 单次音效：hammer 锤钉、clank 金属扣上、rocks 碎石滚落、gust 一阵风、thud 落地；只在朗读时响
-      if (FF || !S.L.snd || S.mode !== 'play') return; const c = sndCtx(); if (!c) return; const t = c.currentTime + 0.01, g = c.createGain(); g.gain.value = lv; g.connect(SND.out);
-      const tone = (f, t0, dur, type = 'sine', a = 0.5) => { const o = c.createOscillator(), e = c.createGain(); o.type = type; o.frequency.setValueAtTime(f, t0); e.gain.setValueAtTime(0.0001, t0); e.gain.linearRampToValueAtTime(a, t0 + 0.003); e.gain.exponentialRampToValueAtTime(0.0001, t0 + dur); o.connect(e).connect(g); o.start(t0); o.stop(t0 + dur + 0.02); };
-      const burst = (t0, dur, f, q, a = 0.6, type = 'bandpass') => { const len = Math.ceil(c.sampleRate * dur), b = c.createBuffer(1, len, c.sampleRate), d = b.getChannelData(0); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 2); const n = c.createBufferSource(), fl = c.createBiquadFilter(), e = c.createGain(); n.buffer = b; fl.type = type; fl.frequency.value = f; fl.Q.value = q; e.gain.value = a; n.connect(fl).connect(e).connect(g); n.start(t0); };
-      if (kind === 'hammer') { tone(2400, t, 0.18, 'triangle', 0.4); tone(3700, t, 0.1, 'sine', 0.2); burst(t, 0.03, 3000, 1, 0.5); }
-      else if (kind === 'clank') { tone(880, t, 0.3, 'triangle', 0.35); tone(1390, t, 0.22, 'sine', 0.2); burst(t, 0.02, 2000, 1.5, 0.4); }
-      else if (kind === 'rocks') { for (let i = 0; i < 7; i++) burst(t + i * (0.06 + Math.random() * 0.1), 0.05 + Math.random() * 0.05, 500 + Math.random() * 900, 2, 0.5 - i * 0.05); }
-      else if (kind === 'gust') { const len = Math.ceil(c.sampleRate * 1.8), b = c.createBuffer(1, len, c.sampleRate), d = b.getChannelData(0); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.sin((Math.PI * i) / len); const n = c.createBufferSource(), fl = c.createBiquadFilter(); n.buffer = b; fl.type = 'bandpass'; fl.frequency.setValueAtTime(300, t); fl.frequency.linearRampToValueAtTime(900, t + 0.9); fl.frequency.linearRampToValueAtTime(350, t + 1.8); fl.Q.value = 0.8; n.connect(fl).connect(g); n.start(t); }
-      else if (kind === 'thud') { tone(90, t, 0.25, 'sine', 0.6); burst(t, 0.06, 400, 1, 0.4, 'lowpass'); }
-    };
-    const ambSync = () => {
-      const base = (PX[CUR] || {}).amb, spec = AMB.want !== undefined ? AMB.want : (base && base.bed ? base : null), on = !FF && S.L.snd && S.mode === 'play' && spec, key = on ? JSON.stringify(spec) : '';
-      if (key === AMB.key) return; AMB.key = key; for (const h of AMB.on) h.stop(); AMB.on = [];
-      if (!on) return; const c = sndCtx(); if (!c) return;
-      for (const [k, lv] of Object.entries(spec)) if (AMBS[k] && typeof lv === 'number' && lv > 0) { try { AMB.on.push(AMBS[k](c, SND.out, Math.min(0.6, lv) * 0.3)); } catch (e) { console.warn('[u7stage] amb', k, e); } }
     };
     const rainSync = () => { const want = !FF && S.L.snd && S.mode === 'play' && SX.rain && SX.rain.visible; if (want && !SND.rain) { const c = sndCtx(); if (c) SND.rain = AGY.rain(c, SND.out, { level: 0.25 }); } else if (!want && SND.rain) { SND.rain.stop(); SND.rain = null; } };
     let btn = null, expBtn = null;
@@ -1971,7 +1933,7 @@ function rain(ctx, dest, { level = 0.4 } = {}) {
       WAVE.t = -1; WAVE.hit = false; WAVE.m.material.opacity = 0;
       Object.assign(OBJ, { fiddle: 0, fiddleTo: 0, spin: 0, spinTo: 0, lean: 0, leanTo: 0, clap: 0, clapTo: 0, pl: 0, plTo: 0, glow: 0, glowTo: 0, dais: 0, daisTo: 0, chand: 0, chandTo: 0, roof: 1, roofTo: 1 });
       Object.assign(OV, { readT: -1, chunk: -1, upto: null, marks: -1, tap: null, sel: null });
-      mood('day'); MOOD.setRGB(1, 1, 1); SKY.f.setRGB(1, 1, 1); SKY.b.setRGB(1, 1, 1); SKY.far = 0; AMB.want = undefined;
+      mood('day'); MOOD.setRGB(1, 1, 1); SKY.f.setRGB(1, 1, 1); SKY.b.setRGB(1, 1, 1); SKY.far = 0;
       SP.follow = null; SP.Ito = 0; S.bi = 0; S.wi = -1; S.si = 0; S.pulsed.clear(); S.sayEnd = 0; FZ = null;
       if (SX.all) { sxReset(); OBJ.piano.g.position.set(-0.27, 0, -0.16); OBJ.FG.position.set(0, OBJ.FG.position.y, 0.07); WAVE.m.position.set(-0.27, 0.006, -0.16); }
       syncOverlay();
@@ -2940,12 +2902,12 @@ function rain(ctx, dest, { level = 0.4 } = {}) {
           return false;
         },
       },
-      dispose() { perfRestore(); PINS.el?.remove(); hlClear(); if (SND.rain) SND.rain.stop(); for (const h of AMB.on) h.stop(); SND.ctx?.close?.(); if (TB.popClose) removeEventListener('pointerdown', TB.popClose); PNL.style?.remove(); TB.el?.remove(); TB.ex?.remove(); TB.pop?.remove(); PC.el?.remove(); WC.box?.remove(); wcClose(false); wcClose(true); removeEventListener('resize', pcPlace); dead = true; if (STY.ws) STY.ws.dispose(); removeEventListener('keydown', onKey); audio.pause(); audio.src = ''; spot.dispose?.(); candle.dispose?.(); const c = document.getElementById('c'); if (c && S.hover) c.style.cursor = ''; },
+      dispose() { perfRestore(); PINS.el?.remove(); hlClear(); if (SND.rain) SND.rain.stop(); SND.ctx?.close?.(); if (TB.popClose) removeEventListener('pointerdown', TB.popClose); PNL.style?.remove(); TB.el?.remove(); TB.ex?.remove(); TB.pop?.remove(); PC.el?.remove(); WC.box?.remove(); wcClose(false); wcClose(true); removeEventListener('resize', pcPlace); dead = true; if (STY.ws) STY.ws.dispose(); removeEventListener('keydown', onKey); audio.pause(); audio.src = ''; spot.dispose?.(); candle.dispose?.(); const c = document.getElementById('c'); if (c && S.hover) c.style.cursor = ''; },
       update(dtReal) {
         if (dead) return; SELF = this;
         if (!ready) { const b = bk(), A = globalThis.__lb?.live?.active; if (!b || !A?.to || A.inst?.group !== root) return; S1 = A.s; ORIGIN.copy(A.to); Wd.scale.setScalar(1 / S1); build(); ready = true; setPara(START, false); setStyle('mist'); warmAll(); setFrame('all', DIR.open); prewarm?.(); }          // 按活页最后摆好的位置和缩放算（打开时它正从书上的那一处飞过来、放大，不能用当时的世界坐标）
         S.ts = damp(S.ts, S.tsTo, S.tsTo < S.ts ? 2.4 : 4, dtReal); const dt = dtReal * S.ts; S.t += dt; const t = S.t;
-        const dtW = S.mode === 'freeze' ? dtReal : dt; faceTick(dtReal); relTick(dtReal); rainSync(); ambSync(); if (!FF) perfTick(dtReal); if (!FF && PC.el && (PC.n = (PC.n || 0) + 1) % 20 === 0) pcPlace(); if (!FF && S.mode === 'play' && PC.n % 6 === 0) tbSync(); if (!FF && PC.n % 3 === 0) pinsSync();          // 停下来以后点出来的变化（变灰、圆台、波）照常走
+        const dtW = S.mode === 'freeze' ? dtReal : dt; faceTick(dtReal); relTick(dtReal); rainSync(); if (!FF) perfTick(dtReal); if (!FF && PC.el && (PC.n = (PC.n || 0) + 1) % 20 === 0) pcPlace(); if (!FF && S.mode === 'play' && PC.n % 6 === 0) tbSync(); if (!FF && PC.n % 3 === 0) pinsSync();          // 停下来以后点出来的变化（变灰、圆台、波）照常走
         // 读到哪
         if (S.mode === 'play') {
           if (fake && !fake.paused) fake.t += dtReal * S.rate;
@@ -3040,7 +3002,7 @@ function rain(ctx, dest, { level = 0.4 } = {}) {
         get MEL() { return MEL; }, get perf() { return { lvl: PERF.lvl, pr: PERF.R?.getPixelRatio(), ema: +(PERF.ema * 1000).toFixed(1) }; },
         get G() { return { grow: G.grow, growTo: G.growTo, y: OBJ.ground.position.y, vis: OBJ.ground.visible, up: PIECES.filter((P) => P.to > 0).length, fl: PIECES.map((P, i) => P.fl ? i + ':' + P.area.toFixed(2) + ':' + P.to : '').filter(Boolean).join(' '), par: OBJ.ground.parent === TH, inTH: OBJ.ground.parent?.type, ru: GU.uGrow.value, fls: PIECES.filter((P) => P.fl).length, sc: OBJ.ground.scale.x, mat: OBJ.ground.material === groundMat }; },
         para: (k) => setPara(k),
-        ents: () => ENTS(), seek: (t) => seekTo(t, 'stop'), mood: (k) => mood(k), fx: { inkLine, ping, pageBase, sky: (v) => { SKY.on = !!v; }, restyle: () => { if (STY.ws) STY.ws.apply(TH); }, glowPool, glowHalo, figure, poseSet, poseTick, exprTo, ambSet, get PX() { return PX; }, get TH() { return TH; } }, get total() { return TOTAL; },          // 检查脚本用：这一课的东西、拨到第几秒
+        ents: () => ENTS(), seek: (t) => seekTo(t, 'stop'), mood: (k) => mood(k), fx: { inkLine, pageBase, sky: (v) => { SKY.on = !!v; }, restyle: () => { if (STY.ws) STY.ws.apply(TH); }, glowPool, glowHalo, figure, poseSet, poseTick, exprTo, get PX() { return PX; }, get TH() { return TH; } }, get total() { return TOTAL; },          // 检查脚本用：这一课的东西、拨到第几秒
         style: (m) => setStyle(m),
         exp: { open: (si) => expOpen(si), step: (d) => expStep(d), close: () => expClose(), tap: (id) => expTap(expBy(id)), set: (v) => expSet(v) },
         layer: (key, on) => { S.L[key] = on; layerSync(); },
