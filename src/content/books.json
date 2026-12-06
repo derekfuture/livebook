@@ -4881,18 +4881,6 @@
     "fig": "Section B 1b",
     "sec": "Unit 7 A Good Read",
     "cap": "Section B 1b · 翻开活页"
-   },
-   "u4peak3": {
-    "title": "Reaching New Heights（登上珠峰）",
-    "fig": "Section B 1b",
-    "sec": "Unit 4 The Wonders of Nature",
-    "cap": "Section B 1b · 翻开活页（试跑）"
-   },
-   "u4peak4": {
-    "title": "Reaching New Heights（登上珠峰）",
-    "fig": "Section B 1b",
-    "sec": "Unit 4 The Wonders of Nature",
-    "cap": "Section B 1b · 翻开活页（试跑 4）"
    }
   },
   "spots": [
@@ -4918,30 +4906,6 @@
      230
     ],
     "label": "Section B 1b · 翻开活页",
-    "noFigure": true
-   },
-   {
-    "lesson": "u4peak3",
-    "page": 44,
-    "bbox": [
-     172,
-     308,
-     325,
-     330
-    ],
-    "label": "Section B 1b · 翻开活页（试跑）",
-    "noFigure": true
-   },
-   {
-    "lesson": "u4peak4",
-    "page": 44,
-    "bbox": [
-     172,
-     308,
-     325,
-     330
-    ],
-    "label": "Section B 1b · 翻开活页（试跑 4）",
     "noFigure": true
    }
   ]
