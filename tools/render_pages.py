@@ -309,6 +309,14 @@ BOOKS = {
         "units": [("Starter Unit 1 Hello!", 1), ("Starter Unit 2 Keep Tidy!", 7), ("Starter Unit 3 Welcome!", 13), ("Unit 1 You and Me", 19), ("Unit 2 We’re Family!", 27),
                   ("Unit 3 My School", 35), ("Unit 4 My Favourite Subject", 43), ("Unit 5 Fun Clubs", 51), ("Unit 6 A Day in the Life", 59), ("Unit 7 Happy Birthday!", 67)],
     },
+    "yingyu-7x": {
+        "title": "英语 七年级下册",
+        "publisher": "人民教育出版社",
+        "pdf": pdf_path("yingyu-7x"),
+        "page_offset": 8,
+        "units": [("Unit 1 Animal Friends", 1), ("Unit 2 No Rules, No Order", 9), ("Unit 3 Keep Fit", 17), ("Unit 4 Eat Well", 25),
+                  ("Unit 5 Here and Now", 33), ("Unit 6 Rain or Shine", 41), ("Unit 7 A Day to Remember", 49), ("Unit 8 Once upon a Time", 57)],
+    },
     "yingyu-8x": {
         "title": "英语 八年级下册",
         "publisher": "人民教育出版社",

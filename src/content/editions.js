@@ -7,6 +7,7 @@ const YEAR = '2024 年新版（封面印有“国家教材委员会专家委员�
 
 export const EDITIONS = {
   'yingyu-7s': { name: '义务教育教科书·英语 七年级 上册', press: PEP, rev: REV, year: '2024 年新版', pages: 138, isbn: '', url: '', login: false },
+  'yingyu-7x': { name: '义务教育教科书·英语 七年级 下册', press: PEP, rev: REV, year: '2025 年新版', pages: 130, isbn: '', url: '', login: false },
   'yingyu-8x': { name: '义务教育教科书·英语 八年级 下册', press: PEP, rev: REV, year: '2025 年新版', pages: 154, isbn: '', url: '', login: false },
   'yingyu-8s': { name: '义务教育教科书·英语 八年级 上册', press: PEP, rev: REV, year: '2025 年新版', pages: 150, isbn: '', url: '', login: false },
   'yingyu-9s': { name: '义务教育教科书·英语 九年级 上册', press: PEP, rev: REV, year: '2025 年新版', pages: 142, isbn: '', url: SMARTEDU('7055a895-2dbd-8b3d-4988-6c357fe5dae1'), login: false },
