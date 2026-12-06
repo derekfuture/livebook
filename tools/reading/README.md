@@ -111,7 +111,7 @@ python3 tools/reading/check/flash.py <目录>/meta.json  # 按帧找闪烁
 
 **读后练习**（`exercise.json`）
 - `ideas`：段意配对，一段一条（`[段, 大意]`）。几段合一个大意时，用 `more` 的配对来做，`ideas` 留空。
-- `tf`：判断题 `[句子, 对错, 段]`。
+- `tf`：判断题 `[句子, 对错, 段, 订正?]`。错句写上第 4 项（订正后的正确句子），答对后显示出来（课本要求 correct the false statements 时要写）。
 - `more`：`{type: 'match', no, q, zh, pairs: [[左, 右, 段?], …]}` 任意两列配对；`{type: 'cloze', no, q, zh, items: [['带 ___ 的句子', '答案', 段?], …], extra: [干扰词…]}` 选词填空。
 - `no`：`{ideas: '1c', tf: '1d'}` 题号；`notes`：每段一条段意，面板上显示（不写就用 `ideas` 那条）。
 - 课本的表格题按内容改成配对或填空；问答题能改成填空的改，开放讨论题不放；不编新内容。
