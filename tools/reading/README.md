@@ -104,6 +104,7 @@ python3 tools/reading/check/flash.py <目录>/meta.json  # 按帧找闪烁
 
 **`entmap.json`**
 - `focus`：停在第几个词读完后 0.9 秒，最多停到下一句开头前。点名词时画面会往后多走约一秒。
+- `ground`：介词的参照物（ent 名）。点介词时，`ent`（说的那一头）亮得足，`ground` 淡淡地亮，其余都退成浅灰，关系靠东西摆的位置读出来。例：There’s a sports field next to the teachers’ building → `ent: 操场, ground: 教师楼`。
 - `play`：再演一遍从第几个词开始。动词只要有 `ent`，默认从它自己开始；没有可见过程的动词写 `play: false`。
 - `viz`：本课 `LESSON_VIZ(name)` 实现的关系效果。
 - `pins`：`{ent: '名字'}`，只写名字。点画面时用它找回词；暂停且没选词时，前 4 个会作为名字小标签浮在东西头上，所以前 4 个放一直在场的主角。
