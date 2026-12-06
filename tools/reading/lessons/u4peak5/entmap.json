@@ -341,12 +341,12 @@
     "scene": ""
    },
    "66": {
-    "ent": "step",
+    "ent": "mountain",
     "focus": 67,
     "scene": ""
    },
    "67": {
-    "ent": "step",
+    "ent": "mountain",
     "focus": 67,
     "scene": ""
    },
@@ -369,7 +369,6 @@
   "pins": {
    "mountain": "Mount Qomolangma",
    "summit": "the top",
-   "step": "high cliffs",
    "thermo": "–30 degrees",
    "you": "you",
    "best": "the best climbers",
@@ -379,8 +378,7 @@
    "you",
    "best",
    "ledge2",
-   "thermo",
-   "step"
+   "thermo"
   ]
  },
  "p2": {

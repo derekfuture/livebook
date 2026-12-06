@@ -20,7 +20,8 @@
     const evNoise = (x, y) => { const i = Math.floor(x), j = Math.floor(y), fx = x - i, fy = y - j, u = fx * fx * (3 - 2 * fx), v = fy * fy * (3 - 2 * fy), a = evHash(i, j), b = evHash(i + 1, j), c = evHash(i, j + 1), d = evHash(i + 1, j + 1); return a + (b - a) * u + (c - a) * v + (a - b - c + d) * u * v; };
     const evFbm = (x, y) => evNoise(x, y) * 0.55 + evNoise(x * 2.1 + 5.2, y * 2.1 + 1.3) * 0.3 + evNoise(x * 4.3 + 9.1, y * 4.3 + 7.7) * 0.15;
     // ── 山的高度：峰顶金字塔（几块平面取最低 = 硬朗的面和棱）、东北山脊（下段、上段）、第二台阶（雪台、岩壁、台阶顶）取最高
-    const EVP = [[0, 1, 1.0], [-0.95, 0.31, 1.25], [1, 0.25, 1.35], [0, -1, 1.5]].map(([dx, dz, s]) => { const l = Math.hypot(dx, dz); return [dx / l, dz / l, s]; });
+    const EVP = [[0, 1, 1.0], [-0.95, 0.31, 1.25], [1, 0.25, 0.55], [0, -1, 1.5]]          // 西边坡缓：峰顶往右是一道高高的山肩，一直伸出画面（看到的是走近了的山的上半截）
+.map(([dx, dz, s]) => { const l = Math.hypot(dx, dz); return [dx / l, dz / l, s]; });
     const evPyr = (x, z) => { let h = 9; for (const [dx, dz, s] of EVP) h = Math.min(h, EV.A[1] - s * ((x - EV.A[0]) * dx + (z - EV.A[2]) * dz)); return h; };
     EV.S0 = evS(-0.30, 0); EV.T1 = evS(0.10, 0); EV.bird = [new V3(-0.1, 0.035, 0.44), new V3(-0.135, EV.ty - 0.05, 0.31), new V3(-0.06, 0.02, 0.5)];
     const EVLOW = [[EV.L0[0], EV.L0[1], -0.05, 0.012], [EV.L1[0], EV.L1[1], 0.05, 0.014], [EV.S0.x, EV.S0.z, EV.ly, 0.03]];          // 下段山脊：从左前方的云里一路上到雪台
@@ -38,27 +39,45 @@
     const evYB = (x) => 0.475 - 0.06 * (x - EV.A[0]);          // 黄带的高度（往右微微下倾）
     const EVC = { rockA: new THREE.Color(0x3d3834), rockB: new THREE.Color(0x5a534c), snowA: new THREE.Color(0xf3f6f8), snowB: new THREE.Color(0xd5dde6), yel: new THREE.Color(0xae8b58), yelB: new THREE.Color(0x8c6d45) };
     // ── 山（一）：峰顶金字塔和山体，大块的硬朗岩面（一面一个颜色：缓的积雪、陡的露岩、黄带）
-    const evCoarse = () => {
-      const X0 = -0.66, X1 = 0.62, Z0 = -0.52, Z1 = 0.46, st = 0.022, nx = Math.round((X1 - X0) / st), nz = Math.round((Z1 - Z0) / st), V = [];
-      const lowC = [EVLOW[0], EVLOW[1], [evS(-0.38, 0).x, evS(-0.38, 0).z, EV.ly - 0.02, 0.02]], upC = EVUP.map(([x, z, y, w]) => [x, z, y - 0.018, w]);
+    const evCoarse = (o = {}) => {
+      const X0 = -0.66, X1 = o.x1 ?? 0.74, Z0 = -0.52, Z1 = 0.46, st = 0.022, nx = Math.round((X1 - X0) / st), nz = Math.round((Z1 - Z0) / st), V = [];
+      const lowC = [EVLOW[0], EVLOW[1], [evS(-0.38, 0).x, evS(-0.38, 0).z, EV.ly - 0.02, 0.02]], upC = EVUP.map(([x, z, y, w]) => [x, z, y - 0.018, w]), ybf = o.yb || evYB, Ay = o.Ay ?? EV.A[1], snLo = o.snowLo ?? 0.52, snHi = o.snowHi ?? 0.76;
+      const hf = o.hf || ((x, z, i, j) => { const p = evPyr(x, z), r = Math.max(evSeg(x, z, lowC), evSeg(x, z, upC)), pd = p >= r, near = Math.hypot(x - EV.A[0], z - EV.A[2]) < 0.03; return Math.max(p, r) + (pd && !near ? (evFbm(x * 9 + 2, z * 9 + 5) - 0.5) * 0.03 + (evHash(i * 7, j * 11) - 0.5) * 0.008 : 0); });
       for (let j = 0; j <= nz; j++) for (let i = 0; i <= nx; i++) {
         const edge = i === 0 || j === 0 || i === nx || j === nz, x = X0 + i * st + (edge ? 0 : (evHash(i, j * 3 + 1) - 0.5) * 0.5 * st), z = Z0 + j * st + (edge ? 0 : (evHash(i * 5 + 2, j) - 0.5) * 0.5 * st);
-        const p = evPyr(x, z), r = Math.max(evSeg(x, z, lowC), evSeg(x, z, upC)), pd = p >= r, near = Math.hypot(x - EV.A[0], z - EV.A[2]) < 0.03;
-        V.push(new V3(x, Math.max(-0.03, Math.max(p, r) + (pd && !near ? (evFbm(x * 9 + 2, z * 9 + 5) - 0.5) * 0.03 + (evHash(i * 7, j * 11) - 0.5) * 0.008 : 0)), z));
+        V.push(new V3(x, Math.max(-0.03, hf(x, z, i, j)), z));
       }
       const vn = V.map(() => new V3()), e1 = new V3(), e2 = new V3(), n = new V3(), Tq = [];
       for (let j = 0; j < nz; j++) for (let i = 0; i < nx; i++) { const a = j * (nx + 1) + i, b = a + 1, c = a + nx + 1, d = c + 1; for (const t of ((i + j) % 2 ? [[a, c, b], [b, c, d]] : [[a, c, d], [a, d, b]])) { Tq.push(t); e1.subVectors(V[t[1]], V[t[0]]); e2.subVectors(V[t[2]], V[t[0]]); n.crossVectors(e1, e2); if (n.y < 0) n.negate(); for (const k of t) vn[k].add(n); } }
-      const snowV = V.map((q, k) => { const ny = vn[k].normalize().y, h = evC(evFbm(q.x * 11 + 4, q.z * 11 + 1) * 1.2 - 0.1), yb = evYB(q.x); if (Math.abs(q.y - yb) < 0.026) return ny > 0.93; if (q.y > yb) return q.y > EV.A[1] - 0.035 ? ny > 0.35 : ny > 0.76 + (h - 0.5) * 0.3; return ny > 0.52 + (h - 0.5) * 0.34; });          // 每个顶点：缓的积雪、陡的露岩（深浅一片片的）
+      const snowV = V.map((q, k) => { const ny = vn[k].normalize().y, h = evC(evFbm(q.x * 11 + 4, q.z * 11 + 1) * 1.2 - 0.1), yb = ybf(q.x); if (Math.abs(q.y - yb) < 0.026) return ny > 0.93; if (q.y > yb) return q.y > Ay - 0.035 ? ny > 0.35 : ny > snHi + (h - 0.5) * 0.3; return ny > snLo + (h - 0.5) * 0.34; });          // 每个顶点：缓的积雪、陡的露岩（深浅一片片的）
       const pos = [], col = [], C = new THREE.Color();
       Tq.forEach((t, fi) => {
         const [a, b, c] = t.map((k) => V[k]); if (Math.max(a.y, b.y, c.y) < 0.02) return; e1.subVectors(b, a); e2.subVectors(c, a); n.crossVectors(e1, e2).normalize(); if (n.y < 0) n.negate();
-        const cx = (a.x + b.x + c.x) / 3, cy = (a.y + b.y + c.y) / 3, cz = (a.z + b.z + c.z) / 3, h = evC(evFbm(cx * 11 + 4, cz * 11 + 1) * 1.2 - 0.1), yb = evYB(cx), band = Math.abs(cy - yb) < 0.026, snow = t.filter((k) => snowV[k]).length >= 2 && !(band && n.y < 0.93);
+        const cx = (a.x + b.x + c.x) / 3, cy = (a.y + b.y + c.y) / 3, cz = (a.z + b.z + c.z) / 3, h = evC(evFbm(cx * 11 + 4, cz * 11 + 1) * 1.2 - 0.1), yb = ybf(cx), band = Math.abs(cy - yb) < 0.026, snow = t.filter((k) => snowV[k]).length >= 2 && !(band && n.y < 0.93);
         C.copy(EVC.rockA).lerp(EVC.rockB, h); if (band) C.copy(EVC.yel).lerp(EVC.yelB, h);          // 黄带：峰顶下一道黄褐色的岩带
         if (snow) C.copy(EVC.snowA).lerp(EVC.snowB, evC((0.95 - n.y) * 2.2) * 0.8 + h * 0.12);
         for (const q of [a, b, c]) { pos.push(q.x, q.y, q.z); col.push(C.r, C.g, C.b); }
       });
       const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); geo.computeVertexNormals();
       const m = M(0xffffff, 0.95, { vertexColors: true, flatShading: true }); m.userData.inkFg = true; const me = new THREE.Mesh(geo, m); me.castShadow = true; me.receiveShadow = true; me.raycast = () => {}; me.userData.noFrame = true; return me;
+    };
+    // ── 整座珠峰（第 1 段、第 5 段最后一句）：从北边看过去的金字塔，东北山脊往左一路下来、西北山脊往右；黄带、斜着积雪的岩层；前景一块雪坡和乱石，人站在上面
+    const EVW = { A: [0.04, 0.66, -0.26] };
+    const EVWP = [[0, 1, 1.25], [-0.95, 0.31, 0.95], [1, 0.25, 1.35], [0, -1, 1.5]].map(([dx, dz, s]) => { const l = Math.hypot(dx, dz); return [dx / l, dz / l, s]; });
+    const evPyrW = (x, z) => { let h = 9; for (const [dx, dz, s] of EVWP) h = Math.min(h, EVW.A[1] - s * ((x - EVW.A[0]) * dx + (z - EVW.A[2]) * dz)); return h; };
+    const EVWNE = [[EVW.A[0], EVW.A[2], EVW.A[1], 0.014], [-0.12, -0.13, 0.5, 0.022], [-0.3, -0.04, 0.36, 0.024], [-0.55, 0.07, 0.04, 0.02]];          // 东北山脊（第二台阶就在这条山脊上）
+    const EVWNW = [[EVW.A[0], EVW.A[2], EVW.A[1], 0.014], [0.22, -0.24, 0.42, 0.02], [0.4, -0.2, 0.2, 0.022], [0.56, -0.15, -0.02, 0.02]];          // 西北山脊
+    const evMoundW = (x, z) => 0.13 - 1.6 * Math.max(0, Math.hypot((x + 0.2) / 1.5, z - 0.26) - 0.075);          // 前景的雪坡（人和温度计站在上面）
+    const evGroundW = (x, z) => Math.max(evPyrW(x, z) - 0.008, evSeg(x, z, EVWNE), evSeg(x, z, EVWNW), evMoundW(x, z));
+    const evYBW = (x) => EVW.A[1] - 0.18 - 0.06 * (x - EVW.A[0]);
+    const evWhole = () => {
+      const g = new THREE.Group();
+      const hf = (x, z, i, j) => { const p = evPyrW(x, z), r = Math.max(evSeg(x, z, EVWNE), evSeg(x, z, EVWNW)), m = evMoundW(x, z), pd = p >= r && p >= m, near = Math.hypot(x - EVW.A[0], z - EVW.A[2]) < 0.03; return Math.max(p, r, m) + (pd && !near ? (evFbm(x * 9 + 7, z * 9 + 3) - 0.5) * 0.03 + (evHash(i * 5, j * 13) - 0.5) * 0.008 : 0); };
+      SX.massifW = evCoarse({ x1: 0.62, hf, yb: evYBW, Ay: EVW.A[1], snowLo: 0.6, snowHi: 0.82 }); g.add(SX.massifW);          // 北壁陡：露出更多深色岩石，雪斜着积在缓的岩层上
+      { const cm = M(0xf2f5f8, 0.9, { flatShading: true }); cm.userData.inkFg = true; SX.capWM = cm; const cg = new THREE.ConeGeometry(0.046, 0.05, 7, 2); SX.capW = new THREE.Mesh(cg, cm); SX.capW.position.set(EVW.A[0], EVW.A[1] - 0.021, EVW.A[2]); SX.capW.castShadow = true; SX.capW.raycast = () => {}; SX.capW.userData.noFrame = true; g.add(SX.capW); }          // 峰顶一顶雪
+      { const pts = []; for (let i = 0; i <= 30; i++) { const r = evAlong(EVWNE.map(([x, z]) => new V3(x, 0, z)), (i / 30) * 0.62); pts.push(new V3(r.p.x, evGroundW(r.p.x, r.p.z) + 0.002, r.p.z)); } g.add(inkLine(pts, 0.0011)); }          // 东北山脊的棱
+      { const rm = M(0x4f4842, 0.92, { flatShading: true }); rm.userData.inkFg = true; [[-0.33, 0.21, 0.026], [-0.31, 0.33, 0.02], [-0.07, 0.2, 0.024], [-0.1, 0.33, 0.018], [-0.36, 0.27, 0.016]].forEach(([x, z, r], i) => { const b = evRock(r * 1.5, r, r * 1.2, 50 + i * 3, rm); b.position.set(x, evGroundW(x, z) + r * 0.3, z); b.rotation.y = i; b.castShadow = true; b.raycast = () => {}; b.userData.noFrame = true; g.add(b); }); }          // 雪坡边上的乱石
+      return g;
     };
     // ── 山（二）：第二台阶一带和通到峰顶的山脊，细网格（人站得准；山脊顶上一线雪檐）
     const evFineMesh = (P, N, M2, hf, mat) => {          // P(i, j) → [x, z, 边缘收进去的程度]；hf(x, z) → 高度
@@ -172,10 +191,14 @@
       SX.anchorP = piece(new THREE.Group(), 0, 0, false);          // 一块看不见的“布景”：台上有它，引擎换段时就不清空（这个地方一直在）
       const place = (SX.place = joint(TH, 0, 0, 0)); place.visible = false; place.scale.set(1, 0.001, 1);
       SX.clouds = evClouds(); place.add(SX.clouds);
-      const mtn = (SX.mtn = joint(place, 0, 0, 0));          // 山（第 1 段从云里升起来；别的段一直在）
+      const mtn = (SX.mtn = joint(place, 0, 0, 0));
+      SX.whole = evWhole(); place.add(SX.whole); SX.whole.visible = false; SX.whole.scale.set(1, 0.001, 1);          // 整座珠峰（和第二台阶这一角轮流在台上）          // 山（第 1 段从云里升起来；别的段一直在）
       SX.massif = evMassif(); mtn.add(SX.massif);
       { const cm = M(0xf2f5f8, 0.9, { flatShading: true }); cm.userData.inkFg = true; SX.capM = cm; const g = new THREE.ConeGeometry(0.044, 0.05, 7, 2), p = g.attributes.position; for (let i = 0; i < p.count; i++) if (p.getY(i) < 0.024) p.setXYZ(i, p.getX(i) * (0.9 + evHash(i, 2) * 0.25), p.getY(i), p.getZ(i) * (0.9 + evHash(i, 5) * 0.25)); g.computeVertexNormals(); SX.cap = new THREE.Mesh(g, cm); SX.cap.position.set(EV.A[0], EV.A[1] - 0.021, EV.A[2]); SX.cap.castShadow = true; SX.cap.raycast = () => {}; SX.cap.userData.noFrame = true; mtn.add(SX.cap); }          // 峰顶那一顶雪（“最高的地方”）
       SX.wall = evWall(); mtn.add(SX.wall); ACT.folk.mats.push(...SX.wallMats);
+      { const pm = envM(0xf4f6f8, 1.0), geo = new THREE.SphereGeometry(1, 16, 10); SX.bank = []; const add = (x, y, z, r) => { const m = new THREE.Mesh(geo, pm); m.scale.set(r * 1.15, r * 0.95, r); m.position.set(x, y, z); m.raycast = () => {}; m.userData.noFrame = true; m.userData.noOutline = true; m.receiveShadow = true; mtn.add(m); SX.bank.push({ m, x, z, ph: SX.bank.length * 1.7 }); };
+        for (let i = 0; i < 60; i++) { const z = -0.46 + evHash(i, 71) * 0.8, x = 0.42 + evHash(i, 72) * 0.32 + (z > 0.1 ? -0.04 : 0), top = evLerp(0.4, 0.15, evC((z + 0.4) / 0.75)) * evLerp(0.75, 1.05, evC((x - 0.42) / 0.3)); add(x, top * (0.5 + 0.45 * evHash(i, 73)), z, 0.035 + evHash(i, 74) * 0.04); }          // 右边一道高高的云墙：山往右没进云里，看不到山脚和完整的三角形
+        for (let i = 0; i < 22; i++) { const x = -0.02 + evHash(i, 75) * 0.5, z = 0.2 + evHash(i, 76) * 0.17; add(x, 0.07 + evHash(i, 77) * 0.07, z, 0.04 + evHash(i, 78) * 0.035); } }          // 前面一道云：北壁往下没进云海
       { const rm = M(0x4f4842, 0.92, { flatShading: true }); rm.userData.inkFg = true; const r = evAlong(EVUPP(), 0.13), d = r.dir.clone().normalize(), p = r.p.clone().add(new V3(d.z, 0, -d.x).multiplyScalar(-0.022)); SX.shelter = new THREE.Group(); [[0, 0, 0.024, 0.02, 0.02], [0.016, -0.004, 0.016, 0.014, 0.015]].forEach(([dx, dz, w, h, dd], i) => { const b = evRock(w, h, dd, 30 + i * 7, rm); b.position.set(dx, h / 2 - 0.004, dz); b.castShadow = true; b.raycast = () => {}; b.userData.noFrame = true; SX.shelter.add(b); }); SX.shelter.position.set(p.x, evGround(p.x, p.z), p.z); SX.shelter.rotation.y = Math.atan2(d.x, d.z); mtn.add(SX.shelter); SX.liuRest = r.p.clone().add(new V3(d.z, 0, -d.x).multiplyScalar(-0.004)).add(d.clone().multiplyScalar(-0.02)); }          // 上段山脊上一块避风的石头（刘连满留守的地方，约 8,700 米）
       { const R = [EV.T1.clone(), new V3(EV.U1[0], 0, EV.U1[1]), new V3(EV.U2[0], 0, EV.U2[1]), new V3(EV.A[0], 0, EV.A[2])], Lr = evPlen(R), pts = []; for (let i = 0; i <= 40; i++) { const r = evAlong(R, (i / 40) * Lr); pts.push(new V3(r.p.x, evH(r.p.x, r.p.z) + 0.002, r.p.z)); } SX.ridgeInk = inkLine(pts, 0.0011); mtn.add(SX.ridgeInk); }          // 东北山脊：从台阶顶一路通到峰顶的那道棱，描一道墨线
       // 雪旗：峰顶往左（东）拖出去的一道雪
@@ -183,9 +206,10 @@
         const gg = new THREE.BufferGeometry(); gg.setAttribute('position', new THREE.BufferAttribute(pos, 3)); SX.plume = new THREE.Points(gg, new THREE.PointsMaterial({ map: soft, size: 0.03, color: 0xffffff, transparent: true, opacity: 0.55, depthWrite: false, toneMapped: false })); SX.plume.frustumCulled = false; SX.plume.userData.noFrame = true; SX.plume.raycast = () => {}; SX.plume.renderOrder = 20; SX.plumeJ = Array.from({ length: N }, (_, i) => [evHash(i, 11), evHash(i, 12) - 0.5, evHash(i, 13) - 0.5]); mtn.add(SX.plume); SX.plumeK = 1; SX.plumeTo = 1;
         const wisp = canvasTex(512, 128, (x, w, h) => { x.clearRect(0, 0, w, h); for (let i = 0; i < 260; i++) { const cx = evHash(i, 31) * w, cy = h * (0.5 + (evHash(i, 32) - 0.5) * 0.7), L = 60 + evHash(i, 33) * 200, th = 4 + evHash(i, 34) * 12, g = x.createLinearGradient(cx - L / 2, 0, cx + L / 2, 0), a = 0.25 + evHash(i, 35) * 0.35; g.addColorStop(0, 'rgba(255,255,255,0)'); g.addColorStop(0.5, `rgba(255,255,255,${a})`); g.addColorStop(1, 'rgba(255,255,255,0)'); x.fillStyle = g; for (const dx of [-w, 0, w]) x.fillRect(cx - L / 2 + dx, cy - th / 2, L, th); } }, [1, 1]);          // 一缕缕被风拉长的雪（左右接得上，可以一直往左流）
         const fade = canvasTex(256, 64, (x, w, h) => { const id = x.createImageData(w, h), d = id.data; for (let yy = 0; yy < h; yy++) for (let xx = 0; xx < w; xx++) { const u = xx / w, v = (yy / h - 0.5) * 2, spread = 0.25 + 0.75 * (1 - u), a = Math.pow(u, 0.7) * Math.exp(-(v * v) / (2 * (0.42 * spread) ** 2)) * Math.min(1, (1 - u) * 14 + 0.2), k = (yy * w + xx) * 4; d[k] = d[k + 1] = d[k + 2] = Math.max(0, Math.min(255, a * 255)); d[k + 3] = 255; } x.putImageData(id, 0, 0); });          // 贴着峰顶最浓，往左越来越散、越淡
-        SX.plumes = [[0.4, 0.1, 1.0, 0.05, 0], [0.3, 0.07, 0.9, 0.08, 0.012], [0.48, 0.14, 0.7, 0.035, -0.012]].map(([L, Hh, op, sp, dy], i) => { const tx = wisp.clone(); tx.needsUpdate = true; tx.wrapS = tx.wrapT = THREE.RepeatWrapping; tx.repeat.set(1.4, 1); const m = new THREE.Mesh(new THREE.PlaneGeometry(L, Hh).translate(-L / 2, 0, 0), new THREE.MeshBasicMaterial({ map: tx, alphaMap: fade, transparent: true, opacity: op, depthWrite: false, toneMapped: false, color: 0xf6f9fc, side: THREE.DoubleSide })); m.position.set(EV.A[0] + 0.004, EV.A[1] - 0.012 + dy, EV.A[2] + 0.004 * i); m.rotation.set(-0.25, 0, 0.07 + 0.03 * i); m.renderOrder = 21; m.raycast = () => {}; m.userData.noFrame = true; m.userData.noOutline = true; m.userData.sp = sp; m.userData.op0 = op; m.userData.rz = m.rotation.z; mtn.add(m); return m; }); }
+        const mkPl = (A, parent) => [[0.4, 0.1, 1.0, 0.05, 0], [0.3, 0.07, 0.9, 0.08, 0.012], [0.48, 0.14, 0.7, 0.035, -0.012]].map(([L, Hh, op, sp, dy], i) => { const tx = wisp.clone(); tx.needsUpdate = true; tx.wrapS = tx.wrapT = THREE.RepeatWrapping; tx.repeat.set(1.4, 1); const m = new THREE.Mesh(new THREE.PlaneGeometry(L, Hh).translate(-L / 2, 0, 0), new THREE.MeshBasicMaterial({ map: tx, alphaMap: fade, transparent: true, opacity: op, depthWrite: false, toneMapped: false, color: 0xf6f9fc, side: THREE.DoubleSide })); m.position.set(A[0] + 0.004, A[1] - 0.012 + dy, A[2] + 0.004 * i); m.rotation.set(-0.25, 0, 0.07 + 0.03 * i); m.renderOrder = 21; m.raycast = () => {}; m.userData.noFrame = true; m.userData.noOutline = true; m.userData.sp = sp; m.userData.op0 = op; m.userData.rz = m.rotation.z; parent.add(m); return m; });
+        SX.plumes = [...mkPl(EV.A, mtn), ...mkPl(EVW.A, SX.whole)]; }
       // 风雪（第 1 段 survive、第 5 段 dangerous）：峰顶一阵横着吹的雪
-      { const N = 150, pos = new Float32Array(N * 3), gg = new THREE.BufferGeometry(); gg.setAttribute('position', new THREE.BufferAttribute(pos, 3)); SX.storm = new THREE.Points(gg, new THREE.PointsMaterial({ map: SX.soft, size: 0.035, color: 0xffffff, transparent: true, opacity: 0, depthWrite: false, toneMapped: false })); SX.storm.frustumCulled = false; SX.storm.userData.noFrame = true; SX.storm.raycast = () => {}; SX.storm.renderOrder = 22; SX.storm.visible = false; SX.stormJ = Array.from({ length: N }, (_, i) => [evHash(i, 41), evHash(i, 42), evHash(i, 43), evHash(i, 44)]); mtn.add(SX.storm);
+      { const N = 150, pos = new Float32Array(N * 3), gg = new THREE.BufferGeometry(); gg.setAttribute('position', new THREE.BufferAttribute(pos, 3)); SX.storm = new THREE.Points(gg, new THREE.PointsMaterial({ map: SX.soft, size: 0.035, color: 0xffffff, transparent: true, opacity: 0, depthWrite: false, toneMapped: false })); SX.storm.frustumCulled = false; SX.storm.userData.noFrame = true; SX.storm.raycast = () => {}; SX.storm.renderOrder = 22; SX.storm.visible = false; SX.stormA = EV.A; SX.stormJ = Array.from({ length: N }, (_, i) => [evHash(i, 41), evHash(i, 42), evHash(i, 43), evHash(i, 44)]); place.add(SX.storm);
         evPropMk('storm', (k, st) => { SX.storm.visible = k > 0.01; SX.stormK = k; SX.stormW = st.wide ?? 0; }); }
       // 星星（夜里出来）
       { const N = 46, pos = new Float32Array(N * 3); for (let i = 0; i < N; i++) { const x = -0.62 + evHash(i, 21) * 1.24, y = 0.22 + evHash(i, 22) * 0.58, z = -0.42 - evHash(i, 23) * 0.2; let hid = false; for (let k = 0; k < 40 && !hid; k++) { const d = k * 0.03, py = y + d * EV.DIR[1], pz = z + d * EV.DIR[2]; if (Math.max(evPyr(x, pz), evSeg(x, pz, EVUP)) > py - 0.03) hid = true; } if (hid) { pos[i * 3 + 1] = -9; continue; } pos[i * 3] = x; pos[i * 3 + 1] = y; pos[i * 3 + 2] = z; } const gg = new THREE.BufferGeometry(); gg.setAttribute('position', new THREE.BufferAttribute(pos, 3)); const starT = canvasTex(64, 64, (x, w, h) => { x.beginPath(); for (let i = 0; i < 8; i++) { const a = (i * Math.PI) / 4 - Math.PI / 2, r = i % 2 ? 7 : 26; x.lineTo(32 + Math.cos(a) * r, 32 + Math.sin(a) * r); } x.closePath(); x.fillStyle = '#fff6d6'; x.fill(); x.lineWidth = 3.5; x.strokeStyle = 'rgba(24,23,28,0.85)'; x.stroke(); });          // 一颗星：四个尖、一圈细墨线（和画风一样）
@@ -203,7 +227,7 @@
       { const rm = M(0xc6a06a, 0.8); rm.userData.inkFg = true; SX.rope = mesh(new THREE.CylinderGeometry(0.0011, 0.0011, 1, 5), rm, SX.wall, -0.012, 0, 0.024); SX.rope.geometry.translate(0, -0.5, 0); SX.rope.visible = false; }          // 从台阶顶垂下来的绳子
       SX.bird = evBirdMake();
       SX.flag = evFlag(); SX.flag.position.set(EV.A[0], evGround(EV.A[0], EV.A[2]) - 0.004, EV.A[2]); SX.flag.visible = false; mtn.add(SX.flag); ACT.chopin.mats.push(...SX.flagMats);
-      SX.thermo = evThermo(); { const p = evS(-0.14, 0.062); SX.thermo.position.set(p.x, evGround(p.x, p.z), p.z); } SX.thermo.visible = false; mtn.add(SX.thermo); ACT.chopin.mats.push(...SX.thermoMats);
+      SX.thermo = evThermo(); SX.thermo.position.set(-0.29, evGroundW(-0.29, 0.3), 0.3); SX.thermo.visible = false; SX.whole.add(SX.thermo); ACT.chopin.mats.push(...SX.thermoMats);
       SX.ladder = evLadder(); SX.ladder.visible = false; mtn.add(SX.ladder); ACT.chopin.mats.push(...SX.ladderMats);
       SX.beacon = evBeacon(); SX.beacon.position.set(EV.A[0] - 0.012, evGround(EV.A[0] - 0.012, EV.A[2] - 0.01) - 0.006, EV.A[2] - 0.01); SX.beacon.visible = false; mtn.add(SX.beacon); ACT.chopin.mats.push(...SX.beaconMats);
       // 第 2 段：1960 年以前的旧脚印（到第二台阶脚下就断了）、那条“死亡之路”
@@ -216,7 +240,7 @@
         const gm = M(0x4a4f58, 0.8, { transparent: true, opacity: 0 }); gm.userData.inkFg = true; SX.roadGM = gm; SX.roadG = new THREE.Mesh(new THREE.TubeGeometry(curve, 160, 0.0038, 5, false), gm); SX.roadG.raycast = () => {}; SX.roadG.userData.noFrame = true; SX.roadG.userData.noOutline = true; SX.roadG.visible = false; mtn.add(SX.roadG); }          // 死亡之路：顺着山脊一路到峰顶，读到时暗下来、发红
       // 第 5 段：罩住峰顶又散开的云
       { const pm = envM(0xf3f5f8, 1.0), geo = new THREE.SphereGeometry(1, 16, 10);
-        const g2 = (SX.capCloud = new THREE.Group()); SX.capP = []; for (let i = 0; i < 20; i++) { const a = (i / 20) * Math.PI * 2 * 1.6, r = 0.022 + evHash(i, 61) * 0.02, m = new THREE.Mesh(geo, pm); m.raycast = () => {}; m.userData.noFrame = true; m.userData.noOutline = true; g2.add(m); SX.capP.push({ m, a, d: 0.035 + evHash(i, 62) * 0.04, y: EV.A[1] - 0.07 + evHash(i, 63) * 0.08, r }); } g2.visible = false; mtn.add(g2); }
+        const g2 = (SX.capCloud = new THREE.Group()); SX.capP = []; for (let i = 0; i < 20; i++) { const a = (i / 20) * Math.PI * 2 * 1.6, r = 0.022 + evHash(i, 61) * 0.02, m = new THREE.Mesh(geo, pm); m.raycast = () => {}; m.userData.noFrame = true; m.userData.noOutline = true; g2.add(m); SX.capP.push({ m, a, d: 0.035 + evHash(i, 62) * 0.04, y: EVW.A[1] - 0.07 + evHash(i, 63) * 0.08, r }); } g2.visible = false; SX.whole.add(g2); }
       // 出场、退场慢慢来的道具（不是一帧出现、一帧消失）
       const sc = (o, k) => { o.visible = k > 0.002; o.scale.setScalar(Math.max(0.001, k)); };
       evPropMk('flag', (k, st) => { const f = SX.flag; f.visible = k > 0.002; if (!f.visible) return; f.scale.set(Math.max(0.001, k), Math.max(0.001, k * (st.pole ?? 1)), Math.max(0.001, k)); const c = st.cloth ?? 1; SX.flagCloth.scale.set(Math.max(0.001, c), Math.max(0.001, 0.25 + 0.75 * c), 1); });
@@ -226,15 +250,15 @@
       evPropMk('thermo', (k, st) => { sc(SX.thermo, k); SX.thermoCol.scale.y = Math.max(0.001, (st.col ?? EVTH.y0) - 0.016); });
       evPropMk('prints', (k, st) => { const g = SX.prints; g.visible = k > 0.002; const T = st.t ?? 99, n = SX.printN; g.children.forEach((m, i) => { const ti = 0.3 + i * 0.115, q = evC((T - ti) / 0.14), last = i === n - 1 ? 1 + 0.5 * Math.sin(evC((T - ti - 0.25) / 0.5) * Math.PI) : 1, sc = (q < 1 ? 1.25 * evSS(q) : 1) * last * k; m.visible = sc > 0.01; m.scale.set(0.0045 * sc, 0.008 * sc, 1); }); });          // 一步一个脚印往上出现，到台阶下最后一个印子顿一下
       evPropMk('road', (k, st) => { const gr = (st.grey ?? 1) * k, rd = (st.red ?? 1); SX.roadG.visible = gr > 0.002; SX.roadGM.opacity = 0.85 * gr; SX.road.visible = k > 0.002 && rd > 0.002; const ic = SX.road.geometry.index.count; SX.road.geometry.setDrawRange(0, Math.floor((ic * rd) / 6) * 6); SX.roadM.opacity = 0.95 * k; });          // 死亡之路：先整条暗下来，再从下往上一路变红
-      evPropMk('capCloud', (k, st) => { const g = SX.capCloud; g.visible = k > 0.002; const part = st.part ?? 0; for (const q of SX.capP) { const d = q.d + part * 0.14, s = q.r * Math.max(0.001, k) * Math.max(0.001, 1 - part); q.m.position.set(EV.A[0] + Math.cos(q.a) * d, q.y + part * 0.03, EV.A[2] + Math.sin(q.a) * d * 0.8); q.m.scale.set(s * 1.3, s * 0.95, s * 1.1); q.m.visible = s > 0.002; } });
+      evPropMk('capCloud', (k, st) => { const g = SX.capCloud; g.visible = k > 0.002; const part = st.part ?? 0; for (const q of SX.capP) { const d = q.d + part * 0.14, s = q.r * Math.max(0.001, k) * Math.max(0.001, 1 - part); q.m.position.set(EVW.A[0] + Math.cos(q.a) * d, q.y + part * 0.03, EVW.A[2] + Math.sin(q.a) * d * 0.8); q.m.scale.set(s * 1.3, s * 0.95, s * 1.1); q.m.visible = s > 0.002; } });
       evPropMk('ladder', (k, st) => { const g = SX.ladder; g.visible = k > 0.002; if (!g.visible) return; const L = evLean(); g.position.copy(st.foot ?? L.foot); const y = (st.dir ?? L.dir).clone().normalize(), x = new V3().crossVectors(y, new V3(0, 1, 0)); if (x.lengthSq() < 1e-4) x.set(EV.v[0], 0, EV.v[1]); x.normalize(); g.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(x, y, new V3().crossVectors(x, y))); g.scale.setScalar(Math.max(0.001, k)); });
       evPropMk('beacon', (k, st) => { const g = SX.beacon; g.visible = k > 0.002; g.scale.set(Math.max(0.001, k), Math.max(0.001, k * (st.rise ?? 1)), Math.max(0.001, k)); const a = st.ant ?? 0; SX.antenna.visible = a > 0.002; SX.antenna.scale.setScalar(Math.max(0.001, a)); for (const m of SX.beaconMats) { m.emissive.setRGB(1, 0.85, 0.5); m.emissiveIntensity = (st.glow ?? 0) * 0.55; } });
-      evPropMk('sun', (k) => { SX.capM.emissive.setRGB(1, 0.78, 0.45); SX.capM.emissiveIntensity = 0.45 * k; });
+      evPropMk('sun', (k) => { for (const m of [SX.capM, SX.capWM]) { m.emissive.setRGB(1, 0.78, 0.45); m.emissiveIntensity = 0.45 * k; } });
       evPropMk('stars', () => {});
     };
     const ensurePaper = () => {};
     const evResetFig = (F) => { F.root.visible = false; F.root.scale.setScalar(1); F.ride = false; F.yawInit = false; F.pz = {}; F.pk = {}; F.lookTo = 0; F.lookY = 0; F.wasVis = false; F.used = -1; F.pointT = null; if (F === SX.mallory) setFace(F, 'neutral'); if (F.boots) { for (const b of F.boots) b.visible = true; for (const f of F.feet) if (f) f.material = F.bootM; } };
-    const sxReset = () => { SX.place.visible = false; SX.placeK = 0; SX.placeTo = 0; SX.place.scale.set(1, 0.001, 1); SX.mtnK = 0; SX.mtnTo = 0; SX.cloudK = 0; SX.cloudTo = 0; SX.plumeK = 0; SX.plumeTo = 0; for (const F of SX.figs) evResetFig(F); for (const k in SX.props) { SX.props[k].k = 0; SX.props[k].set = false; SX.props[k].apply(0, {}); } SX.bird.visible = false; SX.stars.visible = false; SX.on = null; SX.prevT = -1; SX.gust = 0; SX.wxT = null; };
+    const sxReset = () => { SX.place.visible = false; SX.placeK = 0; SX.placeTo = 0; SX.place.scale.set(1, 0.001, 1); SX.mtnK = 0; SX.mtnTo = 0; SX.wholeK = 0; SX.wholeTo = 0; if (SX.whole) { SX.whole.visible = false; SX.whole.scale.set(1, 0.001, 1); } SX.cloudK = 0; SX.cloudTo = 0; SX.plumeK = 0; SX.plumeTo = 0; for (const F of SX.figs) evResetFig(F); for (const k in SX.props) { SX.props[k].k = 0; SX.props[k].set = false; SX.props[k].apply(0, {}); } SX.bird.visible = false; SX.stars.visible = false; SX.on = null; SX.prevT = -1; SX.gust = 0; SX.wxT = null; };
     const KEEP = { p1: [], p2: [], p3: [], p4: [], p5: [] };
     const sceneTo = (key) => {          // 换段：地方一直在；1960 年的四个人从第 2 段接着演到第 3 段，别的人、东西慢慢退场
       PIECES.forEach((P, i) => { if (P.to > 0 && P !== SX.anchorP) sink(P, (i % 5) * 0.05); });
@@ -253,12 +277,12 @@
     const evFol = (fn) => () => Wd.worldToLocal(TH.localToWorld(fn()));
     const look = (key, fn, o = {}) => { SP.follow = evFol(fn); SP.angTo = o.ang ?? 0.35; SP.Ito = 0.35 * (o.I ?? 0.6); };          // 一束很淡的光跟着这一刻的主角
     const evTop = (F, dy = 0.03) => toTH(F.root, 0, F.H * F.root.scale.y + dy, 0);
-    const evPlace = (key) => { rise(SX.anchorP, 0); G.growTo = 0; G.floorTo = 0; blob.userData.to = 0; OBJ.chandTo = 0; SX.place.visible = true; SX.placeTo = 1; SX.cloudTo = 1; if (key !== 'p1') { SX.mtnTo = 1; SX.plumeTo = 1; } SX.on = key; };          // 每一段开头：这个地方在（第 1 段山和雪旗跟着读出来）
+    const evPlace = (key) => { rise(SX.anchorP, 0); G.growTo = 0; G.floorTo = 0; blob.userData.to = 0; OBJ.chandTo = 0; SX.place.visible = true; SX.placeTo = 1; SX.cloudTo = 1; if (key !== 'p1') { SX.mtnTo = 1; SX.wholeTo = 0; SX.plumeTo = 1; } else SX.mtnTo = 0; SX.on = key; };          // 每一段开头：这个地方在（第 1 段山和雪旗跟着读出来）
     const evWallTop = () => toTH(SX.wall, 0, EV.ty - EV.ly + 0.03, 0);
     // 飘出的短语：从它说的那个人、那样东西上方升起来（偏一点，避开脸和正在做的动作）
     const EVPH = [
-      [/wonders/, () => new V3(EV.A[0] + 0.15, EV.A[1] + 0.05, EV.A[2] + 0.05)], [/touch the sky/, () => evTop(SX.pool[0], 0.04).add(new V3(0.11, 0, 0))], [/best climbers/, () => new V3(EV.A[0] + 0.11, EV.A[1] - 0.04, EV.A[2] + 0.1)],
-      [/30 degrees/, () => toTH(SX.thermo, -0.07, 0.14, 0)], [/changeable/, () => new V3(EV.A[0] - 0.13, EV.A[1] + 0.03, EV.A[2] + 0.06)],
+      [/wonders/, () => new V3(EVW.A[0] + 0.17, EVW.A[1] + 0.03, EVW.A[2] + 0.05)], [/touch the sky/, () => evTop(SX.pool[0], 0.04).add(new V3(0.11, 0, 0))], [/best climbers/, () => new V3(EVW.A[0] - 0.2, EVW.A[1] - 0.12, EVW.A[2] + 0.1)],
+      [/30 degrees/, () => toTH(SX.thermo, -0.07, 0.14, 0)], [/changeable/, () => new V3(EVW.A[0] - 0.17, EVW.A[1] + 0.01, EVW.A[2] + 0.06)],
       [/Before 1960/, () => evS(-0.2, -0.07, EV.ly + 0.13)], [/northern side/, () => new V3(0.3, 0.43, 0.05)], [/Death Road/, () => evUpAt(0.12).setY(0.54).add(new V3(-0.1, 0, 0))], [/determined/, () => evTop(SX.gongbu, 0.06).add(new V3(-0.05, 0, 0))],
       [/Second Step|8,600/, () => evWallTop().add(new V3(-0.11, 0.05, 0.02))], [/birds/, () => EV.bird[1].clone().add(new V3(0.11, 0.05, 0))], [/shoulders/, () => evTop(SX.qu, 0.03).add(new V3(-0.11, 0, 0.02))], [/national flag/, () => toTH(SX.flag, 0.08, 0.17, 0)],
       [/brought a ladder/, () => evS(-0.2, -0.02, EV.ly + 0.19)], [/Chinese Ladder/, () => evS(-0.13, -0.04, EV.ty + 0.05)], [/much faster/, () => evS(-0.26, -0.1, EV.ty + 0.03)], [/8,848/, () => new V3(EV.A[0] + 0.23, EV.A[1] + 0.03, EV.A[2] + 0.05)],
@@ -300,7 +324,7 @@
       const sc = s.sc ?? 1; if (sc <= 0.001) return;
       if (s.dress && F.dress !== s.dress) { if (F.root.visible && F.root.scale.x > 0.03) return; evDress(F, s.dress); F.yawInit = false; }
       F.used = SX.fid; F.root.visible = true; F.root.scale.setScalar(Math.max(0.001, sc)); F.ride = !!s.ride; F.root.position.x = s.p.x; F.root.position.z = s.p.z;
-      if (s.ride) F.root.position.y = s.p.y; else F.baseY = evGround(s.p.x, s.p.z);
+      if (s.ride) F.root.position.y = s.p.y; else F.baseY = s.w ? evGroundW(s.p.x, s.p.z) * (SX.wholeE ?? 1) : evGround(s.p.x, s.p.z);
       const d = Math.atan2(Math.sin(s.yaw - F.root.rotation.y), Math.cos(s.yaw - F.root.rotation.y)); F.root.rotation.y += F.yawInit ? d * Math.min(1, SX.dt3 * 7) : d; F.yawInit = true;
       F.lookTo = s.lookTo || 0; F.pointT = s.pointT || null; poseSet(F, s.pose || {}); poseTick(F, SX.t3, SX.dt3); F.ticked = true;
     };
@@ -314,23 +338,25 @@
       if (k2 <= 0) return { p: evS(evLerp(-0.1, -0.043, e), 0, evLerp(EV.ly, EV.ty - 0.01, e)), ride: true, yaw: EV.yawWall, pose: { climb: 1 } };
       const p0 = evS(-0.043, 0, EV.ty), p1 = evAB(topAB); p1.y = evGround(p1.x, p1.z); return { p: p0.clone().lerp(p1, k2), ride: k2 < 1, yaw: EV.yawWall, pose: { walk: 1 } };
     };
+    const evSumW = (i) => new V3(EVW.A[0] + EVS3[i][0], 0, EVW.A[2] + EVS3[i][1]);
+    const evToSummitW = (from, i, T, t0, sp, face = -0.25) => { const w = evWalk([from, evSumW(i)], T, t0, sp); return { p: w.p, yaw: w.done ? evLerp(w.yaw, face, evIn(T, w.tEnd, 0.8)) : w.yaw, pose: w.moving ? { slope: 1 } : {}, done: w.done, w: true }; };          // 整座山上：顺着东北山脊走上峰顶
     const evToSummit = (from, i, T, t0, sp, face = -0.25) => { const pts = [from, new V3(EV.U2[0], 0, EV.U2[1]), evSumP(i)], w = evWalk(pts, T, t0, sp); return { p: w.p, yaw: w.done ? evLerp(w.yaw, face, evIn(T, w.tEnd, 0.8)) : w.yaw, pose: w.moving ? { slope: 1 } : {}, done: w.done, tEnd: w.tEnd }; };
     const evUpAt = (s) => evAlong(EVUPP(), s).p;          // 上段山脊上，从台阶顶往上 s 远的一点
     const evOffUp = (from, T, t0, sp = 0.11) => { const pts = [from, EV.T1.clone(), new V3(EV.U1[0], 0, EV.U1[1]), new V3(EV.U2[0], 0, EV.U2[1])], w = evWalk(pts, T, t0, sp); return { p: w.p, yaw: w.yaw, pose: w.moving ? { slope: 1 } : {}, tEnd: w.tEnd }; };          // 翻上台阶以后顺着山脊往上走
     // ── 第 1 段：珠峰的险
     const evP1 = (T) => {
       const [M0, M1, M2, M3, M4] = SX.pool;
-      if (T > 1.6) SX.mtnTo = 1; if (T > 3.4) SX.plumeTo = 1;          // Mount Qomolangma：珠峰升起；wonders：雪旗拖出来
+      SX.mtnTo = 0; if (T > 1.6) SX.wholeTo = 1; if (T > 3.4) SX.plumeTo = 1; SX.stormA = EVW.A;          // Mount Qomolangma：整座珠峰从云海里升起；wonders：雪旗拖出来
       // you … touch the sky：峰顶一个代表“你”的人，伸手，雪旗从指间吹过；But 时他慢慢淡去
-      { const sc = evIn(T, 6.8, 0.5) * (1 - evIn(T, 9.3, 0.6)), p = new V3(EV.A[0] + 0.004, 0, EV.A[2] + 0.012); evApply(M0, { sc, dress: DR.you, p, yaw: -0.5, pose: T > 8.15 ? { touch: 1, up: 0.5 } : {}, lookTo: T > 8.15 ? -0.3 : 0 }); }
+      { const sc = evIn(T, 6.8, 0.5) * (1 - evIn(T, 9.3, 0.6)), p = new V3(EVW.A[0] + 0.004, 0, EVW.A[2] + 0.012); evApply(M0, { sc, w: true, dress: DR.you, p, yaw: -0.5, pose: T > 8.15 ? { touch: 1, up: 0.5 } : {}, lookTo: T > 8.15 ? -0.3 : 0 }); }
       // only the best climbers reach the top：两个人从山脊上走上峰顶；survive the terrible conditions：风雪大起来，他们蹲下撑住
       const storm = evC((T - 13.3) / 0.4) * (1 - evC((T - 15.0) / 0.6)); if (SX.wxT == null) evProp('storm', storm); SX.gust = Math.max(SX.gust, storm);
-      [M1, M2].forEach((F, i) => { const t0 = 10.2 + i * 0.2, s = evToSummit(evUpAt(0.2 - i * 0.03), i, T, t0, 0.14), crouch = storm > 0.05 || (T > 13.3 && T < 15.3); evApply(F, { sc: evIn(T, t0, 0.5), dress: i ? DR.ochre : DR.teal, p: s.p, yaw: s.yaw, pose: crouch && s.done ? { crouch: 0.7, brace: 1 } : s.pose }); });
-      // temperatures can fall to –30 degrees：雪台上一支温度计，红柱往下掉
+      [M1, M2].forEach((F, i) => { const t0 = 10.2 + i * 0.2, s = evToSummitW(new V3(-0.14 - i * 0.03, 0, -0.12 + i * 0.015), i, T, t0, 0.12), crouch = storm > 0.05 || (T > 13.3 && T < 15.3); evApply(F, { sc: evIn(T, t0, 0.5), w: true, dress: i ? DR.ochre : DR.teal, p: s.p, yaw: s.yaw, pose: crouch && s.done ? { crouch: 0.7, brace: 1 } : s.pose }); });
+      // temperatures can fall to –30 degrees：前景雪坡上一支温度计，红柱往下掉
       { const k = evIn(T, 16.9, 0.5), f = evSS(evC((T - 17.7) / 1.2)); evProp('thermo', k, { col: evLerp(EVTH.y0, EVTH.y30, f) }); }
-      // Climbers must also deal with …：雪台上两个人；thin air 一个弯腰喘；high cliffs 两人仰头看岩壁；changeable weather 云涌上来
+      // Climbers must also deal with …：前景雪坡上两个人；thin air 一个弯腰喘；high cliffs 两人转过去仰头看山；changeable weather 天色压暗、风雪扫过
       const cl = evIn(T, 22.6, 0.6);
-      [[M3, [-0.08, 0.0], DR.navy], [M4, [-0.19, -0.03], DR.sage]].forEach(([F, ab, dr], i) => { const thin = i === 0 && T > 21.8 && T < 23.4; evApply(F, { sc: evIn(T, 20.0 + i * 0.15, 0.5), dress: dr, p: evAB(ab), yaw: evLerp(-0.35 + i * 0.3, 1.25, cl), pose: thin ? { pant: 1, lean: 0.6 } : { up: 0.8 * cl }, lookTo: thin ? 0 : 0.6 * cl }); });
+      [[M3, [-0.22, 0.28], DR.navy], [M4, [-0.13, 0.235], DR.sage]].forEach(([F, xz, dr], i) => { const thin = i === 0 && T > 21.8 && T < 23.4; evApply(F, { sc: evIn(T, 20.0 + i * 0.15, 0.5), w: true, dress: dr, p: new V3(xz[0], 0, xz[1]), yaw: evLerp(-0.35 + i * 0.3, 3.0 - i * 0.25, cl), pose: thin ? { pant: 1, lean: 0.6 } : { up: 0.8 * cl }, lookTo: thin ? 0 : 0.6 * cl }); });
       if (SX.wxT != null) { const w = evC(SX.wxT / 0.6) * (1 - evC((SX.wxT - 2.2) / 2.3)); evProp('storm', Math.max(storm, w), { wide: w }); SX.gust = Math.max(SX.gust, w * 1.2); }          // changeable weather：天色压暗、风雪顺着山脊扫过、雪旗变粗，几秒后慢慢恢复
       if (evCross(13.3)) evSnd('gust', 0.55, 2.0);
     };
@@ -428,6 +454,7 @@
       // Climbing Qomolangma is dangerous：一阵风，雪旗卷下来
       const g = evC((T - 0.4) / 1.6) * (1 - evC((T - 3.0) / 1.2)); SX.gust = Math.max(SX.gust, g); evProp('storm', g * 0.8); if (evCross(0.5)) evSnd('gust', 0.55, 2.6);
       if (T < 15.0) evProp('ladder', 1);          // 后世的梯子：马洛里出场前退场
+      if (T >= 15.6) { SX.mtnTo = 0; SX.wholeTo = 1; SX.stormA = EVW.A; } else { SX.mtnTo = 1; SX.wholeTo = 0; SX.stormA = EV.A; }          // Or, as … George Mallory：台阶这一角沉下去，整座珠峰从云里升起来
       // Some climbers reach the top successfully：峰顶两个人举起双臂（后来进了云里，慢慢淡去）
       [M0, M1].forEach((F, i) => { const t0 = 0.6 + i * 0.2, s = evToSummit(evUpAt(0.13 - i * 0.03), i, T, t0, 0.1), cheer = s.done && T > 4.5; evApply(F, { sc: evIn(T, t0, 0.5) * (1 - evIn(T, 13.4, 0.6)), dress: i ? DR.slate : DR.teal, p: s.p, yaw: s.yaw, pose: cheer ? { cheer: 1, back: 0.3 } : s.pose }); });
       // but many fail：雪台上三个人低头，一个接一个转身往回走
@@ -439,8 +466,8 @@
         if (T > 8.8) { s = evClimbLadder(T, 8.8, 9.9, [0.045, 0.0]); if (T > 10.3) { const k = evIn(T, 10.3, 0.8); s = { ...s, yaw: evLerp(EV.yawWall, 2.45, k), pose: { up: 0.6 * k }, lookTo: 0 }; } }
         evApply(M5, { ...s, sc: evIn(T, t0, 0.5) * (1 - evIn(T, 15.2, 0.5)), dress: DR.ochre }); }
       // George Mallory … put it：马洛里出现在前面，转过来说话；“because it’s there”：他指向峰顶，云散开，阳光照亮峰顶
-      { const k = evIn(T, 16.6, 0.6), p = evS(-0.18, 0.05), tk = evIn(T, 18.5, 0.6), pt = evIn(T, 19.8, 0.5);
-        evApply(SX.mallory, { sc: k, p, yaw: evLerp(evLerp(2.3, -0.25, tk), 0.55, pt), pose: T > 18.5 && T < 19.9 ? { talk: 1 } : T >= 19.9 ? { point: 1 } : {}, pointT: new V3(EV.A[0], EV.A[1] + 0.02, EV.A[2]), lookTo: pt * 0.4 });
+      { const k = evIn(T, 16.9, 0.6), p = new V3(-0.2, 0, 0.27), tk = evIn(T, 18.5, 0.6), pt = evIn(T, 19.8, 0.5);
+        evApply(SX.mallory, { sc: k, w: true, p, yaw: evLerp(evLerp(2.3, -0.25, tk), 0.55, pt), pose: T > 18.5 && T < 19.9 ? { talk: 1 } : T >= 19.9 ? { point: 1 } : {}, pointT: new V3(EVW.A[0], EVW.A[1] + 0.02, EVW.A[2]), lookTo: pt * 0.4 });
         if (T > 18.5) exprTo(SX.mallory, 'smile'); }
       evProp('capCloud', evIn(T, 15.6, 1.0), { part: evSS(evC((T - 19.8) / 1.2)) });
       evProp('sun', evSS(evC((T - 19.9) / 1.0)));
@@ -450,7 +477,7 @@
       p1: {
         anchors: EVANCH,
         beats: [
-          { at: 0, run: () => { evPlace('p1'); mood('day'); look('chopin', () => new V3(EV.A[0], EV.A[1] - 0.1, EV.A[2])); } },          // 书页上云海铺开，矮峰露出来
+          { at: 0, run: () => { evPlace('p1'); mood('day'); look('chopin', () => new V3(EVW.A[0], EVW.A[1] - 0.1, EVW.A[2])); } },          // 书页上云海铺开，矮峰露出来
           { at: 6, run: () => { auto2('chopin', 'one of the greatest wonders'); } },
           { at: 28, run: () => { auto2('bal', 'touch the sky'); } },
           { at: 33, run: () => { auto2('bal', 'the best climbers'); } },
@@ -506,7 +533,7 @@
           { at: 11, run: () => { auto2('bal', 'many fail'); } },
           { at: 17, run: () => { auto2('bal', 'risk their lives'); } },
           { at: 32, run: () => { auto2('bal', 'curiosity and ambition'); } },
-          { at: 50, run: () => { auto2('bal', '“because it’s there”'); mood('gold', 0.8); look('chopin', () => new V3(EV.A[0], EV.A[1], EV.A[2]), { I: 2.2, ang: 0.25 }); } },          // 云散开，阳光照亮峰顶
+          { at: 50, run: () => { auto2('bal', '“because it’s there”'); mood('gold', 0.8); look('chopin', () => new V3(EVW.A[0], EVW.A[1], EVW.A[2]), { I: 2.2, ang: 0.25 }); } },          // 云散开，阳光照亮峰顶
         ],
         tableau: [() => {}, () => { RIM.bal.to = 0.3; }, () => { RIM.bal.to = 0.3; }, () => {}, () => { RIM.bal.to = 0.35; }],
       },
@@ -514,11 +541,13 @@
     const sxUpdate = (t, dt, dtR) => {
       // 地方：从书页里长出来；第 1 段山跟着读出来（云海先铺开，山再升起来）
       SX.placeK = SX.placeTo > SX.placeK ? Math.min(SX.placeTo, SX.placeK + dt / 1.2) : Math.max(SX.placeTo, SX.placeK - dt / 0.8);
-      SX.mtnK = SX.mtnTo > SX.mtnK ? Math.min(SX.mtnTo, SX.mtnK + dt / 1.6) : SX.mtnK;
+      { const up = (k, to, other) => (to > k ? (other < 0.45 ? Math.min(to, k + dt / 1.6) : k) : Math.max(to, k - dt / 1.3)); const a = up(SX.mtnK, SX.mtnTo, SX.wholeK || 0), b = up(SX.wholeK || 0, SX.wholeTo || 0, SX.mtnK); SX.mtnK = a; SX.wholeK = b; }          // 换景：旧的沉进云海，沉下去大半以后新的从云里升起来
       if (SX.place.visible) { SX.place.scale.set(1, Math.max(0.001, evSS(SX.placeK)), 1); if (SX.placeTo === 0 && SX.placeK <= 0) SX.place.visible = false; }
-      SX.mtn.visible = SX.mtnK > 0.002; SX.mtn.scale.set(1, Math.max(0.001, evSS(SX.mtnK)), 1);
+      SX.mtn.visible = SX.mtnK > 0.002; SX.mtn.scale.set(1, Math.max(0.001, evSS(SX.mtnK)), 1); SX.mtnE = evSS(SX.mtnK);
+      SX.whole.visible = (SX.wholeK || 0) > 0.002; SX.whole.scale.set(1, Math.max(0.001, evSS(SX.wholeK || 0)), 1); SX.wholeE = evSS(SX.wholeK || 0);
       for (const pk of SX.peaks) pk.scale.set(1, Math.max(0.001, evSS(evC(SX.placeK * 1.4 - 0.4))), 1);
       // 云慢慢飘
+      for (const q of SX.bank) { q.m.position.x = q.x + Math.sin(t * 0.1 + q.ph) * 0.008; }
       for (const q of SX.puffs) { q.m.position.x = q.x + Math.sin(t * 0.12 + q.ph) * 0.006; q.m.position.z = q.z + Math.cos(t * 0.1 + q.ph * 1.3) * 0.004; }
       // 第几段的戏：全部按朗读时间算（停、拨、点词都对得上）
       SX.t3 = t; SX.dt3 = dt; SX.fid = (SX.fid || 0) + 1; SX.gust = 0; for (const k in SX.props) SX.props[k].set = false;
@@ -532,15 +561,15 @@
       SX.gustK = (SX.gustK || 0) + (SX.gust - (SX.gustK || 0)) * Math.min(1, dtR * 4);
       for (const m of SX.plumes) { m.material.map.offset.x = (t * m.userData.sp * (1 + 2 * SX.gustK)) % 1; m.material.opacity = m.userData.op0 * evC(SX.plumeK) * (0.85 + 0.15 * Math.sin(t * 0.7 + m.userData.sp * 40)); m.rotation.z = m.userData.rz + 0.32 * SX.gustK; m.scale.set(evC(SX.plumeK) * (1 + 0.25 * SX.gustK) || 0.001, 1 + 0.8 * SX.gustK, 1); }
       // 风雪
-      if (SX.storm.visible) { const a = SX.storm.geometry.attributes.position, A = EV.A; const W = SX.stormW || 0; SX.stormJ.forEach(([p, q, r, s], i) => { const u = (p + t * (0.9 + s)) % 1, x = A[0] + 0.12 - u * (0.36 + 0.42 * W), yb = evLerp(A[1] - 0.09 - u * 0.03, evLerp(A[1] - 0.06, EV.ly + 0.06, evC((A[0] + 0.12 - x) / 0.62)), W); a.setXYZ(i, x, yb + q * (0.16 + 0.06 * W), A[2] - 0.06 + r * 0.16 + W * u * 0.25); }); a.needsUpdate = true; SX.storm.material.opacity = 0.75 * SX.stormK; }
+      if (SX.storm.visible) { const a = SX.storm.geometry.attributes.position, A = SX.stormA; const W = SX.stormW || 0; SX.stormJ.forEach(([p, q, r, s], i) => { const u = (p + t * (0.9 + s)) % 1, x = A[0] + 0.12 - u * (0.36 + 0.42 * W), yb = evLerp(A[1] - 0.09 - u * 0.03, evLerp(A[1] - 0.06, EV.ly + 0.06, evC((A[0] + 0.12 - x) / 0.62)), W); a.setXYZ(i, x, yb + q * (0.16 + 0.06 * W), A[2] - 0.06 + r * 0.16 + W * u * 0.25); }); a.needsUpdate = true; SX.storm.material.opacity = 0.75 * SX.stormK; }
       // 星星：夜里才有
       { const n = nightness(); SX.stars.visible = n > 0.02 && SX.place.visible; if (SX.stars.visible) SX.stars.material.opacity = n * 0.95; }
       { const fp = SX.flagGeo.attributes.position, x0 = SX.flagX0; if (SX.flag.visible) { for (let i = 0; i < fp.count; i++) { const x = x0[i * 3], u = -x / 0.072; fp.setZ(i, Math.sin(x * 100 + t * 9) * 0.005 * u + Math.sin(x * 50 + t * 5) * 0.0025 * u); } fp.needsUpdate = true; SX.flagCloth.geometry.computeVertexNormals(); } }
     };
     const auto2 = (ref, text) => { for (const g of GW) if (!g.tap) g.out = true; PH.phrase(ref, text, 'auto'); };          // 读到关键短语：它在空着的天上浮起来
     const LESSON_VIZ = (name) => { SX.vz = name; SX.vzT = 0; };
-    const LESSON_ENTS = () => { const P = SX.pool, R = (F) => F.root, T4 = CUR === 'p4' ? (SX.T ?? 0) : 0; return {          // 画面里能点、能亮的东西
-      mountain: [SX.massif, SX.cap], wonder: [SX.massif, SX.cap, ...SX.peaks], summit: [SX.cap], you: [R(P[0])], best: [R(P[1]), R(P[2])], thermo: [SX.thermo], ledge2: [R(P[3]), R(P[4])], thin: [R(P[3])],
+    const LESSON_ENTS = () => { const P = SX.pool, R = (F) => F.root, T4 = CUR === 'p4' ? (SX.T ?? 0) : 0, W = CUR === 'p1' || (CUR === 'p5' && (SX.T ?? 0) >= 15.6); return {          // 画面里能点、能亮的东西
+      mountain: W ? [SX.massifW, SX.capW] : [SX.massif, SX.cap], wonder: [SX.massifW, SX.capW, ...SX.peaks], summit: W ? [SX.capW] : [SX.cap], you: [R(P[0])], best: [R(P[1]), R(P[2])], thermo: [SX.thermo], ledge2: [R(P[3]), R(P[4])], thin: [R(P[3])],
       prints: [SX.prints], road: [SX.road, SX.roadG], team: SX.team.map(R), axeman: [R(SX.gongbu)],
       climbers: SX.team.map(R), liu: [R(SX.liu)], qu: [R(SX.qu)], wang: [R(SX.wang)], gongbu: [R(SX.gongbu)], mates: [R(SX.qu), R(SX.wang), R(SX.gongbu)], step: [SX.wall], birds: [SX.bird], flag: [SX.flag], shoulders: [R(SX.liu)], summit3: [R(SX.qu), R(SX.wang), R(SX.gongbu)],
       t75: T4 < 17 ? [R(P[0]), R(P[1]), R(P[2])] : [], beacon: [SX.beacon], carriers: T4 < 13 ? [R(P[3]), R(P[4])] : [], ladder: [SX.ladder], users: [R(P[5]), R(P[6]), R(P[7]), ...(T4 > 13 ? [R(P[3])] : [])], fast: [SX.ladder, R(P[5]), R(P[6]), R(P[7]), ...(T4 > 13 ? [R(P[3])] : [])], t20: T4 > 17 ? [R(P[0]), R(P[1]), R(P[2])] : [],
