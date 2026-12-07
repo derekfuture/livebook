@@ -138,112 +138,6 @@
       const ng = (SX.noodleG = joint(g, 0, 0.019, 0)); for (let k = 0; k < 7; k++) { const pts = []; for (let i = 0; i <= 24; i++) { const a = (i / 24) * Math.PI * 3.2 + k * 0.9, r = 0.006 + (i / 24) * 0.02; pts.push(new V3(Math.cos(a) * r, 0.002 + Math.sin(i * 0.7 + k) * 0.0015, Math.sin(a) * r)); } mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 40, 0.0016, 5), nood, ng); }
       const eg = (SX.eggG = joint(g, 0.018, 0.024, -0.002)); for (const [ex, ez] of [[0, -0.010], [-0.002, 0.011]]) { const e = mesh(new THREE.SphereGeometry(0.0085, 14, 10, 0, Math.PI * 2, 0, Math.PI / 2), white, eg, ex, 0, ez); e.rotation.x = Math.PI; e.scale.set(1, 0.7, 1.1); const cut = mesh(new THREE.CircleGeometry(0.0085, 20), white, eg, ex, 0, ez); cut.rotation.x = -Math.PI / 2; cut.scale.y = 1.1; const y = mesh(new THREE.CircleGeometry(0.0045, 16), yolk, eg, ex, 0.0002, ez); y.rotation.x = -Math.PI / 2; y.scale.set(1, 1.2, 1); }          // 两个对半切开的鸡蛋
       return g; };
-    // 面根始终在碗里。筷子放开，自由端沿碗沿展开，生日数字蜡烛随它逐个长出来。
-    const bdLifeNoodle = () => {
-      const root = joint(TH), origin = bdV(B1.table.x, 0.132, B1.table.z + 0.01);
-      root.position.copy(origin);
-      const path = new THREE.CatmullRomCurve3([
-        bdV(0, 0, 0), bdV(0.020, 0.014, 0.012), bdV(0.040, 0.010, 0.034),
-        bdV(0.071, -0.016, 0.057), bdV(0.126, -0.024, 0.077),
-        bdV(0.235, -0.010, 0.088), bdV(0.340, -0.017, 0.080),
-        bdV(0.457, 0.012, 0.059), bdV(0.549, 0.029, 0.038),
-        bdV(0.581, 0.038, 0.041), bdV(0.585, 0.050, 0.045),
-      ]);
-      // 分成相接的几截，有弯度的细面也能沿着实物点选。
-      const sections = 8, steps = 8, sides = 8, radius = 0.0042;
-      const template = new THREE.TubeGeometry(path, steps, radius, sides);
-      const dough = bdInk(M(0xe8c590, 0.85));
-      const pieces = Array.from({ length: sections }, () => {
-        const piece = mesh(template.clone(), dough, root);
-        piece.userData.noOutline = true;
-        return piece;
-      });
-      template.dispose();
-      const end = mesh(new THREE.SphereGeometry(radius, 12, 8), dough, root);
-      end.userData.noOutline = true;
-      // 用圆润的蜡条弯出数字，保留镂空和侧面的厚度。每个岁数点一芯火。
-      const strokes = {
-        0: [[0.5,1],[0.89,0.88],[1,0.5],[0.89,0.12],[0.5,0],[0.11,0.12],[0,0.5],[0.11,0.88],[0.5,1]],
-        1: [[0.12,0.76],[0.57,1],[0.57,0]],
-        3: [[0,0.86],[0.45,1],[0.95,0.87],[0.95,0.66],[0.48,0.52],[0.97,0.36],[0.91,0.11],[0.46,0],[0,0.13]],
-        4: [[0.79,0],[0.79,1],[0,0.38],[1,0.38]],
-        6: [[0.84,1],[0.4,0.91],[0.07,0.6],[0.04,0.23],[0.32,0.02],[0.76,0.03],[0.99,0.27],[0.82,0.51],[0.42,0.56],[0.06,0.41]],
-        9: [[0.16,0],[0.59,0.11],[0.94,0.46],[0.96,0.78],[0.69,0.99],[0.24,0.97],[0.02,0.74],[0.18,0.5],[0.6,0.46],[0.95,0.61]],
-      };
-      const wax = bdInk(M(0xc94339)), wick = bdInk(M(0x503829));
-      const fire = bdInk(M(0xffb449, 0.8, { emissive: 0xffab38, emissiveIntensity: 0.65 }));
-      const flame = lathe([[0,0],[0.0034,0.0025],[0.004,0.006],[0.0026,0.010],[0,0.016]], 12);
-      const ages = [[1,0.22],[14,0.37],[30,0.52],[60,0.72],[90,0.91]].map(([age, at]) => {
-        const candle = joint(root), digits = String(age);
-        candle.position.copy(path.getPointAt(at));
-        candle.rotation.x = -0.27;
-        for (const [i, digit] of [...digits].entries()) {
-          const x = (i - (digits.length - 1) / 2) * 0.033 - 0.010;
-          const points = strokes[digit].map(([u, v]) => bdV(x + u * 0.020, 0.006 + v * 0.037, 0));
-          const stroke = new THREE.CatmullRomCurve3(points, false, 'catmullrom', '14'.includes(digit) ? 0.04 : 0.45);
-          mesh(new THREE.TubeGeometry(stroke, 40, 0.0038, 8), wax, candle);
-        }
-        const wickX = digits.length === 2 ? 0.016 : 0.001;
-        mesh(new THREE.CylinderGeometry(0.0011, 0.0013, 0.007, 6), wick, candle, wickX, 0.046, 0);
-        mesh(flame, fire, candle, wickX, 0.049, 0).userData.noOutline = true;
-        return { candle, at };
-      });
-      root.visible = false;
-      const centers = Array.from({ length: sections * steps + 1 }, () => bdV(0, 0, 0));
-      return { root, path, pieces, end, steps, sides, radius, ages, centers };
-    };
-    const bdLifeProgress = () => {
-      if (CUR !== 'p1') return 0;
-      const time = OV.readT;
-      const unfold = THREE.MathUtils.smoothstep(time, startOf(17), endOf(23) - 0.20);
-      const rewind = THREE.MathUtils.smoothstep(time, startOf(24), startOf(24) + 0.62);
-      return unfold * (1 - rewind);
-    };
-    const bdShowLife = (length) => {
-      const life = SX.life, { centers, steps, sides, radius } = life;
-      const lifted = SX.liftK > 0.01 && SX.chop.visible && CUR === 'p1';
-      life.root.visible = lifted || length > 0;
-      if (!life.root.visible) return;
-      // 同一条管的末端先随筷尖抬起，再顺弧线滑出。四周的顶点随中心线转，
-      // 所以暂停、点词或倒放回碗时，能看到的始终是一根连续的圆面条。
-      const grip = lifted ? toTH(SX.chop.children[0], 0, -0.03, 0).sub(life.root.position) : bdV(0, 0, 0);
-      grip.multiplyScalar(SX.liftK * (1 - THREE.MathUtils.smoothstep(length, 0, 0.22)));
-      if (length === life.lastLength && life.lastGrip?.equals(grip)) return;
-      life.lastLength = length;
-      life.lastGrip = grip;
-      const last = centers.length - 1;
-      for (let i = 0; i <= last; i++) {
-        const u = i / last;
-        life.path.getPointAt(u * length, centers[i]);
-        centers[i].addScaledVector(grip, u);
-      }
-      life.end.position.copy(centers[last]);
-      const tangent = new V3(), normal = new V3(), binormal = new V3();
-      for (let i = 0; i < life.pieces.length; i++) {
-        const geo = life.pieces[i].geometry, pos = geo.attributes.position, normals = geo.attributes.normal;
-        for (let j = 0; j <= steps; j++) {
-          const k = i * steps + j, center = centers[k];
-          tangent.subVectors(centers[Math.min(last, k + 1)], centers[Math.max(0, k - 1)]).normalize();
-          normal.set(-tangent.y, tangent.x, 0).normalize();
-          binormal.crossVectors(tangent, normal);
-          for (let side = 0; side <= sides; side++) {
-            const a = side * 2 * Math.PI / sides, c = Math.cos(a), d = -Math.sin(a);
-            const x = c * normal.x + d * binormal.x, y = c * normal.y + d * binormal.y, z = d * binormal.z;
-            const index = j * (sides + 1) + side;
-            normals.setXYZ(index, x, y, z);
-            pos.setXYZ(index, center.x + radius * x, center.y + radius * y, center.z + radius * z);
-          }
-        }
-        pos.needsUpdate = normals.needsUpdate = true;
-        geo.computeBoundingSphere();
-        geo.computeBoundingBox();
-      }
-      for (const { candle, at } of life.ages) {
-        const k = THREE.MathUtils.smoothstep(length, at, at + 0.07);
-        candle.visible = k > 0;
-        candle.scale.setScalar(k);
-      }
-    };
     const bdTripod = () => { const g = new THREE.Group(), leg = bdInk(M(0x2a2c30, 0.5)), body2 = bdInk(M(0x1f2024, 0.4)), lens = bdInk(M(0x3a3e46, 0.25)); SX.camMats = [body2, lens];
       for (let i = 0; i < 3; i++) { const a = (i / 3) * Math.PI * 2, j = joint(g, 0, 0.13, 0); j.rotation.set(0.32 * Math.cos(a), 0, 0.32 * Math.sin(a)); mesh(new THREE.CylinderGeometry(0.002, 0.0025, 0.14, 5), leg, j, 0, -0.07, 0); }
       const cb = (SX.camBody = joint(g, 0, 0.145, 0)); mesh(new THREE.BoxGeometry(0.05, 0.032, 0.026), body2, cb); const l = mesh(new THREE.CylinderGeometry(0.011, 0.012, 0.022, 16), lens, cb, 0, 0, 0.022); l.rotation.x = Math.PI / 2; mesh(new THREE.BoxGeometry(0.016, 0.008, 0.012), body2, cb, -0.012, 0.019, 0);
@@ -383,7 +277,7 @@
       pc.photo = piece(bdPhoto(), 0, 0, false);
       SX.wish = bdTreeWish();
       SX.shade = new THREE.Mesh(new THREE.CircleGeometry(1, 40), new THREE.MeshBasicMaterial({ color: 0x3a4a3a, transparent: true, opacity: 0, depthWrite: false })); SX.shade.rotation.x = -Math.PI / 2; SX.shade.scale.set(0.16, 0.11, 1); SX.shade.position.set(B1.tree.x, 0.0012, B1.tree.z + 0.1); SX.shade.raycast = () => {}; SX.shade.userData.noFrame = true; SX.shade.userData.noOutline = true; SX.shade.visible = false; TH.add(SX.shade);          // under：大树的树荫正好罩住一家人
-      SX.life = bdLifeNoodle();
+      SX.strand = new THREE.Mesh(new THREE.CylinderGeometry(0.0024, 0.0024, 1, 6), SX.noodleMats[1]); SX.strand.visible = false; SX.strand.raycast = () => {}; SX.strand.userData.noFrame = true; TH.add(SX.strand);          // 筷子挑起来的那一根长面
       const boy = (SX.boy = bdPerson(0.255, { top: 0x2c3e6b, legs: 0x2a2f3a, shirt: 0xf2f0ea, hair: 0x15110e, fringe: true, skin: 0xeccaa6 })); BA.push(...boy.mats); pickBox('bal', boy.root, 0.1, 0.27, 0.1, 0, 0.13, 0);          // 于小明：藏蓝外套、白 T 恤、黑头发（课本头像）
       SX.chop = new THREE.Group(); { const cm = bdInk(M(0x9a6a3a, 0.6)); for (const s of [-1, 1]) { const c = mesh(new THREE.CylinderGeometry(0.0009, 0.0012, 0.06, 5), cm, SX.chop, s * 0.002, -0.024, 0.01); c.rotation.x = 1.25; } } boy.hand[0].add(SX.chop); SX.chop.visible = false;          // 筷子
       SX.dad = bdPerson(0.31, { top: 0x55606a, legs: 0x2a2c34, hair: 0x15110e, skin: 0xe2bc98 }); SX.mom = bdPerson(0.295, { woman: true, top: 0x7a8a7a, legs: 0x3a3e46, hair: 0x1a1410, bob: true, skin: 0xeccaa6 }); 
@@ -407,7 +301,7 @@
     const ensurePaper = () => {};
     const bdReset1 = () => {          // 第 1 段自己的状态回到起点
       Object.assign(SX, { liftK: 0, liftTo: 0, flash: -1, snapped: false, photoK: 0, photoTo: 0, wishAlpha: 0, wishTo: 0, planted: 0, plantTo: 0, grown: 0, growTo: 0, shadeK: 0, calFlip: 0 });
-      SX.chop.visible = false; SX.life.root.visible = false; SX.shade.visible = false; SX.flashM.opacity = 0;
+      SX.chop.visible = false; SX.strand.visible = false; SX.shade.visible = false; SX.flashM.opacity = 0;
       SX.wish.root.visible = false; if (SX.calPage !== 'JUNE13') bdPrintDate('JUNE', '13'); SX.calFlipJ.visible = false; SX.calFlipJ.rotation.x = 0; SX.calFlipM.opacity = 1;
       SX.pc.bowl.g.position.set(B1.table.x, 0.11, B1.table.z + 0.01);
     };
@@ -450,7 +344,7 @@
     const auto2 = (ref, text) => { for (const g of GW) if (!g.tap) g.out = true; PH.phrase(ref, text, 'auto'); };          // 读到关键短语：它从它说的那个人、那样东西身上升起来
     const PX = {
       p1: {
-        anchors: { folk: () => bdV(B1.cal.x + 0.02, 0.30, B1.cal.z), bal: () => bdTop(SX.boy), chopin: (t) => (t === 'long life' ? toTH(SX.life.ages[2].candle, 0, 0.145, 0.025) : /noodle/.test(t || '') ? bdV(B1.table.x - 0.08, 0.45, B1.table.z) : /photo/.test(t || '') ? bdV(B1.tripod.x - 0.08, 0.35, B1.tripod.z) : /big tree/.test(t || '') ? toTH(SX.pc.tree.g, 0, 0.47, 0.05) : bdV(B1.wish.x, B1.wish.y + 0.13, B1.wish.z)) },
+        anchors: { folk: () => bdV(B1.cal.x + 0.02, 0.30, B1.cal.z), bal: () => bdTop(SX.boy), chopin: (t) => (/noodle/.test(t || '') ? bdV(B1.table.x - 0.08, 0.45, B1.table.z) : /photo/.test(t || '') ? bdV(B1.tripod.x - 0.08, 0.35, B1.tripod.z) : /big tree/.test(t || '') ? toTH(SX.pc.tree.g, 0, 0.47, 0.05) : bdV(B1.wish.x, B1.wish.y + 0.13, B1.wish.z)) },
         beats: [
           { at: 0, run: () => { bdStart(); bdReset1(); SX.boy.grow = SX.boy.growTo = 1; rise(SX.pc.f1, 0); rise(SX.pc.houseL, 0.4); rise(SX.pc.houseR, 0.55); rise(SX.pc.tree, 0.7); mood('day'); bdPut(SX.boy, B1.seat, bdCam(B1.seat.x, B1.seat.z), 0.5); bdPoseSet(SX.boy, { sit: 1 }); rise(SX.pc.stool, 0.3); rise(SX.pc.table, 0.4); look('bal', () => bdTop(SX.boy, -0.1), { ang: 0.2, I: 0.7 }); } },          // My birthday：村里的空地铺开，小明坐在小方桌后面
           { at: 3, run: () => { rise(SX.pc.cal, 0); look('folk', () => toTH(SX.pc.cal.g, 0, 0.1, 0), { ang: 0.18, I: 0.8 }); } },          // on 13th June：台历立起来，翻在 6 月 13 日
@@ -458,9 +352,7 @@
           { at: 11, run: () => { rise(SX.pc.bowl, 0); SX.chop.visible = true; bdPoseSet(SX.boy, { sit: 1, eat: 1 }); look('chopin', () => toTH(SX.pc.bowl.g, 0, 0.02, 0), { ang: 0.2, I: 0.8 }); } },          // eat birthday noodles with eggs：一碗面、两个鸡蛋，他拿起筷子吃
           { at: 12, run: () => { auto2('chopin', 'birthday noodles'); } },
           { at: 16, run: () => { bdPoseSet(SX.boy, { sit: 1, up: 0.5, lift: 1 }); SX.liftTo = 1; setFace(SX.boy, 'joy'); } },          // Long noodles：他用筷子把一根面高高挑起来，长得看不到头
-          { at: 18, run: () => { bdPoseSet(SX.boy, { sit: 1, eat: 0.45 }); } },
-          { at: 22, run: () => { auto2('chopin', 'long life'); } },
-          { at: 24, run: () => { for (const word of GW) if (!word.tap) word.out = true; SX.liftTo = 0; SX.chop.visible = false; setFace(SX.boy, 'smile'); bdPoseSet(SX.boy, {}); walkTo(SX.boy, B1.photo[1], 1.1, 0.1, bdCam(B1.photo[1].x, B1.photo[1].z)); } },          // Every year：他起身走到大树下
+          { at: 24, run: () => { SX.liftTo = 0; SX.chop.visible = false; setFace(SX.boy, 'smile'); bdPoseSet(SX.boy, {}); walkTo(SX.boy, B1.photo[1], 1.1, 0.1, bdCam(B1.photo[1].x, B1.photo[1].z)); } },          // Every year：他起身走到大树下
           { at: 26, run: () => { bdPut(SX.dad, B1.photo[0], bdCam(B1.photo[0].x, B1.photo[0].z), 0); bdPut(SX.mom, B1.photo[2], bdCam(B1.photo[2].x, B1.photo[2].z), 0.15); look('bal', () => toTH(SX.pc.tree.g, 0, 0.12, 0.14), { ang: 0.3, I: 0.8 }); } },          // my family and I：爸爸、妈妈站到他两边
           { at: 30, run: () => { rise(SX.pc.tripod, 0); for (const F of [SX.boy, SX.dad, SX.mom]) setFace(F, 'joy'); } },          // take a photo：三脚架上的相机对着他们
           { at: 31, run: () => { auto2('chopin', 'take a photo'); } },
@@ -541,7 +433,9 @@
       if (SX.calFlip > 0) { SX.calFlip = Math.min(1, SX.calFlip + dt / 0.7); const k = ease(SX.calFlip); SX.calFlipJ.rotation.x = -2.9 * k; SX.calFlipM.opacity = 1 - clamp01((SX.calFlip - 0.75) / 0.25); if (SX.calFlip >= 1) { SX.calFlip = 0; SX.calFlipJ.visible = false; SX.calFlipJ.rotation.x = 0; SX.calFlipM.opacity = 1; } }
       // 第 1 段：挑面、闪光、照片、树荫、小树
       SX.liftK = damp(SX.liftK, SX.liftTo, 3, dt);
-      bdShowLife(bdLifeProgress());
+      if (SX.liftK > 0.02 && SX.chop.visible && SX.boy.root.visible) { const B = SX.boy; B.root.updateMatrixWorld(true); const tip = TH.worldToLocal(SX.chop.children[0].localToWorld(bdV(0, -0.03, 0))), base = SX.pc.bowl.g.position.clone().add(bdV(0, 0.022, 0)), lift = SX.liftK;
+        const delta = tip.sub(base).multiplyScalar(lift); SX.strand.visible = true; SX.strand.position.copy(base).addScaledVector(delta, 0.5); SX.strand.scale.set(1, Math.max(0.001, delta.length()), 1); SX.strand.quaternion.setFromUnitVectors(bdV(0, 1, 0), delta.normalize()); }
+      else SX.strand.visible = false;
       if (SX.flash >= 0) { SX.flash += dt; const f = SX.flash; SX.flashM.opacity = f < 0.08 ? f / 0.08 : Math.max(0, 1 - (f - 0.08) / 0.35); if (!SX.snapped && f > 0.06) { SX.snapped = true; bdSnap(); if (!FF) burst(toTH(SX.camBody, 0, 0.01, 0.03), 0xffffff); } if (f > 0.5) { SX.flash = -1; SX.flashM.opacity = 0; } if (SX.photoTo < 1) SX.photoTo = 1; }
       { const ph = SX.pc.photo; SX.photoK = damp(SX.photoK, SX.photoTo, 2.2, dt);          // 照片：0 不在，1 从相机里出来，2 浮在空中变大，3 挂到树干上
         if (SX.photoTo > 0 && SX.snapped) { if (!ph.g.visible) { ph.g.visible = true; ph.to = 1; ph.t = 1; } const k = SX.photoK, A = toTH(SX.camBody, 0, 0.03, 0), Bp = bdV(-0.1, 0.3, 0.06), C = bdV(B1.tree.x - 0.004, 0.17, B1.tree.z + 0.03);
@@ -571,7 +465,7 @@
     };
     const LESSON_VIZ = (name) => { SX.vz = name; SX.vzT = 0; };          // 点词时这一课专门做的效果：under = 大树的树荫罩住一家人；years = 门上每年一道的线从低到高亮一遍
     const LESSON_ENTS = () => { const pc = SX.pc; return {          // 画面里能点、能亮的东西（词卡、点词用）
-      boy: [SX.boy.root], cal: [pc.cal.g], noodles: [SX.noodleG], eggs: [SX.eggG], strand: [SX.life.end, ...SX.life.pieces], longLife: [SX.life.root], ages: SX.life.ages.map(({ candle }) => candle), eating: [SX.boy.root, pc.bowl.g], family: [SX.dad.root, SX.mom.root], together: [SX.boy.root, SX.dad.root, SX.mom.root], shot: [pc.tripod.g, pc.photo.g], photo: [pc.photo.g],
+      boy: [SX.boy.root], cal: [pc.cal.g], noodles: [SX.noodleG], eggs: [SX.eggG], strand: [SX.strand], eating: [SX.boy.root, pc.bowl.g], family: [SX.dad.root, SX.mom.root], together: [SX.boy.root, SX.dad.root, SX.mom.root], shot: [pc.tripod.g, pc.photo.g], photo: [pc.photo.g],
       tree: [pc.tree.g], village: [pc.houseL.g, pc.houseR.g], wishTree: [SX.wish.tree], watching: [SX.boy.root, SX.wish.tree], lookphoto: [SX.boy.root, pc.photo.g],
       xm: [SX.boy.root], judy: [SX.judy.root], idea: [SX.wish.tree], party: [pc.rtable.g, pc.balloons.g, SX.fr1.root, SX.fr2.root], friends: [SX.fr1.root, SX.fr2.root], mom: [SX.jmom.root], cake: SX.wedges.filter((w) => w.visible), madeCake: [SX.jmom.root, ...SX.wedges], everyone: [SX.judy.root, SX.fr1.root, SX.fr2.root, SX.jmom.root],
       candles: SX.candles.map((c) => c.j), blow: [SX.judy.root, ...SX.candles.map((c) => c.j)], kids: [SX.judy.root, SX.fr1.root, SX.fr2.root], eat: [SX.judy.root, SX.fr1.root, SX.fr2.root, ...SX.plates], gifts: [SX.gifts[2], SX.gifts[0], SX.gifts[1]], opening: [SX.judy.root, pc.gifts.g],

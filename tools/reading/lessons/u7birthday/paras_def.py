@@ -41,7 +41,7 @@ P['p1'] = dict(no=1, sent=[[0, 5], [6, 15], [16, 23], [24, 40], [41, 54], [55, 6
   marks=[[['under', [4, 5]]], [['box', [10]], ['under', R(12, 15)]], [['box', R(19, 21)]], [['box', R(30, 32)], ['under', R(34, 37)]], [['box', [45]]], [['box', [58, 59]]], [['box', R(68, 70)]], [], []],
   actors={'bal': ['i1', [9], 'I'], 'chopin': ['noodles', [12, 13], 'birthday noodles'], 'folk': ['on13', [4, 5], '13th June']},
   routes={'folk': {4: '13th June', 5: '13th June'},
-          'chopin': {12: 'birthday noodles', 13: 'birthday noodles', 22: 'long life', 23: 'long life', **{i: 'take a photo' for i in R(30, 32)}, **{i: 'under the big tree' for i in R(34, 37)}, **{i: 'plant a small tree' for i in R(60, 63)}}})
+          'chopin': {12: 'birthday noodles', 13: 'birthday noodles', **{i: 'take a photo' for i in R(30, 32)}, **{i: 'under the big tree' for i in R(34, 37)}, **{i: 'plant a small tree' for i in R(60, 63)}}})
 # ── 第 2 段：Judy Clark 的回帖
 P['p2'] = dict(no=2, sent=[[0, 10], [11, 16], [17, 26], [27, 34], [35, 51], [52, 62], [63, 72], [73, 80], [81, 89], [90, 92]],
   chunks=[R(0, 3), R(4, 7), R(8, 10), [11, 12], R(13, 16), [17, 18], R(19, 21), R(22, 24), [25, 26], R(27, 29), R(30, 34), [35, 36], R(37, 40), R(41, 43), R(44, 46), R(47, 51),

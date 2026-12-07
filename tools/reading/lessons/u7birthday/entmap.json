@@ -74,40 +74,37 @@
    },
    "16": {
     "ent": "strand",
-    "focus": 23,
-    "play": 16
+    "focus": 17
    },
    "17": {
     "ent": "strand",
-    "focus": 23,
-    "play": 16
+    "focus": 17
    },
    "18": {
     "ent": "",
     "focus": 18
    },
    "19": {
-    "ent": "longLife",
-    "focus": 23
+    "ent": "",
+    "focus": 19
    },
    "20": {
-    "ent": "longLife",
-    "focus": 23,
-    "play": 16
+    "ent": "",
+    "focus": 20
    },
    "21": {
-    "ent": "longLife",
-    "focus": 23
+    "ent": "",
+    "focus": 21,
+    "ground": "",
+    "play": false
    },
    "22": {
-    "ent": "ages",
-    "focus": 23,
-    "play": 16
+    "ent": "",
+    "focus": 22
    },
    "23": {
-    "ent": "ages",
-    "focus": 23,
-    "play": 16
+    "ent": "",
+    "focus": 23
    },
    "24": {
     "ent": "",
@@ -384,8 +381,7 @@
    "strand": "Long noodles",
    "family": "my family",
    "photo": "photo",
-   "village": "our village",
-   "ages": "life"
+   "village": "our village"
   },
   "pick": [
    "boy",
@@ -397,8 +393,7 @@
    "photo",
    "tree",
    "village",
-   "wishTree",
-   "ages"
+   "wishTree"
   ]
  },
  "p2": {
