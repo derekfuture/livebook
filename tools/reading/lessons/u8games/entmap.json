@@ -770,27 +770,28 @@
     "scene": ""
    },
    "20": {
-    "ent": "bolt",
-    "focus": 20,
+    "ent": "smile",
+    "focus": 23,
     "scene": "",
     "play": 17
    },
    "21": {
-    "ent": "bolt",
-    "focus": 26,
+    "ent": "trail",
+    "focus": 23,
     "scene": ""
    },
    "22": {
     "ent": "trail",
-    "focus": 22,
-    "scene": ""
+    "focus": 23,
+    "scene": "",
+    "play": 17
    },
    "23": {
-    "ent": "trail",
-    "focus": 22,
+    "ent": "crossing",
+    "focus": 23,
     "scene": "",
-    "play": 23,
-    "viz": "across"
+    "play": 20,
+    "ground": "line"
    },
    "24": {
     "ent": "line",
@@ -1012,8 +1013,8 @@
    "girl": "I · watched in wonder",
    "ach3": "achievements",
    "summer": "2008 Summer Olympics",
-   "bolt": "Usain Bolt · smiled",
-   "trail": "his way across",
+   "bolt": "Usain Bolt",
+   "trail": "way",
    "line": "finish line",
    "track": "100 metres",
    "record": "world record · 9.69",
@@ -1037,7 +1038,8 @@
    "ach3",
    "medal",
    "m2004",
-   "shooting"
+   "shooting",
+   "trail"
   ]
  },
  "p4": {

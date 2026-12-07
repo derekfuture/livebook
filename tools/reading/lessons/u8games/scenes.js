@@ -21,7 +21,6 @@
     const u8texPlaza = () => canvasTex(1024, 774, (x, w, h) => { x.fillStyle = '#cdc7bc'; x.fillRect(0, 0, w, h); u8noise(x, w, h, 7000, '110,100,86', 0.03, 0.09); x.strokeStyle = 'rgba(150,140,126,0.55)'; x.lineWidth = 2; for (let gx = -0.49; gx <= 0.49; gx += 0.07) { x.beginPath(); x.moveTo(u8fx(gx, w), 0); x.lineTo(u8fx(gx, w), h); x.stroke(); } for (let gz = -0.37; gz <= 0.37; gz += 0.07) { x.beginPath(); x.moveTo(0, u8fz(gz, h)); x.lineTo(w, u8fz(gz, h)); x.stroke(); } });          // 第 1、4 段：浅色花岗岩方砖的广场
     const u8texSnow = () => canvasTex(1024, 774, (x, w, h) => { x.fillStyle = '#f2f5f7'; x.fillRect(0, 0, w, h); for (let i = 0; i < 60; i++) { const gx = (i * 173.3) % w, gy = (i * 91.7) % h, r = 30 + (i % 7) * 14, g2 = x.createRadialGradient(gx, gy, 0, gx, gy, r); g2.addColorStop(0, 'rgba(176,196,214,0.22)'); g2.addColorStop(1, 'rgba(176,196,214,0)'); x.fillStyle = g2; x.fillRect(gx - r, gy - r, 2 * r, 2 * r); } x.strokeStyle = 'rgba(160,180,200,0.35)'; x.lineWidth = 2; for (let k = 0; k < 5; k++) { x.beginPath(); x.moveTo(w * (0.1 + k * 0.17), h); x.bezierCurveTo(w * (0.2 + k * 0.15), h * 0.7, w * (0.05 + k * 0.18), h * 0.4, w * (0.15 + k * 0.16), h * 0.15); x.stroke(); } });          // 第 2 段：雪地（淡蓝的阴影、几道滑过的雪痕）
     const TRK = { z0: -0.075, z1: 0.165, x0: -0.49, W: 0.98, start: -0.4, fin: 0.38, n: 8 };          // 第 3 段的跑道：顺着台子最长的方向铺满，8 条道；人只有跑道长的五分之一，跑起来才像真跑了一段
-    const TP = (x, z, y = 0) => new V3(x, y, z), TROT = 0;          // 跑道坐标 → 台面坐标（这一版跑道是横的）
     const laneZ3 = (k) => TRK.z0 + ((TRK.z1 - TRK.z0) * (k - 0.5)) / TRK.n;          // 第 k 道（1 道在里面、靠后）
     const P3 = { seat: new V3(-0.44, 0, 0.31), duli: new V3(-0.06, 0, 0.1), rangeZ: 0.1 };          // 她看比赛的位置（左前角）、杜丽站的位置
     const u8texSummer = () => canvasTex(1024, 774, (x, w, h) => {
@@ -53,7 +52,9 @@
       const hair = mk(o.hair ?? 0x231a14, 0.9);
       if (o.helmet != null) { const hm = mk(o.helmet, 0.4), c = mesh(new THREE.SphereGeometry(0.066 * H, 20, 12, 0, Math.PI * 2, 0, Math.PI * 0.55), hm, P.head, 0, 0.008 * H, -0.004 * H); c.scale.set(0.98, 1.1, 1.06); mesh(new THREE.BoxGeometry(0.09 * H, 0.026 * H, 0.03 * H), mk(0x1a1c22, 0.25), P.head, 0, 0.02 * H, 0.05 * H); }          // 头盔、护目镜
       else if (o.cap != null) { hairCap(P, hair); const cm = mk(o.cap, 0.7), c = mesh(new THREE.SphereGeometry(0.064 * H, 18, 10, 0, Math.PI * 2, 0, Math.PI * 0.42), cm, P.head, 0, 0.018 * H, -0.004 * H); c.scale.set(0.96, 1.05, 1.04); mesh(new THREE.BoxGeometry(0.075 * H, 0.005 * H, 0.05 * H), cm, P.head, 0, 0.034 * H, 0.062 * H).rotation.x = 0.12; }          // 志愿者的帽子
-      else { hairCap(P, hair); if (o.pony) for (let i = 0; i < 4; i++) { const b = mesh(new THREE.SphereGeometry(0.02 * H * (1 - i * 0.15), 10, 8), hair, P.head, 0, 0.02 * H - i * 0.035 * H, -0.06 * H - i * 0.008 * H); b.scale.set(1, 1.3, 1); } if (o.bun) mesh(new THREE.SphereGeometry(0.03 * H, 12, 10), hair, P.head, 0, 0.05 * H, -0.04 * H); if (o.longHair) { const lh = mesh(new THREE.SphereGeometry(0.05 * H, 14, 10), hair, P.head, 0, -0.03 * H, -0.035 * H); lh.scale.set(1.05, 1.4, 0.7); } }
+      else { const cap = hairCap(P, hair);
+        if (o.closeCrop) { cap.position.y += H * 0.018; cap.scale.y *= 0.78; }
+        if (o.pony) for (let i = 0; i < 4; i++) { const b = mesh(new THREE.SphereGeometry(0.02 * H * (1 - i * 0.15), 10, 8), hair, P.head, 0, 0.02 * H - i * 0.035 * H, -0.06 * H - i * 0.008 * H); b.scale.set(1, 1.3, 1); } if (o.bun) mesh(new THREE.SphereGeometry(0.03 * H, 12, 10), hair, P.head, 0, 0.05 * H, -0.04 * H); if (o.longHair) { const lh = mesh(new THREE.SphereGeometry(0.05 * H, 14, 10), hair, P.head, 0, -0.03 * H, -0.035 * H); lh.scale.set(1.05, 1.4, 0.7); } }
       if (o.skirt != null) { const sk = (P.skirt = joint(P.hips, 0, 0.06 * H, 0)); mesh(skirtGeo(H, 0, 0.064, 0.15, 0.17, 0.06), mk(o.skirt, 0.7, { side: THREE.DoubleSide }), sk); }          // 短裙（花样滑冰）
       if (o.collar != null) { const c = mesh(new THREE.TorusGeometry(0.026 * H, 0.008 * H, 6, 18), mk(o.collar, 0.8), P.spine, 0, 0.318 * H, 0.004 * H); c.rotation.x = Math.PI / 2; }
       if (o.zip != null) mesh(new THREE.BoxGeometry(0.012 * H, 0.2 * H, 0.004 * H), mk(o.zip, 0.7), P.spine, 0, 0.2 * H, 0.05 * H).rotation.x = -0.06;          // 外套前面的一道拉链（浅色）
@@ -144,7 +145,88 @@
     };
     const u8heartGeo = (() => { const hs = new THREE.Shape(); hs.moveTo(0, -0.012); hs.bezierCurveTo(-0.017, 0.0, -0.014, 0.015, 0, 0.007); hs.bezierCurveTo(0.014, 0.015, 0.017, 0.0, 0, -0.012); const g = new THREE.ExtrudeGeometry(hs, { depth: 0.004, bevelEnabled: true, bevelSize: 0.0015, bevelThickness: 0.0015, bevelSegments: 2 }); g.center(); return g; })();
     // ── 第 3 段：终点线的柱子和红带、100 m 的牌子；射击场（靶子、放枪的架子）
-    const u8tape = (mats) => { const g = new THREE.Group(), post = M(0xf2f0ea, 0.6), red = M(0xc8323a, 0.6); mats.push(red); const hz = (TRK.z1 - TRK.z0) / 2 + 0.008; for (const sz of [-1, 1]) mesh(new THREE.CylinderGeometry(0.0035, 0.004, 0.075, 8), post, g, 0, 0.0375, sz * hz); SX.tapeL = joint(g, 0, 0.062, -hz); mesh(new THREE.BoxGeometry(0.0016, 0.006, hz), red, SX.tapeL, 0, 0, hz / 2); SX.tapeR = joint(g, 0, 0.062, hz); mesh(new THREE.BoxGeometry(0.0016, 0.006, hz), red, SX.tapeR, 0, 0, -hz / 2);          // 两根柱子拉着一道红带
+    // 路的一头钉在起点，另一头只到博尔特脚下。脚印按跑步的左右脚交替印在路面上。
+    const u8Way = () => {
+      const g = new THREE.Group();
+      g.position.set(TRK.start, 0.001, laneZ3(4));
+      const amber = M(0xdd9a32, 0.9, { emissive: 0xda8014, emissiveIntensity: 0.34, transparent: true });
+      const sole = M(0xffedb0, 0.85, { emissive: 0xffda75, emissiveIntensity: 0.58, transparent: true });
+      const bed = mesh(new THREE.BoxGeometry(1, 0.002, 0.026).translate(0.5, 0.001, 0), amber, g);
+      const outline = new THREE.Shape();
+      outline.moveTo(-0.009, -0.003);
+      outline.bezierCurveTo(-0.014, 0.001, -0.009, 0.005, -0.005, 0.004);
+      outline.bezierCurveTo(0.000, 0.003, 0.005, 0.008, 0.011, 0.005);
+      outline.bezierCurveTo(0.019, -0.002, 0.009, -0.007, 0.003, -0.005);
+      outline.quadraticCurveTo(-0.004, -0.002, -0.009, -0.003);
+      const tread = new THREE.ExtrudeGeometry(outline, { depth: 0.001, bevelEnabled: false, curveSegments: 6 });
+      tread.rotateX(-Math.PI / 2);
+      const prints = [];
+      for (let i = 0; i < 18; i++) {
+        const side = i % 2 ? -1 : 1;
+        const m = mesh(tread, sole, g, 0.019 + i * 0.049, 0.0022, side * 0.0045);
+        m.rotation.y = side * 0.12;
+        prints.push(m);
+      }
+      for (const m of [bed, ...prints]) {
+        m.material.userData.inkFg = true;
+        m.userData.noOutline = true;
+        m.userData.noFrame = true;
+      }
+      TH.add(g);
+      g.visible = false;
+      Object.assign(SX, { trail: g, wayBed: bed, prints });
+    };
+    const u8WayTick = (dt) => {
+      SX.trailK = damp(SX.trailK, SX.trailTo, SX.trailTo ? 8 : 4, dt);
+      const length = SX.race && !SX.race.free
+        ? Math.max(0, SX.bolt.root.position.x - TRK.start) : SX.wayBed.scale.x;
+      SX.trail.visible = length > 0.001 && SX.trailK > 0.01;
+      if (!SX.trail.visible) return;
+      SX.wayBed.scale.x = length;
+      SX.wayBed.material.opacity = 0.94 * SX.trailK;
+      for (const m of SX.prints) {
+        const press = ease(clamp01((length - m.position.x) / 0.018));
+        m.visible = press > 0;
+        m.scale.setScalar(Math.max(0.001, press));
+        m.material.opacity = SX.trailK;
+      }
+    };
+    // 一道顺着脸颊弯过来的露齿笑。按脸的椭球面贴合，转到四分之三侧面仍能看见嘴角。
+    const u8Grin = (F) => {
+      const g = joint(F.head, 0, 0, 0);
+      const surface = (width, drop, height, lift, material) => {
+        const vertices = [], indices = [];
+        for (let i = 0; i <= 16; i++) {
+          const u = i / 8 - 1, belly = 1 - u * u, x = width * u;
+          for (const y of [-0.013 - drop * belly, -0.013 - (drop + height) * belly]) {
+            const z = 0.058 * Math.sqrt(Math.max(0, 1 - (x / 0.053) ** 2 - (y / 0.065) ** 2)) + lift;
+            vertices.push(x * F.H, y * F.H, z * F.H);
+          }
+          if (i) { const a = i * 2; indices.push(a - 2, a - 1, a, a, a - 1, a + 1); }
+        }
+        const geo = new THREE.BufferGeometry();
+        geo.setAttribute('position', new THREE.Float32BufferAttribute(vertices, 3));
+        geo.setIndex(indices); geo.computeVertexNormals();
+        mesh(geo, material, g).userData.noOutline = true;
+      };
+      const sclera = M(0xf4e6cf), pupil = M(0x291b17);
+      for (const side of [-1, 1]) {
+        const eye = mesh(new THREE.SphereGeometry(1, 12, 8), sclera, g,
+          side * 0.021 * F.H, 0.009 * F.H, 0.053 * F.H);
+        eye.scale.set(0.012 * F.H, 0.0056 * F.H, 0.0045 * F.H);
+        eye.rotation.z = -side * 0.13;
+        eye.userData.noOutline = true;
+        const iris = mesh(new THREE.SphereGeometry(1, 10, 6), pupil, g,
+          (side * 0.021 + 0.002) * F.H, 0.009 * F.H, 0.057 * F.H);
+        iris.scale.set(0.0042 * F.H, 0.0052 * F.H, 0.002 * F.H);
+        iris.userData.noOutline = true;
+      }
+      surface(0.042, 0.004, 0.025, 0.002, M(0x522522));
+      surface(0.040, 0.005, 0.014, 0.003, M(0xfff0d8, 0.86, { emissive: 0xffead3, emissiveIntensity: 0.32 }));
+      g.visible = false;
+      return g;
+    };
+    const u8tape = (mats) => { const g = new THREE.Group(), post = M(0xf2f0ea, 0.6), red = M(0xc8323a, 0.6); mats.push(red); const hz = (TRK.z1 - TRK.z0) / 2 + 0.008; SX.finishPosts = [-1, 1].map((sz) => mesh(new THREE.CylinderGeometry(0.0035, 0.004, 0.075, 8), post, g, 0, 0.0375, sz * hz)); SX.tapeL = joint(g, 0, 0.062, -hz); mesh(new THREE.BoxGeometry(0.0016, 0.006, hz), red, SX.tapeL, 0, 0, hz / 2); SX.tapeR = joint(g, 0, 0.062, hz); mesh(new THREE.BoxGeometry(0.0016, 0.006, hz), red, SX.tapeR, 0, 0, -hz / 2);          // 两根柱子拉着一道红带
       const st = canvasTex(160, 80, (x, w, h) => { x.fillStyle = '#f4f2ec'; x.fillRect(0, 0, w, h); x.strokeStyle = '#1e1e1e'; x.lineWidth = 6; x.strokeRect(3, 3, w - 6, h - 6); x.fillStyle = '#1e1e1e'; x.font = 'bold 48px Arial'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('100 m', w / 2, h / 2 + 2); }), sm = M(0xffffff, 0.7, { map: st }); SX.signM = sm; mats.push(post); const sg = (SX.sign = joint(g, 0.04, 0, -hz - 0.03)); mesh(new THREE.CylinderGeometry(0.003, 0.003, 0.09, 6), post, sg, 0, 0.045, 0); mesh(new THREE.BoxGeometry(0.07, 0.035, 0.004), sm, sg, 0, 0.085, 0.003);          // 终点旁边立着“100 m”
       return g; };
     const u8range = (mats) => { const g = new THREE.Group(), wood = envM(0x7a5a40, 0.7), post = envM(0x6a6e74, 0.6); const tt = canvasTex(256, 256, (x, w, h) => { x.fillStyle = '#f4f1e8'; x.fillRect(0, 0, w, h); x.fillStyle = '#1b1b1b'; x.beginPath(); x.arc(w / 2, h / 2, w * 0.3, 0, 7); x.fill(); x.lineWidth = 3; for (let k = 1; k <= 9; k++) { const r = (w * 0.47 * k) / 9; x.strokeStyle = r < w * 0.3 ? '#f4f1e8' : '#1b1b1b'; x.beginPath(); x.arc(w / 2, h / 2, r, 0, 7); x.stroke(); } x.fillStyle = '#f4f1e8'; x.beginPath(); x.arc(w / 2, h / 2, 5, 0, 7); x.fill(); }), tm = M(0xffffff, 0.8, { map: tt }); mats.push(tm);
@@ -243,8 +325,7 @@
       pc.f3 = piece(u8floor(u8texSummer(), 0xb9b09a), 0, 0, false);
       { const g = (SX.trkG = new THREE.Group()), tx = (SX.trkTex = u8texTrack()), pl = new THREE.Mesh(new THREE.PlaneGeometry(TRK.W, TRK.z1 - TRK.z0), envM(0xffffff, 0.85, { map: tx })); pl.rotation.x = -Math.PI / 2; pl.position.set(TRK.W / 2, 0.0009, 0); pl.receiveShadow = true; pl.raycast = () => {}; pl.userData.noFrame = true; pl.userData.noOutline = true; g.add(pl); g.position.set(TRK.x0, 0, (TRK.z0 + TRK.z1) / 2); g.visible = false; TH.add(g); pickBox('chopin', g, TRK.W, 0.01, TRK.z1 - TRK.z0, TRK.W / 2, 0.005, 0); }          // 跑道：从起跑那头一路铺到终点那头
       SX.sweep = new THREE.Mesh(new THREE.BoxGeometry(1, 0.0007, TRK.z1 - TRK.z0), u8glowM(0xfff2c0, 0)); SX.sweep.userData.noFrame = true; SX.sweep.userData.noOutline = true; SX.sweep.raycast = () => {}; SX.sweep.visible = false; TH.add(SX.sweep);          // 100 米：从起跑线扫到终点线的一片亮
-      SX.pulse = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.0009, 0.016), u8glowM(0xfff4c0, 0)); SX.pulse.userData.noFrame = true; SX.pulse.userData.noOutline = true; SX.pulse.raycast = () => {}; SX.pulse.visible = false; TH.add(SX.pulse);          // across：一小段光从终点线前滑到线后
-      SX.trail = new THREE.Mesh(new THREE.BoxGeometry(1, 0.0008, 0.011), u8glowM(0xffd36a, 0)); SX.trail.userData.noFrame = true; SX.trail.userData.noOutline = true; SX.trail.raycast = () => {}; SX.trail.visible = false; TH.add(SX.trail);          // 博尔特跑过的那一道亮痕（across 就是它穿过终点线）
+      u8Way();
       SX.tapeMats = []; pc.tape = piece(u8tape(SX.tapeMats), TRK.fin, (TRK.z0 + TRK.z1) / 2, false); CH.push(...SX.tapeMats);
       pc.clock = piece(u8clock(), TRK.fin + 0.05, TRK.z0 - 0.05, false); pickBox('chopin', pc.clock.g, 0.13, 0.2, 0.03, 0, 0.1, 0);
       pc.ach = piece(new THREE.Group(), 0, -0.24, false); SX.slots = [u8medalSlot(['BOLT', '9.69']), u8medalSlot(['DU LI', 'GOLD'])]; SX.slots.forEach((m, i) => { m.position.set(i ? 0.075 : -0.075, 0.2, 0); m.scale.setScalar(1.25); pc.ach.g.add(m); CH.push(...m.userData.mats); }); pickBox('chopin', pc.ach.g, 0.26, 0.12, 0.03, 0, 0.21, 0);          // 两枚空着的金牌：两项成就
@@ -255,7 +336,8 @@
         SX.zm = { x: c.getContext('2d'), tex, hits: [], score: 0, lbl, lx: lc.getContext('2d'), ltex }; u8solidOff(zg); zg.scale.setScalar(0.001); zg.visible = false; u8zoomDraw(); pickBox('folk', zg, 0.15, 0.16, 0.01, 0, 0, 0); }          // 靶子上方放大的靶面
       pc.rank = piece(u8rankCard(), -0.26, -0.03, false); pc.rank.g.rotation.y = 0.25; pickBox('folk', pc.rank.g, 0.16, 0.24, 0.03, 0, 0.12, 0);
       pc.tl = piece(u8timeline(), 0.15, 0.13, false); pc.tl.s = 1.7; pickBox('folk', pc.tl.g, 0.14, 0.07, 0.02, 0, 0.15, 0);
-      SX.bolt = u8person(0.17, { top: 0xf2c623, shorts: 0x1e7a3c, sleeve: 'bare', skin: 0x5e3b28, hair: 0x141010, shoe: 0xf2c623, bib: '2163' }); SX.bolt.lane = laneZ3(4);          // 博尔特：黄背心、绿短裤，第 4 道，个子最高
+      SX.bolt = u8person(0.17, { closeCrop: true, top: 0xf2c623, shorts: 0x1e7a3c, sleeve: 'bare', skin: 0x5e3b28, hair: 0x141010, shoe: 0xf2c623, bib: '2163' }); SX.bolt.lane = laneZ3(4);          // 博尔特：黄背心、绿短裤，第 4 道，个子最高
+      SX.grin = u8Grin(SX.bolt);
       SX.run1 = u8person(0.155, { top: 0xc9a29c, shorts: 0x6a5a5a, sleeve: 'bare', skin: 0x7a4e34, hair: 0x1a1210, shoe: 0x5a5a5a, bib: '3025' }); SX.run1.lane = laneZ3(5);          // 两个对手：颜色压淡，只是用来显出他领先
       SX.run2 = u8person(0.155, { top: 0x9aa5b8, shorts: 0x8a93a3, sleeve: 'bare', skin: 0x6a4630, hair: 0x1a1210, shoe: 0x5a5a5a, bib: '3282' }); SX.run2.lane = laneZ3(3);
       SX.runners = [SX.run1, SX.bolt, SX.run2]; for (const F of SX.runners) BA.push(...F.mats);
@@ -294,7 +376,7 @@
     const ensurePaper = () => {};
     const u8p3Off = (soft = false) => {          // 第 3 段自己的东西收起来（换段时轻一点：跑道卷回去、亮痕淡掉）
       Object.assign(SX, { trkTo: 0, trailTo: 0, slotTo: [0, 0], zoomTo: 0, tlTo: [0, 0], tlArrTo: 0, wonderTo: 0, chips: null, clkSt: null, rk: null, shots3: [], boltPose: 0, boltPoseTo: 0, boltWin: 0, boltWinTo: 0 });
-      if (!soft) { Object.assign(SX, { trkK: 0, trailK: 0, slotK: [0, 0], zoomK: 0, tlK: [0, 0], tlArr: 0, wonder: 0 }); SX.trkG.visible = false; SX.trail.visible = false; SX.zoomG.visible = false; for (const m of SX.slots) m.userData.fill.visible = false; for (const s of SX.tlSlots) s.m.visible = false; }
+      if (!soft) { Object.assign(SX, { trkK: 0, trailK: 0, slotK: [0, 0], zoomK: 0, tlK: [0, 0], tlArr: 0, wonder: 0 }); SX.trkG.visible = false; SX.trail.visible = false; SX.wayBed.scale.x = 0.001; SX.grin.visible = false; SX.bolt.head.scale.setScalar(1.22); SX.zoomG.visible = false; for (const m of SX.slots) m.userData.fill.visible = false; for (const s of SX.tlSlots) s.m.visible = false; }
       SX.zm.hits = []; u8zoomDraw(); SX.chipB.m.visible = SX.chipD.m.visible = false; SX.chipB.sig = SX.chipD.sig = ''; u8clkDraw(0, false, false); u8rankDraw(0); };
     const u8reset = () => {          // 这一课自己的动画状态全部回到起点
       Object.assign(SX, { patchK: 0, patchTo: 0, patchMeet: 0, patchMeetTo: 0, pennK: 0, pennTo: 0, globeK: 0, globeTo: 0, mascotK: 0, mascotTo: 0, mWave: 0, snowTo: 0, qTo: 0, fw: null, sbCount: null, race: null, tapeBroke: 0, shots: [], rank: 0, duliAim: 0, duliAimTo: 0, duliWin: 0, duliWinTo: 0, boltPose: 0, boltPoseTo: 0, boltWin: 0, boltWinTo: 0, craneK: 0, craneTo: 0, cnK: 0, cnTo: 0, flashT: 0, daisGlow: 0, daisGlowTo: 0, flameK: 0, flameTo: 0, bridgeK: 0, bridgeTo: 0, doveT: -1, chain: 0, chainTo: 0, shake: 0, shakeTo: 0, cheer5: 0, cheer5To: 0, skate: null, skiQ: [], help: 0, helpTo: 0, proud: 0, proudTo: 0, wave4: 0, wave4To: 0, wave2: 0, wave2To: 0, sbSt: null, wrT: null, hitT: null, shotT: 0, bigT: 0 });
@@ -303,7 +385,7 @@
       SX.patchS.visible = SX.patchW.visible = false; SX.penn.visible = false; SX.globe.visible = false; SX.globe.scale.setScalar(0.001); SX.globeM.emissiveIntensity = 0; SX.mascotG.visible = false; SX.mascotG.scale.setScalar(0.001);
       SX.qBody.visible = SX.qHead.visible = false; SX.qK = 0; SX.snow.visible = false; SX.snowK = 0;
       for (const F of [SX.jumper, SX.free]) { F.pv.visible = false; F.ski = null; }
-      SX.tapeL.rotation.x = 0; SX.tapeR.rotation.x = 0; SX.hit.material.opacity = 0; SX.medal.visible = false; u8p3Off();
+      SX.tapeL.rotation.set(0, 0, 0); SX.tapeR.rotation.set(0, 0, 0); SX.hit.material.opacity = 0; SX.medal.visible = false; u8p3Off();
       if (SX.rifle.parent) SX.rifle.parent.remove(SX.rifle);
       for (const c of SX.cases) c.visible = false; SX.caseOwner = [SX.va, SX.vb, SX.vc]; SX.mapPaper.visible = false;
       SX.daisGold.emissiveIntensity = 0; SX.cnFl.position.y = 0.05; SX.flame.visible = false; SX.flame.scale.setScalar(0.001);
@@ -405,11 +487,18 @@
           { at: 5, run: () => { rise(SX.pc.ach, 0); look('chopin', () => toTH(SX.pc.ach.g, 0, 0.3, 0), { ang: 0.2, I: 0.8 }); } },          // the amazing achievements：天上浮出两枚空着的金牌
           { at: 6, run: () => { auto2('chopin', 'amazing achievements'); } },
           { at: 10, run: () => { SX.trkTo = 1; rise(SX.pc.tape, 0.9); rise(SX.pc.clock, 1.0); u8clkDraw(0, false, false); look('chopin', () => new V3(0, 0.02, 0.05), { ang: 0.42, I: 0.7 }); } },          // the 2008 Summer Olympics：草地上一条红跑道从起点一路铺到终点
-          { at: 13, run: () => { SX.runners.forEach((F, i) => { F.root.position.set(TRK.start - 0.012, 0, F.lane); F.root.rotation.y = Math.PI / 2; popIn(F, i * 0.1); }); SX.race = { t: -1, ready: true }; } },          // 三个人蹲到起跑线上
+          { at: 13, run: () => { SX.runners.forEach((F, i) => { F.root.position.set(TRK.start - 0.012, 0, F.lane); F.root.rotation.y = Math.PI / 2; popIn(F, i * 0.1); }); setFace(SX.bolt, 'focus'); SX.race = { t: -1, ready: true }; } },          // 三个人蹲到起跑线上
           { at: 15, run: () => { SX.wonderTo = 1; setFace(SX.girl, 'surprise'); auto2('folk', 'in wonder'); } },          // in wonder：她双手捂住脸、身子往前探
-          { at: 17, run: () => { SX.race = { t: 0 }; SX.trailTo = 1; burst(new V3(TRK.start - 0.03, 0.08, TRK.z0 - 0.02), 0xffe0a0); look('bal', () => SX.bolt.root.position.clone().setY(0.08), { ang: 0.3, I: 0.9 }); } },          // as：她看着的同时，枪响，三个人冲出去（博尔特起跑慢一点）
+          { at: 17, run: () => { SX.race = { t: 0 }; setFace(SX.bolt, 'joy'); SX.trailTo = 1; burst(new V3(TRK.start - 0.03, 0.08, TRK.z0 - 0.02), 0xffe0a0); look('bal', () => SX.bolt.root.position.clone().setY(0.08), { ang: 0.3, I: 0.9 }); } },          // as：她看着的同时，枪响，三个人冲出去（博尔特起跑慢一点）
           { at: 18, run: () => { auto2('bal', 'Usain Bolt'); } },
-          { at: 31, run: () => { SX.clkSt = { t: 0 }; if (SX.race) { SX.race.free = true; SX.race.trailX = SX.bolt.root.position.x; } walkTo(SX.bolt, new V3(0.3, 0, 0.25), 0.75, 0, null, (F) => { faceTo(F, F.root.position.x, F.root.position.z + 1); SX.boltPoseTo = 1; }); SX.slotTo[0] = 1; look('bal', () => SX.bolt.root.position.clone().setY(0.1), { ang: 0.24, I: 0.9 }); } },          // setting a new world record：计时牌 9.69 旁边亮起 WR，他从终点小跑到前面，对着我们摆出闪电手势，天上第一枚金牌亮了
+          { at: 20, run: () => {
+            for (const g of GW) if (!g.tap) g.out = true;
+            glowWord('smiled his way across', C_GOLD, {
+              path: { getPointAt: (u) => new V3(TRK.start + SX.wayBed.scale.x * 0.58, 0.17 + u * 0.065, SX.bolt.lane) },
+              h: 0.045, dur: 0.7, hold: 1.0,
+            });
+          } },
+          { at: 31, run: () => { SX.clkSt = { t: 0 }; if (SX.race) SX.race.free = true; walkTo(SX.bolt, new V3(0.3, 0, 0.25), 0.75, 0, null, (F) => { faceTo(F, F.root.position.x, F.root.position.z + 1); SX.boltPoseTo = 1; }); SX.slotTo[0] = 1; look('bal', () => SX.bolt.root.position.clone().setY(0.1), { ang: 0.24, I: 0.9 }); } },          // setting a new world record：计时牌 9.69 旁边亮起 WR，他从终点小跑到前面，对着我们摆出闪电手势，天上第一枚金牌亮了
           { at: 33, run: () => { auto2('chopin', 'a new world record'); } },
           { at: 36, run: () => { popOut(SX.run1, 0); popOut(SX.run2, 0.08); popOut(SX.bolt, 0.2); SX.race = null; SX.boltPoseTo = 0; SX.trkTo = 0; SX.trailTo = 0; sink(SX.pc.tape, 0); sink(SX.pc.clock, 0.1); SX.wonderTo = 0; setFace(SX.girl, 'smile'); turnTo(SX.girl, 0.1, 0.1);
             rise(SX.pc.range, 0.45); rise(SX.pc.rank, 0.7); SX.rk = { cur: 0, to: 0 }; SX.duli.root.position.copy(P3.duli); SX.duli.root.rotation.y = Math.PI / 2; SX.duli.spine.add(SX.rifle); SX.rifle.position.set(-0.05 * 0.3, 0.27 * 0.3, 0.02 * 0.3); SX.rifle.rotation.set(0, 0, 0); popIn(SX.duli, 0.6); SX.duliAim = 0; SX.duliAimTo = 1; SX.zoomTo = 1; SX.zm.hits = []; u8zoomDraw(); look('bal', () => P3.duli.clone().setY(0.12), { ang: 0.3, I: 0.8 }); } },          // Then … the shooting event：跑道卷走，射击场推到前面，杜丽端枪，靶子上方是放大的靶面，身后一块名次牌
@@ -567,19 +656,45 @@
       for (const F of [SX.jumper, SX.free]) { if (F.ski && F.root.visible && !F.sxPop?.out) u8skiTick(F, dt, t); }
       // 第 3 段：跑道铺开、赛跑、冲线、闪电手势；射击、名次、时间线、头顶名次
       { const up = SX.trkTo > SX.trkK; SX.trkK = up ? Math.min(SX.trkTo, SX.trkK + dt / 1.1) : Math.max(SX.trkTo, SX.trkK - dt / 0.7); const k = up ? ease(SX.trkK) : SX.trkK * SX.trkK, g = SX.trkG; g.visible = SX.trkK > 0.003; if (g.visible) { g.scale.x = Math.max(0.001, k); SX.trkTex.repeat.x = Math.max(0.001, k); } }
-      SX.trailK = damp(SX.trailK, SX.trailTo, SX.trailTo ? 6 : 3, dt); SX.trail.visible = SX.trailK > 0.01 && SX.bolt.root.visible; if (SX.trail.visible) { const x1 = (SX.race && SX.race.trailX != null ? SX.race.trailX : SX.bolt.root.position.x) - 0.01, x0 = TRK.start, L = Math.max(0.001, x1 - x0); SX.trail.scale.x = L; SX.trail.position.set(x0 + L / 2, 0.0016, SX.bolt.lane); SX.trail.material.opacity = 0.75 * SX.trailK; }
       for (let i = 0; i < 2; i++) { const m = SX.slots[i], f = m.userData.fill; SX.slotK[i] = damp(SX.slotK[i], SX.slotTo[i], 3.5, dt); f.visible = SX.slotK[i] > 0.01; if (f.visible) f.scale.setScalar(Math.max(0.001, back(clamp01(SX.slotK[i])))); m.position.y = 0.2 + Math.sin(t * 1.4 + i * 1.7) * 0.004; m.userData.lm.opacity = 0.75 * (1 - 0.6 * clamp01(SX.slotK[i])); }
       if (SX.race) { const r = SX.race; if (r.ready) { for (const F of SX.runners) { if (!F.root.visible) continue; u8legs0(F); F.thigh[0].rotation.x = -0.5; F.shin[0].rotation.x = 1.0; F.thigh[1].rotation.x = 0.35; F.shin[1].rotation.x = 0.6; F.spine.rotation.set(0.45, 0, 0); u8arm(F, 0, 0.5, -0.05, -0.3); u8arm(F, 1, -0.6, 0.05, -0.3); F.neck.rotation.set(0, 0, 0); F.root.position.y = -u8legDrop(F); } }
-        else { r.t += dt; const Dd = TRK.fin - TRK.start;
+        else { // 朗读、变速、点词回放都用同一个出发时刻。
+          if (S.mode === 'play') r.t = Math.max(0, tNow() - startOf(17));
+          const Dd = TRK.fin - TRK.start;
           const prof = (T, del, dur) => { const u = clamp01((T - del) / dur); return u < 0.15 ? (u / 0.15) ** 2 * 0.075 : 0.075 + (u - 0.15) * (0.925 / 0.85); };
-          const plan = [[SX.run1, 0.04, 2.8, 0.03], [SX.bolt, 0.12, 2.35, 0.075], [SX.run2, 0.05, 2.85, 0.025]];          // 博尔特起跑反应慢（晚一点出发），30 米左右追平，后面越拉越开
+          const plan = [[SX.run1, 0.04, 2.8, 0.03], [SX.bolt, 0.12, 1.98, 0.066], [SX.run2, 0.05, 2.85, 0.025]];          // 博尔特起跑反应慢（晚一点出发），30 米左右追平，后面越拉越开
           for (const [F, del, dur, ex] of plan) { if (F === SX.bolt && r.free) continue; const f = prof(r.t, del, dur), over = r.t - del - dur; let x; if (f < 1) x = TRK.start + Dd * f; else x = TRK.fin + ex * (1 - Math.exp(-over * 2.6)); F.root.position.set(x, 0, F.lane); const running = r.t > del && (f < 1 || over < 0.9); const amp = f < 1 ? 1 : clamp01(1 - over / 0.9); u8legs0(F); F.neck.rotation.set(0, 0, 0); if (running) u8run(F, (r.t - del) * 21 + F.lane * 9, amp); else { F.spine.rotation.set(0, 0, 0); u8arm(F, 0, 0, -0.08, 0); u8arm(F, 1, 0, 0.08, 0); } F.root.position.y = -u8legDrop(F) + (running ? Math.abs(Math.cos((r.t - del) * 21 + F.lane * 9)) * 0.006 * amp : 0);
-            if (F === SX.bolt) { const sp = clamp01((f - 0.74) / 0.08) * (f < 1 ? 1 : clamp01(1 - (over - 0.8) / 0.8));          // 最后 20 米：上身转向看台这边、双臂张开，身子往后仰、转头笑
-              if (sp > 0) { F.sh[0].rotation.set(F.sh[0].rotation.x * (1 - sp) + 0.3 * sp, 0, -1.3 * sp); F.sh[1].rotation.set(F.sh[1].rotation.x * (1 - sp) + 0.3 * sp, 0, 1.3 * sp); F.el[0].rotation.x *= 1 - sp; F.el[1].rotation.x *= 1 - sp; F.spine.rotation.set(F.spine.rotation.x * (1 - sp) - 0.16 * sp, -0.75 * sp, 0); F.neck.rotation.set(-0.1 * sp, -0.45 * sp, 0); if (sp > 0.3 && F.face !== 'joy') setFace(F, 'joy'); }
+            if (F === SX.bolt) { const turn = ease(clamp01(r.t / 0.36));
+              const open = ease(clamp01((f - 0.68) / 0.29));
+              F.spine.rotation.x = F.spine.rotation.x * (1 - open) - 0.12 * open;
+              F.spine.rotation.y = -(0.40 + 0.32 * open) * turn;
+              F.neck.rotation.set(-0.53 * turn, -(0.94 - 0.17 * open) * turn, -0.05 * open);
+              F.head.scale.setScalar(1.22 + 0.53 * turn);
+              SX.grin.visible = true;
+              SX.grin.scale.setScalar(Math.max(0.001, turn));
+              // 减速时最后一步舒展开，越线的定格也保留前后脚。
+              const hop = F.root.position.y + u8legDrop(F);
+              const stride = ease(clamp01(over / 0.68));
+              F.thigh[0].rotation.x -= 0.48 * stride;
+              F.shin[0].rotation.x += 0.52 * stride;
+              F.thigh[1].rotation.x += 0.48 * stride;
+              F.shin[1].rotation.x += 0.36 * stride;
+              F.root.position.y = -u8legDrop(F) + hop * (1 - stride);
+              for (const i of [0, 1]) {
+                F.sh[i].rotation.x *= 1 - open;
+                F.sh[i].rotation.z += (i ? 1 : -1) * 1.20 * open;
+                F.el[i].rotation.x *= 1 - open * 0.9;
+              }
               if (f >= 0.99 && !SX.tapeBroke) { SX.tapeBroke = 0.001; burst(new V3(TRK.fin, 0.06, F.lane), 0xffffff); }
               if (!r.done) { u8clkDraw(Math.min(9.69, 9.69 * clamp01((r.t - del) / dur)), false, false); if (f >= 1) { r.done = true; u8clkDraw(9.69, false, false); } } } }
         } }
-      if (SX.tapeBroke > 0) { SX.tapeBroke = Math.min(1, SX.tapeBroke + dt / 0.5); const e = ease(SX.tapeBroke); SX.tapeL.rotation.x = 1.45 * e; SX.tapeR.rotation.x = -1.45 * e; }
+      u8WayTick(dt);
+      if (SX.race?.free) {
+        const head = SX.bolt.head;
+        head.scale.setScalar(damp(head.scale.x, 1.22, 5, dt));
+        SX.grin.scale.setScalar(damp(SX.grin.scale.x, 0.001, 5, dt));
+      }
+      if (SX.tapeBroke > 0) { SX.tapeBroke = Math.min(1, SX.tapeBroke + dt / 0.5); const e = ease(SX.tapeBroke); SX.tapeL.rotation.set(0.38 * e, 0.86 * e, 0); SX.tapeR.rotation.set(-0.38 * e, -0.86 * e, 0); }
       if (SX.clkSt) { SX.clkSt.t += dt; u8clkDraw(9.69, true, Math.floor(SX.clkSt.t * 2.5) % 2 === 0 || SX.clkSt.t > 2.4); }
       SX.boltPose = damp(SX.boltPose, SX.boltPoseTo, 4, dt);
       if (SX.bolt.root.visible && SX.boltPose > 0.01 && SX.race && !SX.race.ready) { const P = SX.bolt, H = P.H, a = ease(clamp01(SX.boltPose));          // 闪电手势：身子后仰，左臂伸直斜指天上，右臂弯回来、手在左胸前，两只手指向同一个方向，像拉弓
@@ -601,7 +716,6 @@
       SX.tlArr = damp(SX.tlArr, SX.tlArrTo, 3, dt); SX.tlArrow.opacity = SX.tlArr; SX.tlArrowG.scale.x = Math.max(0.001, SX.tlArr);
       SX.boltWin = damp(SX.boltWin, SX.boltWinTo, 4, dt); if (SX.boltB.root.visible && !SX.boltB.sxPop) { const P = SX.boltB, v = SX.boltWin; u8arm(P, 0, -0.1 * v, -0.12 - 2.5 * v, -0.2 * v); u8arm(P, 1, -0.1 * v, 0.12 + 2.5 * v, -0.2 * v); }          // victories：博尔特举起双手
       if (SX.vz === 'metres' && SX.trkG.visible) { SX.vzT += dtR; const k = ease(clamp01(SX.vzT / 1.4)), L = Math.max(0.001, (TRK.fin - TRK.start) * k); SX.sweep.visible = true; SX.sweep.scale.x = L; SX.sweep.position.set(TRK.start + L / 2, 0.0019, (TRK.z0 + TRK.z1) / 2); SX.sweep.material.opacity = 0.42 + 0.12 * Math.sin(SX.vzT * 5) * (k >= 1 ? 1 : 0); } else if (SX.sweep.visible) SX.sweep.visible = false;
-      if (SX.vz === 'across' && SX.trkG.visible) { SX.vzT += dtR; const u = (SX.vzT % 1.1) / 1.1, x = TRK.fin - 0.1 + 0.16 * u; SX.pulse.visible = true; SX.pulse.position.copy(TP(x, SX.bolt.lane, 0.0024)); SX.pulse.rotation.y = TROT; SX.pulse.material.opacity = Math.sin(u * Math.PI) * 0.95; } else if (SX.pulse.visible) SX.pulse.visible = false;
       { const tlPulse = (i, k) => { const s2 = SX.tlSlots[i]; if (s2.m.visible) s2.m.scale.setScalar(Math.max(0.001, back(clamp01(SX.tlK[i]))) * (1 + 0.45 * k)); const lb = s2.j.children.find((c) => c.geometry && c.geometry.type === 'PlaneGeometry'); if (lb) lb.scale.setScalar(1 + 0.5 * k); };
         if (SX.vz === 'after' || SX.vz === 'in2004') { SX.vzT += dtR; const per = SX.vz === 'after' ? 2.4 : 1.4, T = SX.vzT % per, bump = (a) => Math.max(0, Math.sin(clamp01((T - a) / 0.6) * Math.PI)); tlPulse(0, bump(0)); tlPulse(1, SX.vz === 'after' ? bump(0.8) : 0); if (SX.vz === 'after') SX.tlArrow.opacity = Math.max(0.25, bump(1.5)); }
         else if (SX.vzLast === 'after' || SX.vzLast === 'in2004') { tlPulse(0, 0); tlPulse(1, 0); SX.tlArrow.opacity = SX.tlArr; }
@@ -638,7 +752,7 @@
     const LESSON_ENTS = () => { const pc = SX.pc; return {          // 画面里能点、能亮的东西（词卡、点词用）
       girl: [SX.girl.root], lectern: [pc.lect.g], rings: [pc.rings.g], y2008: [pc.ban08.g, SX.patchS], y2022: [pc.ban22.g, SX.patchW], both: [pc.ban08.g, pc.ban22.g], seasons: [SX.patchS, SX.patchW], beijing: CUR === 'p4' ? [pc.nest.g, pc.towL.g, pc.towR.g] : [pc.nest.g, SX.penn], nest: [pc.nest.g], first: [SX.penn],
       board: [pc.board.g], winter: [pc.board.g, pc.jump.g, pc.rink.g], athletes: [SX.skater.root, SX.jumper.root, SX.free.root, SX.qBody, SX.qHead], queue: [SX.qBody, SX.qHead], skating: [SX.skater.root], jumping: [SX.jumper.root], contests: [SX.skater.root, SX.jumper.root], freestyle: [SX.free.root], world: [SX.globe], mascot: [SX.mascotG], hearts: SX.hearts.map((h) => h.m), skater: [SX.skater.root],
-      summer: [pc.f3.g, SX.trkG], ach3: [pc.ach.g], bolt: [SX.bolt.root, SX.boltB.root], trail: [SX.trail, pc.tape.g], watchBolt: [SX.girl.root, SX.bolt.root], line: [pc.tape.g], track: [SX.trkG, SX.sign], sign: [SX.sign], record: [pc.clock.g], shooting: [pc.range.g, SX.zoomG], drama: [pc.rank.g, SX.zoomG], duli: [SX.duli.root], medal: [SX.medal, SX.tlSlots[1].j], m2004: [SX.tlSlots[0].j], after: [pc.tl.g], cfb: [SX.chipB.m, SX.chipD.m], runners: SX.runners.map((F) => F.root),
+      summer: [pc.f3.g, SX.trkG], ach3: [pc.ach.g], bolt: [SX.bolt.root, SX.boltB.root], smile: [SX.bolt.head], trail: [SX.trail], crossing: [SX.trail, SX.bolt.root], watchBolt: [SX.girl.root, SX.bolt.root], line: [SX.tapeR, SX.tapeL, ...SX.finishPosts], track: [SX.sign, SX.trkG], sign: [SX.sign], record: [pc.clock.g], shooting: [pc.range.g, SX.zoomG], drama: [pc.rank.g, SX.zoomG], duli: [SX.duli.root], medal: [SX.medal, SX.tlSlots[1].j], m2004: [SX.tlSlots[0].j], after: [pc.tl.g], cfb: [SX.chipB.m, SX.chipD.m], runners: SX.runners.map((F) => F.root),
       stage: [pc.dais.g], cranes: [pc.craneA.g, pc.craneB.g], towers: [pc.towL.g, pc.towR.g], flags: [pc.flagsW.g], cnflag: [SX.cnFl], volunteers: [SX.v1.root, SX.v2.root], citizens: [SX.c1.root], helpers: SX.helpers.map((F) => F.root), guests: [SX.vb.root, SX.va.root, SX.vc.root], cases: SX.cases, badges: SX.helpers.flatMap((F) => F.badgeMeshes),
       caul: [pc.caul.g], bridge: [pc.bridge.g], countries: [pc.flagL.g.userData.cloth, pc.flagR.g.userData.cloth], people: [1, 4, 0, 3, 2, 5].map((i) => SX.ppl[i].root), friends: [SX.ppl[1].root, SX.ppl[4].root], friendLeft: [SX.ppl[1].root], friendRight: [SX.ppl[4].root], joining: [SX.ppl[0].root, SX.ppl[3].root], joinLeft: [SX.ppl[0].root], joinRight: [SX.ppl[3].root], motto1: [pc.motto1.g.userData.cloth], motto2: [pc.motto2.g.userData.cloth], mottos: [pc.motto1.g, pc.motto2.g], doves: SX.doves, heart: [SX.bigHeart], champs: [SX.boltB.root, SX.duli.root], achieve: [pc.nest.g, pc.cnFlag.g],
     }; };
