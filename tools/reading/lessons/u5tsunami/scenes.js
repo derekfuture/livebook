@@ -160,15 +160,42 @@
       SX.shoreFoam = tsNo(new THREE.Mesh(geo, T.foam)); SX.shoreFoam.frustumCulled = false; g.add(SX.shoreFoam); SX.shoreN = n;
     };
     const tsNoise = (x, t) => 0.5 + 0.5 * Math.sin(x * 37 + t * 0.9) * Math.sin(x * 13 - t * 0.6 + 1.3);
+    const tsSeaFar = () => {          // 只和点的位置有关，一次算好：哪些是离岸 0.12 以外的远海点（不起水墙时是平的、浪谷色），哪些点和三角形每帧要重算法线（碰到岸边那一圈的）
+      if (SX.seaFar && SX.seaFar.geo === SX.waterGeo) return SX.seaFar;
+      const XZ = SX.wXZ, n = XZ.length / 2, far = new Uint8Array(n), inV = new Uint8Array(n), idx = SX.waterGeo.index.array;
+      for (let i = 0; i < n; i++) far[i] = tsD(XZ[2 * i], XZ[2 * i + 1]) > 0.12 ? 1 : 0;
+      for (let f = 0; f < idx.length; f += 3) if (!(far[idx[f]] && far[idx[f + 1]] && far[idx[f + 2]])) inV[idx[f]] = inV[idx[f + 1]] = inV[idx[f + 2]] = 1;
+      const F = [], V = []; for (let f = 0; f < idx.length; f += 3) if (inV[idx[f]] || inV[idx[f + 1]] || inV[idx[f + 2]]) F.push(f); for (let i = 0; i < n; i++) if (inV[i]) V.push(i);
+      return (SX.seaFar = { geo: SX.waterGeo, far, inV, F: Uint32Array.from(F), V: Uint32Array.from(V), st: new Uint8Array(n), flat: NaN, acc: new Float32Array(n * 3), wall: true });
+    };
+    const tsSeaNormals = (geo, S) => {          // 只重算岸边那一圈的法线：和 three.js 的 computeVertexNormals 同样的算式、同样的顺序、同样按 float 存，结果一位不差；其余远海点的法线一直朝上，不用动
+      const P = geo.attributes.position.array, N = geo.attributes.normal, NA = N.array, idx = geo.index.array, A = S.acc, inV = S.inV;
+      for (const v of S.V) { A[3 * v] = 0; A[3 * v + 1] = 0; A[3 * v + 2] = 0; }
+      for (const f of S.F) {
+        const a = idx[f], b = idx[f + 1], c = idx[f + 2], bx = P[3 * b], by = P[3 * b + 1], bz = P[3 * b + 2];
+        const cbx = P[3 * c] - bx, cby = P[3 * c + 1] - by, cbz = P[3 * c + 2] - bz, abx = P[3 * a] - bx, aby = P[3 * a + 1] - by, abz = P[3 * a + 2] - bz;
+        const nx = cby * abz - cbz * aby, ny = cbz * abx - cbx * abz, nz = cbx * aby - cby * abx;
+        if (inV[a]) { A[3 * a] += nx; A[3 * a + 1] += ny; A[3 * a + 2] += nz; }
+        if (inV[b]) { A[3 * b] += nx; A[3 * b + 1] += ny; A[3 * b + 2] += nz; }
+        if (inV[c]) { A[3 * c] += nx; A[3 * c + 1] += ny; A[3 * c + 2] += nz; }
+      }
+      for (const v of S.V) { const x = A[3 * v], y = A[3 * v + 1], z = A[3 * v + 2], k = 1 / (Math.sqrt(x * x + y * y + z * z) || 1); NA[3 * v] = x * k; NA[3 * v + 1] = y * k; NA[3 * v + 2] = z * k; }
+      N.needsUpdate = true;
+    };
     const tsSeaTick = (t, dt) => {          // 每帧：海面高度、法线、切面顶边、白沫
       SEA.ph += dt * SEA.speed;
       const p = SX.waterGeo.attributes.position, XZ = SX.wXZ, n = p.count, flat = TS.SEA + SEA.rise;
       const col = SX.waterGeo.attributes.color, fr0 = SEA.froth, am = Math.max(0.001, SEA.amp);
-      for (let i = 0; i < n; i++) { const x = XZ[2 * i], z = XZ[2 * i + 1]; let y, h = 0, w = 0; if (SEA.wall <= 0 && tsD(x, z) > 0.12) y = flat; else { y = tsWater(x, z, t); h = TSW.h; w = TSW.w; } p.setY(i, y);
+      const S = tsSeaFar(), calm = SEA.wall <= 0;
+      for (let i = 0; i < n; i++) {
+        if (calm && S.far[i]) { if (!S.st[i] || S.flat !== flat) { p.setY(i, flat); if (!S.st[i]) col.setXYZ(i, WCOL.tr[0], WCOL.tr[1], WCOL.tr[2]); S.st[i] = 1; } continue; }          // 远海：平的、浪谷色（原来那样算出来也正好是这个），没变就不再写
+        S.st[i] = 0;
+        const x = XZ[2 * i], z = XZ[2 * i + 1]; let y, h = 0, w = 0; y = tsWater(x, z, t); h = TSW.h; w = TSW.w; p.setY(i, y);
         const hn = tsC(h * 0.9), fm = tsC((SEA.foam0 * 0.5 + fr0) * tsSS(tsC((hn - 0.62) / 0.3)) * (0.55 + 0.45 * tsNoise(x * 3 + z * 2, t * 0.5)) + w * tsSS(tsC((w - 0.55) / 0.35))), c0 = WCOL;
         let r = c0.tr[0] + (c0.cr[0] - c0.tr[0]) * hn, g = c0.tr[1] + (c0.cr[1] - c0.tr[1]) * hn, b = c0.tr[2] + (c0.cr[2] - c0.tr[2]) * hn; r += (0.98 - r) * fm; g += (0.98 - g) * fm; b += (0.97 - b) * fm; col.setXYZ(i, r, g, b); }
       col.needsUpdate = true;
-      p.needsUpdate = true; SX.waterGeo.computeVertexNormals();
+      p.needsUpdate = true; if (!calm || S.wall) SX.waterGeo.computeVertexNormals(); else tsSeaNormals(SX.waterGeo, S);          // 起水墙时（和刚落下来那一帧）整片算
+      S.flat = flat; S.wall = !calm;
       { const q = SX.waterCut.geometry.attributes.position, base = 1 + (TSNR - 1) * TSNS; for (let i = 0; i <= TSNS; i++) q.setY(i * 2, p.getY(base + (i % TSNS))); q.needsUpdate = true; }
       const fr = SEA.froth;
       SX.crestFoam.forEach((row, k) => row.forEach((B, j) => {          // 浪尖的泡沫：平常只有靠岸的浪尖有一点；起白沫时每排浪都盖上一团团厚的

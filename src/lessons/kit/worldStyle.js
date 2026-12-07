@@ -351,6 +351,7 @@ void main() {
   const containers = new Map();       // root → 放外壳的组
   const texRecs = [];                 // 要分析的贴图位置（材质的 map、补丁里自己采的 sampler）
   const texInfo = new WeakMap();      // texture → { ready, keep, mean }
+  let hullsOff = false;          // 不描边的画风：外壳已经全藏好了
   let mode = 'real', frame = 0, keyLight = null, lightsAt = -1e9, lights = [], sceneRoot = null, warmFor = 0, warmDraw = null, root0 = null;
   const tmpA = new V3(), tmpB = new V3(), tmpV2 = new THREE.Vector2(), UP = new V3(0, 1, 0);
   const protoObc = THREE.Material.prototype.onBeforeCompile;
@@ -544,7 +545,7 @@ void main() {
     h.userData = { lbwHull: true, noFrame: true, noInk: true };
     h.onBeforeRender = function () { this.matrixWorld.copy(mesh.matrixWorld); };
     containerOf(root).add(h);
-    hullOf.set(mesh, h); hulls.push({ h, src: mesh, root });
+    hullOf.set(mesh, h); hulls.push({ h, src: mesh, root }); hullsOff = false;
   };
   // ── 折角线：方盒子的每个面沿边画半条线（两个面合起来一条），拉伸体（屋顶、琴身）按两面夹角找折边。
   //    存在几何体上的一个属性里（w = 2 方盒子用 uv，w = 3 拉伸体用重心坐标）；没有这个属性的网格读到的 w 是 1，什么都不画
@@ -611,6 +612,8 @@ void main() {
   // ── 每帧：外壳的显隐跟着原网格（自己和祖先都看得见、材质不透明才描）
   const syncHulls = () => {
     const ink = mode === 'ink';
+    if (!ink) { if (!hullsOff) { for (const r of hulls) r.h.visible = false; hullsOff = true; } return; }          // 不描边：原来每帧也是把每个外壳设成不显示
+    hullsOff = false;
     for (const r of hulls) {
       const { h, src } = r, m = src.material, first = Array.isArray(m) ? m[0] : m;
       h.material = first?.side === THREE.DoubleSide ? HM.open : HM.back;
