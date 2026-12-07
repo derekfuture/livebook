@@ -27,7 +27,7 @@
    "lk": [
     [
      2,
-     "predicate · 谓语"
+     "linking verb · 系动词"
     ]
    ]
   },
@@ -37,7 +37,7 @@
    "posL": "Linking Verb · 系动词",
    "ipa": "/ɡet/",
    "mean": "变得",
-   "se": "谓语",
+   "se": "系动词",
    "lk": [
     [
      1,
@@ -75,13 +75,13 @@
    "lk": [
     [
      6,
-     "predicate (clause) · 从句谓语",
+     "predicate · 谓语",
      "talk to someone",
      "谓语"
     ],
     [
      2,
-     "main clause · 主句",
+     "predicate · 谓语",
      "get nervous",
      "谓语"
     ]
@@ -116,7 +116,7 @@
     ],
     [
      8,
-     "object of prep · 介词宾语",
+     "object of a preposition · 介词宾语",
      "someone",
      "介词宾语"
     ]
@@ -133,11 +133,11 @@
    "lk": [
     [
      6,
-     "verb · 动词"
+     "predicate · 谓语"
     ],
     [
      8,
-     "object of prep · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ],
    "ch": "talk to sb. 和某人说话"
@@ -248,11 +248,11 @@
    "posL": "Infinitive Marker · 不定式符号",
    "ipa": "/tə/",
    "mean": "（不定式符号）",
-   "se": "小品词",
+   "se": "不定式",
    "lk": [
     [
      15,
-     "verb · 动词原形"
+     "real object · 真正的宾语"
     ]
    ]
   },
@@ -284,11 +284,11 @@
    "posL": "Indefinite Article · 不定冠词",
    "ipa": "/ə/",
    "mean": "一次",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      17,
-     "head noun · 中心词"
+     "object · 宾语"
     ]
    ]
   },
@@ -302,7 +302,7 @@
    "lk": [
     [
      15,
-     "verb · 动词"
+     "real object · 真正的宾语"
     ]
    ],
    "ch": "have a conversation 进行谈话"
@@ -317,7 +317,7 @@
    "lk": [
     [
      20,
-     "object of prep · 介词宾语",
+     "object of a preposition · 介词宾语",
      "a stranger",
      "介词宾语"
     ]
@@ -330,11 +330,11 @@
    "posL": "Indefinite Article · 不定冠词",
    "ipa": "/ə/",
    "mean": "一个",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      20,
-     "head noun · 中心词"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -363,7 +363,7 @@
    "lk": [
     [
      23,
-     "predicate (clause) · 从句谓语"
+     "predicate · 谓语"
     ],
     [
      27,
@@ -418,7 +418,7 @@
    "lk": [
     [
      25,
-     "head noun · 中心词"
+     "object · 宾语"
     ]
    ],
    "ch": "such worries 指上面两个问句说的担心"
@@ -448,7 +448,7 @@
    "lk": [
     [
      27,
-     "predicate · 谓语"
+     "linking verb · 系动词"
     ]
    ],
    "ch": "It is time for sb. to do sth. 该某人做某事了"
@@ -459,7 +459,7 @@
    "posL": "Linking Verb · 系动词",
    "ipa": "/ɪz/",
    "mean": "是",
-   "se": "谓语",
+   "se": "系动词",
    "lk": [
     [
      26,
@@ -485,7 +485,7 @@
     ],
     [
      32,
-     "infinitive · 不定式",
+     "attribute · 定语",
      "for you to learn",
      "定语"
     ]
@@ -502,11 +502,11 @@
    "lk": [
     [
      30,
-     "object of prep · 介词宾语"
+     "object of a preposition · 介词宾语"
     ],
     [
      32,
-     "verb · 动词"
+     "attribute · 定语"
     ]
    ],
    "ch": "for you 说明是谁去 learn"
@@ -531,11 +531,11 @@
    "posL": "Infinitive Marker · 不定式符号",
    "ipa": "/tə/",
    "mean": "（不定式符号）",
-   "se": "小品词",
+   "se": "不定式",
    "lk": [
     [
      32,
-     "verb · 动词原形"
+     "attribute · 定语"
     ]
    ]
   },
@@ -549,7 +549,7 @@
    "lk": [
     [
      28,
-     "head noun · 中心词",
+     "predicative · 表语",
      "time"
     ],
     [
@@ -570,7 +570,7 @@
    "lk": [
     [
      36,
-     "head noun · 中心词"
+     "object · 宾语"
     ]
    ]
   },
@@ -584,7 +584,7 @@
    "lk": [
     [
      36,
-     "head noun · 中心词"
+     "object · 宾语"
     ]
    ]
   },
@@ -598,7 +598,7 @@
    "lk": [
     [
      36,
-     "head noun · 中心词"
+     "object · 宾语"
     ]
    ],
    "ch": "conversation skills 谈话技巧"
@@ -613,7 +613,7 @@
    "lk": [
     [
      32,
-     "verb · 动词"
+     "attribute · 定语"
     ]
    ],
    "ch": "conversation skills 谈话技巧"
@@ -666,7 +666,7 @@
    "lk": [
     [
      40,
-     "head noun · 中心词"
+     "subject · 主语"
     ]
    ]
   },
@@ -684,7 +684,7 @@
     ],
     [
      44,
-     "for-phrase · for 短语",
+     "attribute · 定语",
      "for making better conversations",
      "定语"
     ]
@@ -701,7 +701,7 @@
    "lk": [
     [
      42,
-     "object of prep · 介词宾语",
+     "object of a preposition · 介词宾语",
      "making better conversations",
      "介词宾语"
     ]
@@ -739,7 +739,7 @@
    "lk": [
     [
      44,
-     "head noun · 中心词"
+     "object · 宾语"
     ]
    ],
    "wb": "good → better → best"
@@ -754,7 +754,7 @@
    "lk": [
     [
      42,
-     "verb · 动词"
+     "object of a preposition · 介词宾语"
     ]
    ]
   }
@@ -779,7 +779,7 @@
    "lk": [
     [
      2,
-     "adverbial · 状语"
+     "manner adverbial · 方式状语"
     ]
    ],
    "ch": "listen carefully 认真听 · 祈使句：省略主语 you，动词原形开头"
@@ -790,7 +790,7 @@
    "posL": "Adverb · 副词",
    "ipa": "/ˈkeəfəli/",
    "mean": "仔细地、认真地",
-   "se": "状语",
+   "se": "方式状语",
    "lk": [
     [
      1,
@@ -831,7 +831,7 @@
     ],
     [
      7,
-     "object of prep · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ],
    "ch": "show interest in … 对……表现出兴趣"
@@ -865,11 +865,11 @@
    "lk": [
     [
      5,
-     "noun · 名词"
+     "object · 宾语"
     ],
     [
      7,
-     "object of prep · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ],
    "ch": "show interest in … 对……表现出兴趣"
@@ -898,13 +898,13 @@
    "lk": [
     [
      13,
-     "of-phrase · of 短语",
+     "attribute · 定语",
      "of the most important things",
      "定语"
     ],
     [
      14,
-     "predicate · 谓语"
+     "linking verb · 系动词"
     ]
    ],
    "ch": "one of + 复数名词 ……之一"
@@ -919,11 +919,11 @@
    "lk": [
     [
      8,
-     "head · 中心词"
+     "subject · 主语"
     ],
     [
      13,
-     "object of prep · 介词宾语",
+     "object of a preposition · 介词宾语",
      "the most important things",
      "介词宾语"
     ]
@@ -935,11 +935,11 @@
    "posL": "Definite Article · 定冠词",
    "ipa": "/ðə/",
    "mean": "（最高级前用 the）",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      13,
-     "head noun · 中心词"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -953,7 +953,7 @@
    "lk": [
     [
      12,
-     "adjective · 形容词"
+     "attribute · 定语"
     ]
    ],
    "ch": "the most important 最重要的"
@@ -968,7 +968,7 @@
    "lk": [
     [
      13,
-     "head noun · 中心词"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -993,7 +993,7 @@
    "posL": "Linking Verb · 系动词",
    "ipa": "/ɪz/",
    "mean": "是",
-   "se": "谓语",
+   "se": "系动词",
    "lk": [
     [
      8,
@@ -1016,11 +1016,11 @@
    "posL": "Infinitive Marker · 不定式符号",
    "ipa": "/tə/",
    "mean": "（不定式符号）",
-   "se": "小品词",
+   "se": "不定式",
    "lk": [
     [
      16,
-     "verb · 动词原形"
+     "predicative · 表语"
     ]
    ]
   },
@@ -1038,7 +1038,7 @@
     ],
     [
      19,
-     "object of prep · 介词宾语",
+     "object of a preposition · 介词宾语",
      "the person",
      "介词宾语"
     ]
@@ -1055,11 +1055,11 @@
    "lk": [
     [
      16,
-     "verb · 动词"
+     "predicative · 表语"
     ],
     [
      19,
-     "object of prep · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ],
    "ch": "listen to sb. 听某人说话"
@@ -1070,11 +1070,11 @@
    "posL": "Definite Article · 定冠词",
    "ipa": "/ðə/",
    "mean": "那个",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      19,
-     "head noun · 中心词"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -1092,9 +1092,9 @@
     ],
     [
      22,
-     "attributive clause · 定语从句",
+     "relative clause · 定语从句",
      "you speak to",
-     "定语"
+     "定语从句"
     ]
    ],
    "ch": "后面的 you speak to 修饰 the person（省略了 who / that）"
@@ -1144,11 +1144,11 @@
    "lk": [
     [
      21,
-     "verb · 动词"
+     "predicate · 谓语"
     ],
     [
      19,
-     "object of prep · 介词宾语",
+     "object of a preposition · 介词宾语",
      "the person",
      "介词宾语"
     ]
@@ -1165,11 +1165,11 @@
    "lk": [
     [
      25,
-     "predicate (clause) · 从句谓语"
+     "linking verb · 系动词"
     ],
     [
      31,
-     "main clause · 主句",
+     "predicate · 谓语",
      "will find",
      "谓语"
     ]
@@ -1186,7 +1186,7 @@
    "lk": [
     [
      25,
-     "predicate · 谓语"
+     "linking verb · 系动词"
     ]
    ]
   },
@@ -1196,7 +1196,7 @@
    "posL": "Linking Verb · 系动词",
    "ipa": "/ɑː/",
    "mean": "是",
-   "se": "谓语",
+   "se": "系动词",
    "lk": [
     [
      24,
@@ -1216,11 +1216,11 @@
    "posL": "Indefinite Article · 不定冠词",
    "ipa": "/ə/",
    "mean": "一个",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      28,
-     "head noun · 中心词"
+     "predicative · 表语"
     ]
    ]
   },
@@ -1234,7 +1234,7 @@
    "lk": [
     [
      28,
-     "head noun · 中心词"
+     "predicative · 表语"
     ]
    ]
   },
@@ -1279,7 +1279,7 @@
    "lk": [
     [
      31,
-     "verb · 动词原形"
+     "predicate · 谓语"
     ]
    ],
    "ch": "主句用将来时：条件成立，结果就会发生"
@@ -1314,7 +1314,7 @@
    "lk": [
     [
      34,
-     "head noun · 中心词"
+     "object · 宾语"
     ]
    ]
   },
@@ -1328,7 +1328,7 @@
    "lk": [
     [
      34,
-     "head noun · 中心词"
+     "object · 宾语"
     ]
    ]
   },
@@ -1346,7 +1346,7 @@
     ],
     [
      38,
-     "attributive · 定语",
+     "attribute · 定语",
      "to ask questions about",
      "定语"
     ]
@@ -1358,11 +1358,11 @@
    "posL": "Infinitive Marker · 不定式符号",
    "ipa": "/tə/",
    "mean": "（不定式符号）",
-   "se": "小品词",
+   "se": "不定式",
    "lk": [
     [
      36,
-     "verb · 动词原形"
+     "attribute · 定语"
     ]
    ]
   },
@@ -1380,7 +1380,7 @@
     ],
     [
      34,
-     "head noun · 中心词",
+     "object · 宾语",
      "some good points"
     ]
    ],
@@ -1396,7 +1396,7 @@
    "lk": [
     [
      36,
-     "verb · 动词"
+     "attribute · 定语"
     ]
    ]
   },
@@ -1410,7 +1410,7 @@
    "lk": [
     [
      34,
-     "object of prep · 介词宾语",
+     "object of a preposition · 介词宾语",
      "some good points",
      "介词宾语"
     ]
@@ -1427,7 +1427,7 @@
    "lk": [
     [
      40,
-     "object of prep · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ],
    "ch": "for example 例如"
@@ -1457,11 +1457,11 @@
    "lk": [
     [
      43,
-     "predicate (clause) · 从句谓语"
+     "predicate · 谓语"
     ],
     [
      57,
-     "main clause · 主句",
+     "predicate · 谓语",
      "will surely be happy",
      "谓语"
     ]
@@ -1531,11 +1531,11 @@
    "lk": [
     [
      46,
-     "head noun · 中心词"
+     "direct object · 直接宾语"
     ],
     [
      42,
-     "refers to · 指代",
+     "referent · 指代对象",
      "someone"
     ]
    ]
@@ -1601,7 +1601,7 @@
    "lk": [
     [
      50,
-     "verb · 动词原形"
+     "predicate · 谓语"
     ]
    ]
   },
@@ -1640,7 +1640,7 @@
    "lk": [
     [
      50,
-     "verb · 动词"
+     "predicate · 谓语"
     ]
    ]
   },
@@ -1654,7 +1654,7 @@
    "lk": [
     [
      53,
-     "object of prep · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -1672,7 +1672,7 @@
     ],
     [
      46,
-     "refers to · 指代",
+     "referent · 指代对象",
      "their hobby"
     ]
    ]
@@ -1693,7 +1693,7 @@
     ],
     [
      42,
-     "refers to · 指代",
+     "referent · 指代对象",
      "someone"
     ]
    ]
@@ -1708,7 +1708,7 @@
    "lk": [
     [
      57,
-     "verb · 动词原形"
+     "linking verb · 系动词"
     ]
    ],
    "ch": "if 从句用一般现在时，主句用 will + 动词原形"
@@ -1723,7 +1723,7 @@
    "lk": [
     [
      57,
-     "predicate · 谓语"
+     "linking verb · 系动词"
     ]
    ],
    "wb": "sure + -ly → surely"
@@ -1734,7 +1734,7 @@
    "posL": "Linking Verb · 系动词原形",
    "ipa": "/bi/",
    "mean": "是、会（开心）",
-   "se": "谓语",
+   "se": "系动词",
    "lk": [
     [
      54,
@@ -1760,9 +1760,9 @@
     ],
     [
      60,
-     "infinitive complement · 形容词补语",
+     "adverbial · 状语",
      "to continue the conversation",
-     "形容词补语"
+     "状语"
     ]
    ],
    "ch": "be happy to do 乐意做某事"
@@ -1773,11 +1773,11 @@
    "posL": "Infinitive Marker · 不定式符号",
    "ipa": "/tə/",
    "mean": "（不定式符号）",
-   "se": "小品词",
+   "se": "不定式",
    "lk": [
     [
      60,
-     "verb · 动词原形"
+     "adverbial · 状语"
     ]
    ]
   },
@@ -1787,11 +1787,11 @@
    "posL": "Verb · 不定式",
    "ipa": "/kənˈtɪnjuː/",
    "mean": "继续",
-   "se": "形容词补语",
+   "se": "状语",
    "lk": [
     [
      58,
-     "adjective · 形容词"
+     "predicative · 表语"
     ],
     [
      62,
@@ -1808,11 +1808,11 @@
    "posL": "Definite Article · 定冠词",
    "ipa": "/ðə/",
    "mean": "这场",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      62,
-     "head noun · 中心词"
+     "object · 宾语"
     ]
    ]
   },
@@ -1826,7 +1826,7 @@
    "lk": [
     [
      60,
-     "verb · 动词"
+     "adverbial · 状语"
     ]
    ]
   }
@@ -1864,11 +1864,11 @@
    "posL": "Definite Article · 定冠词",
    "ipa": "/ðə/",
    "mean": "（那个）",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      4,
-     "head noun · 中心词"
+     "object · 宾语"
     ]
    ]
   },
@@ -1882,7 +1882,7 @@
    "lk": [
     [
      4,
-     "head noun · 中心词"
+     "object · 宾语"
     ]
    ],
    "ch": "the right topic 合适的话题"
@@ -1911,7 +1911,7 @@
    "lk": [
     [
      9,
-     "of-phrase · of 短语",
+     "attribute · 定语",
      "of the best topics",
      "定语"
     ],
@@ -1934,7 +1934,7 @@
    "lk": [
     [
      9,
-     "object of prep · 介词宾语",
+     "object of a preposition · 介词宾语",
      "the best topics",
      "介词宾语"
     ]
@@ -1946,11 +1946,11 @@
    "posL": "Definite Article · 定冠词",
    "ipa": "/ðə/",
    "mean": "（最高级前用 the）",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      9,
-     "head noun · 中心词"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -1964,7 +1964,7 @@
    "lk": [
     [
      9,
-     "head noun · 中心词"
+     "object of a preposition · 介词宾语"
     ]
    ],
    "wb": "good → better → best"
@@ -1993,7 +1993,7 @@
    "lk": [
     [
      11,
-     "verb · 动词原形"
+     "linking verb · 系动词"
     ]
    ],
    "ch": "语气委婉，不说得太肯定"
@@ -2004,7 +2004,7 @@
    "posL": "Linking Verb · 系动词原形",
    "ipa": "/bi/",
    "mean": "是",
-   "se": "谓语",
+   "se": "系动词",
    "lk": [
     [
      5,
@@ -2026,11 +2026,11 @@
    "posL": "Definite Article · 定冠词",
    "ipa": "/ðə/",
    "mean": "（天气前用 the）",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      13,
-     "head noun · 中心词"
+     "predicative · 表语"
     ]
    ]
   },
@@ -2114,11 +2114,11 @@
    "lk": [
     [
      17,
-     "item · 并列项"
+     "predicative · 表语"
     ],
     [
      19,
-     "item · 并列项"
+     "predicative · 表语"
     ]
    ],
    "ch": "列举几样时，最后一项前面用 or（或 and）"
@@ -2149,7 +2149,7 @@
      23,
      "main clause · 主句",
      "it is impolite",
-     "主句主干"
+     "主句"
     ]
    ],
    "ch": "前面谈适合聊的话题，这里转说哪些问题不宜问"
@@ -2177,11 +2177,11 @@
    "posL": "Linking Verb · 系动词",
    "ipa": "/ɪz/",
    "mean": "是",
-   "se": "谓语",
+   "se": "系动词",
    "lk": [
     [
      21,
-     "subject · 主语"
+     "formal subject · 形式主语"
     ],
     [
      23,
@@ -2210,11 +2210,11 @@
    "posL": "Infinitive Marker · 不定式符号",
    "ipa": "/tə/",
    "mean": "（不定式符号）",
-   "se": "小品词",
+   "se": "不定式",
    "lk": [
     [
      25,
-     "verb · 动词原形"
+     "real subject · 真正的主语"
     ]
    ]
   },
@@ -2249,7 +2249,7 @@
    "lk": [
     [
      27,
-     "head noun · 中心词"
+     "object · 宾语"
     ]
    ],
    "wb": "someone + ’s → 某人的"
@@ -2264,7 +2264,7 @@
    "lk": [
     [
      25,
-     "verb · 动词"
+     "real subject · 真正的主语"
     ]
    ]
   },
@@ -2278,7 +2278,7 @@
    "lk": [
     [
      25,
-     "verb · 动词"
+     "real subject · 真正的主语"
     ]
    ]
   },
@@ -2292,11 +2292,11 @@
    "lk": [
     [
      28,
-     "item · 并列项"
+     "object · 宾语"
     ],
     [
      32,
-     "item · 并列项",
+     "object · 宾语",
      "other personal information",
      "宾语"
     ]
@@ -2312,7 +2312,7 @@
    "lk": [
     [
      32,
-     "head noun · 中心词"
+     "object · 宾语"
     ]
    ]
   },
@@ -2326,7 +2326,7 @@
    "lk": [
     [
      32,
-     "head noun · 中心词"
+     "object · 宾语"
     ]
    ],
    "ch": "personal information 个人信息",
@@ -2342,7 +2342,7 @@
    "lk": [
     [
      25,
-     "verb · 动词"
+     "real subject · 真正的主语"
     ]
    ],
    "ch": "personal information 个人信息"
@@ -2357,7 +2357,7 @@
    "lk": [
     [
      41,
-     "main clause · 主句",
+     "predicate · 谓语",
      "don’t argue",
      "谓语"
     ]
@@ -2374,13 +2374,13 @@
    "lk": [
     [
      37,
-     "predicate (clause) · 从句谓语",
+     "predicate · 谓语",
      "don’t agree",
      "谓语"
     ],
     [
      41,
-     "main clause · 主句",
+     "predicate · 谓语",
      "don’t argue",
      "谓语"
     ]
@@ -2412,7 +2412,7 @@
    "lk": [
     [
      37,
-     "verb · 动词原形"
+     "predicate · 谓语"
     ]
    ],
    "wb": "don’t = do not"
@@ -2448,7 +2448,7 @@
    "lk": [
     [
      39,
-     "object of prep · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ],
    "ch": "agree with sb. 同意某人"
@@ -2477,7 +2477,7 @@
    "lk": [
     [
      41,
-     "verb · 动词原形"
+     "predicate · 谓语"
     ]
    ],
    "ch": "否定祈使句：Don’t + 动词原形"
@@ -2509,7 +2509,7 @@
    "lk": [
     [
      43,
-     "object of prep · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ],
    "ch": "argue with sb. 和某人争论"
@@ -2528,7 +2528,7 @@
     ],
     [
      39,
-     "refers to · 指代",
+     "referent · 指代对象",
      "others"
     ]
    ]
@@ -2562,7 +2562,7 @@
     ],
     [
      49,
-     "object of prep · 介词宾语",
+     "object of a preposition · 介词宾语",
      "another topic",
      "介词宾语"
     ]
@@ -2579,7 +2579,7 @@
    "lk": [
     [
      45,
-     "verb · 动词"
+     "predicate · 谓语"
     ]
    ],
    "ch": "move on 接着往下走"
@@ -2594,7 +2594,7 @@
    "lk": [
     [
      49,
-     "object of prep · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ],
    "ch": "move on to … 转到……"
@@ -2609,7 +2609,7 @@
    "lk": [
     [
      49,
-     "head noun · 中心词"
+     "object of a preposition · 介词宾语"
     ]
    ],
    "wb": "an + other → another，后面接单数名词"
@@ -2645,7 +2645,7 @@
    "posL": "Linking Verb · 系动词原形（祈使句）",
    "ipa": "/bi/",
    "mean": "要（做到）",
-   "se": "谓语",
+   "se": "系动词",
    "lk": [
     [
      4,
@@ -2680,11 +2680,11 @@
    "lk": [
     [
      2,
-     "item · 并列项"
+     "predicative · 表语"
     ],
     [
      4,
-     "item · 并列项"
+     "predicative · 表语"
     ]
    ]
   },
@@ -2712,13 +2712,13 @@
    "lk": [
     [
      7,
-     "predicate (clause) · 从句谓语",
+     "predicate · 谓语",
      "have no idea",
      "谓语"
     ],
     [
      14,
-     "main clause · 主句",
+     "predicate · 谓语",
      "just say",
      "谓语"
     ]
@@ -2769,7 +2769,7 @@
    "lk": [
     [
      9,
-     "head noun · 中心词"
+     "object · 宾语"
     ]
    ]
   },
@@ -2787,7 +2787,7 @@
     ],
     [
      12,
-     "of-phrase · of 短语",
+     "attribute · 定语",
      "of a subject",
      "定语"
     ]
@@ -2804,7 +2804,7 @@
    "lk": [
     [
      12,
-     "object of prep · 介词宾语",
+     "object of a preposition · 介词宾语",
      "a subject",
      "介词宾语"
     ]
@@ -2816,11 +2816,11 @@
    "posL": "Indefinite Article · 不定冠词",
    "ipa": "/ə/",
    "mean": "一个",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      12,
-     "head noun · 中心词"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -2896,7 +2896,7 @@
    "lk": [
     [
      17,
-     "verb · 动词原形"
+     "predicate · 谓语"
     ]
    ]
   },
@@ -2944,7 +2944,7 @@
    "lk": [
     [
      20,
-     "object of prep · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -2962,7 +2962,7 @@
     ],
     [
      12,
-     "refers to · 指代",
+     "referent · 指代对象",
      "subject"
     ]
    ]
@@ -2977,11 +2977,11 @@
    "lk": [
     [
      23,
-     "predicate (clause) · 从句谓语"
+     "predicate · 谓语"
     ],
     [
      30,
-     "main clause · 主句",
+     "predicate · 谓语",
      "mention",
      "谓语"
     ]
@@ -3028,11 +3028,11 @@
    "posL": "Infinitive Marker · 不定式符号",
    "ipa": "/tə/",
    "mean": "（不定式符号）",
-   "se": "小品词",
+   "se": "不定式",
    "lk": [
     [
      25,
-     "verb · 动词原形"
+     "object · 宾语"
     ]
    ]
   },
@@ -3063,11 +3063,11 @@
    "posL": "Definite Article · 定冠词",
    "ipa": "/ði/",
    "mean": "（那个）",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      28,
-     "head noun · 中心词"
+     "object · 宾语"
     ]
    ]
   },
@@ -3081,7 +3081,7 @@
    "lk": [
     [
      28,
-     "head noun · 中心词"
+     "object · 宾语"
     ]
    ],
    "ch": "the other person 对方（两个人里的另一个）"
@@ -3096,7 +3096,7 @@
    "lk": [
     [
      25,
-     "verb · 动词"
+     "object · 宾语"
     ]
    ],
    "ch": "the other person 对方"
@@ -3144,11 +3144,11 @@
    "lk": [
     [
      35,
-     "head noun · 中心词"
+     "object · 宾语"
     ],
     [
      28,
-     "refers to · 指代",
+     "referent · 指代对象",
      "the other person"
     ]
    ],
@@ -3164,11 +3164,11 @@
    "lk": [
     [
      31,
-     "item · 并列项"
+     "determiner · 限定词"
     ],
     [
      33,
-     "item · 并列项"
+     "determiner · 限定词"
     ]
    ]
   },
@@ -3182,11 +3182,11 @@
    "lk": [
     [
      35,
-     "head noun · 中心词"
+     "object · 宾语"
     ],
     [
      28,
-     "refers to · 指代",
+     "referent · 指代对象",
      "the other person"
     ]
    ]
@@ -3201,7 +3201,7 @@
    "lk": [
     [
      35,
-     "head noun · 中心词"
+     "object · 宾语"
     ]
    ],
    "ch": "strong points 长处、优点"
@@ -3247,7 +3247,7 @@
    "lk": [
     [
      39,
-     "verb · 动词原形"
+     "predicate · 谓语"
     ]
    ],
    "ch": "否定祈使句：Don’t + 动词原形"
@@ -3289,11 +3289,11 @@
    "posL": "Infinitive Marker · 不定式符号",
    "ipa": "/tə/",
    "mean": "（不定式符号）",
-   "se": "小品词",
+   "se": "不定式",
    "lk": [
     [
      41,
-     "verb · 动词原形"
+     "linking verb · 系动词"
     ]
    ]
   },
@@ -3303,7 +3303,7 @@
    "posL": "Linking Verb · 系动词（不定式）",
    "ipa": "/bi/",
    "mean": "是、显得",
-   "se": "宾语",
+   "se": "系动词",
    "lk": [
     [
      42,
@@ -3335,13 +3335,13 @@
    "lk": [
     [
      46,
-     "predicate (clause) · 从句谓语",
+     "predicate · 谓语",
      "can find out",
      "谓语"
     ],
     [
      39,
-     "main clause · 主句",
+     "predicate · 谓语",
      "pretend"
     ]
    ],
@@ -3374,7 +3374,7 @@
    "lk": [
     [
      46,
-     "verb · 动词原形"
+     "predicate · 谓语"
     ]
    ]
   },
@@ -3394,7 +3394,7 @@
      51,
      "object clause · 宾语从句",
      "you are not telling the truth",
-     "宾语"
+     "宾语从句"
     ]
    ],
    "ch": "find out 发现、查明"
@@ -3409,7 +3409,7 @@
    "lk": [
     [
      46,
-     "verb · 动词"
+     "predicate · 谓语"
     ]
    ],
    "ch": "find out 发现、查明"
@@ -3441,7 +3441,7 @@
    "lk": [
     [
      51,
-     "verb (-ing) · 现在分词"
+     "predicate · 谓语"
     ]
    ],
    "ch": "be + doing：现在进行时"
@@ -3487,11 +3487,11 @@
    "posL": "Definite Article · 定冠词",
    "ipa": "/ðə/",
    "mean": "（用于固定搭配 tell the truth，说实话）",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      53,
-     "head noun · 中心词"
+     "object · 宾语"
     ]
    ]
   },
@@ -3505,7 +3505,7 @@
    "lk": [
     [
      51,
-     "verb · 动词"
+     "predicate · 谓语"
     ]
    ],
    "ch": "tell the truth 说实话",
@@ -3536,7 +3536,7 @@
     ],
     [
      6,
-     "object of prep · 介词宾语",
+     "object of a preposition · 介词宾语",
      "your body language",
      "介词宾语"
     ]
@@ -3568,7 +3568,7 @@
    "lk": [
     [
      6,
-     "object of prep · 介词宾语",
+     "object of a preposition · 介词宾语",
      "your body language",
      "介词宾语"
     ]
@@ -3585,7 +3585,7 @@
    "lk": [
     [
      6,
-     "head noun · 中心词"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -3599,7 +3599,7 @@
    "lk": [
     [
      6,
-     "head noun · 中心词"
+     "object of a preposition · 介词宾语"
     ]
    ],
    "ch": "body language 肢体语言"
@@ -3629,7 +3629,7 @@
    "lk": [
     [
      9,
-     "predicate · 谓语"
+     "linking verb · 系动词"
     ]
    ]
   },
@@ -3643,11 +3643,11 @@
    "lk": [
     [
      9,
-     "predicate · 谓语"
+     "linking verb · 系动词"
     ],
     [
      6,
-     "refers to · 指代",
+     "referent · 指代对象",
      "body language"
     ]
    ]
@@ -3658,7 +3658,7 @@
    "posL": "Linking Verb · 系动词",
    "ipa": "/ɪz/",
    "mean": "是",
-   "se": "谓语",
+   "se": "系动词",
    "lk": [
     [
      8,
@@ -3680,7 +3680,7 @@
    "lk": [
     [
      12,
-     "adjective · 形容词"
+     "predicative · 表语"
     ]
    ]
   },
@@ -3694,11 +3694,11 @@
    "lk": [
     [
      12,
-     "adjective · 形容词"
+     "predicative · 表语"
     ],
     [
      13,
-     "second as · 第二个 as"
+     "preposition · 介词"
     ]
    ],
    "ch": "as + 形容词原级 + as 和……一样……"
@@ -3727,7 +3727,7 @@
    "lk": [
     [
      15,
-     "object of prep · 介词宾语",
+     "object of a preposition · 介词宾语",
      "your words",
      "介词宾语"
     ]
@@ -3744,7 +3744,7 @@
    "lk": [
     [
      15,
-     "head noun · 中心词"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -3772,7 +3772,7 @@
    "lk": [
     [
      17,
-     "verb · 动词原形"
+     "linking verb · 系动词"
     ]
    ],
    "ch": "否定祈使句：Don’t + 动词原形"
@@ -3783,7 +3783,7 @@
    "posL": "Linking Verb · 系动词原形",
    "ipa": "/bi/",
    "mean": "（处于某种状态）",
-   "se": "谓语",
+   "se": "系动词",
    "lk": [
     [
      18,
@@ -3820,7 +3820,7 @@
     ],
     [
      21,
-     "adverbial · 状语"
+     "manner adverbial · 方式状语"
     ]
    ],
    "ch": "stand up straight 站直 · 三个祈使句并列：Stand up straight, smile, and be yourself"
@@ -3835,7 +3835,7 @@
    "lk": [
     [
      19,
-     "verb · 动词"
+     "predicate · 谓语"
     ]
    ],
    "ch": "stand up 站起来"
@@ -3846,7 +3846,7 @@
    "posL": "Adverb · 副词",
    "ipa": "/streɪt/",
    "mean": "笔直地（指身体挺直）",
-   "se": "状语",
+   "se": "方式状语",
    "lk": [
     [
      19,
@@ -3869,7 +3869,7 @@
     ],
     [
      24,
-     "predicate · 谓语"
+     "linking verb · 系动词"
     ]
    ]
   },
@@ -3887,7 +3887,7 @@
     ],
     [
      24,
-     "predicate · 谓语"
+     "linking verb · 系动词"
     ]
    ]
   },
@@ -3897,11 +3897,11 @@
    "posL": "Linking Verb · 系动词原形（祈使句）",
    "ipa": "/bi/",
    "mean": "做",
-   "se": "谓语",
+   "se": "系动词",
    "lk": [
     [
      25,
-     "predicative · 表语"
+     "predicative + subject · 表语＋主语"
     ]
    ],
    "ch": "be yourself 做你自己"
@@ -3912,7 +3912,7 @@
    "posL": "Reflexive + Personal Pronoun · 反身代词 + 人称代词（中间是破折号）",
    "ipa": "/jɔːˈself juː/",
    "mean": "你自己——你",
-   "se": "表语 · 主语",
+   "se": "表语＋主语",
    "lk": [
     [
      24,
@@ -3935,7 +3935,7 @@
    "lk": [
     [
      25,
-     "subject · 主语"
+     "predicative + subject · 表语＋主语"
     ],
     [
      28,
@@ -3952,11 +3952,11 @@
    "posL": "Indefinite Article · 不定冠词",
    "ipa": "/ə/",
    "mean": "（a lot 很多）",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      28,
-     "head noun · 中心词"
+     "object · 宾语"
     ]
    ]
   },
@@ -3974,7 +3974,7 @@
     ],
     [
      30,
-     "infinitive · 不定式",
+     "attribute · 定语",
      "to offer",
      "定语"
     ]
@@ -3987,11 +3987,11 @@
    "posL": "Infinitive Marker · 不定式符号",
    "ipa": "/tu/",
    "mean": "（不定式符号）",
-   "se": "小品词",
+   "se": "不定式",
    "lk": [
     [
      30,
-     "verb · 动词原形"
+     "attribute · 定语"
     ]
    ]
   },
@@ -4005,7 +4005,7 @@
    "lk": [
     [
      28,
-     "head noun · 中心词",
+     "object · 宾语",
      "a lot"
     ]
    ],
@@ -4021,13 +4021,13 @@
    "lk": [
     [
      34,
-     "predicate (clause) · 从句谓语",
+     "predicate · 谓语",
      "work at",
      "谓语"
     ],
     [
      39,
-     "main clause · 主句",
+     "predicate · 谓语",
      "will find",
      "谓语"
     ]
@@ -4076,7 +4076,7 @@
     ],
     [
      36,
-     "object of prep · 介词宾语",
+     "object of a preposition · 介词宾语",
      "it",
      "介词宾语"
     ]
@@ -4093,7 +4093,7 @@
    "lk": [
     [
      36,
-     "object of prep · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ],
    "ch": "work at … 在……上下功夫"
@@ -4139,7 +4139,7 @@
    "lk": [
     [
      39,
-     "verb · 动词原形"
+     "predicate · 谓语"
     ]
    ]
   },
@@ -4195,7 +4195,7 @@
    "lk": [
     [
      40,
-     "verb · 动词"
+     "object · 宾语"
     ]
    ]
   },
@@ -4209,7 +4209,7 @@
    "lk": [
     [
      43,
-     "adjective · 形容词"
+     "object complement · 宾语补足语"
     ]
    ],
    "ch": "much + 比较级：……得多"

@@ -6,11 +6,11 @@
    "posL": "Adverb · 副词",
    "ipa": "/təˈdeɪ/",
    "mean": "今天",
-   "se": "状语",
+   "se": "时间状语",
    "lk": [
     [
      2,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ]
   },
@@ -24,7 +24,7 @@
    "lk": [
     [
      2,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ]
   },
@@ -42,7 +42,7 @@
     ],
     [
      4,
-     "object of prep · 介词宾语",
+     "object of a preposition · 介词宾语",
      "a school trip",
      "介词宾语"
     ]
@@ -60,11 +60,11 @@
    "lk": [
     [
      2,
-     "verb · 谓语"
+     "predicate · 谓语"
     ],
     [
      6,
-     "object of prep · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ],
    "ch": "go on a trip 去出游"
@@ -75,11 +75,11 @@
    "posL": "Article · 冠词",
    "ipa": "/ə/",
    "mean": "一（次）",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      6,
-     "noun · 名词"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -93,7 +93,7 @@
    "lk": [
     [
      6,
-     "noun · 名词"
+     "object of a preposition · 介词宾语"
     ]
    ],
    "ch": "school trip 学校组织的出游"
@@ -112,7 +112,7 @@
     ],
     [
      5,
-     "modifier · 定语"
+     "attribute · 定语"
     ]
    ],
    "ch": "go on a school trip"
@@ -127,11 +127,11 @@
    "lk": [
     [
      6,
-     "noun · 名词"
+     "object of a preposition · 介词宾语"
     ],
     [
      9,
-     "object of prep · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ],
    "ch": "a trip to + 地点 去某地的出游"
@@ -142,11 +142,11 @@
    "posL": "Article · 冠词",
    "ipa": "/ə/",
    "mean": "一（个）",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      9,
-     "noun · 名词"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -184,7 +184,7 @@
    "posL": "Verb (Past) · 系动词过去式",
    "ipa": "/wɒz/",
    "mean": "是",
-   "se": "谓语",
+   "se": "系动词",
    "lk": [
     [
      10,
@@ -232,11 +232,11 @@
    "lk": [
     [
      12,
-     "adjective · 形容词"
+     "predicative · 表语"
     ],
     [
      15,
-     "noun · 名词"
+     "predicative · 表语"
     ]
    ],
    "wb": "前后意思相反：累 ↔ 好玩"
@@ -251,7 +251,7 @@
    "lk": [
     [
      15,
-     "noun · 名词"
+     "predicative · 表语"
     ]
    ],
    "ch": "great fun 非常有趣"
@@ -270,7 +270,7 @@
     ],
     [
      14,
-     "modifier · 定语"
+     "attribute · 定语"
     ]
    ],
    "ch": "great fun 非常有趣",
@@ -286,7 +286,7 @@
    "lk": [
     [
      18,
-     "object of prep · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ],
    "ch": "in the morning 在上午"
@@ -297,11 +297,11 @@
    "posL": "Article · 冠词",
    "ipa": "/ðə/",
    "mean": "（特指）这个",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      18,
-     "noun · 名词"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -330,7 +330,7 @@
    "lk": [
     [
      20,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ]
   },
@@ -361,11 +361,11 @@
    "posL": "Article · 冠词",
    "ipa": "/ðə/",
    "mean": "这个",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      22,
-     "noun · 名词"
+     "object · 宾语"
     ]
    ]
   },
@@ -379,7 +379,7 @@
    "lk": [
     [
      20,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ]
   },
@@ -393,7 +393,7 @@
    "lk": [
     [
      24,
-     "verb · 谓语"
+     "predicate · 谓语"
     ],
     [
      25,
@@ -415,7 +415,7 @@
    "lk": [
     [
      23,
-     "there · 引导词"
+     "introductory word · 引导词"
     ],
     [
      26,
@@ -434,7 +434,7 @@
    "lk": [
     [
      26,
-     "noun · 名词"
+     "subject · 主语"
     ]
    ]
   },
@@ -448,7 +448,7 @@
    "lk": [
     [
      23,
-     "there · 引导词"
+     "introductory word · 引导词"
     ],
     [
      27,
@@ -467,11 +467,11 @@
    "lk": [
     [
      26,
-     "noun · 名词"
+     "subject · 主语"
     ],
     [
      28,
-     "object of prep · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ],
    "ch": "tents with tomatoes 种着番茄的大棚"
@@ -515,11 +515,11 @@
    "lk": [
     [
      29,
-     "noun · 名词"
+     "object of a preposition · 介词宾语"
     ],
     [
      33,
-     "noun · 名词"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -529,11 +529,11 @@
    "posL": "Determiner · 限定词",
    "ipa": "/ˈmeni/",
    "mean": "许多",
-   "se": "定语",
+   "se": "限定词",
    "lk": [
     [
      33,
-     "noun · 名词"
+     "object of a preposition · 介词宾语"
     ]
    ],
    "ch": "many other … 许多别的……"
@@ -548,7 +548,7 @@
    "lk": [
     [
      33,
-     "noun · 名词"
+     "object of a preposition · 介词宾语"
     ]
    ],
    "ch": "many other … 许多别的……"
@@ -567,7 +567,7 @@
     ],
     [
      35,
-     "noun · 名词"
+     "object of a preposition · 介词宾语"
     ]
    ],
    "ch": "fruits and vegetables 水果和蔬菜"
@@ -582,11 +582,11 @@
    "lk": [
     [
      33,
-     "noun · 名词"
+     "object of a preposition · 介词宾语"
     ],
     [
      35,
-     "noun · 名词"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -604,7 +604,7 @@
     ],
     [
      33,
-     "noun · 名词"
+     "object of a preposition · 介词宾语"
     ]
    ],
    "ch": "fruits and vegetables 水果和蔬菜"
@@ -615,11 +615,11 @@
    "posL": "Article · 冠词",
    "ipa": "/ðə/",
    "mean": "那位",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      37,
-     "noun · 名词"
+     "subject · 主语"
     ]
    ]
   },
@@ -633,7 +633,7 @@
    "lk": [
     [
      38,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ],
    "wb": "farm 农场 + -er 人"
@@ -672,7 +672,7 @@
    "lk": [
     [
      38,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ],
    "wb": "we 的宾格"
@@ -687,11 +687,11 @@
    "lk": [
     [
      38,
-     "verb · 谓语"
+     "predicate · 谓语"
     ],
     [
      41,
-     "clause · 宾语从句"
+     "object clause · 宾语从句"
     ]
    ],
    "ch": "tell sb about sth"
@@ -702,7 +702,7 @@
    "posL": "Adverb · 副词",
    "ipa": "/haʊ/",
    "mean": "怎样、如何",
-   "se": "状语",
+   "se": "方式状语",
    "lk": [
     [
      40,
@@ -710,7 +710,7 @@
     ],
     [
      46,
-     "verb · 从句谓语"
+     "predicate · 谓语"
     ]
    ],
    "wb": "how 引导 about 后面的宾语从句"
@@ -725,7 +725,7 @@
    "lk": [
     [
      43,
-     "noun · 名词"
+     "subject · 主语"
     ]
    ]
   },
@@ -739,11 +739,11 @@
    "lk": [
     [
      46,
-     "verb · 谓语"
+     "predicate · 谓语"
     ],
     [
      45,
-     "noun · 名词"
+     "subject · 主语"
     ]
    ],
    "ch": "fruits and vegetables"
@@ -758,11 +758,11 @@
    "lk": [
     [
      43,
-     "noun · 名词"
+     "subject · 主语"
     ],
     [
      45,
-     "noun · 名词"
+     "subject · 主语"
     ]
    ]
   },
@@ -776,11 +776,11 @@
    "lk": [
     [
      46,
-     "verb · 谓语"
+     "predicate · 谓语"
     ],
     [
      43,
-     "noun · 名词"
+     "subject · 主语"
     ]
    ],
    "ch": "fruits and vegetables"
@@ -819,11 +819,11 @@
    "lk": [
     [
      46,
-     "verb · 谓语"
+     "predicate · 谓语"
     ],
     [
      49,
-     "object of prep · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ],
    "ch": "from … to … 从……到……"
@@ -834,11 +834,11 @@
    "posL": "Article · 冠词",
    "ipa": "/ðə/",
    "mean": "（特指）",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      49,
-     "noun · 名词"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -866,11 +866,11 @@
    "lk": [
     [
      46,
-     "verb · 谓语"
+     "predicate · 谓语"
     ],
     [
      52,
-     "object of prep · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ],
    "ch": "from … to … 从……到……"
@@ -885,7 +885,7 @@
    "lk": [
     [
      52,
-     "noun · 名词"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -924,7 +924,7 @@
    "posL": "Verb (Past) · 系动词过去式",
    "ipa": "/wɒz/",
    "mean": "是、感到",
-   "se": "谓语",
+   "se": "系动词",
    "lk": [
     [
      53,
@@ -947,7 +947,7 @@
    "lk": [
     [
      56,
-     "adjective · 形容词"
+     "predicative · 表语"
     ]
    ]
   },
@@ -981,11 +981,11 @@
    "lk": [
     [
      56,
-     "adjective · 表语"
+     "predicative · 表语"
     ],
     [
      61,
-     "verb · 从句谓语"
+     "predicate · 谓语"
     ]
    ],
    "wb": "because 后面说原因"
@@ -1000,7 +1000,7 @@
    "lk": [
     [
      61,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ]
   },
@@ -1014,7 +1014,7 @@
    "lk": [
     [
      61,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ]
   },
@@ -1028,9 +1028,9 @@
    "lk": [
     [
      63,
-     "place · 地点",
+     "place adverbial · 地点状语",
      "in the supermarket",
-     "状语"
+     "地点状语"
     ]
    ]
   },
@@ -1063,11 +1063,11 @@
    "lk": [
     [
      61,
-     "verb · 谓语"
+     "predicate · 谓语"
     ],
     [
      43,
-     "refers to · 指代",
+     "referent · 指代对象",
      "fruits and vegetables"
     ]
    ],
@@ -1083,7 +1083,7 @@
    "lk": [
     [
      65,
-     "object of prep · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -1093,11 +1093,11 @@
    "posL": "Article · 冠词",
    "ipa": "/ðə/",
    "mean": "（特指）",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      65,
-     "noun · 名词"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -1128,7 +1128,7 @@
    "lk": [
     [
      2,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ],
    "wb": "表示先后：接着上一段的事"
@@ -1143,7 +1143,7 @@
    "lk": [
     [
      2,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ]
   },
@@ -1161,7 +1161,7 @@
     ],
     [
      5,
-     "object of prep · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ],
    "ch": "get straight to work 马上动手干活",
@@ -1177,7 +1177,7 @@
    "lk": [
     [
      2,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ],
    "ch": "get straight to work"
@@ -1192,11 +1192,11 @@
    "lk": [
     [
      2,
-     "verb · 谓语"
+     "predicate · 谓语"
     ],
     [
      5,
-     "object of prep · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ],
    "ch": "get to work 开始干活"
@@ -1226,7 +1226,7 @@
    "lk": [
     [
      8,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ],
    "wb": "表示先后：第一件事"
@@ -1241,7 +1241,7 @@
    "lk": [
     [
      8,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ]
   },
@@ -1274,7 +1274,7 @@
    "lk": [
     [
      10,
-     "noun · 名词"
+     "object · 宾语"
     ]
    ]
   },
@@ -1288,7 +1288,7 @@
    "lk": [
     [
      8,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ],
    "wb": "strawberry：y 变 i 加 -es"
@@ -1299,11 +1299,11 @@
    "posL": "Article · 冠词",
    "ipa": "/ðə/",
    "mean": "这（活儿）",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      12,
-     "noun · 名词"
+     "subject · 主语"
     ]
    ]
   },
@@ -1327,7 +1327,7 @@
    "posL": "Verb (Past) · 系动词过去式",
    "ipa": "/siːmd/",
    "mean": "看起来",
-   "se": "谓语",
+   "se": "系动词",
    "lk": [
     [
      12,
@@ -1369,11 +1369,11 @@
    "lk": [
     [
      14,
-     "adjective · 形容词"
+     "predicative · 表语"
     ],
     [
      17,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ],
    "wb": "前后意思相反：看着容易 ↔ 其实费时间"
@@ -1388,7 +1388,7 @@
    "lk": [
     [
      17,
-     "verb · 谓语"
+     "predicate · 谓语"
     ],
     [
      19,
@@ -1409,7 +1409,7 @@
    "lk": [
     [
      16,
-     "it · 形式主语"
+     "formal subject · 形式主语"
     ],
     [
      18,
@@ -1429,7 +1429,7 @@
    "lk": [
     [
      17,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ]
   },
@@ -1439,11 +1439,11 @@
    "posL": "Infinitive Marker · 不定式符号",
    "ipa": "/tə/",
    "mean": "（不定式符号）",
-   "se": "不定式符号",
+   "se": "不定式",
    "lk": [
     [
      20,
-     "base verb · 动词原形"
+     "real subject · 真正的主语"
     ]
    ]
   },
@@ -1453,11 +1453,11 @@
    "posL": "Verb (Base) · 动词原形",
    "ipa": "/ɡet/",
    "mean": "使（变得）",
-   "se": "不定式里的动词",
+   "se": "真正的主语",
    "lk": [
     [
      16,
-     "it · 形式主语"
+     "formal subject · 形式主语"
     ],
     [
      21,
@@ -1486,7 +1486,7 @@
    "lk": [
     [
      20,
-     "verb · 动词"
+     "real subject · 真正的主语"
     ]
    ]
   },
@@ -1500,7 +1500,7 @@
    "lk": [
     [
      20,
-     "verb · 动词"
+     "real subject · 真正的主语"
     ],
     [
      21,
@@ -1515,11 +1515,11 @@
    "posL": "Adverb · 副词",
    "ipa": "/ˈsləʊli/",
    "mean": "慢慢地",
-   "se": "状语",
+   "se": "方式状语",
    "lk": [
     [
      25,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ],
    "wb": "slow + -ly"
@@ -1534,7 +1534,7 @@
    "lk": [
     [
      25,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ]
   },
@@ -1569,7 +1569,7 @@
    "lk": [
     [
      27,
-     "noun · 名词"
+     "object · 宾语"
     ]
    ]
   },
@@ -1583,7 +1583,7 @@
    "lk": [
     [
      25,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ]
   },
@@ -1597,7 +1597,7 @@
    "lk": [
     [
      30,
-     "object of prep · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ],
    "ch": "in the afternoon 在下午"
@@ -1608,11 +1608,11 @@
    "posL": "Article · 冠词",
    "ipa": "/ði/",
    "mean": "（特指）",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      30,
-     "noun · 名词"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -1637,11 +1637,11 @@
    "posL": "Article · 冠词",
    "ipa": "/ðə/",
    "mean": "那位",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      32,
-     "noun · 名词"
+     "subject · 主语"
     ]
    ]
   },
@@ -1655,7 +1655,7 @@
    "lk": [
     [
      33,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ]
   },
@@ -1695,7 +1695,7 @@
    "lk": [
     [
      33,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ]
   },
@@ -1705,15 +1705,15 @@
    "posL": "Adverb · 副词",
    "ipa": "/haʊ/",
    "mean": "怎样",
-   "se": "状语",
+   "se": "方式状语",
    "lk": [
     [
      33,
-     "verb · 谓语"
+     "predicate · 谓语"
     ],
     [
      37,
-     "base verb · 动词原形"
+     "direct object · 直接宾语"
     ]
    ],
    "ch": "how to + 动词原形 怎样做"
@@ -1724,11 +1724,11 @@
    "posL": "Infinitive Marker · 不定式符号",
    "ipa": "/tə/",
    "mean": "（不定式符号）",
-   "se": "不定式符号",
+   "se": "不定式",
    "lk": [
     [
      37,
-     "base verb · 动词原形"
+     "direct object · 直接宾语"
     ]
    ]
   },
@@ -1738,11 +1738,11 @@
    "posL": "Verb (Base) · 动词原形",
    "ipa": "/kʌt/",
    "mean": "剪",
-   "se": "不定式里的动词",
+   "se": "直接宾语",
    "lk": [
     [
      35,
-     "how · 怎样"
+     "manner adverbial · 方式状语"
     ],
     [
      38,
@@ -1770,11 +1770,11 @@
    "lk": [
     [
      37,
-     "verb · 动词"
+     "direct object · 直接宾语"
     ],
     [
      40,
-     "noun · 名词"
+     "object · 宾语"
     ]
    ]
   },
@@ -1788,11 +1788,11 @@
    "lk": [
     [
      38,
-     "noun · 名词"
+     "object · 宾语"
     ],
     [
      40,
-     "noun · 名词"
+     "object · 宾语"
     ]
    ]
   },
@@ -1806,11 +1806,11 @@
    "lk": [
     [
      37,
-     "verb · 动词"
+     "direct object · 直接宾语"
     ],
     [
      38,
-     "noun · 名词"
+     "object · 宾语"
     ]
    ],
    "wb": "leaf 的复数：f 变 v 加 -es"
@@ -1825,11 +1825,11 @@
    "lk": [
     [
      37,
-     "verb · 动词"
+     "direct object · 直接宾语"
     ],
     [
      42,
-     "object of prep · 介词宾语",
+     "object of a preposition · 介词宾语",
      "tomato plants",
      "介词宾语"
     ]
@@ -1846,7 +1846,7 @@
    "lk": [
     [
      43,
-     "noun · 名词"
+     "object of a preposition · 介词宾语"
     ]
    ],
    "ch": "tomato plants 番茄植株"
@@ -1865,7 +1865,7 @@
     ],
     [
      42,
-     "modifier · 定语"
+     "attribute · 定语"
     ]
    ]
   },
@@ -1879,7 +1879,7 @@
    "lk": [
     [
      45,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ]
   },
@@ -1919,11 +1919,11 @@
    "lk": [
     [
      45,
-     "verb · 谓语"
+     "predicate · 谓语"
     ],
     [
      42,
-     "refers to · 指代",
+     "referent · 指代对象",
      "tomato plants"
     ]
    ]
@@ -1934,11 +1934,11 @@
    "posL": "Infinitive Marker · 不定式符号",
    "ipa": "/tə/",
    "mean": "（不定式符号）",
-   "se": "不定式符号",
+   "se": "不定式",
    "lk": [
     [
      48,
-     "base verb · 动词原形"
+     "object complement · 宾语补足语"
     ]
    ]
   },
@@ -1948,11 +1948,11 @@
    "posL": "Verb (Base) · 动词原形",
    "ipa": "/ɡrəʊ/",
    "mean": "长出、结出",
-   "se": "不定式里的动词",
+   "se": "宾语补足语",
    "lk": [
     [
      45,
-     "verb · 谓语"
+     "predicate · 谓语"
     ],
     [
      49,
@@ -1968,11 +1968,11 @@
    "posL": "Adjective (Comparative) · 形容词比较级",
    "ipa": "/mɔː/",
    "mean": "更多的",
-   "se": "定语",
+   "se": "限定词",
    "lk": [
     [
      50,
-     "noun · 名词"
+     "object · 宾语"
     ]
    ],
    "wb": "many / much 的比较级"
@@ -1987,7 +1987,7 @@
    "lk": [
     [
      48,
-     "verb · 动词"
+     "object complement · 宾语补足语"
     ]
    ],
    "wb": "泛指果实时不可数，不加 -s"
@@ -2002,7 +2002,7 @@
    "lk": [
     [
      53,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ],
    "wb": "表示先后：最后一件事"
@@ -2017,7 +2017,7 @@
    "lk": [
     [
      53,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ]
   },
@@ -2048,11 +2048,11 @@
    "posL": "Article · 冠词",
    "ipa": "/ðə/",
    "mean": "这些",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      55,
-     "noun · 名词"
+     "object · 宾语"
     ]
    ]
   },
@@ -2066,7 +2066,7 @@
    "lk": [
     [
      53,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ]
   },
@@ -2080,7 +2080,7 @@
    "lk": [
     [
      57,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ],
    "wb": "不加 the：泛指所有植物"
@@ -2127,11 +2127,11 @@
    "posL": "Determiner · 限定词",
    "ipa": "/mʌtʃ/",
    "mean": "许多（修饰不可数名词）",
-   "se": "定语",
+   "se": "限定词",
    "lk": [
     [
      60,
-     "noun · 名词"
+     "object · 宾语"
     ]
    ],
    "ch": "so much work 这么多活儿"
@@ -2146,7 +2146,7 @@
    "lk": [
     [
      57,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ]
   },
@@ -2170,7 +2170,7 @@
    "posL": "Verb (Past) · 系动词过去式",
    "ipa": "/wɒz/",
    "mean": "是",
-   "se": "谓语",
+   "se": "系动词",
    "lk": [
     [
      61,
@@ -2211,11 +2211,11 @@
    "lk": [
     [
      63,
-     "adjective · 形容词"
+     "predicative · 表语"
     ],
     [
      66,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ],
    "wb": "前后意思相反：累 ↔ 喜欢"
@@ -2230,7 +2230,7 @@
    "lk": [
     [
      66,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ]
   },
@@ -2264,7 +2264,7 @@
    "lk": [
     [
      66,
-     "verb · 谓语"
+     "predicate · 谓语"
     ],
     [
      68,
@@ -2282,11 +2282,11 @@
    "lk": [
     [
      67,
-     "verb · 动名词"
+     "gerund · 动名词"
     ],
     [
      70,
-     "object of prep · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ],
    "ch": "with one’s hands 用手"
@@ -2301,7 +2301,7 @@
    "lk": [
     [
      70,
-     "noun · 名词"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -2331,7 +2331,7 @@
    "lk": [
     [
      1,
-     "noun · 名词"
+     "independent element · 独立成分"
     ]
    ]
   },
@@ -2341,15 +2341,15 @@
    "posL": "Noun · 名词",
    "ipa": "/θɪŋ/",
    "mean": "事情",
-   "se": "主语",
+   "se": "独立成分",
    "lk": [
     [
      3,
-     "clause verb · 从句谓语"
+     "predicate · 谓语"
     ],
     [
      5,
-     "explained by · 冒号后说明"
+     "appositive · 同位语"
     ]
    ],
    "wb": "后面省略了 that：One thing (that) I learnt today"
@@ -2364,7 +2364,7 @@
    "lk": [
     [
      3,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ]
   },
@@ -2382,7 +2382,7 @@
     ],
     [
      1,
-     "noun · 先行词"
+     "antecedent · 先行词"
     ]
    ],
    "wb": "learn 的过去式，英式常写 learnt"
@@ -2393,11 +2393,11 @@
    "posL": "Adverb · 副词",
    "ipa": "/təˈdeɪ/",
    "mean": "今天",
-   "se": "状语",
+   "se": "时间状语",
    "lk": [
     [
      3,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ]
   },
@@ -2422,7 +2422,7 @@
    "posL": "Verb · 系动词否定（is not）",
    "ipa": "/ˈɪznt/",
    "mean": "不是",
-   "se": "谓语",
+   "se": "系动词",
    "lk": [
     [
      5,
@@ -2459,7 +2459,7 @@
    "lk": [
     [
      9,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ]
   },
@@ -2497,7 +2497,7 @@
    "lk": [
     [
      9,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ],
    "wb": "I 的宾格"
@@ -2512,7 +2512,7 @@
    "lk": [
     [
      9,
-     "verb · 谓语"
+     "predicate · 谓语"
     ],
     [
      12,
@@ -2531,11 +2531,11 @@
    "lk": [
     [
      11,
-     "verb · 动词"
+     "object complement · 宾语补足语"
     ],
     [
      14,
-     "object of prep · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ],
    "ch": "think of 想起"
@@ -2546,11 +2546,11 @@
    "posL": "Article · 冠词",
    "ipa": "/ðə/",
    "mean": "那句",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      14,
-     "noun · 名词"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -2584,7 +2584,7 @@
    "lk": [
     [
      16,
-     "noun · 名词"
+     "subject · 主语"
     ]
    ],
    "wb": "every + 单数名词，动词用单数"
@@ -2599,7 +2599,7 @@
    "lk": [
     [
      17,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ],
    "wb": "这句是“粒粒皆辛苦”的意思"
@@ -2633,11 +2633,11 @@
    "lk": [
     [
      17,
-     "verb · 谓语"
+     "predicate · 谓语"
     ],
     [
      19,
-     "object of prep · 介词宾语",
+     "object of a preposition · 介词宾语",
      "hard work",
      "介词宾语"
     ]
@@ -2654,7 +2654,7 @@
    "lk": [
     [
      20,
-     "noun · 名词"
+     "object of a preposition · 介词宾语"
     ]
    ],
    "ch": "hard work 辛勤劳动"
@@ -2679,11 +2679,11 @@
    "posL": "Article · 冠词",
    "ipa": "/ðə/",
    "mean": "那位",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      22,
-     "noun · 名词"
+     "subject · 主语"
     ]
    ]
   },
@@ -2697,7 +2697,7 @@
    "lk": [
     [
      23,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ]
   },
@@ -2735,7 +2735,7 @@
    "lk": [
     [
      23,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ]
   },
@@ -2749,7 +2749,7 @@
    "lk": [
     [
      23,
-     "verb · 谓语"
+     "predicate · 谓语"
     ],
     [
      26,
@@ -2759,7 +2759,7 @@
     ],
     [
      28,
-     "adverb · 状语"
+     "place adverbial · 地点状语"
     ]
    ],
    "ch": "take sth home 把东西带回家"
@@ -2774,7 +2774,7 @@
    "lk": [
     [
      27,
-     "noun · 名词"
+     "object · 宾语"
     ]
    ]
   },
@@ -2788,7 +2788,7 @@
    "lk": [
     [
      25,
-     "verb · 动词"
+     "object complement · 宾语补足语"
     ]
    ]
   },
@@ -2798,11 +2798,11 @@
    "posL": "Adverb · 副词",
    "ipa": "/həʊm/",
    "mean": "回家、到家",
-   "se": "状语",
+   "se": "地点状语",
    "lk": [
     [
      25,
-     "verb · 动词"
+     "object complement · 宾语补足语"
     ]
    ],
    "ch": "take sth home 把东西带回家",
@@ -2818,7 +2818,7 @@
    "lk": [
     [
      30,
-     "noun · 名词"
+     "subject · 主语"
     ]
    ]
   },
@@ -2832,7 +2832,7 @@
    "lk": [
     [
      31,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ],
    "wb": "英式写 mum，美式写 mom"
@@ -2866,11 +2866,11 @@
    "lk": [
     [
      31,
-     "verb · 谓语"
+     "predicate · 谓语"
     ],
     [
      27,
-     "refers to · 指代"
+     "referent · 指代对象"
     ]
    ]
   },
@@ -2884,7 +2884,7 @@
    "lk": [
     [
      34,
-     "object of prep · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ],
    "ch": "for dinner 当晚饭"
@@ -2913,11 +2913,11 @@
    "lk": [
     [
      31,
-     "verb · 谓语"
+     "predicate · 谓语"
     ],
     [
      37,
-     "verb · 谓语"
+     "linking verb · 系动词"
     ]
    ]
   },
@@ -2935,7 +2935,7 @@
     ],
     [
      32,
-     "refers to · 指代"
+     "referent · 指代对象"
     ]
    ]
   },
@@ -2945,7 +2945,7 @@
    "posL": "Verb (Past) · 系动词过去式",
    "ipa": "/wɜː/",
    "mean": "是",
-   "se": "谓语",
+   "se": "系动词",
    "lk": [
     [
      36,
@@ -2976,7 +2976,7 @@
     ],
     [
      40,
-     "adjective · 形容词"
+     "predicative · 表语"
     ]
    ]
   },
@@ -2990,11 +2990,11 @@
    "lk": [
     [
      38,
-     "adjective · 形容词"
+     "predicative · 表语"
     ],
     [
      40,
-     "adjective · 形容词"
+     "predicative · 表语"
     ]
    ]
   },
@@ -3012,7 +3012,7 @@
     ],
     [
      38,
-     "adjective · 形容词"
+     "predicative · 表语"
     ]
    ]
   },
@@ -3050,7 +3050,7 @@
    "posL": "Verb (Present) · 系动词（一般现在时）",
    "ipa": "/teɪst/",
    "mean": "尝起来",
-   "se": "谓语",
+   "se": "系动词",
    "lk": [
     [
      41,
@@ -3093,11 +3093,11 @@
    "lk": [
     [
      43,
-     "verb · 主句谓语"
+     "linking verb · 系动词"
     ],
     [
      47,
-     "verb · 从句谓语"
+     "predicate · 谓语"
     ]
    ],
    "wb": "when 引导时间状语从句"
@@ -3112,7 +3112,7 @@
    "lk": [
     [
      47,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ],
    "wb": "这里 you 不专指读者，泛指“人们”"
@@ -3146,11 +3146,11 @@
    "lk": [
     [
      47,
-     "verb · 动词"
+     "predicate · 谓语"
     ],
     [
      49,
-     "object of prep · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ],
    "ch": "work for sth 为……而劳动"
@@ -3169,7 +3169,7 @@
     ],
     [
      41,
-     "refers to · 指代"
+     "referent · 指代对象"
     ]
    ]
   },
@@ -3194,7 +3194,7 @@
    "posL": "Verb (Past) · 系动词过去式",
    "ipa": "/wɒz/",
    "mean": "是",
-   "se": "谓语",
+   "se": "系动词",
    "lk": [
     [
      50,
@@ -3229,11 +3229,11 @@
    "posL": "Article · 冠词",
    "ipa": "/ə/",
    "mean": "一（天）",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      54,
-     "noun · 名词"
+     "predicative · 表语"
     ]
    ]
   },
@@ -3251,7 +3251,7 @@
     ],
     [
      55,
-     "modifier · 定语",
+     "attribute · 定语",
      "to remember",
      "定语"
     ]
@@ -3264,11 +3264,11 @@
    "posL": "Infinitive Marker · 不定式符号",
    "ipa": "/tə/",
    "mean": "（不定式符号）",
-   "se": "不定式符号",
+   "se": "不定式",
    "lk": [
     [
      56,
-     "base verb · 动词原形"
+     "attribute · 定语"
     ]
    ]
   },
@@ -3278,11 +3278,11 @@
    "posL": "Verb (Base) · 动词原形",
    "ipa": "/rɪˈmembə/",
    "mean": "记住、纪念",
-   "se": "不定式里的动词",
+   "se": "定语",
    "lk": [
     [
      54,
-     "noun · 名词"
+     "predicative · 表语"
     ]
    ],
    "ch": "a day to remember 值得纪念的一天",

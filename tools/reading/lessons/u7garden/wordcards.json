@@ -10,7 +10,7 @@
    "lk": [
     [
      2,
-     "object of prep · 介词宾语",
+     "object of a preposition · 介词宾语",
      "story"
     ]
    ],
@@ -26,7 +26,7 @@
    "lk": [
     [
      2,
-     "noun · 名词",
+     "object of a preposition · 介词宾语",
      "story"
     ]
    ]
@@ -63,7 +63,7 @@
     ],
     [
      11,
-     "verb · 谓语",
+     "predicate · 谓语",
      "goes"
     ]
    ],
@@ -90,7 +90,7 @@
     ],
     [
      11,
-     "verb · 谓语",
+     "predicate · 谓语",
      "goes"
     ]
    ],
@@ -107,11 +107,11 @@
    "posL": "Article · 冠词",
    "ipa": "/ə/",
    "mean": "一个",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      10,
-     "noun · 名词",
+     "appositive · 同位语",
      "girl"
     ]
    ]
@@ -126,7 +126,7 @@
    "lk": [
     [
      10,
-     "noun · 名词",
+     "appositive · 同位语",
      "girl"
     ]
    ],
@@ -142,12 +142,12 @@
    "lk": [
     [
      6,
-     "adjective · 形容词",
+     "attribute · 定语",
      "spoiled"
     ],
     [
      8,
-     "adjective · 形容词",
+     "attribute · 定语",
      "selfish"
     ]
    ]
@@ -162,7 +162,7 @@
    "lk": [
     [
      10,
-     "noun · 名词",
+     "appositive · 同位语",
      "girl"
     ]
    ],
@@ -178,7 +178,7 @@
    "lk": [
     [
      10,
-     "noun · 名词",
+     "appositive · 同位语",
      "girl"
     ]
    ],
@@ -217,7 +217,7 @@
     ],
     [
      13,
-     "purpose · 目的状语",
+     "purpose adverbial · 目的状语",
      "to live",
      "目的状语"
     ]
@@ -230,11 +230,11 @@
    "posL": "Particle · 不定式符号",
    "ipa": "/tə/",
    "mean": "（不定式符号，本身不译）",
-   "se": "不定式符号",
+   "se": "不定式",
    "lk": [
     [
      13,
-     "verb · 动词",
+     "purpose adverbial · 目的状语",
      "live"
     ]
    ]
@@ -249,12 +249,12 @@
    "lk": [
     [
      11,
-     "verb · 谓语",
+     "predicate · 谓语",
      "goes"
     ],
     [
      16,
-     "with · 和谁一起",
+     "manner adverbial · 方式状语",
      "with her uncle"
     ]
    ],
@@ -270,7 +270,7 @@
    "lk": [
     [
      16,
-     "object of prep · 介词宾语",
+     "object of a preposition · 介词宾语",
      "her uncle",
      "介词宾语"
     ]
@@ -287,7 +287,7 @@
    "lk": [
     [
      16,
-     "noun · 名词",
+     "object of a preposition · 介词宾语",
      "uncle"
     ]
    ]
@@ -324,7 +324,7 @@
    "lk": [
     [
      16,
-     "noun · 名词",
+     "object of a preposition · 介词宾语",
      "uncle"
     ]
    ],
@@ -345,7 +345,7 @@
    "lk": [
     [
      16,
-     "noun · 名词",
+     "object of a preposition · 介词宾语",
      "uncle"
     ]
    ],
@@ -366,13 +366,13 @@
    "lk": [
     [
      22,
-     "clause verb · 从句谓语",
+     "predicate · 谓语",
      "pass away",
-     "从句谓语"
+     "谓语"
     ],
     [
      11,
-     "main verb · 主句谓语",
+     "predicate · 谓语",
      "goes"
     ]
    ],
@@ -388,7 +388,7 @@
    "lk": [
     [
      21,
-     "noun · 名词",
+     "subject · 主语",
      "parents"
     ]
    ]
@@ -399,11 +399,11 @@
    "posL": "Noun (Plural) · 名词复数",
    "ipa": "/ˈpeərənts/",
    "mean": "父母",
-   "se": "主语（从句）",
+   "se": "主语",
    "lk": [
     [
      22,
-     "verb · 谓语",
+     "predicate · 谓语",
      "pass away",
      "谓语"
     ]
@@ -416,7 +416,7 @@
    "posL": "Verb · 动词",
    "ipa": "/pɑːs/",
    "mean": "去世（pass away）",
-   "se": "谓语（从句）",
+   "se": "谓语",
    "lk": [
     [
      21,
@@ -441,7 +441,7 @@
    "lk": [
     [
      22,
-     "verb · 谓语",
+     "predicate · 谓语",
      "pass"
     ]
    ],
@@ -457,7 +457,7 @@
    "lk": [
     [
      25,
-     "noun · 名词",
+     "subject · 主语",
      "uncle"
     ]
    ]
@@ -472,7 +472,7 @@
    "lk": [
     [
      26,
-     "verb · 谓语",
+     "predicate · 谓语",
      "has"
     ],
     [
@@ -512,11 +512,11 @@
    "posL": "Article · 冠词",
    "ipa": "/ə/",
    "mean": "一座",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      29,
-     "noun · 名词",
+     "object · 宾语",
      "house"
     ]
    ]
@@ -531,7 +531,7 @@
    "lk": [
     [
      29,
-     "noun · 名词",
+     "object · 宾语",
      "house"
     ]
    ]
@@ -546,7 +546,7 @@
    "lk": [
     [
      26,
-     "verb · 谓语",
+     "predicate · 谓语",
      "has"
     ]
    ]
@@ -561,12 +561,12 @@
    "lk": [
     [
      26,
-     "clause 1 · 前一分句",
+     "predicate · 谓语",
      "has"
     ],
     [
      32,
-     "clause 2 · 后一分句",
+     "linking verb · 系动词",
      "is"
     ]
    ]
@@ -581,12 +581,12 @@
    "lk": [
     [
      32,
-     "verb · 谓语",
+     "linking verb · 系动词",
      "is"
     ],
     [
      25,
-     "refers to · 指代",
+     "referent · 指代对象",
      "uncle"
     ]
    ]
@@ -597,7 +597,7 @@
    "posL": "Linking Verb · 系动词（be 的第三人称单数）",
    "ipa": "/ɪz/",
    "mean": "在（某处）",
-   "se": "谓语",
+   "se": "系动词",
    "lk": [
     [
      31,
@@ -606,7 +606,7 @@
     ],
     [
      34,
-     "complement · 表语",
+     "predicative · 表语",
      "there"
     ]
    ]
@@ -621,7 +621,7 @@
    "lk": [
     [
      32,
-     "verb · 谓语",
+     "linking verb · 系动词",
      "is"
     ]
    ],
@@ -652,12 +652,12 @@
    "lk": [
     [
      36,
-     "verb · 谓语",
+     "predicate · 谓语",
      "spends"
     ],
     [
      43,
-     "verb · 谓语",
+     "linking verb · 系动词",
      "gets"
     ]
    ]
@@ -690,11 +690,11 @@
    "posL": "Article · 冠词",
    "ipa": "/ə/",
    "mean": "（a lot of 的一部分）",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      38,
-     "noun · 名词",
+     "attribute · 定语",
      "lot"
     ]
    ],
@@ -710,7 +710,7 @@
    "lk": [
     [
      40,
-     "noun · 名词",
+     "object · 宾语",
      "time"
     ]
    ],
@@ -726,7 +726,7 @@
    "lk": [
     [
      40,
-     "noun · 名词",
+     "object · 宾语",
      "time"
     ]
    ],
@@ -742,7 +742,7 @@
    "lk": [
     [
      36,
-     "verb · 谓语",
+     "predicate · 谓语",
      "spends"
     ]
    ]
@@ -757,7 +757,7 @@
    "lk": [
     [
      36,
-     "verb · 谓语",
+     "predicate · 谓语",
      "spends"
     ]
    ],
@@ -773,12 +773,12 @@
    "lk": [
     [
      36,
-     "verb 1 · 谓语一",
+     "predicate · 谓语",
      "spends"
     ],
     [
      43,
-     "verb 2 · 谓语二",
+     "linking verb · 系动词",
      "gets"
     ]
    ]
@@ -789,7 +789,7 @@
    "posL": "Linking Verb · 系动词（get 的第三人称单数）",
    "ipa": "/ɡets/",
    "mean": "变得",
-   "se": "谓语",
+   "se": "系动词",
    "lk": [
     [
      35,
@@ -798,7 +798,7 @@
     ],
     [
      44,
-     "complement · 表语",
+     "predicative · 表语",
      "bored"
     ]
    ],
@@ -830,7 +830,7 @@
    "lk": [
     [
      46,
-     "object of prep · 介词宾语",
+     "object of a preposition · 介词宾语",
      "night"
     ]
    ],
@@ -862,7 +862,7 @@
    "lk": [
     [
      49,
-     "verb · 谓语",
+     "predicate · 谓语",
      "hears"
     ]
    ]
@@ -877,7 +877,7 @@
    "lk": [
     [
      49,
-     "verb · 谓语",
+     "predicate · 谓语",
      "hears"
     ]
    ]
@@ -913,12 +913,12 @@
    "lk": [
     [
      49,
-     "verb · 谓语",
+     "predicate · 谓语",
      "hears"
     ],
     [
      51,
-     "complement · 宾语补足语",
+     "object complement · 宾语补足语",
      "coming from somewhere",
      "宾语补足语"
     ]
@@ -940,7 +940,7 @@
     ],
     [
      53,
-     "from · 从哪里",
+     "place adverbial · 地点状语",
      "from somewhere"
     ]
    ],
@@ -956,7 +956,7 @@
    "lk": [
     [
      53,
-     "object of prep · 介词宾语",
+     "object of a preposition · 介词宾语",
      "somewhere"
     ]
    ]
@@ -989,7 +989,7 @@
    "lk": [
     [
      1,
-     "noun · 名词",
+     "time adverbial · 时间状语",
      "day"
     ]
    ],
@@ -1001,11 +1001,11 @@
    "posL": "Noun · 名词",
    "ipa": "/deɪ/",
    "mean": "天；日子",
-   "se": "状语",
+   "se": "时间状语",
    "lk": [
     [
      0,
-     "determiner · 限定词",
+     "attribute · 定语",
      "One"
     ]
    ],
@@ -1021,7 +1021,7 @@
    "lk": [
     [
      3,
-     "verb · 谓语",
+     "predicate · 谓语",
      "hears about",
      "谓语"
     ]
@@ -1042,7 +1042,7 @@
     ],
     [
      7,
-     "object of prep · 介词宾语",
+     "object of a preposition · 介词宾语",
      "a beautiful garden",
      "介词宾语"
     ]
@@ -1059,7 +1059,7 @@
    "lk": [
     [
      7,
-     "object of prep · 介词宾语",
+     "object of a preposition · 介词宾语",
      "a beautiful garden",
      "介词宾语"
     ]
@@ -1072,11 +1072,11 @@
    "posL": "Article · 冠词",
    "ipa": "/ə/",
    "mean": "一座",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      7,
-     "noun · 名词",
+     "object of a preposition · 介词宾语",
      "garden"
     ]
    ]
@@ -1091,7 +1091,7 @@
    "lk": [
     [
      7,
-     "noun · 名词",
+     "object of a preposition · 介词宾语",
      "garden"
     ]
    ],
@@ -1122,13 +1122,13 @@
    "lk": [
     [
      9,
-     "verb · 谓语",
+     "predicate · 谓语",
      "belonged to",
      "谓语"
     ],
     [
      7,
-     "refers to · 指代",
+     "referent · 指代对象",
      "garden"
     ]
    ]
@@ -1148,7 +1148,7 @@
     ],
     [
      13,
-     "object of prep · 介词宾语",
+     "object of a preposition · 介词宾语",
      "her uncle’s wife",
      "介词宾语"
     ]
@@ -1165,7 +1165,7 @@
    "lk": [
     [
      13,
-     "object of prep · 介词宾语",
+     "object of a preposition · 介词宾语",
      "her uncle’s wife",
      "介词宾语"
     ]
@@ -1182,7 +1182,7 @@
    "lk": [
     [
      12,
-     "noun · 名词",
+     "attribute · 定语",
      "uncle’s"
     ]
    ]
@@ -1197,7 +1197,7 @@
    "lk": [
     [
      13,
-     "noun · 名词",
+     "object of a preposition · 介词宾语",
      "wife"
     ]
    ],
@@ -1229,12 +1229,12 @@
    "lk": [
     [
      16,
-     "clause verb · 从句谓语",
+     "predicate · 谓语",
      "died"
     ],
     [
      19,
-     "main verb · 主句谓语",
+     "linking verb · 系动词",
      "became"
     ]
    ]
@@ -1245,11 +1245,11 @@
    "posL": "Personal Pronoun · 人称代词",
    "ipa": "/ʃiː/",
    "mean": "她（姑妈）",
-   "se": "主语（从句）",
+   "se": "主语",
    "lk": [
     [
      16,
-     "verb · 谓语",
+     "predicate · 谓语",
      "died"
     ]
    ]
@@ -1260,7 +1260,7 @@
    "posL": "Verb (Past) · 动词过去式",
    "ipa": "/daɪd/",
    "mean": "去世（die 的过去式）",
-   "se": "谓语（从句）",
+   "se": "谓语",
    "lk": [
     [
      15,
@@ -1276,11 +1276,11 @@
    "posL": "Article · 冠词",
    "ipa": "/ðə/",
    "mean": "这（座）",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      18,
-     "noun · 名词",
+     "subject · 主语",
      "garden"
     ]
    ]
@@ -1295,7 +1295,7 @@
    "lk": [
     [
      19,
-     "verb · 谓语",
+     "linking verb · 系动词",
      "became"
     ]
    ]
@@ -1306,7 +1306,7 @@
    "posL": "Linking Verb (Past) · 系动词过去式",
    "ipa": "/bɪˈkeɪm/",
    "mean": "变成（become 的过去式）",
-   "se": "谓语",
+   "se": "系动词",
    "lk": [
     [
      18,
@@ -1316,7 +1316,7 @@
     ],
     [
      22,
-     "complement · 表语",
+     "predicative · 表语",
      "a painful memory",
      "表语"
     ]
@@ -1329,11 +1329,11 @@
    "posL": "Article · 冠词",
    "ipa": "/ə/",
    "mean": "一段",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      22,
-     "noun · 名词",
+     "predicative · 表语",
      "memory"
     ]
    ]
@@ -1348,7 +1348,7 @@
    "lk": [
     [
      22,
-     "noun · 名词",
+     "predicative · 表语",
      "memory"
     ]
    ],
@@ -1369,7 +1369,7 @@
     ],
     [
      24,
-     "for · 对谁",
+     "prepositional phrase · 介词短语",
      "for him"
     ]
    ]
@@ -1384,7 +1384,7 @@
    "lk": [
     [
      24,
-     "object of prep · 介词宾语",
+     "object of a preposition · 介词宾语",
      "him"
     ]
    ],
@@ -1415,12 +1415,12 @@
    "lk": [
     [
      19,
-     "cause · 原因",
+     "linking verb · 系动词",
      "became"
     ],
     [
      27,
-     "result · 结果",
+     "predicate · 谓语",
      "locked"
     ]
    ],
@@ -1436,7 +1436,7 @@
    "lk": [
     [
      27,
-     "verb · 谓语",
+     "predicate · 谓语",
      "locked"
     ]
    ]
@@ -1477,7 +1477,7 @@
    "lk": [
     [
      27,
-     "verb · 谓语",
+     "predicate · 谓语",
      "locked"
     ]
    ],
@@ -1493,7 +1493,7 @@
    "lk": [
     [
      27,
-     "verb · 谓语",
+     "predicate · 谓语",
      "locked"
     ]
    ],
@@ -1509,7 +1509,7 @@
    "lk": [
     [
      31,
-     "pronoun · 代词",
+     "subject · 主语",
      "one"
     ]
    ],
@@ -1525,7 +1525,7 @@
    "lk": [
     [
      33,
-     "verb · 谓语",
+     "predicate · 谓语",
      "has seen",
      "谓语"
     ]
@@ -1542,7 +1542,7 @@
    "lk": [
     [
      33,
-     "past participle · 过去分词",
+     "predicate · 谓语",
      "seen"
     ]
    ],
@@ -1569,7 +1569,7 @@
     ],
     [
      37,
-     "for · 多久",
+     "time adverbial · 时间状语",
      "for ten years"
     ]
    ],
@@ -1585,7 +1585,7 @@
    "lk": [
     [
      33,
-     "verb · 谓语",
+     "predicate · 谓语",
      "seen"
     ]
    ]
@@ -1600,7 +1600,7 @@
    "lk": [
     [
      37,
-     "object of prep · 介词宾语",
+     "object of a preposition · 介词宾语",
      "ten years",
      "介词宾语"
     ]
@@ -1617,7 +1617,7 @@
    "lk": [
     [
      37,
-     "noun · 名词",
+     "object of a preposition · 介词宾语",
      "years"
     ]
    ]
@@ -1647,7 +1647,7 @@
    "lk": [
     [
      39,
-     "noun · 名词",
+     "time adverbial · 时间状语",
      "morning"
     ]
    ]
@@ -1658,11 +1658,11 @@
    "posL": "Noun · 名词",
    "ipa": "/ˈmɔːnɪŋ/",
    "mean": "早上",
-   "se": "状语",
+   "se": "时间状语",
    "lk": [
     [
      38,
-     "determiner · 限定词",
+     "attribute · 定语",
      "One"
     ]
    ],
@@ -1678,7 +1678,7 @@
    "lk": [
     [
      41,
-     "verb · 谓语",
+     "predicate · 谓语",
      "finds"
     ]
    ]
@@ -1711,11 +1711,11 @@
    "posL": "Article · 冠词",
    "ipa": "/ən/",
    "mean": "一把",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      44,
-     "noun · 名词",
+     "object · 宾语",
      "key"
     ]
    ],
@@ -1731,7 +1731,7 @@
    "lk": [
     [
      44,
-     "noun · 名词",
+     "object · 宾语",
      "key"
     ]
    ]
@@ -1746,7 +1746,7 @@
    "lk": [
     [
      41,
-     "verb · 谓语",
+     "predicate · 谓语",
      "finds"
     ]
    ],
@@ -1762,12 +1762,12 @@
    "lk": [
     [
      47,
-     "clause verb · 从句谓语",
+     "predicate · 谓语",
      "unlocks"
     ],
     [
      52,
-     "main verb · 主句谓语",
+     "predicate · 谓语",
      "discovers"
     ]
    ]
@@ -1778,16 +1778,16 @@
    "posL": "Personal Pronoun · 人称代词",
    "ipa": "/ɪt/",
    "mean": "它（钥匙）",
-   "se": "主语（从句）",
+   "se": "主语",
    "lk": [
     [
      47,
-     "verb · 谓语",
+     "predicate · 谓语",
      "unlocks"
     ],
     [
      44,
-     "refers to · 指代",
+     "referent · 指代对象",
      "key"
     ]
    ]
@@ -1798,7 +1798,7 @@
    "posL": "Verb (3rd person singular) · 动词第三人称单数",
    "ipa": "/ʌnˈlɒks/",
    "mean": "打开（……的锁）",
-   "se": "谓语（从句）",
+   "se": "谓语",
    "lk": [
     [
      46,
@@ -1820,11 +1820,11 @@
    "posL": "Article · 冠词",
    "ipa": "/ə/",
    "mean": "一扇",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      50,
-     "noun · 名词",
+     "object · 宾语",
      "door"
     ]
    ]
@@ -1839,7 +1839,7 @@
    "lk": [
     [
      50,
-     "noun · 名词",
+     "object · 宾语",
      "door"
     ]
    ],
@@ -1851,11 +1851,11 @@
    "posL": "Noun · 名词",
    "ipa": "/dɔː/",
    "mean": "门",
-   "se": "宾语（从句）",
+   "se": "宾语",
    "lk": [
     [
      47,
-     "verb · 谓语",
+     "predicate · 谓语",
      "unlocks"
     ]
    ]
@@ -1870,7 +1870,7 @@
    "lk": [
     [
      52,
-     "verb · 谓语",
+     "predicate · 谓语",
      "discovers"
     ]
    ]
@@ -1903,11 +1903,11 @@
    "posL": "Article · 冠词",
    "ipa": "/ðə/",
    "mean": "这（座）",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      55,
-     "noun · 名词",
+     "object · 宾语",
      "garden"
     ]
    ]
@@ -1922,7 +1922,7 @@
    "lk": [
     [
      55,
-     "noun · 名词",
+     "object · 宾语",
      "garden"
     ]
    ]
@@ -1937,12 +1937,12 @@
    "lk": [
     [
      52,
-     "verb · 谓语",
+     "predicate · 谓语",
      "discovers"
     ],
     [
      56,
-     "where · 在哪里",
+     "place adverbial · 地点状语",
      "inside"
     ]
    ]
@@ -1953,11 +1953,11 @@
    "posL": "Adverb · 副词",
    "ipa": "/ˌɪnˈsaɪd/",
    "mean": "在里面（门里面）",
-   "se": "状语",
+   "se": "地点状语",
    "lk": [
     [
      52,
-     "verb · 谓语",
+     "predicate · 谓语",
      "discovers"
     ]
    ]
@@ -1972,7 +1972,7 @@
    "lk": [
     [
      60,
-     "verb · 谓语",
+     "predicate · 谓语",
      "has taken care of",
      "谓语"
     ]
@@ -1989,7 +1989,7 @@
    "lk": [
     [
      60,
-     "verb · 谓语",
+     "predicate · 谓语",
      "has taken care of",
      "谓语"
     ]
@@ -2006,7 +2006,7 @@
    "lk": [
     [
      60,
-     "past participle · 过去分词",
+     "predicate · 谓语",
      "taken"
     ]
    ]
@@ -2026,7 +2026,7 @@
     ],
     [
      64,
-     "object of prep · 介词宾语",
+     "object of a preposition · 介词宾语",
      "the plants",
      "介词宾语"
     ]
@@ -2040,11 +2040,11 @@
    "posL": "Noun · 名词",
    "ipa": "/keə/",
    "mean": "照料（take care of 的一部分）",
-   "se": "宾语（take 的宾语）",
+   "se": "宾语",
    "lk": [
     [
      60,
-     "verb · 谓语",
+     "predicate · 谓语",
      "taken"
     ]
    ],
@@ -2060,7 +2060,7 @@
    "lk": [
     [
      64,
-     "object of prep · 介词宾语",
+     "object of a preposition · 介词宾语",
      "the plants",
      "介词宾语"
     ]
@@ -2073,11 +2073,11 @@
    "posL": "Article · 冠词",
    "ipa": "/ðə/",
    "mean": "这些",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      64,
-     "noun · 名词",
+     "object of a preposition · 介词宾语",
      "plants"
     ]
    ]
@@ -2107,12 +2107,12 @@
    "lk": [
     [
      60,
-     "clause 1 · 前一分句",
+     "predicate · 谓语",
      "has taken"
     ],
     [
      70,
-     "clause 2 · 后一分句",
+     "linking verb · 系动词",
      "is"
     ]
    ]
@@ -2127,7 +2127,7 @@
    "lk": [
     [
      70,
-     "verb · 谓语",
+     "linking verb · 系动词",
      "is"
     ]
    ],
@@ -2143,12 +2143,12 @@
    "lk": [
     [
      69,
-     "of · ……的",
+     "attribute · 定语",
      "of it"
     ],
     [
      70,
-     "verb · 谓语",
+     "linking verb · 系动词",
      "is"
     ]
    ],
@@ -2164,7 +2164,7 @@
    "lk": [
     [
      69,
-     "object of prep · 介词宾语",
+     "object of a preposition · 介词宾语",
      "it"
     ]
    ]
@@ -2190,7 +2190,7 @@
    "posL": "Linking Verb · 系动词（be 的第三人称单数）",
    "ipa": "/ɪz/",
    "mean": "处于",
-   "se": "谓语",
+   "se": "系动词",
    "lk": [
     [
      67,
@@ -2200,7 +2200,7 @@
     ],
     [
      74,
-     "complement · 表语",
+     "predicative · 表语",
      "in a bad state",
      "表语"
     ]
@@ -2216,7 +2216,7 @@
    "lk": [
     [
      74,
-     "object of prep · 介词宾语",
+     "object of a preposition · 介词宾语",
      "a bad state",
      "介词宾语"
     ]
@@ -2229,11 +2229,11 @@
    "posL": "Article · 冠词",
    "ipa": "/ə/",
    "mean": "一种",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      74,
-     "noun · 名词",
+     "object of a preposition · 介词宾语",
      "state"
     ]
    ]
@@ -2248,7 +2248,7 @@
    "lk": [
     [
      74,
-     "noun · 名词",
+     "object of a preposition · 介词宾语",
      "state"
     ]
    ]
@@ -2277,11 +2277,11 @@
    "posL": "Adverb · 副词",
    "ipa": "/ˈleɪtə/",
    "mean": "后来",
-   "se": "状语",
+   "se": "时间状语",
    "lk": [
     [
      2,
-     "verb · 谓语",
+     "predicate · 谓语",
      "tells"
     ]
    ]
@@ -2296,7 +2296,7 @@
    "lk": [
     [
      2,
-     "verb · 谓语",
+     "predicate · 谓语",
      "tells"
     ]
    ]
@@ -2322,7 +2322,7 @@
     ],
     [
      8,
-     "to · 对谁",
+     "prepositional phrase · 介词短语",
      "to a new friend"
     ]
    ],
@@ -2338,7 +2338,7 @@
    "lk": [
     [
      4,
-     "noun · 名词",
+     "object · 宾语",
      "secret"
     ]
    ]
@@ -2353,7 +2353,7 @@
    "lk": [
     [
      2,
-     "verb · 谓语",
+     "predicate · 谓语",
      "tells"
     ]
    ],
@@ -2369,7 +2369,7 @@
    "lk": [
     [
      8,
-     "object of prep · 介词宾语",
+     "object of a preposition · 介词宾语",
      "a new friend",
      "介词宾语"
     ]
@@ -2381,11 +2381,11 @@
    "posL": "Article · 冠词",
    "ipa": "/ə/",
    "mean": "一个",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      8,
-     "noun · 名词",
+     "object of a preposition · 介词宾语",
      "friend"
     ]
    ]
@@ -2400,7 +2400,7 @@
    "lk": [
     [
      8,
-     "noun · 名词",
+     "object of a preposition · 介词宾语",
      "friend"
     ]
    ]
@@ -2435,7 +2435,7 @@
    "lk": [
     [
      8,
-     "noun · 名词",
+     "object of a preposition · 介词宾语",
      "friend"
     ]
    ]
@@ -2446,11 +2446,11 @@
    "posL": "Article · 冠词",
    "ipa": "/ðə/",
    "mean": "这（个）",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      12,
-     "noun · 名词",
+     "subject · 主语",
      "boy"
     ]
    ]
@@ -2465,7 +2465,7 @@
    "lk": [
     [
      12,
-     "noun · 名词",
+     "subject · 主语",
      "boy"
     ]
    ]
@@ -2480,12 +2480,12 @@
    "lk": [
     [
      13,
-     "verb · 谓语",
+     "predicate · 谓语",
      "knows"
     ],
     [
      9,
-     "refers to · 指",
+     "referent · 指代对象",
      "Dickon"
     ]
    ]
@@ -2519,11 +2519,11 @@
    "posL": "Article · 冠词",
    "ipa": "/ə/",
    "mean": "（a lot 的一部分）",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      15,
-     "noun · 名词",
+     "object · 宾语",
      "lot"
     ]
    ],
@@ -2539,12 +2539,12 @@
    "lk": [
     [
      13,
-     "verb · 谓语",
+     "predicate · 谓语",
      "knows"
     ],
     [
      17,
-     "about · 关于",
+     "prepositional phrase · 介词短语",
      "about gardening"
     ]
    ],
@@ -2560,7 +2560,7 @@
    "lk": [
     [
      17,
-     "object of prep · 介词宾语",
+     "object of a preposition · 介词宾语",
      "gardening"
     ]
    ]
@@ -2591,12 +2591,12 @@
    "lk": [
     [
      13,
-     "clause 1 · 前一分句",
+     "predicate · 谓语",
      "knows"
     ],
     [
      20,
-     "clause 2 · 后一分句",
+     "predicate · 谓语",
      "work"
     ]
    ]
@@ -2611,7 +2611,7 @@
    "lk": [
     [
      20,
-     "verb · 谓语",
+     "predicate · 谓语",
      "work"
     ]
    ]
@@ -2636,7 +2636,7 @@
     ],
     [
      23,
-     "purpose · 目的状语",
+     "purpose adverbial · 目的状语",
      "to make",
      "目的状语"
     ]
@@ -2652,7 +2652,7 @@
    "lk": [
     [
      20,
-     "verb · 谓语",
+     "predicate · 谓语",
      "work"
     ]
    ]
@@ -2663,11 +2663,11 @@
    "posL": "Particle · 不定式符号",
    "ipa": "/tə/",
    "mean": "（不定式符号，本身不译）",
-   "se": "不定式符号",
+   "se": "不定式",
    "lk": [
     [
      23,
-     "verb · 动词",
+     "purpose adverbial · 目的状语",
      "make"
     ]
    ]
@@ -2682,7 +2682,7 @@
    "lk": [
     [
      20,
-     "verb · 谓语",
+     "predicate · 谓语",
      "work"
     ],
     [
@@ -2705,11 +2705,11 @@
    "posL": "Article · 冠词",
    "ipa": "/ðə/",
    "mean": "这（座）",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      25,
-     "noun · 名词",
+     "object · 宾语",
      "garden"
     ]
    ]
@@ -2724,7 +2724,7 @@
    "lk": [
     [
      23,
-     "verb · 动词",
+     "purpose adverbial · 目的状语",
      "make"
     ]
    ]
@@ -2745,7 +2745,7 @@
     ],
     [
      23,
-     "verb · 动词",
+     "purpose adverbial · 目的状语",
      "make"
     ]
    ],
@@ -2761,7 +2761,7 @@
    "lk": [
     [
      23,
-     "verb · 动词",
+     "purpose adverbial · 目的状语",
      "make"
     ]
    ]
@@ -2776,7 +2776,7 @@
    "lk": [
     [
      29,
-     "noun · 名词",
+     "time adverbial · 时间状语",
      "night"
     ]
    ]
@@ -2787,11 +2787,11 @@
    "posL": "Noun · 名词",
    "ipa": "/naɪt/",
    "mean": "夜里",
-   "se": "状语",
+   "se": "时间状语",
    "lk": [
     [
      28,
-     "determiner · 限定词",
+     "attribute · 定语",
      "One"
     ]
    ],
@@ -2807,12 +2807,12 @@
    "lk": [
     [
      31,
-     "verb · 谓语",
+     "predicate · 谓语",
      "hears"
     ],
     [
      36,
-     "verb · 谓语",
+     "predicate · 谓语",
      "discovers"
     ]
    ]
@@ -2853,7 +2853,7 @@
    "lk": [
     [
      31,
-     "verb · 谓语",
+     "predicate · 谓语",
      "hears"
     ],
     [
@@ -2889,7 +2889,7 @@
    "lk": [
     [
      31,
-     "verb · 谓语",
+     "predicate · 谓语",
      "hears"
     ]
    ],
@@ -2905,12 +2905,12 @@
    "lk": [
     [
      31,
-     "verb 1 · 谓语一",
+     "predicate · 谓语",
      "hears"
     ],
     [
      36,
-     "verb 2 · 谓语二",
+     "predicate · 谓语",
      "discovers"
     ]
    ]
@@ -2945,7 +2945,7 @@
    "lk": [
     [
      36,
-     "verb · 谓语",
+     "predicate · 谓语",
      "discovers"
     ],
     [
@@ -2966,7 +2966,7 @@
    "lk": [
     [
      39,
-     "noun · 名词",
+     "appositive · 同位语",
      "cousin"
     ]
    ]
@@ -2981,7 +2981,7 @@
    "lk": [
     [
      37,
-     "noun · 宾语",
+     "object · 宾语",
      "Colin"
     ]
    ],
@@ -3008,7 +3008,7 @@
    "posL": "Linking Verb · 系动词（be 的第三人称单数）",
    "ipa": "/ɪz/",
    "mean": "是",
-   "se": "谓语",
+   "se": "系动词",
    "lk": [
     [
      40,
@@ -3017,7 +3017,7 @@
     ],
     [
      44,
-     "complement · 表语",
+     "predicative · 表语",
      "unhappy and weak",
      "表语"
     ]
@@ -3049,12 +3049,12 @@
    "lk": [
     [
      42,
-     "adjective · 形容词",
+     "predicative · 表语",
      "unhappy"
     ],
     [
      44,
-     "adjective · 形容词",
+     "predicative · 表语",
      "weak"
     ]
    ]
@@ -3085,14 +3085,14 @@
    "lk": [
     [
      41,
-     "main verb · 主句谓语",
+     "linking verb · 系动词",
      "is"
     ],
     [
      48,
-     "clause verb · 从句谓语",
+     "predicate · 谓语",
      "has lived",
-     "从句谓语"
+     "谓语"
     ]
    ]
   },
@@ -3102,11 +3102,11 @@
    "posL": "Personal Pronoun · 人称代词",
    "ipa": "/hiː/",
    "mean": "他（科林）",
-   "se": "主语（从句）",
+   "se": "主语",
    "lk": [
     [
      48,
-     "verb · 谓语",
+     "predicate · 谓语",
      "has lived",
      "谓语"
     ]
@@ -3122,7 +3122,7 @@
    "lk": [
     [
      48,
-     "past participle · 过去分词",
+     "predicate · 谓语",
      "lived"
     ]
    ]
@@ -3133,7 +3133,7 @@
    "posL": "Verb (Past Participle) · 动词过去分词",
    "ipa": "/lɪvd/",
    "mean": "（一直）住",
-   "se": "谓语（从句）",
+   "se": "谓语",
    "lk": [
     [
      46,
@@ -3142,12 +3142,12 @@
     ],
     [
      53,
-     "where · 在哪里",
+     "place adverbial · 地点状语",
      "in a hidden room"
     ],
     [
      57,
-     "since · 从什么时候起",
+     "time adverbial · 时间状语",
      "since his mother’s death"
     ]
    ],
@@ -3163,7 +3163,7 @@
    "lk": [
     [
      48,
-     "verb · 谓语",
+     "predicate · 谓语",
      "lived"
     ]
    ]
@@ -3178,7 +3178,7 @@
    "lk": [
     [
      53,
-     "object of prep · 介词宾语",
+     "object of a preposition · 介词宾语",
      "a hidden room",
      "介词宾语"
     ]
@@ -3190,11 +3190,11 @@
    "posL": "Article · 冠词",
    "ipa": "/ə/",
    "mean": "一间",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      53,
-     "noun · 名词",
+     "object of a preposition · 介词宾语",
      "room"
     ]
    ]
@@ -3209,7 +3209,7 @@
    "lk": [
     [
      53,
-     "noun · 名词",
+     "object of a preposition · 介词宾语",
      "room"
     ]
    ],
@@ -3240,13 +3240,13 @@
    "lk": [
     [
      57,
-     "object of prep · 介词宾语",
+     "object of a preposition · 介词宾语",
      "his mother’s death",
      "介词宾语"
     ],
     [
      48,
-     "verb · 谓语",
+     "predicate · 谓语",
      "lived"
     ]
    ],
@@ -3262,7 +3262,7 @@
    "lk": [
     [
      56,
-     "noun · 名词",
+     "attribute · 定语",
      "mother’s"
     ]
    ]
@@ -3277,7 +3277,7 @@
    "lk": [
     [
      57,
-     "noun · 名词",
+     "object of a preposition · 介词宾语",
      "death"
     ]
    ]
@@ -3308,7 +3308,7 @@
    "lk": [
     [
      61,
-     "verb · 谓语",
+     "predicate · 谓语",
      "has not walked",
      "谓语"
     ]
@@ -3324,7 +3324,7 @@
    "lk": [
     [
      61,
-     "past participle · 过去分词",
+     "predicate · 谓语",
      "walked"
     ]
    ]
@@ -3339,7 +3339,7 @@
    "lk": [
     [
      61,
-     "verb · 谓语",
+     "predicate · 谓语",
      "walked"
     ]
    ],
@@ -3360,7 +3360,7 @@
     ],
     [
      63,
-     "for · 多久",
+     "time adverbial · 时间状语",
      "for years"
     ]
    ]
@@ -3375,7 +3375,7 @@
    "lk": [
     [
      63,
-     "object of prep · 介词宾语",
+     "object of a preposition · 介词宾语",
      "years"
     ]
    ]
@@ -3406,12 +3406,12 @@
    "lk": [
     [
      61,
-     "main verb · 主句谓语",
+     "predicate · 谓语",
      "walked"
     ],
     [
      66,
-     "clause verb · 从句谓语",
+     "predicate · 谓语",
      "thinks"
     ]
    ]
@@ -3422,11 +3422,11 @@
    "posL": "Personal Pronoun · 人称代词",
    "ipa": "/hiː/",
    "mean": "他（科林）",
-   "se": "主语（从句）",
+   "se": "主语",
    "lk": [
     [
      66,
-     "verb · 谓语",
+     "predicate · 谓语",
      "thinks"
     ]
    ]
@@ -3437,7 +3437,7 @@
    "posL": "Verb (3rd person singular) · 动词第三人称单数",
    "ipa": "/θɪŋks/",
    "mean": "认为",
-   "se": "谓语（从句）",
+   "se": "谓语",
    "lk": [
     [
      65,
@@ -3459,11 +3459,11 @@
    "posL": "Personal Pronoun · 人称代词",
    "ipa": "/hiː/",
    "mean": "他（科林）",
-   "se": "主语（宾语从句）",
+   "se": "主语",
    "lk": [
     [
      68,
-     "verb · 谓语",
+     "predicate · 谓语",
      "has"
     ]
    ]
@@ -3474,7 +3474,7 @@
    "posL": "Verb (3rd person singular) · 动词第三人称单数",
    "ipa": "/hæz/",
    "mean": "患有；有",
-   "se": "谓语（宾语从句）",
+   "se": "谓语",
    "lk": [
     [
      67,
@@ -3495,11 +3495,11 @@
    "posL": "Article · 冠词",
    "ipa": "/ən/",
    "mean": "一种",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      70,
-     "noun · 名词",
+     "object · 宾语",
      "illness"
     ]
    ]
@@ -3510,11 +3510,11 @@
    "posL": "Noun · 名词",
    "ipa": "/ˈɪlnəs/",
    "mean": "病；疾病",
-   "se": "宾语（宾语从句）",
+   "se": "宾语",
    "lk": [
     [
      68,
-     "verb · 谓语",
+     "predicate · 谓语",
      "has"
     ]
    ],
@@ -3530,7 +3530,7 @@
    "lk": [
     [
      74,
-     "verb · 谓语",
+     "predicate · 谓语",
      "tell"
     ]
    ]
@@ -3545,12 +3545,12 @@
    "lk": [
     [
      71,
-     "noun · 名词",
+     "subject · 主语",
      "Mary"
     ],
     [
      73,
-     "noun · 名词",
+     "subject · 主语",
      "Dickon"
     ]
    ]
@@ -3565,7 +3565,7 @@
    "lk": [
     [
      74,
-     "verb · 谓语",
+     "predicate · 谓语",
      "tell"
     ]
    ]
@@ -3607,7 +3607,7 @@
    "lk": [
     [
      74,
-     "verb · 谓语",
+     "predicate · 谓语",
      "tell"
     ]
    ]
@@ -3622,12 +3622,12 @@
    "lk": [
     [
      74,
-     "verb · 谓语",
+     "predicate · 谓语",
      "tell"
     ],
     [
      79,
-     "about · 关于",
+     "attribute · 定语",
      "about the garden"
     ]
    ],
@@ -3643,7 +3643,7 @@
    "lk": [
     [
      79,
-     "object of prep · 介词宾语",
+     "object of a preposition · 介词宾语",
      "the garden",
      "介词宾语"
     ]
@@ -3655,11 +3655,11 @@
    "posL": "Article · 冠词",
    "ipa": "/ðə/",
    "mean": "那（座）",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      79,
-     "noun · 名词",
+     "object of a preposition · 介词宾语",
      "garden"
     ]
    ]
@@ -3689,12 +3689,12 @@
    "lk": [
     [
      74,
-     "verb 1 · 谓语一",
+     "predicate · 谓语",
      "tell"
     ],
     [
      81,
-     "verb 2 · 谓语二",
+     "predicate · 谓语",
      "take"
     ]
    ]
@@ -3714,7 +3714,7 @@
     ],
     [
      85,
-     "purpose · 目的状语",
+     "purpose adverbial · 目的状语",
      "to see it",
      "目的状语"
     ]
@@ -3731,7 +3731,7 @@
    "lk": [
     [
      81,
-     "verb · 谓语",
+     "predicate · 谓语",
      "take"
     ]
    ]
@@ -3746,7 +3746,7 @@
    "lk": [
     [
      81,
-     "verb · 谓语",
+     "predicate · 谓语",
      "take"
     ]
    ],
@@ -3758,11 +3758,11 @@
    "posL": "Particle · 不定式符号",
    "ipa": "/tə/",
    "mean": "（不定式符号，本身不译）",
-   "se": "不定式符号",
+   "se": "不定式",
    "lk": [
     [
      85,
-     "verb · 动词",
+     "purpose adverbial · 目的状语",
      "see"
     ]
    ]
@@ -3777,7 +3777,7 @@
    "lk": [
     [
      81,
-     "verb · 谓语",
+     "predicate · 谓语",
      "take"
     ],
     [
@@ -3797,7 +3797,7 @@
    "lk": [
     [
      85,
-     "verb · 动词",
+     "purpose adverbial · 目的状语",
      "see"
     ]
    ]
@@ -3814,7 +3814,7 @@
    "lk": [
     [
      1,
-     "object of prep · 介词宾语",
+     "object of a preposition · 介词宾语",
      "time"
     ]
    ],
@@ -3857,7 +3857,7 @@
    "posL": "Linking Verb · 系动词（grow 的第三人称单数）",
    "ipa": "/ɡrəʊz/",
    "mean": "变得",
-   "se": "谓语",
+   "se": "系动词",
    "lk": [
     [
      2,
@@ -3866,7 +3866,7 @@
     ],
     [
      4,
-     "complement · 表语",
+     "predicative · 表语",
      "stronger"
     ]
    ],
@@ -3894,11 +3894,11 @@
    "posL": "Article · 冠词",
    "ipa": "/ðə/",
    "mean": "这",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      7,
-     "noun · 名词",
+     "subject · 主语",
      "air"
     ]
    ]
@@ -3913,7 +3913,7 @@
    "lk": [
     [
      7,
-     "noun · 名词",
+     "subject · 主语",
      "air"
     ]
    ]
@@ -3943,12 +3943,12 @@
    "lk": [
     [
      7,
-     "noun · 名词",
+     "subject · 主语",
      "air"
     ],
     [
      10,
-     "noun · 名词",
+     "subject · 主语",
      "garden"
     ]
    ]
@@ -3963,7 +3963,7 @@
    "lk": [
     [
      10,
-     "noun · 名词",
+     "subject · 主语",
      "garden"
     ]
    ]
@@ -3989,7 +3989,7 @@
    "posL": "Linking Verb · 系动词（be，两样东西作主语用 are）",
    "ipa": "/ɑː/",
    "mean": "是",
-   "se": "谓语",
+   "se": "系动词",
    "lk": [
     [
      7,
@@ -3999,7 +3999,7 @@
     ],
     [
      12,
-     "complement · 表语",
+     "predicative · 表语",
      "good"
     ]
    ]
@@ -4019,7 +4019,7 @@
     ],
     [
      14,
-     "for · 对谁",
+     "prepositional phrase · 介词短语",
      "for him"
     ]
    ],
@@ -4035,7 +4035,7 @@
    "lk": [
     [
      14,
-     "object of prep · 介词宾语",
+     "object of a preposition · 介词宾语",
      "him"
     ]
    ],
@@ -4066,12 +4066,12 @@
    "lk": [
     [
      11,
-     "clause 1 · 前一分句",
+     "linking verb · 系动词",
      "are"
     ],
     [
      17,
-     "clause 2 · 后一分句",
+     "predicate · 谓语",
      "proves"
     ]
    ]
@@ -4086,7 +4086,7 @@
    "lk": [
     [
      17,
-     "verb · 谓语",
+     "predicate · 谓语",
      "proves"
     ]
    ]
@@ -4123,7 +4123,7 @@
    "lk": [
     [
      17,
-     "verb · 谓语",
+     "predicate · 谓语",
      "proves"
     ]
    ]
@@ -4134,7 +4134,7 @@
    "posL": "Personal Pronoun · 人称代词",
    "ipa": "/hiː/",
    "mean": "他（科林）",
-   "se": "主语（从句）",
+   "se": "主语",
    "lk": [
     [
      20,
@@ -4149,7 +4149,7 @@
    "posL": "Linking Verb · 系动词（be 的第三人称单数）",
    "ipa": "/ɪz/",
    "mean": "是",
-   "se": "谓语（从句）",
+   "se": "系动词",
    "lk": [
     [
      19,
@@ -4158,7 +4158,7 @@
     ],
     [
      22,
-     "complement · 表语",
+     "predicative · 表语",
      "ill"
     ]
    ]
@@ -4184,7 +4184,7 @@
    "posL": "Adjective · 形容词",
    "ipa": "/ɪl/",
    "mean": "生病的",
-   "se": "表语（从句）",
+   "se": "表语",
    "lk": [
     [
      20,
@@ -4205,12 +4205,12 @@
    "lk": [
     [
      17,
-     "main verb · 主句谓语",
+     "predicate · 谓语",
      "proves"
     ],
     [
      25,
-     "clause verb · 从句谓语",
+     "predicate · 谓语",
      "gets"
     ]
    ]
@@ -4221,11 +4221,11 @@
    "posL": "Personal Pronoun · 人称代词",
    "ipa": "/hiː/",
    "mean": "他（科林）",
-   "se": "主语（从句）",
+   "se": "主语",
    "lk": [
     [
      25,
-     "verb · 谓语",
+     "predicate · 谓语",
      "gets"
     ]
    ]
@@ -4236,7 +4236,7 @@
    "posL": "Verb (3rd person singular) · 动词第三人称单数",
    "ipa": "/ɡets/",
    "mean": "（get to one’s feet）站起来",
-   "se": "谓语（从句）",
+   "se": "谓语",
    "lk": [
     [
      24,
@@ -4245,7 +4245,7 @@
     ],
     [
      28,
-     "to · 到",
+     "place adverbial · 地点状语",
      "to his feet"
     ]
    ],
@@ -4261,7 +4261,7 @@
    "lk": [
     [
      28,
-     "object of prep · 介词宾语",
+     "object of a preposition · 介词宾语",
      "his feet",
      "介词宾语"
     ]
@@ -4278,7 +4278,7 @@
    "lk": [
     [
      28,
-     "noun · 名词",
+     "object of a preposition · 介词宾语",
      "feet"
     ]
    ]
@@ -4309,7 +4309,7 @@
    "lk": [
     [
      32,
-     "object of prep · 介词宾语",
+     "object of a preposition · 介词宾语",
      "the first time",
      "介词宾语"
     ]
@@ -4322,11 +4322,11 @@
    "posL": "Article · 冠词",
    "ipa": "/ðə/",
    "mean": "（序数词前用 the）",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      32,
-     "noun · 名词",
+     "object of a preposition · 介词宾语",
      "time"
     ]
    ]
@@ -4341,7 +4341,7 @@
    "lk": [
     [
      32,
-     "noun · 名词",
+     "object of a preposition · 介词宾语",
      "time"
     ]
    ]
@@ -4372,7 +4372,7 @@
    "lk": [
     [
      34,
-     "object of prep · 介词宾语",
+     "object of a preposition · 介词宾语",
      "years"
     ]
    ],
@@ -4399,11 +4399,11 @@
    "posL": "Article · 冠词",
    "ipa": "/ðə/",
    "mean": "这",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      37,
-     "noun · 名词",
+     "subject · 主语",
      "friends"
     ]
    ]
@@ -4418,7 +4418,7 @@
    "lk": [
     [
      37,
-     "noun · 名词",
+     "subject · 主语",
      "friends"
     ]
    ]
@@ -4433,12 +4433,12 @@
    "lk": [
     [
      38,
-     "verb · 谓语",
+     "predicate · 谓语",
      "spend"
     ],
     [
      45,
-     "verb · 谓语",
+     "linking verb · 系动词",
      "grow"
     ]
    ]
@@ -4475,7 +4475,7 @@
    "lk": [
     [
      38,
-     "verb · 谓语",
+     "predicate · 谓语",
      "spend"
     ]
    ]
@@ -4490,7 +4490,7 @@
    "lk": [
     [
      38,
-     "verb · 谓语",
+     "predicate · 谓语",
      "spend"
     ]
    ]
@@ -4505,7 +4505,7 @@
    "lk": [
     [
      43,
-     "object of prep · 介词宾语",
+     "object of a preposition · 介词宾语",
      "the garden",
      "介词宾语"
     ]
@@ -4517,11 +4517,11 @@
    "posL": "Article · 冠词",
    "ipa": "/ðə/",
    "mean": "这（座）",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      43,
-     "noun · 名词",
+     "object of a preposition · 介词宾语",
      "garden"
     ]
    ]
@@ -4551,12 +4551,12 @@
    "lk": [
     [
      38,
-     "verb 1 · 谓语一",
+     "predicate · 谓语",
      "spend"
     ],
     [
      45,
-     "verb 2 · 谓语二",
+     "linking verb · 系动词",
      "grow"
     ]
    ]
@@ -4567,7 +4567,7 @@
    "posL": "Linking Verb · 系动词",
    "ipa": "/ɡrəʊ/",
    "mean": "变得",
-   "se": "谓语",
+   "se": "系动词",
    "lk": [
     [
      37,
@@ -4577,7 +4577,7 @@
     ],
     [
      46,
-     "complement · 表语",
+     "predicative · 表语",
      "happier"
     ]
    ],
@@ -4605,11 +4605,11 @@
    "posL": "Noun · 名词",
    "ipa": "/deɪ/",
    "mean": "天",
-   "se": "状语",
+   "se": "时间状语",
    "lk": [
     [
      45,
-     "verb · 谓语",
+     "linking verb · 系动词",
      "grow"
     ]
    ],
@@ -4625,7 +4625,7 @@
    "lk": [
     [
      49,
-     "noun · 名词",
+     "object of a preposition · 介词宾语",
      "day"
     ]
    ],
@@ -4646,7 +4646,7 @@
     ],
     [
      45,
-     "verb · 谓语",
+     "linking verb · 系动词",
      "grow"
     ]
    ],
@@ -4664,7 +4664,7 @@
    "lk": [
     [
      2,
-     "object of prep · 介词宾语",
+     "object of a preposition · 介词宾语",
      "end"
     ]
    ],
@@ -4676,11 +4676,11 @@
    "posL": "Article · 冠词",
    "ipa": "/ði/",
    "mean": "（in the end 的一部分）",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      2,
-     "noun · 名词",
+     "object of a preposition · 介词宾语",
      "end"
     ]
    ]
@@ -4711,7 +4711,7 @@
    "lk": [
     [
      4,
-     "noun · 名词",
+     "subject · 主语",
      "uncle"
     ]
    ]
@@ -4726,7 +4726,7 @@
    "lk": [
     [
      5,
-     "verb · 谓语",
+     "predicate · 谓语",
      "returns"
     ]
    ]
@@ -4747,7 +4747,7 @@
     ],
     [
      6,
-     "adverbial · 状语",
+     "place adverbial · 地点状语",
      "home"
     ]
    ],
@@ -4759,11 +4759,11 @@
    "posL": "Adverb · 副词",
    "ipa": "/həʊm/",
    "mean": "回家；到家",
-   "se": "状语",
+   "se": "地点状语",
    "lk": [
     [
      5,
-     "verb · 谓语",
+     "predicate · 谓语",
      "returns"
     ]
    ],
@@ -4779,7 +4779,7 @@
    "lk": [
     [
      10,
-     "object of prep · 介词宾语",
+     "object of a preposition · 介词宾语",
      "his great surprise",
      "介词宾语"
     ]
@@ -4796,7 +4796,7 @@
    "lk": [
     [
      10,
-     "noun · 名词",
+     "object of a preposition · 介词宾语",
      "surprise"
     ]
    ]
@@ -4811,7 +4811,7 @@
    "lk": [
     [
      10,
-     "noun · 名词",
+     "object of a preposition · 介词宾语",
      "surprise"
     ]
    ]
@@ -4831,7 +4831,7 @@
     ],
     [
      12,
-     "verb · 谓语",
+     "predicate · 谓语",
      "sees"
     ]
    ],
@@ -4847,7 +4847,7 @@
    "lk": [
     [
      12,
-     "verb · 谓语",
+     "predicate · 谓语",
      "sees"
     ]
    ]
@@ -4889,7 +4889,7 @@
    "lk": [
     [
      12,
-     "verb · 谓语",
+     "predicate · 谓语",
      "sees"
     ],
     [
@@ -4925,12 +4925,12 @@
    "lk": [
     [
      14,
-     "verb · 动词",
+     "object complement · 宾语补足语",
      "walking"
     ],
     [
      16,
-     "verb · 动词",
+     "object complement · 宾语补足语",
      "running"
     ]
    ]
@@ -4961,12 +4961,12 @@
    "lk": [
     [
      12,
-     "verb 1 · 谓语一",
+     "predicate · 谓语",
      "sees"
     ],
     [
      19,
-     "verb 2 · 谓语二",
+     "predicate · 谓语",
      "discovers"
     ]
    ]
@@ -4981,7 +4981,7 @@
    "lk": [
     [
      19,
-     "verb · 谓语",
+     "predicate · 谓语",
      "discovers"
     ]
    ]
@@ -5017,7 +5017,7 @@
    "lk": [
     [
      19,
-     "verb · 谓语",
+     "predicate · 谓语",
      "discovers"
     ]
    ]
@@ -5028,11 +5028,11 @@
    "posL": "Article · 冠词",
    "ipa": "/ðə/",
    "mean": "这（座）",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      23,
-     "noun · 名词",
+     "subject · 主语",
      "garden"
     ]
    ]
@@ -5047,7 +5047,7 @@
    "lk": [
     [
      23,
-     "noun · 名词",
+     "subject · 主语",
      "garden"
     ]
    ]
@@ -5058,11 +5058,11 @@
    "posL": "Noun · 名词",
    "ipa": "/ˈɡɑːdn/",
    "mean": "花园",
-   "se": "主语（从句）",
+   "se": "主语",
    "lk": [
     [
      25,
-     "verb · 谓语",
+     "predicate · 谓语",
      "has become",
      "谓语"
     ]
@@ -5078,7 +5078,7 @@
    "lk": [
     [
      25,
-     "past participle · 过去分词",
+     "linking verb · 系动词",
      "become"
     ]
    ]
@@ -5089,7 +5089,7 @@
    "posL": "Linking Verb (Past Participle) · 系动词过去分词",
    "ipa": "/bɪˈkʌm/",
    "mean": "（已经）变得",
-   "se": "谓语（从句）",
+   "se": "系动词",
    "lk": [
     [
      23,
@@ -5099,7 +5099,7 @@
     ],
     [
      29,
-     "complement · 表语",
+     "predicative · 表语",
      "alive and beautiful",
      "表语"
     ]
@@ -5116,12 +5116,12 @@
    "lk": [
     [
      27,
-     "adjective · 形容词",
+     "predicative · 表语",
      "alive"
     ],
     [
      30,
-     "as … as · 后一个 as",
+     "conjunction · 连词",
      "as"
     ]
    ],
@@ -5133,7 +5133,7 @@
    "posL": "Adjective · 形容词",
    "ipa": "/əˈlaɪv/",
    "mean": "有生气的；活着的",
-   "se": "表语（从句）",
+   "se": "表语",
    "lk": [
     [
      25,
@@ -5153,12 +5153,12 @@
    "lk": [
     [
      27,
-     "adjective · 形容词",
+     "predicative · 表语",
      "alive"
     ],
     [
      29,
-     "adjective · 形容词",
+     "predicative · 表语",
      "beautiful"
     ]
    ]
@@ -5169,7 +5169,7 @@
    "posL": "Adjective · 形容词",
    "ipa": "/ˈbjuːtɪfl/",
    "mean": "美丽的",
-   "se": "表语（从句）",
+   "se": "表语",
    "lk": [
     [
      25,
@@ -5188,12 +5188,12 @@
    "lk": [
     [
      26,
-     "as … as · 前一个 as",
+     "adverbial · 状语",
      "as"
     ],
     [
      33,
-     "verb · 谓语",
+     "linking verb · 系动词",
      "was"
     ]
    ],
@@ -5205,7 +5205,7 @@
    "posL": "Personal Pronoun · 人称代词",
    "ipa": "/ɪt/",
    "mean": "它（花园）",
-   "se": "主语（从句）",
+   "se": "主语",
    "lk": [
     [
      33,
@@ -5236,7 +5236,7 @@
    "posL": "Linking Verb (Past) · 系动词过去式",
    "ipa": "/wɒz/",
    "mean": "是（从前）",
-   "se": "谓语（从句）",
+   "se": "系动词",
    "lk": [
     [
      31,

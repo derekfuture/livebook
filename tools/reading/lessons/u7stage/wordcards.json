@@ -24,11 +24,11 @@
    "posL": "Article · 冠词",
    "ipa": "/ðə/",
    "mean": "特指舒曼这位作曲家",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      2,
-     "modifier · 定语"
+     "attribute · 定语"
     ],
     [
      3,
@@ -61,7 +61,7 @@
    "lk": [
     [
      4,
-     "apposition · 同位语",
+     "appositive · 同位语",
      "Robert Schumann",
      "同位语"
     ],
@@ -123,7 +123,7 @@
    "posL": "Adverb · 副词",
    "ipa": "/fɜːst/",
    "mean": "第一次",
-   "se": "状语",
+   "se": "时间状语",
    "lk": [
     [
      7,
@@ -142,13 +142,13 @@
    "lk": [
     [
      5,
-     "apposition · 同位语",
+     "appositive · 同位语",
      "Robert Schumann",
      "同位语"
     ],
     [
      6,
-     "adverbial · 状语"
+     "time adverbial · 时间状语"
     ],
     [
      9,
@@ -162,7 +162,7 @@
    "posL": "Article · 冠词",
    "ipa": "/ə/",
    "mean": "一（首）",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      9,
@@ -206,7 +206,7 @@
     ],
     [
      11,
-     "auxiliary · 助动词"
+     "auxiliary verb · 助动词"
     ]
    ]
   },
@@ -242,7 +242,7 @@
     ],
     [
      11,
-     "auxiliary · 助动词"
+     "auxiliary verb · 助动词"
     ],
     [
      13,
@@ -265,7 +265,7 @@
     ],
     [
      15,
-     "complement · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -280,7 +280,7 @@
    "lk": [
     [
      15,
-     "complement · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -313,7 +313,7 @@
     ],
     [
      4,
-     "apposition · 同位语",
+     "appositive · 同位语",
      "Robert Schumann",
      "同位语"
     ]
@@ -353,7 +353,7 @@
    "ipa": "/hæts/",
    "mean": "帽子",
    "ch": "Hats off 脱帽致敬",
-   "se": "感叹语核心词",
+   "se": "感叹语",
    "lk": [
     [
      19,
@@ -372,7 +372,7 @@
    "lk": [
     [
      18,
-     "exclamation · 感叹语核心词"
+     "exclamation · 感叹语"
     ]
    ]
   },
@@ -397,11 +397,11 @@
    "posL": "Article · 冠词",
    "ipa": "/ə/",
    "mean": "一个",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      22,
-     "exclamation · 感叹语核心词"
+     "exclamation · 感叹语"
     ]
    ]
   },
@@ -411,15 +411,15 @@
    "posL": "Noun · 名词",
    "ipa": "/ˈdʒiːniəs/",
    "mean": "天才（指肖邦）",
-   "se": "感叹语核心词",
+   "se": "感叹语",
    "lk": [
     [
      21,
-     "determiner · 限定词"
+     "article · 冠词"
     ],
     [
      15,
-     "complement · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ]
   }
@@ -435,7 +435,7 @@
    "lk": [
     [
      3,
-     "auxiliary · 助动词"
+     "auxiliary verb · 助动词"
     ],
     [
      4,
@@ -458,7 +458,7 @@
    "lk": [
     [
      3,
-     "auxiliary · 助动词"
+     "auxiliary verb · 助动词"
     ],
     [
      4,
@@ -477,7 +477,7 @@
    "posL": "Numeral · 数词",
    "ipa": "eighteen ten to eighteen forty-nine",
    "mean": "1810至1849年",
-   "se": "插入语（生卒年）",
+   "se": "同位语",
    "lk": [
     [
      1,
@@ -516,11 +516,11 @@
     ],
     [
      3,
-     "auxiliary · 助动词"
+     "auxiliary verb · 助动词"
     ],
     [
      5,
-     "subject complement · 主语补足语"
+     "predicative · 表语"
     ]
    ]
   },
@@ -531,7 +531,7 @@
    "ipa": "/wʌn/",
    "mean": "其中一位",
    "ch": "one of the + 最高级 + 复数名词 最……的……之一",
-   "se": "主语补足语",
+   "se": "表语",
    "lk": [
     [
      4,
@@ -554,11 +554,11 @@
    "lk": [
     [
      5,
-     "subject complement · 主语补足语"
+     "predicative · 表语"
     ],
     [
      9,
-     "complement · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -569,15 +569,15 @@
    "ipa": "/ðə/",
    "mean": "用在最高级 greatest 前，限定 musicians",
    "ch": "one of the + 最高级 + 复数名词 最……的……之一",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      8,
-     "modifier · 定语"
+     "attribute · 定语"
     ],
     [
      9,
-     "complement · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -593,7 +593,7 @@
    "lk": [
     [
      9,
-     "complement · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -613,11 +613,11 @@
     ],
     [
      8,
-     "modifier · 定语"
+     "attribute · 定语"
     ],
     [
      11,
-     "modifier · 定语",
+     "attribute · 定语",
      "in history",
      "定语"
     ]
@@ -634,11 +634,11 @@
    "lk": [
     [
      9,
-     "complement · 介词宾语"
+     "object of a preposition · 介词宾语"
     ],
     [
      11,
-     "complement · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -668,7 +668,7 @@
    "lk": [
     [
      15,
-     "complement · 介词宾语"
+     "object of a preposition · 介词宾语"
     ],
     [
      18,
@@ -688,7 +688,7 @@
    "lk": [
     [
      15,
-     "complement · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -703,7 +703,7 @@
    "lk": [
     [
      15,
-     "complement · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -723,7 +723,7 @@
     ],
     [
      14,
-     "modifier · 定语"
+     "attribute · 定语"
     ]
    ]
   },
@@ -773,7 +773,7 @@
     ],
     [
      17,
-     "auxiliary · 助动词"
+     "auxiliary verb · 助动词"
     ],
     [
      19,
@@ -796,7 +796,7 @@
     ],
     [
      20,
-     "complement · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -830,11 +830,11 @@
    "lk": [
     [
      20,
-     "complement · 介词宾语"
+     "object of a preposition · 介词宾语"
     ],
     [
      25,
-     "complement · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -844,11 +844,11 @@
    "posL": "Article · 冠词",
    "ipa": "/ðə/",
    "mean": "特指整个世界",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      23,
-     "modifier · 定语"
+     "attribute · 定语"
     ]
    ]
   },
@@ -863,7 +863,7 @@
    "lk": [
     [
      25,
-     "complement · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -879,7 +879,7 @@
    "lk": [
     [
      25,
-     "complement · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -899,13 +899,13 @@
     ],
     [
      23,
-     "modifier · 定语",
+     "attribute · 定语",
      "the world’s",
      "定语"
     ],
     [
      24,
-     "modifier · 定语"
+     "attribute · 定语"
     ]
    ]
   },
@@ -1005,7 +1005,7 @@
    "lk": [
     [
      32,
-     "quantity · 数量定语"
+     "attribute · 定语"
     ]
    ]
   },
@@ -1015,7 +1015,7 @@
    "posL": "Numeral · 数词",
    "ipa": "thirty",
    "mean": "三十",
-   "se": "数量定语",
+   "se": "定语",
    "lk": [
     [
      33,
@@ -1038,7 +1038,7 @@
     ],
     [
      32,
-     "quantity · 数量定语"
+     "attribute · 定语"
     ]
    ]
   },
@@ -1052,7 +1052,7 @@
    "lk": [
     [
      35,
-     "predicate · 谓语"
+     "linking verb · 系动词"
     ]
    ]
   },
@@ -1063,7 +1063,7 @@
    "ipa": "/wɒz/",
    "mean": "是",
    "wb": "was 是 be 的过去式，作系动词",
-   "se": "谓语",
+   "se": "系动词",
    "lk": [
     [
      34,
@@ -1085,7 +1085,7 @@
    "lk": [
     [
      35,
-     "predicate · 谓语"
+     "linking verb · 系动词"
     ]
    ]
   },
@@ -1095,7 +1095,7 @@
    "posL": "Article · 冠词",
    "ipa": "/ə/",
    "mean": "一位",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      39,
@@ -1129,7 +1129,7 @@
    "lk": [
     [
      35,
-     "predicate · 谓语"
+     "linking verb · 系动词"
     ],
     [
      40,
@@ -1201,11 +1201,11 @@
    "ipa": "/mɔː/",
    "mean": "多于",
    "ch": "more than 超过",
-   "se": "数量定语",
+   "se": "定语",
    "lk": [
     [
      45,
-     "quantity · 数量定语"
+     "attribute · 定语"
     ]
    ]
   },
@@ -1220,11 +1220,11 @@
    "lk": [
     [
      43,
-     "quantity · 数量定语"
+     "attribute · 定语"
     ],
     [
      45,
-     "quantity · 数量定语"
+     "attribute · 定语"
     ]
    ]
   },
@@ -1235,7 +1235,7 @@
    "ipa": "two hundred",
    "mean": "两百",
    "ch": "more than 超过",
-   "se": "数量定语",
+   "se": "定语",
    "lk": [
     [
      47,
@@ -1243,9 +1243,9 @@
     ],
     [
      43,
-     "modifier · 定语",
+     "attribute · 定语",
      "more than",
-     "数量修饰语"
+     "定语"
     ]
    ]
   },
@@ -1280,13 +1280,13 @@
     ],
     [
      46,
-     "modifier · 定语"
+     "attribute · 定语"
     ],
     [
      45,
-     "quantity modifier · 数量定语",
+     "attribute · 定语",
      "more than 200",
-     "数量定语"
+     "定语"
     ]
    ]
   }
@@ -1338,7 +1338,7 @@
     ],
     [
      1,
-     "auxiliary · 助动词"
+     "auxiliary verb · 助动词"
     ],
     [
      3,
@@ -1361,7 +1361,7 @@
     ],
     [
      5,
-     "complement · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -1371,11 +1371,11 @@
    "posL": "Article · 冠词",
    "ipa": "/ə/",
    "mean": "一个",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      5,
-     "complement · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -1407,11 +1407,11 @@
    "lk": [
     [
      5,
-     "complement · 介词宾语"
+     "object of a preposition · 介词宾语"
     ],
     [
      7,
-     "complement · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -1478,7 +1478,7 @@
     ],
     [
      9,
-     "auxiliary · 助动词"
+     "auxiliary verb · 助动词"
     ],
     [
      12,
@@ -1516,7 +1516,7 @@
     ],
     [
      11,
-     "modifier · 定语"
+     "attribute · 定语"
     ]
    ]
   },
@@ -1535,7 +1535,7 @@
     ],
     [
      15,
-     "predicate · 谓语"
+     "linking verb · 系动词"
     ]
    ]
   },
@@ -1549,7 +1549,7 @@
    "lk": [
     [
      15,
-     "predicate · 谓语"
+     "linking verb · 系动词"
     ]
    ]
   },
@@ -1560,7 +1560,7 @@
    "ipa": "/wɒz/",
    "mean": "是（……岁）",
    "wb": "was 是 be 的过去式，作系动词",
-   "se": "谓语",
+   "se": "系动词",
    "lk": [
     [
      14,
@@ -1582,7 +1582,7 @@
    "lk": [
     [
      15,
-     "predicate · 谓语"
+     "linking verb · 系动词"
     ]
    ]
   },
@@ -1727,13 +1727,13 @@
     ],
     [
      29,
-     "adverbial · 状语",
+     "time adverbial · 时间状语",
      "in 1829",
      "时间状语"
     ],
     [
      31,
-     "purpose · 目的状语",
+     "purpose adverbial · 目的状语",
      "to widen his musical experience",
      "目的状语"
     ]
@@ -1769,7 +1769,7 @@
     ],
     [
      27,
-     "complement · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -1802,7 +1802,7 @@
     ],
     [
      29,
-     "complement · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -1827,11 +1827,11 @@
    "ipa": "/tə/",
    "mean": "为了",
    "ch": "widen one’s experience 拓宽阅历",
-   "se": "不定式标记",
+   "se": "不定式",
    "lk": [
     [
      31,
-     "purpose · 目的状语"
+     "purpose adverbial · 目的状语"
     ]
    ]
   },
@@ -1898,11 +1898,11 @@
    "lk": [
     [
      31,
-     "purpose · 目的状语"
+     "purpose adverbial · 目的状语"
     ],
     [
      33,
-     "modifier · 定语"
+     "attribute · 定语"
     ]
    ]
   },
@@ -1917,7 +1917,7 @@
    "lk": [
     [
      36,
-     "complement · 介词宾语"
+     "object of a preposition · 介词宾语"
     ],
     [
      39,
@@ -1985,7 +1985,7 @@
     ],
     [
      38,
-     "auxiliary · 助动词"
+     "auxiliary verb · 助动词"
     ],
     [
      41,
@@ -2042,7 +2042,7 @@
     ],
     [
      43,
-     "complement · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -2061,7 +2061,7 @@
     ],
     [
      45,
-     "apposition · 同位语"
+     "appositive · 同位语"
     ]
    ]
   },
@@ -2071,11 +2071,11 @@
    "posL": "Article · 冠词",
    "ipa": "/ðə/",
    "mean": "这（特指）",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      45,
-     "apposition · 同位语"
+     "appositive · 同位语"
     ]
    ]
   },
@@ -2089,11 +2089,11 @@
    "lk": [
     [
      43,
-     "complement · 介词宾语"
+     "object of a preposition · 介词宾语"
     ],
     [
      48,
-     "modifier · 定语",
+     "relative clause · 定语从句",
      "that he would call home",
      "定语从句"
     ]
@@ -2110,7 +2110,7 @@
    "lk": [
     [
      45,
-     "apposition · 同位语"
+     "appositive · 同位语"
     ],
     [
      49,
@@ -2170,11 +2170,11 @@
     ],
     [
      50,
-     "complement · 宾语补足语"
+     "object complement · 宾语补足语"
     ],
     [
      51,
-     "adverbial · 状语",
+     "time adverbial · 时间状语",
      "for the rest of his life",
      "时间状语"
     ]
@@ -2214,7 +2214,7 @@
     ],
     [
      53,
-     "complement · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -2225,11 +2225,11 @@
    "ipa": "/ðə/",
    "mean": "特指余下的部分",
    "ch": "for the rest of his life 在他的余生中",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      53,
-     "complement · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -2263,11 +2263,11 @@
    "lk": [
     [
      53,
-     "complement · 介词宾语"
+     "object of a preposition · 介词宾语"
     ],
     [
      56,
-     "complement · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -2283,7 +2283,7 @@
    "lk": [
     [
      56,
-     "complement · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -2314,7 +2314,7 @@
    "lk": [
     [
      1,
-     "predicate · 谓语"
+     "linking verb · 系动词"
     ]
    ]
   },
@@ -2325,7 +2325,7 @@
    "ipa": "/wɒz/",
    "mean": "是",
    "wb": "was 是 be 的过去式，作系动词",
-   "se": "谓语",
+   "se": "系动词",
    "lk": [
     [
      0,
@@ -2385,7 +2385,7 @@
    "posL": "Article · 冠词",
    "ipa": "/ə/",
    "mean": "一位",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      6,
@@ -2418,7 +2418,7 @@
    "lk": [
     [
      1,
-     "predicate · 谓语"
+     "linking verb · 系动词"
     ],
     [
      12,
@@ -2470,7 +2470,7 @@
    "posL": "Article · 冠词",
    "ipa": "/ə/",
    "mean": "一位",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      12,
@@ -2520,7 +2520,7 @@
    "lk": [
     [
      1,
-     "predicate · 谓语"
+     "linking verb · 系动词"
     ],
     [
      6,
@@ -2598,7 +2598,7 @@
    "lk": [
     [
      17,
-     "recipient · 间接宾语"
+     "indirect object · 间接宾语"
     ]
    ]
   },
@@ -2710,7 +2710,7 @@
     ],
     [
      23,
-     "complement · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -2744,7 +2744,7 @@
    "lk": [
     [
      26,
-     "adverbial · 状语",
+     "manner adverbial · 方式状语",
      "the way you feel",
      "方式状语"
     ]
@@ -2757,11 +2757,11 @@
    "ipa": "/ðə/",
    "mean": "特指后面说的方式",
    "ch": "play the way you feel 按自己的感受来演奏",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      26,
-     "adverbial · 状语"
+     "manner adverbial · 方式状语"
     ]
    ]
   },
@@ -2772,7 +2772,7 @@
    "ipa": "/weɪ/",
    "mean": "方式，指演奏的方式",
    "ch": "play the way you feel 按自己的感受来演奏",
-   "se": "状语",
+   "se": "方式状语",
    "lk": [
     [
      24,
@@ -2780,7 +2780,7 @@
     ],
     [
      28,
-     "modifier · 定语",
+     "relative clause · 定语从句",
      "you feel",
      "定语从句"
     ]
@@ -2816,7 +2816,7 @@
     ],
     [
      26,
-     "adverbial · 状语"
+     "manner adverbial · 方式状语"
     ]
    ]
   },
@@ -2830,7 +2830,7 @@
    "lk": [
     [
      30,
-     "predicate · 谓语"
+     "linking verb · 系动词"
     ],
     [
      18,
@@ -2850,7 +2850,7 @@
    "posL": "Verb · 动词",
    "ipa": "/ɪz/",
    "mean": "是",
-   "se": "谓语",
+   "se": "系动词",
    "lk": [
     [
      29,
@@ -2872,11 +2872,11 @@
    "lk": [
     [
      30,
-     "predicate · 谓语"
+     "linking verb · 系动词"
     ],
     [
      35,
-     "modifier · 定语",
+     "relative clause · 定语从句",
      "that is still followed by musicians today",
      "定语从句"
     ]
@@ -2945,7 +2945,7 @@
     ],
     [
      33,
-     "auxiliary · 助动词"
+     "auxiliary verb · 助动词"
     ],
     [
      36,
@@ -2972,7 +2972,7 @@
     ],
     [
      37,
-     "complement · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -2998,7 +2998,7 @@
    "posL": "Adverb · 副词",
    "ipa": "/təˈdeɪ/",
    "mean": "如今",
-   "se": "状语",
+   "se": "时间状语",
    "lk": [
     [
      35,
@@ -3049,7 +3049,7 @@
    "lk": [
     [
      3,
-     "predicate · 谓语"
+     "linking verb · 系动词"
     ],
     [
      5,
@@ -3064,7 +3064,7 @@
    "ipa": "/wɒz/",
    "mean": "是",
    "wb": "was 是 be 的过去式，作系动词",
-   "se": "谓语",
+   "se": "系动词",
    "lk": [
     [
      2,
@@ -3083,7 +3083,7 @@
    "ipa": "/ə/",
    "mean": "一种",
    "ch": "a kind of … 一种……",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      5,
@@ -3102,7 +3102,7 @@
    "lk": [
     [
      3,
-     "predicate · 谓语"
+     "linking verb · 系动词"
     ],
     [
      6,
@@ -3125,7 +3125,7 @@
     ],
     [
      7,
-     "complement · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -3144,7 +3144,7 @@
     ],
     [
      8,
-     "prepositional object · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -3159,7 +3159,7 @@
    "lk": [
     [
      7,
-     "complement · 介词宾语"
+     "object of a preposition · 介词宾语"
     ],
     [
      11,
@@ -3257,7 +3257,7 @@
     ],
     [
      8,
-     "prepositional object · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -3276,9 +3276,9 @@
     ],
     [
      16,
-     "complement · 介词宾语",
+     "object of a preposition · 介词宾语",
      "time—it",
-     "介词宾语（time）"
+     "介词宾语"
     ]
    ]
   },
@@ -3289,13 +3289,13 @@
    "ipa": "/ðə/",
    "mean": "特指当时",
    "ch": "at the time 在当时",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      16,
-     "complement · 介词宾语",
+     "object of a preposition · 介词宾语",
      "time—it",
-     "介词宾语（time）"
+     "介词宾语"
     ]
    ]
   },
@@ -3306,7 +3306,7 @@
    "ipa": "/taɪm/ — /ɪt/",
    "mean": "time 指当时，即有些人轻视波兰民间音乐的年代。it 指波兰民间音乐。",
    "ch": "at the time 在当时",
-   "se": "介词宾语／主语",
+   "se": "介词宾语＋主语",
    "lk": [
     [
      14,
@@ -3314,11 +3314,11 @@
     ],
     [
      15,
-     "determiner · 限定词"
+     "article · 冠词"
     ],
     [
      17,
-     "auxiliary · 助动词"
+     "auxiliary verb · 助动词"
     ],
     [
      18,
@@ -3362,17 +3362,17 @@
      16,
      "subject · 主语",
      "time—it",
-     "主语（it）"
+     "主语"
     ],
     [
      17,
-     "auxiliary · 助动词"
+     "auxiliary verb · 助动词"
     ],
     [
      21,
-     "subject complement · 主语补足语",
+     "predicative · 表语",
      "as too simple and common",
-     "主语补足语"
+     "表语"
     ]
    ]
   },
@@ -3391,9 +3391,9 @@
     ],
     [
      21,
-     "subject complement · 主语补足语",
+     "predicative · 表语",
      "too simple and common",
-     "评价内容"
+     "表语"
     ]
    ]
   },
@@ -3407,11 +3407,11 @@
    "lk": [
     [
      21,
-     "subject complement · 主语补足语"
+     "predicative · 表语"
     ],
     [
      23,
-     "subject complement · 主语补足语"
+     "predicative · 表语"
     ]
    ]
   },
@@ -3421,7 +3421,7 @@
    "posL": "Adjective · 形容词",
    "ipa": "/ˈsɪmpəl/",
    "mean": "简单的",
-   "se": "主语补足语",
+   "se": "表语",
    "lk": [
     [
      18,
@@ -3437,7 +3437,7 @@
     ],
     [
      23,
-     "subject complement · 主语补足语"
+     "predicative · 表语"
     ]
    ]
   },
@@ -3451,11 +3451,11 @@
    "lk": [
     [
      21,
-     "subject complement · 主语补足语"
+     "predicative · 表语"
     ],
     [
      23,
-     "subject complement · 主语补足语"
+     "predicative · 表语"
     ]
    ]
   },
@@ -3465,7 +3465,7 @@
    "posL": "Adjective · 形容词",
    "ipa": "/ˈkɒmən/",
    "mean": "平常的（在当时的人看来不够特别）",
-   "se": "主语补足语",
+   "se": "表语",
    "lk": [
     [
      18,
@@ -3481,7 +3481,7 @@
     ],
     [
      21,
-     "subject complement · 主语补足语"
+     "predicative · 表语"
     ]
    ]
   },
@@ -3495,7 +3495,7 @@
    "lk": [
     [
      26,
-     "predicate · 谓语"
+     "linking verb · 系动词"
     ]
    ]
   },
@@ -3509,11 +3509,11 @@
    "lk": [
     [
      26,
-     "predicate · 谓语"
+     "linking verb · 系动词"
     ],
     [
      2,
-     "subject · 主语",
+     "referent · 指代对象",
      "Polish folk music"
     ]
    ]
@@ -3525,7 +3525,7 @@
    "ipa": "/bɪˈkeɪm/",
    "mean": "成为",
    "wb": "became 是 become 的过去式",
-   "se": "谓语",
+   "se": "系动词",
    "lk": [
     [
      25,
@@ -3543,7 +3543,7 @@
    "posL": "Article · 冠词",
    "ipa": "/ən/",
    "mean": "一个",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      29,
@@ -3577,7 +3577,7 @@
    "lk": [
     [
      26,
-     "predicate · 谓语"
+     "linking verb · 系动词"
     ],
     [
      30,
@@ -3600,7 +3600,7 @@
     ],
     [
      32,
-     "complement · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -3615,7 +3615,7 @@
    "lk": [
     [
      32,
-     "complement · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -3683,7 +3683,7 @@
     ],
     [
      38,
-     "complement · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -3698,7 +3698,7 @@
    "lk": [
     [
      38,
-     "complement · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -3713,7 +3713,7 @@
    "lk": [
     [
      38,
-     "complement · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -3775,7 +3775,7 @@
     ],
     [
      42,
-     "complement · 宾语补足语"
+     "object complement · 宾语补足语"
     ]
    ]
   },
@@ -3786,11 +3786,11 @@
    "ipa": "/tə/",
    "mean": "不定式符号",
    "ch": "cause sb to do sth 使某人做某事",
-   "se": "不定式标记",
+   "se": "不定式",
    "lk": [
     [
      42,
-     "complement · 宾语补足语"
+     "object complement · 宾语补足语"
     ]
    ]
   },
@@ -3828,13 +3828,13 @@
    "lk": [
     [
      42,
-     "complement · 宾语补足语"
+     "object complement · 宾语补足语"
     ],
     [
      38,
-     "complement · 介词宾语",
+     "referent · 指代对象",
      "Polish folk music",
-     "介词宾语"
+     "指代对象"
     ]
    ]
   },
@@ -3857,7 +3857,7 @@
     ],
     [
      48,
-     "complement · 介词宾语",
+     "object of a preposition · 介词宾语",
      "a valuable art form",
      "介词宾语"
     ]
@@ -3869,11 +3869,11 @@
    "posL": "Article · 冠词",
    "ipa": "/ə/",
    "mean": "一种",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      48,
-     "complement · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -3888,7 +3888,7 @@
    "lk": [
     [
      48,
-     "complement · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -3903,7 +3903,7 @@
    "lk": [
     [
      48,
-     "complement · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -3922,7 +3922,7 @@
     ],
     [
      46,
-     "modifier · 定语"
+     "attribute · 定语"
     ]
    ]
   }
@@ -3987,7 +3987,7 @@
     ],
     [
      4,
-     "infinitive · 不定式补语"
+     "object · 宾语"
     ]
    ]
   },
@@ -3998,7 +3998,7 @@
    "ipa": "/bɪld/",
    "mean": "建设，凝聚",
    "ch": "help (to) do sth 帮助做某事",
-   "se": "不定式补语",
+   "se": "宾语",
    "lk": [
     [
      3,
@@ -4016,7 +4016,7 @@
    "posL": "Article · 冠词",
    "ipa": "/ə/",
    "mean": "一个",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      6,
@@ -4034,7 +4034,7 @@
    "lk": [
     [
      4,
-     "infinitive · 不定式补语"
+     "object · 宾语"
     ],
     [
      7,
@@ -4092,7 +4092,7 @@
     ],
     [
      8,
-     "auxiliary · 助动词"
+     "auxiliary verb · 助动词"
     ],
     [
      10,
@@ -4130,7 +4130,7 @@
     ],
     [
      13,
-     "complement · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -4144,7 +4144,7 @@
    "lk": [
     [
      13,
-     "complement · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -4173,13 +4173,13 @@
    "lk": [
     [
      15,
-     "complement · 介词宾语",
+     "object of a preposition · 介词宾语",
      "using Polish folk music",
      "介词宾语"
     ],
     [
      20,
-     "predicate · 谓语"
+     "linking verb · 系动词"
     ]
    ]
   },
@@ -4244,7 +4244,7 @@
    "lk": [
     [
      15,
-     "complement · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -4258,7 +4258,7 @@
    "lk": [
     [
      20,
-     "predicate · 谓语"
+     "linking verb · 系动词"
     ]
    ]
   },
@@ -4270,7 +4270,7 @@
    "mean": "似乎",
    "ch": "seem to be doing sth 似乎正在做某事",
    "wb": "seemed 是过去式",
-   "se": "谓语",
+   "se": "系动词",
    "lk": [
     [
      19,
@@ -4278,7 +4278,7 @@
     ],
     [
      23,
-     "infinitive · 不定式补语"
+     "predicative · 表语"
     ]
    ]
   },
@@ -4289,11 +4289,11 @@
    "ipa": "/tə/",
    "mean": "不定式符号",
    "ch": "seem to be doing sth 似乎正在做某事",
-   "se": "不定式标记",
+   "se": "不定式",
    "lk": [
     [
      22,
-     "auxiliary · 助动词"
+     "auxiliary verb · 助动词"
     ]
    ]
   },
@@ -4308,7 +4308,7 @@
    "lk": [
     [
      23,
-     "infinitive · 不定式补语"
+     "predicative · 表语"
     ]
    ]
   },
@@ -4320,15 +4320,15 @@
    "mean": "说，表达",
    "ch": "seem to be doing sth 似乎正在做某事",
    "wb": "saying 是现在分词",
-   "se": "不定式补语",
+   "se": "表语",
    "lk": [
     [
      20,
-     "predicate · 谓语"
+     "linking verb · 系动词"
     ],
     [
      22,
-     "auxiliary · 助动词"
+     "auxiliary verb · 助动词"
     ],
     [
      24,
@@ -4336,7 +4336,7 @@
     ],
     [
      26,
-     "complement · 介词宾语"
+     "object of a preposition · 介词宾语"
     ],
     [
      31,
@@ -4363,11 +4363,11 @@
    "lk": [
     [
      23,
-     "infinitive · 不定式补语"
+     "predicative · 表语"
     ],
     [
      26,
-     "complement · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -4378,11 +4378,11 @@
    "ipa": "/ðə/",
    "mean": "特指整个世界",
    "ch": "say sth to sb 对某人说某事",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      26,
-     "complement · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -4411,7 +4411,7 @@
    "lk": [
     [
      28,
-     "predicate · 谓语"
+     "linking verb · 系动词"
     ]
    ]
   },
@@ -4421,7 +4421,7 @@
    "posL": "Verb · 动词",
    "ipa": "/ɑː/",
    "mean": "是",
-   "se": "谓语",
+   "se": "系动词",
    "lk": [
     [
      27,
@@ -4475,7 +4475,7 @@
    "lk": [
     [
      28,
-     "predicate · 谓语"
+     "linking verb · 系动词"
     ],
     [
      32,
@@ -4497,7 +4497,7 @@
     ],
     [
      35,
-     "complement · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -4513,7 +4513,7 @@
    "lk": [
     [
      35,
-     "complement · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -4528,7 +4528,7 @@
    "lk": [
     [
      35,
-     "complement · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -4557,7 +4557,7 @@
    "lk": [
     [
      37,
-     "predicate · 谓语"
+     "linking verb · 系动词"
     ]
    ]
   },
@@ -4567,7 +4567,7 @@
    "posL": "Verb · 动词",
    "ipa": "/ɑː/",
    "mean": "是",
-   "se": "谓语",
+   "se": "系动词",
    "lk": [
     [
      36,
@@ -4621,7 +4621,7 @@
    "lk": [
     [
      37,
-     "predicate · 谓语"
+     "linking verb · 系动词"
     ]
    ]
   },
@@ -4744,7 +4744,7 @@
     ],
     [
      49,
-     "complement · 宾语补足语"
+     "object complement · 宾语补足语"
     ]
    ]
   },
@@ -4792,7 +4792,7 @@
     ],
     [
      50,
-     "gerund-participial complement · -ing 补语"
+     "object · 宾语"
     ],
     [
      51,
@@ -4807,11 +4807,11 @@
    "ipa": "/ˈɡəʊɪŋ/",
    "mean": "继续下去（指艰难中仍维持生活）",
    "ch": "keep going 坚持下去",
-   "se": "-ing 补语",
+   "se": "宾语",
    "lk": [
     [
      49,
-     "complement · 宾语补足语"
+     "object complement · 宾语补足语"
     ],
     [
      51,
@@ -4836,7 +4836,7 @@
     ],
     [
      52,
-     "complement · 介词宾语",
+     "object of a preposition · 介词宾语",
      "years of difficulty",
      "介词宾语"
     ]
@@ -4872,11 +4872,11 @@
    "lk": [
     [
      52,
-     "complement · 介词宾语"
+     "object of a preposition · 介词宾语"
     ],
     [
      54,
-     "complement · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -4901,7 +4901,7 @@
    "posL": "Adverb · 副词",
    "ipa": "/təˈdeɪ/",
    "mean": "如今",
-   "se": "状语",
+   "se": "时间状语",
    "lk": [
     [
      60,
@@ -4915,7 +4915,7 @@
    "posL": "Article · 冠词",
    "ipa": "/ðə/",
    "mean": "特指波兰人民",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      58,
@@ -5004,7 +5004,7 @@
     ],
     [
      62,
-     "complement · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -5038,11 +5038,11 @@
     ],
     [
      65,
-     "complement · 介词宾语"
+     "object of a preposition · 介词宾语"
     ],
     [
      62,
-     "complement · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -5052,11 +5052,11 @@
    "posL": "Article · 冠词",
    "ipa": "/ðə/",
    "mean": "特指肖邦的国度",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      65,
-     "complement · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -5088,11 +5088,11 @@
    "lk": [
     [
      65,
-     "complement · 介词宾语"
+     "object of a preposition · 介词宾语"
     ],
     [
      67,
-     "complement · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -5179,7 +5179,7 @@
     ],
     [
      5,
-     "complement · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -5194,7 +5194,7 @@
    "lk": [
     [
      5,
-     "complement · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -5228,7 +5228,7 @@
     ],
     [
      7,
-     "complement · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -5258,7 +5258,7 @@
    "lk": [
     [
      10,
-     "complement · 介词宾语"
+     "object of a preposition · 介词宾语"
     ],
     [
      11,
@@ -5281,7 +5281,7 @@
     ],
     [
      10,
-     "complement · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -5326,7 +5326,7 @@
     ],
     [
      16,
-     "purpose · 目的状语",
+     "purpose adverbial · 目的状语",
      "to attend his funeral",
      "目的状语"
     ]
@@ -5347,7 +5347,7 @@
     ],
     [
      14,
-     "complement · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -5363,7 +5363,7 @@
    "lk": [
     [
      14,
-     "complement · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -5388,11 +5388,11 @@
    "posL": "Infinitive marker · 不定式标记",
    "ipa": "/tə/",
    "mean": "为了",
-   "se": "不定式标记",
+   "se": "不定式",
    "lk": [
     [
      16,
-     "purpose · 目的状语"
+     "purpose adverbial · 目的状语"
     ]
    ]
   },
@@ -5415,7 +5415,7 @@
     ],
     [
      15,
-     "infinitive marker · 不定式标记"
+     "infinitive · 不定式"
     ]
    ]
   },
@@ -5446,7 +5446,7 @@
    "lk": [
     [
      16,
-     "purpose · 目的状语"
+     "purpose adverbial · 目的状语"
     ]
    ]
   },
@@ -5456,7 +5456,7 @@
    "posL": "Adverb · 副词",
    "ipa": "/təˈdeɪ/",
    "mean": "如今",
-   "se": "状语",
+   "se": "时间状语",
    "lk": [
     [
      25,
@@ -5478,7 +5478,7 @@
     ],
     [
      23,
-     "modifier · 定语",
+     "attribute · 定语",
      "around the world",
      "定语"
     ]
@@ -5499,7 +5499,7 @@
     ],
     [
      23,
-     "complement · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -5510,11 +5510,11 @@
    "ipa": "/ðə/",
    "mean": "特指整个世界",
    "ch": "around the world 世界各地",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      23,
-     "complement · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -5581,7 +5581,7 @@
     ],
     [
      32,
-     "complement · 介词宾语"
+     "object of a preposition · 介词宾语"
     ],
     [
      20,
@@ -5600,7 +5600,7 @@
    "lk": [
     [
      32,
-     "complement · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -5615,7 +5615,7 @@
    "lk": [
     [
      32,
-     "complement · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -5629,11 +5629,11 @@
    "lk": [
     [
      28,
-     "modifier · 定语"
+     "attribute · 定语"
     ],
     [
      31,
-     "modifier · 定语"
+     "attribute · 定语"
     ]
    ]
   },
@@ -5647,7 +5647,7 @@
    "lk": [
     [
      31,
-     "modifier · 定语"
+     "attribute · 定语"
     ]
    ]
   },
@@ -5661,7 +5661,7 @@
    "lk": [
     [
      32,
-     "complement · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -5679,11 +5679,11 @@
     ],
     [
      28,
-     "modifier · 定语"
+     "attribute · 定语"
     ],
     [
      31,
-     "modifier · 定语"
+     "attribute · 定语"
     ]
    ]
   },
@@ -5701,7 +5701,7 @@
     ],
     [
      32,
-     "complement · 介词宾语",
+     "referent · 指代对象",
      "his moving and often sad music"
     ],
     [
@@ -5760,7 +5760,7 @@
     ],
     [
      34,
-     "auxiliary · 助动词"
+     "auxiliary verb · 助动词"
     ],
     [
      36,
@@ -5782,7 +5782,7 @@
     ],
     [
      38,
-     "complement · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -5797,7 +5797,7 @@
    "lk": [
     [
      38,
-     "complement · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -5828,7 +5828,7 @@
    "lk": [
     [
      34,
-     "auxiliary · 助动词"
+     "auxiliary verb · 助动词"
     ],
     [
      40,
@@ -5855,7 +5855,7 @@
     ],
     [
      41,
-     "complement · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -5890,11 +5890,11 @@
     ],
     [
      34,
-     "auxiliary · 助动词"
+     "auxiliary verb · 助动词"
     ],
     [
      43,
-     "adverbial · 状语",
+     "place adverbial · 地点状语",
      "in films",
      "地点状语"
     ],
@@ -5902,7 +5902,7 @@
      46,
      "adverbial · 状语",
      "on TV",
-     "媒介状语"
+     "状语"
     ]
    ]
   },
@@ -5921,7 +5921,7 @@
     ],
     [
      44,
-     "complement · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -5950,7 +5950,7 @@
    "lk": [
     [
      43,
-     "adverbial · 状语",
+     "place adverbial · 地点状语",
      "in films",
      "地点状语"
     ],
@@ -5958,7 +5958,7 @@
      46,
      "adverbial · 状语",
      "on TV",
-     "媒介状语"
+     "状语"
     ]
    ]
   },
@@ -5977,7 +5977,7 @@
     ],
     [
      47,
-     "complement · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -6025,7 +6025,7 @@
    "lk": [
     [
      34,
-     "auxiliary · 助动词"
+     "auxiliary verb · 助动词"
     ],
     [
      50,
@@ -6051,7 +6051,7 @@
     ],
     [
      51,
-     "complement · 介词宾语",
+     "object of a preposition · 介词宾语",
      "listeners young and old",
      "介词宾语"
     ]
@@ -6073,11 +6073,11 @@
     ],
     [
      52,
-     "modifier · 定语"
+     "attribute · 定语"
     ],
     [
      54,
-     "modifier · 定语"
+     "attribute · 定语"
     ]
    ]
   },
@@ -6092,7 +6092,7 @@
    "lk": [
     [
      51,
-     "complement · 介词宾语"
+     "object of a preposition · 介词宾语"
     ],
     [
      53,
@@ -6100,7 +6100,7 @@
     ],
     [
      54,
-     "modifier · 定语"
+     "attribute · 定语"
     ]
    ]
   },
@@ -6115,11 +6115,11 @@
    "lk": [
     [
      52,
-     "modifier · 定语"
+     "attribute · 定语"
     ],
     [
      54,
-     "modifier · 定语"
+     "attribute · 定语"
     ]
    ]
   },
@@ -6134,11 +6134,11 @@
    "lk": [
     [
      51,
-     "complement · 介词宾语"
+     "object of a preposition · 介词宾语"
     ],
     [
      52,
-     "modifier · 定语"
+     "attribute · 定语"
     ],
     [
      53,

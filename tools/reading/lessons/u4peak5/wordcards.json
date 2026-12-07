@@ -10,7 +10,7 @@
    "lk": [
     [
      2,
-     "object of prep · 介词宾语",
+     "object of a preposition · 介词宾语",
      "most people"
     ]
    ],
@@ -22,11 +22,11 @@
    "posL": "Determiner · 限定词",
    "ipa": "/məʊst/",
    "mean": "大多数的",
-   "se": "定语",
+   "se": "限定词",
    "lk": [
     [
      2,
-     "noun · 名词"
+     "object of a preposition · 介词宾语"
     ]
    ],
    "ch": "most people 大多数人"
@@ -56,11 +56,11 @@
    "lk": [
     [
      5,
-     "linking verb · 谓语"
+     "linking verb · 系动词"
     ],
     [
      6,
-     "complement · 表语",
+     "predicative · 表语",
      "one of the greatest wonders"
     ]
    ],
@@ -81,11 +81,11 @@
    "lk": [
     [
      5,
-     "linking verb · 谓语"
+     "linking verb · 系动词"
     ],
     [
      6,
-     "complement · 表语",
+     "predicative · 表语",
      "one of the greatest wonders"
     ]
    ],
@@ -102,7 +102,7 @@
    "posL": "Linking Verb · 系动词",
    "ipa": "/ɪz/",
    "mean": "是",
-   "se": "谓语",
+   "se": "系动词",
    "lk": [
     [
      4,
@@ -111,7 +111,7 @@
     ],
     [
      6,
-     "complement · 表语",
+     "predicative · 表语",
      "one of the greatest wonders"
     ]
    ]
@@ -126,7 +126,7 @@
    "lk": [
     [
      10,
-     "noun · 名词"
+     "object of a preposition · 介词宾语"
     ]
    ],
    "ch": "one of + the + 最高级 + 复数名词 最……的……之一"
@@ -141,7 +141,7 @@
    "lk": [
     [
      10,
-     "object of prep · 介词宾语",
+     "object of a preposition · 介词宾语",
      "the greatest wonders"
     ]
    ],
@@ -153,11 +153,11 @@
    "posL": "Article · 冠词",
    "ipa": "/ðə/",
    "mean": "（最高级前面用 the）",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      9,
-     "superlative · 定语"
+     "attribute · 定语"
     ]
    ],
    "ch": "the + 最高级"
@@ -172,7 +172,7 @@
    "lk": [
     [
      10,
-     "noun · 名词"
+     "object of a preposition · 介词宾语"
     ]
    ],
    "ch": "the greatest wonders 最了不起的奇观",
@@ -188,7 +188,7 @@
    "lk": [
     [
      9,
-     "adjective · 定语"
+     "attribute · 定语"
     ],
     [
      7,
@@ -207,7 +207,7 @@
    "lk": [
     [
      13,
-     "object of prep · 介词宾语",
+     "object of a preposition · 介词宾语",
      "the world"
     ]
    ],
@@ -219,11 +219,11 @@
    "posL": "Article · 冠词",
    "ipa": "/ðə/",
    "mean": "（特指）这；那",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      13,
-     "noun · 名词"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -252,7 +252,7 @@
    "lk": [
     [
      17,
-     "object of prep · 介词宾语",
+     "object of a preposition · 介词宾语",
      "the highest place"
     ]
    ]
@@ -263,11 +263,11 @@
    "posL": "Article · 冠词",
    "ipa": "/ðə/",
    "mean": "（最高级前面用 the）",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      16,
-     "superlative · 定语"
+     "attribute · 定语"
     ]
    ],
    "ch": "the + 最高级"
@@ -282,7 +282,7 @@
    "lk": [
     [
      17,
-     "noun · 名词"
+     "object of a preposition · 介词宾语"
     ]
    ],
    "ch": "the highest place 最高的地方",
@@ -298,7 +298,7 @@
    "lk": [
     [
      16,
-     "adjective · 定语"
+     "attribute · 定语"
     ],
     [
      14,
@@ -316,7 +316,7 @@
    "lk": [
     [
      19,
-     "object of prep · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ],
    "ch": "on earth 在地球上；在世界上"
@@ -346,7 +346,7 @@
    "lk": [
     [
      22,
-     "verb · 谓语",
+     "predicate · 谓语",
      "will feel"
     ]
    ]
@@ -357,11 +357,11 @@
    "posL": "Auxiliary Verb · 助动词",
    "ipa": "/wɪl/",
    "mean": "将会",
-   "se": "助动词",
+   "se": "情态动词",
    "lk": [
     [
      22,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ],
    "ch": "will + 动词原形：将会……"
@@ -395,11 +395,11 @@
    "lk": [
     [
      22,
-     "verb · 谓语"
+     "predicate · 谓语"
     ],
     [
      30,
-     "clause · 表语从句",
+     "predicative clause · 表语从句",
      "you are able to touch the sky"
     ]
    ],
@@ -415,7 +415,7 @@
    "lk": [
     [
      25,
-     "linking verb · 谓语",
+     "predicate · 谓语",
      "are able to"
     ]
    ]
@@ -426,7 +426,7 @@
    "posL": "Linking Verb · 系动词",
    "ipa": "/ɑː/",
    "mean": "是",
-   "se": "谓语",
+   "se": "系动词",
    "lk": [
     [
      24,
@@ -434,7 +434,7 @@
     ],
     [
      26,
-     "adjective · 谓语"
+     "predicative · 表语"
     ]
    ],
    "ch": "be able to do 能够做"
@@ -449,11 +449,11 @@
    "lk": [
     [
      25,
-     "linking verb · 谓语"
+     "linking verb · 系动词"
     ],
     [
      28,
-     "verb · 谓语"
+     "infinitive · 不定式"
     ]
    ],
    "ch": "be able to do 能够做（和 can 意思相近）"
@@ -464,11 +464,11 @@
    "posL": "Infinitive Marker · 不定式符号",
    "ipa": "/tə/",
    "mean": "（不定式符号，后面跟动词原形）",
-   "se": "不定式符号",
+   "se": "不定式",
    "lk": [
     [
      28,
-     "verb · 动词原形"
+     "infinitive · 不定式"
     ]
    ]
   },
@@ -478,11 +478,11 @@
    "posL": "Verb (Base) · 动词原形",
    "ipa": "/tʌtʃ/",
    "mean": "触摸；摸到",
-   "se": "谓语",
+   "se": "不定式",
    "lk": [
     [
      26,
-     "be able to · 谓语"
+     "predicative · 表语"
     ],
     [
      30,
@@ -498,11 +498,11 @@
    "posL": "Article · 冠词",
    "ipa": "/ðə/",
    "mean": "（特指）这；那",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      30,
-     "noun · 名词"
+     "object · 宾语"
     ]
    ]
   },
@@ -516,7 +516,7 @@
    "lk": [
     [
      28,
-     "verb · 谓语"
+     "infinitive · 不定式"
     ]
    ]
   },
@@ -530,7 +530,7 @@
    "lk": [
     [
      36,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ]
   },
@@ -544,7 +544,7 @@
    "lk": [
     [
      35,
-     "noun · 主语",
+     "subject · 主语",
      "the best climbers"
     ]
    ],
@@ -556,11 +556,11 @@
    "posL": "Article · 冠词",
    "ipa": "/ðə/",
    "mean": "（最高级前面用 the）",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      34,
-     "superlative · 定语"
+     "attribute · 定语"
     ]
    ],
    "ch": "the + 最高级"
@@ -575,7 +575,7 @@
    "lk": [
     [
      35,
-     "noun · 名词"
+     "subject · 主语"
     ]
    ],
    "ch": "the best climbers 最优秀的登山者",
@@ -591,11 +591,11 @@
    "lk": [
     [
      34,
-     "adjective · 定语"
+     "attribute · 定语"
     ],
     [
      36,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ],
    "wb": "climb（攀登）+ -er（人）→ climber，b 不发音"
@@ -626,11 +626,11 @@
    "posL": "Article · 冠词",
    "ipa": "/ðə/",
    "mean": "（特指）这；那",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      38,
-     "noun · 名词"
+     "object · 宾语"
     ]
    ]
   },
@@ -644,7 +644,7 @@
    "lk": [
     [
      36,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ],
    "ch": "the top of …… ……的顶部"
@@ -659,7 +659,7 @@
    "lk": [
     [
      41,
-     "linking verb · 谓语"
+     "linking verb · 系动词"
     ]
    ]
   },
@@ -673,7 +673,7 @@
    "lk": [
     [
      41,
-     "linking verb · 谓语"
+     "linking verb · 系动词"
     ]
    ]
   },
@@ -683,7 +683,7 @@
    "posL": "Linking Verb · 系动词",
    "ipa": "/ɪz/",
    "mean": "是",
-   "se": "谓语",
+   "se": "系动词",
    "lk": [
     [
      40,
@@ -720,7 +720,7 @@
    "lk": [
     [
      45,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ],
    "ch": "only if 只有……才"
@@ -735,12 +735,12 @@
    "lk": [
     [
      35,
-     "refers to · 指代",
+     "referent · 指代对象",
      "the best climbers"
     ],
     [
      45,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ]
   },
@@ -770,11 +770,11 @@
    "posL": "Article · 冠词",
    "ipa": "/ðə/",
    "mean": "（特指）这；那",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      48,
-     "noun · 名词",
+     "object · 宾语",
      "terrible conditions"
     ]
    ]
@@ -789,7 +789,7 @@
    "lk": [
     [
      48,
-     "noun · 名词"
+     "object · 宾语"
     ]
    ]
   },
@@ -803,11 +803,11 @@
    "lk": [
     [
      47,
-     "adjective · 定语"
+     "attribute · 定语"
     ],
     [
      45,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ],
    "wb": "condition 的复数；指“环境”时常用复数"
@@ -822,7 +822,7 @@
    "lk": [
     [
      45,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ]
   },
@@ -836,7 +836,7 @@
    "lk": [
     [
      52,
-     "object of prep · 介词宾语",
+     "object of a preposition · 介词宾语",
      "the mountain"
     ]
    ]
@@ -847,11 +847,11 @@
    "posL": "Article · 冠词",
    "ipa": "/ðə/",
    "mean": "（特指）这；那",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      52,
-     "noun · 名词"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -879,7 +879,7 @@
    "lk": [
     [
      55,
-     "verb · 谓语",
+     "predicate · 谓语",
      "can fall"
     ]
    ],
@@ -895,7 +895,7 @@
    "lk": [
     [
      55,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ],
    "ch": "can 表示可能性"
@@ -929,7 +929,7 @@
    "lk": [
     [
      58,
-     "object of prep · 介词宾语",
+     "object of a preposition · 介词宾语",
      "–30 degrees"
     ]
    ],
@@ -945,7 +945,7 @@
    "lk": [
     [
      58,
-     "noun · 名词"
+     "object of a preposition · 介词宾语"
     ]
    ],
    "wb": "“–” 读作 minus（负；零下）"
@@ -960,7 +960,7 @@
    "lk": [
     [
      57,
-     "number · 定语"
+     "attribute · 定语"
     ],
     [
      56,
@@ -979,7 +979,7 @@
    "lk": [
     [
      62,
-     "verb · 谓语",
+     "predicate · 谓语",
      "must also deal with"
     ]
    ]
@@ -994,7 +994,7 @@
    "lk": [
     [
      62,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ],
    "ch": "must + 动词原形"
@@ -1009,7 +1009,7 @@
    "lk": [
     [
      62,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ]
   },
@@ -1042,12 +1042,12 @@
    "lk": [
     [
      65,
-     "object of prep · 宾语",
+     "object of a preposition · 介词宾语",
      "thin air"
     ],
     [
      62,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ],
    "ch": "deal with 应付；处理"
@@ -1062,7 +1062,7 @@
    "lk": [
     [
      65,
-     "noun · 名词"
+     "object of a preposition · 介词宾语"
     ]
    ],
    "ch": "thin air 稀薄的空气"
@@ -1073,15 +1073,15 @@
    "posL": "Noun · 名词",
    "ipa": "/eə/",
    "mean": "空气",
-   "se": "宾语",
+   "se": "介词宾语",
    "lk": [
     [
      64,
-     "adjective · 定语"
+     "attribute · 定语"
     ],
     [
      63,
-     "deal with · 谓语"
+     "preposition · 介词"
     ]
    ],
    "ch": "thin air 稀薄的空气"
@@ -1096,7 +1096,7 @@
    "lk": [
     [
      67,
-     "noun · 名词"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -1106,15 +1106,15 @@
    "posL": "Noun (Plural) · 名词复数",
    "ipa": "/klɪfs/",
    "mean": "悬崖；峭壁",
-   "se": "宾语",
+   "se": "介词宾语",
    "lk": [
     [
      66,
-     "adjective · 定语"
+     "attribute · 定语"
     ],
     [
      63,
-     "deal with · 谓语"
+     "preposition · 介词"
     ]
    ],
    "wb": "cliff 的复数"
@@ -1129,7 +1129,7 @@
    "lk": [
     [
      70,
-     "noun · 宾语",
+     "object of a preposition · 介词宾语",
      "changeable weather"
     ]
    ]
@@ -1144,7 +1144,7 @@
    "lk": [
     [
      70,
-     "noun · 名词"
+     "object of a preposition · 介词宾语"
     ]
    ],
    "wb": "change（变）+ -able（能……的）→ changeable"
@@ -1155,15 +1155,15 @@
    "posL": "Noun · 名词",
    "ipa": "/ˈweðə/",
    "mean": "天气",
-   "se": "宾语",
+   "se": "介词宾语",
    "lk": [
     [
      69,
-     "adjective · 定语"
+     "attribute · 定语"
     ],
     [
      63,
-     "deal with · 谓语"
+     "preposition · 介词"
     ]
    ]
   }
@@ -1179,7 +1179,7 @@
    "lk": [
     [
      1,
-     "object of prep · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ],
    "ch": "before 1960 1960 年以前"
@@ -1205,11 +1205,11 @@
    "posL": "Determiner · 限定词",
    "ipa": "/nəʊ/",
    "mean": "没有（一个）",
-   "se": "定语",
+   "se": "限定词",
    "lk": [
     [
      3,
-     "pronoun · 主语"
+     "subject · 主语"
     ]
    ],
    "ch": "no one 没有人"
@@ -1224,11 +1224,11 @@
    "lk": [
     [
      2,
-     "determiner · 定语"
+     "determiner · 限定词"
     ],
     [
      4,
-     "linking verb · 谓语",
+     "predicate · 谓语",
      "was able to"
     ]
    ],
@@ -1240,7 +1240,7 @@
    "posL": "Linking Verb (Past) · 系动词过去式",
    "ipa": "/wɒz/",
    "mean": "是（过去式）",
-   "se": "谓语",
+   "se": "系动词",
    "lk": [
     [
      3,
@@ -1248,7 +1248,7 @@
     ],
     [
      5,
-     "adjective · 谓语"
+     "predicative · 表语"
     ]
    ],
    "ch": "was able to 过去能够"
@@ -1263,11 +1263,11 @@
    "lk": [
     [
      4,
-     "linking verb · 谓语"
+     "linking verb · 系动词"
     ],
     [
      7,
-     "verb · 谓语"
+     "infinitive · 不定式"
     ]
    ],
    "ch": "be able to do 能够做"
@@ -1278,11 +1278,11 @@
    "posL": "Infinitive Marker · 不定式符号",
    "ipa": "/tə/",
    "mean": "（不定式符号，后面跟动词原形）",
-   "se": "不定式符号",
+   "se": "不定式",
    "lk": [
     [
      7,
-     "verb · 动词原形"
+     "infinitive · 不定式"
     ]
    ]
   },
@@ -1292,11 +1292,11 @@
    "posL": "Verb (Base) · 动词原形",
    "ipa": "/riːtʃ/",
    "mean": "到达",
-   "se": "谓语",
+   "se": "不定式",
    "lk": [
     [
      5,
-     "be able to · 谓语"
+     "predicative · 表语"
     ],
     [
      9,
@@ -1312,11 +1312,11 @@
    "posL": "Article · 冠词",
    "ipa": "/ðə/",
    "mean": "（特指）这；那",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      9,
-     "noun · 名词"
+     "object · 宾语"
     ]
    ]
   },
@@ -1330,11 +1330,11 @@
    "lk": [
     [
      7,
-     "verb · 谓语"
+     "infinitive · 不定式"
     ],
     [
      11,
-     "of-phrase · 定语",
+     "attribute · 定语",
      "of Qomolangma"
     ]
    ]
@@ -1349,7 +1349,7 @@
    "lk": [
     [
      11,
-     "object of prep · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ],
    "ch": "the top of Qomolangma 珠峰顶"
@@ -1378,7 +1378,7 @@
    "lk": [
     [
      15,
-     "object of prep · 介词宾语",
+     "object of a preposition · 介词宾语",
      "the northern side"
     ]
    ]
@@ -1389,11 +1389,11 @@
    "posL": "Article · 冠词",
    "ipa": "/ðə/",
    "mean": "（特指）这；那",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      15,
-     "noun · 名词",
+     "object of a preposition · 介词宾语",
      "northern side"
     ]
    ]
@@ -1408,7 +1408,7 @@
    "lk": [
     [
      15,
-     "noun · 名词"
+     "object of a preposition · 介词宾语"
     ]
    ],
    "ch": "the northern side 北侧（北坡）",
@@ -1424,7 +1424,7 @@
    "lk": [
     [
      14,
-     "adjective · 定语"
+     "attribute · 定语"
     ],
     [
      12,
@@ -1442,7 +1442,7 @@
    "lk": [
     [
      17,
-     "noun · 名词"
+     "subject · 主语"
     ]
    ],
    "ch": "mountain climbers 登山者"
@@ -1457,11 +1457,11 @@
    "lk": [
     [
      16,
-     "noun · 定语"
+     "attribute · 定语"
     ],
     [
      19,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ]
   },
@@ -1475,7 +1475,7 @@
    "lk": [
     [
      19,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ]
   },
@@ -1511,11 +1511,11 @@
    "posL": "Determiner · 限定词",
    "ipa": "/ðæt/",
    "mean": "那（条）",
-   "se": "定语",
+   "se": "限定词",
    "lk": [
     [
      21,
-     "noun · 名词"
+     "object · 宾语"
     ]
    ]
   },
@@ -1529,11 +1529,11 @@
    "lk": [
     [
      20,
-     "determiner · 定语"
+     "determiner · 限定词"
     ],
     [
      19,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ]
   },
@@ -1543,11 +1543,11 @@
    "posL": "Article · 冠词",
    "ipa": "/ðə/",
    "mean": "（特指）这；那",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      24,
-     "noun · 名词",
+     "object complement · 宾语补足语",
      "Death Road"
     ]
    ]
@@ -1567,7 +1567,7 @@
     ],
     [
      19,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ],
    "wb": "death（死亡）是 die 的名词；引号里是人们给这条路起的名字",
@@ -1592,7 +1592,7 @@
     ],
     [
      19,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ],
    "wb": "death（死亡）是 die 的名词；引号里是人们给这条路起的名字",
@@ -1612,7 +1612,7 @@
    "lk": [
     [
      30,
-     "linking verb · 谓语",
+     "predicate · 谓语",
      "was determined"
     ]
    ]
@@ -1623,11 +1623,11 @@
    "posL": "Article · 冠词",
    "ipa": "/ə/",
    "mean": "一（个、支、架）",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      29,
-     "noun · 名词"
+     "subject · 主语"
     ]
    ]
   },
@@ -1641,7 +1641,7 @@
    "lk": [
     [
      29,
-     "noun · 名词"
+     "subject · 主语"
     ]
    ]
   },
@@ -1655,7 +1655,7 @@
    "lk": [
     [
      29,
-     "noun · 名词"
+     "subject · 主语"
     ]
    ],
    "ch": "a climbing team 一支登山队"
@@ -1670,11 +1670,11 @@
    "lk": [
     [
      27,
-     "adjective · 定语"
+     "attribute · 定语"
     ],
     [
      30,
-     "linking verb · 谓语"
+     "linking verb · 系动词"
     ]
    ]
   },
@@ -1684,7 +1684,7 @@
    "posL": "Linking Verb (Past) · 系动词过去式",
    "ipa": "/wɒz/",
    "mean": "是（过去式）",
-   "se": "谓语",
+   "se": "系动词",
    "lk": [
     [
      29,
@@ -1692,7 +1692,7 @@
     ],
     [
      31,
-     "adjective · 表语"
+     "predicative · 表语"
     ]
    ],
    "ch": "be determined to do 下定决心做"
@@ -1707,11 +1707,11 @@
    "lk": [
     [
      30,
-     "linking verb · 谓语"
+     "linking verb · 系动词"
     ],
     [
      33,
-     "infinitive · 补充说明",
+     "infinitive · 不定式",
      "to make"
     ]
    ],
@@ -1723,11 +1723,11 @@
    "posL": "Infinitive Marker · 不定式符号",
    "ipa": "/tə/",
    "mean": "（不定式符号，后面跟动词原形）",
-   "se": "不定式符号",
+   "se": "不定式",
    "lk": [
     [
      33,
-     "verb · 动词原形"
+     "infinitive · 不定式"
     ]
    ]
   },
@@ -1737,11 +1737,11 @@
    "posL": "Verb (Base) · 动词原形",
    "ipa": "/meɪk/",
    "mean": "做；进行",
-   "se": "状语",
+   "se": "不定式",
    "lk": [
     [
      31,
-     "adjective · 表语"
+     "predicative · 表语"
     ],
     [
      35,
@@ -1757,11 +1757,11 @@
    "posL": "Article · 冠词",
    "ipa": "/ðə/",
    "mean": "（特指）这；那",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      35,
-     "noun · 名词"
+     "object · 宾语"
     ]
    ]
   },
@@ -1775,7 +1775,7 @@
    "lk": [
     [
      33,
-     "verb · 动词"
+     "infinitive · 不定式"
     ]
    ],
    "ch": "make the climb 去攀登",
@@ -1793,7 +1793,7 @@
    "lk": [
     [
      2,
-     "object of prep · 介词宾语",
+     "object of a preposition · 介词宾语",
      "24 May"
     ]
    ],
@@ -1809,7 +1809,7 @@
    "lk": [
     [
      2,
-     "noun · 名词"
+     "object of a preposition · 介词宾语"
     ]
    ],
    "wb": "写作 24，读作 the twenty-fourth；英式写法日在前、月在后"
@@ -1839,7 +1839,7 @@
    "lk": [
     [
      2,
-     "noun · 名词"
+     "object of a preposition · 介词宾语"
     ]
    ],
    "wb": "年份两位两位读"
@@ -1854,12 +1854,12 @@
    "lk": [
     [
      6,
-     "name · 同位语",
+     "appositive · 同位语",
      "Liu Lianman"
     ],
     [
      13,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ],
    "ch": "climbers + 人名：后面的名字说明是哪几位"
@@ -1870,15 +1870,15 @@
    "posL": "Proper Noun (Name) · 专有名词（人名）",
    "ipa": "Liú Liánmǎn",
    "mean": "刘连满",
-   "se": "主语（同位语）",
+   "se": "同位语",
    "lk": [
     [
      4,
-     "noun · 主语"
+     "subject · 主语"
     ],
     [
      13,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ],
    "wb": "中国人名用拼音，姓在前",
@@ -1894,15 +1894,15 @@
    "posL": "Proper Noun (Name) · 专有名词（人名）",
    "ipa": "Liú Liánmǎn",
    "mean": "刘连满",
-   "se": "主语（同位语）",
+   "se": "同位语",
    "lk": [
     [
      4,
-     "noun · 主语"
+     "subject · 主语"
     ],
     [
      13,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ],
    "wb": "中国人名用拼音，姓在前",
@@ -1918,15 +1918,15 @@
    "posL": "Proper Noun (Name) · 专有名词（人名）",
    "ipa": "Wáng Fùzhōu",
    "mean": "王富洲",
-   "se": "主语（同位语）",
+   "se": "同位语",
    "lk": [
     [
      4,
-     "noun · 主语"
+     "subject · 主语"
     ],
     [
      13,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ],
    "wb": "中国人名用拼音，姓在前",
@@ -1942,15 +1942,15 @@
    "posL": "Proper Noun (Name) · 专有名词（人名）",
    "ipa": "Wáng Fùzhōu",
    "mean": "王富洲",
-   "se": "主语（同位语）",
+   "se": "同位语",
    "lk": [
     [
      4,
-     "noun · 主语"
+     "subject · 主语"
     ],
     [
      13,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ],
    "wb": "中国人名用拼音，姓在前",
@@ -1966,15 +1966,15 @@
    "posL": "Proper Noun (Name) · 专有名词（人名）",
    "ipa": "Qū Yínhuá",
    "mean": "屈银华",
-   "se": "主语（同位语）",
+   "se": "同位语",
    "lk": [
     [
      4,
-     "noun · 主语"
+     "subject · 主语"
     ],
     [
      13,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ],
    "wb": "中国人名用拼音，姓在前",
@@ -1990,15 +1990,15 @@
    "posL": "Proper Noun (Name) · 专有名词（人名）",
    "ipa": "Qū Yínhuá",
    "mean": "屈银华",
-   "se": "主语（同位语）",
+   "se": "同位语",
    "lk": [
     [
      4,
-     "noun · 主语"
+     "subject · 主语"
     ],
     [
      13,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ],
    "wb": "中国人名用拼音，姓在前",
@@ -2018,7 +2018,7 @@
    "lk": [
     [
      12,
-     "name · 主语"
+     "appositive · 同位语"
     ]
    ],
    "ch": "A, B, C, and D：最后一个前面用 and"
@@ -2029,15 +2029,15 @@
    "posL": "Proper Noun (Name) · 专有名词（人名）",
    "ipa": "Gòngbù",
    "mean": "贡布（藏族队员）",
-   "se": "主语（同位语）",
+   "se": "同位语",
    "lk": [
     [
      4,
-     "noun · 主语"
+     "subject · 主语"
     ],
     [
      13,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ],
    "wb": "藏族名字只有一个词"
@@ -2072,7 +2072,7 @@
    "lk": [
     [
      17,
-     "object of prep · 介词宾语",
+     "object of a preposition · 介词宾语",
      "the Second Step"
     ]
    ],
@@ -2084,11 +2084,11 @@
    "posL": "Article · 冠词",
    "ipa": "/ðə/",
    "mean": "（特指）这；那",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      17,
-     "noun · 名词",
+     "object of a preposition · 介词宾语",
      "Second Step"
     ]
    ]
@@ -2143,12 +2143,12 @@
    "lk": [
     [
      17,
-     "refers to · 指代",
+     "referent · 指代对象",
      "Second Step"
     ],
     [
      19,
-     "linking verb · 谓语"
+     "linking verb · 系动词"
     ]
    ]
   },
@@ -2158,7 +2158,7 @@
    "posL": "Linking Verb (Past) · 系动词过去式",
    "ipa": "/wɒz/",
    "mean": "是；在（过去式）",
-   "se": "谓语",
+   "se": "系动词",
    "lk": [
     [
      18,
@@ -2166,7 +2166,7 @@
     ],
     [
      21,
-     "complement · 表语",
+     "predicative · 表语",
      "8,600 metres"
     ]
    ]
@@ -2181,7 +2181,7 @@
    "lk": [
     [
      21,
-     "noun · 名词"
+     "predicative · 表语"
     ]
    ],
    "wb": "逗号把千位隔开：8,600 读作 eight thousand six hundred"
@@ -2196,11 +2196,11 @@
    "lk": [
     [
      20,
-     "number · 定语"
+     "attribute · 定语"
     ],
     [
      19,
-     "linking verb · 谓语"
+     "linking verb · 系动词"
     ]
    ],
    "wb": "metre 的复数（英式拼写；美式 meter）"
@@ -2215,7 +2215,7 @@
    "lk": [
     [
      24,
-     "object of prep · 介词宾语",
+     "object of a preposition · 介词宾语",
      "sea level"
     ]
    ],
@@ -2231,7 +2231,7 @@
    "lk": [
     [
      24,
-     "noun · 名词"
+     "object of a preposition · 介词宾语"
     ]
    ],
    "ch": "sea level 海平面"
@@ -2246,7 +2246,7 @@
    "lk": [
     [
      23,
-     "noun · 定语"
+     "attribute · 定语"
     ],
     [
      22,
@@ -2265,7 +2265,7 @@
    "lk": [
     [
      26,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ]
   },
@@ -2295,11 +2295,11 @@
    "posL": "Pronoun · 代词",
    "ipa": "/ɪt/",
    "mean": "它（指第二台阶）",
-   "se": "主语（从句）",
+   "se": "主语",
    "lk": [
     [
      28,
-     "linking verb · 谓语"
+     "linking verb · 系动词"
     ]
    ]
   },
@@ -2309,7 +2309,7 @@
    "posL": "Linking Verb (Past) · 系动词过去式",
    "ipa": "/wɒz/",
    "mean": "是（过去式）",
-   "se": "谓语（从句）",
+   "se": "系动词",
    "lk": [
     [
      27,
@@ -2317,7 +2317,7 @@
     ],
     [
      30,
-     "adjective · 表语"
+     "predicative · 表语"
     ]
    ]
   },
@@ -2331,7 +2331,7 @@
    "lk": [
     [
      30,
-     "adjective · 表语"
+     "predicative · 表语"
     ],
     [
      31,
@@ -2346,15 +2346,15 @@
    "posL": "Adjective · 形容词",
    "ipa": "/haɪ/",
    "mean": "高的",
-   "se": "表语（从句）",
+   "se": "表语",
    "lk": [
     [
      29,
-     "adverb · 状语"
+     "adverbial · 状语"
     ],
     [
      28,
-     "linking verb · 谓语"
+     "linking verb · 系动词"
     ]
    ],
    "ch": "so high that …… 高得……"
@@ -2369,11 +2369,11 @@
    "lk": [
     [
      29,
-     "so · 状语"
+     "adverbial · 状语"
     ],
     [
      36,
-     "verb · 谓语",
+     "predicate · 谓语",
      "could not reach"
     ]
    ],
@@ -2389,7 +2389,7 @@
    "lk": [
     [
      33,
-     "noun · 主语"
+     "subject · 主语"
     ]
    ],
    "ch": "even birds 连鸟都"
@@ -2404,11 +2404,11 @@
    "lk": [
     [
      32,
-     "adverb · 状语"
+     "adverbial · 状语"
     ],
     [
      36,
-     "verb · 谓语",
+     "predicate · 谓语",
      "could not reach"
     ]
    ],
@@ -2424,7 +2424,7 @@
    "lk": [
     [
      36,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ],
    "ch": "could not 不能"
@@ -2439,7 +2439,7 @@
    "lk": [
     [
      34,
-     "modal · 情态动词"
+     "modal verb · 情态动词"
     ]
    ]
   },
@@ -2472,7 +2472,7 @@
    "lk": [
     [
      36,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ]
   },
@@ -2486,7 +2486,7 @@
    "lk": [
     [
      39,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ],
    "wb": "只说姓，指前面的 Liu Lianman"
@@ -2523,11 +2523,11 @@
    "posL": "Possessive Pronoun · 形容词性物主代词",
    "ipa": "/hɪz/",
    "mean": "他的",
-   "se": "定语",
+   "se": "限定词",
    "lk": [
     [
      41,
-     "noun · 名词"
+     "object · 宾语"
     ]
    ]
   },
@@ -2541,11 +2541,11 @@
    "lk": [
     [
      40,
-     "possessive · 定语"
+     "determiner · 限定词"
     ],
     [
      39,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ],
    "wb": "team（队）+ mate（伙伴）→ teammate"
@@ -2556,11 +2556,11 @@
    "posL": "Infinitive Marker · 不定式符号",
    "ipa": "/tə/",
    "mean": "（不定式符号，后面跟动词原形）",
-   "se": "不定式符号",
+   "se": "不定式",
    "lk": [
     [
      43,
-     "verb · 动词原形"
+     "object complement · 宾语补足语"
     ]
    ]
   },
@@ -2574,7 +2574,7 @@
    "lk": [
     [
      39,
-     "allowed · 谓语"
+     "predicate · 谓语"
     ],
     [
      44,
@@ -2593,7 +2593,7 @@
    "lk": [
     [
      46,
-     "object of prep · 介词宾语",
+     "object of a preposition · 介词宾语",
      "his shoulders"
     ]
    ],
@@ -2605,11 +2605,11 @@
    "posL": "Possessive Pronoun · 形容词性物主代词",
    "ipa": "/hɪz/",
    "mean": "他的（刘连满的）",
-   "se": "定语",
+   "se": "限定词",
    "lk": [
     [
      46,
-     "noun · 名词"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -2623,7 +2623,7 @@
    "lk": [
     [
      45,
-     "possessive · 定语"
+     "determiner · 限定词"
     ],
     [
      44,
@@ -2638,11 +2638,11 @@
    "posL": "Noun · 名词",
    "ipa": "/bɪt/",
    "mean": "一点儿",
-   "se": "状语",
+   "se": "方式状语",
    "lk": [
     [
      52,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ],
    "ch": "bit by bit 一点一点地；逐渐地"
@@ -2653,11 +2653,11 @@
    "posL": "Preposition · 介词",
    "ipa": "/baɪ/",
    "mean": "（bit by bit 中间的介词）",
-   "se": "状语",
+   "se": "介词",
    "lk": [
     [
      52,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ],
    "ch": "bit by bit 一点一点地"
@@ -2668,11 +2668,11 @@
    "posL": "Noun · 名词",
    "ipa": "/bɪt/",
    "mean": "一点儿",
-   "se": "状语",
+   "se": "介词宾语",
    "lk": [
     [
      52,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ],
    "ch": "bit by bit 一点一点地"
@@ -2683,11 +2683,11 @@
    "posL": "Article · 冠词",
    "ipa": "/ðə/",
    "mean": "（特指）这；那",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      51,
-     "noun · 名词"
+     "subject · 主语"
     ]
    ]
   },
@@ -2701,7 +2701,7 @@
    "lk": [
     [
      52,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ]
   },
@@ -2739,7 +2739,7 @@
    "lk": [
     [
      52,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ],
    "wb": "them + selves → themselves"
@@ -2754,7 +2754,7 @@
    "lk": [
     [
      52,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ],
    "ch": "pull … up 把……拉上去"
@@ -2769,7 +2769,7 @@
    "lk": [
     [
      57,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ]
   },
@@ -2783,7 +2783,7 @@
    "lk": [
     [
      57,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ]
   },
@@ -2821,7 +2821,7 @@
    "lk": [
     [
      57,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ],
    "ch": "make it 做成；成功到达"
@@ -2836,7 +2836,7 @@
    "lk": [
     [
      62,
-     "object of prep · 介词宾语",
+     "object of a preposition · 介词宾语",
      "the Second Step"
     ]
    ],
@@ -2848,11 +2848,11 @@
    "posL": "Article · 冠词",
    "ipa": "/ðə/",
    "mean": "（特指）这；那",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      62,
-     "noun · 名词",
+     "object of a preposition · 介词宾语",
      "Second Step"
     ]
    ]
@@ -2905,7 +2905,7 @@
    "lk": [
     [
      64,
-     "object of prep · 介词宾语",
+     "object of a preposition · 介词宾语",
      "4:20"
     ]
    ],
@@ -2925,7 +2925,7 @@
     ],
     [
      65,
-     "adverb · 定语"
+     "attribute · 定语"
     ]
    ],
    "wb": "4:20 读作 four twenty"
@@ -2940,7 +2940,7 @@
    "lk": [
     [
      64,
-     "time · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ],
    "wb": "a.m. 是拉丁文 ante meridiem 的缩写；下午是 p.m."
@@ -2955,7 +2955,7 @@
    "lk": [
     [
      68,
-     "object of prep · 介词宾语",
+     "object of a preposition · 介词宾语",
      "25 May"
     ]
    ]
@@ -2970,7 +2970,7 @@
    "lk": [
     [
      68,
-     "noun · 名词"
+     "object of a preposition · 介词宾语"
     ]
    ],
    "wb": "写作 25，读作 the twenty-fifth"
@@ -2995,11 +2995,11 @@
    "posL": "Article · 冠词",
    "ipa": "/ðə/",
    "mean": "（特指）这；那",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      72,
-     "noun · 名词"
+     "subject · 主语"
     ]
    ]
   },
@@ -3013,7 +3013,7 @@
    "lk": [
     [
      72,
-     "noun · 名词"
+     "subject · 主语"
     ]
    ]
   },
@@ -3027,7 +3027,7 @@
    "lk": [
     [
      72,
-     "noun · 名词"
+     "subject · 主语"
     ]
    ],
    "ch": "national flag 国旗",
@@ -3043,11 +3043,11 @@
    "lk": [
     [
      71,
-     "adjective · 定语"
+     "attribute · 定语"
     ],
     [
      73,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ],
    "ch": "the national flag 国旗"
@@ -3081,7 +3081,7 @@
    "lk": [
     [
      78,
-     "object of prep · 介词宾语",
+     "object of a preposition · 介词宾语",
      "the world’s highest mountain"
     ]
    ]
@@ -3092,11 +3092,11 @@
    "posL": "Article · 冠词",
    "ipa": "/ðə/",
    "mean": "（特指）这；那",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      76,
-     "noun · 名词"
+     "attribute · 定语"
     ]
    ]
   },
@@ -3110,7 +3110,7 @@
    "lk": [
     [
      78,
-     "noun · 名词"
+     "object of a preposition · 介词宾语"
     ]
    ],
    "wb": "world + ’s → world’s（……的）"
@@ -3125,7 +3125,7 @@
    "lk": [
     [
      78,
-     "noun · 名词"
+     "object of a preposition · 介词宾语"
     ]
    ],
    "ch": "the world’s highest mountain 世界最高峰",
@@ -3141,7 +3141,7 @@
    "lk": [
     [
      77,
-     "adjective · 定语"
+     "attribute · 定语"
     ],
     [
      74,
@@ -3159,7 +3159,7 @@
    "lk": [
     [
      82,
-     "object of prep · 介词宾语",
+     "object of a preposition · 介词宾语",
      "the first time"
     ]
    ],
@@ -3171,11 +3171,11 @@
    "posL": "Article · 冠词",
    "ipa": "/ðə/",
    "mean": "（特指）这；那",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      82,
-     "noun · 名词",
+     "object of a preposition · 介词宾语",
      "first time"
     ]
    ]
@@ -3190,7 +3190,7 @@
    "lk": [
     [
      82,
-     "noun · 名词"
+     "object of a preposition · 介词宾语"
     ]
    ],
    "ch": "for the first time 第一次"
@@ -3205,7 +3205,7 @@
    "lk": [
     [
      81,
-     "ordinal · 定语"
+     "attribute · 定语"
     ],
     [
      79,
@@ -3226,7 +3226,7 @@
    "lk": [
     [
      1,
-     "object of prep · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ],
    "ch": "in + 年份：in 1975"
@@ -3251,11 +3251,11 @@
    "posL": "Determiner · 限定词",
    "ipa": "/əˈnʌðə/",
    "mean": "另一（支）",
-   "se": "定语",
+   "se": "限定词",
    "lk": [
     [
      4,
-     "noun · 名词"
+     "subject · 主语"
     ]
    ],
    "wb": "an + other → another，后面跟单数名词"
@@ -3270,7 +3270,7 @@
    "lk": [
     [
      4,
-     "noun · 名词"
+     "subject · 主语"
     ]
    ]
   },
@@ -3284,11 +3284,11 @@
    "lk": [
     [
      2,
-     "determiner · 定语"
+     "determiner · 限定词"
     ],
     [
      5,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ]
   },
@@ -3322,7 +3322,7 @@
    "lk": [
     [
      8,
-     "object of prep · 介词宾语",
+     "object of a preposition · 介词宾语",
      "the top"
     ]
    ]
@@ -3333,11 +3333,11 @@
    "posL": "Article · 冠词",
    "ipa": "/ðə/",
    "mean": "（特指）这；那",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      8,
-     "noun · 名词"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -3355,7 +3355,7 @@
     ],
     [
      10,
-     "of-phrase · 定语",
+     "attribute · 定语",
      "of Qomolangma"
     ]
    ]
@@ -3370,7 +3370,7 @@
    "lk": [
     [
      10,
-     "object of prep · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -3394,11 +3394,11 @@
    "posL": "Infinitive Marker · 不定式符号",
    "ipa": "/tə/",
    "mean": "（不定式符号，后面跟动词原形）",
-   "se": "不定式符号",
+   "se": "不定式",
    "lk": [
     [
      12,
-     "verb · 动词原形"
+     "purpose adverbial · 目的状语"
     ]
    ]
   },
@@ -3412,7 +3412,7 @@
    "lk": [
     [
      5,
-     "verb · 谓语"
+     "predicate · 谓语"
     ],
     [
      13,
@@ -3431,7 +3431,7 @@
    "lk": [
     [
      12,
-     "verb · 动词"
+     "purpose adverbial · 目的状语"
     ]
    ],
    "ch": "do research 做研究（research 不可数）"
@@ -3442,11 +3442,11 @@
    "posL": "Determiner · 限定词",
    "ipa": "/ðɪs/",
    "mean": "这（一）",
-   "se": "定语",
+   "se": "限定词",
    "lk": [
     [
      15,
-     "noun · 名词"
+     "time adverbial · 时间状语"
     ]
    ]
   },
@@ -3456,15 +3456,15 @@
    "posL": "Noun · 名词",
    "ipa": "/taɪm/",
    "mean": "次",
-   "se": "状语",
+   "se": "时间状语",
    "lk": [
     [
      14,
-     "determiner · 定语"
+     "determiner · 限定词"
     ],
     [
      17,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ],
    "ch": "this time 这一次"
@@ -3479,12 +3479,12 @@
    "lk": [
     [
      4,
-     "refers to · 指代",
+     "referent · 指代对象",
      "team"
     ],
     [
      17,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ]
   },
@@ -3519,11 +3519,11 @@
    "posL": "Article · 冠词",
    "ipa": "/ə/",
    "mean": "一（个、支、架）",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      19,
-     "noun · 名词"
+     "object · 宾语"
     ]
    ]
   },
@@ -3537,11 +3537,11 @@
    "lk": [
     [
      18,
-     "article · 限定词"
+     "article · 冠词"
     ],
     [
      17,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ]
   },
@@ -3555,7 +3555,7 @@
    "lk": [
     [
      23,
-     "object of prep · 介词宾语",
+     "object of a preposition · 介词宾语",
      "the Second Step"
     ]
    ],
@@ -3567,11 +3567,11 @@
    "posL": "Article · 冠词",
    "ipa": "/ðə/",
    "mean": "（特指）这；那",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      23,
-     "noun · 名词",
+     "object of a preposition · 介词宾语",
      "Second Step"
     ]
    ]
@@ -3624,7 +3624,7 @@
    "lk": [
     [
      25,
-     "object of prep · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ],
    "ch": "until 2007 一直到 2007 年"
@@ -3654,7 +3654,7 @@
    "lk": [
     [
      27,
-     "determiner · 定语"
+     "determiner · 限定词"
     ]
    ],
    "ch": "almost all 几乎所有的"
@@ -3665,11 +3665,11 @@
    "posL": "Determiner · 限定词",
    "ipa": "/ɔːl/",
    "mean": "所有的",
-   "se": "定语",
+   "se": "限定词",
    "lk": [
     [
      28,
-     "noun · 名词"
+     "subject · 主语"
     ]
    ]
   },
@@ -3683,11 +3683,11 @@
    "lk": [
     [
      27,
-     "determiner · 定语"
+     "determiner · 限定词"
     ],
     [
      33,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ]
   },
@@ -3701,12 +3701,12 @@
    "lk": [
     [
      32,
-     "object of prep · 介词宾语",
+     "object of a preposition · 介词宾语",
      "the northern side"
     ],
     [
      28,
-     "noun · 主语"
+     "subject · 主语"
     ]
    ],
    "ch": "climbers from the northern side 从北坡登山的人"
@@ -3717,11 +3717,11 @@
    "posL": "Article · 冠词",
    "ipa": "/ðə/",
    "mean": "（特指）这；那",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      32,
-     "noun · 名词",
+     "object of a preposition · 介词宾语",
      "northern side"
     ]
    ]
@@ -3736,7 +3736,7 @@
    "lk": [
     [
      32,
-     "noun · 名词"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -3750,7 +3750,7 @@
    "lk": [
     [
      31,
-     "adjective · 定语"
+     "attribute · 定语"
     ],
     [
      29,
@@ -3785,11 +3785,11 @@
    "posL": "Determiner · 限定词",
    "ipa": "/ðɪs/",
    "mean": "这（架）",
-   "se": "定语",
+   "se": "限定词",
    "lk": [
     [
      36,
-     "noun · 名词",
+     "object · 宾语",
      "Chinese Ladder"
     ]
    ]
@@ -3804,11 +3804,11 @@
    "lk": [
     [
      33,
-     "verb · 谓语"
+     "predicate · 谓语"
     ],
     [
      34,
-     "determiner · 定语"
+     "determiner · 限定词"
     ]
    ],
    "wb": "引号里是大家给这架梯子起的名字",
@@ -3828,11 +3828,11 @@
    "lk": [
     [
      33,
-     "verb · 谓语"
+     "predicate · 谓语"
     ],
     [
      34,
-     "determiner · 定语"
+     "determiner · 限定词"
     ]
    ],
    "wb": "引号里是大家给这架梯子起的名字",
@@ -3848,11 +3848,11 @@
    "posL": "Infinitive Marker · 不定式符号",
    "ipa": "/tə/",
    "mean": "（不定式符号，后面跟动词原形）",
-   "se": "不定式符号",
+   "se": "不定式",
    "lk": [
     [
      38,
-     "verb · 动词原形"
+     "purpose adverbial · 目的状语"
     ]
    ]
   },
@@ -3866,7 +3866,7 @@
    "lk": [
     [
      33,
-     "verb · 谓语"
+     "predicate · 谓语"
     ],
     [
      40,
@@ -3882,11 +3882,11 @@
    "posL": "Article · 冠词",
    "ipa": "/ðə/",
    "mean": "（特指）这；那",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      40,
-     "noun · 名词"
+     "object · 宾语"
     ]
    ]
   },
@@ -3900,7 +3900,7 @@
    "lk": [
     [
      38,
-     "verb · 动词"
+     "purpose adverbial · 目的状语"
     ]
    ]
   },
@@ -3914,7 +3914,7 @@
    "lk": [
     [
      42,
-     "comparative · 状语"
+     "adverbial · 状语"
     ]
    ],
    "ch": "much + 比较级：……得多"
@@ -3929,11 +3929,11 @@
    "lk": [
     [
      41,
-     "adverb · 状语"
+     "adverbial · 状语"
     ],
     [
      38,
-     "verb · 动词"
+     "purpose adverbial · 目的状语"
     ]
    ],
    "wb": "fast → faster → fastest"
@@ -3948,7 +3948,7 @@
    "lk": [
     [
      44,
-     "object of prep · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -3973,11 +3973,11 @@
    "posL": "Article · 冠词",
    "ipa": "/ə/",
    "mean": "一（个、支、架）",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      48,
-     "noun · 名词"
+     "subject · 主语"
     ]
    ]
   },
@@ -3991,7 +3991,7 @@
    "lk": [
     [
      48,
-     "noun · 名词"
+     "subject · 主语"
     ]
    ]
   },
@@ -4005,7 +4005,7 @@
    "lk": [
     [
      48,
-     "noun · 名词"
+     "subject · 主语"
     ]
    ],
    "ch": "a research team 一支科考队"
@@ -4020,11 +4020,11 @@
    "lk": [
     [
      47,
-     "noun · 定语"
+     "attribute · 定语"
     ],
     [
      49,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ]
   },
@@ -4058,7 +4058,7 @@
    "lk": [
     [
      51,
-     "object of prep · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -4082,11 +4082,11 @@
    "posL": "Infinitive Marker · 不定式符号",
    "ipa": "/tə/",
    "mean": "（不定式符号，后面跟动词原形）",
-   "se": "不定式符号",
+   "se": "不定式",
    "lk": [
     [
      53,
-     "verb · 动词原形"
+     "purpose adverbial · 目的状语"
     ]
    ]
   },
@@ -4100,7 +4100,7 @@
    "lk": [
     [
      49,
-     "verb · 谓语"
+     "predicate · 谓语"
     ],
     [
      55,
@@ -4116,11 +4116,11 @@
    "posL": "Possessive Pronoun · 形容词性物主代词",
    "ipa": "/ɪts/",
    "mean": "它的（珠峰的）",
-   "se": "定语",
+   "se": "限定词",
    "lk": [
     [
      55,
-     "noun · 名词",
+     "object · 宾语",
      "height—8,848.86"
     ]
    ],
@@ -4136,7 +4136,7 @@
    "lk": [
     [
      53,
-     "verb · 动词"
+     "purpose adverbial · 目的状语"
     ],
     [
      56,
@@ -4155,7 +4155,7 @@
    "lk": [
     [
      55,
-     "noun · 宾语",
+     "object · 宾语",
      "height—8,848.86"
     ]
    ],
@@ -4177,7 +4177,7 @@
     ],
     [
      2,
-     "linking verb · 谓语"
+     "linking verb · 系动词"
     ]
    ],
    "ch": "Climbing Qomolangma 攀登珠峰（动名词短语作主语，谓语用单数 is）"
@@ -4192,7 +4192,7 @@
    "lk": [
     [
      0,
-     "gerund · 主语（Climbing Qomolangma 整体作主语）"
+     "subject · 主语"
     ]
    ]
   },
@@ -4202,7 +4202,7 @@
    "posL": "Linking Verb · 系动词",
    "ipa": "/ɪz/",
    "mean": "是",
-   "se": "谓语",
+   "se": "系动词",
    "lk": [
     [
      1,
@@ -4211,7 +4211,7 @@
     ],
     [
      3,
-     "complement · 表语"
+     "predicative · 表语"
     ]
    ]
   },
@@ -4225,7 +4225,7 @@
    "lk": [
     [
      2,
-     "linking verb · 谓语"
+     "linking verb · 系动词"
     ]
    ],
    "wb": "danger（危险）+ -ous → dangerous"
@@ -4236,11 +4236,11 @@
    "posL": "Determiner · 限定词",
    "ipa": "/sʌm/",
    "mean": "一些",
-   "se": "定语",
+   "se": "限定词",
    "lk": [
     [
      5,
-     "noun · 名词"
+     "subject · 主语"
     ]
    ]
   },
@@ -4254,11 +4254,11 @@
    "lk": [
     [
      4,
-     "determiner · 定语"
+     "determiner · 限定词"
     ],
     [
      6,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ]
   },
@@ -4288,11 +4288,11 @@
    "posL": "Article · 冠词",
    "ipa": "/ðə/",
    "mean": "（特指）这；那",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      8,
-     "noun · 名词"
+     "object · 宾语"
     ]
    ]
   },
@@ -4306,7 +4306,7 @@
    "lk": [
     [
      6,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ]
   },
@@ -4320,7 +4320,7 @@
    "lk": [
     [
      6,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ],
    "wb": "success（成功）→ successful（形容词）→ successfully（副词）"
@@ -4335,7 +4335,7 @@
    "lk": [
     [
      12,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ]
   },
@@ -4349,7 +4349,7 @@
    "lk": [
     [
      12,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ],
    "ch": "some … but many … 有些……但很多……"
@@ -4379,7 +4379,7 @@
    "lk": [
     [
      17,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ]
   },
@@ -4393,7 +4393,7 @@
    "lk": [
     [
      17,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ],
    "ch": "Why do + 主语 + 动词原形？"
@@ -4408,7 +4408,7 @@
    "lk": [
     [
      17,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ]
   },
@@ -4422,7 +4422,7 @@
    "lk": [
     [
      17,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ]
   },
@@ -4453,11 +4453,11 @@
    "posL": "Possessive Pronoun · 形容词性物主代词",
    "ipa": "/ðeə/",
    "mean": "他们的",
-   "se": "定语",
+   "se": "限定词",
    "lk": [
     [
      19,
-     "noun · 名词"
+     "object · 宾语"
     ]
    ]
   },
@@ -4471,11 +4471,11 @@
    "lk": [
     [
      18,
-     "possessive · 定语"
+     "determiner · 限定词"
     ],
     [
      17,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ],
    "wb": "life 的复数（fe 变 v，再加 -s）"
@@ -4486,11 +4486,11 @@
    "posL": "Infinitive Marker · 不定式符号",
    "ipa": "/tə/",
    "mean": "（不定式符号，后面跟动词原形）",
-   "se": "不定式符号",
+   "se": "不定式",
    "lk": [
     [
      21,
-     "verb · 动词原形"
+     "purpose adverbial · 目的状语"
     ]
    ]
   },
@@ -4504,7 +4504,7 @@
    "lk": [
     [
      17,
-     "verb · 谓语"
+     "predicate · 谓语"
     ],
     [
      24,
@@ -4520,11 +4520,11 @@
    "posL": "Article · 冠词",
    "ipa": "/ðə/",
    "mean": "（最高级前面用 the）",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      23,
-     "superlative · 定语"
+     "attribute · 定语"
     ]
    ],
    "ch": "the + 最高级"
@@ -4539,7 +4539,7 @@
    "lk": [
     [
      24,
-     "noun · 名词"
+     "object · 宾语"
     ]
    ],
    "ch": "the highest mountain in the world 世界上最高的山",
@@ -4555,11 +4555,11 @@
    "lk": [
     [
      23,
-     "adjective · 定语"
+     "attribute · 定语"
     ],
     [
      21,
-     "verb · 动词"
+     "purpose adverbial · 目的状语"
     ]
    ]
   },
@@ -4573,7 +4573,7 @@
    "lk": [
     [
      27,
-     "object of prep · 介词宾语",
+     "object of a preposition · 介词宾语",
      "the world"
     ]
    ],
@@ -4585,11 +4585,11 @@
    "posL": "Article · 冠词",
    "ipa": "/ðə/",
    "mean": "（特指）这；那",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      27,
-     "noun · 名词"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -4617,7 +4617,7 @@
    "lk": [
     [
      29,
-     "linking verb · 谓语"
+     "linking verb · 系动词"
     ]
    ]
   },
@@ -4627,7 +4627,7 @@
    "posL": "Linking Verb · 系动词",
    "ipa": "/ɪz/",
    "mean": "是",
-   "se": "谓语",
+   "se": "系动词",
    "lk": [
     [
      28,
@@ -4649,7 +4649,7 @@
    "lk": [
     [
      37,
-     "verb · 谓语",
+     "predicate · 谓语",
      "cannot be stopped"
     ]
    ],
@@ -4665,7 +4665,7 @@
    "lk": [
     [
      32,
-     "noun · 名词"
+     "subject · 主语"
     ]
    ]
   },
@@ -4679,11 +4679,11 @@
    "lk": [
     [
      31,
-     "adjective · 定语"
+     "attribute · 定语"
     ],
     [
      35,
-     "verb · 谓语",
+     "predicate · 谓语",
      "cannot be stopped"
     ]
    ],
@@ -4699,7 +4699,7 @@
    "lk": [
     [
      34,
-     "noun · 主语"
+     "subject · 主语"
     ]
    ]
   },
@@ -4717,7 +4717,7 @@
     ],
     [
      35,
-     "verb · 谓语",
+     "predicate · 谓语",
      "cannot be stopped"
     ]
    ]
@@ -4732,7 +4732,7 @@
    "lk": [
     [
      37,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ],
    "ch": "cannot be + 过去分词（被动）：不能被……"
@@ -4747,7 +4747,7 @@
    "lk": [
     [
      37,
-     "past participle · 谓语"
+     "predicate · 谓语"
     ]
    ],
    "ch": "be stopped 被阻止"
@@ -4767,7 +4767,7 @@
     ],
     [
      35,
-     "modal · 情态动词"
+     "modal verb · 情态动词"
     ]
    ],
    "wb": "stop 的过去分词（双写 p 加 -ed）"
@@ -4782,7 +4782,7 @@
    "lk": [
     [
      48,
-     "linking verb · 谓语"
+     "linking verb · 系动词"
     ]
    ]
   },
@@ -4796,7 +4796,7 @@
    "lk": [
     [
      45,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ],
    "ch": "as sb. put it 正如某人所说"
@@ -4807,11 +4807,11 @@
    "posL": "Article · 冠词",
    "ipa": "/ðə/",
    "mean": "（特指）这；那",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      42,
-     "noun · 名词"
+     "subject · 主语"
     ]
    ]
   },
@@ -4825,7 +4825,7 @@
    "lk": [
     [
      42,
-     "noun · 名词"
+     "subject · 主语"
     ]
    ]
   },
@@ -4835,15 +4835,15 @@
    "posL": "Noun · 名词",
    "ipa": "/ɪkˈsplɔːrə/",
    "mean": "探险家",
-   "se": "主语（从句）",
+   "se": "主语",
    "lk": [
     [
      41,
-     "adjective · 定语"
+     "attribute · 定语"
     ],
     [
      44,
-     "name · 同位语",
+     "appositive · 同位语",
      "George Mallory"
     ]
    ],
@@ -4859,11 +4859,11 @@
    "lk": [
     [
      42,
-     "noun · 主语"
+     "subject · 主语"
     ],
     [
      45,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ],
    "wb": "名在前、姓在后",
@@ -4883,11 +4883,11 @@
    "lk": [
     [
      42,
-     "noun · 主语"
+     "subject · 主语"
     ],
     [
      45,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ],
    "wb": "名在前、姓在后",
@@ -4903,7 +4903,7 @@
    "posL": "Verb (Past) · 动词过去式",
    "ipa": "/pʊt/",
    "mean": "表达；说",
-   "se": "谓语（从句）",
+   "se": "谓语",
    "lk": [
     [
      44,
@@ -4924,11 +4924,11 @@
    "posL": "Pronoun · 代词",
    "ipa": "/ɪt/",
    "mean": "它（指这个道理）",
-   "se": "宾语（从句）",
+   "se": "宾语",
    "lk": [
     [
      45,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ],
    "ch": "as … put it 正如……所说"
@@ -4943,7 +4943,7 @@
    "lk": [
     [
      48,
-     "linking verb · 谓语"
+     "linking verb · 系动词"
     ]
    ]
   },
@@ -4953,7 +4953,7 @@
    "posL": "Linking Verb · 系动词",
    "ipa": "/ɪz/",
    "mean": "是",
-   "se": "谓语",
+   "se": "系动词",
    "lk": [
     [
      47,
@@ -4961,7 +4961,7 @@
     ],
     [
      50,
-     "clause · 表语从句"
+     "predicative clause · 表语从句"
     ]
    ]
   },
@@ -4975,7 +4975,7 @@
    "lk": [
     [
      48,
-     "linking verb · 谓语"
+     "linking verb · 系动词"
     ]
    ]
   },
@@ -4989,7 +4989,7 @@
    "lk": [
     [
      51,
-     "clause · 表语从句"
+     "predicative clause · 表语从句"
     ]
    ],
    "ch": "It is because … 这是因为……"
@@ -5000,11 +5000,11 @@
    "posL": "Contraction · 缩写（it is：代词＋系动词）",
    "ipa": "/ɪts/",
    "mean": "它（珠峰）就在那里",
-   "se": "主语 + 系动词",
+   "se": "主语＋系动词",
    "lk": [
     [
      52,
-     "adverb · 表语"
+     "predicative · 表语"
     ]
    ],
    "wb": "it’s = it is；和 its（它的）不一样"
@@ -5019,7 +5019,7 @@
    "lk": [
     [
      51,
-     "it’s · 主语 + 谓语"
+     "subject + linking verb · 主语＋系动词"
     ]
    ],
    "ch": "because it’s there 因为它就在那里"

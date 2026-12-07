@@ -1,4 +1,4 @@
-// 每个词都真点一遍：词卡是不是这个词、它指的东西在停住的那一刻看不看得见（可见、已经长出来）、“再演一遍”按钮该有才有
+// 每个词都真点一遍：核对词头、句子成分、停住时的实体和“再演一遍”按钮
 import { createRequire } from 'module';
 import fs from 'fs';
 const ID = process.argv[2]; if (!ID) { console.error('用法：node <脚本> <课 id> [段,段]'); process.exit(1); }
@@ -18,24 +18,56 @@ let bad = 0, n = 0, rep = 0;
 for (const para of Object.keys(EM)) {
   await p.evaluate((k) => window.__lb.live.active.inst.debug.para(k), para); await p.waitForTimeout(600);
   const words = EM[para].words;
-  for (const i of Object.keys(words).map(Number).sort((a, c) => a - c)) {
-    const e = words[i], wc = WC[para][i];
-    await p.evaluate((x) => { const s = [...document.querySelectorAll('span.w')].filter((q) => q.offsetParent); s[x].click(); }, i);
-    await p.waitForTimeout(140);
-    const r = await p.evaluate((k) => { const card = document.querySelector('.u7wc .wc-w')?.textContent || ''; const again = !!document.querySelector('.u7wc .wc-b1');
-      if (!k) return { card, again, vis: null };
-      const objs = window.__lb.live.active.inst.debug.ents()[k] || []; const vis = objs.filter((o) => { let q = o, sc = 1; while (q) { if (!q.visible) return false; sc *= Math.min(q.scale.x, q.scale.y, q.scale.z); q = q.parent; } return sc > 0.05; }).length; return { card, again, vis, tot: objs.length }; }, e.ent);
-    n++;
-    const want = (wc.head || wc.w).replace(/[.,;:!?”“"]+$/g, '').replace(/^[“"]+/, '');
-    const probs = [];
-    if (!r.card.replace(/[“”]/g, '').includes(want.replace(/[“”]/g, ''))) probs.push(`card "${r.card}" != "${want}"`);
-    if (e.ent && !r.vis) probs.push(`ent ${e.ent} not visible`);
-    if (r.again) rep++;
-    const expectAgain = e.play === false ? false : typeof e.play === 'number' ? true : (wc.pos === 'verb' && !!e.ent);
-    if (r.again !== expectAgain) probs.push(`again=${r.again} expected ${expectAgain}`);
-    if (probs.length) { bad++; console.log(para, i, wc.w, '|', probs.join('; ')); }
+  const spans = p.locator('.u7pc .pc-txt span.w:visible');
+  const rendered = await spans.allTextContents();
+  let visibleIndex = 0;
+  for (const [i, wc] of Object.entries(WC[para])) {
+    const e = words[i];
+    // 排版可用两个 span 展示同一数据词位，例如 time—it。两边都能点。
+    const parts = wc.w.split('—');
+    const split = parts.length === 2 && parts[0] === rendered[visibleIndex] && parts[1] === rendered[visibleIndex + 1];
+    const nextIndex = visibleIndex + (split ? 2 : 1);
+    const firstIndex = visibleIndex;
+    visibleIndex = nextIndex;
+    if (!e) continue;
+    for (let clickIndex = firstIndex; clickIndex < nextIndex; clickIndex++) {
+      await spans.nth(clickIndex).evaluate((el) => el.click());
+      await p.waitForTimeout(140);
+      const r = await p.evaluate((k) => {
+        const card = document.querySelector('.u7wc .wc-w')?.textContent || '';
+        const role = document.querySelector('.u7wc .wc-tk.me i')?.textContent || '';
+        const again = !!document.querySelector('.u7wc .wc-b1');
+        const objs = k ? window.__lb.live.active.inst.debug.ents()[k] || [] : [];
+        const vis = objs.filter((o) => {
+          let q = o, scale = 1;
+          while (q) {
+            if (!q.visible) return false;
+            scale *= Math.min(q.scale.x, q.scale.y, q.scale.z);
+            q = q.parent;
+          }
+          return scale > 0.05;
+        }).length;
+        return { card, role, again, vis };
+      }, e.ent);
+      n++;
+      const want = (wc.head || wc.w).replace(/[.,;:!?”“"]+$/g, '').replace(/^[“"]+/, '');
+      const probs = [];
+      if (!r.card.replace(/[“”]/g, '').includes(want.replace(/[“”]/g, ''))) probs.push(`card "${r.card}" != "${want}"`);
+      // 拆开的两半共用词头，句子条没有各自的成分字段。
+      if (!split && wc.se && r.role !== wc.se) probs.push(`role "${r.role}" != "${wc.se}"`);
+      if (e.ent && !r.vis) probs.push(`ent ${e.ent} not visible`);
+      if (r.again) rep++;
+      const expectAgain = e.play === false ? false : typeof e.play === 'number' ? true : (wc.pos === 'verb' && !!e.ent);
+      if (r.again !== expectAgain) probs.push(`again=${r.again} expected ${expectAgain}`);
+      if (probs.length) { bad++; console.log(para, i, rendered[clickIndex], '|', probs.join('; ')); }
+    }
+  }
+  if (visibleIndex !== rendered.length) {
+    bad++;
+    console.log(para, `expected ${visibleIndex} clickable words, found ${rendered.length}`);
   }
 }
 console.log('words', n, 'problems', bad, 'replay buttons', rep);
 console.log('errors:', errs.join('\n') || 'none');
 await b.close();
+if (bad || errs.length) process.exitCode = 1;

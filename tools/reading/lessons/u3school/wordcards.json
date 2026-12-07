@@ -6,11 +6,11 @@
    "posL": "Noun (Plural) · 名词复数（Thanks for … 感谢句）",
    "ipa": "/θæŋks/",
    "mean": "谢谢",
-   "se": "省略句的核心",
+   "se": "独立成分",
    "lk": [
     [
      3,
-     "object of prep · 介词宾语",
+     "object of a preposition · 介词宾语",
      "your email",
      "介词宾语"
     ]
@@ -28,11 +28,11 @@
    "lk": [
     [
      0,
-     "thanks · 谢谢"
+     "independent element · 独立成分"
     ],
     [
      3,
-     "object of prep · 介词宾语",
+     "object of a preposition · 介词宾语",
      "your email",
      "介词宾语"
     ]
@@ -45,11 +45,11 @@
    "posL": "Possessive Determiner · 形容词性物主代词",
    "ipa": "/jɔː/",
    "mean": "你的",
-   "se": "定语",
+   "se": "限定词",
    "lk": [
     [
      3,
-     "object of prep · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -73,11 +73,11 @@
    "posL": "Infinitive Marker · 不定式符号",
    "ipa": "/tu/",
    "mean": "（不定式符号）",
-   "se": "不定式符号",
+   "se": "不定式",
    "lk": [
     [
      5,
-     "base verb · 动词原形"
+     "purpose adverbial · 目的状语"
     ]
    ],
    "ch": "to do 表目的：为了……"
@@ -88,7 +88,7 @@
    "posL": "Verb · 动词（不定式）",
    "ipa": "/ˈɑːnsə/",
    "mean": "回答",
-   "se": "目的状语（不定式）",
+   "se": "目的状语",
    "lk": [
     [
      7,
@@ -111,7 +111,7 @@
    "posL": "Possessive Determiner · 形容词性物主代词",
    "ipa": "/jɔː/",
    "mean": "你的",
-   "se": "定语",
+   "se": "限定词",
    "lk": [
     [
      7,
@@ -129,7 +129,7 @@
    "lk": [
     [
      5,
-     "verb · 动词",
+     "purpose adverbial · 目的状语",
      "To answer",
      "目的状语"
     ]
@@ -142,7 +142,7 @@
    "posL": "Possessive Determiner · 形容词性物主代词",
    "ipa": "/maɪ/",
    "mean": "我的",
-   "se": "定语",
+   "se": "限定词",
    "lk": [
     [
      10,
@@ -188,7 +188,7 @@
    "posL": "Linking Verb · 系动词（be 的第三人称单数）",
    "ipa": "/ɪz/",
    "mean": "是",
-   "se": "谓语（系动词）",
+   "se": "系动词",
    "lk": [
     [
      10,
@@ -224,7 +224,7 @@
    "posL": "Pronoun + be · It is 的缩写",
    "ipa": "/ɪts/",
    "mean": "它是",
-   "se": "主语 + 谓语",
+   "se": "主语＋系动词",
    "lk": [
     [
      15,
@@ -257,7 +257,7 @@
    "lk": [
     [
      13,
-     "subject + verb · 主语 + 谓语"
+     "subject + linking verb · 主语＋系动词"
     ]
    ],
    "wb": "beauty（美）+ -ful → beautiful"
@@ -307,7 +307,7 @@
    "posL": "Adjective · 形容词（修饰可数名词复数）",
    "ipa": "/ˈmeni/",
    "mean": "许多",
-   "se": "定语",
+   "se": "限定词",
    "lk": [
     [
      20,
@@ -353,7 +353,7 @@
    "posL": "There be · there is 的缩写",
    "ipa": "/ðeəz/",
    "mean": "有",
-   "se": "谓语（there be）",
+   "se": "引导词＋谓语",
    "lk": [
     [
      4,
@@ -371,7 +371,7 @@
    "posL": "Indefinite Article · 不定冠词",
    "ipa": "/ə/",
    "mean": "一个",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      4,
@@ -418,7 +418,7 @@
    "lk": [
     [
      0,
-     "predicate · 谓语",
+     "introductory word + predicate · 引导词＋谓语",
      "There’s"
     ],
     [
@@ -446,7 +446,7 @@
     ],
     [
      9,
-     "object of prep · 介词宾语",
+     "object of a preposition · 介词宾语",
      "the teachers’ building",
      "介词宾语"
     ]
@@ -473,7 +473,7 @@
     ],
     [
      9,
-     "object of prep · 介词宾语",
+     "object of a preposition · 介词宾语",
      "the teachers’ building",
      "介词宾语"
     ]
@@ -490,11 +490,11 @@
    "posL": "Definite Article · 定冠词",
    "ipa": "/ðə/",
    "mean": "这（栋）",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      9,
-     "object of prep · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -508,7 +508,7 @@
    "lk": [
     [
      9,
-     "object of prep · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ],
    "ch": "teachers’ building 教师楼",
@@ -552,7 +552,7 @@
    "posL": "Definite Article · 定冠词",
    "ipa": "/ðə/",
    "mean": "这些",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      12,
@@ -596,7 +596,7 @@
     ],
     [
      14,
-     "adverbial · 状语"
+     "place adverbial · 地点状语"
     ]
    ],
    "ch": "go there 去那里（there 前不加 to）"
@@ -607,7 +607,7 @@
    "posL": "Adverb · 副词",
    "ipa": "/ðeə/",
    "mean": "到那里（操场）",
-   "se": "状语",
+   "se": "地点状语",
    "lk": [
     [
      13,
@@ -698,7 +698,7 @@
    "lk": [
     [
      21,
-     "object of prep · 介词宾语",
+     "object of a preposition · 介词宾语",
      "the morning",
      "介词宾语"
     ]
@@ -711,11 +711,11 @@
    "posL": "Definite Article · 定冠词",
    "ipa": "/ðə/",
    "mean": "（in the morning 里固定带 the）",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      21,
-     "object of prep · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ],
    "ch": "in the morning 在早上"
@@ -741,7 +741,7 @@
    "posL": "Pronoun + be · It is 的缩写",
    "ipa": "/ɪts/",
    "mean": "那（真）是",
-   "se": "主语 + 谓语",
+   "se": "主语＋系动词",
    "lk": [
     [
      23,
@@ -760,7 +760,7 @@
    "lk": [
     [
      22,
-     "subject + verb · 主语 + 谓语"
+     "subject + linking verb · 主语＋系动词"
     ]
    ]
   },
@@ -774,9 +774,9 @@
    "lk": [
     [
      25,
-     "head noun · 中心词",
+     "time adverbial · 时间状语",
      "Monday",
-     "中心词"
+     "时间状语"
     ],
     [
      27,
@@ -791,7 +791,7 @@
    "posL": "Noun · 名词（星期名首字母大写）",
    "ipa": "/ˈmʌndeɪ/",
    "mean": "星期一",
-   "se": "时间状语的中心词",
+   "se": "时间状语",
    "lk": [
     [
      24,
@@ -853,7 +853,7 @@
    "posL": "Definite Article · 定冠词",
    "ipa": "/ðə/",
    "mean": "这面",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      29,
@@ -882,7 +882,7 @@
    "posL": "Adverb · 副词",
    "ipa": "/ðeə/",
    "mean": "在那里（操场上）",
-   "se": "状语",
+   "se": "地点状语",
    "lk": [
     [
      27,
@@ -897,7 +897,7 @@
    "posL": "Pronoun + be · It is 的缩写",
    "ipa": "/ɪts/",
    "mean": "这是",
-   "se": "主语 + 谓语",
+   "se": "主语＋系动词",
    "lk": [
     [
      34,
@@ -914,7 +914,7 @@
    "posL": "Indefinite Article · 不定冠词",
    "ipa": "/ə/",
    "mean": "一种",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      34,
@@ -959,11 +959,11 @@
    "posL": "Infinitive Marker · 不定式符号",
    "ipa": "/tə/",
    "mean": "（不定式符号）",
-   "se": "不定式符号",
+   "se": "不定式",
    "lk": [
     [
      36,
-     "base verb · 动词原形"
+     "attribute · 定语"
     ]
    ]
   },
@@ -996,7 +996,7 @@
    "posL": "Definite Article · 定冠词",
    "ipa": "/ðə/",
    "mean": "这（一周）",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      38,
@@ -1014,7 +1014,7 @@
    "lk": [
     [
      36,
-     "verb · 动词"
+     "attribute · 定语"
     ]
    ],
    "ch": "start the week 开始一周"
@@ -1027,7 +1027,7 @@
    "posL": "Definite Article · 定冠词",
    "ipa": "/ðə/",
    "mean": "这（栋）",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      2,
@@ -1064,7 +1064,7 @@
     ],
     [
      4,
-     "place adverbial · 地点状语",
+     "predicative · 表语",
      "behind the sports field",
      "表语"
     ]
@@ -1077,7 +1077,7 @@
    "posL": "Linking Verb · 系动词",
    "ipa": "/ɪz/",
    "mean": "在",
-   "se": "谓语（系动词）",
+   "se": "系动词",
    "lk": [
     [
      2,
@@ -1109,7 +1109,7 @@
     ],
     [
      7,
-     "object of prep · 介词宾语",
+     "object of a preposition · 介词宾语",
      "the sports field",
      "介词宾语"
     ]
@@ -1123,11 +1123,11 @@
    "posL": "Definite Article · 定冠词",
    "ipa": "/ðə/",
    "mean": "这（个）",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      7,
-     "object of prep · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -1141,7 +1141,7 @@
    "lk": [
     [
      7,
-     "object of prep · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ],
    "ch": "sports field 操场"
@@ -1225,7 +1225,7 @@
     ],
     [
      13,
-     "object of prep · 介词宾语",
+     "object of a preposition · 介词宾语",
      "the time",
      "介词宾语"
     ]
@@ -1238,11 +1238,11 @@
    "posL": "Definite Article · 定冠词",
    "ipa": "/ðə/",
    "mean": "这（些）",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      13,
-     "object of prep · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -1275,7 +1275,7 @@
     ],
     [
      16,
-     "object of prep · 介词宾语",
+     "object of a preposition · 介词宾语",
      "our classroom",
      "介词宾语"
     ]
@@ -1288,11 +1288,11 @@
    "posL": "Possessive Determiner · 形容词性物主代词",
    "ipa": "/ˈaʊə/",
    "mean": "我们的",
-   "se": "定语",
+   "se": "限定词",
    "lk": [
     [
      16,
-     "object of prep · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -1317,7 +1317,7 @@
    "posL": "Pronoun + be · It is 的缩写",
    "ipa": "/ɪts/",
    "mean": "它是",
-   "se": "主语 + 谓语",
+   "se": "主语＋系动词",
    "lk": [
     [
      18,
@@ -1338,7 +1338,7 @@
    "lk": [
     [
      17,
-     "subject + verb · 主语 + 谓语"
+     "subject + linking verb · 主语＋系动词"
     ]
    ]
   },
@@ -1371,7 +1371,7 @@
    "lk": [
     [
      17,
-     "subject + verb · 主语 + 谓语"
+     "subject + linking verb · 主语＋系动词"
     ]
    ],
    "ch": "big and clean 又大又干净"
@@ -1386,9 +1386,9 @@
    "lk": [
     [
      22,
-     "head noun · 中心词",
+     "time adverbial · 时间状语",
      "week",
-     "中心词"
+     "时间状语"
     ],
     [
      24,
@@ -1403,7 +1403,7 @@
    "posL": "Noun · 可数名词",
    "ipa": "/wiːk/",
    "mean": "星期、周",
-   "se": "时间状语的中心词",
+   "se": "时间状语",
    "lk": [
     [
      21,
@@ -1483,9 +1483,9 @@
    "lk": [
     [
      27,
-     "head noun · 中心词",
+     "time adverbial · 时间状语",
      "week",
-     "中心词"
+     "时间状语"
     ],
     [
      29,
@@ -1500,7 +1500,7 @@
    "posL": "Noun · 可数名词",
    "ipa": "/wiːk/",
    "mean": "周、星期",
-   "se": "时间状语的中心词",
+   "se": "时间状语",
    "lk": [
     [
      26,
@@ -1570,7 +1570,7 @@
     ],
     [
      34,
-     "object of prep · 介词宾语",
+     "object of a preposition · 介词宾语",
      "my best friend",
      "介词宾语"
     ]
@@ -1595,7 +1595,7 @@
     ],
     [
      34,
-     "object of prep · 介词宾语",
+     "object of a preposition · 介词宾语",
      "my best friend",
      "介词宾语"
     ]
@@ -1612,11 +1612,11 @@
    "posL": "Possessive Determiner · 形容词性物主代词",
    "ipa": "/maɪ/",
    "mean": "我的",
-   "se": "定语",
+   "se": "限定词",
    "lk": [
     [
      34,
-     "object of prep · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -1630,7 +1630,7 @@
    "lk": [
     [
      34,
-     "object of prep · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ],
    "ch": "best friend 最好的朋友",
@@ -1668,7 +1668,7 @@
    "lk": [
     [
      34,
-     "object of prep · 介词宾语",
+     "object of a preposition · 介词宾语",
      "my best friend",
      "介词宾语"
     ]
@@ -1690,7 +1690,7 @@
    "lk": [
     [
      34,
-     "object of prep · 介词宾语",
+     "object of a preposition · 介词宾语",
      "my best friend",
      "介词宾语"
     ]
@@ -1710,7 +1710,7 @@
    "posL": "Definite Article · 定冠词",
    "ipa": "/ðə/",
    "mean": "这（个）",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      2,
@@ -1761,7 +1761,7 @@
    "posL": "Linking Verb · 系动词",
    "ipa": "/ɪz/",
    "mean": "在",
-   "se": "谓语（系动词）",
+   "se": "系动词",
    "lk": [
     [
      2,
@@ -1793,7 +1793,7 @@
     ],
     [
      8,
-     "object of prep · 介词宾语",
+     "object of a preposition · 介词宾语",
      "the sports field",
      "介词宾语"
     ]
@@ -1820,7 +1820,7 @@
     ],
     [
      8,
-     "object of prep · 介词宾语",
+     "object of a preposition · 介词宾语",
      "the sports field",
      "介词宾语"
     ]
@@ -1837,11 +1837,11 @@
    "posL": "Definite Article · 定冠词",
    "ipa": "/ðə/",
    "mean": "这（个）",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      8,
-     "object of prep · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -1855,7 +1855,7 @@
    "lk": [
     [
      8,
-     "object of prep · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ],
    "ch": "sports field 操场"
@@ -1883,7 +1883,7 @@
    "posL": "Pronoun + be · It is 的缩写",
    "ipa": "/ɪts/",
    "mean": "它是",
-   "se": "主语 + 谓语",
+   "se": "主语＋系动词",
    "lk": [
     [
      12,
@@ -1900,7 +1900,7 @@
    "posL": "Possessive Determiner · 形容词性物主代词",
    "ipa": "/maɪ/",
    "mean": "我的",
-   "se": "定语",
+   "se": "限定词",
    "lk": [
     [
      12,
@@ -1933,13 +1933,13 @@
    "lk": [
     [
      9,
-     "subject + verb · 主语 + 谓语"
+     "subject + linking verb · 主语＋系动词"
     ],
     [
      13,
-     "reason clause · 原因状语从句",
+     "adverbial clause · 状语从句",
      "because there are many kinds of food",
-     "原因状语"
+     "状语从句"
     ]
    ]
   },
@@ -1959,9 +1959,9 @@
     ],
     [
      17,
-     "subject · 从句主语",
+     "subject · 主语",
      "many kinds of food",
-     "从句主语"
+     "主语"
     ]
    ],
    "wb": "引出原因，回答 Why?"
@@ -1980,7 +1980,7 @@
     ],
     [
      17,
-     "subject · 从句主语",
+     "subject · 主语",
      "many kinds of food",
      "主语"
     ]
@@ -2011,7 +2011,7 @@
    "posL": "Adjective · 形容词",
    "ipa": "/ˈmeni/",
    "mean": "许多",
-   "se": "定语",
+   "se": "限定词",
    "lk": [
     [
      17,
@@ -2048,7 +2048,7 @@
     ],
     [
      19,
-     "object of prep · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ],
    "ch": "kinds of food 各种食物"
@@ -2108,7 +2108,7 @@
    "posL": "Definite Article · 定冠词",
    "ipa": "/ðə/",
    "mean": "这（里的）",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      24,
@@ -2152,7 +2152,7 @@
    "posL": "Adverb · 副词",
    "ipa": "/ðeə/",
    "mean": "在那里（食堂）",
-   "se": "状语",
+   "se": "地点状语",
    "lk": [
     [
      21,
@@ -2235,7 +2235,7 @@
    "lk": [
     [
      33,
-     "object of prep · 介词宾语",
+     "object of a preposition · 介词宾语",
      "your school",
      "介词宾语"
     ]
@@ -2257,7 +2257,7 @@
     ],
     [
      33,
-     "object of prep · 介词宾语",
+     "object of a preposition · 介词宾语",
      "your school",
      "介词宾语"
     ]
@@ -2270,11 +2270,11 @@
    "posL": "Possessive Determiner · 形容词性物主代词",
    "ipa": "/jɔː/",
    "mean": "你的（Flora 的，也是读信的你）",
-   "se": "定语",
+   "se": "限定词",
    "lk": [
     [
      33,
-     "object of prep · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -2288,9 +2288,9 @@
    "lk": [
     [
      31,
-     "preposition · 介词",
+     "prepositional phrase · 介词短语",
      "How about",
-     "疑问词 + 介词"
+     "介词短语"
     ]
    ]
   }

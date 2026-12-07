@@ -10,7 +10,7 @@
    "lk": [
     [
      1,
-     "noun · 名词"
+     "subject · 主语"
     ]
    ]
   },
@@ -24,11 +24,11 @@
    "lk": [
     [
      0,
-     "possessive · 定语"
+     "determiner · 限定词"
     ],
     [
      2,
-     "linking verb · 谓语"
+     "linking verb · 系动词"
     ]
    ],
    "wb": "birth（出生）+ day（日子）→ birthday"
@@ -39,7 +39,7 @@
    "posL": "Linking Verb · 系动词（be 的第三人称单数）",
    "ipa": "/ɪz/",
    "mean": "是",
-   "se": "谓语",
+   "se": "系动词",
    "lk": [
     [
      1,
@@ -47,7 +47,7 @@
     ],
     [
      3,
-     "complement · 表语",
+     "predicative · 表语",
      "on 13th June",
      "表语"
     ]
@@ -67,7 +67,7 @@
     ],
     [
      5,
-     "object of prep · 介词宾语",
+     "object of a preposition · 介词宾语",
      "13th June"
     ]
    ],
@@ -119,7 +119,7 @@
     ],
     [
      8,
-     "object of prep · 介词宾语",
+     "object of a preposition · 介词宾语",
      "that day"
     ]
    ],
@@ -135,7 +135,7 @@
    "lk": [
     [
      8,
-     "noun · 名词"
+     "object of a preposition · 介词宾语"
     ]
    ],
    "ch": "on that day 在那一天"
@@ -154,7 +154,7 @@
     ],
     [
      5,
-     "refers to · 指的是",
+     "referent · 指代对象",
      "13th June"
     ]
    ],
@@ -170,7 +170,7 @@
    "lk": [
     [
      11,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ]
   },
@@ -184,7 +184,7 @@
    "lk": [
     [
      11,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ],
    "wb": "频度副词放在实义动词前：always eat"
@@ -219,7 +219,7 @@
    "lk": [
     [
      13,
-     "noun · 名词"
+     "object · 宾语"
     ]
    ],
    "ch": "birthday noodles 生日面（长寿面）"
@@ -234,15 +234,15 @@
    "lk": [
     [
      11,
-     "verb · 谓语"
+     "predicate · 谓语"
     ],
     [
      12,
-     "modifier · 定语"
+     "attribute · 定语"
     ],
     [
      14,
-     "prep phrase · 介词",
+     "attribute · 定语",
      "with eggs",
      "定语"
     ]
@@ -260,12 +260,12 @@
    "lk": [
     [
      13,
-     "noun · 修饰的名词",
+     "object · 宾语",
      "birthday noodles"
     ],
     [
      15,
-     "object of prep · 介词宾语"
+     "object of a preposition · 介词宾语"
     ]
    ],
    "ch": "noodles with eggs 加了鸡蛋的面条"
@@ -295,7 +295,7 @@
    "lk": [
     [
      17,
-     "noun · 名词"
+     "subject · 主语"
     ]
    ],
    "ch": "long noodles 长面条"
@@ -310,15 +310,15 @@
    "lk": [
     [
      16,
-     "adjective · 定语"
+     "attribute · 定语"
     ],
     [
      18,
-     "linking verb · 谓语"
+     "linking verb · 系动词"
     ],
     [
      20,
-     "complement · 表语",
+     "predicative · 表语",
      "a symbol"
     ]
    ]
@@ -329,7 +329,7 @@
    "posL": "Linking Verb · 系动词（be 的复数形式）",
    "ipa": "/ɑː(r)/",
    "mean": "是",
-   "se": "谓语",
+   "se": "系动词",
    "lk": [
     [
      17,
@@ -337,7 +337,7 @@
     ],
     [
      20,
-     "complement · 表语",
+     "predicative · 表语",
      "a symbol"
     ]
    ]
@@ -348,11 +348,11 @@
    "posL": "Indefinite Article · 不定冠词",
    "ipa": "/ə/",
    "mean": "一个",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      20,
-     "noun · 名词"
+     "predicative · 表语"
     ]
    ],
    "ch": "a symbol of …  ……的象征"
@@ -367,7 +367,7 @@
    "lk": [
     [
      18,
-     "linking verb · 谓语"
+     "linking verb · 系动词"
     ],
     [
      21,
@@ -375,7 +375,7 @@
     ],
     [
      23,
-     "object of prep · 介词宾语",
+     "object of a preposition · 介词宾语",
      "long life"
     ]
    ],
@@ -391,11 +391,11 @@
    "lk": [
     [
      20,
-     "noun · 名词"
+     "predicative · 表语"
     ],
     [
      23,
-     "object of prep · 介词宾语",
+     "object of a preposition · 介词宾语",
      "long life"
     ]
    ],
@@ -411,7 +411,7 @@
    "lk": [
     [
      23,
-     "noun · 名词"
+     "object of a preposition · 介词宾语"
     ]
    ],
    "ch": "long life 长寿"
@@ -430,7 +430,7 @@
     ],
     [
      22,
-     "adjective · 定语"
+     "attribute · 定语"
     ]
    ],
    "ch": "long life 长寿"
@@ -445,7 +445,7 @@
    "lk": [
     [
      25,
-     "noun · 名词"
+     "time adverbial · 时间状语"
     ]
    ],
    "ch": "every year 每年"
@@ -456,7 +456,7 @@
    "posL": "Noun · 名词",
    "ipa": "/jɪə(r)/",
    "mean": "年",
-   "se": "状语",
+   "se": "时间状语",
    "lk": [
     [
      24,
@@ -464,7 +464,7 @@
     ],
     [
      30,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ],
    "ch": "every year 每年"
@@ -479,7 +479,7 @@
    "lk": [
     [
      27,
-     "noun · 名词"
+     "subject · 主语"
     ]
    ]
   },
@@ -493,15 +493,15 @@
    "lk": [
     [
      26,
-     "possessive · 定语"
+     "determiner · 限定词"
     ],
     [
      29,
-     "pronoun · 主语"
+     "subject · 主语"
     ],
     [
      30,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ],
    "ch": "my family and I 我和家人（说到自己和别人，I 放在后面）"
@@ -516,11 +516,11 @@
    "lk": [
     [
      27,
-     "noun · 主语"
+     "subject · 主语"
     ],
     [
      29,
-     "pronoun · 主语"
+     "subject · 主语"
     ]
    ],
    "ch": "my family and I 我和家人"
@@ -535,11 +535,11 @@
    "lk": [
     [
      27,
-     "noun · 主语"
+     "subject · 主语"
     ],
     [
      30,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ],
    "ch": "my family and I 我和家人（说到自己和别人，I 放在后面）"
@@ -570,11 +570,11 @@
    "posL": "Indefinite Article · 不定冠词",
    "ipa": "/ə/",
    "mean": "一张",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      32,
-     "noun · 名词"
+     "object · 宾语"
     ]
    ],
    "ch": "take a photo 拍照"
@@ -589,11 +589,11 @@
    "lk": [
     [
      30,
-     "verb · 谓语"
+     "predicate · 谓语"
     ],
     [
      31,
-     "article · 限定词"
+     "article · 冠词"
     ]
    ],
    "ch": "take a photo 拍照",
@@ -605,11 +605,11 @@
    "posL": "Adverb · 副词",
    "ipa": "/təˈɡeðə(r)/",
    "mean": "一起",
-   "se": "状语",
+   "se": "方式状语",
    "lk": [
     [
      30,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ]
   },
@@ -623,12 +623,12 @@
    "lk": [
     [
      37,
-     "object of prep · 介词宾语",
+     "object of a preposition · 介词宾语",
      "the big tree"
     ],
     [
      30,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ],
    "ch": "under the big tree 在大树下"
@@ -639,11 +639,11 @@
    "posL": "Definite Article · 定冠词",
    "ipa": "/ðə/",
    "mean": "那（棵）",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      37,
-     "noun · 名词"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -657,7 +657,7 @@
    "lk": [
     [
      37,
-     "noun · 名词"
+     "object of a preposition · 介词宾语"
     ]
    ],
    "ch": "the big tree 那棵大树"
@@ -676,11 +676,11 @@
     ],
     [
      36,
-     "adjective · 定语"
+     "attribute · 定语"
     ],
     [
      38,
-     "prep phrase · 介词",
+     "attribute · 定语",
      "in our village",
      "定语"
     ]
@@ -697,12 +697,12 @@
    "lk": [
     [
      40,
-     "object of prep · 介词宾语",
+     "object of a preposition · 介词宾语",
      "our village"
     ],
     [
      37,
-     "noun · 修饰的名词"
+     "object of a preposition · 介词宾语"
     ]
    ],
    "ch": "in our village 在我们村里"
@@ -717,7 +717,7 @@
    "lk": [
     [
      40,
-     "noun · 名词"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -735,7 +735,7 @@
     ],
     [
      39,
-     "possessive · 定语"
+     "determiner · 限定词"
     ]
    ],
    "ch": "in our village 在我们村里"
@@ -750,7 +750,7 @@
    "lk": [
     [
      42,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ]
   },
@@ -784,11 +784,11 @@
    "lk": [
     [
      42,
-     "verb · 谓语"
+     "predicate · 谓语"
     ],
     [
      44,
-     "noun · 名词"
+     "object · 宾语"
     ]
    ],
    "ch": "take photos 拍照",
@@ -804,7 +804,7 @@
    "lk": [
     [
      43,
-     "gerund · 宾语"
+     "object · 宾语"
     ]
    ],
    "ch": "take photos 拍照",
@@ -820,11 +820,11 @@
    "lk": [
     [
      42,
-     "verb · 谓语"
+     "predicate · 谓语"
     ],
     [
      47,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ],
    "ch": "because 引出原因，回答 Why"
@@ -839,12 +839,12 @@
    "lk": [
     [
      44,
-     "refers to · 指代",
+     "referent · 指代对象",
      "photos"
     ],
     [
      47,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ]
   },
@@ -866,7 +866,7 @@
     ],
     [
      49,
-     "verb · 宾补"
+     "object complement · 宾语补足语"
     ]
    ],
    "ch": "help sb. do sth. 帮助某人做某事"
@@ -881,7 +881,7 @@
    "lk": [
     [
      47,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ],
    "ch": "help me remember 帮我记住"
@@ -896,7 +896,7 @@
    "lk": [
     [
      47,
-     "verb · 谓语"
+     "predicate · 谓语"
     ],
     [
      51,
@@ -916,7 +916,7 @@
    "lk": [
     [
      51,
-     "noun · 名词"
+     "object · 宾语"
     ]
    ],
    "ch": "fun times 快乐的时光"
@@ -931,11 +931,11 @@
    "lk": [
     [
      49,
-     "verb · 谓语"
+     "object complement · 宾语补足语"
     ],
     [
      50,
-     "adjective · 定语"
+     "attribute · 定语"
     ]
    ],
    "ch": "fun times 快乐的时光",
@@ -951,13 +951,13 @@
    "lk": [
     [
      51,
-     "noun · 中心词",
+     "object · 宾语",
      "fun times",
      "宾语"
     ],
     [
      54,
-     "object of prep · 介词宾语",
+     "object of a preposition · 介词宾语",
      "my family"
     ]
    ],
@@ -973,7 +973,7 @@
    "lk": [
     [
      54,
-     "noun · 名词"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -991,7 +991,7 @@
     ],
     [
      53,
-     "possessive · 定语"
+     "determiner · 限定词"
     ]
    ],
    "ch": "with my family 和家人一起"
@@ -1006,7 +1006,7 @@
    "lk": [
     [
      56,
-     "noun · 名词"
+     "time adverbial · 时间状语"
     ]
    ],
    "ch": "this year 今年"
@@ -1017,7 +1017,7 @@
    "posL": "Noun · 名词",
    "ipa": "/jɪə(r)/",
    "mean": "年",
-   "se": "状语",
+   "se": "时间状语",
    "lk": [
     [
      55,
@@ -1025,7 +1025,7 @@
     ],
     [
      58,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ],
    "ch": "this year 今年"
@@ -1040,7 +1040,7 @@
    "lk": [
     [
      58,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ]
   },
@@ -1058,7 +1058,7 @@
     ],
     [
      60,
-     "verb · 宾语",
+     "object · 宾语",
      "to plant"
     ]
    ],
@@ -1070,11 +1070,11 @@
    "posL": "Infinitive Marker · 不定式符号",
    "ipa": "/tə/",
    "mean": "（不定式符号，不单独译）",
-   "se": "不定式符号",
+   "se": "不定式",
    "lk": [
     [
      60,
-     "base verb · 动词原形"
+     "object · 宾语"
     ]
    ],
    "ch": "want to do sth. 想要做某事"
@@ -1085,11 +1085,11 @@
    "posL": "Verb (Base) · 动词原形",
    "ipa": "/plɑːnt/",
    "mean": "种；栽",
-   "se": "不定式短语作宾语",
+   "se": "宾语",
    "lk": [
     [
      58,
-     "verb · 谓语"
+     "predicate · 谓语"
     ],
     [
      63,
@@ -1106,11 +1106,11 @@
    "posL": "Indefinite Article · 不定冠词",
    "ipa": "/ə/",
    "mean": "一棵",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      63,
-     "noun · 名词"
+     "object · 宾语"
     ]
    ]
   },
@@ -1124,7 +1124,7 @@
    "lk": [
     [
      63,
-     "noun · 名词"
+     "object · 宾语"
     ]
    ],
    "ch": "a small tree 一棵小树"
@@ -1139,11 +1139,11 @@
    "lk": [
     [
      60,
-     "verb · 谓语"
+     "object · 宾语"
     ],
     [
      62,
-     "adjective · 定语"
+     "attribute · 定语"
     ]
    ],
    "ch": "plant a tree 种树"
@@ -1158,11 +1158,11 @@
    "lk": [
     [
      60,
-     "verb · 动作"
+     "object · 宾语"
     ],
     [
      67,
-     "object of prep · 介词宾语",
+     "object of a preposition · 介词宾语",
      "my 14th birthday"
     ]
    ],
@@ -1178,7 +1178,7 @@
    "lk": [
     [
      67,
-     "noun · 名词"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -1192,7 +1192,7 @@
    "lk": [
     [
      67,
-     "noun · 名词"
+     "object of a preposition · 介词宾语"
     ]
    ],
    "ch": "my 14th birthday 我的 14 岁生日",
@@ -1212,7 +1212,7 @@
     ],
     [
      66,
-     "ordinal · 定语"
+     "attribute · 定语"
     ]
    ],
    "ch": "my 14th birthday 我的 14 岁生日"
@@ -1223,15 +1223,15 @@
    "posL": "Pronoun + Modal Verb · 代词 + 情态动词（I would 的缩写）",
    "ipa": "/aɪd/",
    "mean": "我想（I would）",
-   "se": "主语 + 情态动词",
+   "se": "主语＋情态动词",
    "lk": [
     [
      69,
-     "verb · 谓语"
+     "predicate · 谓语"
     ],
     [
      71,
-     "verb · 宾语",
+     "object · 宾语",
      "to watch"
     ]
    ],
@@ -1248,11 +1248,11 @@
    "lk": [
     [
      68,
-     "subject · 主语"
+     "subject + modal verb · 主语＋情态动词"
     ],
     [
      71,
-     "verb · 宾语",
+     "object · 宾语",
      "to watch"
     ]
    ],
@@ -1264,11 +1264,11 @@
    "posL": "Infinitive Marker · 不定式符号",
    "ipa": "/tə/",
    "mean": "（不定式符号，不单独译）",
-   "se": "不定式符号",
+   "se": "不定式",
    "lk": [
     [
      71,
-     "base verb · 动词原形"
+     "object · 宾语"
     ]
    ],
    "ch": "would like to do 想要做某事"
@@ -1279,11 +1279,11 @@
    "posL": "Verb (Base) · 动词原形",
    "ipa": "/wɒtʃ/",
    "mean": "看着",
-   "se": "不定式短语作宾语",
+   "se": "宾语",
    "lk": [
     [
      69,
-     "verb · 谓语"
+     "predicate · 谓语"
     ],
     [
      72,
@@ -1291,7 +1291,7 @@
     ],
     [
      73,
-     "verb · 宾补"
+     "object complement · 宾语补足语"
     ]
    ],
    "ch": "watch sth. grow 看着某物长大"
@@ -1306,11 +1306,11 @@
    "lk": [
     [
      71,
-     "verb · 谓语"
+     "object · 宾语"
     ],
     [
      63,
-     "refers to · 指代",
+     "referent · 指代对象",
      "tree"
     ]
    ]
@@ -1325,7 +1325,7 @@
    "lk": [
     [
      71,
-     "verb · 谓语"
+     "object · 宾语"
     ],
     [
      72,
@@ -1345,11 +1345,11 @@
    "lk": [
     [
      75,
-     "object of prep · 介词宾语"
+     "object of a preposition · 介词宾语"
     ],
     [
      73,
-     "verb · 宾补"
+     "object complement · 宾语补足语"
     ]
    ],
    "ch": "grow with me 和我一起长大"
@@ -1379,7 +1379,7 @@
    "lk": [
     [
      77,
-     "linking verb · 谓语"
+     "linking verb · 系动词"
     ],
     [
      79,
@@ -1395,7 +1395,7 @@
    "posL": "Linking Verb · 系动词（be 的第三人称单数）",
    "ipa": "/ɪz/",
    "mean": "是",
-   "se": "谓语",
+   "se": "系动词",
    "lk": [
     [
      79,
@@ -1414,7 +1414,7 @@
    "lk": [
     [
      79,
-     "noun · 名词"
+     "subject · 主语"
     ]
    ]
   },
@@ -1428,11 +1428,11 @@
    "lk": [
     [
      78,
-     "possessive · 定语"
+     "determiner · 限定词"
     ],
     [
      77,
-     "linking verb · 谓语"
+     "linking verb · 系动词"
     ]
    ]
   },
@@ -1442,11 +1442,11 @@
    "posL": "Question Word · 疑问副词",
    "ipa": "/haʊ/",
    "mean": "怎样；如何",
-   "se": "状语",
+   "se": "方式状语",
    "lk": [
     [
      83,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ],
    "ch": "How do you …? 你怎样……？"
@@ -1465,7 +1465,7 @@
     ],
     [
      83,
-     "base verb · 谓语"
+     "predicate · 谓语"
     ]
    ],
    "ch": "How do you …? 你怎样……？"
@@ -1480,7 +1480,7 @@
    "lk": [
     [
      83,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ]
   },
@@ -1494,7 +1494,7 @@
    "lk": [
     [
      81,
-     "auxiliary · 助动词"
+     "auxiliary verb · 助动词"
     ],
     [
      82,
@@ -1517,11 +1517,11 @@
    "lk": [
     [
      83,
-     "verb · 谓语"
+     "predicate · 谓语"
     ],
     [
      79,
-     "refers to · 指代",
+     "referent · 指代对象",
      "birthday"
     ]
    ]
@@ -1534,11 +1534,11 @@
    "posL": "Pronoun + Verb · 代词 + 系动词（It is 的缩写）",
    "ipa": "/ɪts/",
    "mean": "……是（it 不译）",
-   "se": "形式主语 + 谓语",
+   "se": "形式主语＋系动词",
    "lk": [
     [
      3,
-     "complement · 表语",
+     "predicative · 表语",
      "a great idea"
     ],
     [
@@ -1556,11 +1556,11 @@
    "posL": "Indefinite Article · 不定冠词",
    "ipa": "/ə/",
    "mean": "一个",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      3,
-     "noun · 名词"
+     "predicative · 表语"
     ]
    ]
   },
@@ -1574,7 +1574,7 @@
    "lk": [
     [
      3,
-     "noun · 名词"
+     "predicative · 表语"
     ]
    ],
    "ch": "a great idea 一个好主意"
@@ -1589,11 +1589,11 @@
    "lk": [
     [
      0,
-     "linking verb · 谓语"
+     "formal subject + linking verb · 形式主语＋系动词"
     ],
     [
      2,
-     "adjective · 定语"
+     "attribute · 定语"
     ]
    ],
    "ch": "a great idea 一个好主意"
@@ -1604,11 +1604,11 @@
    "posL": "Infinitive Marker · 不定式符号",
    "ipa": "/tə/",
    "mean": "（不定式符号，不单独译）",
-   "se": "不定式符号",
+   "se": "不定式",
    "lk": [
     [
      5,
-     "base verb · 动词原形"
+     "real subject · 真正的主语"
     ]
    ],
    "ch": "It’s … to do …  做……是……"
@@ -1619,11 +1619,11 @@
    "posL": "Verb (Base) · 动词原形",
    "ipa": "/plɑːnt/",
    "mean": "种",
-   "se": "不定式短语作真正主语",
+   "se": "真正的主语",
    "lk": [
     [
      0,
-     "formal subject · 形式主语"
+     "formal subject + linking verb · 形式主语＋系动词"
     ],
     [
      7,
@@ -1639,11 +1639,11 @@
    "posL": "Indefinite Article · 不定冠词",
    "ipa": "/ə/",
    "mean": "一棵",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      7,
-     "noun · 名词"
+     "object · 宾语"
     ]
    ]
   },
@@ -1657,7 +1657,7 @@
    "lk": [
     [
      5,
-     "verb · 动词"
+     "real subject · 真正的主语"
     ]
    ],
    "ch": "plant a tree 种树"
@@ -1672,11 +1672,11 @@
    "lk": [
     [
      5,
-     "verb · 动作"
+     "real subject · 真正的主语"
     ],
     [
      10,
-     "object of prep · 介词宾语",
+     "object of a preposition · 介词宾语",
      "your birthday"
     ]
    ],
@@ -1692,7 +1692,7 @@
    "lk": [
     [
      10,
-     "noun · 名词"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -1710,7 +1710,7 @@
     ],
     [
      9,
-     "possessive · 定语"
+     "determiner · 限定词"
     ]
    ],
    "ch": "for your birthday 为你的生日"
@@ -1725,7 +1725,7 @@
    "lk": [
     [
      12,
-     "noun · 名词"
+     "subject · 主语"
     ]
    ]
   },
@@ -1739,11 +1739,11 @@
    "lk": [
     [
      11,
-     "possessive · 定语"
+     "determiner · 限定词"
     ],
     [
      13,
-     "linking verb · 谓语"
+     "linking verb · 系动词"
     ]
    ]
   },
@@ -1753,7 +1753,7 @@
    "posL": "Linking Verb · 系动词（be 的第三人称单数）",
    "ipa": "/ɪz/",
    "mean": "是",
-   "se": "谓语",
+   "se": "系动词",
    "lk": [
     [
      12,
@@ -1761,7 +1761,7 @@
     ],
     [
      14,
-     "complement · 表语",
+     "predicative · 表语",
      "on 28th July",
      "表语"
     ]
@@ -1781,7 +1781,7 @@
     ],
     [
      16,
-     "object of prep · 介词宾语",
+     "object of a preposition · 介词宾语",
      "28th July"
     ]
    ],
@@ -1829,7 +1829,7 @@
    "lk": [
     [
      19,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ]
   },
@@ -1843,7 +1843,7 @@
    "lk": [
     [
      19,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ],
    "wb": "usual（通常的）+ -ly → usually"
@@ -1874,11 +1874,11 @@
    "posL": "Indefinite Article · 不定冠词",
    "ipa": "/ə/",
    "mean": "一个",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      21,
-     "noun · 名词"
+     "object · 宾语"
     ]
    ]
   },
@@ -1892,7 +1892,7 @@
    "lk": [
     [
      19,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ],
    "ch": "have a party 开派对",
@@ -1908,11 +1908,11 @@
    "lk": [
     [
      19,
-     "verb · 动作"
+     "predicate · 谓语"
     ],
     [
      24,
-     "object of prep · 介词宾语",
+     "object of a preposition · 介词宾语",
      "my friends"
     ]
    ],
@@ -1928,7 +1928,7 @@
    "lk": [
     [
      24,
-     "noun · 名词"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -1946,7 +1946,7 @@
     ],
     [
      23,
-     "possessive · 定语"
+     "determiner · 限定词"
     ]
    ],
    "wb": "friend + -s → friends"
@@ -1957,11 +1957,11 @@
    "posL": "Infinitive Marker · 不定式符号",
    "ipa": "/tə/",
    "mean": "（不定式符号，这里表示目的）",
-   "se": "不定式符号",
+   "se": "不定式",
    "lk": [
     [
      26,
-     "base verb · 动词原形"
+     "purpose adverbial · 目的状语"
     ]
    ],
    "ch": "to celebrate 为了庆祝"
@@ -1976,7 +1976,7 @@
    "lk": [
     [
      19,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ],
    "ch": "have a party to celebrate 开个派对来庆祝"
@@ -1991,7 +1991,7 @@
    "lk": [
     [
      28,
-     "noun · 名词"
+     "subject · 主语"
     ]
    ]
   },
@@ -2005,11 +2005,11 @@
    "lk": [
     [
      27,
-     "possessive · 定语"
+     "determiner · 限定词"
     ],
     [
      30,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ]
   },
@@ -2023,7 +2023,7 @@
    "lk": [
     [
      30,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ]
   },
@@ -2058,7 +2058,7 @@
    "lk": [
     [
      34,
-     "noun · 名词"
+     "object · 宾语"
     ]
    ]
   },
@@ -2072,7 +2072,7 @@
    "lk": [
     [
      34,
-     "noun · 名词"
+     "object · 宾语"
     ]
    ],
    "wb": "英式拼写 favourite，美式拼写 favorite"
@@ -2087,7 +2087,7 @@
    "lk": [
     [
      34,
-     "noun · 名词"
+     "object · 宾语"
     ]
    ],
    "ch": "chocolate cake 巧克力蛋糕"
@@ -2102,15 +2102,15 @@
    "lk": [
     [
      30,
-     "verb · 谓语"
+     "predicate · 谓语"
     ],
     [
      32,
-     "adjective · 定语"
+     "attribute · 定语"
     ],
     [
      33,
-     "modifier · 定语"
+     "attribute · 定语"
     ]
    ],
    "ch": "chocolate cake 巧克力蛋糕"
@@ -2125,7 +2125,7 @@
    "lk": [
     [
      36,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ],
    "wb": "every + one；作主语时动词用单数：Everyone sings"
@@ -2157,11 +2157,11 @@
    "posL": "Definite Article · 定冠词",
    "ipa": "/ðə/",
    "mean": "那首",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      40,
-     "noun · 名词"
+     "object · 宾语"
     ]
    ]
   },
@@ -2175,7 +2175,7 @@
    "lk": [
     [
      40,
-     "noun · 名词"
+     "object · 宾语"
     ]
    ],
    "ch": "the “Happy Birthday” song 《生日快乐》歌",
@@ -2196,7 +2196,7 @@
    "lk": [
     [
      40,
-     "noun · 名词"
+     "object · 宾语"
     ]
    ],
    "ch": "the “Happy Birthday” song 《生日快乐》歌",
@@ -2217,11 +2217,11 @@
    "lk": [
     [
      36,
-     "verb · 谓语"
+     "predicate · 谓语"
     ],
     [
      38,
-     "song title · 定语",
+     "attribute · 定语",
      "Happy Birthday"
     ]
    ]
@@ -2236,11 +2236,11 @@
    "lk": [
     [
      36,
-     "verb · 谓语"
+     "predicate · 谓语"
     ],
     [
      44,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ]
   },
@@ -2250,11 +2250,11 @@
    "posL": "Adverb · 副词",
    "ipa": "/ðen/",
    "mean": "然后",
-   "se": "状语",
+   "se": "时间状语",
    "lk": [
     [
      44,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ],
    "ch": "and then 然后"
@@ -2269,11 +2269,11 @@
    "lk": [
     [
      44,
-     "verb · 谓语"
+     "predicate · 谓语"
     ],
     [
      48,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ]
   },
@@ -2302,11 +2302,11 @@
    "posL": "Indefinite Article · 不定冠词",
    "ipa": "/ə/",
    "mean": "一个",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      46,
-     "noun · 名词"
+     "object · 宾语"
     ]
    ],
    "ch": "make a wish 许愿"
@@ -2321,7 +2321,7 @@
    "lk": [
     [
      44,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ],
    "ch": "make a wish 许愿",
@@ -2337,11 +2337,11 @@
    "lk": [
     [
      44,
-     "verb · 谓语"
+     "predicate · 谓语"
     ],
     [
      48,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ]
   },
@@ -2380,7 +2380,7 @@
    "lk": [
     [
      48,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ],
    "ch": "blow out 吹灭（out 和 blow 连成一个短语动词，不能省）"
@@ -2391,11 +2391,11 @@
    "posL": "Definite Article · 定冠词",
    "ipa": "/ðə/",
    "mean": "那些",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      51,
-     "noun · 名词"
+     "object · 宾语"
     ]
    ]
   },
@@ -2409,7 +2409,7 @@
    "lk": [
     [
      48,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ],
    "ch": "blow out the candles 吹灭蜡烛",
@@ -2421,11 +2421,11 @@
    "posL": "Adverb · 副词",
    "ipa": "/nekst/",
    "mean": "接下来；然后",
-   "se": "状语",
+   "se": "时间状语",
    "lk": [
     [
      54,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ]
   },
@@ -2439,7 +2439,7 @@
    "lk": [
     [
      54,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ]
   },
@@ -2469,11 +2469,11 @@
    "posL": "Definite Article · 定冠词",
    "ipa": "/ðə/",
    "mean": "那个（蛋糕）",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      56,
-     "noun · 名词"
+     "object · 宾语"
     ]
    ]
   },
@@ -2487,7 +2487,7 @@
    "lk": [
     [
      54,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ]
   },
@@ -2501,11 +2501,11 @@
    "lk": [
     [
      54,
-     "verb · 谓语"
+     "predicate · 谓语"
     ],
     [
      59,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ]
   },
@@ -2519,7 +2519,7 @@
    "lk": [
     [
      59,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ]
   },
@@ -2553,7 +2553,7 @@
    "lk": [
     [
      62,
-     "noun · 名词"
+     "object · 宾语"
     ]
    ],
    "ch": "all my gifts 我所有的礼物（all 放在 my 前面）"
@@ -2568,7 +2568,7 @@
    "lk": [
     [
      62,
-     "noun · 名词"
+     "object · 宾语"
     ]
    ]
   },
@@ -2582,7 +2582,7 @@
    "lk": [
     [
      59,
-     "verb · 谓语"
+     "predicate · 谓语"
     ],
     [
      60,
@@ -2590,7 +2590,7 @@
     ],
     [
      61,
-     "possessive · 定语"
+     "determiner · 限定词"
     ]
    ],
    "wb": "gift + -s → gifts"
@@ -2605,7 +2605,7 @@
    "lk": [
     [
      64,
-     "noun · 名词"
+     "subject · 主语"
     ]
    ]
   },
@@ -2619,11 +2619,11 @@
    "lk": [
     [
      63,
-     "possessive · 定语"
+     "determiner · 限定词"
     ],
     [
      65,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ]
   },
@@ -2646,7 +2646,7 @@
     ],
     [
      68,
-     "prep phrase · 介词",
+     "place adverbial · 地点状语",
      "on the door",
      "地点状语"
     ]
@@ -2664,7 +2664,7 @@
    "lk": [
     [
      67,
-     "noun · 名词"
+     "object · 宾语"
     ]
    ]
   },
@@ -2678,11 +2678,11 @@
    "lk": [
     [
      65,
-     "verb · 谓语"
+     "predicate · 谓语"
     ],
     [
      66,
-     "possessive · 定语"
+     "determiner · 限定词"
     ]
    ],
    "wb": "high（高的）→ height（高度），读 /haɪt/"
@@ -2701,7 +2701,7 @@
     ],
     [
      70,
-     "object of prep · 介词宾语",
+     "object of a preposition · 介词宾语",
      "the door"
     ]
    ],
@@ -2713,11 +2713,11 @@
    "posL": "Definite Article · 定冠词",
    "ipa": "/ðə/",
    "mean": "那扇",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      70,
-     "noun · 名词"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -2746,7 +2746,7 @@
    "lk": [
     [
      72,
-     "noun · 名词"
+     "time adverbial · 时间状语"
     ]
    ],
    "ch": "every year 每年"
@@ -2757,7 +2757,7 @@
    "posL": "Noun · 名词",
    "ipa": "/jɪə(r)/",
    "mean": "年",
-   "se": "状语",
+   "se": "时间状语",
    "lk": [
     [
      71,
@@ -2765,7 +2765,7 @@
     ],
     [
      65,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ],
    "ch": "every year 每年"
@@ -2776,11 +2776,11 @@
    "posL": "Pronoun + Verb · 代词 + 系动词（It is 的缩写）",
    "ipa": "/ɪts/",
    "mean": "……是（it 不译）",
-   "se": "形式主语 + 谓语",
+   "se": "形式主语＋系动词",
    "lk": [
     [
      74,
-     "complement · 表语"
+     "predicative · 表语"
     ],
     [
      76,
@@ -2801,7 +2801,7 @@
    "lk": [
     [
      73,
-     "linking verb · 谓语"
+     "formal subject + linking verb · 形式主语＋系动词"
     ]
    ],
    "ch": "It’s fun to …  ……很有趣"
@@ -2812,11 +2812,11 @@
    "posL": "Infinitive Marker · 不定式符号",
    "ipa": "/tə/",
    "mean": "（不定式符号，不单独译）",
-   "se": "不定式符号",
+   "se": "不定式",
    "lk": [
     [
      76,
-     "base verb · 动词原形"
+     "real subject · 真正的主语"
     ]
    ]
   },
@@ -2826,15 +2826,15 @@
    "posL": "Verb (Base) · 动词原形",
    "ipa": "/lʊk/",
    "mean": "看",
-   "se": "不定式短语作真正主语",
+   "se": "真正的主语",
    "lk": [
     [
      73,
-     "formal subject · 形式主语"
+     "formal subject + linking verb · 形式主语＋系动词"
     ],
     [
      79,
-     "object of prep · 介词宾语",
+     "object of a preposition · 介词宾语",
      "the marks"
     ]
    ],
@@ -2850,11 +2850,11 @@
    "lk": [
     [
      76,
-     "verb · 动词"
+     "real subject · 真正的主语"
     ],
     [
      79,
-     "object of prep · 介词宾语",
+     "object of a preposition · 介词宾语",
      "the marks"
     ]
    ],
@@ -2866,11 +2866,11 @@
    "posL": "Definite Article · 定冠词",
    "ipa": "/ðə/",
    "mean": "那些",
-   "se": "限定词",
+   "se": "冠词",
    "lk": [
     [
      79,
-     "noun · 名词"
+     "object of a preposition · 介词宾语"
     ]
    ]
   },
@@ -2895,11 +2895,11 @@
    "posL": "Adverb · 副词",
    "ipa": "/ˈleɪtə(r)/",
    "mean": "以后；后来",
-   "se": "状语",
+   "se": "时间状语",
    "lk": [
     [
      76,
-     "verb · 动词"
+     "real subject · 真正的主语"
     ]
    ]
   },
@@ -2913,7 +2913,7 @@
    "lk": [
     [
      82,
-     "noun · 名词"
+     "time adverbial · 时间状语"
     ]
    ],
    "ch": "next time 下一次"
@@ -2924,15 +2924,15 @@
    "posL": "Noun · 名词",
    "ipa": "/taɪm/",
    "mean": "次",
-   "se": "状语",
+   "se": "时间状语",
    "lk": [
     [
      81,
-     "adjective · 定语"
+     "attribute · 定语"
     ],
     [
      85,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ],
    "ch": "next time 下一次"
@@ -2947,7 +2947,7 @@
    "lk": [
     [
      85,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ]
   },
@@ -2961,7 +2961,7 @@
    "lk": [
     [
      85,
-     "verb · 谓语"
+     "predicate · 谓语"
     ]
    ]
   },
@@ -2979,7 +2979,7 @@
     ],
     [
      87,
-     "verb · 宾语",
+     "object · 宾语",
      "to do"
     ]
    ],
@@ -2991,11 +2991,11 @@
    "posL": "Infinitive Marker · 不定式符号",
    "ipa": "/tə/",
    "mean": "（不定式符号，不单独译）",
-   "se": "不定式符号",
+   "se": "不定式",
    "lk": [
     [
      87,
-     "base verb · 动词原形"
+     "object · 宾语"
     ]
    ]
   },
@@ -3005,11 +3005,11 @@
    "posL": "Verb (Base) · 动词原形",
    "ipa": "/duː/",
    "mean": "做",
-   "se": "不定式短语作宾语",
+   "se": "宾语",
    "lk": [
     [
      85,
-     "verb · 谓语"
+     "predicate · 谓语"
     ],
     [
      88,
@@ -3029,11 +3029,11 @@
    "lk": [
     [
      87,
-     "verb · 宾语"
+     "object · 宾语"
     ],
     [
      89,
-     "adjective · 定语"
+     "attribute · 定语"
     ]
    ],
    "wb": "some + thing；形容词修饰 something 要放在后面：something different"
@@ -3048,7 +3048,7 @@
    "lk": [
     [
      88,
-     "pronoun · 宾语"
+     "object · 宾语"
     ]
    ],
    "ch": "something different 一些不一样的事"
@@ -3063,7 +3063,7 @@
    "lk": [
     [
      92,
-     "noun · 名词"
+     "object · 宾语"
     ]
    ],
    "ch": "Any good ideas? 有什么好主意吗？"
@@ -3078,7 +3078,7 @@
    "lk": [
     [
      92,
-     "noun · 名词"
+     "object · 宾语"
     ]
    ]
   },
@@ -3096,7 +3096,7 @@
     ],
     [
      91,
-     "adjective · 定语"
+     "attribute · 定语"
     ]
    ],
    "ch": "Any good ideas? = Do you have any good ideas?（省略了 Do you have）",
