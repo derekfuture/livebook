@@ -10,7 +10,7 @@
 | `spec.json` | 课本 PDF、每段在 PDF 里的文字块 `[页, 块]` 或 `[页, 块, 起行, 止行]`、数字的读法 `say` | 人 |
 | `words.json` | 每段每个词：文字、书页上的框、朗读里的起止时间 | `words.py` |
 | `paras_def.py` | 句子、意群、拆句、飘出的短语等（字段见下） | 设计这一课的模型 |
-| `wordcards.json` | 每个词一条：`w pos` + 五行 `posL ipa mean ch? wb? se lk`，名字加 `grp head` | 设计这一课的模型 |
+| `wordcards.json` | 每个词一条：`w pos` + 五行 `posL ipa mean ch? wb? se lk`，名字加 `grp head`；`se` 和 `lk` 的成分标签照 `tools/reading/成分标签统一记录.md` 的表 | 设计这一课的模型 |
 | `cards.json` | 旧格式词卡，每个 note key 一条，引擎还要 | 设计这一课的模型 |
 | `entmap.json` | 每个词 → `{ent, focus, play?, viz?}`；`pins`；`pick` | 设计这一课的模型 |
 | `scenes.js` | 这一课的场景代码（约定见下） | 设计这一课的模型 |
