@@ -66,7 +66,7 @@
     "focus": 17
    },
    "14": {
-    "ent": "paper",
+    "ent": "media",
     "focus": 17,
     "play": 14
    },
@@ -851,6 +851,7 @@
    "plants": "plants",
    "rags": "clothes",
    "idea": "material",
+   "tree": "trees",
    "peel": "bark"
   },
   "pick": [
@@ -1595,52 +1596,50 @@
     "focus": 62
    },
    "63": {
-    "ent": "firstFloors",
-    "focus": 67,
-    "play": 67
+    "ent": "",
+    "focus": 69,
+    "play": false
    },
    "64": {
-    "ent": "firstFloors",
-    "focus": 67,
-    "play": 67,
+    "ent": "",
+    "focus": 69,
+    "play": false,
     "ground": ""
    },
    "65": {
-    "ent": "firstFloors",
-    "focus": 67
+    "ent": "",
+    "focus": 69
    },
    "66": {
-    "ent": "firstFloors",
-    "focus": 67
+    "ent": "",
+    "focus": 69
    },
    "67": {
-    "ent": "firstFloors",
-    "focus": 67,
-    "play": 67
+    "ent": "",
+    "focus": 69
    },
    "68": {
-    "ent": "firstFloors",
-    "focus": 67,
+    "ent": "",
+    "focus": 69,
     "play": false,
     "ground": ""
    },
    "69": {
-    "ent": "firstFloors",
-    "focus": 67
+    "ent": "",
+    "focus": 69
    },
    "70": {
-    "ent": "modernWorld",
+    "ent": "city",
     "focus": 75,
     "play": 70
    },
    "71": {
-    "ent": "modernWorld",
+    "ent": "city",
     "focus": 75
    },
    "72": {
-    "ent": "modernWorld",
-    "focus": 75,
-    "play": 70
+    "ent": "city",
+    "focus": 75
    },
    "73": {
     "ent": "",
@@ -1652,7 +1651,7 @@
     "play": false
    },
    "75": {
-    "ent": "modernWorld",
+    "ent": "city",
     "focus": 75
    }
   },
@@ -1661,16 +1660,14 @@
    "arab": "Arab countries",
    "neighbours": "neighbouring countries",
    "printed": "paper",
-   "stacks": "books",
-   "modernWorld": "world"
+   "stacks": "books"
   },
   "pick": [
    "europe",
    "arab",
    "neighbours",
    "printed",
-   "stacks",
-   "modernWorld"
+   "stacks"
   ]
  }
 }

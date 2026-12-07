@@ -9,7 +9,7 @@
     //     瓢舀起浆水浇在竹帘上（poured over a bamboo screen），水漏下去只剩一层纤维（leaving just the fibre）；纤维贴上晾板、由灰变白（dried），重石压下（pressed）——一叠纸（form paper）；
     //     软、轻（纸从手上飘起来）、好写（字写上去）、便宜（一枚铜钱）；105 CE 蔡伦双手把纸献给皇帝，皇帝高兴、伸手称赞。
     //   5 地上铺开一条旧地图（东边中国、西边欧洲）：中国的楼阁旁书卷一下子堆高；纸先飞到邻国，再沿着红线经过阿拉伯到欧洲；印版压到纸上，书一本本叠成几摞；
-    //     a new birth of knowledge 书顶长出第一层楼；creating 接着一层层长高，旁边的电脑也翻开亮屏。
+    //     a new birth of knowledge 书堆亮起来；the world we have today 第 1 段的城市又立起来，那个读书的孩子站在书前。
     const LESSON_PHRASE = 0.57;
     const SX = { pops: new Set(), walks: [], all: [] };
     const T = {}, V = {}, VT = {}, VR = {};          // T：动作计时（秒，负数 = 还在等）；V/VT：慢慢变过去的量（当前/目标），VR：变的快慢
@@ -121,44 +121,7 @@
       SX.kidBook = joint(SX.kid.spine, 0, 0.255 * 0.25, 0.16 * 0.25); { const pm = keep(roleM('folk', 0xffffff, 0.8, { map: hanTex(8, 8, 1, 1, { bg: '#f5efe2' }) })), cv = roleM('folk', 0xa8322f, 0.7); for (const s of [-1, 1]) { const p = joint(SX.kidBook, 0, 0, 0); p.rotation.z = s * 0.28; mesh(box(0.034, 0.002, 0.046), pm, p, s * 0.017, 0.002, 0); mesh(box(0.035, 0.002, 0.047), cv, p, s * 0.017, 0, 0); } SX.kidBook.rotation.x = 0.75; }
       // 一卷纸（papermaking）：从左往右在三样东西脚下铺开
       SX.bigG = joint(TH, -0.42, 0.0035, -0.15); SX.bigG.visible = false;
-      {
-        const stock = roleM('chopin', 0xf7f0de, 0.92, { emissive: 0xffcf70, emissiveIntensity: 0 });
-        const geo = box(0.84, 0.003, 0.3);
-        geo.translate(0.42, -0.0015, 0);
-        SX.bigSheet = mesh(geo, stock, SX.bigG);
-        SX.bigSheet.userData.noFrame = true;
-        SX.roll = mesh(cyl(0.02, 0.02, 0.305, 20), stock, SX.bigG, 0, 0.02, 0);
-        SX.roll.rotation.x = Math.PI / 2;
-
-        // 以书脊或折口为轴从同一张纸上翻起。三个模型的底边都在纸面上。
-        const book = joint(SX.bigG, 0.16, 0, 0);
-        const page = roleM('folk', 0xeee6cd), cloth = roleM('folk', 0x315067);
-        mesh(box(0.134, 0.195, 0.032), page, book, 0, 0.098, 0);
-        for (const z of [-0.019, 0.019]) mesh(box(0.143, 0.2, 0.005), cloth, book, 0, 0.1, z);
-        mesh(box(0.017, 0.2, 0.044), cloth, book, -0.066, 0.1, 0);
-        const foil = roleM('folk', 0xddc28b);
-        for (const y of [0.054, 0.151]) mesh(box(0.105, 0.003, 0.0015), foil, book, 0.007, y, 0.022);
-        const title = keep(roleM('folk', 0xffffff, 0.85, { map: canvasTex(256, 160, (ctx,w,h) => {
-          ctx.fillStyle = '#315067'; ctx.fillRect(0, 0, w, h); ctx.fillStyle = '#f1dfad';
-          ctx.textAlign = 'center'; ctx.font = 'bold 48px Georgia'; ctx.fillText('STORIES', w / 2, h * 0.57);
-        }) }));
-        mesh(box(0.107, 0.067, 0.001), title, book, 0.006, 0.11, 0.0225);
-
-        const daily = joint(SX.bigG, 0.42, 0, 0);
-        const print = keep(roleM('folk', 0xffffff, 0.9, { map: newsTex }));
-        for (const side of [-1, 1]) {
-          const fold = joint(daily, 0, 0, 0.012);
-          fold.rotation.y = side * 0.24;
-          const pageGeo = box(0.085, 0.17, 0.006);
-          const uv = pageGeo.attributes.uv;
-          for (let i = 0; i < uv.count; i++) uv.setX(i, (uv.getX(i) + (side > 0 ? 1 : 0)) / 2);
-          mesh(pageGeo, print, fold, side * 0.0425, 0.085, 0);
-        }
-        const magazine = joint(SX.bigG, 0.675, 0, 0);
-        mesh(box(0.13, 0.175, 0.009), page, magazine, 0, 0.0875, 0);
-        mesh(box(0.133, 0.177, 0.002), covers[0], magazine, 0, 0.0885, 0.0055);
-        SX.editions = [book, daily, magazine];
-      }
+      { const geo = new THREE.PlaneGeometry(0.84, 0.3, 1, 1); geo.rotateX(-Math.PI / 2); geo.translate(0.42, 0, 0); const pm = roleM('chopin', 0xf7f0de, 0.92, { side: THREE.DoubleSide }); SX.bigSheet = new THREE.Mesh(geo, pm); SX.bigSheet.receiveShadow = true; SX.bigSheet.raycast = () => {}; SX.bigSheet.userData.noFrame = true; SX.bigG.add(SX.bigSheet); SX.roll = mesh(cyl(0.02, 0.02, 0.305, 20), roleM('chopin', 0xefe5cc, 0.9), SX.bigG, 0, 0.02, 0); SX.roll.rotation.x = Math.PI / 2; pickBox('chopin', SX.bigG, 0.84, 0.02, 0.3, 0.42, 0.01, 0); }
       // 一页页纸（information）飞出去
       { const tex = canvasTex(64, 80, (x, w, h) => { x.fillStyle = '#fbf6ea'; x.fillRect(0, 0, w, h); x.fillStyle = '#6a6460'; for (let l = 0; l < 7; l++) x.fillRect(8, 10 + l * 9, l === 0 ? 30 : 48, 3); }), N = 34, im = new THREE.InstancedMesh(box(0.032, 0.0012, 0.04), roleM('folk', 0xffffff, 0.9, { map: tex }), N); im.raycast = () => {}; im.userData.noFrame = true; im.frustumCulled = false; im.visible = false; TH.add(im); SX.info = { im, N, a: [], b: [] };
         for (let i = 0; i < N; i++) { SX.info.a.push(new V3(-0.38 + ((i * 37) % 76) / 100, 0.01, -0.28 + ((i * 53) % 26) / 100)); SX.info.b.push(new V3(-0.42 + ((i * 29) % 84) / 100, 0.12 + ((i * 41) % 28) / 100, -0.31)); } }
@@ -349,39 +312,6 @@
         SX.blockP = joint(g, 0, 0.14, 0); mesh(box(0.065, 0.025, 0.085), roleM('folk', 0x8a5a3a, 0.75), SX.blockP, 0, 0, 0); mesh(box(0.06, 0.004, 0.08), roleM('folk', 0xa8282e, 0.6), SX.blockP, 0, -0.0145, 0); mesh(cyl(0.008, 0.008, 0.03, 10), roleM('folk', 0x5a3a26, 0.7), SX.blockP, 0, 0.026, 0);          // 雕版：底面刷了红墨
         pickBox('folk', g, 0.13, 0.17, 0.09, 0, 0.08, 0); return g; })(), -0.3, 0.17, false);
       { const N = 72; const g = joint(TH, 0.025, 0, 0.12); g.visible = false; const pal = [0xa8322f, 0x2f4f6f, 0xd9c79a, 0x3e5e46, 0x7a4a3a, 0xf0e6cf, 0x4a4a62, 0xb7862e]; SX.bk = { g, items: [], list: [] }; for (let i = 0; i < N; i++) { const st = i % 6, lv = Math.floor(i / 6), w = 0.056 + ((i * 7) % 3) * 0.005, d = 0.042 + ((i * 3) % 3) * 0.004; SX.bk.list.push({ p: new V3([-0.13, -0.075, -0.02, 0.035, 0.09, 0.145][st] + Math.sin(i * 1.3) * 0.003, 0.005 + lv * 0.0102, [0.01, -0.025, 0.02, -0.015, 0.012, -0.02][st]), ry: Math.sin(i * 2.1) * 0.15 }); const book = mesh(box(w, 0.0095, d), roleM('folk', pal[(i * 5) % pal.length], 0.75), g); book.userData.noFrame = true; SX.bk.items.push(book); } pickBox('folk', g, 0.34, 0.13, 0.1, 0.0, 0.065, 0); SX.know = glowSp(0xffd890, 0.9); SX.know.position.set(0.0, 0.12, 0); SX.know.scale.setScalar(0.5); g.add(SX.know); }          // 六摞书，一本本落在地图上
-      // 两件现代物体共用书顶作地基。楼层逐层展开，笔记本电脑的屏幕从铰链翻起。
-      const top = SX.bk.list.at(-1).p.y + 0.0095 / 2;
-      SX.tower = joint(SX.bk.g, -0.018, top, 0.006);
-      const frame = roleM('bal', 0xd4d8cb), glass = roleM('bal', 0x506b79);
-      SX.floors = [];
-      for (let i = 0; i < 6; i++) {
-        const floor = joint(SX.tower, 0, 0, 0);
-        const w = i >= 4 ? 0.076 : 0.102, d = i >= 4 ? 0.040 : 0.048;
-        mesh(box(w, 0.032, d), glass, floor, 0, 0.016, 0);
-        mesh(box(w + 0.005, 0.005, d + 0.005), frame, floor, 0, 0.03, 0);
-        for (const x of [-w / 3, 0, w / 3]) mesh(box(0.002, 0.027, 0.002), frame, floor, x, 0.014, d / 2);
-        SX.floors.push(floor);
-      }
-      SX.laptop = joint(SX.bk.g, 0.128, top, -0.007);
-      const metal = roleM('bal', 0xa4acb1), bezel = roleM('bal', 0x29353e);
-      mesh(box(0.144, 0.006, 0.074), metal, SX.laptop, 0, 0.003, 0);
-      const keys = keep(roleM('bal', 0xffffff, 0.88, { map: canvasTex(192, 64, (ctx, w, h) => {
-        ctx.fillStyle = '#99a4ab'; ctx.fillRect(0, 0, w, h); ctx.fillStyle = '#36404c';
-        for (let row = 0; row < 4; row++) for (let col = 0; col < 12; col++) ctx.fillRect(col * 16 + 1, row * 16 + 1, 13, 12);
-      }) }));
-      mesh(box(0.12, 0.001, 0.032), keys, SX.laptop, 0, 0.0065, -0.008);
-      mesh(box(0.033, 0.001, 0.013), bezel, SX.laptop, 0, 0.0065, 0.021);
-      SX.lid = joint(SX.laptop, 0, 0.007, -0.034);
-      mesh(box(0.144, 0.094, 0.006), bezel, SX.lid, 0, 0.047, 0);
-      const display = keep(roleM('bal', 0xffffff, 0.7, { map: canvasTex(224, 144, (ctx,w,h) => {
-        ctx.fillStyle = '#5595a4'; ctx.fillRect(0, 0, w, h);
-        for (const x of [33, 114]) {
-          ctx.fillStyle = '#f4f0db'; ctx.fillRect(x, 24, 77, 97); ctx.fillStyle = '#78929a';
-          for (let i = 0; i < 5; i++) ctx.fillRect(x + 9, 41 + i * 13, i === 4 ? 31 : 54, 3);
-        }
-      }), emissive: 0x799eab, emissiveIntensity: 0.2 }));
-      mesh(box(0.131, 0.079, 0.001), display, SX.lid, 0, 0.048, 0.0036);
-      SX.tower.visible = SX.laptop.visible = false;
     };
     const buildMore = () => {
       frameBox('stage', -0.02, 0.23, 0.0, 0.8, 0.41, 0.85, TH); frameBox('stageC', -0.02, 0.21, 0.09, 0.8, 0.45, 1.03, TH);          // 五段共用的取景
@@ -434,7 +364,7 @@
     const PX = {
       p1: {
         anchors: {
-          chopin: (t) => (t === 'depend on' || t === 'papermaking' ? toTH(SX.bigG, 0.42, 0.25, 0) : vv('big') > 0.3 ? new V3(-0.05, 0.2, -0.07) : new V3(0, 0.3, -0.15)),
+          chopin: () => (vv('big') > 0.3 ? new V3(-0.05, 0.2, -0.07) : new V3(0, 0.3, -0.15)),
           folk: (t) => (/news/.test(t || '') ? new V3(0.04, 0.3, -0.19) : /maga/.test(t || '') ? new V3(0.3, 0.33, -0.08) : /info/.test(t || '') ? new V3(0, 0.36, -0.12) : new V3(-0.27, 0.38, -0.15)),
           bal: (t) => (/world/.test(t || '') ? new V3(0.0, 0.5, -0.33) : head(SX.kid, 0.1)),
         },
@@ -446,13 +376,9 @@
           { at: 9, run: () => { SP.follow = fol(() => new V3(0.31, 0.12, -0.12)); } },
           { at: 9, run: () => { set('books', 0, 7); go('emptyN', 0.4); go('emptyM', 0.22); go('kidBook', 0.3); } },          // a world without …：书一本本缩回去、报纸和杂志一份份没了，孩子手里的书也没了
           { at: 10, run: () => { setFace(SX.kid, 'surprise'); SX.kid.arms = 'wide'; allDim0(); SP.Ito = 0.3; } },
-          { at: 14, run: () => { SX.bigG.visible = true; V.big = 0; set('big', 1, 3);
-            for (const rack of [SX.shelf, SX.news, SX.mags]) sink(rack, 0);
-            auto2('chopin', 'depend on'); look('chopin', () => new V3(0, 0.02, -0.2), { ang: 0.3, I: 0.7 }); } },          // depend on one invention—papermaking：一卷纸在三样东西脚下铺开
-          { at: 17, run: () => { auto2('chopin', 'papermaking'); setFace(SX.kid, 'joy'); } },          // 它们又从纸上长回来
-          { at: 18, run: () => { set('books', 1, 1.2); go('backN', 0.4); go('backM', 0.6); go('kidBack');
-            for (const rack of [SX.shelf, SX.news, SX.mags]) rise(rack, 0.15);
-            SX.kid.arms = 'hold'; setFace(SX.kid, 'smile'); allDim0(); } },
+          { at: 14, run: () => { SX.bigG.visible = true; V.big = 0; set('big', 1, 1.1); look('chopin', () => new V3(0, 0.02, -0.2), { ang: 0.3, I: 0.7 }); } },          // depend on one invention—papermaking：一卷纸在三样东西脚下铺开
+          { at: 17, run: () => { set('books', 1, 1.2); go('backN', 0.4); go('backM', 0.6); go('kidBack', 1.0); auto2('chopin', 'papermaking'); setFace(SX.kid, 'joy'); } },          // 它们又从纸上长回来
+          { at: 18, run: () => { SX.kid.arms = 'hold'; setFace(SX.kid, 'smile'); allDim0(); } },
           { at: 27, run: () => { rise(SX.sky, 0); SX.info.im.visible = true; go('info', 0.3); look('folk', () => new V3(0, 0.2, -0.25), { ang: 0.4, I: 0.5 }); } },          // the rapid spread of information：一页页纸从大纸上飞出去
           { at: 31, run: () => { auto2('folk', 'information'); } },
           { at: 33, run: () => { set('win', 1, 0.9); look('bal', () => new V3(0, 0.25, -0.33), { ang: 0.4, I: 0.5 }); } },          // shaped our modern world：纸飞进城里，窗一扇扇亮起来
@@ -560,8 +486,8 @@
       p5: {
         anchors: {
           chopin: (t) => (/paper$/.test(t || '') ? new V3(-0.3, 0.2, 0.17) : new V3(LON(112), 0.24, LAT(34))),
-          bal: (t) => (/12th/.test(t || '') ? new V3(-0.2, 0.3, -0.05) : /Chinese/.test(t || '') ? new V3(LON(112), 0.26, LAT(34)) : /neighbour/.test(t || '') ? new V3(0.27, 0.2, -0.06) : /Europe/.test(t || '') ? new V3(-0.28, 0.24, -0.07) : /Arab/.test(t || '') ? new V3(LON(44), 0.2, LAT(33)) : /world we have/.test(t || '') ? toTH(SX.bk.g, 0.055, 0.35, 0) : new V3(0, 0.26, 0.0)),
-          folk: (t) => (/birth|knowledge/.test(t || '') ? toTH(SX.tower, 0, 0.081, 0) : /print/.test(t || '') ? new V3(-0.3, 0.26, 0.17) : SX.bk.g.position.clone().add(new V3(0, 0.32, 0))),
+          bal: (t) => (/12th/.test(t || '') ? new V3(-0.2, 0.3, -0.05) : /Chinese/.test(t || '') ? new V3(LON(112), 0.26, LAT(34)) : /neighbour/.test(t || '') ? new V3(0.27, 0.2, -0.06) : /Europe/.test(t || '') ? new V3(-0.28, 0.24, -0.07) : /Arab/.test(t || '') ? new V3(LON(44), 0.2, LAT(33)) : /^we$/.test(t || '') ? head(SX.kid, 0.1) : new V3(0, 0.26, 0.0)),
+          folk: (t) => (/print/.test(t || '') ? new V3(-0.3, 0.26, 0.17) : SX.bk.g.position.clone().add(new V3(0, 0.32, 0))),
         },
         beats: [
           { at: 0, run: () => { onStage(); mood('day'); rise(SX.map5, 0); allDim0(); look('chopin', () => new V3(LON(112), 0.05, LAT(34)), { ang: 0.4, I: 0.4 }); } },          // 地上铺开一条旧地图
@@ -579,9 +505,10 @@
           { at: 45, run: () => { go('stamp'); } },          // came together：印版压到纸上
           { at: 52, run: () => { SX.bk.g.visible = true; set('bk', 1, 0.75); look('folk', () => SX.bk.g.position.clone().add(new V3(0.04, 0.1, 0)), { ang: 0.32, I: 0.6 }); } },          // led to a rapid increase in the number of books：书一本本落下来，堆成几摞
           { at: 61, run: () => { auto2('folk', 'books'); } },
-          { at: 67, run: () => { set('know', 1, 1.2); mood('gold'); auto2('folk', 'a new birth'); } },
-          { at: 70, run: () => { allDim0(); } },
-          { at: 72, run: () => { auto2('bal', 'the world we have today'); mood('day'); } },
+          { at: 66, run: () => { set('know', 1, 1.2); mood('gold'); } },          // a new birth of knowledge：书堆亮起来
+          { at: 69, run: () => { auto2('folk', 'knowledge'); } },
+          { at: 70, run: () => { rise(SX.sky, 0); set('win', 1, 0.9); place(SX.kid, 0.3, 0.2, -0.35); popIn(SX.kid, 0.5); SX.kid.arms = 'hold'; SX.kidBook.visible = true; setFace(SX.kid, 'smile'); allDim0(); } },          // creating the world we have today：今天的城市立起来，那个读书的孩子站在书前
+          { at: 73, run: () => { auto2('bal', 'we'); mood('day'); } },
         ],
         tableau: [() => { RIM.bal.to = 0.35; }, () => { RIM.bal.to = 0.4; }, () => { RIM.folk.to = 0.45; }, () => { RIM.folk.to = 0.4; RIM.bal.to = 0.3; }],
       },
@@ -589,8 +516,6 @@
     const lerpV = (a, b, k) => a.clone().lerp(b, k);
     const arc = (a, b, k, h) => { const p = a.clone().lerp(b, k); p.y += Math.sin(k * Math.PI) * h; return p; };
     const M4 = new THREE.Matrix4(), Q4 = new THREE.Quaternion(), E4 = new THREE.Euler(), S4 = new V3(), P4 = new V3();
-    // 词的重演和暂停都读同一个朗读时钟，停下后布景也留在这个词的时刻。
-    const cueAge = (word) => (S.mode === 'freeze' ? S.readPos : tNow()) - startOf(word);
     const sxUpdate = (t, dt, dtR) => {          // 这一课的人和道具每帧怎么动
       if (S.mode !== 'freeze') SX.wordPose = null;
       for (const k in T) if (T[k] != null) T[k] += dt;
@@ -614,20 +539,7 @@
       if (SX.shelf.g.visible) { const K = vv('books'); SX.books.list.forEach((b, i) => { const k = clamp01(K * 1.8 - b.d * 0.9 * (VT.books > 0.5 ? 1 : 1.0)), s = Math.max(0.001, ease(k)); P4.set(b.p.x, b.p.y - (b.s.y * (1 - s)) / 2, b.p.z); const book = SX.books.items[i]; book.position.copy(P4); book.scale.set(1, s, 1); book.visible = s > 0.02; }); }
       const out = (a, b) => (tk(b) >= 0 ? clamp01(tk(b) / 0.5) : tk(a) >= 0 ? 1 - clamp01(tk(a) / 0.5) : 1);          // a 开始收、b 开始回来
       { const kN = out('emptyN', 'backN'), kM = SX.wordPose === 'magazines' ? 1 : out('emptyM', 'backM'); SX.newsP.forEach((p, i) => { const k = clamp01(kN * 1.6 - i * 0.12); p.visible = k > 0.025; p.scale.setScalar(Math.max(0.001, ease(k))); }); SX.magP.forEach((p, i) => { const k = clamp01(kM * 1.6 - i * 0.12); p.visible = k > 0.025; p.scale.setScalar(Math.max(0.001, ease(k))); }); const kb = out('kidBook', 'kidBack'); SX.kidBook.scale.setScalar(Math.max(0.001, ease(kb))); if (tk('kidBook') >= 0 && kb < 0.5 && SX.kid.arms === 'hold') SX.kid.arms = 'wide'; }
-      if (SX.bigG.visible) {
-        const elapsed = CUR === 'p1' ? cueAge(14) : -1;
-        const settle = CUR === 'p1' ? 1 - ease(clamp01(cueAge(18) / 0.85)) : 0;
-        const lift = ease(clamp01((elapsed - 0.33) / 1.05)) * settle;
-        SX.bigG.position.y = 0.0035 + 0.096 * lift;
-        SX.bigSheet.material.emissiveIntensity = 0.40 * lift;
-        SX.editions.forEach((edition, i) => {
-          const up = ease(clamp01((elapsed - 0.14 - 0.31 * i) / 0.68)) * settle;
-          edition.visible = up > 0;
-          edition.scale.setScalar(Math.max(0.001, up));
-          edition.rotation.x = -1.48 * (1 - up);
-          edition.rotation.y = [0.26, -0.08, -0.19][i];
-        });
-        const k = Math.max(0.001, ease(clamp01(vv('big')))); SX.bigSheet.scale.x = k; SX.roll.position.x = 0.84 * k; const r = 0.02 * (1 - k * 0.7) + 0.004; SX.roll.scale.set(r / 0.02, 1, r / 0.02); SX.roll.position.y = r; SX.roll.visible = VT.big > 0; if (VT.big === 0 && vv('big') < 0.01) SX.bigG.visible = false; }
+      if (SX.bigG.visible) { const k = Math.max(0.001, ease(clamp01(vv('big')))); SX.bigSheet.scale.x = k; SX.roll.position.x = 0.84 * k; const r = 0.02 * (1 - k * 0.7) + 0.004; SX.roll.scale.set(r / 0.02, 1, r / 0.02); SX.roll.position.y = r; SX.roll.visible = VT.big > 0; if (VT.big === 0 && vv('big') < 0.01) SX.bigG.visible = false; }
       if (SX.info.im.visible) { const T0 = tk('info'), im = SX.info.im; for (let i = 0; i < SX.info.N; i++) { const k = clamp01((T0 - i * 0.045) / 1.5), a = SX.info.a[i], b = SX.info.b[i]; const p = arc(a, b, ease(k), 0.12); const s = k <= 0 || k >= 1 ? 0.001 : 1; E4.set(Math.sin(t * 7 + i) * 0.6 + k * 1.2, i + k * 3, Math.cos(t * 5 + i) * 0.4); Q4.setFromEuler(E4); S4.setScalar(s); M4.compose(p, Q4, S4); im.setMatrixAt(i, M4); } im.instanceMatrix.needsUpdate = true; if (T0 > 4) im.visible = false; }
       if (SX.kid.root.visible) SX.kid.neck.rotation.x = damp(SX.kid.neck.rotation.x, -0.3 * (SX.kid.lookUp || 0), 3, dt);          // 抬头看城市
       SX.winM.emissiveIntensity = vv('win') * 0.85; SX.winM.color.setHex(0x5f6b7a).lerp(TMP.setHex(0xfff0c8), vv('win') * 0.6);
@@ -722,21 +634,11 @@
           book.scale.setScalar(fall);
           book.visible = fall > 0;
         });
-        const birth = CUR === 'p5' ? ease(clamp01(cueAge(67) / 0.72)) : 0;
-        // 点 birth 看见书顶冒出两层楼，creating 才让高楼长足、屏幕翻开。
-        const build = CUR === 'p5' ? ease(clamp01((cueAge(70) - 0.52) / 1.0)) : 0;
-        const height = 2 * birth + 4 * build;
-        SX.tower.visible = birth > 0;
-        SX.floors.forEach((floor, i) => {
-          const part = clamp01(height - i);
-          floor.visible = part > 0;
-          floor.position.y = i * 0.032;
-          floor.scale.y = Math.max(0.001, part);
-        });
-        SX.laptop.visible = build > 0;
-        SX.laptop.scale.setScalar(Math.max(0.001, ease(clamp01(build * 2.8))));
-        SX.lid.rotation.x = 1.55 - 1.73 * ease(clamp01((build - 0.12) / 0.88));
-        SX.know.material.opacity = vv('know') * 0.28 * (1 - build);
+        SX.know.material.opacity = vv('know') * 0.55 * (0.9 + Math.sin(t * 2) * 0.1);
+        if (vv('know') > 0.3 && Math.random() < 0.3) {
+          const spark = SX.bk.g.position.clone().add(new V3((Math.random() - 0.5) * 0.3, 0.08 + Math.random() * 0.1, 0));
+          emit(spark, new THREE.Color(0xffe2a0), 1);
+        }
         if (VT.bk === 0 && K < 0.01) SX.bk.g.visible = false;
       }
     };
@@ -751,13 +653,12 @@
     const LESSON_ENTS = () => {
       if (!SX.mat2) return {};
       const materials = Object.fromEntries(Object.entries(SX.mat2).map(([name, obj]) => [name, [obj.o]]));
-      const books = [...SX.books.items, SX.editions[0]], newspapers = [...SX.newsP, SX.editions[1]], magazines = [...SX.magP, SX.editions[2]];
-      const media = [...books, ...newspapers, ...magazines];
+      const media = [...SX.books.items, ...SX.newsP, ...SX.magP];
       return {
         ...materials, materials: Object.values(materials).flat(), ink: SX.dec2Meshes,
         room: [CUR === 'p1' ? SX.room1.g : SX.room2.g], emptyRacks: [SX.shelf.g, SX.news.g, SX.mags.g],
-        media, books, newspapers, magazines,
-        pressing: [SX.pboard, SX.stackMesh], workArea: [SX.bench.g, SX.yard.g], paper: CUR === 'p1' ? [SX.bigSheet, SX.roll] : [SX.trav.im], info: [SX.info.im], city: [SX.sky.g], firstFloors: SX.floors.slice(0, 2), modernWorld: [SX.tower, SX.laptop],
+        media, books: SX.books.items, newspapers: SX.newsP, magazines: SX.magP,
+        pressing: [SX.pboard, SX.stackMesh], workArea: [SX.bench.g, SX.yard.g], paper: CUR === 'p1' ? [SX.bigSheet, SX.roll] : [SX.trav.im], info: [SX.info.im], city: [SX.sky.g],
         jute: [SX.jute.g], early: [SX.earlyM], fibres2: SX.fib.children, scribe: [SX.scribe.root], heap: [SX.heap.g], coins: [SX.coins.g],
         emperor: [SX.emp.root], cailun: [SX.cai.root], palace: [SX.hall.g], trials: SX.trials.map(t => t.p),
         tree: SX.treeParts, peel: [SX.peel], clothes: [SX.garment, SX.sleeves],

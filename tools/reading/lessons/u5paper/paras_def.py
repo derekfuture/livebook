@@ -33,7 +33,7 @@ P['p1'] = dict(no=1, sent=[[0, 9], [10, 17], [18, 36]],
     {'id': 'that', 'parts': [['that shaped our modern world.', 'bal']], 'kind': 'mod', 'head': 'spread', 'ref': 'bal', 'q': 'Which information? 什么样的信息？', 'g': '塑造了我们的现代世界', 'gl': '定语从句（修饰 information）', 'ps': R(32, 36)}]},
   marks=[[], [['box', [14, 15]]], [['under', R(19, 23)], ['under', R(32, 36)]]],
   actors={'chopin': ['invention', [17], 'papermaking'], 'folk': ['media', [6, 7, 9], 'books · newspapers · magazines'], 'bal': ['modern', R(34, 36), 'our modern world']},
-  routes={'chopin': {14: 'depend on', 15: 'depend on', 17: 'papermaking', 18: 'It'},
+  routes={'chopin': {17: 'papermaking', 18: 'It'},
           'folk': {6: 'books', 7: 'newspapers', 9: 'magazines', 31: 'information'},
           'bal': {34: 'our modern world', 35: 'our modern world', 36: 'our modern world'}})
 # ── 第 2 段：古时候的书写材料
@@ -222,5 +222,5 @@ P['p5'] = dict(no=5, sent=[[0, 20], [21, 38], [39, 61], [62, 75]],
   marks=[[['box', [5, 6]], ['box', [14, 15]]], [['box', [21]]], [['box', [51]]], [['box', [62]], ['under', R(70, 72)]]],
   actors={'chopin': ['technique', [3, 4], 'papermaking'], 'bal': ['neighbours', R(25, 27), 'neighbouring countries'], 'folk': ['use', [45], 'printing']},
   routes={'chopin': {3: 'papermaking', 4: 'papermaking', 21: 'It', 43: 'paper'},
-          'bal': {12: 'Chinese culture', 13: 'Chinese culture', 17: 'civilizations', 25: 'China’s neighbours', 26: 'China’s neighbours', 27: 'China’s neighbours', 31: 'Europe', 33: 'Arab countries', 34: 'Arab countries', 72: 'the world we have today'},
-          'folk': {45: 'printing', 61: 'books', 62: 'This', 67: 'a new birth', 69: 'knowledge'}})
+          'bal': {12: 'Chinese culture', 13: 'Chinese culture', 17: 'civilizations', 25: 'China’s neighbours', 26: 'China’s neighbours', 27: 'China’s neighbours', 31: 'Europe', 33: 'Arab countries', 34: 'Arab countries'},
+          'folk': {45: 'printing', 61: 'books', 62: 'This', 69: 'knowledge'}})

@@ -3261,8 +3261,8 @@
    "form": "smiled 是过去式",
    "posL": "Verb (Past) · 动词过去式",
    "roleL": "Predicate · 谓语（从句）",
-   "en": "Bolt keeps smiling as he runs across the line.",
-   "zh2": "smiled 写出他一路跑过终点时脸上的神情。",
+   "en": "Twenty metres from the line he turns, smiles and spreads his arms.",
+   "zh2": "过去式动词“微笑”：smiled his way across 意思是“笑着一路跑过”。冲线前他转头笑、张开双臂，提前庆祝。",
    "lk": [
     [
      19,
@@ -3278,7 +3278,7 @@
      "preposition · 介词"
     ]
    ],
-   "mean": "笑着（跑时的神情）",
+   "mean": "微笑；笑着",
    "se": "谓语",
    "ipa": "/smaɪld/",
    "ch": "smile one’s way across … 笑着一路跑过……",
@@ -3305,7 +3305,7 @@
      "object · 宾语"
     ]
    ],
-   "mean": "他的（指博尔特自己的）",
+   "mean": "他的",
    "se": "限定词",
    "ipa": "/hɪz/",
    "ch": "smile one’s way 笑着一路……"
@@ -3330,10 +3330,10 @@
      "preposition · 介词"
     ]
    ],
-   "mean": "他一路跑过的路",
+   "mean": "路；路线",
    "se": "宾语",
    "ipa": "/weɪ/",
-   "ch": "smiled his way across the finish line 笑着一路跑过终点线"
+   "ch": "smile one’s way 笑着一路……"
   },
   "23": {
    "w": "across",
@@ -3356,7 +3356,7 @@
      "predicate · 谓语"
     ]
    ],
-   "mean": "从终点线这边越到另一边",
+   "mean": "穿过；越过",
    "se": "介词",
    "ipa": "/əˈkrɒs/",
    "ch": "across the finish line 冲过终点线"
