@@ -4816,12 +4816,6 @@
   "title": "英语 七年级上册",
   "base": "/books/yingyu-7s/",
   "lessons": {
-   "u7birthday": {
-    "title": "Birthday Celebrations（怎么过生日）",
-    "fig": "Section B 1b",
-    "sec": "Unit 7 Happy Birthday!",
-    "cap": "Section B 1b · 翻开活页"
-   },
    "u3school": {
     "title": "My School（我的新学校）",
     "fig": "Section B 1b",
@@ -4833,21 +4827,15 @@
     "fig": "Section B 1b",
     "sec": "Unit 6 A Day in the Life",
     "cap": "Section B 1b · 翻开活页"
+   },
+   "u7birthday": {
+    "title": "Birthday Celebrations（怎么过生日）",
+    "fig": "Section B 1b",
+    "sec": "Unit 7 Happy Birthday!",
+    "cap": "Section B 1b · 翻开活页"
    }
   },
   "spots": [
-   {
-    "lesson": "u7birthday",
-    "page": 80,
-    "bbox": [
-     66,
-     276,
-     253,
-     305
-    ],
-    "label": "Section B 1b · 翻开活页",
-    "noFigure": true
-   },
    {
     "lesson": "u3school",
     "page": 48,
@@ -4871,6 +4859,18 @@
     ],
     "label": "Section B 1b · 翻开活页",
     "noFigure": true
+   },
+   {
+    "lesson": "u7birthday",
+    "page": 80,
+    "bbox": [
+     66,
+     276,
+     253,
+     305
+    ],
+    "label": "Section B 1b · 翻开活页",
+    "noFigure": true
    }
   ]
  },
@@ -4879,32 +4879,20 @@
   "title": "英语 七年级下册",
   "base": "/books/yingyu-7x/",
   "lessons": {
-   "u7trip": {
-    "title": "A Day to Remember（难忘的一天）",
-    "fig": "Section B 1b",
-    "sec": "Unit 7 A Day to Remember",
-    "cap": "Section B 1b · 翻开活页"
-   },
    "u5world": {
     "title": "What is happening around the world right now?（此刻的世界）",
     "fig": "Section B 1b",
     "sec": "Unit 5 Here and Now",
     "cap": "Section B 1b · 翻开活页"
+   },
+   "u7trip": {
+    "title": "A Day to Remember（难忘的一天）",
+    "fig": "Section B 1b",
+    "sec": "Unit 7 A Day to Remember",
+    "cap": "Section B 1b · 翻开活页"
    }
   },
   "spots": [
-   {
-    "lesson": "u7trip",
-    "page": 62,
-    "bbox": [
-     87,
-     273,
-     161,
-     287
-    ],
-    "label": "Section B 1b · 翻开活页",
-    "noFigure": true
-   },
    {
     "lesson": "u5world",
     "page": 46,
@@ -4913,6 +4901,18 @@
      287,
      454,
      319
+    ],
+    "label": "Section B 1b · 翻开活页",
+    "noFigure": true
+   },
+   {
+    "lesson": "u7trip",
+    "page": 62,
+    "bbox": [
+     87,
+     273,
+     161,
+     287
     ],
     "label": "Section B 1b · 翻开活页",
     "noFigure": true
@@ -4930,16 +4930,16 @@
     "sec": "Unit 2 Home Sweet Home",
     "cap": "Section B 1b · 翻开活页"
    },
-   "u8talk": {
-    "title": "How to Make a Better Conversation（怎样聊得更好）",
-    "fig": "Section B 1b",
-    "sec": "Unit 8 Let’s Communicate!",
-    "cap": "Section B 1b · 翻开活页"
-   },
    "u7future": {
     "title": "Ready for Tomorrow?（明天会怎样）",
     "fig": "Section B 1b",
     "sec": "Unit 7 When Tomorrow Comes",
+    "cap": "Section B 1b · 翻开活页"
+   },
+   "u8talk": {
+    "title": "How to Make a Better Conversation（怎样聊得更好）",
+    "fig": "Section B 1b",
+    "sec": "Unit 8 Let’s Communicate!",
     "cap": "Section B 1b · 翻开活页"
    }
   },
@@ -4957,18 +4957,6 @@
     "noFigure": true
    },
    {
-    "lesson": "u8talk",
-    "page": 84,
-    "bbox": [
-     144,
-     166,
-     362,
-     183
-    ],
-    "label": "Section B 1b · 翻开活页",
-    "noFigure": true
-   },
-   {
     "lesson": "u7future",
     "page": 74,
     "bbox": [
@@ -4976,6 +4964,18 @@
      162,
      350,
      187
+    ],
+    "label": "Section B 1b · 翻开活页",
+    "noFigure": true
+   },
+   {
+    "lesson": "u8talk",
+    "page": 84,
+    "bbox": [
+     144,
+     166,
+     362,
+     183
     ],
     "label": "Section B 1b · 翻开活页",
     "noFigure": true
@@ -4987,10 +4987,22 @@
   "title": "英语 八年级下册",
   "base": "/books/yingyu-8x/",
   "lessons": {
+   "u4peak5": {
+    "title": "Reaching New Heights（登上珠峰）",
+    "fig": "Section B 1b",
+    "sec": "Unit 4 The Wonders of Nature",
+    "cap": "Section B 1b · 翻开活页（新版）"
+   },
    "u4peak": {
     "title": "Reaching New Heights（登上珠峰）",
     "fig": "Section B 1b",
     "sec": "Unit 4 The Wonders of Nature",
+    "cap": "Section B 1b · 翻开活页"
+   },
+   "u5tsunami": {
+    "title": "How One Girl Saved Many Lives（一个女孩救了许多人）",
+    "fig": "Section B 1b",
+    "sec": "Unit 5 Nature’s Temper",
     "cap": "Section B 1b · 翻开活页"
    },
    "u7garden": {
@@ -4998,21 +5010,21 @@
     "fig": "Section B 1b",
     "sec": "Unit 7 A Good Read",
     "cap": "Section B 1b · 翻开活页"
-   },
-   "u4peak5": {
-    "title": "Reaching New Heights（登上珠峰）",
-    "fig": "Section B 1b",
-    "sec": "Unit 4 The Wonders of Nature",
-    "cap": "Section B 1b · 翻开活页（新版）"
-   },
-   "u5tsunami": {
-    "title": "How One Girl Saved Many Lives（一个女孩救了许多人）",
-    "fig": "Section B 1b",
-    "sec": "Unit 5 Nature’s Temper",
-    "cap": "Section B 1b · 翻开活页"
    }
   },
   "spots": [
+   {
+    "lesson": "u4peak5",
+    "page": 44,
+    "bbox": [
+     172,
+     308,
+     325,
+     330
+    ],
+    "label": "Section B 1b · 翻开活页（新版）",
+    "noFigure": true
+   },
    {
     "lesson": "u4peak",
     "page": 44,
@@ -5021,6 +5033,18 @@
      308,
      325,
      330
+    ],
+    "label": "Section B 1b · 翻开活页",
+    "noFigure": true
+   },
+   {
+    "lesson": "u5tsunami",
+    "page": 54,
+    "bbox": [
+     162,
+     181,
+     357,
+     199
     ],
     "label": "Section B 1b · 翻开活页",
     "noFigure": true
@@ -5036,30 +5060,6 @@
     ],
     "label": "Section B 1b · 翻开活页",
     "noFigure": true
-   },
-   {
-    "lesson": "u4peak5",
-    "page": 44,
-    "bbox": [
-     172,
-     308,
-     325,
-     330
-    ],
-    "label": "Section B 1b · 翻开活页（新版）",
-    "noFigure": true
-   },
-   {
-    "lesson": "u5tsunami",
-    "page": 54,
-    "bbox": [
-     162,
-     181,
-     357,
-     199
-    ],
-    "label": "Section B 1b · 翻开活页",
-    "noFigure": true
    }
   ]
  },
@@ -5068,101 +5068,17 @@
   "title": "英语 九年级上册",
   "base": "/books/yingyu-9s/",
   "lessons": {
-   "u6open": {
-    "title": "Beyond Earth · 单元首页",
-    "fig": "Unit 6",
-    "sec": "Unit 6 Beyond Earth",
-    "cap": "Unit 6"
+   "u5paper": {
+    "title": "An Invention That Changed the World（造纸术）",
+    "fig": "Section B 1b",
+    "sec": "Unit 5 Power of Ideas",
+    "cap": "Section B 1b · 翻开活页"
    },
-   "starreach": {
-    "title": "Reaching for the Stars：真实比例的飞行",
+   "u6space": {
+    "title": "How far can we go into space?（我们能飞多远）",
     "fig": "Section B 1b",
     "sec": "Unit 6 Beyond Earth",
-    "cap": "Section B 1b"
-   },
-   "chopin": {
-    "title": "Chopin: A Great Inspiration：一卷乐谱里的一生",
-    "fig": "Section B 1b",
-    "sec": "Unit 7 Feel the Rhythm",
-    "cap": "Section B 1b"
-   },
-   "u7talk": {
-    "title": "Feel the Rhythm：话筒在你手里",
-    "fig": "Section A 1a",
-    "sec": "Unit 7 Feel the Rhythm",
-    "cap": "Section A 1a"
-   },
-   "u7talkc": {
-    "title": "Feel the Rhythm：一镜穿页（版本 C）",
-    "fig": "Section A 1a",
-    "sec": "Unit 7 Feel the Rhythm",
-    "cap": "Section A 1a · 版本 C"
-   },
-   "u7talkb": {
-    "title": "Feel the Rhythm：书在你手里（版本 B）",
-    "fig": "Section A 1a",
-    "sec": "Unit 7 Feel the Rhythm",
-    "cap": "Section A 1a · 版本 B"
-   },
-   "u7talkd": {
-    "title": "Feel the Rhythm：先听见，再看见（版本 D）",
-    "fig": "Section A 1a",
-    "sec": "Unit 7 Feel the Rhythm",
-    "cap": "Section A 1a · 版本 D"
-   },
-   "u7lit1": {
-    "title": "Feel the Rhythm：听懂了，课本才活起来（立在书上）",
-    "fig": "Section A 1c",
-    "sec": "Unit 7 Feel the Rhythm",
-    "cap": "Section A 1c · 立在书上"
-   },
-   "u7lit2": {
-    "title": "Feel the Rhythm：听懂了，课本才活起来（面对面）",
-    "fig": "Section A 1c",
-    "sec": "Unit 7 Feel the Rhythm",
-    "cap": "Section A 1c · 面对面"
-   },
-   "u7clear": {
-    "title": "Feel the Rhythm：听清楚了，世界就清楚了",
-    "fig": "Section A 1c",
-    "sec": "Unit 7 Feel the Rhythm",
-    "cap": "Section A 1c · 听清楚了，世界就清楚了"
-   },
-   "u7im1": {
-    "title": "Feel the Rhythm：话筒在你手里（方向一）",
-    "fig": "Section A 1c",
-    "sec": "Unit 7 Feel the Rhythm",
-    "cap": "Section A 1c · 方向一 话筒在你手里"
-   },
-   "u7im3": {
-    "title": "Feel the Rhythm：办一场新年音乐会（方向三）",
-    "fig": "Section A 1c",
-    "sec": "Unit 7 Feel the Rhythm",
-    "cap": "Section A 1c · 方向三 办一场新年音乐会"
-   },
-   "u7im2": {
-    "title": "Feel the Rhythm：你就是课文里的那个人（方向二）",
-    "fig": "Section A 1c",
-    "sec": "Unit 7 Feel the Rhythm",
-    "cap": "Section A 1c · 方向二 你就是课文里的那个人"
-   },
-   "u7holo": {
-    "title": "Chopin: A Great Inspiration（全息试做）",
-    "fig": "Section B 1b",
-    "sec": "Unit 7 Feel the Rhythm",
-    "cap": "Section B 1b · 全息试做"
-   },
-   "u7sand": {
-    "title": "Chopin: A Great Inspiration（沙盘试做）",
-    "fig": "Section B 1b",
-    "sec": "Unit 7 Feel the Rhythm",
-    "cap": "Section B 1b · 沙盘试做"
-   },
-   "u7grow": {
-    "title": "Chopin: A Great Inspiration（读到哪，长到哪）",
-    "fig": "Section B 1b",
-    "sec": "Unit 7 Feel the Rhythm",
-    "cap": "Section B 1b · 读到哪，长到哪"
+    "cap": "Section B 1b · 翻开活页"
    },
    "u7stage": {
     "title": "Chopin: A Great Inspiration（书中间的一出戏）",
@@ -5170,163 +5086,37 @@
     "sec": "Unit 7 Feel the Rhythm",
     "cap": "Section B 1b · 书中间的一出戏"
    },
-   "u5paper": {
-    "title": "An Invention That Changed the World（造纸术）",
-    "fig": "Section B 1b",
-    "sec": "Unit 5 Power of Ideas",
-    "cap": "Section B 1b · 翻开活页"
-   },
    "u8games": {
     "title": "Beijing Olympics（演讲：两届奥运会）",
     "fig": "Section B 1b",
     "sec": "Unit 8 More than a Game",
     "cap": "Section B 1b · 翻开活页"
-   },
-   "u8gamesB": {
-    "title": "Beijing Olympics（agy 做法 · 第 3 段对比）",
-    "fig": "Section B 1b",
-    "sec": "Unit 8 More than a Game",
-    "cap": "Section B 1b · agy 做法对比"
-   },
-   "u6space": {
-    "title": "How far can we go into space?（我们能飞多远）",
-    "fig": "Section B 1b",
-    "sec": "Unit 6 Beyond Earth",
-    "cap": "Section B 1b · 翻开活页"
    }
   },
   "spots": [
    {
-    "lesson": "u6open",
-    "page": 59,
-    "bbox": [
-     40,
-     40,
-     480,
-     600
-    ],
-    "label": "Unit 6 · 翻开活页"
-   },
-   {
-    "lesson": "starreach",
-    "page": 64,
+    "lesson": "u5paper",
+    "page": 54,
     "bbox": [
      60,
-     195,
-     505,
-     360
+     233,
+     458,
+     259
     ],
-    "label": "Section B 1b · 翻开活页"
+    "label": "Section B 1b · 翻开活页",
+    "noFigure": true
    },
    {
-    "lesson": "u7talk",
-    "page": 70,
+    "lesson": "u6space",
+    "page": 64,
     "bbox": [
-     40,
-     40,
-     480,
-     600
+     71,
+     210,
+     186,
+     252
     ],
-    "label": "Section A 1a · 翻开活页"
-   },
-   {
-    "lesson": "u7talkc",
-    "page": 70,
-    "bbox": [
-     40,
-     380,
-     480,
-     600
-    ],
-    "label": "Section A 1a · 版本 C"
-   },
-   {
-    "lesson": "u7talkb",
-    "page": 70,
-    "bbox": [
-     40,
-     380,
-     480,
-     600
-    ],
-    "label": "Section A 1a · 版本 B"
-   },
-   {
-    "lesson": "u7talkd",
-    "page": 70,
-    "bbox": [
-     40,
-     380,
-     480,
-     600
-    ],
-    "label": "Section A 1a · 版本 D"
-   },
-   {
-    "lesson": "u7lit1",
-    "page": 70,
-    "bbox": [
-     40,
-     380,
-     480,
-     600
-    ],
-    "label": "Section A 1c · 立在书上"
-   },
-   {
-    "lesson": "u7lit2",
-    "page": 70,
-    "bbox": [
-     40,
-     380,
-     480,
-     600
-    ],
-    "label": "Section A 1c · 面对面"
-   },
-   {
-    "lesson": "u7clear",
-    "page": 70,
-    "bbox": [
-     40,
-     380,
-     480,
-     600
-    ],
-    "label": "Section A 1c · 听清楚了，世界就清楚了"
-   },
-   {
-    "lesson": "u7im1",
-    "page": 70,
-    "bbox": [
-     40,
-     380,
-     480,
-     600
-    ],
-    "label": "Section A 1c · 方向一 话筒在你手里"
-   },
-   {
-    "lesson": "u7im3",
-    "page": 70,
-    "bbox": [
-     40,
-     380,
-     480,
-     600
-    ],
-    "label": "Section A 1c · 方向三 办一场新年音乐会"
-   },
-   {
-    "lesson": "u7im2",
-    "page": 70,
-    "bbox": [
-     40,
-     380,
-     480,
-     600
-    ],
-    "label": "Section A 1c · 方向二 你就是课文里的那个人"
+    "label": "Section B 1b · 翻开活页",
+    "noFigure": true
    },
    {
     "lesson": "u7stage",
@@ -5341,18 +5131,6 @@
     "noFigure": true
    },
    {
-    "lesson": "u5paper",
-    "page": 54,
-    "bbox": [
-     60,
-     233,
-     458,
-     259
-    ],
-    "label": "Section B 1b · 翻开活页",
-    "noFigure": true
-   },
-   {
     "lesson": "u8games",
     "page": 84,
     "bbox": [
@@ -5360,30 +5138,6 @@
      258,
      312,
      284
-    ],
-    "label": "Section B 1b · 翻开活页",
-    "noFigure": true
-   },
-   {
-    "lesson": "u8gamesB",
-    "page": 84,
-    "bbox": [
-     60,
-     290,
-     312,
-     314
-    ],
-    "label": "Section B 1b · agy 做法对比",
-    "noFigure": true
-   },
-   {
-    "lesson": "u6space",
-    "page": 64,
-    "bbox": [
-     71,
-     210,
-     186,
-     252
     ],
     "label": "Section B 1b · 翻开活页",
     "noFigure": true
