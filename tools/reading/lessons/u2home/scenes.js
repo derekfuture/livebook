@@ -85,18 +85,88 @@
     const camBack = () => setFrame(frKey(), DIR.play);          // 关掉拆开的句子、点开的临时镜头之后：回到读的时候的那个取景
     const camHome = () => { if (CAM.framed) return; CAM.framed = true; setFrame(frKey(), DIR.play); };          // 第一次开始读时取一次景；之后六段都是同一个取景
     const ensurePaper = () => {};
-    const dress = (P, o) => {          // 把 19 世纪的人换成今天的一家人：裙子收窄成长棉袄、围巾、帽子、马尾
-      const H = P.H, mk = (c, r = 0.85) => { const m = M(c, r); m.userData.inkFg = true; P.mats.push(m); return m; };
-      if (P.skirt) { P.skirt.scale.set(0.72, o.coatLen || 0.8, 0.72); P.skirt0 = P.skirt.scale.clone(); }          // 长裙收成棉袄：窄一点、短一点，露出裤腿
-      if (o.gown != null) { const gm = P.mats.find((m) => m.userData.base.getHex() === o.gown); P.el.forEach((e) => e.children.forEach((m) => { if (m.isMesh) m.material = gm; })); }          // 小臂也是棉袄的袖子（不要白手套）
-      P.head.children.forEach((m) => { if (m.isMesh && m.geometry.type === 'SphereGeometry' && Math.abs(m.geometry.parameters.thetaLength - Math.PI * 0.56) < 0.01) { m.rotation.x = -0.46; m.position.y += 0.007 * P.H; m.scale.multiplyScalar(1.02); } });          // 刘海往上收一点，从上往下看也能看见眼睛
-      P.spine.traverse((m) => { if (m.isMesh && m.geometry.type === 'SphereGeometry' && m.geometry.parameters.thetaLength < 1.2 && m.position.y > 0.2 * H && m.position.y < 0.26 * H) m.visible = false; });          // 收掉晚礼服露肩的领口
+    // 用原骨架和头部比例建模，衣料沿骨架随走路、坐下和包饺子的动作一起弯曲。
+    const winterFigure = (shape, H, o) => {
+      const woman = shape === WOMAN;
+      const mats = [];
+      const mk = (c, rough = 0.88) => {
+        const m = M(c, rough); m.userData.inkFg = true; mats.push(m); return m;
+      };
+      const coat = mk(o.coat), pants = mk(o.pants), skin = mk(0xe6bf9c, 0.62), hair = mk(o.hair, 0.92);
+      const P = body(H, { shape, torso: coat, upper: coat, fore: coat,
+        thigh: pants, shin: pants, foot: mk(0x1a1614, 0.45), skin }, woman ? 0.077 : 0.09);
+      P.mats = mats; P.faceM.userData.inkFg = true; mats.push(P.faceM);
+      const cap = hairCap(P, hair);
+      cap.rotation.x = -0.46; cap.position.y += 0.007 * H; cap.scale.multiplyScalar(1.02);
+      if (woman) mesh(new THREE.SphereGeometry(0.032 * H, 12, 10), hair, P.head, 0, 0.04 * H, -0.045 * H);
+      for (const side of [-1, 1]) {
+        const curl = mesh(new THREE.SphereGeometry((woman ? 0.018 : 0.022) * H, 10, 8), hair, P.head,
+          side * 0.05 * H, (woman ? 0 : -0.01) * H, (woman ? 0.01 : -0.012) * H);
+        curl.scale.set(woman ? 0.7 : 0.6, woman ? 1.2 : 1, woman ? 0.9 : 1);
+      }
+
+      // 压线略收进棉层，两节袖子在肘部相接，袖口停在手腕。
+      const hem = o.hem ?? -0.07, radius = woman ? 0.092 : 0.099;
+      const rings = [[0, hem], [radius * 0.91, hem], [radius, hem + 0.014]];
+      const seams = o.quilt ? [0.035, 0.13, 0.22] : [];
+      for (const y of seams) {
+        rings.push([radius, y - 0.017], [radius * 0.93, y], [radius, y + 0.017]);
+      }
+      rings.push([radius, 0.26], [radius * 0.91, 0.282], [0.043, 0.313], [0.026, 0.322], [0, 0.322]);
+      const profile = rings.map(([r, y]) => [r * H, y * H]);
+      mesh(lathe(profile, 28), coat, P.spine).scale.z = 0.77;
+      if (seams.length) {
+        const stitch = mk(coat.color.clone().multiplyScalar(0.63));
+        for (const y of seams) {
+          const seam = mesh(lathe([[radius * 0.951 * H, (y - 0.004) * H],
+            [radius * 0.951 * H, (y + 0.004) * H]], 28), stitch, P.spine);
+          seam.scale.z = 0.77; seam.userData.noOutline = true;
+        }
+      }
+      const binding = mk(o.trim);
+      const placket = mesh(lathe(profile.slice(1, -1), 4, -0.065, 0.13), o.buttons ? coat : binding, P.spine);
+      placket.scale.set(1.012, 1, 0.785); placket.userData.noOutline = true;
+      if (o.buttons) for (const y of [0.014, 0.101, 0.188, 0.259]) {
+        const button = mesh(new THREE.SphereGeometry(0.009 * H, 10, 6), binding, P.spine, 0, y * H, radius * 0.79 * H);
+        button.scale.z = 0.48; button.userData.noOutline = true;
+      }
+      for (const i of [0, 1]) {
+        P.sh[i].children[0].scale.set(1.45, 1, 1.4);
+        P.el[i].children[0].scale.set(1.55, 1, 1.5);
+        mesh(new THREE.CylinderGeometry(0.023 * H, 0.02 * H, 0.028 * H, 14), binding, P.el[i], 0, -0.141 * H);
+        P.thigh[i].children[0].scale.set(1.07, 1, 1.12);
+        P.shin[i].children[0].scale.set(1.16, 1, 1.14);
+      }
       if (o.scarf != null) { const sm = mk(o.scarf); const sc = mesh(new THREE.TorusGeometry(0.028 * H, 0.011 * H, 8, 18), sm, P.spine, 0, 0.305 * H, 0.004 * H); sc.rotation.x = Math.PI / 2; sc.scale.set(1.05, 0.9, 1); const tl = (P.scarfT = joint(P.spine, -0.018 * H, 0.3 * H, 0.03 * H)); const b = mesh(new THREE.BoxGeometry(0.02 * H, 0.09 * H, 0.008 * H), sm, tl, 0, -0.045 * H, 0); b.rotation.z = 0.08; }
-      if (o.collar != null) { const cm = mk(o.collar); const c = mesh(new THREE.CylinderGeometry(0.03 * H, 0.036 * H, 0.03 * H, 14), cm, P.spine, 0, 0.312 * H, 0); c.scale.z = 0.8; }          // 棉袄的立领（盖住燕尾服的白领巾）
-      if (o.cap != null) { const cm = mk(o.cap, 0.8); const c = joint(P.head, 0, 0.045 * H, -0.004 * H); mesh(new THREE.CylinderGeometry(0.058 * H, 0.06 * H, 0.03 * H, 18), cm, c, 0, 0.004 * H, 0); const br = mesh(new THREE.CylinderGeometry(0.04 * H, 0.04 * H, 0.006 * H, 14, 1, false, -Math.PI / 2, Math.PI), cm, c, 0, -0.008 * H, 0.04 * H); br.scale.z = 1.3; }          // 外公的帽子
-      if (o.knit != null) { const km = mk(o.knit); const c = mesh(new THREE.SphereGeometry(0.064 * H, 16, 10, 0, Math.PI * 2, 0, Math.PI * 0.5), km, P.head, 0, 0.012 * H, -0.004 * H); c.scale.set(0.95, 1.05, 1); mesh(new THREE.SphereGeometry(0.02 * H, 10, 8), redM, P.head, 0, 0.078 * H, -0.004 * H); P.mats.push(redM); }          // 小表弟的毛线帽，顶上一个红绒球
-      if (o.tail) { const hm = P.mats.find((m) => m.userData.base.getHex() === o.hair); const tl = joint(P.head, 0, 0.03 * H, -0.05 * H); for (let i = 0; i < 4; i++) { const b = mesh(new THREE.SphereGeometry(0.017 * H * (1 - i * 0.15), 10, 8), hm, tl, 0, -i * 0.024 * H, -0.012 * H - i * 0.004 * H); b.scale.set(1, 1.4, 0.9); } mesh(new THREE.TorusGeometry(0.012 * H, 0.004 * H, 6, 12), redM, tl, 0, 0.006 * H, -0.01 * H).rotation.x = Math.PI / 2; }          // 文文的马尾，红头绳
-      if (o.apron != null) { const am = mk(o.apron); const ap = mesh(new THREE.BoxGeometry(0.075 * H, 0.2 * H, 0.004 * H), am, P.spine, 0, 0.12 * H, 0.052 * H); ap.rotation.x = -0.06; }          // 围裙
+      if (o.knit != null) {
+        const yarn = mk(o.knit);
+        const hat = mesh(lathe([[0.065, 0.014], [0.067, 0.018], [0.068, 0.036], [0.065, 0.039],
+          [0.061, 0.054], [0.05, 0.068], [0.029, 0.079], [0, 0.084]].map(([r, y]) => [r * H, y * H]), 24), yarn, P.head, 0, 0, -0.009 * H);
+        hat.scale.z = 1.05;
+        if (o.pom) {
+          mesh(new THREE.SphereGeometry(0.02 * H, 10, 8), redM, P.head, 0, 0.088 * H, -0.008 * H);
+          P.mats.push(redM);
+        }
+      }
+      if (o.tail) { const tl = joint(P.head, 0, 0.03 * H, -0.05 * H); for (let i = 0; i < 4; i++) { const b = mesh(new THREE.SphereGeometry(0.017 * H * (1 - i * 0.15), 10, 8), hair, tl, 0, -i * 0.024 * H, -0.012 * H - i * 0.004 * H); b.scale.set(1, 1.4, 0.9); } mesh(new THREE.TorusGeometry(0.012 * H, 0.004 * H, 6, 12), redM, tl, 0, 0.006 * H, -0.01 * H).rotation.x = Math.PI / 2; }          // 文文的马尾，红头绳
+      if (o.apron != null) {
+        const cloth = mk(o.apron);
+        cloth.transparent = true; cloth.depthWrite = false; cloth.opacity = 0; cloth.side = THREE.DoubleSide;
+        // 围裙绕着棉衣裁，胸兜收窄，两侧绕到腰后，肩带搭在肩头。
+        const panel = (rows, angle, arc) => {
+          const g = lathe(rows.map(([r, y]) => [r * H, y * H]), 24, angle, arc);
+          const m = mesh(g, cloth, P.spine); m.scale.z = 0.8; m.userData.noOutline = true;
+          m.castShadow = false; m.renderOrder = 2;
+        };
+        panel([[radius + 0.012, -0.17], [radius + 0.008, 0.028], [radius + 0.005, 0.11]], -1.28, 2.56);
+        panel([[radius + 0.006, 0.099], [radius + 0.006, 0.258]], -0.65, 1.3);
+        panel([[radius + 0.006, 0.082], [radius + 0.006, 0.102]], 1.28, Math.PI * 2 - 2.56);
+        for (const a of [-0.64, 0.46]) {
+          panel([[radius + 0.006, 0.257], [radius * 0.95, 0.286], [0.049, 0.314]], a, 0.18);
+        }
+        P.apron = cloth; P.apronTo = 0;
+      }
+      return P;
     };
     // 眼睛和嘴原本与整张脸共用一张表情贴图。按原 UV 分出已有三角面，眨眼、表情和外形都沿用原图。
     const faceParts = (P) => {
@@ -126,8 +196,8 @@
       geo.dispose();
       return parts;
     };
-    const person = (kind, H, o, role) => {
-      const P = figure(kind, H, { coat: o.coat, gown: o.gown, hair: o.hair }); dress(P, o);
+    const person = (shape, H, o, role) => {
+      const P = winterFigure(shape, H, o);
       P.role = role; P.sit = 0; P.sitTo = 0; P.lean0 = o.lean || 0; P.lean = 0; P.act = null; P.aw = 0; P.nod = -1; P.shake = -1; P.hop = 0; P.laugh = 0; P.laughTo = 0; P.seatH = o.seatH || 0.075;
       P.root.traverse((m) => { if (!m.isMesh) return; if (!m.geometry.boundingSphere) m.geometry.computeBoundingSphere(); if (m.geometry.boundingSphere.radius * Math.max(m.scale.x, m.scale.y, m.scale.z) < 0.045 * H) m.castShadow = false; });          // 小零件（鼻子、手、发髻、扣子）不投影子，省一遍画
       P.root.visible = false; TH.add(P.root); ACT[role].mats.push(...P.mats); pickBox(role, P.root, 0.11 * H / 0.33, H, 0.1 * H / 0.33, 0, H / 2, 0);
@@ -162,14 +232,14 @@
       OBJ.ground.layers.disableAll();          // 六段都有自己的地面，介词淡化材质时不能让模板圆台与地板共面显出来。
       frameBox('stage', -0.02, 0.23, 0.0, 0.8, 0.41, 0.85, TH); frameBox('stageC', -0.02, 0.21, 0.09, 0.8, 0.45, 1.03, TH);          // 六段共用的取景：整个小世界是主体，书在它四周
       // 一家人
-      SX.wen = person('nobleWoman', 0.255, { gown: 0xb02a2e, hair: 0x1a1412, scarf: 0xf1ece2, tail: true, seatH: 0.085, coatLen: 0.5 }, 'chopin');
-      SX.mum = person('nobleWoman', 0.33, { gown: 0x30364a, hair: 0x1c1512, scarf: 0x8a3a44, coatLen: 0.68 }, 'bal');
-      SX.dad = person('nobleMan', 0.355, { coat: 0x3a3e46, hair: 0x18130f, collar: 0x3a3e46, scarf: 0x6b7686 }, 'bal');
-      SX.gpa = person('nobleMan', 0.33, { coat: 0x4c3d30, hair: 0xd8d3ca, collar: 0x4c3d30, cap: 0x2c2a2a, lean: 0.12 }, 'bal');
-      SX.gma = person('nobleWoman', 0.31, { gown: 0x54344c, hair: 0xcfc9c0, apron: 0x4f6a8a, coatLen: 0.85 }, 'bal');
-      SX.aunt = person('nobleWoman', 0.32, { gown: 0x2e5652, hair: 0x2a1d15, apron: 0xe9e3d6, coatLen: 0.7 }, 'bal');
-      SX.unc = person('nobleMan', 0.34, { coat: 0x33402f, hair: 0x18130f, collar: 0x33402f }, 'bal');
-      SX.cou = person('nobleMan', 0.2, { coat: 0x2f5e93, hair: 0x18130f, collar: 0x2f5e93, knit: 0xe9e3d6, scarf: 0xd8b84a, seatH: 0.112 }, 'bal');
+      SX.wen = person(WOMAN, 0.255, { coat: 0xc13738, trim: 0xebcbbb, pants: 0x344154, quilt: true, hair: 0x1a1412, scarf: 0xf1ece2, tail: true, seatH: 0.085 }, 'chopin');
+      SX.mum = person(WOMAN, 0.33, { coat: 0x8095ab, trim: 0x3d526a, pants: 0x31394a, quilt: true, hem: -0.088, hair: 0x1c1512, scarf: 0x8a3a44, apron: 0xc5adb0 }, 'bal');
+      SX.dad = person(MAN, 0.355, { coat: 0x34485c, hem: -0.045, trim: 0x82929e, pants: 0x505257, quilt: true, hair: 0x18130f, scarf: 0x6b7686, apron: 0x96a9b2 }, 'bal');
+      SX.gpa = person(MAN, 0.33, { coat: 0x84705a, trim: 0x483b31, pants: 0x383a3d, buttons: true, hair: 0xd8d3ca, knit: 0x565352, lean: 0.12 }, 'bal');
+      SX.gma = person(WOMAN, 0.31, { coat: 0x81546d, trim: 0xdbc4b0, pants: 0x46404b, buttons: true, hem: -0.10, hair: 0xcfc9c0, apron: 0x9fabb5 }, 'bal');
+      SX.aunt = person(WOMAN, 0.32, { coat: 0x518480, hem: -0.043, trim: 0x315853, pants: 0x353b44, hair: 0x2a1d15, apron: 0xe4d7bd }, 'bal');
+      SX.unc = person(MAN, 0.34, { coat: 0x575f45, trim: 0xadb29c, pants: 0x45494b, hair: 0x18130f, apron: 0x8f9aa9 }, 'bal');
+      SX.cou = person(MAN, 0.2, { coat: 0x406d9a, trim: 0xb6c4ce, pants: 0x343a41, quilt: true, hair: 0x18130f, knit: 0xe9e3d6, pom: true, scarf: 0xd8b84a, seatH: 0.112 }, 'bal');
       SX.mumFace = faceParts(SX.mum); SX.dadFace = faceParts(SX.dad);
       SX.all = [SX.wen, SX.mum, SX.dad, SX.gpa, SX.gma, SX.aunt, SX.unc, SX.cou]; SX.cooks = [SX.gma, SX.aunt, SX.unc];
       for (const P of SX.all) setFace(P, 'smile');
@@ -305,7 +375,24 @@
       SX.steam = []; const stM = () => new THREE.SpriteMaterial({ map: soft, color: 0xffffff, transparent: true, opacity: 0, depthWrite: false, toneMapped: false });
       for (let i = 0; i < 18; i++) { const sp = new THREE.Sprite(stM()); sp.raycast = () => {}; sp.userData.noFrame = true; sp.renderOrder = 22; sp.visible = false; TH.add(sp); SX.steam.push({ sp, src: i % 3, ph: (i * 0.37) % 1 }); } SX.stOn = [0, 0, 0]; SX.stTo = [0, 0, 0];
       { const N = 240, pos = new Float32Array(N * 3); SX.flakes = []; for (let i = 0; i < N; i++) SX.flakes.push([-0.47 + Math.random() * 0.94, Math.random() * 0.5, -0.35 + Math.random() * 0.7, Math.random() * 6.3]); const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); SX.snowP = new THREE.Points(g, new THREE.PointsMaterial({ map: soft, size: 0.009, color: 0xffffff, transparent: true, opacity: 0, depthWrite: false, toneMapped: false })); SX.snowP.frustumCulled = false; SX.snowP.userData.noFrame = true; SX.snowP.raycast = () => {}; SX.snowP.renderOrder = 21; SX.snowP.visible = false; TH.add(SX.snowP); SX.snowK = 0; SX.snowTo = 0; SX.wind = 0; SX.windTo = 0; SX.windX = 0; }
-      { const tm = new THREE.MeshStandardMaterial({ color: 0xe6f4ff, roughness: 0.1, emissive: 0xb8e0ff, emissiveIntensity: 0.9 }); tm.userData.base = new THREE.Color(0xe6f4ff); SX.tears = []; const H = SX.mum.H; for (const s of [-1, 1]) { const t = new THREE.Mesh(new THREE.SphereGeometry(0.0085 * H, 10, 8), tm); t.raycast = () => {}; t.userData.noFrame = true; t.userData.noOutline = true; t.visible = false; t.userData.s = s; SX.mum.head.add(t); SX.tears.push(t); } SX.tearT = -1; }          // 妈妈的眼泪（脸上的两颗亮珠）
+      // 眼角蓄泪。水珠和上缘的反光共用头部坐标，点词时仍是同一滴泪。
+      {
+        const H = SX.mum.H, water = M(0xa1cbd9, 0.22, { emissive: 0x7395a3, emissiveIntensity: 0.36 });
+        const gleam = M(0xfffcf2, 0.3, { emissive: 0xf5faff, emissiveIntensity: 0.85 });
+        water.userData.inkFg = gleam.userData.inkFg = true;
+        const shape = lathe([[0, -0.016], [0.009, -0.014], [0.013, -0.007], [0.012, 0.001],
+          [0.008, 0.008], [0.002, 0.015], [0, 0.016]].map(([r, y]) => [r * H, y * H]), 16);
+        SX.tears = [-1, 1].map((side) => {
+          const tr = mesh(shape, water, SX.mum.head, side * 0.016 * H, -0.011 * H, 0.056 * H);
+          tr.rotation.set(-0.18, side * 0.28, -side * 0.12);
+          const glint = mesh(new THREE.SphereGeometry(0.0048 * H, 10, 8), gleam, tr, -0.004 * H, 0, 0.011 * H);
+          tr.userData.noOutline = glint.userData.noOutline = true;
+          tr.castShadow = glint.castShadow = false;
+          tr.visible = false;
+          return tr;
+        });
+        SX.tearT = -1;
+      }
       SX.homeGlow = 0; SX.homeGlowTo = 0; SX.lg = 0.15; SX.lgTo = 0.15; SX.festK = 0; SX.festTo = 0; SX.days = -1; SX.warm = 0; SX.warmTo = 0;
       // 灶台前壁、台上的菜要挡住厨师在它们后面的腿，避免点硬物时穿过去选中人。
       for (const m of [SX.counterBase, ...SX.supperPrep, ...SX.servedFood]) m.raycast = THREE.Mesh.prototype.raycast;
@@ -326,10 +413,10 @@
     const tinDrop = () => { if (SX.tin.parent !== SX.room.g) { const p = SX.tin.position.clone(); SX.room.g.add(SX.tin); SX.tin.position.copy(p); } SX.tinGo = null; };          // 糖盒放下：留在屋里，跟着屋子沉下去
     const propsOff = () => {          // 跟着某一段的东西：收起来
       SX.train.visible = false; SX.trainGo = null; SX.trainX = 1; SX.bus.visible = false; SX.busGo = null; SX.busU = 0; SX.busK = 1;
-      SX.candy.visible = false; SX.candyT = -1; tinDrop(); SX.lidUp = 0; SX.arc = null; SX.tearT = -1; SX.tears.forEach((t) => { t.visible = false; }); SX.days = -1;
+      SX.candy.visible = false; SX.candyT = -1; tinDrop(); SX.lidUp = 0; SX.arc = null; SX.holdT = -1; SX.tearT = -1; SX.tears.forEach((t) => { t.visible = false; }); SX.days = -1;
     };
     const sxReset = () => {          // 从头读（第一次打开、重读这一段）：这几段的东西都收起来、放回原处
-      for (const P of SX.all) { P.root.visible = false; P.root.scale.setScalar(1); P.root.position.y = 0; P.sxPop = null; P.sxWalk = null; P.sxYaw = null; P.act = null; P.aw = 0; P.lastA = null; P.sit = P.sitTo = 0; P.nod = P.shake = -1; P.lean = 0; P.leanK = 0; P.laugh = P.laughTo = 0; P.hop = 0; P.talkT = -1; P.head.rotation.z = 0; setFace(P, 'smile'); }
+      for (const P of SX.all) { if (P.apron) P.apron.opacity = P.apronTo = 0; P.root.visible = false; P.root.scale.setScalar(1); P.root.position.y = 0; P.sxPop = null; P.sxWalk = null; P.sxYaw = null; P.act = null; P.aw = 0; P.lastA = null; P.sit = P.sitTo = 0; P.nod = P.shake = -1; P.lean = 0; P.leanK = 0; P.laugh = P.laughTo = 0; P.hop = 0; P.talkT = -1; P.head.rotation.z = 0; setFace(P, 'smile'); }
       SX.pops.clear(); SX.walks.length = 0; SX.hideAfter = null;
       propsOff(); tinHome(); SX.clockK = SX.clockTo = 0; SX.sectors.forEach((s) => { s.material.opacity = 0; }); SX.lid.position.copy(SX.lid0); SX.lidUpK = 0; SX.flagK = SX.flagTo = 0; SX.dumps.forEach((d) => { d.visible = false; }); SX.dumpN = 0; SX.bowlK.fill(0); SX.bowlTo.fill(0);
       SX.suit.visible = false; SX.suitK = SX.suitTo = 0; SX.suitBy = null; SX.roadK = SX.roadTo = 0; SX.roadParts.forEach((p) => { p.visible = false; p.geometry.setDrawRange(0, 0); });
@@ -349,7 +436,9 @@
       S.bi = 0; S.wi = -1; S.si = 0; S.pulsed.clear(); S.sayEnd = 0; FZ = null; SP.follow = null;
       Object.assign(OV, { readT: -1, chunk: -1, upto: null, marks: -1, tap: null, sel: null });
     };
-    const startSet = (key) => { G.growTo = 0; G.floorTo = 0; blob.userData.to = 0; OBJ.chandTo = 0; NEED()[key].forEach((P, i) => { if (P.to < 1) rise(P, i * 0.12); }); };          // 这一段的布景：已经在的留着，没有的长出来
+    const startSet = (key) => {
+      for (const P of SX.all) if (P.apron) P.apronTo = +(key === 'p4' || key === 'p5' || (key === 'p3' && SX.cooks.includes(P)));
+      G.growTo = 0; G.floorTo = 0; blob.userData.to = 0; OBJ.chandTo = 0; NEED()[key].forEach((P, i) => { if (P.to < 1) rise(P, i * 0.12); }); };          // 这一段的布景：已经在的留着，没有的长出来
     const carry = (P) => toTH(P.spine, 0, 0.19 * P.H, 0.2 * P.H);          // 双手捧在胸前的那一点
     const lap = (P) => toTH(P.spine, 0, 0.1 * P.H, 0.2 * P.H);          // 坐着时捧在膝上的那一点
     const act = (P, k, o = {}) => { P.act = { k, ...o }; };
@@ -439,7 +528,7 @@
           { at: 34, run: () => { SX.cooks.forEach((P, i) => { setFace(P, 'joy'); P.sxYaw = -0.55 + i * 0.05; }); act(SX.aunt, 'wave', { hand: 1 }); SX.lidUp = 0; act(SX.unc, 'none'); SX.stTo = [1, 0.5, 0]; } },          // They were very happy to see us：三个人转过来笑，姨妈挥手
           { at: 40, run: () => { setFace(SX.wen, 'joy'); setFace(SX.cou, 'joy'); } },
           { at: 41, run: () => { act(SX.aunt, 'chop'); SX.cooks.forEach((P) => { P.sxYaw = 0; }); setFace(SX.aunt, 'smile'); setFace(SX.unc, 'smile'); } },
-          { at: 44, run: () => { walkTo(SX.mum, new V3(-0.12, 0, -0.06), 0.68, 0, null, (F) => walkTo(F, new V3(-0.085, 0, -0.18), 0.38, 0, 1.25)); walkTo(SX.dad, new V3(0.44, 0, -0.06), 1.12, 0.08, null, (F) => walkTo(F, new V3(0.445, 0, -0.12), 0.27, 0, -0.9)); look('bal', () => mid(SX.mum, SX.dad, -0.1), { ang: 0.34, I: 0.8 }); } },          // my parents went to the kitchen：爸爸妈妈走到灶台两头
+          { at: 44, run: () => { SX.mum.apronTo = SX.dad.apronTo = 1; walkTo(SX.mum, new V3(-0.12, 0, -0.06), 0.68, 0, null, (F) => walkTo(F, new V3(-0.085, 0, -0.18), 0.38, 0, 1.25)); walkTo(SX.dad, new V3(0.44, 0, -0.06), 1.12, 0.08, null, (F) => walkTo(F, new V3(0.445, 0, -0.12), 0.27, 0, -0.9)); look('bal', () => mid(SX.mum, SX.dad, -0.1), { ang: 0.34, I: 0.8 }); } },          // my parents went to the kitchen：爸爸妈妈走到灶台两头
           { at: 47, run: () => { auto2('bal', 'my parents'); } },
           { at: 51, run: () => { act(SX.mum, 'knead'); act(SX.dad, 'w', { hand: 0, at: (i, P, t) => new V3(0.36, 0.16 + Math.max(0, Math.sin(t * 6)) * 0.02, -0.18) }); SX.dumpN = 1; } },          // to help：妈妈包饺子，爸爸摆盘
         ],
@@ -487,7 +576,7 @@
             act(SX.dad, 'w', { hand: 0, at: () => toTH(SX.table.g, 0, 0.14, 0) }); SX.dad.sxYaw = -1.0; setFace(SX.dad, 'smile'); look('bal', () => head(SX.dad, -0.12), { ang: 0.24, I: 0.9 });
             const W = SX.wen, A0r = -1.72, st = new V3(TC.x + Math.sin(A0r) * 0.245, 0, TC.z - Math.cos(A0r) * 0.245); if (vis(W)) walkTo(W, st, 0.45, 0.05, null, () => ARC(W, 0.245, A0r, SEATA[7] + 0.12, 1.75)); else { W.root.position.copy(st); W.sit = W.sitTo = 0; popIn(W); ARC(W, 0.245, A0r, SEATA[7] + 0.12, 1.75, 0.3); } } },          // “You can set the table”：爸爸指着桌子；文文沿着桌子后面走过去，走到哪个座位，哪儿就摆好一副碗筷
           { at: 5, run: () => { auto2('bal', 'Dad'); } },
-          { at: 7, run: () => { act(SX.dad, 'none'); const ord = [SX.gpa, SX.cou, SX.gma, SX.mum, SX.wen, SX.aunt, SX.unc, SX.dad], V = (x, z) => new V3(x, 0, z), via = new Map([[SX.gma, [V(-0.08, -0.29), V(-0.08, -0.09)]], [SX.aunt, [V(0.43, -0.29), V(0.44, -0.04)]], [SX.unc, [V(0.43, -0.29), V(0.45, -0.02)]]]); ord.forEach((P, k) => { const s = seatAt(k), yaw = Math.atan2(TC.x - s.x, TC.z - s.z), sit = (F) => { F.root.rotation.y = yaw; F.sxYaw = null; F.sitTo = 1; act(F, 'eat', { off: k * 1.3, sp: 2 + (k % 3) * 0.4 }); }; P.act = null; P.seatH = P === SX.cou ? 0.11 : 0.075; if (!vis(P)) { put(P, s.x, s.z, yaw); P.sit = P.sitTo = 1; act(P, 'eat', { off: k * 1.3, sp: 2 }); return; } const pts = [...(via.get(P) || []), s], d = P === SX.aunt ? 0.32 : P === SX.unc ? 0 : 0.05 * k, up = P.sit > 0.05 ? 0.45 : 0; P.sitTo = 0; const go = (j) => (F) => { if (j >= pts.length) return sit(F); const p = pts[j], dist = F.root.position.clone().setY(0).distanceTo(p); walkTo(F, p, Math.max(0.18, dist * (P === SX.aunt || P === SX.unc ? 2.45 : 3.6)), j ? 0 : d + up, null, go(j + 1)); }; go(0)(P); }); rise(SX.food, 0.4); SX.stTo = [0, 0, 1]; SX.arc = null; SX.bowlTo.fill(1); look('chopin', () => toTH(SX.table.g, 0, 0.1, 0), { ang: 0.32, I: 0.9 }); } },          // We then enjoyed all the delicious food：一家人围着坐下，一桌菜长出来、冒着热气
+          { at: 7, run: () => { for (const P of SX.all) if (P.apron) P.apronTo = 0; act(SX.dad, 'none'); const ord = [SX.gpa, SX.cou, SX.gma, SX.mum, SX.wen, SX.aunt, SX.unc, SX.dad], V = (x, z) => new V3(x, 0, z), via = new Map([[SX.gma, [V(-0.08, -0.29), V(-0.08, -0.09)]], [SX.aunt, [V(0.43, -0.29), V(0.44, -0.04)]], [SX.unc, [V(0.43, -0.29), V(0.45, -0.02)]]]); ord.forEach((P, k) => { const s = seatAt(k), yaw = Math.atan2(TC.x - s.x, TC.z - s.z), sit = (F) => { F.root.rotation.y = yaw; F.sxYaw = null; F.sitTo = 1; act(F, 'eat', { off: k * 1.3, sp: 2 + (k % 3) * 0.4 }); }; P.act = null; P.seatH = P === SX.cou ? 0.11 : 0.075; if (!vis(P)) { put(P, s.x, s.z, yaw); P.sit = P.sitTo = 1; act(P, 'eat', { off: k * 1.3, sp: 2 }); return; } const pts = [...(via.get(P) || []), s], d = P === SX.aunt ? 0.32 : P === SX.unc ? 0 : 0.05 * k, up = P.sit > 0.05 ? 0.45 : 0; P.sitTo = 0; const go = (j) => (F) => { if (j >= pts.length) return sit(F); const p = pts[j], dist = F.root.position.clone().setY(0).distanceTo(p); walkTo(F, p, Math.max(0.18, dist * (P === SX.aunt || P === SX.unc ? 2.45 : 3.6)), j ? 0 : d + up, null, go(j + 1)); }; go(0)(P); }); rise(SX.food, 0.4); SX.stTo = [0, 0, 1]; SX.arc = null; SX.bowlTo.fill(1); look('chopin', () => toTH(SX.table.g, 0, 0.1, 0), { ang: 0.32, I: 0.9 }); } },          // We then enjoyed all the delicious food：一家人围着坐下，一桌菜长出来、冒着热气
           { at: 12, run: () => { auto2('folk', 'delicious food'); } },
           { at: 14, run: () => { act(SX.mum, 'w', { hand: 0, at: () => head(SX.mum, -0.11).add(new V3(0, 0, 0.01)) }); setFace(SX.mum, 'joy'); SX.warmTo = 1; SX.homeGlowTo = 1; look('folk', () => toTH(SX.table.g, 0, 0.12, 0), { ang: 0.3, I: 1 }); } },          // “Mm, the familiar taste of home!”：妈妈尝了一口，闭上眼笑；一桌菜和灯笼一起暖起来
           { at: 17, run: () => { auto2('folk', 'taste of home'); } },
@@ -511,13 +600,21 @@
             put(SX.wen, 0.0, 0.11, 0.95, 0.1); put(SX.gma, 0.08, 0.105, -0.95, 0.15); put(SX.mum, -0.11, 0.04, 0.75, 0.05); put(SX.dad, -0.21, 0.13, 0.7, 0.2); put(SX.gpa, 0.19, 0.01, -0.85, 0.25); put(SX.cou, 0.2, 0.12, -0.8, 0.3); put(SX.aunt, 0.3, 0.03, -0.6, 0.35); put(SX.unc, 0.38, 0.08, -0.6, 0.4);
             look('chopin', () => toTH(SX.house.g, -0.1, 0.08, 0.2), { ang: 0.34, I: 0.7 }); } },          // Several days later：一家人走到屋外雪地；天黑了又亮、亮了又黑（过了几天）
           { at: 3, run: () => { SX.suitBy = null; SX.suit.position.set(-0.28, 0, 0.15); SX.suit.rotation.set(0, 0.4, 0); SX.suitTo = 1; } },          // when we were leaving：箱子又拿出来了
-          { at: 7, run: () => { SX.handsOn = true; const at = (i) => mid(SX.wen, SX.gma, 0).setY(0.16).add(new V3(0, 0, 0.012 + (i ? -0.007 : 0.007))); act(SX.gma, 'w', { hand: 2, at: (i) => at(i).add(new V3(0.006, 0.004, 0)) }); act(SX.wen, 'w', { hand: 2, at: (i) => at(1 - i).add(new V3(-0.006, 0, 0)) }); setFace(SX.gma, 'smile'); look('bal', () => mid(SX.wen, SX.gma, -0.12), { ang: 0.24, I: 1 }); } },          // Grandma held my hands：外婆握住文文的两只手
+          { at: 7, run: () => {
+            SX.holdT = 0;
+            const contact = (i) => mid(SX.wen, SX.gma, 0).setY(0.17 + 0.012 * ease(clamp01(SX.holdT / 1.2)))
+              .add(new V3(0, 0, i ? 0.001 : 0.023));
+            act(SX.gma, 'w', { hand: 2, at: (i) => contact(i).add(new V3(0.002, 0.002, 0)) });
+            act(SX.wen, 'w', { hand: 2, at: (i) => contact(1 - i) });
+            setFace(SX.gma, 'smile'); look('bal', () => mid(SX.wen, SX.gma, -0.12), { ang: 0.24, I: 1 });
+          } },          // 外婆慢慢握拢双手，问完还牵着文文，直到妈妈含泪点头。
           { at: 10, run: () => { auto2('chopin', 'my hands'); } },
-          { at: 12, run: () => { setFace(SX.gma, 'sad'); SX.gma.head.rotation.z = 0.1; } },          // and asked us
+          { at: 12, run: () => { exprTo(SX.gma, 'sad'); } },          // and asked us
           { at: 14, run: () => { SX.homeGlowTo = 1; SX.lgTo = 1; look('folk', () => toTH(SX.house.g, 0, 0.12, 0.1), { ang: 0.36, I: 0.9 }); } },          // “Will you come home more often?”：屋檐下的灯笼亮起来
           { at: 16, run: () => { auto2('folk', 'come home'); } },
-          { at: 20, run: () => { turnTo(SX.mum, 0.1, 0.25); nod(SX.mum); setFace(SX.mum, 'sad'); look('bal', () => head(SX.mum, -0.12), { ang: 0.2, I: 1 }); } },          // Mum nodded
-          { at: 22, run: () => { SX.tearT = 0; SX.tears.forEach((t) => { t.visible = true; }); } },          // with tears in her eyes：两行泪
+          { at: 20, run: () => { turnTo(SX.mum, 0.1, 0.25); exprTo(SX.mum, 'sad'); look('bal', () => head(SX.mum, -0.12), { ang: 0.2, I: 1 }); } },          // Mum nodded
+          { at: 21, run: () => nod(SX.mum) },
+          { at: 22, run: () => { SX.tearT = 0; } },          // with tears in her eyes：眼眶里的泪渐渐盈起
           { at: 23, run: () => { auto2('folk', 'tears in her eyes'); } },
         ],
         tableau: [() => { RIM.bal.to = 0.4; RIM.folk.to = 0.3; SP.follow = fol(() => mid(SX.wen, SX.gma, -0.12)); }, () => { RIM.bal.to = 0.45; RIM.folk.to = 0.4; SP.follow = fol(() => head(SX.mum, -0.12)); }],
@@ -552,7 +649,10 @@
     const bodyTick = (P, t, dt) => {
       P.laugh = damp(P.laugh, P.laughTo, 4, dt); const lw = P.laugh;
       P.spine.rotation.x = P.lean0 + (P.leanK = damp(P.leanK || 0, P.lean, 3, dt)) - lw * (0.06 + 0.04 * Math.sin(t * 17 + P.H * 50)); P.spine.rotation.z = 0;
-      let nx = 0, ny = 0; if (P.nod >= 0) { P.nod += dt; nx = 0.32 * Math.max(0, Math.sin(P.nod * 7.5)) * clamp01(2.2 - P.nod); if (P.nod > 2.4) P.nod = -1; }
+      let nx = 0, ny = 0; if (P.nod >= 0) {
+        P.nod += dt;
+        nx = 0.23 * ease(clamp01(P.nod / 0.44)) - 0.16 * ease(clamp01((P.nod - 1.65) / 0.7));
+      }
       if (P.shake >= 0) { P.shake += dt; ny = 0.42 * Math.sin(P.shake * 10) * clamp01(1.3 - P.shake); if (P.shake > 1.4) P.shake = -1; }
       if (P.talkT >= 0) { P.talkT += dt; setFace(P, Math.sin(P.talkT * 4) > 0.3 ? 'surprise' : 'joy'); }
       P.neck.rotation.x = -0.2 + nx - lw * (0.14 + 0.05 * Math.sin(t * 17)); P.neck.rotation.y = ny;
@@ -575,11 +675,15 @@
       }
       if (SX.arc) { const A = SX.arc, F = A.F; A.t += dt / A.dur; if (A.t >= 0) { const k = clamp01(A.t), a = A.a0 + (A.a1 - A.a0) * k; F.root.position.set(TC.x + Math.sin(a) * A.r, 0, TC.z - Math.cos(a) * A.r); F.root.rotation.y = Math.atan2(Math.cos(a), Math.sin(a)); F.sxYaw = null; walkLegs(F, t * 9, k < 1 ? 1 : 0); F.walking = k < 1; act(F, 'w', { hand: 1, at: () => toTH(SX.table.g, Math.sin(a + 0.25) * 0.1, TABLE_H + 0.02, -Math.cos(a + 0.25) * 0.1) }); SEATA.forEach((sa, j) => { if (a >= sa) SX.bowlTo[j] = 1; }); if (k >= 1) { SX.arc = null; walkLegs(F, 0, 0); F.act = null; F.sxYaw = 0.4; } } }          // 摆碗筷：走到哪个座位后面，哪副碗筷就摆好
       for (const F of SX.all) if (F.sxYaw != null) { const d = Math.atan2(Math.sin(F.sxYaw - F.root.rotation.y), Math.cos(F.sxYaw - F.root.rotation.y)); F.root.rotation.y += d * Math.min(1, dt * 4); if (Math.abs(d) < 0.002) F.sxYaw = null; }
+      if (SX.holdT >= 0) {
+        SX.holdT += dt;
+        SX.gma.head.rotation.z = 0.1 * ease(clamp01((SX.holdT - 1.5) / 0.65));
+      }
       for (const P of SX.all) {
         if (!P.root.visible) continue;
         P.sit = damp(P.sit, P.sitTo, 4, dt); const s = P.sit;
         if (!P.walking) { P.thigh.forEach((q) => { q.rotation.x = -1.5 * s; }); P.shin.forEach((q) => { q.rotation.x = 1.45 * s; }); const hop = P.hop ? Math.abs(Math.sin(t * 7)) * 0.025 * P.hop : 0; P.root.position.y = (P.seatH + 0.012 - 0.5 * P.H) * s + hop; if (P.hop) { P.hop = Math.max(0, P.hop - dt * 0.5); } }
-        if (P.skirt && P.skirt0) P.skirt.scale.set(P.skirt0.x * (1 - 0.2 * s), P.skirt0.y * (1 - 0.55 * s), P.skirt0.z * (1 - 0.45 * s));
+        if (P.apron) P.apron.opacity = damp(P.apron.opacity, P.apronTo, 3.6, dt);
         actTick(P, t, dt); bodyTick(P, t, dt);
       }
       // 第 1 段：灯笼、福字长出来
@@ -611,7 +715,15 @@
       SX.snowK = damp(SX.snowK, SX.snowTo * (SX.snow.g.visible ? 1 : 0), 1.2, dtR); SX.wind = damp(SX.wind, SX.windTo, 1.5, dt); SX.snowP.visible = SX.snowK > 0.01;
       if (SX.snowP.visible) { SX.snowP.material.opacity = SX.snowK * 0.9; SX.snowP.material.size = 0.008 + SX.wind * 0.003; SX.windX += dt * (0.01 + SX.wind * 0.22); const a = SX.snowP.geometry.attributes.position; SX.flakes.forEach((b, i) => { const y = 0.5 - ((0.5 - b[1] + t * (0.045 + SX.wind * 0.05)) % 0.5), x = ((b[0] + 0.47 + SX.windX + Math.sin(t * 0.8 + b[3]) * 0.012) % 0.94) - 0.47; a.setXYZ(i, x, y, b[2] + Math.cos(t * 0.6 + b[3]) * 0.01); }); a.needsUpdate = true; }          // 雪花：平时慢慢飘，起风时横着卷过去
       if (SX.days >= 0) { const prev = Math.floor(SX.days / 0.42); SX.days += dt; const cur = Math.floor(SX.days / 0.42); if (cur !== prev || SX.days < dt * 1.5) { if (cur >= 6) { mood('day'); SX.days = -1; SX.lgTo = 0.6; } else { mood(cur % 2 ? 'day' : 'dusk'); SX.lgTo = cur % 2 ? 0.3 : 1; } } }          // 几天以后：天黑、天亮、天黑……
-      if (SX.tearT >= 0) { SX.tearT += dt; const H = SX.mum.H; SX.tears.forEach((tr, i) => { const k = ((SX.tearT * 0.4 + i * 0.37) % 1), y = (0.0 - k * 0.042) * H; tr.position.set(tr.userData.s * (0.0135 + k * 0.003) * H, y, Math.sqrt(Math.max(0, (0.0605 * H) ** 2 - (y / 1.12) ** 2)) * 0.98); tr.scale.set(0.7, 1.15, 0.5).multiplyScalar(Math.max(0.001, Math.min(1, SX.tearT * 2) * (k < 0.8 ? 1 : (1 - k) / 0.2))); }); }          // 眼泪：从眼角一颗颗流下来
+      if (SX.tearT >= 0) {
+        SX.tearT += dt;
+        SX.tears.forEach((tr, i) => {
+          const fill = ease(clamp01((SX.tearT - i * 0.09) / 0.62));
+          tr.visible = fill > 0;
+          tr.scale.set(fill, fill, fill * 0.65);
+          tr.position.y = -(0.003 + fill * 0.008) * SX.mum.H;
+        });
+      }
     };
     const auto2 = (ref, text) => { for (const g of GW) if (!g.tap) g.out = true; PH.phrase(ref, text, 'auto'); };          // 读到关键短语：它从它说的那个人、那样东西身上升起来
     const LESSON_ENTS = () => ({          // 画面里能点、能亮的东西（这一课）
