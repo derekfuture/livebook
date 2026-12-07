@@ -1,7 +1,7 @@
     // ── Birthday Celebrations（七上 Unit 7 Section B 1b）：论坛上两个孩子各说自己怎么过生日。一个想法贯穿两段：生日是给“长大”做记号
     //   1 于小明：一块村里的空地；左边一本台历翻到 13 JUNE；小方桌上一碗长寿面加两个鸡蛋，他坐着挑起一根长长的面；起身和爸妈站到村口大树下，三脚架上的相机一闪，
-    //     洞里吐出一张真的照片（就是刚才那一刻），照片浮在空中，他抬头看着笑；他到右前方挖坑种下一棵小树，插一块写着 14 的小木牌；小树和他一起长高；最后他转过来问我们
-    //   2 朱迪：小明和小树还在，朱迪走到旁边竖起大拇指；村里的地收走、木地板铺开，台历翻到 28 JULY；屋里一张圆桌、几只气球、两个朋友；妈妈端来巧克力蛋糕，
+    //     洞里吐出一张真的照片（就是刚才那一刻），照片浮在空中，他抬头看着笑；他走到右前方，想象一棵苗在半空的冷光里长高；最后他转过来问我们
+    //   2 朱迪：朱迪走到小明旁边竖起大拇指，两人之间又浮现那棵想象中的树；村里的地收走、木地板铺开，台历翻到 28 JULY；屋里一张圆桌、几只气球、两个朋友；妈妈端来巧克力蛋糕，
     //     大家唱歌、她许愿、吹灭蜡烛；切走几块分给大家；她拆开礼物；爸爸在门上给她画一道新的身高线（以前每年的几道在下面），大家看着那一排记号；最后她转过来问我们
     const LESSON_PHRASE = 0.48;
     const SX = { pops: new Set(), walks: [], hideAfter: null };
@@ -143,14 +143,61 @@
       const cb = (SX.camBody = joint(g, 0, 0.145, 0)); mesh(new THREE.BoxGeometry(0.05, 0.032, 0.026), body2, cb); const l = mesh(new THREE.CylinderGeometry(0.011, 0.012, 0.022, 16), lens, cb, 0, 0, 0.022); l.rotation.x = Math.PI / 2; mesh(new THREE.BoxGeometry(0.016, 0.008, 0.012), body2, cb, -0.012, 0.019, 0);
       SX.flashM = new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0, toneMapped: false, depthWrite: false }); const f = new THREE.Mesh(new THREE.SphereGeometry(0.02, 12, 8), SX.flashM); f.position.set(0, 0.01, 0.04); f.raycast = () => {}; f.userData.noFrame = true; f.userData.noOutline = true; cb.add(f);
       return g; };
-    const bdSapling = () => { const g = new THREE.Group(), soil = M(0x5b4636, 0.95), bark = bdInk(M(0x6a5240, 0.8)), leaf = bdInk(M(0x6e9a52, 0.75)); SX.sapMats = [bark, leaf];
-      const s = mesh(new THREE.SphereGeometry(0.035, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2), soil, g); s.scale.set(1, 0.3, 1);
-      const tr = (SX.sapT = joint(g, 0, 0.004, 0)); mesh(new THREE.CylinderGeometry(0.0022, 0.0035, 0.07, 6), bark, tr, 0, 0.035, 0);
-      [[0, 0.075, 0, 0.018], [-0.012, 0.062, 0.005, 0.013], [0.012, 0.066, -0.004, 0.014], [0.004, 0.088, 0.003, 0.012]].forEach(([x, y, z, r]) => { const m = mesh(new THREE.IcosahedronGeometry(r, 1), leaf, tr, x, y, z); m.scale.set(1, 0.85, 1); });
-      tr.scale.setScalar(0.001); return g; };
-    const bdTag = () => { const g = new THREE.Group(), w = bdInk(M(0xd8c4a0, 0.8)), tx = canvasTex(128, 96, (x, W2, H2) => { x.fillStyle = '#e4d3b2'; x.fillRect(0, 0, W2, H2); x.strokeStyle = '#8a6a48'; x.lineWidth = 6; x.strokeRect(3, 3, W2 - 6, H2 - 6); x.fillStyle = '#c3272b'; x.font = 'bold 66px Georgia, serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText('14', W2 / 2, H2 / 2 + 4); }), fm = bdInk(M(0xffffff, 0.8, { map: tx })); fm.userData.inkKeepTextures = true; SX.tagMats = [w, fm];
-      mesh(new THREE.BoxGeometry(0.004, 0.05, 0.004), w, g, 0, 0.025, 0); mesh(new THREE.BoxGeometry(0.036, 0.027, 0.003), fm, g, 0, 0.05, 0.002); return g; };
-    const bdSpade = () => { const g = new THREE.Group(), wd = bdInk(M(0x8a6a48, 0.7)), st = bdInk(M(0x8d939a, 0.35, { metalness: 0.4 })); mesh(new THREE.CylinderGeometry(0.0018, 0.0018, 0.08, 6), wd, g, 0, -0.03, 0); const b = mesh(new THREE.BoxGeometry(0.018, 0.024, 0.002), st, g, 0, -0.08, 0); b.scale.set(1, 1, 1); g.visible = false; return g; };
+    // 想象浮在两人视线之间。光团和树分组，反点只拾取团里的树。
+    const bdTreeWish = () => {
+      const root = joint(TH, B1.wish.x, B1.wish.y, B1.wish.z);
+      const pearl = new THREE.ShaderMaterial({
+        uniforms: { strength: { value: 0 } }, transparent: true, depthWrite: false,
+        vertexShader: `varying vec3 n; varying vec3 eye;
+          void main() { vec4 p = modelViewMatrix * vec4(position, 1.0);
+            n = normalMatrix * normal; eye = -p.xyz; gl_Position = projectionMatrix * p; }`,
+        fragmentShader: `varying vec3 n; varying vec3 eye; uniform float strength;
+          void main() { float rim = pow(1.0 - clamp(dot(normalize(n), normalize(eye)), 0.0, 1.0), 1.7);
+            gl_FragColor = vec4(mix(vec3(.48,.76,.87), vec3(.85,.98,1.), rim), strength * (.14 + .74 * rim));
+            #include <colorspace_fragment>
+          }`,
+      });
+      for (const [x, y, r] of [[0, 0, .092], [-.064, -.105, .018], [-.096, -.145, .012], [-.117, -.173, .007]]) {
+        const mist = mesh(new THREE.SphereGeometry(r, 24, 16), pearl, root, x, y, 0);
+        mist.scale.set(1.08, 1, .78);
+      }
+      const halo = glowHalo(.14, 0x9ce5ff, 0);
+      root.add(halo);
+      const tree = joint(root, 0, -.059, 0);
+      const mistMat = (color, emissive) => bdInk(M(color, .88, {
+        transparent: true, depthWrite: false, emissive, emissiveIntensity: .24, flatShading: true,
+      }));
+      const bark = mistMat(0x566a70, 0x8bb4ce);
+      const leaves = [mistMat(0x397e74, 0x6aa99f), mistMat(0x609b86, 0x89b8ad)];
+      mesh(new THREE.CylinderGeometry(.0024, .005, .084, 7), bark, tree, 0, .042, 0);
+      for (const [x, y, angle, tint] of [[-.021, .066, .82, 0], [.023, .083, -.72, 1], [.002, .102, -.12, 0]]) {
+        const twig = joint(tree, 0, y - .031, 0);
+        twig.rotation.z = angle;
+        mesh(new THREE.CylinderGeometry(.0016, .0026, .035, 6), bark, twig, 0, .0175, 0);
+        const leaf = mesh(new THREE.IcosahedronGeometry(.022, 1), leaves[tint], tree, x, y, .002);
+        leaf.scale.set(1.12, .78, .84); leaf.rotation.z = -angle * .55;
+      }
+      root.traverse(o => { o.castShadow = o.receiveShadow = false; o.userData.noOutline = true; });
+      root.visible = false;
+      return { root, tree, pearl, halo };
+    };
+    const bdUpdateWish = (dt) => {
+      const { root, tree, pearl, halo } = SX.wish;
+      SX.wishAlpha = damp(SX.wishAlpha, SX.wishTo, 3.7, dt);
+      root.visible = SX.wishAlpha > .004;
+      if (!root.visible) return;
+      SX.planted = damp(SX.planted, SX.plantTo, 4.6, dt);
+      SX.grown = damp(SX.grown, SX.growTo, 3.9, dt);
+      const a = SX.wishAlpha;
+      pearl.uniforms.strength.value = a;
+      halo.material.opacity = .20 * a;
+      root.position.y = B1.wish.y - .016 * (1 - a);
+      tree.visible = SX.planted > .004;
+      tree.position.y = -.033 - .025 * SX.planted;
+      tree.scale.setScalar(.62 + .55 * SX.grown);
+      // 点词会替换当前材质，透明度也要跟到替换后的树干和枝叶。
+      tree.traverse(o => { if (o.isMesh) o.material.opacity = .85 * a * SX.planted; });
+    };
     // ── 第 2 段的布景
     const bdRoom = () => { const g = new THREE.Group(), wall = envM(0xd9dde2, 0.9), base = envM(0xb8b2a6, 0.8), frame = M(0xe9e6df, 0.7), door = M(0xa88a68, 0.7), knob = M(0x8a7a50, 0.3, { metalness: 0.5 });
       const X0 = 0.0, X1 = 0.49, Hh = 0.36, zw = -0.34; mesh(new THREE.BoxGeometry(X1 - X0, Hh, 0.012), wall, g, (X0 + X1) / 2, Hh / 2, zw); mesh(new THREE.BoxGeometry(X1 - X0, 0.018, 0.016), base, g, (X0 + X1) / 2, 0.009, zw + 0.004);
@@ -212,7 +259,7 @@
     const frKey = () => (S.L.pcard ? 'stageC' : 'stage');
     const camBack = () => setFrame(frKey(), DIR.play);
     const camHome = () => { if (CAM.framed) return; CAM.framed = true; setFrame(frKey(), DIR.play); };          // 只在第一次开始读时取一次景；两段同一个取景，镜头不自己动
-    const B1 = { table: bdV(-0.169, 0, 0.12), seat: bdV(-0.12, 0, 0.045), photo: [bdV(0.05, 0, -0.07), bdV(0.13, 0, -0.04), bdV(0.21, 0, -0.07)], tripod: bdV(0.03, 0, 0.25), sap: bdV(0.3, 0, 0.15), dig: bdV(0.214, 0, 0.148), cal: bdV(-0.4, 0, -0.08), tree: bdV(0.13, 0, -0.2) };
+    const B1 = { table: bdV(-0.169, 0, 0.12), seat: bdV(-0.12, 0, 0.045), photo: [bdV(0.05, 0, -0.07), bdV(0.13, 0, -0.04), bdV(0.21, 0, -0.07)], tripod: bdV(0.03, 0, 0.25), wish: bdV(0.351, 0.450, 0.15), thinking: bdV(0.214, 0, 0.148), cal: bdV(-0.4, 0, -0.08), tree: bdV(0.13, 0, -0.2) };
     const B2 = { table: bdV(-0.02, 0, 0.05), judy: bdV(-0.02, 0, -0.08), f1: bdV(-0.17, 0, 0.0), f2: bdV(0.15, 0, 0.083), mom: bdV(0.13, 0, -0.13), momIn: bdV(0.44, 0, -0.12), door: bdV(0.3, 0, -0.34), atDoor: bdV(0.246, 0, -0.305), dad: bdV(0.358, 0, -0.288), gifts: bdV(0.31, 0, 0.08), atGifts: bdV(0.251, 0, 0.059), look: bdV(0.12, 0, -0.22), momOut: bdV(-0.24, 0, -0.19) };
     const buildMore = () => {
       frameBox('stage', -0.02, 0.23, 0.0, 0.8, 0.41, 0.85, TH); frameBox('stageC', -0.02, 0.21, 0.09, 0.8, 0.45, 1.03, TH);          // 两段共用的取景
@@ -228,13 +275,11 @@
       pc.bowl = piece(bdNoodles(), B1.table.x, B1.table.z + 0.01, false); pc.bowl.g.position.y = 0.11; CH.push(...SX.noodleMats, ...SX.eggMats); pickBox('chopin', pc.bowl.g, 0.08, 0.04, 0.08, 0, 0.02, 0);
       pc.tripod = piece(bdTripod(), B1.tripod.x, B1.tripod.z, false); pc.tripod.g.rotation.y = Math.atan2(B1.photo[1].x - B1.tripod.x, B1.photo[1].z - B1.tripod.z); 
       pc.photo = piece(bdPhoto(), 0, 0, false);
-      pc.sap = piece(bdSapling(), B1.sap.x, B1.sap.z, false); pickBox('chopin', pc.sap.g, 0.08, 0.12, 0.08, 0, 0.06, 0);
-      pc.tag = piece(bdTag(), B1.sap.x + 0.035, B1.sap.z + 0.035, false); pc.tag.g.rotation.y = -0.3; FO.push(...SX.tagMats);
+      SX.wish = bdTreeWish();
       SX.shade = new THREE.Mesh(new THREE.CircleGeometry(1, 40), new THREE.MeshBasicMaterial({ color: 0x3a4a3a, transparent: true, opacity: 0, depthWrite: false })); SX.shade.rotation.x = -Math.PI / 2; SX.shade.scale.set(0.16, 0.11, 1); SX.shade.position.set(B1.tree.x, 0.0012, B1.tree.z + 0.1); SX.shade.raycast = () => {}; SX.shade.userData.noFrame = true; SX.shade.userData.noOutline = true; SX.shade.visible = false; TH.add(SX.shade);          // under：大树的树荫正好罩住一家人
       SX.strand = new THREE.Mesh(new THREE.CylinderGeometry(0.0024, 0.0024, 1, 6), SX.noodleMats[1]); SX.strand.visible = false; SX.strand.raycast = () => {}; SX.strand.userData.noFrame = true; TH.add(SX.strand);          // 筷子挑起来的那一根长面
       const boy = (SX.boy = bdPerson(0.255, { top: 0x2c3e6b, legs: 0x2a2f3a, shirt: 0xf2f0ea, hair: 0x15110e, fringe: true, skin: 0xeccaa6 })); BA.push(...boy.mats); pickBox('bal', boy.root, 0.1, 0.27, 0.1, 0, 0.13, 0);          // 于小明：藏蓝外套、白 T 恤、黑头发（课本头像）
       SX.chop = new THREE.Group(); { const cm = bdInk(M(0x9a6a3a, 0.6)); for (const s of [-1, 1]) { const c = mesh(new THREE.CylinderGeometry(0.0009, 0.0012, 0.06, 5), cm, SX.chop, s * 0.002, -0.024, 0.01); c.rotation.x = 1.25; } } boy.hand[0].add(SX.chop); SX.chop.visible = false;          // 筷子
-      SX.spade = bdSpade(); boy.hand[0].add(SX.spade); SX.spade.rotation.set(0.15, 0, 0);
       SX.dad = bdPerson(0.31, { top: 0x55606a, legs: 0x2a2c34, hair: 0x15110e, skin: 0xe2bc98 }); SX.mom = bdPerson(0.295, { woman: true, top: 0x7a8a7a, legs: 0x3a3e46, hair: 0x1a1410, bob: true, skin: 0xeccaa6 }); 
       // 第 2 段
       pc.f2 = piece(bdFloor(bdTexWood(), 0x9a8064), 0, 0, false);
@@ -248,16 +293,16 @@
       SX.fr1 = bdPerson(0.245, { top: 0xe6dccb, legs: 0x4a5464, hair: 0x8a6a3a, skin: 0xeccaa6 }); SX.fr2 = bdPerson(0.24, { woman: true, top: 0x7a95b0, legs: 0x2e3440, hair: 0x15110e, pony: true, skin: 0xe8c4a0 });
       SX.jmom = bdPerson(0.29, { woman: true, top: 0xb7a48a, legs: 0x4a4440, hair: 0x6a4a2e, bob: true, apron: 0xf2efe8, skin: 0xf0d2bc }); SX.jdad = bdPerson(0.31, { top: 0x5a6a7a, legs: 0x2e3440, hair: 0x7a4a2e, glasses: true, skin: 0xf0d2bc });
       SX.pencil = mesh(new THREE.CylinderGeometry(0.0015, 0.0015, 0.028, 6), bdInk(M(0xd9a83a, 0.6)), SX.jdad.hand[0], 0, -0.016, 0.006); SX.pencil.rotation.x = 1.2; SX.pencil.visible = false;
-      BA.push(...SX.judy.mats);          // 颜色槽只挂这一段的主角：人（小明 / 朱迪）、主角道具（面 / 蛋糕）、日子（台历、木牌）
+      BA.push(...SX.judy.mats);          // 颜色槽只挂这一段的主角：人（小明 / 朱迪）、主角道具（面 / 蛋糕）、日子（台历）
       pickBox('bal', SX.judy.root, 0.1, 0.26, 0.1, 0, 0.13, 0);
       SX.all = [SX.boy, SX.dad, SX.mom, SX.judy, SX.fr1, SX.fr2, SX.jmom, SX.jdad];
       for (const F of SX.all) setFace(F, 'smile');
     };
     const ensurePaper = () => {};
     const bdReset1 = () => {          // 第 1 段自己的状态回到起点
-      Object.assign(SX, { liftK: 0, liftTo: 0, flash: -1, snapped: false, photoK: 0, photoTo: 0, sapK: 0, sapTo: 0, sapGrow: 0, sapGrowTo: 0, shadeK: 0, calFlip: 0 });
-      SX.chop.visible = false; SX.spade.visible = false; SX.strand.visible = false; SX.shade.visible = false; SX.flashM.opacity = 0;
-      SX.sapT.scale.setScalar(0.001); if (SX.calPage !== 'JUNE13') bdPrintDate('JUNE', '13'); SX.calFlipJ.visible = false; SX.calFlipJ.rotation.x = 0; SX.calFlipM.opacity = 1;
+      Object.assign(SX, { liftK: 0, liftTo: 0, flash: -1, snapped: false, photoK: 0, photoTo: 0, wishAlpha: 0, wishTo: 0, planted: 0, plantTo: 0, grown: 0, growTo: 0, shadeK: 0, calFlip: 0 });
+      SX.chop.visible = false; SX.strand.visible = false; SX.shade.visible = false; SX.flashM.opacity = 0;
+      SX.wish.root.visible = false; if (SX.calPage !== 'JUNE13') bdPrintDate('JUNE', '13'); SX.calFlipJ.visible = false; SX.calFlipJ.rotation.x = 0; SX.calFlipM.opacity = 1;
       SX.pc.bowl.g.position.set(B1.table.x, 0.11, B1.table.z + 0.01);
     };
     const bdReset2 = () => {          // 第 2 段自己的状态回到起点
@@ -274,13 +319,13 @@
       SX.pops.clear(); SX.walks.length = 0; SX.hideAfter = null; bdReset();
       MEL.sTo = 0; MEL.aTo = 0; OBJ.plTo = 0;
     };
-    const KEEP = { p1: [], p2: ['cal', 'sap', 'tag', 'f1'] };          // 换到第 2 段：台历、小树和村里的地先留着（第 2 句开头木地板铺开，铺满了村里的地再收）
-    const sceneTo = (key) => {          // 换段：世界不清空——用不着的依次沉回书里、人一个个退场；第 2 段开头小明和他的小树还在
+    const KEEP = { p1: [], p2: ['cal', 'f1'] };          // 换到第 2 段：台历和村里的地先留着（第 2 句开头木地板铺开，铺满了村里的地再收）
+    const sceneTo = (key) => {          // 换段：世界不清空——用不着的依次沉回书里、人一个个退场；第 2 段开头小明留在村里
       const pc = SX.pc, keep = new Set((KEEP[key] || []).map((k) => pc[k]));
       PIECES.forEach((P, i) => { if (!keep.has(P) && P.to > 0) sink(P, (i % 5) * 0.06); });
       G.growTo = 0; G.floorTo = 0; OBJ.chandTo = 0;
       { let n = 0; for (const F of [...OBJ.all, OBJ.altA, OBJ.altB, ...SX.all]) if (!(key === 'p2' && F === SX.boy)) { if (F.root.visible) popOut(F, Math.min(0.3, 0.05 * n++)); else popOut(F); } }
-      Object.assign(SX, { liftTo: 0, photoTo: 0, vz: null, markTo: 0, balTo: 0 }); SX.chop.visible = false; SX.spade.visible = false; SX.pencil.visible = false;
+      Object.assign(SX, { liftTo: 0, photoTo: 0, wishTo: 0, vz: null, markTo: 0, balTo: 0 }); SX.chop.visible = false; SX.pencil.visible = false;
       for (const p of SX.plates) p.visible = false;
       wordsOut(); ghostsOut(); REPLAY.kind = null; for (const k in TMP_ST) delete TMP_ST[k];
       for (const k of MAIN) { RIM[k].to = 0; RIM[k].pulse = -1; RINGS[k].holdTo = 0; } GZ.to = 0; GZ.until = 0; WAVE.t = -1; WAVE.m.material.opacity = 0;
@@ -299,7 +344,7 @@
     const auto2 = (ref, text) => { for (const g of GW) if (!g.tap) g.out = true; PH.phrase(ref, text, 'auto'); };          // 读到关键短语：它从它说的那个人、那样东西身上升起来
     const PX = {
       p1: {
-        anchors: { folk: () => bdV(B1.cal.x + 0.02, 0.30, B1.cal.z), bal: () => bdTop(SX.boy), chopin: (t) => (/noodle/.test(t || '') ? bdV(B1.table.x - 0.08, 0.45, B1.table.z) : /photo/.test(t || '') ? bdV(B1.tripod.x - 0.08, 0.35, B1.tripod.z) : /big tree/.test(t || '') ? toTH(SX.pc.tree.g, 0, 0.47, 0.05) : bdV(B1.sap.x + 0.04, 0.34, B1.sap.z)) },
+        anchors: { folk: () => bdV(B1.cal.x + 0.02, 0.30, B1.cal.z), bal: () => bdTop(SX.boy), chopin: (t) => (/noodle/.test(t || '') ? bdV(B1.table.x - 0.08, 0.45, B1.table.z) : /photo/.test(t || '') ? bdV(B1.tripod.x - 0.08, 0.35, B1.tripod.z) : /big tree/.test(t || '') ? toTH(SX.pc.tree.g, 0, 0.47, 0.05) : bdV(B1.wish.x, B1.wish.y + 0.13, B1.wish.z)) },
         beats: [
           { at: 0, run: () => { bdStart(); bdReset1(); SX.boy.grow = SX.boy.growTo = 1; rise(SX.pc.f1, 0); rise(SX.pc.houseL, 0.4); rise(SX.pc.houseR, 0.55); rise(SX.pc.tree, 0.7); mood('day'); bdPut(SX.boy, B1.seat, bdCam(B1.seat.x, B1.seat.z), 0.5); bdPoseSet(SX.boy, { sit: 1 }); rise(SX.pc.stool, 0.3); rise(SX.pc.table, 0.4); look('bal', () => bdTop(SX.boy, -0.1), { ang: 0.2, I: 0.7 }); } },          // My birthday：村里的空地铺开，小明坐在小方桌后面
           { at: 3, run: () => { rise(SX.pc.cal, 0); look('folk', () => toTH(SX.pc.cal.g, 0, 0.1, 0), { ang: 0.18, I: 0.8 }); } },          // on 13th June：台历立起来，翻在 6 月 13 日
@@ -316,14 +361,12 @@
           { at: 41, run: () => { for (const F of [SX.boy, SX.dad, SX.mom]) setFace(F, 'smile'); SX.photoTo = 2; } },          // I like taking photos：照片从相机那儿浮起来、变大
           { at: 46, run: () => { turnTo(SX.boy, -0.1, 0.06); bdPoseSet(SX.boy, { up: 1 }); look('chopin', () => SX.pc.photo.g.position.clone(), { ang: 0.2, I: 0.8 }); } },          // they help me remember：他抬头看着照片
           { at: 50, run: () => { setFace(SX.boy, 'joy'); } },          // fun times：他看着照片笑起来
-          { at: 55, run: () => { SX.photoTo = 3; SX.boy.lookTo = 0; bdPoseSet(SX.boy, {}); setFace(SX.boy, 'smile'); sink(SX.pc.tripod, 0); sink(SX.pc.table, 0.15); sink(SX.pc.stool, 0.25); sink(SX.pc.bowl, 0.1); popOut(SX.dad, 0.3); popOut(SX.mom, 0.4); walkTo(SX.boy, B1.dig, 1.0, 0.2, [B1.sap.x, B1.sap.z]); } },          // This year：照片挂到树干上，桌子收走，他走到右前方
-          { at: 60, run: () => { rise(SX.pc.sap, 0); SX.spade.visible = true; bdPoseSet(SX.boy, { dig: 1 }); setFace(SX.boy, 'focus'); look('chopin', () => toTH(SX.pc.sap.g, 0, 0.05, 0), { ang: 0.25, I: 0.9 }); auto2('chopin', 'plant a small tree'); } },          // plant a small tree：他挖坑，土堆隆起来
-          { at: 62, run: () => { SX.sapTo = 1; } },          // a small tree：小树苗立起来
-          { at: 64, run: () => { SX.spade.visible = false; bdPoseSet(SX.boy, {}); setFace(SX.boy, 'smile'); turnTo(SX.boy, B1.sap.x - 0.05, B1.sap.z + 1); } },
-          { at: 66, run: () => { rise(SX.pc.tag, 0); look('folk', () => toTH(SX.pc.tag.g, 0, 0.05, 0), { ang: 0.18, I: 0.9 }); } },          // for my 14th birthday：小树前插上一块写着 14 的木牌
-          { at: 71, run: () => { turnTo(SX.boy, B1.sap.x, B1.sap.z); SX.boy.measT = toTH(SX.pc.sap.g, 0, 0.1, 0); bdPoseSet(SX.boy, { meas: 1 }); } },          // watch：他把手放到小树顶上
-          { at: 73, run: () => { SX.sapGrowTo = 1; SX.boy.growTo = 1.12; look('chopin', () => toTH(SX.pc.sap.g, 0, 0.12, 0), { ang: 0.32, I: 0.9 }); } },          // grow with me：小树一节节长高，他也跟着长高
-          { at: 76, run: () => { bdPoseSet(SX.boy, {}); turnTo(SX.boy, B1.dig.x - 0.1, B1.dig.z + 1); } },          // When is your birthday?：他转过来对着我们
+          { at: 55, run: () => { SX.photoTo = 3; SX.boy.lookTo = 0; bdPoseSet(SX.boy, {}); setFace(SX.boy, 'smile'); sink(SX.pc.tripod, 0); sink(SX.pc.table, 0.15); sink(SX.pc.stool, 0.25); sink(SX.pc.bowl, 0.1); popOut(SX.dad, 0.3); popOut(SX.mom, 0.4); walkTo(SX.boy, B1.thinking, 1.0, 0.2, [B1.wish.x, B1.wish.z]); } },          // This year：照片挂到树干上，桌子收走，他走到右前方
+          { at: 58, run: () => { SX.wishTo = 1; bdPoseSet(SX.boy, { think: 1, up: .8 }); look('bal', () => bdTop(SX.boy), { I: .8 }); } },
+          { at: 60, run: () => { SX.plantTo = 1; auto2('chopin', 'plant a small tree'); } },
+          { at: 71, run: () => { bdPoseSet(SX.boy, { think: .55, up: 1 }); } },
+          { at: 73, run: () => { SX.growTo = 1; } },
+          { at: 76, run: () => { SX.wishTo = 0; bdPoseSet(SX.boy, {}); turnTo(SX.boy, B1.thinking.x - 0.1, B1.thinking.z + 1); } },          // 问读者时想象渐淡
           { at: 79, run: () => { bdPoseSet(SX.boy, { ask: 1 }); setFace(SX.boy, 'joy'); look('bal', () => bdTop(SX.boy, -0.1), { ang: 0.2, I: 0.8 }); } },
           { at: 82, run: () => { setFace(SX.boy, 'smile'); } },
         ],
@@ -332,12 +375,13 @@
       p2: {
         anchors: { folk: () => bdV(B1.cal.x + 0.02, 0.30, B1.cal.z), bal: () => bdTop(SX.judy), chopin: (t) => (/party/.test(t || '') ? bdV(-0.32, 0.49, -0.22) : /wish|candles/.test(t || '') ? toTH(SX.pc.rtable.g, /wish/.test(t) ? -0.16 : 0.04, /wish/.test(t) ? 0.39 : 0.47, -0.02) : /height/.test(t || '') ? toTH(SX.doorG, -0.025, 0.42, 0) : toTH(SX.pc.cake.g, 0, 0.2, 0)) },
         beats: [
-          { at: 0, run: () => { bdStart(); bdReset2(); if (SX.pc.f1.to === 0) rise(SX.pc.f1, 0); if (!SX.pc.cal.g.visible || SX.pc.cal.to === 0) rise(SX.pc.cal, 0.2); if (SX.pc.sap.to === 0) { rise(SX.pc.sap, 0); rise(SX.pc.tag, 0.1); SX.sapK = SX.sapTo = 1; SX.sapGrow = SX.sapGrowTo = 1; }
-              if (!SX.boy.root.visible || SX.boy.sxPop?.out) { SX.boy.growTo = 1.12; SX.boy.grow = 1.12; bdPut(SX.boy, B1.dig, [B1.sap.x, B1.sap.z]); }
-              bdPoseSet(SX.boy, {}); turnTo(SX.boy, 0.45, 0.25); bdPut(SX.judy, bdV(0.4, 0, 0.17), [B1.sap.x, B1.sap.z], 0.25); look('chopin', () => toTH(SX.pc.sap.g, 0, 0.12, 0), { ang: 0.3, I: 0.8 }); } },          // It’s a great idea：小明和他的小树还在，朱迪来到旁边
-          { at: 2, run: () => { bdPoseSet(SX.judy, { thumb: 1 }); setFace(SX.judy, 'joy'); } },          // great idea：她竖起大拇指
+          { at: 0, run: () => { bdStart(); bdReset2(); if (SX.pc.f1.to === 0) rise(SX.pc.f1, 0); if (!SX.pc.cal.g.visible || SX.pc.cal.to === 0) rise(SX.pc.cal, 0.2);
+              if (!SX.boy.root.visible || SX.boy.sxPop?.out) bdPut(SX.boy, B1.thinking, [B1.wish.x, B1.wish.z]);
+              bdPoseSet(SX.boy, {}); turnTo(SX.boy, 0.45, 0.25); bdPut(SX.judy, bdV(0.4, 0, 0.17), [B1.wish.x, B1.wish.z], 0.25); look('bal', () => bdTop(SX.judy), { I: .8 }); } },
+          { at: 2, run: () => { bdPoseSet(SX.judy, { thumb: 1, up: .65 }); setFace(SX.judy, 'joy'); } },
+          { at: 3, run: () => { SX.wishTo = .75; SX.plantTo = 1; SX.growTo = .65; } },          // idea：再看见小明刚才想象的树
           { at: 9, run: () => { setFace(SX.boy, 'joy'); } },          // your birthday：说的是小明
-          { at: 11, run: () => { bdPoseSet(SX.judy, {}); setFace(SX.judy, 'smile'); popOut(SX.boy, 0); sink(SX.pc.sap, 0.1); sink(SX.pc.tag, 0.15); rise(SX.pc.f2, 0); sink(SX.pc.f1, 0.2); rise(SX.pc.room, 0.4); walkTo(SX.judy, B2.judy, 1.05, 0.65, bdCam(B2.judy.x, B2.judy.z)); look('bal', () => bdTop(SX.judy, -0.1), { ang: 0.2, I: 0.7 }); } },          // My birthday：换到她家，木地板铺满，墙和门立起来
+          { at: 11, run: () => { bdPoseSet(SX.judy, {}); setFace(SX.judy, 'smile'); popOut(SX.boy, 0); SX.wishTo = 0; rise(SX.pc.f2, 0); sink(SX.pc.f1, 0.2); rise(SX.pc.room, 0.4); walkTo(SX.judy, B2.judy, 1.05, 0.65, bdCam(B2.judy.x, B2.judy.z)); look('bal', () => bdTop(SX.judy, -0.1), { ang: 0.2, I: 0.7 }); } },          // My birthday：换到她家，木地板铺满，墙和门立起来
           { at: 15, run: () => { bdCalTo('JULY', '28'); auto2('folk', '28th July'); look('folk', () => toTH(SX.pc.cal.g, 0, 0.1, 0), { ang: 0.18, I: 0.8 }); } },          // on 28th July：台历翻到 7 月 28 日
           { at: 19, run: () => { rise(SX.pc.rtable, 0); rise(SX.pc.balloons, 0.3); SX.balTo = 1; } },          // have a party：圆桌、气球
           { at: 20, run: () => { auto2('chopin', 'have a party'); } },
@@ -399,7 +443,7 @@
           ph.g.position.copy(p); ph.s = s; ph.g.rotation.set(0, 0, Math.sin(t * 1.2) * 0.03 * (k < 2.9 ? 1 : 0)); }
         else if (SX.photoTo === 0 && ph.to === 0 && ph.t < 0.01) ph.g.visible = false; }
       SX.shadeK = damp(SX.shadeK, SX.vz === 'under' && SX.pc.tree.g.visible ? 1 : 0, 4, dtR); SX.shade.visible = SX.shadeK > 0.01; if (SX.shade.visible) SX.shade.material.opacity = 0.28 * SX.shadeK;
-      SX.sapK = damp(SX.sapK, SX.sapTo, 2.5, dt); SX.sapGrow = damp(SX.sapGrow, SX.sapGrowTo, 3.5, dt); if (SX.pc.sap.g.visible) { const s = Math.max(0.001, back(clamp01(SX.sapK)) * (1 + 1.25 * SX.sapGrow)); SX.sapT.scale.set(s * (1 + 0.25 * SX.sapGrow), s, s * (1 + 0.25 * SX.sapGrow)); if (SX.boy.measT) SX.boy.measT = toTH(SX.pc.sap.g, 0, 0.004 + 0.095 * s, 0); }
+      bdUpdateWish(dt);
       // 第 2 段：气球、蛋糕、蜡烛、吹灭、分蛋糕、拆礼物、身高线
       SX.balK = damp(SX.balK, SX.balTo, 2, dt); for (const b of SX.balloons) b.j.position.y = b.y * (0.4 + 0.6 * SX.balK) + Math.sin(t * 1.3 + b.i * 2) * 0.006;
       { const cg = SX.pc.cake.g; if (SX.cakeMode === 'carry' && SX.jmom.root.visible) { SX.jmom.root.updateMatrixWorld(true); const p = toTH(SX.jmom.spine, 0, 0.15 * SX.jmom.H, 0.22 * SX.jmom.H); cg.position.copy(p); }
@@ -422,8 +466,8 @@
     const LESSON_VIZ = (name) => { SX.vz = name; SX.vzT = 0; };          // 点词时这一课专门做的效果：under = 大树的树荫罩住一家人；years = 门上每年一道的线从低到高亮一遍
     const LESSON_ENTS = () => { const pc = SX.pc; return {          // 画面里能点、能亮的东西（词卡、点词用）
       boy: [SX.boy.root], cal: [pc.cal.g], noodles: [SX.noodleG], eggs: [SX.eggG], strand: [SX.strand], eating: [SX.boy.root, pc.bowl.g], family: [SX.dad.root, SX.mom.root], together: [SX.boy.root, SX.dad.root, SX.mom.root], shot: [pc.tripod.g, pc.photo.g], photo: [pc.photo.g],
-      tree: [pc.tree.g], village: [pc.houseL.g, pc.houseR.g], sapling: [pc.sap.g], tag: [pc.tag.g], planting: [SX.boy.root, pc.sap.g], watching: [SX.boy.root, pc.sap.g], lookphoto: [SX.boy.root, pc.photo.g],
-      xm: [SX.boy.root], judy: [SX.judy.root], idea: [pc.sap.g], party: [pc.rtable.g, pc.balloons.g, SX.fr1.root, SX.fr2.root], friends: [SX.fr1.root, SX.fr2.root], mom: [SX.jmom.root], cake: SX.wedges.filter((w) => w.visible), madeCake: [SX.jmom.root, ...SX.wedges], everyone: [SX.judy.root, SX.fr1.root, SX.fr2.root, SX.jmom.root],
+      tree: [pc.tree.g], village: [pc.houseL.g, pc.houseR.g], wishTree: [SX.wish.tree], watching: [SX.boy.root, SX.wish.tree], lookphoto: [SX.boy.root, pc.photo.g],
+      xm: [SX.boy.root], judy: [SX.judy.root], idea: [SX.wish.tree], party: [pc.rtable.g, pc.balloons.g, SX.fr1.root, SX.fr2.root], friends: [SX.fr1.root, SX.fr2.root], mom: [SX.jmom.root], cake: SX.wedges.filter((w) => w.visible), madeCake: [SX.jmom.root, ...SX.wedges], everyone: [SX.judy.root, SX.fr1.root, SX.fr2.root, SX.jmom.root],
       candles: SX.candles.map((c) => c.j), blow: [SX.judy.root, ...SX.candles.map((c) => c.j)], kids: [SX.judy.root, SX.fr1.root, SX.fr2.root], eat: [SX.judy.root, SX.fr1.root, SX.fr2.root, ...SX.plates], gifts: [SX.gifts[2], SX.gifts[0], SX.gifts[1]], opening: [SX.judy.root, pc.gifts.g],
       dad: [...SX.jdad.spine.children, ...SX.jdad.thigh], marking: [SX.jdad.root, SX.newMark], height: [SX.judy.root, SX.newMark], door: [SX.doorG], newMark: [SX.newMark], marks: [...SX.marks.map((m) => m.m), SX.newMark], lookMarks: [SX.judy.root, ...SX.marks.map((m) => m.m), SX.newMark],
     }; };

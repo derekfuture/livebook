@@ -264,38 +264,38 @@
     "focus": 59
    },
    "60": {
-    "ent": "planting",
+    "ent": "wishTree",
     "focus": 62,
     "play": 60
    },
    "61": {
-    "ent": "sapling",
+    "ent": "wishTree",
     "focus": 63
    },
    "62": {
-    "ent": "sapling",
+    "ent": "wishTree",
     "focus": 63
    },
    "63": {
-    "ent": "sapling",
+    "ent": "wishTree",
     "focus": 63
    },
    "64": {
-    "ent": "sapling",
+    "ent": "wishTree",
     "focus": 67,
-    "ground": "tag",
+    "ground": "cal",
     "play": false
    },
    "65": {
-    "ent": "tag",
+    "ent": "boy",
     "focus": 67
    },
    "66": {
-    "ent": "tag",
+    "ent": "",
     "focus": 67
    },
    "67": {
-    "ent": "tag",
+    "ent": "",
     "focus": 67
    },
    "68": {
@@ -316,16 +316,16 @@
     "play": false
    },
    "72": {
-    "ent": "sapling",
+    "ent": "wishTree",
     "focus": 72
    },
    "73": {
-    "ent": "sapling",
+    "ent": "wishTree",
     "focus": 75,
     "play": 73
    },
    "74": {
-    "ent": "sapling",
+    "ent": "wishTree",
     "focus": 75,
     "ground": "boy",
     "play": false
@@ -374,15 +374,14 @@
   "pins": {
    "boy": "I",
    "tree": "big tree",
-   "sapling": "small tree",
+   "wishTree": "small tree",
    "cal": "13th June",
    "noodles": "birthday noodles",
    "eggs": "eggs",
    "strand": "Long noodles",
    "family": "my family",
    "photo": "photo",
-   "village": "our village",
-   "tag": "14th birthday"
+   "village": "our village"
   },
   "pick": [
    "boy",
@@ -394,8 +393,7 @@
    "photo",
    "tree",
    "village",
-   "sapling",
-   "tag"
+   "wishTree"
   ]
  },
  "p2": {
@@ -421,22 +419,22 @@
     "focus": 4
    },
    "5": {
-    "ent": "sapling",
+    "ent": "wishTree",
     "focus": 7,
     "play": false
    },
    "6": {
-    "ent": "sapling",
+    "ent": "wishTree",
     "focus": 7
    },
    "7": {
-    "ent": "sapling",
+    "ent": "wishTree",
     "focus": 7
    },
    "8": {
-    "ent": "sapling",
+    "ent": "wishTree",
     "focus": 10,
-    "ground": "tag",
+    "ground": "cal",
     "play": false
    },
    "9": {
@@ -444,7 +442,7 @@
     "focus": 9
    },
    "10": {
-    "ent": "tag",
+    "ent": "",
     "focus": 10
    },
    "11": {
@@ -806,19 +804,18 @@
    "dad": "father",
    "friends": "friends",
    "xm": "your",
-   "sapling": "tree",
+   "wishTree": "tree",
    "cal": "28th July",
    "cake": "cake",
    "candles": "candles",
    "gifts": "gifts",
    "door": "door",
-   "marks": "marks",
-   "tag": "birthday"
+   "marks": "marks"
   },
   "pick": [
    "xm",
    "judy",
-   "sapling",
+   "wishTree",
    "cal",
    "friends",
    "mom",
@@ -827,8 +824,7 @@
    "gifts",
    "dad",
    "door",
-   "marks",
-   "tag"
+   "marks"
   ]
  }
 }
