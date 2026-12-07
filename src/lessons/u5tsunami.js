@@ -840,7 +840,7 @@ export default {
     //   be going to：Tilly 指着海喊，远处的海面微微抬起，浪还没来。水墙从左边立起、往右压过来，人群往右后方的高地跑；水拍到酒店的那一刻，妈妈到了高地上。
     const LESSON_SKY = true;
     const LESSON_PHRASE = 0.30;
-    const SX = { pops: new Set(), walks: [] };
+    const SX = { pops: new Set(), walks: [], clsTail: 0 };
     // ── 尺寸：台面坐标 x 右、z 朝镜头、y 上
     const TS = { H: 0.132, SEA: 0.03, DIR: [0, 0.56, 0.83], CZ: -0.02, RX: 0.36, RZ: 0.235 };
     const tsSS = (t) => t * t * (3 - 2 * t), tsC = (t) => Math.min(1, Math.max(0, t)), tsLerp = (a, b, k) => a + (b - a) * k;
@@ -1275,7 +1275,7 @@ export default {
     };
     // ── 时间点（秒，跟朗读对齐）
     const T1 = { fam: 3.3, all: 9.2, notice: 19.9, froth0: 21.5, froth1: 24.4, saw: 25.7, in1: 28.4 };
-    const T2 = { rem: 1.46, cls0: 3.3, cls1: 4.4, teach: 5.7, quake: 7.18, wave0: 8.64, wave1: 10.2, word: 10.3 };
+    const T2 = { rem: 1.46, cls0: 3.3, cls1: 4.4, teach: 5.7, quake: 7.18, wave0: 8.64, wave1: 10.2, word: 10.3, end: 10.9 };
     const T3 = { cry: 0.0, cried: 4.18, lift0: 2.0, lift1: 4.0, doubt: 6.9, onward: 7.98, refuse: 11.18, refuse1: 13.0, mum: 15.2, rest: 17.72 };
     const T4 = { told: 2.38, shock: 6.14, radio0: 7.2, radio1: 10.0, jump: 13.06, rush: 15.2, panic: 17.34, run: 19.1, saw: 22.46, wall: 23.28 };
     const T5 = { mum0: 2.0, hit: 8.24, safe: 14.8 };
@@ -1312,9 +1312,18 @@ export default {
       SX.lie.forEach((S, i) => { const k = appear(i + 3); S.F.root.visible = k > 0.005; S.F.fade = k; if (S.F.root.visible) { if (S.towel) tsSitTowel(S, t, dt); else tsLie(S, t, dt); } if (S.book) S.book.visible = S.F.root.visible; });
     };
     const tsHideExtra = () => { for (const F of SX.guests) F.root.visible = false; SX.guard.root.visible = false; SX.whistle.visible = false; SX.radio.visible = false; };
-    const tsCls = (k) => { SX.cls.visible = k > 0.003; SX.clsIn.scale.set(0.82, 0.82 * Math.max(0.001, tsSS(k)), 0.82); SX.clsIn.position.y = -0.01 * (1 - k); };          // 教室从书页上升起 / 收回书里
+    const tsCls = (k, focus = 0) => {
+      SX.cls.visible = k > 0.003;
+      SX.cls.scale.setScalar(1 + 1.85 * focus);
+      SX.cls.position.set(0.47 - 0.175 * focus, 0.075 * focus, 0.07 + 0.16 * focus);
+      SX.cls.rotation.y = -0.35 + 0.28 * focus;
+      SX.clsIn.scale.set(0.82, 0.82 * Math.max(0.001, tsSS(k)), 0.82);
+      SX.clsIn.position.y = -0.01 * (1 - k);
+    };
     const tsClsPeople = (T, dt, pointK) => {
-      const Te = SX.teacher; Te.root.visible = true; Te.root.position.set(-0.075, 0.008, -0.03); Te.baseY = 0.008; Te.root.rotation.y = 0.5; Te.pointT = toTH(SX.boardFace, 0.01, 0, 0); poseSet(Te, { point: pointK, talk: 1 - pointK }); poseTick(Te, SX.t, dt); tsFace(Te, 'smile');
+      const Te = SX.teacher; Te.root.visible = true; Te.root.position.set(-0.075, 0.008, -0.03); Te.baseY = 0.008; Te.root.rotation.y = 0.5;
+      Te.pointT = CUR === 'p2' ? toTH(SX.boardFace, -0.025, -0.021, 0) : toTH(SX.boardFace, 0.01, 0, 0);
+      poseSet(Te, { point: pointK, talk: 1 - pointK }); poseTick(Te, SX.t, dt); tsFace(Te, 'smile');
       SX.kidsM.forEach((F, i) => { const dsk = SX.desks[i]; F.root.visible = true; F.root.position.set(dsk.position.x, 0.008, dsk.position.z + 0.022); F.baseY = 0.008; F.root.rotation.y = Math.PI; poseSet(F, { sit: 1 }); poseTick(F, SX.t, dt); for (const j of [0, 1]) F.shin[j].rotation.x += 1.45; F.root.position.y = 0.008 - poseLegDrop(F) + 0.004; });
     };
     // ── 第 1 段
@@ -1338,20 +1347,27 @@ export default {
       for (const k of ['mum', 'holly', 'dad']) { if (o.skip && o.skip.includes(k)) continue; const Fm = SX[k], [x, z] = famEnd(k); tsStand(Fm, x, z, Math.atan2(tx - x, tz - z), dt, o[k] || {}); Fm.fade = 1; }
     };
     // ── 第 2 段：remembered——Tilly 愣住；两周前的教室从书页上升起，老师在黑板前讲：海底地震 → 浪变高
-    const tsP2 = (T, t, dt) => {
+    const tsP2 = (T, t, dt, dtReal) => {
       SEA.froth = 1; SEA.rise = 0.0025 + 0.0006 * tsRk(T, 0, 10.9); SEA.swash = 0; SEA.speed = 0.036; SEA.amp = 0.006; SEA.lift = 0; SEA.wall = 0; SX.hitK = 0;
       tsHideExtra(); tsBeachLoop(T, t, dt, () => 1);
       const F = SX.tilly, [x, z] = famEnd('tilly'), th = tsRk(T, T2.rem, T2.rem + 0.4); F.fade = 1;
       tsStand(F, x, z, YAW_SEA + 0.25 * th, dt, { think: th }); F.lookTo = 0; tsFace(F, T < T2.rem ? 'focus' : 'focus');
       tsFamAtShore(T, dt);
-      tsCls(tsRk(T, T2.cls0, T2.cls1)); if (SX.cls.visible) tsClsPeople(T, dt, tsWin(T, T2.quake - 0.4, T2.quake, 99, 100));
+      // 逐句、逐段朗读在句末会停住音频，收回教室的余动画照常走完。
+      const tail = Math.max(0, T - T2.end);
+      SX.clsTail = T >= T2.end && (S.endFreeze || S.contT) ? Math.min(1, Math.max(tail, SX.clsTail + dtReal)) : tail;
+      const closeT = T2.end + SX.clsTail;
+      const raised = tsRk(T, T2.cls0, T2.cls1) * (1 - tsRk(closeT, T2.end + 0.25, T2.end + 0.95));
+      const focus = tsRk(T, T2.cls1, T2.teach + 0.42) * (1 - tsRk(closeT, T2.end, T2.end + 0.8));
+      tsCls(raised, focus);
+      if (SX.cls.visible) tsClsPeople(T, dt, tsRk(T, T2.quake - 0.4, T2.quake));
       tsBoard(tsRk(T, T2.quake, T2.quake + 0.6), tsRk(T, T2.wave0, T2.wave1), T >= T2.word);
     };
     // ── 第 3 段：I know what’s going to happen!——Tilly 指着海喊，远处的海面微微抬起；家人不信；她一步也不肯走；妈妈一个人往前走，其余人回酒店
     const tsP3 = (T, t, dt) => {
       SEA.froth = 1; SEA.rise = 0.0031; SEA.swash = 0; SEA.speed = 0.04; SEA.amp = 0.0065; SEA.lift = 0.011 * tsRk(T, T3.lift0, T3.lift1); SEA.wall = 0; SX.hitK = 0;
       tsHideExtra(); tsBeachLoop(T, t, dt, () => 1);
-      { const k = 1 - tsRk(T, 0, 0.9); tsCls(k); if (k > 0.003) tsClsPeople(T, dt, 0); tsBoard(1, 1, true); }          // 读完上一句，回忆收回书里
+      tsCls(0);
       const F = SX.tilly, [tx, tz] = famEnd('tilly'), [dx, dz] = famEnd('dad');
       const ret = [[T3.rest, tx, tz], [T3.rest + 1.92, TER[0] - 0.03, TER[1] + 0.005]];
       if (T < T3.rest) {
@@ -1469,7 +1485,11 @@ export default {
         tableau: [() => { RIM.bal.to = 0.3; }, () => { RIM.folk.to = 0.25; }, () => { RIM.folk.to = 0.25; }, () => { RIM.bal.to = 0.35; }, () => { RIM.chopin.to = 0.35; }, () => { RIM.chopin.to = 0.35; }],
       },
       p2: {
-        anchors: { bal: () => tsTop(SX.tilly, 0.105), folk: () => tsTop(SX.dad, 0.05), chopin: (text) => /explained/.test(text) ? toTH(SX.cls, -0.060, 0.19, -0.028) : CLS_TOP() },
+        anchors: { bal: () => tsTop(SX.tilly, 0.105), folk: () => tsTop(SX.dad, 0.05), chopin: (text) => {
+          if (/explained/.test(text)) return toTH(SX.clsIn, -0.075, 0.17, -0.03);
+          if (/waves/.test(text)) return toTH(SX.boardFace, 0.02, 0.065, 0);
+          return CLS_TOP();
+        } },
         beats: [
           { at: 0, run: () => { tsPlace(); mood('tsMorn', FF ? 50 : 1); look('bal', () => tsTop(SX.tilly, -0.05)); } },
           { at: 3, run: () => { auto2('bal', 'remembered'); } },          // 愣住
@@ -1530,7 +1550,7 @@ export default {
       SX.placeK = SX.placeTo > SX.placeK ? Math.min(SX.placeTo, SX.placeK + dt / 1.4) : Math.max(SX.placeTo, SX.placeK - dt / 0.8);
       if (SX.place.visible) { SX.place.scale.set(1, Math.max(0.001, tsSS(SX.placeK)), 1); if (SX.placeTo === 0 && SX.placeK <= 0) SX.place.visible = false; }
       if (SX.on && SX.on === CUR) {
-        const T = tNow(); ({ p1: tsP1, p2: tsP2, p3: tsP3, p4: tsP4, p5: tsP5, p6: tsP6 })[CUR](T, t, dt);
+        const T = tNow(); ({ p1: tsP1, p2: tsP2, p3: tsP3, p4: tsP4, p5: tsP5, p6: tsP6 })[CUR](T, t, dt, dtR);
         for (const [i, row] of SX.farCrowd.entries()) {
           const arrival = CUR === 'p4' ? tsRk(T, 19 + i * 0.45, 21 + i * 0.45) : Number(CUR >= 'p5');
           row.visible = arrival > 0; row.material.opacity = arrival;
