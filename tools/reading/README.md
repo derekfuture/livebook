@@ -49,6 +49,7 @@ LB_PORT=5223 node tools/qa.mjs <id> --flow                           # 流程测
 ```
 node tools/reading/check/allwords.mjs <id> [段,段]   # 每个词都真点一遍：词卡对不对、它指的东西那一刻看不看得见、再演一遍该有才有
 node tools/reading/check/pickall.mjs <id> [段,段]    # 每样能点的东西：先点一个指它的词，再点画面，看弹出的是不是它的名字
+python3 tools/reading/check/coverage.py <id>         # 实词有没有画面：没指到东西、也没在 entmap 写 "card": "理由" 的实词全列出来，有漏就不能交付
 OUT=<目录> node tools/reading/check/cast.mjs <id>      # 录每次换段的帧
 python3 tools/reading/check/flash.py <目录>/meta.json  # 按帧找闪烁
 ```
