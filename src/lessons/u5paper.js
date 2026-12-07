@@ -1145,7 +1145,7 @@ export default {
       SX.printG = piece((() => { const g = new THREE.Group(); mesh(box(0.13, 0.04, 0.09), fgM(0x6a4630, 0.7), g, 0, 0.02, 0); SX.prSheet = mesh(box(0.07, 0.002, 0.09), roleM('chopin', 0xfbf6e8, 0.9), g, 0.0, 0.041, 0); SX.prInk = decal(g, new THREE.PlaneGeometry(0.06, 0.08), hanTex(120, 160, 4, 5, { ink: 'rgba(28,20,16,0.95)', k: 0.7 }), (SX.dec5 = [])); SX.prInk.rotation.x = -Math.PI / 2; SX.prInk.position.set(0, 0.0425, 0);
         SX.blockP = joint(g, 0, 0.14, 0); mesh(box(0.065, 0.025, 0.085), roleM('folk', 0x8a5a3a, 0.75), SX.blockP, 0, 0, 0); mesh(box(0.06, 0.004, 0.08), roleM('folk', 0xa8282e, 0.6), SX.blockP, 0, -0.0145, 0); mesh(cyl(0.008, 0.008, 0.03, 10), roleM('folk', 0x5a3a26, 0.7), SX.blockP, 0, 0.026, 0);          // 雕版：底面刷了红墨
         pickBox('folk', g, 0.13, 0.17, 0.09, 0, 0.08, 0); return g; })(), -0.3, 0.17, false);
-      { const N = 72; const g = joint(TH, 0.02, 0, 0.19); g.visible = false; const pal = [0xa8322f, 0x2f4f6f, 0xd9c79a, 0x3e5e46, 0x7a4a3a, 0xf0e6cf, 0x4a4a62, 0xb7862e]; SX.bk = { g, items: [], list: [] }; for (let i = 0; i < N; i++) { const st = i % 6, lv = Math.floor(i / 6), w = 0.056 + ((i * 7) % 3) * 0.005, d = 0.042 + ((i * 3) % 3) * 0.004; SX.bk.list.push({ p: new V3([-0.13, -0.075, -0.02, 0.035, 0.09, 0.145][st] + Math.sin(i * 1.3) * 0.003, 0.005 + lv * 0.0102, [0.01, -0.025, 0.02, -0.015, 0.012, -0.02][st]), ry: Math.sin(i * 2.1) * 0.15 }); const book = mesh(box(w, 0.0095, d), roleM('folk', pal[(i * 5) % pal.length], 0.75), g); book.userData.noFrame = true; SX.bk.items.push(book); } pickBox('folk', g, 0.34, 0.13, 0.1, 0.0, 0.065, 0); SX.know = glowSp(0xffd890, 0.9); SX.know.position.set(0.0, 0.12, 0); SX.know.scale.setScalar(0.5); g.add(SX.know); }          // 四摞书，一本本落下来
+      { const N = 72; const g = joint(TH, 0.025, 0, 0.12); g.visible = false; const pal = [0xa8322f, 0x2f4f6f, 0xd9c79a, 0x3e5e46, 0x7a4a3a, 0xf0e6cf, 0x4a4a62, 0xb7862e]; SX.bk = { g, items: [], list: [] }; for (let i = 0; i < N; i++) { const st = i % 6, lv = Math.floor(i / 6), w = 0.056 + ((i * 7) % 3) * 0.005, d = 0.042 + ((i * 3) % 3) * 0.004; SX.bk.list.push({ p: new V3([-0.13, -0.075, -0.02, 0.035, 0.09, 0.145][st] + Math.sin(i * 1.3) * 0.003, 0.005 + lv * 0.0102, [0.01, -0.025, 0.02, -0.015, 0.012, -0.02][st]), ry: Math.sin(i * 2.1) * 0.15 }); const book = mesh(box(w, 0.0095, d), roleM('folk', pal[(i * 5) % pal.length], 0.75), g); book.userData.noFrame = true; SX.bk.items.push(book); } pickBox('folk', g, 0.34, 0.13, 0.1, 0.0, 0.065, 0); SX.know = glowSp(0xffd890, 0.9); SX.know.position.set(0.0, 0.12, 0); SX.know.scale.setScalar(0.5); g.add(SX.know); }          // 六摞书，一本本落在地图上
     };
     const buildMore = () => {
       frameBox('stage', -0.02, 0.23, 0.0, 0.8, 0.41, 0.85, TH); frameBox('stageC', -0.02, 0.21, 0.09, 0.8, 0.45, 1.03, TH);          // 五段共用的取景
@@ -1321,7 +1321,7 @@ export default {
         anchors: {
           chopin: (t) => (/paper$/.test(t || '') ? new V3(-0.3, 0.2, 0.17) : new V3(LON(112), 0.24, LAT(34))),
           bal: (t) => (/12th/.test(t || '') ? new V3(-0.2, 0.3, -0.05) : /Chinese/.test(t || '') ? new V3(LON(112), 0.26, LAT(34)) : /neighbour/.test(t || '') ? new V3(0.27, 0.2, -0.06) : /Europe/.test(t || '') ? new V3(-0.28, 0.24, -0.07) : /Arab/.test(t || '') ? new V3(LON(44), 0.2, LAT(33)) : /^we$/.test(t || '') ? head(SX.kid, 0.1) : new V3(0, 0.26, 0.0)),
-          folk: (t) => (/print/.test(t || '') ? new V3(-0.3, 0.26, 0.17) : new V3(0.02, 0.32, 0.18)),
+          folk: (t) => (/print/.test(t || '') ? new V3(-0.3, 0.26, 0.17) : SX.bk.g.position.clone().add(new V3(0, 0.32, 0))),
         },
         beats: [
           { at: 0, run: () => { onStage(); mood('day'); rise(SX.map5, 0); allDim0(); look('chopin', () => new V3(LON(112), 0.05, LAT(34)), { ang: 0.4, I: 0.4 }); } },          // 地上铺开一条旧地图
@@ -1337,7 +1337,7 @@ export default {
           { at: 37, run: () => { PH.phrase('bal', '12th century', 'auto'); } },
           { at: 41, run: () => { rise(SX.printG, 0); look('folk', () => new V3(-0.3, 0.05, 0.17), { ang: 0.3, I: 0.6 }); } },          // the use of paper and printing：一张纸、一块印版
           { at: 45, run: () => { go('stamp'); } },          // came together：印版压到纸上
-          { at: 52, run: () => { SX.bk.g.visible = true; set('bk', 1, 0.75); look('folk', () => new V3(0.06, 0.1, 0.2), { ang: 0.32, I: 0.6 }); } },          // led to a rapid increase in the number of books：书一本本落下来，堆成几摞
+          { at: 52, run: () => { SX.bk.g.visible = true; set('bk', 1, 0.75); look('folk', () => SX.bk.g.position.clone().add(new V3(0.04, 0.1, 0)), { ang: 0.32, I: 0.6 }); } },          // led to a rapid increase in the number of books：书一本本落下来，堆成几摞
           { at: 61, run: () => { auto2('folk', 'books'); } },
           { at: 66, run: () => { set('know', 1, 1.2); mood('gold'); } },          // a new birth of knowledge：书堆亮起来
           { at: 69, run: () => { auto2('folk', 'knowledge'); } },
@@ -1457,7 +1457,24 @@ export default {
           0.0165 + contact * 0.042 + 0.07 * Math.sin(Math.PI * contact), 0);
         for (const m of SX.dec5) m.opacity = sp >= 0.4 ? 1 : 0;
       }
-      if (SX.bk.g.visible) { const K = vv('bk'); SX.bk.list.forEach((b, i) => { const k = clamp01(K * 1.35 - (i / SX.bk.list.length) * 1.0) * 1.0; const kk = clamp01(k * 6); E4.set(0, b.ry, 0); Q4.setFromEuler(E4); P4.copy(b.p); P4.y += (1 - ease(kk)) * 0.1; const book = SX.bk.items[i]; book.position.copy(P4); book.quaternion.copy(Q4); book.visible = kk > 0.01; }); SX.know.material.opacity = vv('know') * 0.55 * (0.9 + Math.sin(t * 2) * 0.1); if (vv('know') > 0.3 && Math.random() < 0.3) emit(new V3(0.02 + (Math.random() - 0.5) * 0.3, 0.08 + Math.random() * 0.1, 0.19), new THREE.Color(0xffe2a0), 1); if (VT.bk === 0 && K < 0.01) SX.bk.g.visible = false; }
+      if (SX.bk.g.visible) {
+        const K = vv('bk');
+        SX.bk.list.forEach((b, i) => {
+          const fall = ease(clamp01((K * 1.35 - i / SX.bk.list.length) * 6));
+          const book = SX.bk.items[i];
+          book.position.copy(b.p);
+          book.position.y += (1 - fall) * 0.055;
+          book.rotation.y = b.ry;
+          book.scale.setScalar(fall);
+          book.visible = fall > 0;
+        });
+        SX.know.material.opacity = vv('know') * 0.55 * (0.9 + Math.sin(t * 2) * 0.1);
+        if (vv('know') > 0.3 && Math.random() < 0.3) {
+          const spark = SX.bk.g.position.clone().add(new V3((Math.random() - 0.5) * 0.3, 0.08 + Math.random() * 0.1, 0));
+          emit(spark, new THREE.Color(0xffe2a0), 1);
+        }
+        if (VT.bk === 0 && K < 0.01) SX.bk.g.visible = false;
+      }
     };
     // 同一短句中名词和动作共享最晚停点。暂停时保住选词的姿态，播放或跳转重新跟随时间线。
     const LESSON_VIZ = (name) => {

@@ -242,14 +242,23 @@
       base.position.set(0.025,0,-0.04);
       const outline = [[0.319,-0.051],[0.28,-0.009],[0.221,0.005],[0.214,0.126],[-0.03,0.139],[-0.374,0.136],[-0.398,-0.02],[-0.425,-0.27],[-0.41,-0.36],[-0.15,-0.45],[0.18,-0.36],[0.222,-0.175],[0.283,-0.115]];
       const edge = new THREE.CatmullRomCurve3(outline.map(([x,z]) => tmV(x,0,z).sub(base.position)), true);
+      // 上学时只有门外的边线伸长，前沿托住钟脚，后沿与校门的积雪相接。
+      const walkOutline = [...outline];
+      walkOutline[0] = [CLK2.x + 0.036, CLK2.z + 0.012];
+      walkOutline[1] = [CLK2.x - 0.018, CLK2.z + 0.028];
+      walkOutline[2] = [0.271, 0.014];
+      walkOutline[11] = [0.287, -0.184];
+      walkOutline[12] = [0.403, -0.078];
+      const walkEdge = new THREE.CatmullRomCurve3(walkOutline.map(([x,z]) => tmV(x,0,z).sub(base.position)), true);
       const geo = base.top.geometry, points = geo.attributes.position, target = points.clone();
+      const walkOffset = new Float32Array(points.array.length);
       // 同一射线上的顶点共用一个外缘，沿用原雪面的坡度和圆滑收边。
       const rays = new Map(), directions = [];
       for (let i = 0; i < points.count; i++) {
         const x = points.getX(i)/0.44, z = points.getZ(i)/0.305;
         const angle = (Math.atan2(z,x) / (2*Math.PI) + 1) % 1;
         const key = Math.round(angle*100000), radius = Math.hypot(x,z);
-        if (!rays.has(key)) rays.set(key,{ rim: edge.getPoint(angle), radius: 0 });
+        if (!rays.has(key)) rays.set(key,{ rim: edge.getPoint(angle), walk: walkEdge.getPoint(angle), radius: 0 });
         const ray = rays.get(key);
         ray.radius = Math.max(ray.radius, radius);
         directions.push({ray,radius});
@@ -257,18 +266,21 @@
       directions.forEach(({ray,radius}, i) => {
         const f = radius/ray.radius;
         target.setXYZ(i, tmLerp(-0.09,ray.rim.x,f), points.getY(i), tmLerp(-0.055,ray.rim.z,f));
+        walkOffset[3*i] = (ray.walk.x - ray.rim.x)*f;
+        walkOffset[3*i+2] = (ray.walk.z - ray.rim.z)*f;
       });
       const street = points.array.slice();
-      let previous = -1;
-      base.setYard = (k) => {
-        if (k === previous) return;
-        previous = k;
-        for (let i = 0; i < street.length; i++) points.array[i] = tmLerp(street[i],target.array[i],k);
+      let lastYard = -1, lastMorning = -1, lastRoad = -1;
+      base.setFootprint = (k, morning, road) => {
+        if (k === lastYard && morning === lastMorning && road === lastRoad) return;
+        lastYard = k; lastMorning = morning; lastRoad = road;
+        const compact = k + morning;
+        for (let i = 0; i < street.length; i++) points.array[i] = tmLerp(street[i],target.array[i],compact) + morning*road*walkOffset[i];
         points.needsUpdate = true;
         geo.computeVertexNormals();
-        base.wash.scale.set(1 - 0.64*k,1 - 0.54*k,1);
-        base.wash.position.x = -0.11*k;
-        base.wash.visible = k < 0.999;
+        base.wash.scale.set(1 - 0.64*compact,1 - 0.54*compact,1);
+        base.wash.position.x = -0.11*compact;
+        base.wash.visible = compact < 0.999;
         SX.mat.snow.userData.base.copy(tmGA.setHex(0xf4f7fa)).lerp(tmGB.setHex(0x64758d), k);
         SX.mat.snow.color.copy(SX.mat.snow.userData.base);
       };
@@ -525,7 +537,14 @@
     // ── 每段开头：哪几处在台上（0 收着 … 1 立好）
     const tmScenes = (v) => {
       const yard = v.yard ?? 0;
-      SX.base.setYard(yard);
+      const road = v.road ?? 1, schoolSnow = v.schoolSnow ?? 1;
+      SX.base.setFootprint(yard, v.morning ?? 0, road);
+      // 从门槛向外展开脚下的路，校门的积雪从来路末端向楼后展开。
+      const track = tmLerp(0.43, 1, road);
+      SX.pathG.position.set(0.21*(1-track), 0, -0.058*(1-track));
+      SX.pathG.scale.set(track, 1, track);
+      SX.schoolG.position.set(0.27*(1-schoolSnow), 0, -0.095*(1-schoolSnow));
+      SX.schoolG.scale.setScalar(Math.max(0.001,schoolSnow));
       SX.porchLamp.visible = yard > 0.001;
       SX.porchLamp.scale.setScalar(Math.max(0.001, yard));
       SX.doorPath.visible = yard > 0.001;
@@ -547,7 +566,9 @@
     // ── 第 1 段的戏：全部按朗读时间算（停、拨、点词都对得上）
     const tmP1 = (T, dt) => {
       SX.radio.position.set(KT.x - 0.058, HS.FY + KT.h + 0.002, KT.z - 0.008);
-      tmScenes({ home: 1, path: 1, school: 1 }); tmSun(0, 0, 0); tmHideAll(); tmOutfit(SX.timo, {});
+      const schoolSnow = tmRk(T, T1.school - 0.55, T1.school + 0.2);
+      const road = tmRk(T, T1.school - 0.65, T1.school + 0.42);
+      tmScenes({ home: 1, morning: 1, road, schoolSnow, school: schoolSnow > 0 ? 1 : 0 }); tmSun(0, 0, 0); tmHideAll(); tmOutfit(SX.timo, {});
       SX.bag.position.set(-0.112, HS.FY, 0.002);
       // 日历：Every Tuesday 星期二那一列从上到下一格格亮起来
       { const n = Math.min(5, Math.max(0, Math.floor((T - T1.cal) / 0.16) + 1)); if (n !== CAL.n) { CAL.n = n; tmCalDraw(n); } }
@@ -614,7 +635,8 @@
     const tmP2 = (T, dt) => {
       if (CAL.n !== 0) { CAL.n = 0; tmCalDraw(0); }
       const clsK = Math.min(tmRk(T, T2.cls0, T2.cls1), 1 - tmRk(T, T2.cook0, T2.cook0 + 0.85)), cookK = tmRk(T, T2.cook0 + 0.3, T2.cook1 + 0.3);          // 换景放慢：教室一片片沉下，烹饪教室接着铺开
-      tmScenes({ home: 1 - tmRk(T, 0, 0.75), school: 1 - tmRk(T, 0.05, 0.8), cls: clsK, cook: cookK }); tmHideAll();
+      const home = 1 - tmRk(T, 0, 0.75);
+      tmScenes({ home, morning: home, school: 1 - tmRk(T, 0.05, 0.8), cls: clsK, cook: cookK }); tmHideAll();
       tmSun(-0.2, tmLerp(0.12, 0.3, tmRk(T, T2.l0, T2.l1 + 0.5)), tmRk(T, T2.l0, T2.l0 + 0.8));          // 第一节课上，九点二十的太阳从南边低低地升起来
       // 教室的钟：9:00 上课（指针到点、亮一下、铃响）；每节 45 分钟（扫出 45 分钟的扇面）；课间；下一节
       { const m = T < T2.l0 ? 52 + 8 * tmRk(T, 0.6, T2.nine) : T < T2.bell1 ? 60 + 45 * tmRk(T, T2.l0, T2.l1) : 105 + 15 * tmRk(T, 8.64, T2.sit1) + 20 * tmRk(T, T2.fin0, T2.cook0); tmClkSet(SX.clkC, 8, m); tmClkWedge(SX.clkC, 0, T >= T2.l0 && T < T2.sit1 ? 45 * tmRk(T, T2.l0, T2.l1) : 0); tmClkGlow(SX.clkC, tmWin(T, T2.nine - 0.05, T2.nine + 0.05, T2.nine + 0.7, T2.nine + 1.1)); }
