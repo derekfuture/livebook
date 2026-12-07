@@ -31,6 +31,7 @@ def speech(words):
     out = []
     for x in words:
         t = x['w']; t = SAY.get(t, SAY.get(t.strip('.,!?;:”“"'), t)) if t not in SAY else SAY[t]
+        if x.get('say'): t = x['say']          # 这一个词位单独的读法（比如课文留空的时间：It’s ___ in Chongqing 读成 It's eight p.m.）
         t = t.replace('“', '').replace('”', '').replace('’', "'").replace('—', ' — ')
         out.append(t)
     return re.sub(r'\s+', ' ', ' '.join(out)).strip()
