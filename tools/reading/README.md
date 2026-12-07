@@ -79,6 +79,7 @@ python3 tools/reading/check/flash.py <目录>/meta.json  # 按帧找闪烁
 - 墨线：`inkLine(点列, 半粗细, 颜色)` 画一道和雾灰描边一样颜色的线（山脊、岩带边）。
 - 主角身上局部打亮（比如阳光扫过山坡）：用材质的 `emissive` / `emissiveMap`，它在画风之后叠加，雾灰里也看得见。
 - 飘出的短语字号：`const LESSON_PHRASE = 0.5;`（镜头拉得近、字在画面里显得太大时调小，默认 1）。
+- 字顺着意思动：`glowWord(字, 颜色, { path: 曲线（TH 坐标，比如 new THREE.CatmullRomCurve3([起点, 中间, 终点])）, at: 不动时的位置, delay, dur: 走完的秒数, hold: 停留秒数（点词时用 Infinity）, col1: 到了以后变成的颜色, sway, dust: true 落下时散成灰尘, onArrive })`。几个词可以一个接一个出发。范例：肖邦第 5 段 `PH.clause`（looked down on 顺着目光落下）、`seen`（灰字像灰尘落下）、`became`（红字飘进钢琴变金色），在 src/lessons/u7stage.js 里。
 - 强调色：`const LESSON_ACCENT = 0x…;` 换掉默认的红；雾灰里只有和它同一色相、够鲜艳的颜色留着。
 
 **底座**
