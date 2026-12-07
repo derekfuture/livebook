@@ -841,7 +841,7 @@ export default {
     //     常春藤爬满门和墙，荆棘长满花园（十年）；一天早上玛丽走来，一只知更鸟在刨开的土上跳，她蹲下捡起钥匙；风把常春藤吹开，门露出来，钥匙一转门开了；
     //     前面的墙降下去，玛丽走进花园，转过身来又惊又喜；荆棘、灰枝：没人照料，荒得厉害
     //   3 门外来了迪肯，玛丽走出去跟他说悄悄话，领他进来；迪肯跪在玫瑰前一摸，枝上冒出绿芽；两人跪着拔草，荆棘退下去，叶子回来；
-    //     天黑，玛丽拿着蜡烛听；前面左边升起科林的房间，挂毯掀开，她走进去，床上坐着瘦弱的科林，墙上是他母亲（就是第 2 段的姑妈）的画像；床边一把轮椅没人坐；
+    //     天黑，玛丽拿着蜡烛听；宅子右侧的窗亮起，窗边展开科林的卧室，挂毯掀开，她走进去，床上坐着瘦弱的科林，墙上是他母亲（就是第 2 段的姑妈）的画像；床边一把轮椅没人坐；
     //     迪肯也来了，两人给他讲花园，他笑了；天亮，科林坐上轮椅，迪肯推着他从门里进花园，玛丽竖起手指：嘘
     //   4 科林坐在轮椅上，叶子更多了；风吹过，花瓣飘，他张开手吸气，玫瑰开了几朵；他撑着扶手站起来——第一次；两个朋友欢呼；三个人在花园里一起；天黑天亮两回，玫瑰一天比一天多
     //   5 姑父提着包回来，走向花园门；科林从门里走出来、跑起来，扑到他面前；姑父大吃一惊；满园的玫瑰一下子都开了，和第 2 段开头一样
@@ -860,7 +860,10 @@ export default {
     const chairStop = sgV(0.18, 0, -0.045);
     const chairYaw = 0.18;
     const DOOR = sgV(0, 0, GZ1), KEYP = sgV(-0.035, 0, 0.165);          // 花园门；钥匙埋的地方
-    const ROOM = { x0: -0.43, x1: -0.07, z0: 0.04, z1: 0.28, tap: -0.12, bed: sgV(-0.32, 0, 0.165), chair: sgV(-0.21, 0, 0.225) };          // 科林的房间（夜里在前面左边升起来）
+    // 卧室背靠宅邸右翼，窗的坐标对应右翼第二列楼上的窗。前壁剖开，能看见床和门槛。
+    const roomWindow = sgV(0.32375, 0.175, HZ + 0.0105);
+    const ROOM = { x0: 0.004, x1: 0.474, z0: -0.287, z1: -0.025, tap: 0.421,
+      bed: sgV(0.094, 0, -0.142), chair: sgV(0.206, 0, -0.092) };
     // ── 地面：一块草地，前面一条碎石路
     const sgLawn = () => {
       const tex = canvasTex(1024, 792, (x, w, h) => {
@@ -962,23 +965,47 @@ export default {
     // ── 科林的房间：地毯、墙、挂毯（藏着的门）、他母亲的画像、床、床头的蜡烛
     const sgLady = canvasTex(160, 210, (x, w, h) => { x.fillStyle = '#8c8a90'; x.fillRect(0, 0, w, h); x.fillStyle = '#e9dcc2'; x.beginPath(); x.ellipse(w / 2, h * 0.86, w * 0.36, h * 0.3, 0, 0, 7); x.fill(); x.fillStyle = '#f0d6be'; x.beginPath(); x.arc(w / 2, h * 0.36, w * 0.15, 0, 7); x.fill(); x.fillStyle = '#c9a26a'; x.beginPath(); x.arc(w / 2, h * 0.31, w * 0.17, Math.PI, 0); x.fill(); x.fillRect(w * 0.33, h * 0.3, w * 0.06, h * 0.16); x.fillRect(w * 0.61, h * 0.3, w * 0.06, h * 0.16); x.fillStyle = '#c42435'; x.beginPath(); x.arc(w * 0.42, h * 0.62, 6, 0, 7); x.fill(); });
     const sgRoom = () => {
-      const g = new THREE.Group(), cx = (ROOM.x0 + ROOM.x1) / 2, W = ROOM.x1 - ROOM.x0, wallM = envM(0xb9afa3, 0.9), rug = envM(0x7e6a62, 0.9), wood = envM(0x6e5848, 0.8);
-      mesh(new THREE.BoxGeometry(W, 0.006, ROOM.z1 - ROOM.z0), rug, g, cx, 0.003, (ROOM.z0 + ROOM.z1) / 2);
+      const g = new THREE.Group(), cx = (ROOM.x0 + ROOM.x1) / 2, W = ROOM.x1 - ROOM.x0;
+      const plaster = envM(0xb9afa3, 0.94, { emissive: 0x77614e, emissiveIntensity: 0.52 });
+      const wood = envM(0x6e5848, 0.88, { emissive: 0x554637, emissiveIntensity: 0.38 });
+      const trim = envM(0xc9ba9f, 0.9, { emissive: 0x846f53, emissiveIntensity: 0.45 });
+      const box = (w, h, d, mat, x, y, z) => mesh(new THREE.BoxGeometry(w, h, d), mat, g, x, y, z);
+      const depth = ROOM.z1 - ROOM.z0, midZ = ROOM.z0 + depth / 2, backZ = ROOM.z0 + 0.02;
+      box(W, 0.008, depth, wood, cx, 0.004, midZ);
+      for (let i = 0; i < 10; i++) {
+        box(W / 10 - 0.0012, 0.002, depth - 0.004, trim, ROOM.x0 + (i + 0.5) * W / 10, 0.008, midZ);
+      }
+      box(0.279, 0.002, 0.178, sgInk(M(0x84766c, 0.95)), 0.167, 0.010, -0.133);
       for (const [left, right] of [[ROOM.x0, ROOM.tap - 0.035], [ROOM.tap + 0.035, ROOM.x1]]) {
         const middle = (left + right) / 2;
-        mesh(new THREE.BoxGeometry(right - left, 0.21, 0.04), wallM, g, middle, 0.105, ROOM.z0 + 0.02);
-        mesh(new THREE.BoxGeometry(right - left, 0.012, 0.044), wood, g, middle, 0.006, ROOM.z0 + 0.02);
+        box(right - left, 0.239, 0.04, plaster, middle, 0.1195, backZ);
+        box(right - left, 0.048, 0.044, wood, middle, 0.024, backZ);
+        box(right - left, 0.005, 0.048, trim, middle, 0.05, backZ);
       }
+      box(W, 0.01, 0.048, trim, cx, 0.24, backZ);
+      for (const x of [ROOM.x0, ROOM.x1]) {
+        box(0.01, 0.237, 0.105, plaster, x, 0.1185, ROOM.z0 + 0.075);
+        box(0.014, 0.009, 0.106, trim, x, 0.24, ROOM.z0 + 0.075);
+        box(0.01, 0.048, depth - 0.125, wood, x, 0.024, ROOM.z0 + (depth + 0.125) / 2);
+      }
+      // 原来发光的那一扇窗在剖开后成为室内的窗，十字窗棂和窗台保留它的位置。
+      const pane = M(0xceb484, 0.8, { emissive: 0xffcd86, emissiveIntensity: 0.62 });
+      const wx = roomWindow.x, wy = roomWindow.y, wz = ROOM.z0 + 0.043;
+      box(0.074, 0.093, 0.008, wood, wx, wy, wz);
+      box(0.061, 0.08, 0.004, pane, wx, wy, wz + 0.006);
+      box(0.004, 0.082, 0.005, wood, wx, wy, wz + 0.009);
+      box(0.063, 0.004, 0.005, wood, wx, wy, wz + 0.009);
+      box(0.083, 0.006, 0.019, trim, wx, wy - 0.047, wz + 0.004);
       const tap = sgInk(M(0x7a5a52, 0.85)), tapB = sgInk(M(0xb89a5a, 0.8)); SX.tapJ = joint(g, ROOM.tap, 0.19, ROOM.z0 + 0.043); mesh(new THREE.BoxGeometry(0.065, 0.18, 0.004), tap, SX.tapJ, 0, -0.09, 0); mesh(new THREE.BoxGeometry(0.067, 0.006, 0.005), tapB, SX.tapJ, 0, -0.176, 0); mesh(new THREE.BoxGeometry(0.05, 0.12, 0.002), tapB, SX.tapJ, 0, -0.09, 0.0025).scale.set(1, 1, 1);          // 挂毯
       SX.tapMats = [tap, tapB];
-      const fr = sgInk(M(0xb08a4a, 0.5)), pm = sgInk(M(0xffffff, 0.8, { map: sgLady })); pm.userData.inkKeepTextures = true; SX.portrait = joint(g, -0.22, 0.135, ROOM.z0 + 0.042);          // 画像：就是第 2 段坐在花园里的那位姑妈
+      const fr = sgInk(M(0xb08a4a, 0.5)), pm = sgInk(M(0xffffff, 0.8, { map: sgLady })); pm.userData.inkKeepTextures = true; SX.portrait = joint(g, 0.182, 0.155, ROOM.z0 + 0.042);          // 画像：就是第 2 段坐在花园里的那位姑妈
       mesh(new THREE.BoxGeometry(0.058, 0.072, 0.004), fr, SX.portrait); mesh(new THREE.PlaneGeometry(0.048, 0.062), pm, SX.portrait, 0, 0, 0.0025); SX.portraitMats = [fr, pm];
       mesh(new THREE.BoxGeometry(0.014, 0.08, 0.004), sgInk(M(0xc98a8a, 0.8)), SX.portrait, 0.034, 0, 0.003);          // 拉到一边的玫瑰色帘子
       const bedW = sgInk(M(0x8a6a4e, 0.7)), sheet = sgInk(M(0xeeebe4, 0.85)), blanket = sgInk(M(0x8d98aa, 0.85)); SX.bedMats = [bedW, sheet, blanket];
       const B = ROOM.bed; mesh(new THREE.BoxGeometry(0.11, 0.03, 0.17), bedW, g, B.x, 0.015, B.z); mesh(new THREE.BoxGeometry(0.104, 0.014, 0.164), sheet, g, B.x, 0.037, B.z); mesh(new THREE.BoxGeometry(0.114, 0.085, 0.01), bedW, g, B.x, 0.0425, B.z - 0.088); mesh(new THREE.BoxGeometry(0.07, 0.016, 0.03), sheet, g, B.x, 0.05, B.z - 0.065);
       SX.blanket = mesh(new THREE.BoxGeometry(0.108, 0.016, 0.1), blanket, g, B.x, 0.052, B.z + 0.03);
-      mesh(new THREE.BoxGeometry(0.03, 0.05, 0.03), wood, g, -0.245, 0.025, ROOM.z0 + 0.06); mesh(new THREE.CylinderGeometry(0.004, 0.004, 0.014, 6), sgInk(M(0xf2efe6, 0.6)), g, -0.245, 0.057, ROOM.z0 + 0.06);
-      SX.roomFlame = new THREE.Mesh(new THREE.ConeGeometry(0.003, 0.009, 6), sgBasic(0xffc35a)); SX.roomFlame.position.set(-0.245, 0.069, ROOM.z0 + 0.06); sgOff(SX.roomFlame); g.add(SX.roomFlame);
+      mesh(new THREE.BoxGeometry(0.03, 0.05, 0.03), wood, g, 0.169, 0.025, ROOM.z0 + 0.06); mesh(new THREE.CylinderGeometry(0.004, 0.004, 0.014, 6), sgInk(M(0xf2efe6, 0.6)), g, 0.169, 0.057, ROOM.z0 + 0.06);
+      SX.roomFlame = new THREE.Mesh(new THREE.ConeGeometry(0.003, 0.009, 6), sgBasic(0xffc35a)); SX.roomFlame.position.set(0.169, 0.069, ROOM.z0 + 0.06); sgOff(SX.roomFlame); g.add(SX.roomFlame);
       return g;
     };
     const sgChair = () => { const g = new THREE.Group(), w = sgInk(M(0x7a5a3c, 0.7)), dk = sgInk(M(0x2c2a28, 0.5)), cu = sgInk(M(0x8d98aa, 0.85)); SX.chairMats = [w, dk, cu];          // 木头的轮椅
@@ -1083,7 +1110,18 @@ export default {
       pc.house = piece(sgHouse(), 0, 0, false); pc.steps = piece(sgSteps(), 0, 0, false); pc.bench1 = piece(sgBench(0.052), BEN1.x, BEN1.z, false);
       pc.garden = piece(sgGarden(), 0, 0, false); for (const R of SX.roses) FO.push(...R.mats);
       pc.front = piece(sgFront(), 0, 0, false); CH.push(...SX.doorMats);
-      pc.room = piece(sgRoom(), 0, 0, false);
+      SX.gardenStage = joint(TH, 0, 0, 0);
+      SX.gardenStage.add(pc.garden.g, pc.front.g);
+      const wing = SX.wings[1].j;
+      SX.roomPivot = joint(wing, roomWindow.x - 0.23, roomWindow.y, roomWindow.z);
+      SX.room = sgRoom();
+      SX.room.position.copy(roomWindow).multiplyScalar(-1);
+      SX.roomPivot.add(SX.room);
+      SX.roomPivot.visible = false;
+      SX.windowLight = new THREE.Mesh(new THREE.PlaneGeometry(0.03, 0.056), sgBasic(0xffca79, 0));
+      SX.windowLight.position.copy(SX.roomPivot.position);
+      sgOff(SX.windowLight);
+      wing.add(SX.windowLight);
       pc.chair = piece(sgChair(), ROOM.chair.x, ROOM.chair.z, false); CH.push(...SX.chairMats);
       SX.key = sgKey(); CH.push(...SX.keyMats); SX.robin = sgRobin();
       SX.case = new THREE.Group(); { const cm = sgInk(M(0x5a4232, 0.7)); mesh(new THREE.BoxGeometry(0.036, 0.026, 0.012), cm, SX.case, 0, -0.016, 0); mesh(new THREE.TorusGeometry(0.005, 0.0012, 5, 10, Math.PI), cm, SX.case, 0, -0.002, 0); } SX.case.visible = false;          // 箱子 / 提包
@@ -1220,7 +1258,7 @@ export default {
         tableau: [() => {}, () => {}, () => {}, () => {}, () => {}, () => {}, () => {}],
       },
       p3: {
-        anchors: { bal: (t) => (/secretly/.test(t || '') ? sgV(0.295, 0.30, 0.015) : /Dickon/.test(t || '') ? sgTop(SX.dickon, 0.12) : /Colin/.test(t || '') ? sgV(ROOM.bed.x + 0.045, 0.29, ROOM.bed.z - 0.04) : sgTop(SX.mary, 0.06)), folk: () => GC().add(sgV(0, 0.26, 0)), chopin: () => sgV(ROOM.tap, 0.3, ROOM.z0 + 0.05) },
+        anchors: { bal: (t) => (/secretly/.test(t || '') ? sgV(0.295, 0.30, 0.015) : /Dickon/.test(t || '') ? sgTop(SX.dickon, 0.12) : /Colin/.test(t || '') ? sgV(ROOM.bed.x + 0.045, 0.29, ROOM.bed.z - 0.04) : sgTop(SX.mary, 0.06)), folk: () => GC().add(sgV(0, 0.26, 0)), chopin: () => sgV(0.267, 0.29, ROOM.z0 + 0.05) },
         beats: [
           { at: 0, run: () => { sgStart(); sgReset(); mood('day'); sgGarden0({ bramK: 1, lf: [0, 0, 0, 0], treeK: 0, bloomK: 0 }); const F = SX.mary; sgPut(F, 0.0, -0.03, [0, 1.4]); sgPoseSet(F, {}); setFace(F, 'neutral'); look('bal', () => sgMid(F), { ang: 0.2, I: 0.8 }); } },          // Later, Mary：玛丽在花园里
           { at: 1, run: () => { const F = SX.dickon; sgPut(F, 0.25, 0.19, [0.1, 0.15], 0.1); sgPoseSet(F, {}); setFace(F, 'smile'); const M2 = SX.mary; sgGo(M2, [[0.0, 0.12], [0.15, 0.17]], 1.2, 0.1, { face: [0.25, 0.19] }); } },          // 门外来了迪肯，玛丽走出去
@@ -1230,23 +1268,22 @@ export default {
           { at: 15, run: () => { SX.lfTo[0] = 0.35; look('folk', () => ROSEP(0), { ang: 0.2, I: 1 }); } },          // knows a lot about gardening：他一摸，枝上冒出绿芽
           { at: 18, run: () => { const F = SX.mary; sgGo(F, [[0.04, 0.12], [0.03, 0.03], [ROSE[1][0] - 0.06, ROSE[1][1] + 0.05]], 1.0, 0, { face: [ROSE[1][0], ROSE[1][1]], then: (G2) => sgPoseSet(G2, { dig: 1 }) }); sgPoseSet(SX.dickon, { dig: 1 }); setFace(SX.dickon, 'focus'); } },          // and they work together：玛丽也过来，两人跪着拔草
           { at: 22, run: () => { SX.bramTo = 0; SX.lfTo = [0.55, 0.5, 0.45, 0.35]; look('folk', () => GC(), { ang: 0.5, I: 0.8 }); auto2('folk', 'make the garden beautiful again'); } },          // to make the garden beautiful again：荆棘退下去，叶子回来
-          { at: 28, run: () => { SX.nightTo = 1; mood('night', 1.2); sgOut(SX.dickon, 0); const F = SX.mary; sgPoseSet(F, {}); setFace(F, 'neutral'); SX.candle.visible = true; sgGo(F, [[-0.06, -0.02], [-0.11, 0.0]], 0.9, 0.1, { face: [-0.13, 1], then: (G2) => sgPoseSet(G2, { candle: 1 }) }); look('bal', () => sgMid(F), { ang: 0.3, I: 0.85 }); } },          // One night：天黑，她拿着蜡烛
+          { at: 28, run: () => { SX.nightTo = 1; mood('night', 1.2); sgOut(SX.dickon, 0); const F = SX.mary; sgPoseSet(F, {}); setFace(F, 'neutral'); SX.candle.visible = true; sgGo(F, [[0.22, -0.035], [0.34, 0.017]], 0.9, 0.1, { face: [roomWindow.x, roomWindow.z], then: (G2) => sgPoseSet(G2, { candle: 1 }) }); look('bal', () => sgMid(F), { ang: 0.3, I: 0.85 }); } },          // One night：天黑，她拿着蜡烛
           { at: 31, run: () => { sgPoseSet(SX.mary, { candle: 1, listen: 1 }); setFace(SX.mary, 'listen'); SX.mary.lookTo = -0.5; } },          // hears someone crying again：侧着头听
-          { at: 35, run: () => { rise(SX.pc.room, 0); const C = SX.colin; C.root.position.set(ROOM.bed.x, 0, ROOM.bed.z - 0.045); sgFace(C, ROOM.bed.x, 1); C.baseY = 0.04; sgPoseSet(C, { sitL: 1, weak: 1 }); setFace(C, 'sad'); sgIn(C, 0.3); } },          // 前面左边升起一间屋子，床上坐着一个男孩
-          { at: 36, run: () => { const F = SX.mary; SX.tapTo = 1; F.lookTo = 0; sgPoseSet(F, { candle: 1 }); sgGo(F, [[ROOM.tap, ROOM.z0 + 0.04], [-0.17, 0.17]], 0.9, 0, { face: [ROOM.bed.x, ROOM.bed.z] }); } },          // discovers：挂毯掀开，她走进去
+          { at: 35, run: () => { const C = SX.colin; C.root.position.set(ROOM.bed.x, 0, ROOM.bed.z - 0.045); sgFace(C, ROOM.bed.x, 1); C.baseY = 0.04; C.pk = { sitL: 1, weak: 1 }; sgPoseSet(C, C.pk); setFace(C, 'sad'); sgIn(C, 0.3); } },          // 窗边的剖面已经展开，床上坐着一个男孩
+          { at: 36, run: () => { const F = SX.mary; SX.tapTo = 1; F.lookTo = 0; sgPoseSet(F, { candle: 1 }); sgGo(F, [[0.322, ROOM.z1], [0.311, -0.107]], 0.9, 0, { face: [ROOM.bed.x, ROOM.bed.z] }); } },          // discovers：挂毯掀开，她走进去
           { at: 37, run: () => { look('bal', () => sgMid(SX.colin), { ang: 0.18, I: 1 }); auto2('bal', 'Colin, her cousin'); } },          // Colin, her cousin
           { at: 39, run: () => { SX.tapTo = 0; setFace(SX.mary, 'surprise'); } },
           { at: 42, run: () => { setFace(SX.colin, 'sad'); } },          // unhappy and weak：他垂着头，瘦，没力气
-          { at: 50, run: () => { look('chopin', () => sgV(-0.25, 0.1, 0.14), { ang: 0.5, I: 0.8 }); auto2('chopin', 'a hidden room'); } },          // in a hidden room：这间藏起来的屋子（挂毯后面的门）
+          { at: 50, run: () => { look('chopin', () => sgV(0.215, 0.12, -0.15), { ang: 0.5, I: 0.8 }); auto2('chopin', 'a hidden room'); } },          // in a hidden room：这间藏起来的屋子（挂毯后面的门）
           { at: 55, run: () => { look('chopin', () => toTH(SX.portrait, 0, 0, 0), { ang: 0.18, I: 1 }); } },          // his mother’s death：墙上是他母亲的画像
           { at: 58, run: () => { rise(SX.pc.chair, 0); look('bal', () => sgMid(SX.colin), { ang: 0.3, I: 0.9 }); } },          // He has not walked for years：腿盖在毯子下，床边一把空轮椅
           { at: 66, run: () => { setFace(SX.colin, 'sad'); SX.colin.lookTo = 0.4; } },          // thinks he has an illness
-          { at: 71, run: () => { const D = SX.dickon; sgPut(D, ROOM.tap, ROOM.z0 + 0.08, [ROOM.bed.x, ROOM.bed.z], 0); sgPoseSet(D, {}); setFace(D, 'smile'); sgGo(D, [[-0.092, 0.17]], 0.5, 0.1, { face: [ROOM.bed.x, ROOM.bed.z] }); setFace(SX.mary, 'smile'); SX.candle.visible = false; sgPoseSet(SX.mary, {}); } },          // Mary and Dickon：迪肯也来了
+          { at: 71, run: () => { const D = SX.dickon; sgPut(D, ROOM.tap, ROOM.z0 + 0.08, [ROOM.bed.x, ROOM.bed.z], 0); sgPoseSet(D, {}); setFace(D, 'smile'); sgGo(D, [[0.406, -0.156]], 0.5, 0.1, { face: [ROOM.bed.x, ROOM.bed.z] }); setFace(SX.mary, 'smile'); SX.candle.visible = false; sgPoseSet(SX.mary, {}); } },          // Mary and Dickon：迪肯也来了
           { at: 74, run: () => { sgPoseSet(SX.mary, { talk: 1 }); sgPoseSet(SX.dickon, { talk: 1 }); look('bal', () => sgMid(SX.colin), { ang: 0.4, I: 0.85 }); } },          // tell him stories：两个人比画着讲
           { at: 77, run: () => { sgPoseSet(SX.colin, { sitL: 1 }); setFace(SX.colin, 'smile'); SX.colin.lookTo = 0; } },          // about the garden：他坐直，笑了
           { at: 79, run: () => { SX.nightTo = 0; mood('day', 1.5); SX.cart = { bed: SX.colin.root.position.clone(), start: SX.pc.chair.g.position.clone(), pusher: SX.dickon.root.position.clone() }; sgPoseSet(SX.mary, {}); sgPoseSet(SX.dickon, {}); } },          // take him：天亮，科林坐上轮椅，迪肯推着他往花园去
-          { at: 82, run: () => { sink(SX.pc.room, 0); look('folk', () => GC(), { ang: 0.5, I: 0.8 }); } },          // to see it：屋子沉下去
-          { at: 83, run: () => { const F = SX.mary; sgGo(F, [[-0.045, 0.23], [0.245, 0.12], [0.296, 0.015]], 0.90, 0, { face: [-0.1, 1.2], then: (G2) => { sgPoseSet(G2, { hush: 1 }); setFace(G2, 'smile'); G2.lookTo = 0.5; } }); } },          // secretly：玛丽竖起手指，嘘
+          { at: 80, run: () => { const F = SX.mary; look('folk', () => GC(), { ang: 0.5, I: 0.8 }); sgGo(F, [[0.326, 0.144], [0.0, 0.156], [0.0, -0.015], [0.296, 0.015]], 1.65, 0.17, { face: [-0.1, 1.2], then: (G2) => { sgPoseSet(G2, { hush: 1 }); setFace(G2, 'smile'); G2.lookTo = 0.5; } }); } },          // secretly：玛丽竖起手指，嘘
           { at: 85, run: () => auto2('bal', 'secretly') },
         ],
         tableau: [() => {}, () => {}, () => {}, () => {}, () => {}, () => {}],
@@ -1315,7 +1352,30 @@ export default {
         if (moodKey !== phase) mood(phase, 4);
         if (u > 2.4) SX.dayT = -1; }
       const hv = SX.pc.house.g.visible; SX.stars.visible = night > 0.02 && hv; if (SX.stars.visible) for (const sp of SX.stars.children) sp.material.opacity = night * (0.65 + 0.35 * Math.sin(t * 2.3 + sp.userData.tw));
-      for (const m of SX.glows) { m.material.opacity = hv ? night * 0.9 : 0; m.visible = m.material.opacity > 0.01; if (m.userData.wing >= 0) m.position.x = m.userData.x0 + (m.userData.wing ? 1 : -1) * 0.13 * (1 - ease(clamp01(SX.wingK))); m.scale.y = Math.max(0.001, SX.pc.house.g.scale.y); }
+      // 用朗读时钟驱动窗、剖面和花园；暂停、点词和重播都停在同一幅构图。
+      const roomTime = CUR === 'p3' ? tNow() : 0;
+      const phase = (from, to) => {
+        const u = clamp01((roomTime - from) / (to - from));
+        return u * u * (3 - 2 * u);
+      };
+      // 推车越过地板边缘，卧室先向窗内收回；两景沿深度错开后，园门再展开。
+      const retractAt = startOf(83) - 0.07;
+      const cutaway = CUR === 'p3' ? phase(startOf(33), startOf(35)) * (1 - phase(retractAt, retractAt + 0.33))
+        : damp(SX.roomPivot.visible ? SX.roomPivot.scale.x : 0, 0, 7, dtR);
+      const gardenRetreat = CUR === 'p3' ? phase(startOf(28), startOf(33)) * (1 - phase(retractAt + 0.10, retractAt + 0.40))
+        : damp((1 - SX.gardenStage.scale.x) / 0.53, 0, 7, dtR);
+      SX.roomPivot.visible = cutaway > 0.0001;
+      SX.roomPivot.scale.setScalar(Math.max(0.0001, cutaway));
+      SX.windowLight.material.opacity = CUR === 'p3' ? phase(startOf(31), startOf(33)) * (1 - cutaway) * (1 - phase(startOf(79), startOf(81))) : 0;
+      SX.windowLight.visible = SX.windowLight.material.opacity > 0;
+      // 花园连墙、门向左侧收小，仍是同一座园子；车辆离开屋子后再展开。
+      const gardenScale = 1 - 0.53 * gardenRetreat;
+      // 园门先回到小路的中线和通行高度，让领路的玛丽从两根门柱之间走过。
+      const gateRetreat = CUR === 'p3' ? gardenRetreat * (1 - phase(startOf(83), startOf(83) + 0.17))
+        : damp(-SX.gardenStage.position.x / (GX * 0.53), 0, 7, dtR);
+      SX.gardenStage.scale.set(gardenScale, 1 - 0.53 * gateRetreat, gardenScale);
+      SX.gardenStage.position.set(-GX * 0.53 * gateRetreat, 0, GZ1 * (1 - gardenScale));
+      for (const m of SX.glows) { m.material.opacity = hv && CUR !== 'p3' ? night * 0.9 : 0; m.visible = m.material.opacity > 0.01; if (m.userData.wing >= 0) m.position.x = m.userData.x0 + (m.userData.wing ? 1 : -1) * 0.13 * (1 - ease(clamp01(SX.wingK))); m.scale.y = Math.max(0.001, SX.pc.house.g.scale.y); }
       SX.hDoorK = damp(SX.hDoorK, SX.hDoorTo, 2, dt); for (const d of SX.hDoor) d.hj.rotation.y = d.s * 1.2 * SX.hDoorK; SX.hLight.material.opacity = Math.min(SX.hDoorK, night) * 0.95;
       // 蜡烛的光
       { const on = SX.candle.visible && SX.mary.root.visible; const tgt = on ? 0.75 * Math.max(0.3, night) : 0; SX.cGlow.material.opacity = damp(SX.cGlow.material.opacity, tgt, 6, dtR); SX.cGlow.visible = SX.cGlow.material.opacity > 0.01; if (on) { SX.mary.root.updateMatrixWorld(true); SX.cGlow.position.copy(toTH(SX.candle, 0, 0, 0.006)); SX.cGlow.scale.setScalar(0.07 + 0.006 * Math.sin(t * 13)); } }
@@ -1350,14 +1410,16 @@ export default {
         const elapsed = Math.max(0, tNow() - startOf(79));
         const board = ease(clamp01(elapsed / (startOf(81) - startOf(79))));
         if (!c.path) {
-          c.path = new THREE.CatmullRomCurve3([c.start, sgV(-0.1, 0, 0.232), sgV(0, 0, 0.157),
+          c.path = new THREE.CatmullRomCurve3([c.start, sgV(0.22, 0, 0.105), sgV(0.153, 0, 0.158), sgV(0.0, 0, 0.138),
             sgV(0, 0, 0.035), sgV(0.03, 0, -0.047), chairStop]);
           c.path.curveType = 'centripetal';
         }
-        const travel = ease(clamp01((tNow() - startOf(81)) / (startOf(86) - startOf(81))));
+        const progress = clamp01((tNow() - startOf(81)) / (startOf(86) - startOf(81)));
+        const travel = progress * progress * (3 - 2 * progress);
         const p = c.path.getPointAt(travel), dir = c.path.getTangentAt(travel);
         const turn = ease(clamp01((travel - 0.74) / 0.26));
-        const yaw = Math.atan2(dir.x, dir.z) * (1 - turn) + chairYaw * turn;
+        const heading = Math.atan2(dir.x, dir.z);
+        const yaw = heading + turn * Math.atan2(Math.sin(chairYaw - heading), Math.cos(chairYaw - heading));
         ch.position.copy(p); ch.rotation.y = yaw * board;
         C.ride = 'chair'; sgPoseSet(C, { sit: 1 }); C.root.rotation.y = ch.rotation.y;
         C.root.position.lerpVectors(c.bed, sgV(p.x + Math.sin(yaw) * 0.004,
@@ -1378,7 +1440,7 @@ export default {
       mary: [SX.mary.root], uncle: [SX.uncle.root], wife: [SX.wife.root], dickon: [SX.dickon.root], friend: [SX.dickon.root], colin: [SX.colin.root],
       house: [pc.house.g], garden: [SX.gardenPlot], gardenSecret: [SX.gardenPlot], roses, rose0: [roses[0]], plants: [...roses, SX.bram], state: [SX.bram, ...roses], tree: [SX.tree],
       door: [SX.doorJ], key: S.wi >= 44 ? [SX.key] : [], keyMary: [SX.key, SX.mary.root], lockDoor: [SX.uncle.root, SX.doorJ], frontWall: [SX.low],
-      md: [SX.mary.root, SX.dickon.root], three: [SX.mary.root, SX.dickon.root, SX.colin.root], room: [pc.room.g], portrait: [SX.portrait], chair: [pc.chair.g], colinChair: [SX.colin.root, pc.chair.g],
+      md: [SX.mary.root, SX.dickon.root], three: [SX.mary.root, SX.dickon.root, SX.colin.root], room: [SX.room], portrait: [SX.portrait], chair: [pc.chair.g], colinChair: [SX.colin.root, pc.chair.g],
       whisper: [SX.mary.root, SX.dickon.root], dig: [SX.mary.root, SX.dickon.root, ...roses],
       maryUncle: [SX.mary.root, SX.uncle.root], uncleGrief: [SX.uncle.root], gardenWife: [pc.garden.g, SX.wife.root], keyDoor: [SX.key, SX.doorJ], maryGarden: [SX.mary.root, pc.garden.g], maryColin: [SX.mary.root, SX.colin.root], uncleColin: [SX.uncle.root, SX.colin.root], uncleGarden: [SX.uncle.root, pc.garden.g],
     }; };
