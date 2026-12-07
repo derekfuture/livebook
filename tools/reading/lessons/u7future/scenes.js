@@ -320,7 +320,7 @@
       const me = F === SX.lu ? 'lu' : 'host', talk = ufSpeaking(me, T), act = g.filter((q) => q.who === me && T >= q.a && T < q.b);
       F.root.visible = true; F.root.position.x = C.x; F.root.position.z = C.z; F.baseY = STU.h;
       let yaw = C.yaw, pose = { sit: 1, talk: talk ? 0.75 : 0 }, lookP = other.root.position, nod = 0, shake = 0, hand = 0, face = 'smile';
-      for (const q of act) { if (q.pose) Object.assign(pose, q.pose); if (q.yaw != null) yaw = C.yaw + q.yaw; if (q.look === 'future') lookP = ufV(FUT.x, 0.05, FUT.z); if (q.look === 'cam') lookP = ufV(F.root.position.x + Math.sin(F.root.rotation.y) * 0.3, 0, 0.6); if (q.point) { F.pointT = q.point; F.pointI = 1; } if (q.nod) nod = Math.max(0, Math.sin((T - q.a) * 7)) * ufWin(T, q.a, q.a + 0.2, q.b - 0.2, q.b); if (q.shake) shake = Math.sin((T - q.a) * 13) * ufWin(T, q.a, q.a + 0.2, q.b - 0.2, q.b); if (q.hand) hand = ufWin(T, q.a, q.a + 0.6, q.b - 0.65, q.b); if (q.face) face = q.face; if (q.look === 'student') lookP = SX.student.root.position; }
+      for (const q of act) { if (q.pose) Object.assign(pose, q.pose); if (q.yaw != null) yaw = C.yaw + q.yaw; if (q.look === 'point') lookP = q.point; if (q.look === 'future') lookP = ufV(FUT.x, 0.05, FUT.z); if (q.look === 'cam') lookP = ufV(F.root.position.x + Math.sin(F.root.rotation.y) * 0.3, 0, 0.6); if (q.point) { F.pointT = q.point; F.pointI = 1; } if (q.nod) nod = Math.max(0, Math.sin((T - q.a) * 7)) * ufWin(T, q.a, q.a + 0.2, q.b - 0.2, q.b); if (q.shake) shake = Math.sin((T - q.a) * 13) * ufWin(T, q.a, q.a + 0.2, q.b - 0.2, q.b); if (q.hand) hand = ufWin(T, q.a, q.a + 0.6, q.b - 0.65, q.b); if (q.face) face = q.face; if (q.look === 'student') lookP = SX.student.root.position; }
       if (hand > 0) { pose.lean = 0.75 * hand; F.root.position.x += (other === SX.host ? 1 : -1) * 0.014 * hand; }
       ufYaw(F, yaw, dt); poseSet(F, pose); F.lookTo = THREE.MathUtils.clamp(ufLookAt(F, lookP) * (lookP === other.root.position ? 0.6 : 0.85), -1.0, 1.0);          // 看对方时头只转一半，脸留给我们
       poseTick(F, SX.t, dt); ufSitFix(F, 1);
@@ -461,13 +461,22 @@
       else { for (let i = 0; i < 7; i++) x.fillRect(22, 22 + i * 20, 60 + ((i * 53) % 150), 8); }
     });
     // 第 3 段：今天的收银台（会消失）；太空飞船的驾驶舱、AI 专家的工作台（将来更有挑战的工作）
+    const CHECKOUT = { x: -0.049, y: -0.018, z: 0.154 };          // 收银员站在演播室圆台右前方的书页上
+    const ufCheckoutAt = (x, y, z) => ufV(CHECKOUT.x + x, CHECKOUT.y + y, CHECKOUT.z + z);
     const ufJobs = () => {
       const g = new THREE.Group(), y0 = FUT.h, cM = ufMk(0xd5dadd, 0.5), dark = ufMk(0x3a3f46, 0.5), wood = ufMk(0xc6ab84, 0.75);
-      const shop = (SX.shop = new THREE.Group()); g.add(shop);
-      { const c = new THREE.Group(); ufBox(0.12, 0.045, 0.036, cM, c, 0.17, y0 + 0.0225, -0.105); ufBox(0.08, 0.003, 0.026, dark, c, 0.155, y0 + 0.0465, -0.105); ufBox(0.022, 0.016, 0.02, dark, c, 0.215, y0 + 0.053, -0.107); ufBox(0.003, 0.02, 0.003, dark, c, 0.215, y0 + 0.07, -0.112); ufBox(0.024, 0.016, 0.003, ufMk(0x9fd8f0, 0.4, { emissive: 0x7fc8f0, emissiveIntensity: 0.4 }), c, 0.215, y0 + 0.084, -0.112);
-        [[0.12, 0xd8a24a], [0.138, 0xb0c46a], [0.156, 0xe2e0d8], [0.172, 0x8fb0c8]].forEach(([x, col], i) => { const m = i % 2 ? ufCyl(0.006, 0.006, 0.014, ufMk(col), c, x, y0 + 0.055, -0.105, 10) : ufBox(0.012, 0.012, 0.012, ufMk(col), c, x, y0 + 0.054, -0.105); m.userData.item = true; });
-        ufPart(c, 0.0, shop); }          // 收银台：一段传送带、收银机、几样货
-      { const s = new THREE.Group(); ufBox(0.15, 0.1, 0.026, wood, s, 0.17, y0 + 0.05, -0.215); for (let r = 0; r < 3; r++) for (let i = 0; i < 6; i++) ufBox(0.013, 0.016, 0.012, ufMk([0xc98a6a, 0xd8c27a, 0x8aa6c0, 0x9fbf8a, 0xe0d6c8, 0xb08ab0][(i + r) % 6]), s, 0.11 + i * 0.024, y0 + 0.02 + r * 0.03, -0.198); ufPart(s, 0.12, shop); }          // 后面一排货架
+      const shop = (SX.shop = new THREE.Group()); shop.position.copy(ufCheckoutAt(0, 0, 0)); g.add(shop);
+      ufBox(0.12, 0.045, 0.036, cM, shop, 0, 0.0225, 0.04);
+      ufBox(0.08, 0.003, 0.026, dark, shop, -0.015, 0.0465, 0.04);
+      ufBox(0.022, 0.016, 0.02, dark, shop, 0.045, 0.053, 0.038);
+      ufBox(0.003, 0.02, 0.003, dark, shop, 0.045, 0.07, 0.033);
+      ufBox(0.024, 0.016, 0.003, ufMk(0x9fd8f0, 0.4, { emissive: 0x7fc8f0, emissiveIntensity: 0.4 }), shop, 0.045, 0.084, 0.033);
+      [[-0.05, 0xd8a24a], [-0.032, 0xb0c46a], [-0.014, 0xe2e0d8], [0.002, 0x8fb0c8]].forEach(([x, col], i) => {
+        if (i % 2) ufCyl(0.006, 0.006, 0.014, ufMk(col), shop, x, 0.055, 0.04, 10);
+        else ufBox(0.012, 0.012, 0.012, ufMk(col), shop, x, 0.054, 0.04);
+      });
+      ufBox(0.15, 0.1, 0.026, wood, shop, 0.014, 0.05, -0.045);
+      for (let r = 0; r < 3; r++) for (let i = 0; i < 6; i++) ufBox(0.013, 0.016, 0.012, ufMk([0xc98a6a, 0xd8c27a, 0x8aa6c0, 0x9fbf8a, 0xe0d6c8, 0xb08ab0][(i + r) % 6]), shop, -0.046 + i * 0.024, 0.02 + r * 0.03, -0.028);
       SX.pod = new THREE.Group(); SX.pod.position.set(0.085, y0, -0.15); g.add(SX.pod);
       { const p = (SX.podIn = new THREE.Group()); SX.pod.add(p); const shell = ufMk(0xeef1f3, 0.4, { side: THREE.DoubleSide });
         const d = ufSolid(new THREE.Mesh(new THREE.SphereGeometry(0.072, 28, 14, Math.PI, Math.PI, 0, Math.PI / 2), shell)); d.position.y = 0.012; d.scale.set(1, 1.85, 1); p.add(d);          // 驾驶舱：后半个罩子，前面敞开看得见里面
@@ -554,19 +563,34 @@
     const G3 = [
       { who: 'host', a: 0.9, b: 3.4, pose: { ask: 0.9, lean: 0.2, talk: 0 } },          // what jobs will humans still do?
       { who: 'lu', a: 4.0, b: 5.3, nod: true, face: 'joy' },          // Good question!
-      { who: 'lu', a: 5.5, b: 8.8, yaw: 0.3, look: 'future', point: ufV(0.17, 0.06, -0.12), pose: { point: 0.75, talk: 0 } },
+      { who: 'lu', a: 5.5, b: 8.8, yaw: 0.3, look: 'point', point: ufCheckoutAt(0, 0.07, 0), pose: { point: 0.75, talk: 0 } },
       { who: 'lu', a: 10.3, b: 15.6, yaw: 0.3, look: 'future', point: ufV(0.2, 0.07, -0.14), pose: { point: 0.7, talk: 0 } },
     ];
     const ufP3 = (T, dt, own = true) => {
       if (own) { ufStudioTick(T, dt, G3); ufFutureAt(1); ufCarry('p2', T, dt, 4.4, 5.4); }
       SX.jobs.visible = true;
       // Some jobs today：收银台和收银员长出来；will disappear：慢慢沉回书里
-      const kS = Math.min(ufRk(T, 5.3, 6.1), 1 - ufRk(T, 7.25, 8.9)); ufGrowParts(SX.shop, kS);
-      { const C = SX.cashier; C.root.visible = kS > 0.004; C.fade = kS; C.root.position.set(0.17, 0, -0.145); C.baseY = FUT.h; ufYaw(C, 0.15, dt); poseSet(C, {}); poseTick(C, SX.t, dt); if (C.root.visible) { const sc = 0.5 + 0.5 * Math.sin(SX.t * 4); ufArmTo(C, 1, ufV(0.15 + 0.03 * sc, FUT.h + 0.058, -0.105), 0.9); } ufFace(C, T > 7.0 ? 'sad' : 'smile'); }
+      const rise = ufRk(T, 5.52, 6.42);
+      const sink = ufRk(T, 6.7, 8.75);
+      const kS = rise * (1 - sink * sink);
+      const C = SX.cashier;
+      SX.shop.visible = C.root.visible = kS > 0;
+      SX.shop.position.y = CHECKOUT.y - (1 - kS) * 0.065;
+      SX.shop.scale.setScalar(Math.max(0.001, ufSS(kS)));
+      C.fade = kS;
+      C.baseY = SX.shop.position.y;
+      C.root.position.set(CHECKOUT.x, C.baseY, CHECKOUT.z);
+      ufYaw(C, 0.15, dt); poseSet(C, {}); poseTick(C, SX.t, dt);
+      if (C.root.visible) {
+        const scan = 0.5 + 0.5 * Math.sin(SX.t * 4);
+        ufArmTo(C, 1, toTH(SX.shop, -0.02 + 0.03 * scan, 0.058, 0.04), 0.9);
+      }
+      ufFace(C, T > 7.0 ? 'sad' : 'smile');
       // more challenging jobs：驾驶舱和工作台立起来；space pilots / AI experts：人到位
       const kP = ufRk(T, 10.3, 11.1), kL = ufRk(T, 10.6, 11.4);
-      SX.pod.visible = kP > 0.003; SX.podIn.scale.set(1, Math.max(0.001, kP), 1); SX.pod.position.y = FUT.h + 0.018 * kP + 0.005 * Math.sin(SX.t * 1.6) * kP; SX.podGlow.material.opacity = 0.5 * kP;          // 驾驶舱浮在半空，像在太空里
-      SX.lab.visible = kL > 0.003; SX.lab.scale.set(1, Math.max(0.001, kL), 1); for (const m of SX.scrM) m.emissiveIntensity = 0.15 + 0.75 * ufRk(T, 14.45, 14.9);
+      const podWidth = ufRk(T, 10.3, 10.7), labWidth = ufRk(T, 10.6, 11.0);
+      SX.pod.visible = kP > 0; if (SX.pod.visible) SX.podIn.scale.set(podWidth, kP, podWidth); SX.pod.position.y = FUT.h + 0.018 * kP + 0.005 * Math.sin(SX.t * 1.6) * kP; SX.podGlow.material.opacity = 0.5 * kP;          // 驾驶舱浮在半空，像在太空里
+      SX.lab.visible = kL > 0; if (SX.lab.visible) SX.lab.scale.set(labWidth, kL, labWidth); for (const m of SX.scrM) m.emissiveIntensity = 0.15 + 0.75 * ufRk(T, 14.45, 14.9);
       { const P = SX.pilot, k = ufRk(T, 13.35, 13.75); P.root.visible = k > 0.004 && SX.pod.visible; P.fade = k; SX.pod.updateMatrixWorld(true); const sp = toTH(SX.seatAt, 0, 0, 0.004); P.root.position.set(sp.x, 0, sp.z); P.baseY = sp.y + 0.03 - 0.245 * P.H + 0.002; ufYaw(P, 0, dt); poseSet(P, { sit: 1 }); poseTick(P, SX.t, dt); ufSitFix(P, 1); if (P.root.visible) for (const i of [0, 1]) ufArmTo(P, i, toTH(SX.conAt, (i ? 1 : -1) * 0.012, 0.006, 0), 0.9); ufFace(P, 'focus'); }
       { const E = SX.expert, k = ufRk(T, 14.45, 14.85); E.root.visible = k > 0.004 && SX.lab.visible; E.fade = k; E.root.position.set(0.405, 0, -0.085); E.baseY = FUT.h; ufYaw(E, -0.55, dt); E.pointT = toTH(SX.lab, 0, 0.09, 0); E.pointI = 1; poseSet(E, { point: 0.8 }); poseTick(E, SX.t, dt); ufFace(E, 'smile'); }
       if (own) ufSparks(T, [[10.35, 0.085, 0.05, -0.15, 0.13], [10.65, 0.335, 0.06, -0.13, 0.12], [13.4, 0.085, 0.08, -0.15, 0.08], [14.5, 0.405, 0.07, -0.085, 0.09]]);
@@ -684,13 +708,13 @@
       },
       p3: {
         anchors: {
-          folk: (t) => (/disappear/.test(t || '') ? ufV(0.17, 0.2, -0.13) : ufV(0.17, 0.25, -0.15)),
+          folk: (t) => ufCheckoutAt(0, /disappear/.test(t || '') ? 0.20 : 0.25, 0),
           chopin: (t) => (/pilot/.test(t || '') ? ufV(0.085, 0.235, -0.15) : /expert/.test(t || '') ? ufV(0.33, 0.25, -0.12) : ufV(0.21, 0.25, -0.15)),
           bal: () => ufTop(SX.lu, 0.04),
         },
         beats: [
           { at: 0, run: () => { ufPlace(); mood('day'); look('folk', () => ufTop(SX.host, -0.06)); } },          // what jobs will humans still do?
-          { at: 15, run: () => { look('folk', () => ufV(0.17, 0.05, -0.12)); } },
+          { at: 15, run: () => { look('folk', () => ufCheckoutAt(0, 0.06, 0)); } },
           { at: 16, run: () => { auto2('folk', 'Some jobs today'); } },          // 收银台长出来
           { at: 19, run: () => { auto2('folk', 'disappear'); } },          // 慢慢沉下去
           { at: 28, run: () => { auto2('chopin', 'more challenging jobs'); look('chopin', () => ufV(0.21, 0.05, -0.14)); } },
