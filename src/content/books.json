@@ -4884,6 +4884,12 @@
     "fig": "Section B 1b",
     "sec": "Unit 7 A Day to Remember",
     "cap": "Section B 1b · 翻开活页"
+   },
+   "u5world": {
+    "title": "What is happening around the world right now?（此刻的世界）",
+    "fig": "Section B 1b",
+    "sec": "Unit 5 Here and Now",
+    "cap": "Section B 1b · 翻开活页"
    }
   },
   "spots": [
@@ -4895,6 +4901,18 @@
      273,
      161,
      287
+    ],
+    "label": "Section B 1b · 翻开活页",
+    "noFigure": true
+   },
+   {
+    "lesson": "u5world",
+    "page": 46,
+    "bbox": [
+     68,
+     287,
+     454,
+     319
     ],
     "label": "Section B 1b · 翻开活页",
     "noFigure": true
@@ -4986,6 +5004,12 @@
     "fig": "Section B 1b",
     "sec": "Unit 4 The Wonders of Nature",
     "cap": "Section B 1b · 翻开活页（新版）"
+   },
+   "u5tsunami": {
+    "title": "How One Girl Saved Many Lives（一个女孩救了许多人）",
+    "fig": "Section B 1b",
+    "sec": "Unit 5 Nature’s Temper",
+    "cap": "Section B 1b · 翻开活页"
    }
   },
   "spots": [
@@ -5023,6 +5047,18 @@
      330
     ],
     "label": "Section B 1b · 翻开活页（新版）",
+    "noFigure": true
+   },
+   {
+    "lesson": "u5tsunami",
+    "page": 54,
+    "bbox": [
+     162,
+     181,
+     357,
+     199
+    ],
+    "label": "Section B 1b · 翻开活页",
     "noFigure": true
    }
   ]
@@ -5151,6 +5187,12 @@
     "fig": "Section B 1b",
     "sec": "Unit 8 More than a Game",
     "cap": "Section B 1b · agy 做法对比"
+   },
+   "u6space": {
+    "title": "How far can we go into space?（我们能飞多远）",
+    "fig": "Section B 1b",
+    "sec": "Unit 6 Beyond Earth",
+    "cap": "Section B 1b · 翻开活页"
    }
   },
   "spots": [
@@ -5332,6 +5374,18 @@
      314
     ],
     "label": "Section B 1b · agy 做法对比",
+    "noFigure": true
+   },
+   {
+    "lesson": "u6space",
+    "page": 64,
+    "bbox": [
+     68,
+     261,
+     453,
+     276
+    ],
+    "label": "Section B 1b · 翻开活页",
     "noFigure": true
    }
   ]
