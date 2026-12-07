@@ -1172,6 +1172,12 @@ export default {
     const bdPut = (F, p, face, d = 0) => { F.root.position.set(p.x, 0, p.z); if (face) faceTo(F, face[0], face[1]); if (!F.root.visible || F.sxPop?.out) popIn(F, d); };
     const bdStart = () => { G.growTo = 0; G.floorTo = 0; blob.userData.to = 0; OBJ.chandTo = 0; };
     const bdCam = (x, z) => [x, z + 1];          // 朝着镜头
+    const bdLongLife = () => {          // 字顺着面升起：Long noodles 从碗里沿着挑起的面升上来；读到 long life，Long 不动，noodles 淡成 life（同一个 long，从面说到一生）
+      const b = SX.pc.bowl.g.position.clone().add(bdV(0, 0.03, 0)), P = b.clone().add(bdV(0.0, 0.215, 0.02)), up = (x) => new THREE.CatmullRomCurve3([b.clone().add(bdV(x * 0.3, 0, 0)), b.clone().add(bdV(x * 0.5, 0.11, 0.015)), P.clone().add(bdV(x, 0, 0))]);
+      glowWord('Long', 0xe6a92a, { path: up(-0.05), dur: 1.0, hold: 3.0, h: 0.036 });
+      glowWord('noodles', 0xe9d8a6, { path: up(0.058), delay: 0.3, dur: 1.0, hold: 0.5, h: 0.036 });
+      glowWord('life', 0xe6a92a, { at: P.clone().add(bdV(0.03, 0, 0)), delay: 1.8, dur: 0.01, hold: 2.2, h: 0.036 });
+    };
     const auto2 = (ref, text) => { for (const g of GW) if (!g.tap) g.out = true; PH.phrase(ref, text, 'auto'); };          // 读到关键短语：它从它说的那个人、那样东西身上升起来
     const PX = {
       p1: {
@@ -1182,7 +1188,8 @@ export default {
           { at: 4, run: () => { auto2('folk', '13th June'); } },
           { at: 11, run: () => { rise(SX.pc.bowl, 0); SX.chop.visible = true; bdPoseSet(SX.boy, { sit: 1, eat: 1 }); look('chopin', () => toTH(SX.pc.bowl.g, 0, 0.02, 0), { ang: 0.2, I: 0.8 }); } },          // eat birthday noodles with eggs：一碗面、两个鸡蛋，他拿起筷子吃
           { at: 12, run: () => { auto2('chopin', 'birthday noodles'); } },
-          { at: 16, run: () => { bdPoseSet(SX.boy, { sit: 1, up: 0.5, lift: 1 }); SX.liftTo = 1; setFace(SX.boy, 'joy'); } },          // Long noodles：他用筷子把一根面高高挑起来，长得看不到头
+          { at: 16, run: () => { bdPoseSet(SX.boy, { sit: 1, up: 0.5, lift: 1 }); SX.liftTo = 1; setFace(SX.boy, 'joy'); } },
+          { at: 16, run: () => { bdLongLife(); } },          // Long noodles … long life：两个 long 是同一个词——Long 留着，noodles 化成 life          // Long noodles：他用筷子把一根面高高挑起来，长得看不到头
           { at: 24, run: () => { SX.liftTo = 0; SX.chop.visible = false; setFace(SX.boy, 'smile'); bdPoseSet(SX.boy, {}); walkTo(SX.boy, B1.photo[1], 1.1, 0.1, bdCam(B1.photo[1].x, B1.photo[1].z)); } },          // Every year：他起身走到大树下
           { at: 26, run: () => { bdPut(SX.dad, B1.photo[0], bdCam(B1.photo[0].x, B1.photo[0].z), 0); bdPut(SX.mom, B1.photo[2], bdCam(B1.photo[2].x, B1.photo[2].z), 0.15); look('bal', () => toTH(SX.pc.tree.g, 0, 0.12, 0.14), { ang: 0.3, I: 0.8 }); } },          // my family and I：爸爸、妈妈站到他两边
           { at: 30, run: () => { rise(SX.pc.tripod, 0); for (const F of [SX.boy, SX.dad, SX.mom]) setFace(F, 'joy'); } },          // take a photo：三脚架上的相机对着他们
