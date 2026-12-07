@@ -1431,7 +1431,8 @@ export default {
       if (own) ufSparks(T, [[10.35, 0.085, 0.05, -0.15, 0.13], [10.65, 0.335, 0.06, -0.13, 0.12], [13.4, 0.085, 0.08, -0.15, 0.08], [14.5, 0.405, 0.07, -0.085, 0.09]]);
     };
     // 第 4 段
-    const BOT4 = { home: [0.4, -0.05], near: [0.135, -0.08] };
+    const BOT4 = { home: [0.4, -0.05], near: [0.2, -0.13], edge: [0.155, -0.105] };
+    const PAINT4 = { spot: [0.1, -0.1], aside: [0.21, 0.02] };          // 画画的人在画架前那一格；被让开时站到右前方，回头看着画架
     const G4 = [
       { who: 'host', a: 0.4, b: 3.3, pose: { ask: 0.85, lean: 0.2, talk: 0 } },          // Do you think robots will replace humans one day?
       { who: 'lu', a: 4.0, b: 5.6, shake: true },          // No, I don’t.：摇头
@@ -1442,17 +1443,20 @@ export default {
       SX.care.visible = true; const kC = ufRk(T, 0.6, 1.4); ufGrowParts(SX.care, kC);
       SX.paint.scale.x = Math.max(0.001, 0.22 + 0.78 * ufRk(T, 6.1, 7.6)); SX.paint.visible = kC > 0.3;          // creativity：画一笔笔从左往右画满
       // 画画的人：一直在画，手跟着笔在画布上动
-      { const P = SX.painter, k = ufRk(T, 0.8, 1.2); P.root.visible = k > 0.004; P.fade = k; P.root.position.set(0.1, 0, -0.1); P.baseY = FUT.h; ufYaw(P, -2.35, dt); poseSet(P, { lean: 0.1 }); poseTick(P, SX.t, dt);
-        if (P.root.visible) { SX.canvas.updateMatrixWorld(true); const u = SX.t * 1.6, tip = toTH(SX.canvas, -0.02 + 0.04 * (0.5 + 0.5 * Math.sin(u)), 0.01 * Math.sin(u * 2.3), 0.012); ufArmTo(P, 0, tip, 1, poseV(-1, -0.6, 0)); const h = ufHand(P, 0, 0.0); SX.brush.visible = true; SX.brush.position.copy(h); SX.brush.lookAt(TH.localToWorld(tip.clone())); SX.brush.scale.setScalar(Math.max(0.001, k)); } else SX.brush.visible = false; ufFace(P, T > 6.2 ? 'joy' : 'focus'); }
+      // replace = 换到她的位置上：问 will replace 时她被让到一边、机器人站进画架前她那一格；No, I don’t 机器人退出来、她回到原位接着画
+      const PT = ufTrack([[0, ...PAINT4.spot], [1.85, ...PAINT4.spot], [2.35, ...PAINT4.aside], [4.35, ...PAINT4.aside], [4.95, ...PAINT4.spot]], T), atEasel = PT.x === PAINT4.spot[0] && PT.z === PAINT4.spot[1];
+      { const P = SX.painter, k = ufRk(T, 0.8, 1.2); P.root.visible = k > 0.004; P.fade = k; P.root.position.set(PT.x, 0, PT.z); P.baseY = FUT.h; ufYaw(P, PT.mv ? PT.yaw : atEasel ? -2.35 : -2.55, dt); poseSet(P, PT.mv ? { walk: 0.8 } : atEasel ? { lean: 0.1 } : {}); poseTick(P, SX.t, dt);
+        if (P.root.visible) { SX.canvas.updateMatrixWorld(true); const u = SX.t * 1.6, tip = toTH(SX.canvas, -0.02 + 0.04 * (0.5 + 0.5 * Math.sin(u)), 0.01 * Math.sin(u * 2.3), 0.012); ufArmTo(P, 0, tip, atEasel ? 1 : 0, poseV(-1, -0.6, 0)); const h = ufHand(P, 0, 0.0); SX.brush.visible = true; SX.brush.position.copy(h); SX.brush.lookAt(TH.localToWorld(tip.clone())); SX.brush.scale.setScalar(Math.max(0.001, k)); } else SX.brush.visible = false; ufFace(P, T > 6.2 ? 'joy' : atEasel ? 'focus' : 'surprise'); }
       // 长椅上：一个人难过地坐着；emotional intelligence：朋友坐过来搂住他；relationships：两个人靠在一起笑
       const hug = ufRk(T, 7.5, 8.0), glad = ufRk(T, 9.5, 10.0);
       { const A = SX.friendA, k = ufRk(T, 0.9, 1.3); A.root.visible = k > 0.004; A.fade = k; A.root.position.set(0.285, 0, -0.14); A.baseY = FUT.h; ufYaw(A, -0.25, dt); poseSet(A, { sit: 1, bow: 0.55 * (1 - glad), think: 0.3 * (1 - hug) }); A.lookTo = 0.35 * hug; poseTick(A, SX.t, dt); ufSitFix(A, 1); ufFace(A, glad > 0.5 ? 'smile' : 'sad'); }
       { const B = SX.friendB, k = ufRk(T, 1.0, 1.4); B.root.visible = k > 0.004; B.fade = k; const tr = ufTrack([[0, 0.39, -0.09], [7.0, 0.39, -0.09], [7.45, 0.34, -0.155]], T); B.root.position.set(tr.x, 0, tr.z); B.baseY = FUT.h;
         ufYaw(B, tr.mv ? tr.yaw : T < 7 ? -1.3 : -0.25, dt); poseSet(B, tr.mv ? { walk: 1 } : T < 7 ? { lean: 0.15 } : { sit: 1 }); B.lookTo = T > 7.4 ? -0.6 : 0; poseTick(B, SX.t, dt); if (!tr.mv && T >= 7.45) { ufSitFix(B, 1); SX.friendA.root.updateMatrixWorld(true); ufArmTo(B, 1, toTH(SX.friendA.root, -0.045 * SX.friendA.H, 0.56 * SX.friendA.H, -0.01 * SX.friendA.H), hug, poseV(1, 0.3, -0.5)); } ufFace(B, glad > 0.5 ? 'joy' : 'smile'); }
       // 机器人：读到 robots 出现；replace 走到画画的人身边伸手要拿笔；No, I don’t 停住、手放下；AI will not replace humans 退回去
-      { const R = SX.bot4, k = ufRk(T, 1.05, 1.4); R.root.visible = k > 0.004; R.fade = k; const tr = ufTrack([[0, ...BOT4.home], [1.8, ...BOT4.home], [3.0, ...BOT4.near], [11.9, ...BOT4.near], [13.4, BOT4.home[0], BOT4.home[1] + 0.01]], T); R.root.position.set(tr.x, 0, tr.z); R.baseY = FUT.h;
-        const backing = T > 11.9 && T < 13.4; ufYaw(R, tr.mv ? (backing ? tr.yaw + Math.PI : tr.yaw) : T < 2 ? -1.6 : T < 13.4 ? -2.0 : -1.9, dt); poseSet(R, tr.mv ? { walk: 0.9 } : {}); poseTick(R, SX.t, dt);
-        const want = ufWin(T, 2.7, 3.2, 4.2, 4.9); if (want > 0.001) ufArmTo(R, 1, SX.brush.position.clone().add(ufV(0.006, 0.004, 0.006)), want); }
+      { const R = SX.bot4, k = ufRk(T, 1.05, 1.4); R.root.visible = k > 0.004; R.fade = k; const tr = ufTrack([[0, ...BOT4.home], [2.0, ...BOT4.home], [3.0, ...PAINT4.spot], [4.05, ...PAINT4.spot], [4.6, ...BOT4.near], [11.6, ...BOT4.near], [12.15, ...BOT4.edge], [12.5, ...BOT4.edge], [13.9, BOT4.home[0], BOT4.home[1] + 0.01]], T); R.root.position.set(tr.x, 0, tr.z); R.baseY = FUT.h;
+        const backing = (T > 4.05 && T < 4.6) || (T > 12.5 && T < 13.9), inSpot = T >= 3.0 && T <= 4.05; ufYaw(R, tr.mv ? (backing ? tr.yaw + Math.PI : tr.yaw) : T < 2 ? -1.6 : inSpot ? -2.35 : T < 13.9 ? -2.0 : -1.9, dt); poseSet(R, tr.mv ? { walk: 0.9 } : {}); poseTick(R, SX.t, dt);
+        const want = ufWin(T, 3.0, 3.3, 3.8, 4.1); if (want > 0.001) { SX.canvas.updateMatrixWorld(true); ufArmTo(R, 1, toTH(SX.canvas, 0.0, 0.0, 0.03), want); }          // 站在她那一格，手伸向画布：它想替她画
+        const halt = ufWin(T, 12.05, 12.2, 12.4, 12.55); if (halt > 0.001) ufArmTo(R, 1, toTH(SX.painter.root, 0, 0.55 * SX.painter.H, 0.06), halt * 0.6); }          // will not replace：又想站进去，到她身边就停住
       if (own) ufSparks(T, [[1.1, BOT4.home[0], 0.06, BOT4.home[1], 0.12]]);
     };
     // 第 5 段
