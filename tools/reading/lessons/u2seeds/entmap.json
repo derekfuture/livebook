@@ -164,34 +164,34 @@
     "play": false
    },
    "27": {
-    "ent": "trail",
+    "ent": "zyMem",
     "focus": 30,
     "scene": "",
     "play": 26
    },
    "28": {
-    "ent": "trail",
+    "ent": "zyMem",
     "focus": 30,
     "scene": ""
    },
    "29": {
-    "ent": "trail",
+    "ent": "zyMem",
     "focus": 30,
     "scene": ""
    },
    "30": {
-    "ent": "trail",
+    "ent": "zyMem",
     "focus": 30,
     "scene": ""
    },
    "31": {
-    "ent": "cush",
+    "ent": "zyMem",
     "focus": 32,
     "scene": "",
     "play": false
    },
    "32": {
-    "ent": "cush",
+    "ent": "wild",
     "focus": 32,
     "scene": ""
    },
@@ -918,28 +918,24 @@
     "card": "形式主语句：It is important for … to …"
    },
    "2": {
-    "ent": "bankContext",
+    "ent": "",
     "focus": 12,
-    "scene": "",
-    "viz": "base"
+    "scene": ""
    },
    "3": {
-    "ent": "bankContext",
+    "ent": "",
     "focus": 5,
-    "scene": "",
-    "viz": "base"
+    "scene": ""
    },
    "4": {
-    "ent": "bankContext",
+    "ent": "",
     "focus": 5,
-    "scene": "",
-    "viz": "base"
+    "scene": ""
    },
    "5": {
-    "ent": "bank",
+    "ent": "",
     "focus": 5,
-    "scene": "",
-    "viz": "base"
+    "scene": ""
    },
    "6": {
     "ent": "",
@@ -949,41 +945,35 @@
     "card": "形式主语句：It is important for … to …"
    },
    "7": {
-    "ent": "bankContext",
+    "ent": "kinds",
     "focus": 12,
     "scene": "",
-    "viz": "base",
     "play": false
    },
    "8": {
-    "ent": "bankContext",
+    "ent": "kinds",
     "focus": 12,
-    "scene": "",
-    "viz": "base"
+    "scene": ""
    },
    "9": {
-    "ent": "bankContext",
+    "ent": "kinds",
     "focus": 12,
-    "scene": "",
-    "viz": "base"
+    "scene": ""
    },
    "10": {
-    "ent": "bankContext",
+    "ent": "kinds",
     "focus": 12,
-    "scene": "",
-    "viz": "base"
+    "scene": ""
    },
    "11": {
-    "ent": "bankContext",
+    "ent": "kinds",
     "focus": 12,
-    "scene": "",
-    "viz": "base"
+    "scene": ""
    },
    "12": {
-    "ent": "bankContext",
+    "ent": "kinds",
     "focus": 12,
-    "scene": "",
-    "viz": "base"
+    "scene": ""
    },
    "13": {
     "ent": "zy",
@@ -1030,45 +1020,38 @@
    "20": {
     "ent": "rowContext",
     "focus": 22,
-    "scene": "",
-    "viz": "xz"
+    "scene": ""
    },
    "21": {
     "ent": "rowContext",
     "focus": 22,
-    "scene": "",
-    "viz": "xz"
+    "scene": ""
    },
    "22": {
     "ent": "rowContext",
     "focus": 22,
-    "scene": "",
-    "viz": "xz"
+    "scene": ""
    },
    "23": {
     "ent": "rowContext",
     "focus": 25,
-    "scene": "",
-    "viz": "xz"
+    "scene": ""
    },
    "24": {
     "ent": "rowContext",
     "focus": 27,
-    "scene": "",
-    "viz": "xz"
+    "scene": ""
    },
    "25": {
     "ent": "row",
     "focus": 27,
-    "scene": "",
-    "viz": "xz"
+    "scene": ""
    },
    "26": {
     "ent": "rowContext",
     "focus": 27,
     "scene": "",
-    "ground": "xizang",
-    "viz": "xz"
+    "ground": "xizang"
    },
    "27": {
     "ent": "xizang",
@@ -1301,17 +1284,17 @@
   },
   "pins": {
    "zy": "Zhong Yang",
-   "bank": "banks",
    "row": "seeds",
    "xizang": "Xizang",
-   "s01": "2001"
+   "s01": "2001",
+   "kinds": "seeds"
   },
   "pick": [
    "zy",
-   "bank",
    "row",
    "xizang",
-   "s01"
+   "s01",
+   "kinds"
   ]
  },
  "p4": {
@@ -1661,12 +1644,12 @@
     "play": false
    },
    "59": {
-    "ent": "cush",
+    "ent": "",
     "focus": 60,
     "scene": ""
    },
    "60": {
-    "ent": "cush",
+    "ent": "",
     "focus": 60,
     "scene": ""
    },
@@ -1688,14 +1671,12 @@
   "pins": {
    "zy": "Zhong Yang",
    "team": "students",
-   "bank": "seeds",
-   "cush": "plants"
+   "bank": "seeds"
   },
   "pick": [
    "zy",
    "team",
-   "bank",
-   "cush"
+   "bank"
   ]
  },
  "p5": {
@@ -1931,16 +1912,14 @@
     "play": false
    },
    "38": {
-    "ent": "bank",
+    "ent": "case",
     "focus": 39,
-    "scene": "",
-    "viz": "lit"
+    "scene": ""
    },
    "39": {
-    "ent": "bank",
+    "ent": "case",
     "focus": 39,
-    "scene": "",
-    "viz": "lit"
+    "scene": ""
    },
    "40": {
     "ent": "",
@@ -1957,10 +1936,9 @@
     "card": "we have collected：我们（他和团队）收集的。"
    },
    "42": {
-    "ent": "bank",
+    "ent": "case",
     "focus": 42,
     "scene": "",
-    "viz": "lit",
     "play": false
    },
    "43": {
@@ -2006,13 +1984,15 @@
    "team": "students",
    "bank": "collection",
    "zy": "Zhong Yang",
-   "road": "road"
+   "road": "road",
+   "case": "seeds"
   },
   "pick": [
    "team",
    "bank",
    "zy",
-   "road"
+   "road",
+   "case"
   ]
  }
 }
