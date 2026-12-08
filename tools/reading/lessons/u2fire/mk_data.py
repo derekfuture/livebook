@@ -17,7 +17,7 @@ PL = {'n': ('noun', 'Noun · 可数名词'), 'np': ('noun', 'Noun (Plural) · �
       'auxpres': ('aux', 'Auxiliary Verb · 助动词（一般现在时）'), 'auxpast': ('aux', 'Auxiliary Verb · 助动词（一般过去时）'), 'auxneg': ('aux', 'Auxiliary Verb (Negative) · did not 的缩写（一般过去时）'),
       'should': ('aux', 'Modal Verb · 情态动词（提建议）'), 'couldok': ('aux', 'Modal Verb · 情态动词（委婉地表示可以）'), 'couldpast': ('aux', 'Modal Verb (Past) · 情态动词（can 的过去式，表示可能）'),
       'adj': ('adj', 'Adjective · 形容词'), 'comp': ('adj', 'Adjective (Comparative) · 形容词比较级'), 'adv': ('adv', 'Adverb · 副词'), 'prt': ('adv', 'Adverb Particle · 副词小品词（和动词连成短语动词）'),
-      'prep': ('prep', 'Preposition · 介词'), 'subj': ('pron', 'Subject Pronoun · 主格代词'), 'obj': ('pron', 'Object Pronoun · 宾格代词'), 'refl': ('pron', 'Reflexive Pronoun · 反身代词'),
+      'prep': ('prep', 'Preposition · 介词'), 'complexprep': ('prep', 'Part of a Preposition · 复合介词的一部分'), 'subj': ('pron', 'Subject Pronoun · 主格代词'), 'obj': ('pron', 'Object Pronoun · 宾格代词'), 'refl': ('pron', 'Reflexive Pronoun · 反身代词'),
       'indef': ('pron', 'Indefinite Pronoun · 不定代词'), 'demo': ('pron', 'Demonstrative Pronoun · 指示代词'), 'qw': ('pron', 'Question Word · 疑问代词'), 'qadv': ('adv', 'Question Word · 疑问副词'),
       'itp': ('pron', 'Pronoun · 代词 it'), 'itf': ('pron', 'Pronoun · 代词 it（形式主语）'), 'allp': ('pron', 'Pronoun · 代词'),
       'the': ('det', 'Definite Article · 定冠词'), 'a': ('det', 'Indefinite Article · 不定冠词'), 'quant': ('det', 'Quantifier · 数量限定词'), 'poss': ('det', 'Possessive Determiner · 形容词性物主代词'),
@@ -35,13 +35,14 @@ def c(p, i, pos, ipa, mean, se, lk=(), ch=None, wb=None, **kw):
     pk, pl = PL[pos]; d = {'w': W[p]['words'][i]['w'], 'pos': pk, 'posL': pl, 'ipa': ipa, 'mean': mean, 'se': se, 'lk': []}
     for q in lk:
         r = [q[0], S[q[1]]]
-        if len(q) > 2: r += [q[2]] + ([ZH[q[3]] if q[3] in ZH else q[3]] if len(q) > 3 else [])
+        if len(q) > 2:
+            r += [q[2]] + ([ZH.get(q[3], q[3])] if len(q) > 3 else [])
         d['lk'].append(r)
     if ch: d['ch'] = ch
     if wb: d['wb'] = wb
     d.update(kw); WC.setdefault(p, {})[str(i)] = d
 SELF1 = '反身代词的强调用法：do things themselves 自己做事，强调没靠别人。去掉 themselves 句子照样完整（对比第 4 段 threw himself：himself 作宾语，不能去掉）'
-SELF2 = '反身代词作宾语：throw oneself to the floor 扑倒在地。扔出去的就是他自己（主语和宾语是同一个人），不能去掉（对比第 1 段 do things themselves：只是强调）'
+SELF2 = '反身代词作宾语：throw oneself to the floor 扑倒在地。himself 指回主语 James，作 threw 的宾语；去掉就失去了“自己扑倒”的意思（对比第 1 段 do things themselves：只是强调）'
 SHOULD = 'should + 动词原形：提建议（我们应该……）。James 用 should 提出“出去吃”，Allen 用 could 应下来'
 COULD = 'could + 动词原形：委婉地说“可以这样做”，这里不表示过去。Allen 用它应下 James 用 should 提的建议'
 PASTPROG = 'were / was + -ing：过去进行时，说那一刻正在发生的事'
@@ -65,17 +66,17 @@ c(p, 14, 'ving', '/ˈlɪvɪŋ/', '生活；居住', '定语', [(13, 'pv'), (18, 
 c(p, 15, 'adv', '/əˈweɪ/', '离开；不在一起', '状语', [(14, 'at'), (16, 'pr')], 'away from … 离开……；远离……')
 c(p, 16, 'prep', '/frəm/', '从；离', '介词', [(18, 'po'), (15, 'ad')], 'away from … 离开……；远离……')
 c(p, 17, 'poss', '/ðeə/', '他们的', '限定词', [(18, 'po')])
-c(p, 18, 'np', '/ˈfæməliz/', '家；家人', '介词宾语', [(16, 'pr'), (17, 'det')], wb='family → families（y 变 i 加 -es）')
+c(p, 18, 'np', '/ˈfæməliz/', '家人', '介词宾语', [(16, 'pr'), (17, 'det')], wb='family → families（y 变 i 加 -es）')
 c(p, 19, 'conj', '/ənd/', '而且', '连词', [(10, 'lv'), (21, 'p')])
 c(p, 20, 'subj', '/ðeɪ/', '他们（詹姆斯和艾伦）', '主语', [(21, 'p'), (28, 'ap')])
 c(p, 21, 'vpast', '/ɪnˈdʒɔɪd/', '喜欢；乐于', '谓语', [(20, 's'), (27, 'o', 'learning how to do many things', 'o')], 'enjoy doing sth. 喜欢做某事', 'enjoy → enjoyed')
 c(p, 22, 'ger', '/ˈlɜːnɪŋ/', '学习', '宾语', [(21, 'p'), (27, 'o', 'how to do many things', 'o')], 'learn how to do sth. 学习怎么做某事', 'learn → learning')
 c(p, 23, 'qadv', '/haʊ/', '怎样；如何', '疑问词', [(25, 'inf'), (27, 'o', 'how to do many things', 'o')], 'how to do sth. 怎样做某事')
 c(p, 24, 'part', '/tə/', '（不定式符号）', '不定式', [(25, 'inf', 'to do', 'inf')], 'how to do sth. 怎样做某事')
-c(p, 25, 'v', '/duː/', '做', '宾语', [(23, 'qw'), (27, 'o')], 'how to do sth. 怎样做某事')
+c(p, 25, 'v', '/duː/', '做', '不定式', [(23, 'qw'), (27, 'o')], 'how to do sth. 怎样做某事')
 c(p, 26, 'quant', '/ˈmeni/', '许多', '限定词', [(27, 'o')])
-c(p, 27, 'np', '/θɪŋz/', '事情', '宾语', [(25, 'o'), (26, 'det')], wb='thing → things')
-c(p, 28, 'refl', '/ðəmˈselvz/', '他们自己', '同位语', [(20, 'ref', 'they'), (25, 'o')], SELF1, 'them + selves → themselves')
+c(p, 27, 'np', '/θɪŋz/', '事情', '宾语', [(25, 'inf'), (26, 'det')], wb='thing → things')
+c(p, 28, 'refl', '/ðəmˈselvz/', '他们自己', '同位语', [(20, 'ref', 'they'), (25, 'inf')], SELF1, 'them + selves → themselves')
 # ── 第 2 段：One Saturday, James decided to make fried chicken. First, he poured oil into a pan. Then he turned on the stove and left the oil to heat while he prepared the chicken. Just then, he heard the front door open, followed by the sound of Allen singing.
 p = 'p2'
 c(p, 0, 'nodet', '/wʌn/', '某一（个）', '限定词', [(1, 'ta')], 'one Saturday 某个星期六')
@@ -101,14 +102,14 @@ c(p, 19, 'the', '/ðə/', '那个', '冠词', [(20, 'o')])
 c(p, 20, 'n', '/stəʊv/', '炉灶', '宾语', [(17, 'p')], 'turn on the stove 打开炉灶')
 c(p, 21, 'conj', '/ənd/', '并且', '连词', [(17, 'p'), (22, 'p')], 'turned on … and left …：and 连着他做的两件事（两个并列谓语）')
 c(p, 22, 'vpast', '/left/', '让（某物）保持；留下', '谓语', [(16, 's'), (24, 'o', 'the oil', 'o'), (26, 'oc', 'to heat', 'oc')], 'leave sth. to do 让某物自己去……（人不在旁边管着）', 'leave → left')
-c(p, 23, 'the', '/ði/', '那些', '冠词', [(24, 'o')])
+c(p, 23, 'the', '/ði/', '（特指刚倒入锅里的油）', '冠词', [(24, 'o')])
 c(p, 24, 'nu', '/ɔɪl/', '油', '宾语', [(22, 'p'), (26, 'oc', 'to heat', 'oc')], 'leave sth. to do 让某物自己去……')
 c(p, 25, 'part', '/tə/', '（不定式符号）', '不定式', [(26, 'inf', 'to heat', 'oc')], 'leave sth. to do 让某物自己去……')
-c(p, 26, 'v', '/hiːt/', '变热；加热', '宾语补足语', [(22, 'p'), (24, 'o')], 'leave sth. to do 让某物自己去……')
+c(p, 26, 'v', '/hiːt/', '变热', '宾语补足语', [(22, 'p'), (24, 'o')], 'leave sth. to do 让某物自己去……')
 c(p, 27, 'sub', '/waɪl/', '在……的同时', '连词', [(22, 'p'), (31, 'acl', 'while he prepared the chicken', 'ta')], 'while + 句子：在……的同时（两件事一起进行）')
 c(p, 28, 'subj', '/hiː/', '他（詹姆斯）', '主语', [(29, 'p')])
 c(p, 29, 'vpast', '/prɪˈpeəd/', '准备；处理（食材）', '谓语', [(28, 's'), (31, 'o', 'the chicken', 'o')], wb='prepare → prepared')
-c(p, 30, 'the', '/ðə/', '那些', '冠词', [(31, 'o')])
+c(p, 30, 'the', '/ðə/', '（特指他要处理的鸡肉）', '冠词', [(31, 'o')])
 c(p, 31, 'nu', '/ˈtʃɪkɪn/', '鸡肉', '宾语', [(29, 'p')])
 c(p, 32, 'adv', '/dʒʌst/', '正好', '状语', [(33, 'ta')], 'just then 就在那时')
 c(p, 33, 'adv', '/ðen/', '那时', '时间状语', [(32, 'ad'), (35, 'p')], 'just then 就在那时')
@@ -123,8 +124,8 @@ c(p, 41, 'prep', '/baɪ/', '被；由', '介词', [(43, 'po', 'the sound of Alle
 c(p, 42, 'the', '/ðə/', '那个', '冠词', [(43, 'po')])
 c(p, 43, 'n', '/saʊnd/', '声音', '介词宾语', [(41, 'pr'), (46, 'at', 'of Allen singing', 'at')])
 c(p, 44, 'prep', '/əv/', '……的', '介词', [(46, 'po', 'Allen singing', 'po'), (43, 'po')], 'the sound of … ……的声音')
-c(p, 45, 'name', '/ˈælən/', '艾伦', '介词宾语', [(44, 'pr'), (46, 'po')], wb='Allen singing：Allen 是 singing 的动作发出者')
-c(p, 46, 'ger', '/ˈsɪŋɪŋ/', '唱歌', '介词宾语', [(44, 'pr'), (45, 'po')], wb='sing → singing')
+c(p, 45, 'name', '/ˈælən/', '艾伦', '主语', [(46, 'po', 'Allen singing', 'po')], wb='Allen singing：Allen 是 singing 的动作发出者')
+c(p, 46, 'ger', '/ˈsɪŋɪŋ/', '唱歌', '介词宾语', [(44, 'pr'), (45, 's')], wb='sing → singing')
 # ── 第 3 段：“Guess what,” Allen called out happily. “We won!” “No way!” James followed him into the living room. He wanted to hear all about the football game! Suddenly, Allen stopped talking and looked up.
 p = 'p3'
 c(p, 0, 'vimp', '/ɡes/', '猜', '谓语', [(1, 'o')], 'Guess what! 你猜怎么着！（要说好消息时用）')
@@ -135,8 +136,8 @@ c(p, 4, 'prt', '/aʊt/', '（call out 大声喊）', '小品词', [(3, 'p')], 'c
 c(p, 5, 'adv', '/ˈhæpɪli/', '高兴地', '方式状语', [(3, 'p')], wb='happy → happily（y 变 i 加 -ly）')
 c(p, 6, 'subj', '/wiː/', '我们（艾伦这一方）', '主语', [(7, 'p')])
 c(p, 7, 'vpast', '/wʌn/', '赢了', '谓语', [(6, 's')], wb='win → won')
-c(p, 8, 'nodet', '/nəʊ/', '没有', '感叹语', [(9, 'exl', 'No way', 'exl')], 'No way! 不会吧！（表示惊讶、不敢相信）')
-c(p, 9, 'n', '/weɪ/', '办法；可能', '感叹语', [(8, 'exl')], 'No way! 不会吧！（表示惊讶、不敢相信）')
+c(p, 8, 'nodet', '/nəʊ/', '（No way! 不会吧！）', '感叹语', [(9, 'exl', 'No way', 'exl')], 'No way! 不会吧！（表示惊讶、不敢相信）')
+c(p, 9, 'n', '/weɪ/', '（No way! 不会吧！）', '感叹语', [(8, 'exl')], 'No way! 不会吧！（表示惊讶、不敢相信）')
 c(p, 10, 'name', '/dʒeɪmz/', '詹姆斯', '主语', [(11, 'p')])
 c(p, 11, 'vpast', '/ˈfɒləʊd/', '跟着；跟随', '谓语', [(10, 's'), (12, 'o'), (16, 'pa', 'into the living room', 'pa')], 'follow sb. into … 跟着某人进入……（他在前，你在后）', 'follow → followed')
 c(p, 12, 'obj', '/hɪm/', '他（艾伦）', '宾语', [(11, 'p'), (2, 'ref', 'Allen')])
@@ -145,8 +146,8 @@ c(p, 14, 'the', '/ðə/', '那个', '冠词', [(16, 'po')])
 c(p, 15, 'nmod', '/ˈlɪvɪŋ/', '起居', '定语', [(16, 'po')], 'living room 客厅')
 c(p, 16, 'n', '/ruːm/', '房间', '介词宾语', [(13, 'pr'), (15, 'at')], 'living room 客厅')
 c(p, 17, 'subj', '/hiː/', '他（詹姆斯）', '主语', [(18, 'p')])
-c(p, 18, 'vpast', '/ˈwɒntɪd/', '想要', '谓语', [(17, 's'), (25, 'o', 'to hear all about the football game', 'o')], 'want to do sth. 想要做某事', 'want → wanted')
-c(p, 19, 'part', '/tə/', '（不定式符号）', '不定式', [(25, 'inf', 'to hear all about the football game', 'o')], 'want to do sth. 想要做某事')
+c(p, 18, 'vpast', '/ˈwɒntɪd/', '想要', '谓语', [(17, 's'), (20, 'o', 'to hear all about the football game', 'o')], 'want to do sth. 想要做某事', 'want → wanted')
+c(p, 19, 'part', '/tə/', '（不定式符号）', '不定式', [(20, 'inf', 'to hear all about the football game', 'o')], 'want to do sth. 想要做某事')
 c(p, 20, 'v', '/hɪə/', '听（说）', '宾语', [(18, 'p'), (21, 'o')], 'hear about … 听说……的事')
 c(p, 21, 'allp', '/ɔːl/', '全部（情况）', '宾语', [(20, 'o'), (25, 'at', 'about the football game', 'at')], 'hear all about … 听……的全部经过')
 c(p, 22, 'prep', '/əˈbaʊt/', '关于', '介词', [(25, 'po', 'the football game', 'po'), (21, 'o')], 'hear about … 听说……的事')
@@ -157,7 +158,7 @@ c(p, 26, 'adv', '/ˈsʌdənli/', '突然', '状语', [(28, 'p'), (31, 'p')], wb=
 c(p, 27, 'name', '/ˈælən/', '艾伦', '主语', [(28, 'p'), (31, 'p')])
 c(p, 28, 'vpast', '/stɒpt/', '停止', '谓语', [(27, 's'), (29, 'o')], 'stop doing sth. 停下正在做的事', 'stop → stopped（双写 p 加 -ed）')
 c(p, 29, 'ger', '/ˈtɔːkɪŋ/', '说话', '宾语', [(28, 'p')], 'stop doing sth. 停下正在做的事', 'talk → talking')
-c(p, 30, 'conj', '/ənd/', '然后', '连词', [(28, 'p'), (31, 'p')])
+c(p, 30, 'conj', '/ənd/', '并且', '连词', [(28, 'p'), (31, 'p')])
 c(p, 31, 'vpast', '/lʊkt/', '看', '谓语', [(27, 's'), (32, 'ad')], 'look up 抬头看', 'look → looked')
 c(p, 32, 'adv', '/ʌp/', '向上', '状语', [(31, 'p')], 'look up 抬头看')
 # ── 第 4 段
@@ -179,7 +180,7 @@ c(p, 13, 'the', '/ðə/', '那个', '冠词', [(14, 'po')])
 c(p, 14, 'n', '/ˈkɪtʃɪn/', '厨房', '介词宾语', [(12, 'pr')])
 c(p, 15, 'the', '/ðə/', '那口', '冠词', [(16, 's')])
 c(p, 16, 'n', '/pæn/', '平底锅', '主语', [(17, 'lv'), (19, 'pv', 'on fire', 'pv')])
-c(p, 17, 'linkpast', '/wɒz/', '是；处于', '系动词', [(16, 's'), (19, 'pv', 'on fire', 'pv')], wb='is → was')
+c(p, 17, 'linkpast', '/wɒz/', '处于（着火状态）', '系动词', [(16, 's'), (19, 'pv', 'on fire', 'pv')], wb='is → was')
 c(p, 18, 'prep', '/ɒn/', '（on fire 着火）', '介词', [(19, 'po'), (17, 'lv')], 'on fire 着火（正在燃烧）')
 c(p, 19, 'nu', '/ˈfaɪə/', '火', '介词宾语', [(18, 'pr')], 'on fire 着火（正在燃烧）')
 c(p, 20, 'adj', '/lɑːdʒ/', '大的', '定语', [(21, 's')])
@@ -198,7 +199,7 @@ c(p, 32, 'prt', '/ɒf/', '（turn off 关掉）', '小品词', [(31, 'p')], 'tur
 c(p, 33, 'the', '/ðə/', '那个', '冠词', [(34, 'o')])
 c(p, 34, 'n', '/stəʊv/', '炉灶', '宾语', [(31, 'p')], 'turn off the stove 关掉炉灶')
 c(p, 35, 'prep', '/ət/', '（at once 立刻）', '介词', [(36, 'po'), (31, 'p')], 'at once 立刻；马上')
-c(p, 36, 'n', '/wʌns/', '一次（at once 立刻）', '介词宾语', [(35, 'pr')], 'at once 立刻；马上')
+c(p, 36, 'n', '/wʌns/', '（at once 立刻）', '介词宾语', [(35, 'pr')], 'at once 立刻；马上')
 c(p, 37, 'but', '/bʌt/', '但是', '连词', [(31, 'p'), (39, 'lv')])
 c(p, 38, 'subj', '/hiː/', '他（詹姆斯）', '主语', [(39, 'lv')])
 c(p, 39, 'linkpast', '/wɒz/', '是', '系动词', [(38, 's'), (41, 'pv', 'so close', 'pv')], wb='is → was')
@@ -207,7 +208,7 @@ c(p, 41, 'adj', '/kləʊs/', '近的', '表语', [(39, 'lv'), (40, 'ad'), (44, '
 c(p, 42, 'prep', '/tə/', '离；到', '介词', [(44, 'po'), (41, 'pv')], 'be close to … 离……很近')
 c(p, 43, 'the', '/ðə/', '那口', '冠词', [(44, 'po')])
 c(p, 44, 'n', '/pæn/', '平底锅', '介词宾语', [(42, 'pr')])
-c(p, 45, 'sub', '/ðət/', '（引出结果，本身不译）', '连词', [(40, 'ad'), (51, 'acl', 'that a flame jumped onto his shirt', 'acl')], 'so … that … 如此……以至于……（that 后面说结果）')
+c(p, 45, 'sub', '/ðət/', '（引出结果，本身不译）', '连词', [(40, 'ad'), (48, 'acl', 'that a flame jumped onto his shirt', 'acl')], 'so … that … 如此……以至于……（that 后面说结果）')
 c(p, 46, 'a', '/ə/', '一（朵）', '冠词', [(47, 's')])
 c(p, 47, 'n', '/fleɪm/', '火苗', '主语', [(46, 'art'), (48, 'p')])
 c(p, 48, 'vpast', '/dʒʌmpt/', '跳', '谓语', [(47, 's'), (51, 'pa', 'onto his shirt', 'pa')], 'jump onto … 跳到……上', 'jump → jumped')
@@ -218,7 +219,7 @@ c(p, 52, 'name', '/dʒeɪmz/', '詹姆斯', '主语', [(53, 'p'), (56, 'p')])
 c(p, 53, 'vpast', '/kraɪd/', '大叫', '谓语', [(52, 's'), (54, 'prt')], 'cry out 大叫一声', 'cry → cried（y 变 i 加 -ed）')
 c(p, 54, 'prt', '/aʊt/', '（cry out 大叫）', '小品词', [(53, 'p')], 'cry out 大叫一声')
 c(p, 55, 'conj', '/ənd/', '然后', '连词', [(53, 'p'), (56, 'p')])
-c(p, 56, 'vpast', '/θruː/', '扔；猛地扑', '谓语', [(52, 's'), (57, 'o'), (60, 'pa', 'to the floor', 'pa')], 'throw oneself to the floor 扑倒在地', 'throw → threw')
+c(p, 56, 'vpast', '/θruː/', '猛地扑（threw himself to the floor 扑倒在地）', '谓语', [(52, 's'), (57, 'o'), (60, 'pa', 'to the floor', 'pa')], 'throw oneself to the floor 扑倒在地', 'throw → threw')
 c(p, 57, 'refl', '/hɪmˈself/', '他自己', '宾语', [(56, 'p'), (52, 'ref', 'James')], SELF2, 'him + self → himself')
 c(p, 58, 'prep', '/tə/', '到', '介词', [(60, 'po'), (56, 'p')], 'throw oneself to the floor 扑倒在地')
 c(p, 59, 'the', '/ðə/', '（特指）', '冠词', [(60, 'po')])
@@ -247,17 +248,17 @@ c(p, 2, 'adv', '/kwɪk/', '快', '状语', [(0, 'p')], wb='口语里 quick 可�
 c(p, 3, 'subj', '/hiː/', '他（詹姆斯）', '主语', [(4, 'p')])
 c(p, 4, 'vpast', '/ˈʃaʊtɪd/', '喊', '谓语', [(3, 's'), (2, 'ds', 'Get water quick', 'ds')], wb='shout → shouted')
 c(p, 5, 'name', '/ˈælən/', '艾伦', '主语', [(9, 'p', 'was about to do', 'p')])
-c(p, 6, 'bepast', '/wəz/', '（be about to 正要）', '谓语', [(5, 's'), (9, 'p', 'was about to do', 'p')], 'be about to do sth. 正要做某事（整个短语作谓语）', 'is → was')
-c(p, 7, 'adj', '/əˈbaʊt/', '即将（be about to 正要）', '谓语', [(9, 'p', 'was about to do', 'p')], 'be about to do sth. 正要做某事（整个短语作谓语）')
+c(p, 6, 'linkpast', '/wəz/', '（be about to 正要）', '系动词', [(5, 's'), (9, 'p', 'was about to do', 'p')], 'be about to do sth. 正要做某事（整个短语作谓语）', 'is → was')
+c(p, 7, 'adj', '/əˈbaʊt/', '即将（be about to 正要）', '表语', [(9, 'p', 'was about to do', 'p')], 'be about to do sth. 正要做某事（整个短语作谓语）')
 c(p, 8, 'part', '/tə/', '（不定式符号）', '不定式', [(9, 'p', 'was about to do', 'p')], 'be about to do sth. 正要做某事（整个短语作谓语）')
-c(p, 9, 'v', '/duː/', '做', '谓语', [(5, 's'), (10, 'o')], 'be about to do sth. 正要做某事；do so 这样做')
-c(p, 10, 'adv', '/səʊ/', '这样（指去取水）', '宾语', [(9, 'p'), (1, 'ref', 'Get water')], 'do so 这样做（代替前面说过的事）')
+c(p, 9, 'v', '/duː/', '做（指去取水）', '不定式', [(5, 's'), (10, 'ma')], 'be about to do sth. 正要做某事；do so 这样做')
+c(p, 10, 'adv', '/səʊ/', '这样（指去取水）', '方式状语', [(9, 'p'), (1, 'ref', 'Get water')], 'do so 这样做（代替前面说过的事）')
 c(p, 11, 'sub', '/wen/', '这时（突然）', '连词', [(9, 'p', 'was about to do', 'p'), (14, 'acl', 'when he stopped short', 'acl')], 'be about to do … when … 正要……这时（突然）……')
 c(p, 12, 'subj', '/hiː/', '他（艾伦）', '主语', [(13, 'p')])
 c(p, 13, 'vpast', '/stɒpt/', '停住', '谓语', [(12, 's'), (14, 'ad')], 'stop short 猛地停住', 'stop → stopped（双写 p 加 -ed）')
 c(p, 14, 'adv', '/ʃɔːt/', '突然地（stop short 猛地停住）', '状语', [(13, 'p')], 'stop short 猛地停住')
-c(p, 15, 'n', '/θæŋks/', '多亏（thanks to）', '介词', [(16, 'pr'), (22, 'ra', 'Thanks to the first aid and safety classes', 'ra')], 'thanks to … 多亏了……；由于……')
-c(p, 16, 'prep', '/tə/', '（thanks to 多亏）', '介词', [(15, 'pr'), (22, 'po', 'the first aid and safety classes', 'po')], 'thanks to … 多亏了……；由于……')
+c(p, 15, 'complexprep', '/θæŋks/', '多亏（thanks to）', '介词', [(16, 'pr'), (18, 'ra', 'Thanks to the first aid and safety classes', 'ra')], 'thanks to … 多亏了……；由于……')
+c(p, 16, 'complexprep', '/tə/', '（thanks to 多亏）', '介词', [(15, 'pr'), (22, 'po', 'the first aid and safety classes', 'po')], 'thanks to … 多亏了……；由于……')
 c(p, 17, 'the', '/ðə/', '那些', '冠词', [(22, 'po')])
 c(p, 18, 'adj', '/fɜːst/', '（first aid 急救）', '定语', [(22, 'po')], 'first aid 急救')
 c(p, 19, 'nu', '/eɪd/', '救助（first aid 急救）', '定语', [(22, 'po')], 'first aid 急救')
@@ -269,8 +270,8 @@ c(p, 24, 'vpast', '/tʊk/', '上（课）', '谓语', [(23, 's'), (22, 'ant', 'c
 c(p, 25, 'prep', '/ət/', '在', '介词', [(26, 'po'), (24, 'p')], 'at school 在学校')
 c(p, 26, 'n', '/skuːl/', '学校', '介词宾语', [(25, 'pr')], 'at school 在学校')
 c(p, 27, 'subj', '/hiː/', '他（艾伦）', '主语', [(28, 'p')])
-c(p, 28, 'vpast', '/njuː/', '知道', '谓语', [(27, 's'), (36, 'ocl', 'that water could make oil fires much worse', 'ocl')], wb='know → knew')
-c(p, 29, 'sub', '/ðət/', '（引出宾语从句，本身不译）', '连词', [(28, 'p'), (36, 'ocl', 'that water could make oil fires much worse', 'ocl')])
+c(p, 28, 'vpast', '/njuː/', '知道', '谓语', [(27, 's'), (32, 'ocl', 'that water could make oil fires much worse', 'ocl')], wb='know → knew')
+c(p, 29, 'sub', '/ðət/', '（引出宾语从句，本身不译）', '连词', [(28, 'p'), (32, 'ocl', 'that water could make oil fires much worse', 'ocl')])
 c(p, 30, 'nu', '/ˈwɔːtə/', '水', '主语', [(31, 'mv'), (32, 'p')])
 c(p, 31, 'couldpast', '/kʊd/', '会；可能', '情态动词', [(30, 's'), (32, 'p')], '主句 knew 是过去时，宾语从句里 can 也变成 could')
 c(p, 32, 'v', '/meɪk/', '使', '谓语', [(30, 's'), (34, 'o', 'oil fires', 'o'), (36, 'oc', 'much worse', 'oc')], 'make + 宾语 + 形容词：使……变得……')
@@ -278,7 +279,7 @@ c(p, 33, 'nmod', '/ɔɪl/', '油', '定语', [(34, 'o')], 'oil fire 油火（油
 c(p, 34, 'np', '/ˈfaɪəz/', '火；火灾', '宾语', [(32, 'p'), (33, 'at'), (36, 'oc', 'much worse', 'oc')], 'oil fire 油火（油烧起来的火）', 'fire → fires')
 c(p, 35, 'adv', '/mʌtʃ/', '……得多', '状语', [(36, 'oc')], 'much + 比较级：……得多')
 c(p, 36, 'comp', '/wɜːs/', '更糟的', '宾语补足语', [(32, 'p'), (34, 'o'), (35, 'ad')], 'make + 宾语 + 形容词：使……变得……', 'bad → worse → worst')
-c(p, 37, 'adv', '/ɪnˈsted/', '反而；改为（不那样做）', '状语', [(39, 'p')], 'instead 代替；改为——不去接水，改去拿灭火器')
+c(p, 37, 'adv', '/ɪnˈsted/', '改为（去拿灭火器）', '状语', [(39, 'p')], 'instead 代替；改为——不去接水，改去拿灭火器')
 c(p, 38, 'subj', '/hiː/', '他（艾伦）', '主语', [(39, 'p')])
 c(p, 39, 'vpast', '/rʌʃt/', '冲；赶紧去', '谓语', [(38, 's'), (44, 'pua', 'to get the fire extinguisher', 'pua')], 'rush to do sth. 赶紧去做某事', 'rush → rushed')
 c(p, 40, 'part', '/tə/', '（不定式符号）', '不定式', [(44, 'inf', 'to get the fire extinguisher', 'pua')], 'rush to do sth. 赶紧去做某事')
@@ -337,8 +338,8 @@ c(p, 34, 'v', '/iːt/', '吃', '谓语', [(33, 'mv'), (35, 'prt'), (36, 'ta')], 
 c(p, 35, 'prt', '/aʊt/', '（eat out 出去吃饭）', '小品词', [(34, 'p')], 'eat out 出去吃饭（在外面吃）')
 c(p, 36, 'adv', '/təˈnaɪt/', '今晚', '时间状语', [(34, 'p')], wb='to + night → tonight')
 c(p, 37, 'name', '/dʒeɪmz/', '詹姆斯', '主语', [(38, 'p')])
-c(p, 38, 'vpast', '/sed/', '说', '谓语', [(37, 's'), (36, 'ds', 'Maybe we should eat out tonight', 'ds'), (46, 'acl', 'as he ran cool water over his arm', 'ta')], wb='say → said')
-c(p, 39, 'sub', '/æz/', '一边……（同时）', '连词', [(38, 'p'), (46, 'acl', 'as he ran cool water over his arm', 'ta')], 'as + 句子：一边……一边……（两件事同时）')
+c(p, 38, 'vpast', '/sed/', '说', '谓语', [(37, 's'), (36, 'ds', 'Maybe we should eat out tonight', 'ds'), (41, 'acl', 'as he ran cool water over his arm', 'ta')], wb='say → said')
+c(p, 39, 'sub', '/æz/', '一边……（同时）', '连词', [(38, 'p'), (41, 'acl', 'as he ran cool water over his arm', 'ta')], 'as + 句子：一边……一边……（两件事同时）')
 c(p, 40, 'subj', '/hiː/', '他（詹姆斯）', '主语', [(41, 'p')])
 c(p, 41, 'vpast', '/ræn/', '让（水）流', '谓语', [(40, 's'), (43, 'o', 'cool water', 'o'), (46, 'pa', 'over his arm', 'pa')], 'run water over … 用水冲……', 'run → ran')
 c(p, 42, 'adj', '/kuːl/', '凉的', '定语', [(43, 'o')], 'cool water 凉水')
@@ -355,7 +356,7 @@ c(p, 52, 'qw', '/wɒt/', '什么', '宾语', [(55, 'p')], 'What do you want? 你
 c(p, 53, 'auxpres', '/duː/', '（一般现在时问句的助动词，本身不译）', '助动词', [(54, 's'), (55, 'p')])
 c(p, 54, 'subj', '/juː/', '你（詹姆斯）', '主语', [(53, 'aux'), (55, 'p')])
 c(p, 55, 'vpres', '/wɒnt/', '想要', '谓语', [(54, 's'), (52, 'o')], 'What do you want? 你想吃什么？')
-c(p, 56, 'indef', '/ˈeniθɪŋ/', '任何东西', '宾语', [(59, 'po', 'fried chicken', 'po')], 'anything but … 除了……什么都行（前面省略了 I want）')
+c(p, 56, 'indef', '/ˈeniθɪŋ/', '什么吃的都行', '宾语', [(59, 'po', 'fried chicken', 'po')], 'Anything but fried chicken. 我想吃什么都行，唯独不想吃炸鸡。')
 c(p, 57, 'prep', '/bət/', '除了', '介词', [(59, 'po', 'fried chicken', 'po'), (56, 'o')], 'anything but … 除了……什么都行')
 c(p, 58, 'adj', '/fraɪd/', '油炸的', '定语', [(59, 'po')], 'fried chicken 炸鸡')
 c(p, 59, 'nu', '/ˈtʃɪkɪn/', '鸡肉', '介词宾语', [(57, 'pr'), (58, 'at')], 'fried chicken 炸鸡')
@@ -401,7 +402,7 @@ para('p2', 2, [[0, 7], [8, 14], [15, 31], [32, 46]],
        {'id': 'on', 'parts': [['turned on', 'ink'], [' the stove', 'folk']], 'kind': 'trunk', 'ref': 'folk', 'g': '打开了炉灶', 'gl': '谓语一 + 宾语（turn on 打开）', 'ps': R(17, 20)},
        {'id': 'left', 'parts': [['and left', 'ink']], 'kind': 'trunk', 'g': '并且让……', 'gl': '谓语二（and 连着两个并列谓语）', 'ps': [21, 22]},
        {'id': 'oil', 'parts': [['the oil', 'folk']], 'kind': 'trunk', 'ref': 'folk', 'g': '油', 'gl': '宾语', 'ps': [23, 24]},
-       {'id': 'heat', 'parts': [['to heat', 'folk']], 'kind': 'mod', 'head': 'oil', 'ref': 'folk', 'q': 'Left the oil to do what? 让油怎样？', 'g': '自己在那儿加热', 'gl': '宾语补足语（leave + 宾语 + to do）', 'ps': [25, 26]},
+       {'id': 'heat', 'parts': [['to heat', 'folk']], 'kind': 'mod', 'head': 'oil', 'ref': 'folk', 'q': 'Left the oil to do what? 让油怎样？', 'g': '让锅里的油自己变热', 'gl': '宾语补足语（leave + 宾语 + to do）', 'ps': [25, 26]},
        {'id': 'while', 'parts': [['while ', 'ink'], ['he', 'bal'], [' prepared the chicken.', 'ink']], 'kind': 'next', 'ref': 'bal', 'q': 'What was he doing at the same time? 同时他在做什么？', 'g': '同时他在处理鸡肉', 'gl': '时间状语从句（while 引出同时发生的事）', 'ps': R(27, 31)}]},
      [[], [], [['box', [27]], ['under', R(22, 26)]], [['box', [40, 41]]]],
      {'bal': ['w2', [2], 'James'], 'folk': ['w11', [11], 'oil'], 'chopin': ['w45', [45], 'Allen']},

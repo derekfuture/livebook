@@ -51,11 +51,11 @@
   {
    "type": "cloze",
    "no": "1d",
-   "q": "Read again. Complete the summary of the story using the details in 1c.",
-   "zh": "再读一遍，用 1c 里的细节把故事摘要补完整。",
+   "q": "Read again. Complete the summary of the story using the details in 1c. Then retell the story.",
+   "zh": "用 1c 里的细节把摘要补完整，再复述这个故事。",
    "items": [
     [
-     "One day, he decided to make a meal. He ___ and prepared some chicken.",
+     "James lived with his friend Allen in the city. One day, he decided to make a meal. He ___ and prepared some chicken.",
      "heated some oil on the stove",
      "p2"
     ],

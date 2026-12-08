@@ -336,7 +336,7 @@
    "pos": "noun",
    "posL": "Noun (Plural) · 可数名词复数",
    "ipa": "/ˈfæməliz/",
-   "mean": "家；家人",
+   "mean": "家人",
    "se": "介词宾语",
    "lk": [
     [
@@ -474,7 +474,7 @@
    "posL": "Verb · 动词原形",
    "ipa": "/duː/",
    "mean": "做",
-   "se": "宾语",
+   "se": "不定式",
    "lk": [
     [
      23,
@@ -511,7 +511,7 @@
    "lk": [
     [
      25,
-     "object · 宾语"
+     "infinitive · 不定式"
     ],
     [
      26,
@@ -535,7 +535,7 @@
     ],
     [
      25,
-     "object · 宾语"
+     "infinitive · 不定式"
     ]
    ],
    "ch": "反身代词的强调用法：do things themselves 自己做事，强调没靠别人。去掉 themselves 句子照样完整（对比第 4 段 threw himself：himself 作宾语，不能去掉）",
@@ -968,7 +968,7 @@
    "pos": "det",
    "posL": "Definite Article · 定冠词",
    "ipa": "/ði/",
-   "mean": "那些",
+   "mean": "（特指刚倒入锅里的油）",
    "se": "冠词",
    "lk": [
     [
@@ -1020,7 +1020,7 @@
    "pos": "verb",
    "posL": "Verb · 动词原形",
    "ipa": "/hiːt/",
-   "mean": "变热；加热",
+   "mean": "变热",
    "se": "宾语补足语",
    "lk": [
     [
@@ -1095,7 +1095,7 @@
    "pos": "det",
    "posL": "Definite Article · 定冠词",
    "ipa": "/ðə/",
-   "mean": "那些",
+   "mean": "（特指他要处理的鸡肉）",
    "se": "冠词",
    "lk": [
     [
@@ -1367,15 +1367,13 @@
    "posL": "Proper Noun (Name) · 专有名词（人名）",
    "ipa": "/ˈælən/",
    "mean": "艾伦",
-   "se": "介词宾语",
+   "se": "主语",
    "lk": [
     [
-     44,
-     "preposition · 介词"
-    ],
-    [
      46,
-     "object of a preposition · 介词宾语"
+     "object of a preposition · 介词宾语",
+     "Allen singing",
+     "介词宾语"
     ]
    ],
    "wb": "Allen singing：Allen 是 singing 的动作发出者"
@@ -1394,7 +1392,7 @@
     ],
     [
      45,
-     "object of a preposition · 介词宾语"
+     "subject · 主语"
     ]
    ],
    "wb": "sing → singing"
@@ -1539,7 +1537,7 @@
    "pos": "det",
    "posL": "Determiner · 限定词",
    "ipa": "/nəʊ/",
-   "mean": "没有",
+   "mean": "（No way! 不会吧！）",
    "se": "感叹语",
    "lk": [
     [
@@ -1556,7 +1554,7 @@
    "pos": "noun",
    "posL": "Noun · 可数名词",
    "ipa": "/weɪ/",
-   "mean": "办法；可能",
+   "mean": "（No way! 不会吧！）",
    "se": "感叹语",
    "lk": [
     [
@@ -1720,7 +1718,7 @@
      "subject · 主语"
     ],
     [
-     25,
+     20,
      "object · 宾语",
      "to hear all about the football game",
      "宾语"
@@ -1738,7 +1736,7 @@
    "se": "不定式",
    "lk": [
     [
-     25,
+     20,
      "infinitive · 不定式",
      "to hear all about the football game",
      "宾语"
@@ -1933,7 +1931,7 @@
    "pos": "conj",
    "posL": "Coordinating Conjunction · 并列连词",
    "ipa": "/ənd/",
-   "mean": "然后",
+   "mean": "并且",
    "se": "连词",
    "lk": [
     [
@@ -2284,7 +2282,7 @@
    "pos": "verb",
    "posL": "Linking Verb (Past Tense) · 系动词过去式（一般过去时）",
    "ipa": "/wɒz/",
-   "mean": "是；处于",
+   "mean": "处于（着火状态）",
    "se": "系动词",
    "lk": [
     [
@@ -2625,7 +2623,7 @@
    "pos": "noun",
    "posL": "Noun · 可数名词",
    "ipa": "/wʌns/",
-   "mean": "一次（at once 立刻）",
+   "mean": "（at once 立刻）",
    "se": "介词宾语",
    "lk": [
     [
@@ -2792,7 +2790,7 @@
      "adverbial · 状语"
     ],
     [
-     51,
+     48,
      "adverbial clause · 状语从句",
      "that a flame jumped onto his shirt",
      "状语从句"
@@ -2981,7 +2979,7 @@
    "pos": "verb",
    "posL": "Verb (Past Tense) · 动词过去式（一般过去时）",
    "ipa": "/θruː/",
-   "mean": "扔；猛地扑",
+   "mean": "猛地扑（threw himself to the floor 扑倒在地）",
    "se": "谓语",
    "lk": [
     [
@@ -3020,7 +3018,7 @@
      "James"
     ]
    ],
-   "ch": "反身代词作宾语：throw oneself to the floor 扑倒在地。扔出去的就是他自己（主语和宾语是同一个人），不能去掉（对比第 1 段 do things themselves：只是强调）",
+   "ch": "反身代词作宾语：throw oneself to the floor 扑倒在地。himself 指回主语 James，作 threw 的宾语；去掉就失去了“自己扑倒”的意思（对比第 1 段 do things themselves：只是强调）",
    "wb": "him + self → himself"
   },
   "58": {
@@ -3462,10 +3460,10 @@
   "6": {
    "w": "was",
    "pos": "verb",
-   "posL": "Verb (Past Tense) · be 的过去式（一般过去时）",
+   "posL": "Linking Verb (Past Tense) · 系动词过去式（一般过去时）",
    "ipa": "/wəz/",
    "mean": "（be about to 正要）",
-   "se": "谓语",
+   "se": "系动词",
    "lk": [
     [
      5,
@@ -3487,7 +3485,7 @@
    "posL": "Adjective · 形容词",
    "ipa": "/əˈbaʊt/",
    "mean": "即将（be about to 正要）",
-   "se": "谓语",
+   "se": "表语",
    "lk": [
     [
      9,
@@ -3520,8 +3518,8 @@
    "pos": "verb",
    "posL": "Verb · 动词原形",
    "ipa": "/duː/",
-   "mean": "做",
-   "se": "谓语",
+   "mean": "做（指去取水）",
+   "se": "不定式",
    "lk": [
     [
      5,
@@ -3529,7 +3527,7 @@
     ],
     [
      10,
-     "object · 宾语"
+     "manner adverbial · 方式状语"
     ]
    ],
    "ch": "be about to do sth. 正要做某事；do so 这样做"
@@ -3540,7 +3538,7 @@
    "posL": "Adverb · 副词",
    "ipa": "/səʊ/",
    "mean": "这样（指去取水）",
-   "se": "宾语",
+   "se": "方式状语",
    "lk": [
     [
      9,
@@ -3628,8 +3626,8 @@
   },
   "15": {
    "w": "Thanks",
-   "pos": "noun",
-   "posL": "Noun · 可数名词",
+   "pos": "prep",
+   "posL": "Part of a Preposition · 复合介词的一部分",
    "ipa": "/θæŋks/",
    "mean": "多亏（thanks to）",
    "se": "介词",
@@ -3639,7 +3637,7 @@
      "preposition · 介词"
     ],
     [
-     22,
+     18,
      "reason adverbial · 原因状语",
      "Thanks to the first aid and safety classes",
      "原因状语"
@@ -3650,7 +3648,7 @@
   "16": {
    "w": "to",
    "pos": "prep",
-   "posL": "Preposition · 介词",
+   "posL": "Part of a Preposition · 复合介词的一部分",
    "ipa": "/tə/",
    "mean": "（thanks to 多亏）",
    "se": "介词",
@@ -3882,7 +3880,7 @@
      "subject · 主语"
     ],
     [
-     36,
+     32,
      "object clause · 宾语从句",
      "that water could make oil fires much worse",
      "宾语从句"
@@ -3903,7 +3901,7 @@
      "predicate · 谓语"
     ],
     [
-     36,
+     32,
      "object clause · 宾语从句",
      "that water could make oil fires much worse",
      "宾语从句"
@@ -4059,7 +4057,7 @@
    "pos": "adv",
    "posL": "Adverb · 副词",
    "ipa": "/ɪnˈsted/",
-   "mean": "反而；改为（不那样做）",
+   "mean": "改为（去拿灭火器）",
    "se": "状语",
    "lk": [
     [
@@ -5083,7 +5081,7 @@
      "直接引语"
     ],
     [
-     46,
+     41,
      "adverbial clause · 状语从句",
      "as he ran cool water over his arm",
      "时间状语"
@@ -5104,7 +5102,7 @@
      "predicate · 谓语"
     ],
     [
-     46,
+     41,
      "adverbial clause · 状语从句",
      "as he ran cool water over his arm",
      "时间状语"
@@ -5400,7 +5398,7 @@
    "pos": "pron",
    "posL": "Indefinite Pronoun · 不定代词",
    "ipa": "/ˈeniθɪŋ/",
-   "mean": "任何东西",
+   "mean": "什么吃的都行",
    "se": "宾语",
    "lk": [
     [
@@ -5410,7 +5408,7 @@
      "介词宾语"
     ]
    ],
-   "ch": "anything but … 除了……什么都行（前面省略了 I want）"
+   "ch": "Anything but fried chicken. 我想吃什么都行，唯独不想吃炸鸡。"
   },
   "57": {
    "w": "but",

@@ -3,7 +3,7 @@
     //   火是全篇唯一的强调色（橙）：只在锅里的火苗、跳到衬衫上的那一朵；扑灭以后颜色退回去。蓝色的是燃气灶的小火，红色的是灭火器（颜色本身带意思）。
     //   1 屋子从书页上长出来，窗外是城市；James 在厨房岛台边看菜谱，Allen 在客厅晾衣服（他们自己学着做事）
     //   2 James 倒油、开火，走到砧板前处理鸡肉，锅里的油在一边热（while：两件事同时在台上）；前门开了，Allen 唱着歌进来
-    //   3 Allen 在隔门口高兴地喊 We won!；他往客厅走，James 跟在后面（followed）；两人说球赛，电视里在放；烟漫过隔墙，Allen 停下抬头
+    //   3 Allen 在隔门口高兴地喊 We won!；他往客厅走，James 跟在后面（followed）；两人说球赛，电视关着；烟漫过隔墙，Allen 停下抬头
     //   4 两人冲回厨房，锅着火了，火苗往上蹿；James 从岛台左头伸手关火，离锅太近，一朵火苗跳上衬衫（so … that）；他扑倒、打滚把火压灭（by rolling），锅还在烧
     //   5 James 坐起来喊拿水；Allen 的手伸到水龙头上猛地停住，看着锅（他想到水会让油火更糟——只是想到，不演泼水）；手离开水龙头，去拿灭火器（instead），几秒钟把火喷灭
     //   6 Allen 问他没事吧；James 站起来，衬衫只烧糊一块，手臂发红；他在水龙头下冲凉水，说出去吃；Allen 应下；James 看着砧板上的鸡，难过地说“除了炸鸡都行”
@@ -19,9 +19,9 @@
     // ── 尺寸（TH 单位）：人高 0.16；地板面 FL；墙高 WH；后墙内面 BZ；中间隔墙 XM；岛台 IX0…IX1 × IZ0…IZ1，台面 ITOP
     const FL = 0.016, WH = 0.28, WT = 0.012, BZ = -0.19, FZE = 0.18, XL = -0.355, XR = 0.335, XM = -0.02;
     const IX0 = -0.285, IX1 = -0.08, IZ0 = -0.055, IZ1 = 0.015, ITOP = FL + 0.086;
-    const HOB = cfV(-0.245, ITOP, -0.02), KNOB = cfV(-0.277, ITOP + 0.004, 0.005), BOOKX = -0.2, BOARD = cfV(-0.172, ITOP, -0.02), SINKX = -0.11;
-    const SPOUT = cfV(SINKX, ITOP + 0.036, -0.032), EXT0 = cfV(-0.038, FL, 0.138), DOOR = { x0: 0.22, x1: 0.3, h: 0.17 };
-    const PH_ = 0.16;          // 人的身高
+    const HOB = cfV(-0.245, ITOP, -0.02), KNOB = cfV(-0.277, ITOP + 0.004, -0.043), BOOKX = -0.2, BOARD = cfV(-0.172, ITOP, -0.02), SINKX = -0.11;
+    const SPOUT = cfV(SINKX, ITOP + 0.035, -0.030), EXT0 = cfV(-0.046, FL, 0.138), DOOR = { x0: 0.22, x1: 0.3, h: 0.17 };
+    const PH_ = 0.16, STAND_Y = FL - 0.0195 * PH_;          // 人的身高
     // ── 静止的布景按材质合并成一块画（保留贴图坐标）
     const cfMerge = (parts) => {
       const gs = parts.map(([g, m]) => { const q = g.index ? g.toNonIndexed() : g.clone(); if (m) q.applyMatrix4(m); if (!q.attributes.normal) q.computeVertexNormals(); return q; });
@@ -37,9 +37,6 @@
     // ── 贴图
     const cfTileTex = () => canvasTex(512, 256, (x, w, h) => { x.fillStyle = '#d9dcdc'; x.fillRect(0, 0, w, h); for (let i = 0; i < 16; i++) for (let j = 0; j < 8; j++) { x.fillStyle = (i + j) % 2 ? 'rgba(120,128,132,0.13)' : 'rgba(255,255,255,0.08)'; x.fillRect(i * 32, j * 32, 32, 32); } x.strokeStyle = 'rgba(110,116,120,0.35)'; x.lineWidth = 2; for (let i = 0; i <= 16; i++) { x.beginPath(); x.moveTo(i * 32, 0); x.lineTo(i * 32, h); x.stroke(); } for (let j = 0; j <= 8; j++) { x.beginPath(); x.moveTo(0, j * 32); x.lineTo(w, j * 32); x.stroke(); } });          // 厨房地砖
     const cfWoodTex = () => canvasTex(512, 256, (x, w, h) => { x.fillStyle = '#b7a690'; x.fillRect(0, 0, w, h); const r = cfRand(5); for (let j = 0; j < 12; j++) { const y = j * (h / 12); x.fillStyle = `rgba(${r() < 0.5 ? '90,70,50' : '255,245,230'},${0.06 + r() * 0.08})`; x.fillRect(0, y, w, h / 12); x.fillStyle = 'rgba(80,62,44,0.35)'; x.fillRect(0, y, w, 1.5); for (let k = 0; k < 3; k++) { const xx = r() * w; x.fillRect(xx, y, 1.5, h / 12); } } });          // 客厅木地板
-    const cfTvTex = () => canvasTex(256, 150, (x, w, h) => { x.fillStyle = '#3f7d46'; x.fillRect(0, 0, w, h); for (let i = 0; i < 8; i++) { x.fillStyle = i % 2 ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.05)'; x.fillRect((i * w) / 8, 0, w / 8, h); } x.strokeStyle = 'rgba(245,245,240,0.85)'; x.lineWidth = 2; x.strokeRect(14, 14, w - 28, h - 28); x.beginPath(); x.moveTo(w / 2, 14); x.lineTo(w / 2, h - 14); x.stroke(); x.beginPath(); x.arc(w / 2, h / 2, 18, 0, 7); x.stroke(); x.strokeRect(14, h / 2 - 26, 26, 52); x.strokeRect(w - 40, h / 2 - 26, 26, 52);
-      const pl = [[60, 50, '#c33'], [90, 95, '#c33'], [120, 60, '#c33'], [150, 80, '#24c'], [175, 45, '#24c'], [200, 100, '#24c'], [70, 110, '#c33']]; for (const [px, py, c] of pl) { x.fillStyle = c; x.beginPath(); x.arc(px, py, 5, 0, 7); x.fill(); } x.fillStyle = '#fff'; x.beginPath(); x.arc(135, 72, 3, 0, 7); x.fill();
-      x.fillStyle = 'rgba(10,20,30,0.75)'; x.fillRect(8, 6, 70, 20); x.fillStyle = '#fff'; x.font = 'bold 15px Arial'; x.fillText('2 : 1', 22, 21); });          // 电视里的球赛
     const cfCityTex = () => canvasTex(128, 256, (x, w, h) => { x.fillStyle = '#ffffff'; x.fillRect(0, 0, w, h); x.fillStyle = 'rgba(130,144,158,0.28)'; for (let j = 0; j < 22; j++) for (let i = 0; i < 6; i++) x.fillRect(10 + i * 19, 10 + j * 11, 10, 6); });          // 远处楼房的窗格
     const cfRecipeTex = () => canvasTex(256, 160, (x, w, h) => { x.fillStyle = '#f4efe2'; x.fillRect(0, 0, w, h); x.fillStyle = '#d9cfb8'; x.fillRect(w / 2 - 2, 0, 4, h); x.fillStyle = '#c9a064'; x.beginPath(); x.ellipse(w * 0.27, h * 0.38, 38, 26, 0, 0, 7); x.fill(); x.fillStyle = 'rgba(60,50,40,0.55)'; for (let i = 0; i < 4; i++) x.fillRect(22, h * 0.68 + i * 10, 90, 3); for (let i = 0; i < 11; i++) x.fillRect(w / 2 + 14, 18 + i * 12, 100 - (i % 3) * 18, 3); });          // 菜谱：左页一盘炸鸡，右页做法
     // ── 屋子：地板、墙、窗、门洞；厨房（岛台、灶、砧板、水槽、后面的柜子和冰箱）；客厅（电视、沙发、地毯、晾衣架）
@@ -81,12 +78,12 @@
       boxAt(B, sofaM, 0.262, XR - WT / 2 - 0.002, FL, FL + 0.034, -0.07, 0.07); boxAt(B, sofaD, 0.303, XR - WT / 2 - 0.002, FL + 0.034, FL + 0.078, -0.07, 0.07);
       boxAt(B, sofaD, 0.262, XR - WT / 2 - 0.002, FL + 0.034, FL + 0.052, -0.085, -0.07); boxAt(B, sofaD, 0.262, XR - WT / 2 - 0.002, FL + 0.034, FL + 0.052, 0.07, 0.085);
       boxAt(B, rugM, 0.02, 0.2, FL, FL + 0.0015, -0.055, 0.075);
-      B.into(g);
+      B.into(g); SX.rug = g.children.find(m => m.material === rugM);
       // 前门（会开）
       const doorM = cfInk(M(0x7b6a58, 0.7)); SX.doorJ = new THREE.Group(); SX.doorJ.position.set(DOOR.x0, FL, BZ - WT / 2); g.add(SX.doorJ);
       SX.door = mesh(new THREE.BoxGeometry(DOOR.x1 - DOOR.x0 - 0.002, DOOR.h - 0.002, 0.008), doorM, SX.doorJ, (DOOR.x1 - DOOR.x0) / 2, DOOR.h / 2, 0);
       mesh(new THREE.SphereGeometry(0.004, 8, 6), cfInk(M(0xc8b06a, 0.4)), SX.door, (DOOR.x1 - DOOR.x0) / 2 - 0.012, -0.005, 0.006);
-      // 电视（屏幕上在放球赛）
+      // 客厅里关着的电视
       const tvM = cfInk(M(0x222428, 0.5)); SX.tv = new THREE.Group(); SX.tv.position.set(0.1, FL + 0.045, BZ + 0.02); g.add(SX.tv);
       mesh(new THREE.BoxGeometry(0.03, 0.006, 0.02), tvM, SX.tv, 0, 0.003, 0); mesh(new THREE.BoxGeometry(0.006, 0.014, 0.006), tvM, SX.tv, 0, 0.01, 0); mesh(new THREE.BoxGeometry(0.122, 0.074, 0.006), tvM, SX.tv, 0, 0.052, 0);
       { const sm = cfInk(M(0x1c1e22, 0.25));          // 电视关着（作者没要求球赛画面；开着放球赛会让人以为两人在家看了这场球）
@@ -99,7 +96,10 @@
       SX.knob = mesh(new THREE.CylinderGeometry(0.0055, 0.006, 0.006, 14), steelM, g, KNOB.x, KNOB.y, KNOB.z); mesh(new THREE.BoxGeometry(0.0015, 0.0025, 0.009), handleM, SX.knob, 0, 0.004, 0);
       SX.pan = new THREE.Group(); SX.pan.position.set(HOB.x, HOB.y + 0.005, HOB.z); g.add(SX.pan);
       { const pg = lathe([[0.0005, 0], [0.022, 0], [0.025, 0.003], [0.027, 0.011], [0.0285, 0.0115], [0.027, 0.012], [0.0255, 0.004], [0.022, 0.0015], [0.0005, 0.0015]], 32); const pm = mesh(pg, panM, SX.pan); pm.material.side = THREE.DoubleSide;
-        const h = mesh(new THREE.CylinderGeometry(0.0028, 0.0032, 0.05, 8), handleM, SX.pan, 0.044, 0.012, -0.03); h.rotation.set(Math.PI / 2, 0, 0); h.rotation.set(0, 0, 0); h.lookAt(cfV(0.1, 0.02, -0.08)); h.rotateX(Math.PI / 2); }
+        const base = cfV(0.022, 0.008, 0.012), tip = cfV(0.067, 0.015, 0.034);
+        const handle = mesh(new THREE.CylinderGeometry(0.0032, 0.0028, base.distanceTo(tip), 8), handleM, SX.pan);
+        handle.position.lerpVectors(base, tip, 0.5);
+        handle.quaternion.setFromUnitVectors(cfV(0, 1, 0), tip.sub(base).normalize()); }
       SX.oilM = cfInk(M(0xd6ae4a, 0.25, { emissive: 0x000000 })); SX.oil = mesh(new THREE.CircleGeometry(0.0235, 28), SX.oilM, SX.pan, 0, 0.005, 0); SX.oil.rotation.x = -Math.PI / 2; SX.oil.scale.setScalar(0.001); SX.oil.castShadow = false;
       SX.book = new THREE.Group(); SX.book.position.set(-0.24, ITOP, BZ + 0.03); g.add(SX.book);          // 菜谱：第 1 段在 James 手里，后来放在后面的台面上
       { const rt = cfRecipeTex(), bm = cfInk(M(0xffffff, 0.85, { map: rt })), cv = cfInk(M(0x8a3f34, 0.7)); bm.userData.inkKeepTextures = true; for (const sd of [-1, 1]) { const h = joint(SX.book, 0, 0.002, 0); h.rotation.z = -sd * 0.32; mesh(new THREE.BoxGeometry(0.025, 0.003, 0.034), bm, h, sd * 0.0125, 0.0018, 0); mesh(new THREE.BoxGeometry(0.026, 0.0022, 0.036), cv, h, sd * 0.013, 0, 0); } SX.book.rotation.y = 0.12; }          // 摊开的书：两半成一个浅浅的 V
@@ -109,7 +109,7 @@
       SX.sink = new THREE.Group(); SX.sink.position.set(SINKX, ITOP, -0.018); g.add(SX.sink);
       mesh(new THREE.BoxGeometry(0.046, 0.0015, 0.04), steelM, SX.sink, 0, 0.0008, 0); mesh(new THREE.BoxGeometry(0.038, 0.0015, 0.032), cfInk(M(0x8a9095, 0.4)), SX.sink, 0, 0.0016, 0);
       SX.tap = new THREE.Group(); SX.tap.position.set(SINKX, ITOP, -0.047); g.add(SX.tap);
-      { mesh(new THREE.CylinderGeometry(0.0035, 0.004, 0.004, 10), steelM, SX.tap, 0, 0.002, 0); const c = new THREE.CatmullRomCurve3([cfV(0, 0.0045, 0), cfV(0, 0.03, 0), cfV(0, 0.04, 0.008), cfV(0, 0.035, 0.017)]); mesh(new THREE.TubeGeometry(c, 14, 0.0022, 8, false), steelM, SX.tap); mesh(new THREE.BoxGeometry(0.003, 0.003, 0.012), steelM, SX.tap, 0.006, 0.026, -0.002).rotation.x = -0.4; }
+      { mesh(new THREE.CylinderGeometry(0.0035, 0.004, 0.004, 10), steelM, SX.tap, 0, 0.002, 0); const c = new THREE.CatmullRomCurve3([cfV(0, 0.0038, 0), cfV(0, 0.03, 0), cfV(0, 0.04, 0.008), cfV(0, 0.035, 0.017)]); mesh(new THREE.TubeGeometry(c, 14, 0.0022, 8, false), steelM, SX.tap); mesh(new THREE.CylinderGeometry(0.0022, 0.0022, 0.007, 10), steelM, SX.tap, 0.003, 0.026, 0).rotation.z = Math.PI / 2; mesh(new THREE.BoxGeometry(0.003, 0.003, 0.012), steelM, SX.tap, 0.006, 0.026, -0.002).rotation.x = -0.4; }
       // 晾衣架和衣服（第 1 段 Allen 自己晾衣服）
       SX.rack = new THREE.Group(); SX.rack.position.set(0.2, FL, 0.128); g.add(SX.rack);
       { const rm = cfInk(M(0xd8d8d4, 0.4)); for (const sx of [-0.058, 0.058]) for (const sz of [-1, 1]) { const l = mesh(new THREE.CylinderGeometry(0.0013, 0.0013, 0.105, 5), rm, SX.rack, sx, 0.05, sz * 0.012); l.rotation.x = -sz * 0.24; } for (const sz of [-1, 1]) { const b = mesh(new THREE.CylinderGeometry(0.0013, 0.0013, 0.118, 5), rm, SX.rack, 0, 0.1, sz * 0.002); b.rotation.z = Math.PI / 2; }
@@ -167,7 +167,9 @@
       mesh(new THREE.CylinderGeometry(0.0095, 0.0095, 0.046, 18), red, g, 0, 0.023, 0); mesh(new THREE.SphereGeometry(0.0095, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2), red, g, 0, 0.046, 0);
       mesh(new THREE.CylinderGeometry(0.0096, 0.0096, 0.014, 18), lab, g, 0, 0.026, 0);
       mesh(new THREE.CylinderGeometry(0.003, 0.0035, 0.007, 10), mtl, g, 0, 0.057, 0); mesh(new THREE.BoxGeometry(0.004, 0.003, 0.02), blk, g, 0, 0.062, 0.004).rotation.x = -0.15;
-      const hose = new THREE.CatmullRomCurve3([cfV(0.0052, 0.058, 0.002), cfV(0.008, 0.052, 0.012), cfV(0.012, 0.03, 0.012), cfV(0.012, 0.012, 0.01)]); mesh(new THREE.TubeGeometry(hose, 12, 0.0016, 6, false), blk, g);
+      SX.hosePort = cfV(0.003, 0.058, 0.001);
+      mesh(new THREE.CylinderGeometry(0.0021, 0.0021, 0.005, 10), mtl, g, 0.0025, 0.058, 0.001).rotation.z = Math.PI / 2;
+      const hose = new THREE.CatmullRomCurve3([SX.hosePort, cfV(0.008, 0.052, 0.012), cfV(0.012, 0.03, 0.012), cfV(0.012, 0.012, 0.01)]); SX.restHose = new THREE.TubeGeometry(hose, 12, 0.0016, 6, false); SX.hose = mesh(SX.restHose, blk, g);
       SX.nozzle = joint(g, 0.012, 0.012, 0.01);
       g.visible = false; TH.add(g); SX.ext = g; return g;
     };
@@ -181,7 +183,10 @@
       if (o.blond) { const q = mesh(new THREE.SphereGeometry(0.03 * H, 12, 10), hair, P.head, 0.01 * H, 0.05 * H, 0.022 * H); q.scale.set(1.9, 0.75, 1.3); q.rotation.z = -0.2; }          // 额前一绺往上翘
       else { const q = mesh(new THREE.SphereGeometry(0.03 * H, 12, 10), hair, P.head, -0.01 * H, 0.048 * H, 0.02 * H); q.scale.set(1.8, 0.7, 1.2); q.rotation.z = 0.25; }
       for (const s of [0, 1]) { const sl = mesh(new THREE.CylinderGeometry(0.026 * H, 0.025 * H, 0.07 * H, 12), sleeve, P.sh[s], 0, -0.045 * H, 0); sl.userData.sleeve = true; }          // 短袖的袖口
-      P.torso = P.spine.children.find((m) => m.isMesh && m.material === top); P.sleeves = []; for (const s of [0, 1]) P.sh[s].traverse((m) => { if (m.isMesh && m.material === sleeve) P.sleeves.push(m); }); P.fores = []; for (const s of [0, 1]) P.el[s].traverse((m) => { if (m.isMesh && m.material === arm) P.fores.push(m); });
+      P.torso = P.spine.children.find((m) => m.isMesh && m.material === top); P.sleeves = []; for (const s of [0, 1]) P.sh[s].traverse((m) => { if (m.isMesh && m.material === sleeve) P.sleeves.push(m); }); P.fores = P.el[0].children.filter((m) => m.isMesh && m.material === arm);
+      for (const m of P.el[1].children) if (m.material === arm) m.material = skin;
+      // 地板只与人体接触。这份表在加衣火、刀和描边之前保存。
+      P.contact = []; P.root.traverse(m => { if (m.isMesh) P.contact.push(m); });
       // 打滚：把身子挂在一个能绕身体长轴转的关节上
       P.rollG = new THREE.Group(); P.root.add(P.rollG); P.rollG.add(P.hips); P.root.rotation.order = 'YXZ';
       for (const m of mats) m.userData.inkFg = true;
@@ -204,8 +209,7 @@
     const cfSnd = (kind) => {
       if (!S.L.snd || S.mode !== 'play' || FF) return; const c = sndCtx(); if (!c || !SND.out) return; const t0 = c.currentTime + 0.02;
       const noise = (len, type, f, q, vol, a = 0.05, hold = 0.6) => { const n = Math.floor(c.sampleRate * len), b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0); for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1; const s = c.createBufferSource(); s.buffer = b; const fl = c.createBiquadFilter(); fl.type = type; fl.frequency.value = f; fl.Q.value = q; const g = c.createGain(); g.gain.setValueAtTime(0.0001, t0); g.gain.linearRampToValueAtTime(vol, t0 + a); g.gain.setValueAtTime(vol, t0 + len * hold); g.gain.linearRampToValueAtTime(0.0001, t0 + len); s.connect(fl).connect(g).connect(SND.out); s.start(t0); s.stop(t0 + len); return fl; };
-      if (kind === 'sizzle') noise(1.4, 'highpass', 3500, 0.7, 0.02, 0.08, 0.5);
-      else if (kind === 'whoosh') { const fl = noise(1.2, 'lowpass', 300, 0.8, 0.09, 0.15, 0.3); fl.frequency.setValueAtTime(250, t0); fl.frequency.exponentialRampToValueAtTime(1400, t0 + 0.35); fl.frequency.exponentialRampToValueAtTime(500, t0 + 1.2); }
+      if (kind === 'whoosh') { const fl = noise(1.2, 'lowpass', 300, 0.8, 0.09, 0.15, 0.3); fl.frequency.setValueAtTime(250, t0); fl.frequency.exponentialRampToValueAtTime(1400, t0 + 0.35); fl.frequency.exponentialRampToValueAtTime(500, t0 + 1.2); }
       else if (kind === 'hiss') noise(2.4, 'bandpass', 2600, 0.6, 0.05, 0.06, 0.8);
       else if (kind === 'water') noise(2.6, 'bandpass', 1100, 0.5, 0.03, 0.2, 0.8);
       else if (kind === 'door') { const o = c.createOscillator(), g = c.createGain(); o.type = 'square'; o.frequency.setValueAtTime(180, t0); o.frequency.exponentialRampToValueAtTime(90, t0 + 0.06); g.gain.setValueAtTime(0.0001, t0); g.gain.linearRampToValueAtTime(0.02, t0 + 0.005); g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.09); o.connect(g).connect(SND.out); o.start(t0); o.stop(t0 + 0.1); }
@@ -224,27 +228,28 @@
       cfFire(); cfSmoke(); cfExt();
       SX.J = cfPerson({ top: 0xf1efe9, sleeve: 0x2f3d5c, legs: 0x4a5670, hair: 0xd2ad62, blond: true });
       SX.A = cfPerson({ top: 0x7d9a6c, legs: 0x8a8272, hair: 0x4a3324, shoe: 0xe6e4de });
-      { const J = SX.J; SX.shirtFire = new THREE.Group(); SX.shirtFire.position.set(0.004 * PH_, 0.235 * PH_, 0.05 * PH_); J.spine.add(SX.shirtFire); SX.sTongues = []; const r = cfRand(41);
+      { const J = SX.J; SX.shirtFire = new THREE.Group(); SX.shirtFire.position.set(-0.049 * PH_, 0.20 * PH_, 0.048 * PH_); J.spine.add(SX.shirtFire); SX.sTongues = []; const r = cfRand(41);
         for (let i = 0; i < 5; i++) { const f = cfFlame(i < 3 ? SX.fOut : SX.fIn); f.position.set((r() - 0.5) * 0.014, (r() - 0.5) * 0.01, 0); SX.shirtFire.add(f); SX.sTongues.push({ f, h: (i < 3 ? 0.03 : 0.018) + r() * 0.012, w: i < 3 ? 0.008 : 0.005, ph: r() * 6.3 }); } SX.shirtFire.visible = false;
-        SX.scorch = mesh(new THREE.SphereGeometry(1, 12, 8), cfInk(M(0x3a3430, 0.95)), J.spine, 0.006 * PH_, 0.235 * PH_, 0.046 * PH_); SX.scorch.scale.set(0.014, 0.011, 0.002); SX.scorch.castShadow = false; SX.scorch.visible = false;
+        SX.scorch = mesh(new THREE.SphereGeometry(1, 12, 8), cfInk(M(0x3a3430, 0.95)), J.spine, -0.045 * PH_, 0.20 * PH_, 0.045 * PH_); SX.scorch.scale.set(0.014, 0.011, 0.002); SX.scorch.castShadow = false; SX.scorch.visible = false;
         SX.knife = joint(J.hand[0], 0, -0.02 * PH_, 0.004); mesh(new THREE.BoxGeometry(0.0016, 0.004, 0.022), cfInk(M(0xd8dcdf, 0.3)), SX.knife, 0, 0, 0.012); mesh(new THREE.BoxGeometry(0.0022, 0.0035, 0.01), cfInk(M(0x2a2420, 0.6)), SX.knife, 0, 0, -0.004); SX.knife.visible = false; }
-      SX.bottle = new THREE.Group(); { const bm = cfInk(M(0xe8c45a, 0.25, { transparent: true, opacity: 0.92 })), cap = cfInk(M(0x2e6b3a, 0.5)); mesh(lathe([[0.0005, 0], [0.0075, 0], [0.0078, 0.004], [0.0075, 0.03], [0.004, 0.038], [0.0028, 0.044], [0.0005, 0.044]], 14), bm, SX.bottle); mesh(new THREE.CylinderGeometry(0.003, 0.003, 0.005, 10), cap, SX.bottle, 0, 0.046, 0); } SX.bottle.visible = false; TH.add(SX.bottle);
+      SX.bottle = new THREE.Group(); { const bm = cfInk(M(0xe8c45a, 0.25, { transparent: true, opacity: 0.92 })), cap = cfInk(M(0x2e6b3a, 0.5)); mesh(lathe([[0.0005, 0], [0.0075, 0], [0.0078, 0.004], [0.0075, 0.03], [0.004, 0.038], [0.0028, 0.044], [0.0005, 0.044]], 14), bm, SX.bottle); SX.cap = mesh(new THREE.CylinderGeometry(0.003, 0.003, 0.005, 10), cap, SX.bottle, 0, 0.046, 0); } SX.bottle.visible = false; TH.add(SX.bottle);
       { const om = new THREE.MeshStandardMaterial({ color: 0xe0b44c, roughness: 0.3, transparent: true, opacity: 0.85 }); om.userData.base = om.color.clone(); om.userData.inkFg = true; SX.pourS = new THREE.Mesh(new THREE.CylinderGeometry(0.0012, 0.0016, 1, 6), om); SX.pourS.raycast = () => {}; SX.pourS.userData.noOutline = true; SX.pourS.userData.noFrame = true; SX.pourS.visible = false; TH.add(SX.pourS); }
       for (const F of SX.all) F.root.traverse((m) => { if (m.isMesh) m.raycast = THREE.Mesh.prototype.raycast; });
       // 颜色槽：bal = James；chopin = Allen；folk = 锅里的油和火
       ACT.bal.mats.push(...SX.J.mats); ACT.chopin.mats.push(...SX.A.mats); ACT.folk.mats.push(SX.oilM, SX.fOut, SX.fIn);
+      cfInstallSurfacePick(pc);
     };
     const ensurePaper = () => {};
     const ST0 = { oilK: 0, burnK: 0, heatK: 0, smokeK: 0, reachK: 0, darkK: 0, fireK: 0, shirtK: 0, scorchK: 0, sprayK: 0, waterK: 0, armK: 0, doorK: 0 };
     const cfSnap = (o, soft) => { for (const k in o) { if (!soft) SX[k] = o[k]; SX[k.replace(/K$/, 'To')] = o[k]; } };          // soft：往下接着读时只改目标，屋里的烟、火、油慢慢过去，不跳          // 一段从头开始时把屋里的状态一下子摆好（往下接着读时这些值本来就一样）
     const cfReset = () => {
-      cfSnap(ST0, SX.fwd); Object.assign(SX, { jumpT: -1, pour: null, rise: null, handA: null, extHeld: false, extPos: EXT0.clone(), extRot: 0, lie: null, roll: null, sit: 0, sitTo: 0, chop: false, armUp: 0, vz: null });
+      cfSnap(ST0, SX.fwd); Object.assign(SX, { jumpT: -1, pour: null, rise: null, handA: null, extHeld: false, extPos: EXT0.clone(), extRot: 0, lie: null, roll: null, sit: 0, sitTo: 0, chop: false, armUp: 0, groundedY: null, vz: null });
       SX.bookHeld = false; SX.bottle.visible = false; SX.knife.visible = false; SX.scorch.visible = false;
-      for (const F of SX.all) { F.root.rotation.set(0, F.root.rotation.y, 0); F.rollG.rotation.set(0, 0, 0); F.ride = false; F.baseY = FL; F.pointT = null; F.lookTo = 0; }
+      for (const F of SX.all) { F.root.rotation.set(0, F.root.rotation.y, 0); F.rollG.rotation.set(0, 0, 0); F.ride = false; F.baseY = STAND_Y; F.pointT = null; F.lookTo = 0; }
     };
     const sxReset = () => {          // 从头读：人收起来，屋里回到第一次打开的样子
       for (const F of SX.all) { F.root.visible = false; F.root.scale.setScalar(1); F.pop = null; F.mv = null; F.yaw = null; F.walking = false; F.pz = {}; F.pk = {}; setFace(F, 'neutral'); }
-      SX.pops.clear(); SX.movers.length = 0; SX.smT = 0; SX.fwd = false; cfReset(); SX.ext.position.copy(EXT0); SX.ext.rotation.set(0, 0, 0); SX.book.position.copy(BOOK0); SX.book.rotation.set(0, 0.12, 0);          // 灭火器、菜谱只在从头读时摆回原处（换段时从手里放下去，不跳）          // 烟团的节拍只在从头读时归零（换段时接着飘，不跳） SX.ext.visible = false; SX.on = CUR;
+      SX.pops.clear(); SX.movers.length = 0; SX.smT = 0; SX.fwd = false; cfReset(); SX.ext.position.copy(EXT0); SX.ext.rotation.set(0, 0, 0); SX.ext.visible = false; SX.on = CUR; SX.book.position.copy(BOOK0); SX.book.rotation.set(0, 0.12, 0);          // 灭火器、菜谱只在从头读时摆回原处（换段时从手里放下去，不跳）          // 烟团的节拍只在从头读时归零（换段时接着飘，不跳）
       MEL.sTo = 0; MEL.aTo = 0; OBJ.plTo = 0;
     };
     const KEEP = { p1: ['city', 'apt'], p2: ['city', 'apt'], p3: ['city', 'apt'], p4: ['city', 'apt'], p5: ['city', 'apt'], p6: ['city', 'apt'] };
@@ -273,8 +278,8 @@
     const cfStart = () => { G.growTo = 0; G.floorTo = 0; blob.userData.to = 0; OBJ.chandTo = 0; };
     const PANTOP = () => cfV(-0.16, HOB.y + 0.14, HOB.z);          // 锅上方偏右一点（左边是控制卡）
     // 每段开头的屋子状态和人的位置（一段从头开始时摆好；往下接着读时人走过去）
-    const CFP = { jBook: [BOOKX, -0.1], jPour: [-0.232, -0.1], jBoard: [BOARD.x, -0.1], aRack: [0.2, 0.085], aDoor: [0.26, -0.17], aGuess: [0.035, 0.03], aLiv: [0.19, 0.0], jLiv: [0.085, 0.035],
-      jLeft: [-0.318, -0.02], aKit: [-0.05, 0.058], aTap: [-0.05, -0.014], aExt: [-0.05, 0.1], aSpray: [-0.122, 0.075], jSit: [-0.24, 0.13], jSink: [-0.05, -0.014], aEnd: [0.01, 0.05] };
+    const CFP = { jBook: [BOOKX, -0.1], jPour: [-0.253, -0.075], jBoard: [BOARD.x, -0.073], aRack: [0.2, 0.085], aDoor: [0.26, -0.17], aGuess: [0.035, 0.03], aLiv: [0.19, 0.0], jLiv: [0.085, 0.035],
+      jLeft: [-0.318, -0.02], aKit: [-0.05, 0.058], aTap: [-0.071, -0.032], aExt: [-0.05, 0.1], aSpray: [-0.122, 0.075], jSit: [-0.24, 0.13], jSink: [-0.071, -0.022], aEnd: [0.01, 0.05] };
     const cfStage = (pk) => {
       cfStart(); cfReset(); mood('day'); rise(SX.pc.city, 0); rise(SX.pc.apt, 0.15); SX.ext.visible = true; if (SX.ext.scale.x < 0.5) SX.ext.scale.setScalar(1);
       const n = +pk.slice(1);
@@ -291,7 +296,7 @@
           { at: 0, run: () => { cfStage('p1'); look('bal', () => cfV(0, 0.1, 0), { ang: 0.6, I: 0.5 }); } },          // 屋子从书页上长出来，窗外是城市
           { at: 0, run: () => { cfPut(J(), ...CFP.jBook, [BOOKX, 0.2], 0.5); cfPose(J(), { bow: 0.55, hold: 1 }); setFace(J(), 'focus'); SX.bookHeld = true; } },          // James 捧着菜谱在看
           { at: 2, run: () => auto2('bal', 'lived in the city') },
-          { at: 7, run: () => { cfPut(A(), ...CFP.aRack, [0.29, 0.4], 0.1); cfPose(A(), { reach: 0.85 }); setFace(A(), 'smile'); look('chopin', () => cfMid(A()), { ang: 0.35, I: 0.7 }); } },          // with his friend Allen：Allen 在客厅晾衣服
+          { at: 7, run: () => { cfPut(A(), ...CFP.aRack, [0.29, 0.4], 0.1); cfPose(A(), { point: 1, lean: 0.3 }); A().pointI = 1; A().pointT = cfV(0.216, FL + 0.1, 0.125); setFace(A(), 'smile'); look('chopin', () => cfMid(A()), { ang: 0.35, I: 0.7 }); } },          // with his friend Allen：Allen 在客厅晾衣服
           { at: 14, run: () => auto2('chopin', 'living away from their families') },
           { at: 21, run: () => { look('bal', () => cfV(0.0, 0.1, 0.0), { ang: 0.6, I: 0.6 }); } },
           { at: 24, run: () => auto2('bal', 'do many things themselves') },
@@ -309,12 +314,11 @@
           { at: 6, run: () => auto2('bal', 'make fried chicken') },
           { at: 8, run: () => { cfAt(J(), ...CFP.jPour, [CFP.jPour[0], 0.2]); cfPose(J(), {}); J().lookTo = 0; setFace(J(), 'focus'); look('folk', () => cfV(HOB.x, HOB.y + 0.03, HOB.z), { ang: 0.3, I: 0.9 }); } },          // First：走到灶前
           { at: 9, run: () => { SX.pour = { t: 0 }; } },          // he poured oil into a pan：拿起油瓶，倒进锅里
-          { at: 11, run: () => { cfSnd('sizzle'); } },
           { at: 12, run: () => auto2('folk', 'poured oil into a pan') },
           { at: 15, run: () => { cfPose(J(), { point: 1, bow: 0.4 }); J().pointT = KNOB.clone().add(cfV(0, 0.006, 0)); J().pointI = 0; } },          // Then he turned on the stove：伸手拧旋钮
           { at: 18, run: () => { SX.burnTo = 1; } },
-          { at: 21, run: () => { cfPose(J(), {}); J().pointT = null; } },
-          { at: 22, run: () => { cfAt(J(), ...CFP.jBoard, [BOARD.x, 0.2]); SX.heatTo = 0.45; look('folk', () => cfV(HOB.x, HOB.y + 0.03, HOB.z), { ang: 0.4, I: 0.85 }); } },          // and left the oil to heat：他走开，锅里的油自己在热
+
+          { at: 22, run: () => { cfPose(J(), {}); J().pointT = null; cfAt(J(), ...CFP.jBoard, [BOARD.x, 0.2]); SX.heatTo = 0.45; look('folk', () => cfV(HOB.x, HOB.y + 0.03, HOB.z), { ang: 0.4, I: 0.85 }); } },          // and left the oil to heat：他走开，锅里的油自己在热
           { at: 23, run: () => auto2('folk', 'left the oil to heat') },
           { at: 27, run: () => { SX.chop = true; SX.knife.visible = true; cfPose(J(), { point: 1, bow: 0.6 }); J().pointI = 0; setFace(J(), 'focus'); look('bal', () => cfV(-0.25, 0.1, -0.05), { ang: 0.5, I: 0.8 }); } },          // while he prepared the chicken：他在砧板上切鸡肉，旁边的油在热（两件事同时在台上）
           { at: 32, run: () => { SX.smokeTo = 0.3; SX.reachTo = 0.32; } },          // Just then：锅里开始冒一丝丝烟
@@ -332,9 +336,9 @@
           { at: 3, run: () => auto2('chopin', 'called out happily') },
           { at: 6, run: () => { cfPose(A(), { cheer: 1 }); } },          // “We won!”
           { at: 8, run: () => { cfPose(A(), {}); setFace(J(), 'surprise'); cfPose(J(), { ask: 0.8 }); J().lookTo = 0.9; look('bal', () => cfMid(J()), { ang: 0.3, I: 0.9 }); } },          // “No way!”
-          { at: 10, run: () => { const F = A(), G = J(); setFace(G, 'smile'); cfPose(G, {}); G.lookTo = 0; cfGo(F, [[0.11, 0.025], CFP.aLiv], 1.5, 0, { face: [0.06, 0.12] }); cfGo(G, [[-0.06, -0.1], [-0.052, 0.045], [0.0, 0.045], CFP.jLiv], 2.0, 0.25, { face: [0.2, 0.04], fast: true }); SX.smokeTo = 0.45; SX.reachTo = 0.65; SX.heatTo = 0.8; look('bal', () => cfV(0.12, 0.1, 0.03), { ang: 0.5, I: 0.8 }); } },          // James followed him into the living room：Allen 在前，James 在后
+          { at: 10, run: () => { const F = A(), G = J(); setFace(G, 'smile'); cfPose(G, {}); G.lookTo = 0; cfGo(F, [[0.11, 0.025], CFP.aLiv], 1.5, 0, { face: [0.06, 0.12] }); cfGo(G, [[-0.06, -0.1], [-0.052, 0.045], [0.0, 0.045], CFP.jLiv], 1.65, 0.25, { face: [0.2, 0.04], fast: true }); SX.smokeTo = 0.45; SX.reachTo = 0.65; SX.heatTo = 0.8; look('bal', () => cfV(0.12, 0.1, 0.03), { ang: 0.5, I: 0.8 }); } },          // James followed him into the living room：Allen 在前，James 在后
           { at: 12, run: () => auto2('bal', 'followed him into the living room') },
-          { at: 17, run: () => { cfPose(A(), { talk: 1 }); setFace(A(), 'joy'); cfPose(J(), { lean: 0.35 }); setFace(J(), 'listen'); SX.smokeTo = 0.75; SX.reachTo = 1; look('chopin', () => cfV(0.18, 0.11, 0.02), { ang: 0.45, I: 0.8 }); } },          // He wanted to hear all about the football game：电视里在放那场球
+          { at: 17, run: () => { cfPose(A(), { talk: 1 }); setFace(A(), 'joy'); cfPose(J(), { lean: 0.35 }); setFace(J(), 'listen'); SX.smokeTo = 0.75; SX.reachTo = 1; look('chopin', () => cfV(0.18, 0.11, 0.02), { ang: 0.45, I: 0.8 }); } },          // He wanted to hear all about the football game：Allen 正在讲球赛
           { at: 26, run: () => { SX.smokeTo = 0.85; SX.heatTo = 1; } },          // Suddenly：烟漫过隔墙，到了两个人头顶
           { at: 28, run: () => { cfPose(A(), {}); setFace(A(), 'listen'); } },          // Allen stopped talking
           { at: 29, run: () => auto2('chopin', 'stopped talking and looked up') },
@@ -358,11 +362,11 @@
           { at: 32, run: () => { SX.burnTo = 0; } },
           { at: 37, run: () => { const F = J(); cfPose(F, { point: 1, lean: 0.75 }); cfGo(F, [[CFP.jLeft[0] + 0.012, CFP.jLeft[1]]], 0.5, 0, { face: [0.2, -0.02] }); } },          // But he was so close to the pan：他探身太近
           { at: 40, run: () => auto2('bal', 'so close to the pan') },
-          { at: 47, run: () => { SX.jumpT = 0; } },          // that a flame jumped onto his shirt：一朵火苗从锅里蹿到他胸前
+          { at: 48, run: () => { SX.jumpT = 0; } },          // that a flame jumped onto his shirt：一朵火苗从锅里蹿到他胸前
           { at: 52, run: () => { const F = J(); F.pointT = null; cfPose(F, { cheer: 0.7, back: 0.6 }); setFace(F, 'surprise'); cfGo(F, [[CFP.jLeft[0] + 0.004, 0.0]], 0.45, 0, {}); look('bal', () => cfMid(J()), { ang: 0.3, I: 1 }); } },          // James cried out
-          { at: 56, run: () => { const F = J(); cfPose(F, {}); SX.lie = { t: 0, x0: F.root.position.x, z0: F.root.position.z, x1: -0.322, z1: 0.046 }; } },          // and threw himself to the floor
+          { at: 56, run: () => { const F = J(); cfPose(F, {}); SX.lie = { t: 0, x0: F.root.position.x, z0: F.root.position.z, x1: -0.322, z1: 0.058 }; } },          // and threw himself to the floor
           { at: 57, run: () => auto2('bal', 'threw himself to the floor') },
-          { at: 66, run: () => { SX.roll = { t: 0, z0: 0.046, z1: 0.13 }; } },          // He put out the fire by rolling on the ground
+          { at: 66, run: () => { SX.roll = { t: 0, z0: 0.058, z1: 0.13 }; } },          // He put out the fire by rolling on the ground
           { at: 67, run: () => auto2('bal', 'by rolling on the ground') },
           { at: 72, run: () => { look('folk', () => cfV(HOB.x, HOB.y + 0.06, HOB.z), { ang: 0.3, I: 1 }); } },          // but the pan was still burning!
           { at: 75, run: () => auto2('folk', 'still burning') },
@@ -382,12 +386,12 @@
           { at: 30, run: () => auto2('chopin', 'water could make oil fires much worse') },
           { at: 37, run: () => { const F = A(); F.lookTo = 0; cfPose(F, { point: 1 }); cfTurn(F, EXT0.x, EXT0.z); SX.handA = { t: 0, dur: 0.7, a: (F.pointT || SX.tap.position.clone().add(cfV(0.02, 0.05, 0.016))).clone(), b: EXT0.clone().add(cfV(0, 0.07, -0.004)) }; setFace(F, 'focus'); look('chopin', () => cfV(EXT0.x, FL + 0.04, EXT0.z), { ang: 0.3, I: 1 }); } },          // Instead：手还搭在水龙头边，人先转向灭火器
           { at: 39, run: () => { const F = A(); SX.handA = null; F.pointT = null; cfPose(F, {}); cfGo(F, [CFP.aExt], 0.6, 0, { face: [EXT0.x, EXT0.z], run: true }); } },          // rushed：手离开水龙头，冲过去（Instead 那一下先留够一秒：手从水龙头指向灭火器、人转过去）
-          { at: 43, run: () => { cfPose(A(), { crouch: 0.5 }); } },          // the fire extinguisher：到了，蹲下拿
           { at: 42, run: () => auto2('chopin', 'get the fire extinguisher') },
-          { at: 44, run: () => { SX.extHeld = true; cfPose(A(), { hold: 1 }); } },
+          { at: 43, run: () => { cfPose(A(), { crouch: 0.85, point: 1 }); A().pointI = 1; A().pointT = EXT0.clone().add(cfV(0, 0.062, 0.004)); } },
+          { at: 44, run: () => { SX.extHeld = true; A().pointT = null; cfPose(A(), { hold: 1 }); } },
           { at: 45, run: () => { const F = A(); cfGo(F, [CFP.aSpray], 0.7, 0, { face: [HOB.x, HOB.z] }); look('folk', () => cfV(HOB.x, HOB.y + 0.04, HOB.z), { ang: 0.4, I: 1 }); } },          // In seconds
-          { at: 47, run: () => { SX.sprayTo = 1; SX.fireTo = 0; cfSnd('hiss'); } },          // the fire in the burning pan was put out：白粉喷上去，火几秒钟就灭了
-          { at: 53, run: () => auto2('folk', 'was put out') },
+          { at: 47, run: () => { SX.sprayTo = 1; SX.fireTo = 0.44; cfPose(A(), { hold: 1, point: 1 }); A().pointI = 0; A().pointT = HOB.clone(); cfSnd('hiss'); } },          // the fire in the burning pan was put out：白粉喷上去，火几秒钟就灭了
+          { at: 53, run: () => { SX.fireTo = 0; auto2('folk', 'was put out'); } },
           { at: 55, run: () => { SX.sprayTo = 0; SX.smokeTo = 0.15; SX.darkTo = 0.3; } },
         ],
         tableau: Array(5).fill(() => {}),
@@ -404,7 +408,7 @@
           { at: 21, run: () => { SX.armTo = 1; SX.armUp = 1; cfPose(J(), { bow: 0.5 }); setFace(J(), 'sad'); } },          // His arm was red, but it didn’t hurt very much
           { at: 31, run: () => { const F = J(); SX.armUp = 0; cfPose(F, {}); setFace(F, 'neutral'); cfGo(F, [[-0.15, 0.085], [-0.06, 0.06], CFP.jSink], 1.6, 0, { face: [-1, CFP.jSink[1]] }); cfGo(A(), [[-0.06, 0.08], CFP.aEnd], 1.6, 0.3, { face: [-0.06, -0.014] }); look('bal', () => cfV(SINKX, ITOP + 0.03, -0.02), { ang: 0.35, I: 0.9 }); } },          // “Maybe we should eat out tonight,” James said
           { at: 33, run: () => auto2('bal', 'we should eat out') },
-          { at: 39, run: () => { const F = J(); cfPose(F, { point: 1, bow: 0.3 }); F.pointT = cfV(SPOUT.x + 0.006, SPOUT.y - 0.02, SPOUT.z + 0.004); F.pointI = 0; SX.waterTo = 1; cfSnd('water'); } },          // as he ran cool water over his arm
+          { at: 39, run: () => { const F = J(); cfPose(F, { point: 1, bow: 0.3 }); F.pointT = cfV(SPOUT.x - 0.009, SPOUT.y - 0.019, SPOUT.z); F.pointI = 0; SX.waterTo = 1; cfSnd('water'); } },          // as he ran cool water over his arm
           { at: 42, run: () => auto2('bal', 'ran cool water over his arm') },
           { at: 47, run: () => { cfPose(A(), { talk: 1 }); setFace(A(), 'smile'); look('chopin', () => cfMid(A()), { ang: 0.3, I: 0.9 }); } },          // “Sure, we could do that.”
           { at: 49, run: () => auto2('chopin', 'we could do that') },
@@ -434,41 +438,81 @@
         const fade = Math.min(1, u * 8) * Math.pow(1 - u, 0.8) * (SX.reachK < 0.6 ? (1 - u) : 1);
         P.p.visible = true; P.p.position.copy(_v); P.p.scale.set(sz * 3.0, sz * 2.5, 1); P.p.material.opacity = Math.min(1, 1.25 * k * fade); P.p.material.color.copy(col); }
     };
+    // 一手提瓶，一手扶喷嘴。喷流从喷嘴末端沿软管的末段方向指向锅。
+    const cfHoseTick = (active) => {
+      const h = SX.hose, E = SX.ext;
+      if (!active) {
+        if (h.geometry !== SX.restHose) { h.geometry.dispose(); h.geometry = SX.restHose; }
+        SX.nozzle.position.set(0.012, 0.012, 0.01); SX.hoseDir = null;
+        return;
+      }
+      const palm = E.worldToLocal(wpos(A().hand[0], 0, -0.014 * PH_, 0));
+      const target = E.worldToLocal(TH.localToWorld(cfV(HOB.x, HOB.y + 0.03, HOB.z)));
+      const dir = target.sub(palm).normalize(), tip = palm.clone().addScaledVector(dir, 0.007);
+      if (SX.hoseDir && tip.distanceToSquared(SX.nozzle.position) < 1e-7 && SX.hoseDir.dot(dir) > 0.999) return;
+      const bend = SX.hosePort.clone().lerp(palm, 0.48); bend.y -= 0.022;
+      const path = new THREE.CatmullRomCurve3([SX.hosePort, bend, palm.clone().addScaledVector(dir, -0.009), palm, tip]);
+      if (h.geometry !== SX.restHose) h.geometry.dispose();
+      h.geometry = new THREE.TubeGeometry(path, 16, 0.0016, 6, false);
+      SX.nozzle.position.copy(tip); SX.hoseDir = dir;
+    };
     const cfExtTick = (t, dt) => {          // 灭火器在哪：拿在 Allen 手里（瓶口朝锅），或者放在地上
       const E = SX.ext, F = A();
-      if (SX.extHeld && F.root.visible) { F.root.updateMatrixWorld(true); _v.set(0.025 * PH_, 0.3 * PH_, 0.17 * PH_); F.root.localToWorld(_v); TH.worldToLocal(_v); E.position.lerp(_v, Math.min(1, dt * 14)); E.rotation.set(0, F.root.rotation.y, 0); E.rotateX(0.9 * Math.min(1, SX.sprayK + 0.3)); }
+      if (SX.extHeld && F.root.visible) { E.rotation.set(0, F.root.rotation.y, 0); E.rotateX(0.9 * Math.min(1, SX.sprayK + 0.3));
+        const grip = toTH(F.hand[1], 0, -0.014 * PH_, 0);
+        grip.sub(_v.set(0, 0.062, 0.004).applyQuaternion(E.quaternion)); E.position.lerp(grip, Math.min(1, dt * 18)); }
       else { E.position.lerp(SX.extPos, Math.min(1, dt * 10)); E.rotation.x *= 1 - Math.min(1, dt * 8); E.rotation.z = 0; }
       { const ap = SX.pc.apt; E.visible = ap.g.visible; E.scale.setScalar(Math.max(0.001, Math.min(1, ap.g.scale.y))); }          // 跟着屋子一起长出来
       // 喷：从喷嘴到锅里一道白色的锥
-      const k = SX.sprayK; SX.spray.visible = k > 0.01; for (const P of SX.sprayPuffs) P.p.visible = k > 0.01;
+      const k = SX.sprayK; cfHoseTick(SX.extHeld && k > 0.01); SX.spray.visible = k > 0.01; for (const P of SX.sprayPuffs) P.p.visible = k > 0.01;
       if (k > 0.01) { E.updateMatrixWorld(true); SX.nozzle.getWorldPosition(_v); TH.worldToLocal(_v); _w.set(HOB.x, HOB.y + 0.03, HOB.z); const d = _w.distanceTo(_v);
         SX.spray.position.copy(_v); SX.spray.lookAt(TH.localToWorld(_w.clone())); SX.spray.scale.set(0.03 * k, 0.03 * k, d); SX.spray.material.opacity = 0.62 * k;
         for (const P of SX.sprayPuffs) { const u = (t * 2.2 + P.ph) % 1; P.p.position.lerpVectors(_v, _w, u); P.p.position.x += P.ox * 0.02 * u; P.p.position.z += P.oz * 0.02 * u; P.p.position.y += 0.012 * u; const z = 0.012 + 0.06 * u; P.p.scale.set(z, z * 0.85, 1); P.p.material.opacity = Math.min(1, 1.3 * k * (1 - u * 0.5)); } }
     };
     const cfPourTick = (dt) => {          // 倒油：拿起油瓶 → 举到锅上方倾斜 → 放回去
-      const P = SX.pour, B = SX.bottle, rest = cfV(-0.21, ITOP, -0.038); if (!P) { B.visible = SX.pc.apt.g.visible; B.scale.setScalar(Math.max(0.001, Math.min(1, SX.pc.apt.g.scale.y))); B.position.copy(rest); B.rotation.set(0, 0, 0); SX.pourS.visible = false; return; }
+      const P = SX.pour, B = SX.bottle, rest = cfV(-0.215, ITOP, -0.047); SX.cap.visible = !P; if (!P) { B.visible = SX.pc.apt.g.visible; B.scale.setScalar(Math.max(0.001, Math.min(1, SX.pc.apt.g.scale.y))); B.position.copy(rest); B.rotation.set(0, 0, 0); SX.pourS.visible = false; return; }
       P.t += dt; const u = P.t, F = J(); B.visible = true;
-      const up = clamp01(u / 0.5), tilt = clamp01((u - 0.5) / 0.35) * (1 - clamp01((u - 1.6) / 0.35)), back = clamp01((u - 1.95) / 0.5);
-      const above = cfV(HOB.x + 0.03, ITOP + 0.07, HOB.z - 0.004); B.position.lerpVectors(rest, above, ease(up)).lerp(rest, ease(back)); B.rotation.set(0, 0, 2.1 * ease(tilt));
-      F.pointT = B.position.clone().add(cfV(0.004, 0.02, 0)); F.pointI = 1; F.pz = { point: u < 2.5 ? 1 : 0 };
+      const up = clamp01(u / 0.28), tilt = clamp01((u - 0.28) / 0.23) * (1 - clamp01((u - 1.05) / 0.25)), back = clamp01((u - 1.3) / 0.39);
+      const above = cfV(HOB.x + 0.031, ITOP + 0.052, HOB.z - 0.014); B.position.lerpVectors(rest, above, ease(up)).lerp(rest, ease(back)); B.rotation.set(0, 0, 2.1 * ease(tilt));
+      F.pointT = toTH(B, 0.005, 0.017, 0); F.pointI = 1; F.pz = { point: 1, lean: 0.4 };
       SX.pourS.visible = tilt > 0.6; if (SX.pourS.visible) { const mouth = B.localToWorld(cfV(0, 0.044, 0)); TH.worldToLocal(mouth); const bot = cfV(mouth.x, HOB.y + 0.012, mouth.z), len = Math.max(0.001, mouth.y - bot.y); SX.pourS.position.set(mouth.x, (mouth.y + bot.y) / 2, mouth.z); SX.pourS.scale.set(1, len, 1); SX.oilTo = 1; }
-      if (u > 2.6) { SX.pour = null; F.pointT = null; F.pz = {}; }
+      if (u > 1.70) { SX.pour = null; F.pointT = null; F.pz = {}; }
     };
     const cfLieTick = (dt) => {          // 扑倒、打滚、坐起来
       const F = J(), H = PH_;
       if (SX.lie) { const L = SX.lie; L.t += dt; const a = clamp01(L.t / 0.3), b = clamp01((L.t - 0.25) / 0.4);
         F.ride = true; F.root.position.x = cfL(L.x0, L.x1, ease(a)); F.root.position.z = cfL(L.z0, L.z1, ease(a)); F.yaw = null; F.root.rotation.y = cfL(F.root.rotation.y, -Math.PI / 2, Math.min(1, dt * 14));
-        F.root.rotation.x = -Math.PI / 2 * ease(b); F.root.position.y = FL + 0.046 * H * ease(b); F.pz = b < 1 ? { crouch: 0.4 * (1 - b) } : {}; F.shX = 0;
+        F.root.rotation.x = -Math.PI / 2 * ease(b); F.root.position.y = FL + 0.046 * H * ease(b); F.pz = b < 1 ? { crouch: 0.4 * (1 - b) } : {};
         if (SX.roll) { const R = SX.roll; R.t += dt; const k = clamp01(R.t / 1.5), ang = ease(k) * Math.PI * 4; F.rollG.rotation.y = ang; F.root.position.z = cfL(R.z0, R.z1, ease(k)); if (k > 0.55) { SX.shirtTo = 0; SX.scorchTo = 1; } }
         if (b >= 1) { for (const i of [0, 1]) { F.sh[i].rotation.set(0.1, 0, (i ? 1 : -1) * 0.25); F.el[i].rotation.set(-0.2, 0, 0); } } }
       if (SX.rise) { const R = SX.rise; R.t += dt; const k = ease(clamp01(R.t / 0.55)), l = 0.235 * Math.cos(-1.5) + 0.232 * Math.cos(-1.42), sitY = FL - 0.045 * H - (0.467 - l) * H;          // 从躺着坐起来：上身抬起，腿伸在前面
-        F.ride = true; F.root.rotation.x = -Math.PI / 2 * (1 - k); F.root.position.x = cfL(-0.322, CFP.jSit[0], k); F.root.position.y = cfL(FL + 0.046 * H, sitY + 0.5 * H * (1 - k) * 0, k); F.pz = {};
+        F.ride = true; F.root.rotation.x = -Math.PI / 2 * (1 - k); F.root.position.x = cfL(-0.322, CFP.jSit[0], k); F.root.position.y = cfL(FL + 0.046 * H, sitY, k); F.pz = {};
         for (const i of [0, 1]) { F.thigh[i].rotation.x = -1.5 * k; F.shin[i].rotation.x = 0.08 * k; }
         if (R.t >= 0.55) { SX.rise = null; SX.sit = SX.sitTo = 1; F.ride = false; F.root.rotation.x = 0; cfPose(F, { sit: 1, raise: 0.6 }); F.lookTo = -1.5; } }
       // 坐在地上：腿伸直，身子落到地板上
-      SX.sit = damp(SX.sit, SX.sitTo, 3.5, dt); if (SX.rise) {} else if (!SX.lie && SX.sit > 0.01) { F.baseY = FL - 0.045 * H * SX.sit; }
-      else if (!SX.lie) F.baseY = FL;
-      if (SX.rise) { /* 坐起来的过程里腿由上面摆好 */ }
+      SX.sit = damp(SX.sit, SX.sitTo, 3.5, dt); if (!SX.rise && !SX.lie) F.baseY = SX.sit > 0.01 ? FL - 0.045 * H * SX.sit : STAND_Y;
+
+    };
+    // 躺下、滚动和坐地时，最低点会在头、肩、手、鞋之间移动。
+    const cfFloorMatrix = new THREE.Matrix4(), cfMeshMatrix = new THREE.Matrix4();
+    const cfGroundBody = (F) => {
+      F.root.updateWorldMatrix(true, true);
+      cfFloorMatrix.copy(TH.matrixWorld).invert();
+      let lowest = Infinity;
+      for (const m of F.contact) {
+        const e = cfMeshMatrix.multiplyMatrices(cfFloorMatrix, m.matrixWorld).elements;
+        const geo = m.geometry;
+        if (!geo.boundingBox) geo.computeBoundingBox();
+        const { min, max } = geo.boundingBox;
+        const bound = e[13] + e[1] * (e[1] > 0 ? min.x : max.x)
+          + e[5] * (e[5] > 0 ? min.y : max.y) + e[9] * (e[9] > 0 ? min.z : max.z);
+        if (bound >= lowest) continue;
+        const pos = geo.attributes.position;
+        for (let i = 0; i < pos.count; i++) {
+          lowest = Math.min(lowest, e[13] + e[1] * pos.getX(i) + e[5] * pos.getY(i) + e[9] * pos.getZ(i));
+        }
+      }
+      F.root.position.y += FL - lowest;
     };
     const sxUpdate = (t, dt, dtR) => {
       // 进出场
@@ -500,13 +544,17 @@
         else { B.position.lerp(BOOK0, Math.min(1, dt * 5)); B.rotation.x *= 1 - Math.min(1, dt * 6); B.rotation.y += (0.12 - B.rotation.y) * Math.min(1, dt * 6); B.scale.setScalar(Math.max(0.001, Math.min(1, SX.pc.apt.g.scale.y))); } }          // 菜谱：拿在手里，或者放在后面的台面上
       if (SX.handA) { const h = SX.handA; h.t += dt; const F = A(); F.pointT = h.a.clone().lerp(h.b, ease(clamp01(h.t / h.dur))); F.pointI = 0; }          // Allen 的手从水龙头移向灭火器
       cfPourTick(dt); cfLieTick(dt);
+      if (SX.lie || SX.rise || SX.sit > 0.01) {
+        if (dt || SX.groundedY == null) { cfGroundBody(J()); SX.groundedY = J().root.position.y; }
+        else J().root.position.y = SX.groundedY;
+      } else SX.groundedY = null;
       // 门、油、灶火、烟、火、衬衫、灭火器、水、手臂
       SX.doorK = damp(SX.doorK, SX.doorTo, 3, dt); SX.doorJ.rotation.y = -1.35 * ease(clamp01(SX.doorK));
       SX.oilK = damp(SX.oilK, SX.oilTo, 2.2, dt); SX.oil.scale.setScalar(Math.max(0.001, SX.oilK)); SX.oil.visible = SX.oilK > 0.01;
       SX.heatK = damp(SX.heatK, SX.heatTo, 0.35, dt); SX.oilM.color.setRGB(0.84 - 0.18 * SX.heatK, 0.68 - 0.24 * SX.heatK, 0.29 - 0.12 * SX.heatK); SX.oilM.userData.base.copy(SX.oilM.color); SX.oil.rotation.z = t * 0.4 * SX.heatK;
-      SX.burnK = damp(SX.burnK, SX.burnTo, 5, dt); SX.burner.visible = SX.burnK > 0.02; if (SX.burner.visible) for (const [i, f] of SX.bTongues.entries()) f.scale.set(0.0035 * SX.burnK, (0.006 + 0.002 * Math.sin(t * 23 + i)) * SX.burnK, 0.0035 * SX.burnK);
+      SX.burnK = damp(SX.burnK, SX.burnTo, 5, dt); SX.knob.rotation.y = -1.2 * SX.burnK; SX.burner.visible = SX.burnK > 0.02; if (SX.burner.visible) for (const [i, f] of SX.bTongues.entries()) f.scale.set(0.0035 * SX.burnK, (0.006 + 0.002 * Math.sin(t * 23 + i)) * SX.burnK, 0.0035 * SX.burnK);
       SX.smokeK = damp(SX.smokeK, SX.smokeTo, 0.6, dt); SX.reachK = damp(SX.reachK, SX.reachTo, 0.5, dt); SX.darkK = damp(SX.darkK, SX.darkTo, 1.2, dt); cfSmokeTick(t, dt);
-      SX.fireK = SX.fireTo > SX.fireK ? damp(SX.fireK, SX.fireTo, 4, dt) : Math.max(SX.fireTo, SX.fireK - dt * 0.5); cfFlames(t, SX.fireK);
+      SX.fireK = SX.fireTo > SX.fireK ? damp(SX.fireK, SX.fireTo, 4, dt) : Math.max(SX.fireTo, SX.fireK - dt * (SX.fireTo === 0 && SX.sprayK > 0.2 ? 1.1 : 0.5)); cfFlames(t, SX.fireK);
       if (SX.jumpT >= 0) { SX.jumpT += dt; const k = clamp01(SX.jumpT / 0.45), F = J(); F.root.updateMatrixWorld(true); const a = cfV(HOB.x + 0.01, HOB.y + 0.07, HOB.z), b = toTH(SX.shirtFire, 0, 0, 0); _v.lerpVectors(a, b, k); _v.y += Math.sin(k * Math.PI) * 0.035;
         SX.jumpF.visible = k < 1; SX.jumpF.position.copy(_v); SX.jumpF.scale.set(0.009, 0.03, 0.009); SX.jumpF.rotation.set(0, 0, -1.2 * Math.sin(k * Math.PI)); if (k >= 1) { SX.jumpT = -1; SX.shirtTo = 1; } }
       else SX.jumpF.visible = false;
@@ -517,13 +565,73 @@
       SX.waterK = damp(SX.waterK, SX.waterTo, 4, dt); SX.water.visible = SX.waterK > 0.02; if (SX.water.visible) { const len = SPOUT.y - (ITOP + 0.002); SX.water.position.set(SPOUT.x, SPOUT.y - len / 2, SPOUT.z); SX.water.scale.set(SX.waterK, 1, SX.waterK); }
       SX.armK = damp(SX.armK, SX.armTo, 1.5, dt); { const m = J().armM; m.color.setRGB(0.933 - 0.04 * SX.armK, 0.776 - 0.25 * SX.armK, 0.651 - 0.25 * SX.armK); m.userData.base.copy(m.color); }
     };
-    const LESSON_VIZ = (name) => { SX.vz = name; };          // 这一课没有另做的关系效果
+    // 这几处一个动作紧接另一个，通用的词尾停留时间已经会演到下一拍。
+    // 用相同的朗读时间线定格；继续读也从这张词卡所见的时刻开始。
+    const LESSON_VIZ = (name) => {
+      if (name !== 'beforeBeat' || SX.fromSurface || S.mode !== 'freeze') return;
+      const card = WC.live, i = card?.p, next = entOf(i)?.before;
+      if (!Number.isInteger(next)) return;
+      const stop = startOf(next) - 0.08;
+      if (Math.abs(S.readPos - stop) > 0.025) {
+        const quiet = QUIET;
+        try { QUIET = true; seekTo(stop, 'stop'); tapPiece(i); }
+        finally { QUIET = quiet; }
+        return;
+      }
+      // 共用按钮负责从动作开头重播，这里只收紧本次重播的终点。
+      card.el.querySelector('.wc-b1')?.addEventListener('click', () => {
+        if (S.stopT > 0) S.stopT = Math.min(S.stopT, stop);
+      });
+    };
     const LESSON_ENTS = () => ({          // 画面里能点、能亮的东西
-      james: [SX.J.root], allen: [SX.A.root], both: [SX.J.root, SX.A.root],
+      james: [SX.J.root], allen: [SX.A.root], jamesRef: [SX.J.root], allenRef: [SX.A.root], both: [SX.J.root, SX.A.root],
       city: SX.pc.city.g.children.slice(), selves: [SX.J.root, SX.A.root, SX.book, SX.laundry], things: [SX.book, SX.laundry],
-      oil: [SX.oil], pan: [SX.pan], panOil: [SX.pan, SX.oil], oilPan: [SX.pan, SX.oil], oilPour: [SX.J.root, SX.bottle, SX.oil],
+      oil: [SX.oil], pan: [SX.pan], panOil: [SX.pan, SX.oil], oilPan: [SX.pan, SX.oil], whileCooking: [SX.J.root, SX.chicken, SX.board, SX.oil, SX.pan], leavingOil: [SX.J.root, SX.pan, SX.oil], oilPour: [SX.J.root, SX.bottle, SX.oil],
       stove: [SX.hob, SX.knob], burner: [SX.burner], jStove: [SX.J.root, SX.knob, SX.hob], chicken: [SX.chicken], jChicken: [SX.J.root, SX.chicken, SX.board],
-      door: [SX.door], tv: [SX.tvScreen], living: [SX.lFloor], kitchen: [SX.kFloor, SX.islandTop], floor: [SX.kFloor],
+      door: [SX.door], tv: [SX.tvScreen], living: [SX.lFloor, SX.rug], kitchen: [SX.kFloor, SX.islandTop], floor: [SX.kFloor],
       smoke: SX.puffs.map((P) => P.p), flames: [SX.fire], shirtFire: [SX.shirtFire], jShirtFire: [SX.J.root, SX.shirtFire], jPan: [SX.J.root, SX.pan], shirt: [SX.J.torso, ...SX.J.sleeves],
       tap: [SX.tap], aTap: [SX.A.root, SX.tap], ext: [SX.ext], aExt: [SX.A.root, SX.ext], water: [SX.water], jWater: [SX.J.root, SX.water], arm: SX.J.fores.slice(),
     });
+
+    // 锅沿围住油，水流穿过前臂，衣服贴着人。按看得见的表面拾取，
+    // 同一表面的名字仍由当前段落已读到的原词决定。
+    function cfInstallSurfacePick(pc) {
+      const surfaces = [];
+      for (const root of [pc.apt.g, pc.city.g, SX.J.root, SX.A.root, SX.ext, SX.bottle,
+                          SX.fire, SX.burner, SX.jumpF, SX.pourS, SX.water]) {
+        root.traverse(m => { if (m.isMesh && !m.userData.lbwHull) surfaces.push(m); });
+      }
+      const entities = LESSON_ENTS();
+      const owners = new Map();
+      for (const [key, para] of Object.entries(ENTMAP)) {
+        const roots = new Map();
+        for (const name of para.pick) for (const obj of entities[name]) {
+          if (!roots.has(obj)) roots.set(obj, []);
+          roots.get(obj).push(name);
+        }
+        owners.set(key, roots);
+      }
+      const sharedDown = SELF.pointer.down;
+      SELF.pointer.down = (ray) => {
+        if (!ready || EXP.on || !S.L.wcard) return sharedDown(ray);
+        const hits = [];
+        for (const m of surfaces) {
+          if (!shown(m) || !m.material.visible || m.material.opacity < 0.08) continue;
+          THREE.Mesh.prototype.raycast.call(m, ray, hits);
+        }
+        if (!hits.length) return sharedDown(ray);
+        const hit = hits.reduce((near, h) => h.distance < near.distance ? h : near);
+        const roots = owners.get(CUR);
+        for (let obj = hit.object; obj; obj = obj.parent) {
+          const i = roots?.get(obj)?.map(name => entWord(name)).find(index => index != null);
+          if (i == null) continue;
+          LASTCAM = ray.camera || LASTCAM;
+          if (S.mode === 'play') pause();
+          SX.fromSurface = true;
+          try { tapPiece(i); } finally { SX.fromSurface = false; }
+          return true;
+        }
+        if (OV.tap || OV.sel) clearTap();
+        return true;
+      };
+    }

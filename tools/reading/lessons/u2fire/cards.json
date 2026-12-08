@@ -110,7 +110,7 @@
   },
   "w18": {
    "pos": "noun",
-   "role": "家；家人",
+   "role": "家人",
    "scene": "",
    "links": []
   },
@@ -316,7 +316,7 @@
   },
   "w23": {
    "pos": "det",
-   "role": "那些",
+   "role": "（特指刚倒入锅里的油）",
    "scene": "",
    "links": []
   },
@@ -334,7 +334,7 @@
   },
   "w26": {
    "pos": "verb",
-   "role": "变热；加热",
+   "role": "变热",
    "scene": "",
    "links": []
   },
@@ -358,7 +358,7 @@
   },
   "w30": {
    "pos": "det",
-   "role": "那些",
+   "role": "（特指他要处理的鸡肉）",
    "scene": "",
    "links": []
   },
@@ -510,13 +510,13 @@
   },
   "w8": {
    "pos": "det",
-   "role": "没有",
+   "role": "（No way! 不会吧！）",
    "scene": "",
    "links": []
   },
   "w9": {
    "pos": "noun",
-   "role": "办法；可能",
+   "role": "（No way! 不会吧！）",
    "scene": "",
    "links": []
   },
@@ -642,7 +642,7 @@
   },
   "w30": {
    "pos": "conj",
-   "role": "然后",
+   "role": "并且",
    "scene": "",
    "links": []
   },
@@ -764,7 +764,7 @@
   },
   "w17": {
    "pos": "verb",
-   "role": "是；处于",
+   "role": "处于（着火状态）",
    "scene": "",
    "links": []
   },
@@ -878,7 +878,7 @@
   },
   "w36": {
    "pos": "noun",
-   "role": "一次（at once 立刻）",
+   "role": "（at once 立刻）",
    "scene": "",
    "links": []
   },
@@ -998,7 +998,7 @@
   },
   "w56": {
    "pos": "verb",
-   "role": "扔；猛地扑",
+   "role": "猛地扑（threw himself to the floor 扑倒在地）",
    "scene": "",
    "links": []
   },
@@ -1180,7 +1180,7 @@
   },
   "w9": {
    "pos": "verb",
-   "role": "做",
+   "role": "做（指去取水）",
    "scene": "",
    "links": []
   },
@@ -1215,7 +1215,7 @@
    "links": []
   },
   "w15": {
-   "pos": "noun",
+   "pos": "prep",
    "role": "多亏（thanks to）",
    "scene": "",
    "links": []
@@ -1348,7 +1348,7 @@
   },
   "w37": {
    "pos": "adv",
-   "role": "反而；改为（不那样做）",
+   "role": "改为（去拿灭火器）",
    "scene": "",
    "links": []
   },
@@ -1800,7 +1800,7 @@
   },
   "w56": {
    "pos": "pron",
-   "role": "任何东西",
+   "role": "什么吃的都行",
    "scene": "",
    "links": []
   },
