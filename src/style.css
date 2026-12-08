@@ -548,10 +548,12 @@ body.predicting:not(.hide-steps):has(#panel.folded) .lbar.do { display:flex; }
   .lbar .lb-main { flex: 1 0 calc(100% - 48px); max-height: 4.35em; overflow-y: auto; overflow-wrap: anywhere; }
   .lbar .lb-steps { flex: 1 1 76px; max-width: none; }
 }
-/* 电脑上的窄窗口（放映条不到约 640 宽）：字幕先占一整行，镜头编号和按钮折到下面，字幕不会被挤成一列（反馈 #68） */
+/* 电脑上的窄窗口（底栏不到约 640 宽）：说明 / 字幕先占一整行，步号、镜头编号和按钮折到下面，不会被挤成一列。
+   步号多的活页（电解水 9 步）原来在 844 宽时说明被挤到 0 宽、底栏高 700 多像素，盖住整个画面（反馈 #68，电解水） */
 @media (min-width:761px) and (max-width:1110px) {
-  html:not(.phone-scaled) .lbar.film { flex-wrap: wrap; row-gap: 2px; }
-  html:not(.phone-scaled) .lbar.film .lb-main { flex: 1 0 calc(100% - 48px); }
+  html:not(.phone-scaled) .lbar { flex-wrap: wrap; row-gap: 2px; }
+  html:not(.phone-scaled) .lbar .lb-main { flex: 1 0 calc(100% - 48px); }
+  html:not(.phone-scaled) .lbar .lb-steps { flex-wrap: wrap; }
 }
 @media (max-width:360px) and (orientation: portrait) {
   .lbar .lb-steps { gap: 3px; }
