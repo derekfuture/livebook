@@ -1687,7 +1687,9 @@ export default {
     const perfTick = (dt) => {
       const R = (PERF.R ??= globalThis.__lb?.stage?.renderer || null); if (!R) return;
       if (!PERF.init) { PERF.init = true; PERF.pr0 = R.getPixelRatio(); PERF.auto0 = R.shadowMap.autoUpdate; R.shadowMap.autoUpdate = false; }
-      if ((++PERF.n) % 3 === 0) R.shadowMap.needsUpdate = true;
+      // 影子隔两帧画一次；但暖光的影子贴图还没生成时（活页刚露出来那几帧），这一帧必须画：不然每次画东西显卡都报
+      // “texture format 和 sampler type 对不上”（发布冒烟要求零报错）
+      if ((++PERF.n) % 3 === 0 || PERF.n <= 3 || !spot.shadow.map) R.shadowMap.needsUpdate = true;
       PERF.t += dt; if (PERF.t < 2) return; PERF.ema += (Math.min(dt, 0.2) - PERF.ema) * 0.05;
       if (PERF.quiet > 0) { PERF.quiet -= dt; return; }
       if (PERF.ema > 1 / 40) { const steps = [2, 1.5, 1, 0.8], cur = R.getPixelRatio(), nx = steps.find((v) => v < cur - 0.01); if (nx) { R.setPixelRatio(nx); const c = R.domElement, w = c.clientWidth, h = c.clientHeight; R.setSize(w, h, false); PERF.lvl++; } PERF.quiet = 2.5; }
