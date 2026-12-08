@@ -325,11 +325,11 @@
   "pins": {
    "shopper": "you",
    "shop": "supermarket",
+   "honey": "honey",
+   "fruits": "fruits",
    "bees": "bees",
    "plants": "plants",
-   "fruits": "fruits",
    "vegetables": "vegetables",
-   "honey": "honey",
    "milk": "milk",
    "eggs": "eggs",
    "chocolate": "chocolate",

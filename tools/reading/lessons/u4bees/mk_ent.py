@@ -20,7 +20,7 @@ e(p, 40, 'chain', 41); e(p, 41, 'chain', 45, play=False); e(p, [42, 43], 'chain'
 e(p, 46, '', 48, play=False); e(p, 47, 'bees', 47); e(p, 48, '', 53, play=False)
 e(p, 49, 'bees', 53); e(p, 50, 'bees', 53, ground='examples'); e(p, 51, 'bees', 53, play=False); e(p, 52, 'bees', 53); e(p, 53, 'examples', 53)
 e(p, 54, 'examples', 56, ground='chain'); e(p, 55, '', 56, play=False); e(p, 56, 'chain', 56)
-E[p]['pins'] = {'shopper': 'you', 'shop': 'supermarket', 'bees': 'bees', 'plants': 'plants', 'fruits': 'fruits', 'vegetables': 'vegetables', 'honey': 'honey', 'milk': 'milk', 'eggs': 'eggs', 'chocolate': 'chocolate', 'animals': 'animals'}
+E[p]['pins'] = {'shopper': 'you', 'shop': 'supermarket', 'honey': 'honey', 'fruits': 'fruits', 'bees': 'bees', 'plants': 'plants', 'vegetables': 'vegetables', 'milk': 'milk', 'eggs': 'eggs', 'chocolate': 'chocolate', 'animals': 'animals'}          # 前 4 个会浮名字：放一直看得见的（蜜蜂、花在墙外，卷帘卷上去以前看不见）
 E[p]['pick'] = ['shopper', 'shop', 'bees', 'plants', 'fruits', 'vegetables', 'honey', 'milk', 'eggs', 'chocolate', 'animals']
 # ── 第 2 段
 p = 'p2'
