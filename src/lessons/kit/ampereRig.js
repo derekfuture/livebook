@@ -1,7 +1,8 @@
 // 悬线同时是导线。磁体先沿导杆退出，翻面后再进入棒的下方，翻转过程中不穿过悬棒。
 import * as THREE from 'three';
+import { roundedWire } from './wireRoutes.js';
 import { stand, textPlate } from './props.js';
-import { block, wire, wireGeometry } from './electronicsBench.js';
+import { block, wire } from './electronicsBench.js';
 import { psuPart, switchPart } from './circuit.js';
 import { paint } from '../../live/ink.js';
 import { SUSPENSION } from './ampereRod.js';
@@ -109,12 +110,22 @@ export function ampereRig() {
           [HALF, PIVOT, 0],
           [0.094, PIVOT, 0.006],
           [0.095, 0.012, 0.008],
-          [0.081, 0.008, 0.061],
+          [0.081, 0.008, 0.049],
         ]
       : [at('a'), [-0.059, 0.009, 0.132], [0.063, 0.009, 0.135]];
-    path.push([p.x, 0.012, p.z + 0.016], p.toArray());
+    if (i && p.distanceTo(socket[0]) < 0.001) {
+      path.push([0.159, 0.012, 0.050], [0.165, 0.024, 0.089], [0.156, p.y, 0.102]);
+    } else if (i && p.distanceTo(socket[1]) < 0.001) {
+      path.push([0.06, 0.010, 0.056], [0.057, 0.024, 0.091], [0.066, p.y, 0.098]);
+    } else if (p.distanceTo(socket[0]) < 0.001) {
+      path.push([0.164, 0.012, 0.137], [0.160, p.y, 0.109]);
+    } else if (p.distanceTo(socket[1]) < 0.001) {
+      path.push([0.061, 0.018, 0.125], [0.064, p.y, 0.106]);
+    } else path.push([p.x, 0.012, p.z + 0.016]);
+    path.push(p.toArray());
     cables[i].geometry.dispose();
-    cables[i].geometry = wireGeometry(path);
+    cables[i].geometry = new THREE.TubeGeometry(roundedWire(path.map(p => new THREE.Vector3(...p))), 96, 0.0012, 7, false);
+    cables[i].name = 'circuit-lead';
     cables[i].raycast = () => {};
   }
   swing(0);

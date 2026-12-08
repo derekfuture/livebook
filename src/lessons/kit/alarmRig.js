@@ -144,9 +144,9 @@ export function alarmRig() {
     group,
     [
       switched,
-      [0.115, 0.004, -0.069],
-      [-0.092, 0.014, -0.073],
-      [-0.092, 0.03, -0.073],
+      [0.204, 0.018, -0.067], [0.201, 0.008, -0.114], [0.145, 0.007, -0.119],
+      [-0.037, 0.007, -0.119], [-0.191, 0.009, -0.117], [-0.244, 0.01, -0.102], [-0.247, 0.024, -0.069],
+      [-0.172, 0.148, -0.052],
       [HINGE + 0.115, 0.148, DOOR_Z - 0.009],
       [reed.position.x + 0.02, reedY, reed.position.z],
     ],
@@ -165,20 +165,24 @@ export function alarmRig() {
   terminal('a', 0.071, 0.051, 'a');
   terminal('b', 0.1, 0.051, 'b');
   terminal('neg', -0.017, 0.07, '−', 0x414950);
-  wire(group, [negative, [-0.031, 0.004, -0.074], [-0.038, 0.003, 0.044], tips.neg], 0x44474a);
+  wire(group, [negative, [-0.035, 0.017, -0.077], [-0.101, 0.008, -0.008], [-0.112, 0.008, -0.012], [-0.123, 0.008, -0.030], [-0.170, 0.008, -0.039], [-0.241, 0.008, -0.040], [-0.245, 0.008, 0.018], [-0.207, 0.008, 0.045], [-0.067, 0.008, 0.078], tips.neg], 0x44474a);
   wire(group, [negative, [0.007, 0.005, -0.061], [0.021, 0.006, -0.025]], 0x44474a);
   // a 是吸合时的下触点，b 是释放时的上触点，c 由衔铁铰链引出。
   const relayPos = (x, y, z) => group.worldToLocal(relay.group.localToWorld(vec(x, y, z)));
   wire(group, [tips.K, relayPos(-0.015, 0.007, 0.025), relayPos(-0.016, 0.014, 0)], 0x8f6948);
+  let upperContact, frontPath, behindContact = false;
   for (const [id, height, side] of [
     ['a', 0.04, 0.016],
     ['b', 0.058, -0.016],
   ]) {
-    wire(
+    const contact = wire(
       group,
-      [relayPos(0.038, height, 0), relayPos(0.049, height, side), relayPos(0.053, 0.013, side), tips[id]],
+      id === 'b' ? [relayPos(0.038, height, -0.002), vec(0.052,0.051,-0.024), vec(0.052,0.046,0.012),
+        vec(0.054,0.011,0.033), vec(0.055,0.007,0.068), vec(0.087,0.008,0.071), tips.b] :
+        [relayPos(0.038, height, 0.002), relayPos(0.049, height, side), relayPos(0.053, 0.013, side), tips.a],
       0x99896a,
     );
+    if (id === 'b') { upperContact = contact; frontPath = contact.geometry.parameters.path.points; }
   }
   label('c', 0.002, -0.011, 0.014, 0.04);
   const anchors = [
@@ -215,10 +219,10 @@ export function alarmRig() {
   });
   function route(i) {
     const l = wires[i],
-      end = l.plug.position;
+      end = l.to ? tips[l.to] : l.plug.position;
     const middle = l.anchor.clone().lerp(end, 0.55);
     middle.y = 0.007;
-    middle.z += i === 0 ? 0.04 : 0.023;
+    middle.z += i === 0 ? -0.011 : i === 2 ? 0.009 : 0.050;
     const points =
       i === 0
         ? [
@@ -230,10 +234,17 @@ export function alarmRig() {
             end,
           ]
         : i === 1
-          ? [l.anchor, vec(-0.018, 0.034, -0.009), vec(-0.021, 0.009, 0.018), vec(-0.019, 0.005, 0.049), end]
-          : [l.anchor, middle, end];
+          ? [l.anchor, vec(0.013, 0.047, -0.018), vec(0.042, 0.042, -0.017), vec(0.048, 0.019, 0.011), vec(0.042, 0.007, 0.041), vec(0.024, 0.006, 0.062), end]
+          : i === 2 && l.to ? [l.anchor, vec(0.151, 0.010, 0.038), vec(end.x + 0.022, 0.008, end.z - 0.003), vec(end.x + 0.008, 0.009, end.z - 0.002), end] : [l.anchor, middle, end];
     l.wire.geometry.dispose();
     l.wire.geometry = wireGeometry(points);
+    if (i === 3 && behindContact !== (l.to === 'a')) {
+      behindContact = l.to === 'a';
+      // 蜂鸣器改接 a 时，从 b 柱后侧放线，把前侧留给蜂鸣器线。
+      const backPath = [frontPath[0], vec(0.073,0.051,-0.030), vec(0.091,0.038,-0.016), vec(0.098,0.010,0.021), tips.b];
+      upperContact.geometry.dispose();
+      upperContact.geometry = wireGeometry(behindContact ? backPath : frontPath);
+    }
   }
   wires.forEach((_, i) => route(i));
   // 与实验台共用坐标，不随书页缩放或相机转动改变磁场。

@@ -15,7 +15,9 @@ export const RIG = {
   g2: { n: 2, down: true, fixed: true, movable: true, label: '滑轮组（2 段绳子）' },
 };
 
-const R1 = 0.03, R2 = 0.02;         // 定滑轮、动滑轮半径（画得大一些，两边的绳子和测力计、钩码才不会挤在一起）
+// 定滑轮、动滑轮半径。每段绳子都竖直（拉力竖直向上或向下，老师反馈 2026-12）：
+// 滑轮组里两只轮子的切线要对齐、拉的那段又要从另一只轮子旁边让开，所以两只轮子一大一小；测力计也从轮子、横梁旁边竖直经过
+const RADII = { direct: [0.03, 0.02], fixed: [0.03, 0.02], movable: [0.03, 0.02], g3: [0.02, 0.036], g2: [0.034, 0.02] };
 
 function wheel(r) {
   const g = new THREE.Group();
@@ -35,13 +37,18 @@ function wheel(r) {
  */
 export function rig(kind, { top = 0.5, nW = 4, wG = 0.5, gm = 0.3, mu = 0 } = {}) {
   const K = RIG[kind];
+  const [R1, R2] = RADII[kind];
   const group = new THREE.Group();
-  const beam = inked(new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.01, 0.05), paint(0xd9b98a)), { width: 1.2 });
-  beam.position.y = top + 0.005;
+  // 横梁：动滑轮的绳端从横梁右边竖直向上拉、滑轮组甲的测力计从横梁左边竖直上去，横梁让开它们
+  const [BW, BX] = { movable: [0.12, -0.07], g3: [0.1, 0.025] }[kind] || [0.14, 0];
+  const beam = inked(new THREE.Mesh(new THREE.BoxGeometry(BW, 0.01, 0.05), paint(0xd9b98a)), { width: 1.2 });
+  beam.position.set(BX, top + 0.005, 0);
   group.add(beam);
   const fixedW = K.fixed ? wheel(R1) : null, movW = K.movable ? wheel(R2) : null;
   const PF = new THREE.Vector3(0, top - 0.03, 0);
-  if (fixedW) { fixedW.position.copy(PF); fixedW.hook.position.set(0, -R1 * 1.35, 0); group.add(fixedW); }
+  const MX = kind === 'g3' || kind === 'g2' ? R1 - R2 : 0;        // 动滑轮的位置：右边的切线和定滑轮右边的切线在同一条竖直线上
+  const TIE = kind === 'g3' ? -R1 : MX - R2;                      // 绳子固定的那一头（甲：系在动滑轮框架上；乙：系在定滑轮框架下）
+  if (fixedW) { fixedW.position.copy(PF); fixedW.hook.position.set(kind === 'g2' ? TIE : 0, -R1 * 1.35, 0); group.add(fixedW); }
   if (movW) { movW.hook.position.set(0, -R2 * 1.35, 0); group.add(movW); }
   const weights = Array.from({ length: nW }, () => hookWeight({ r: 0.011, h: 0.02 }));
   weights.forEach((w) => group.add(w));
@@ -64,7 +71,7 @@ export function rig(kind, { top = 0.5, nW = 4, wG = 0.5, gm = 0.3, mu = 0 } = {}
     const h = info.h;
     // 钩码：顶部挂点
     const loadTop = loadBottom0 + nW * wH + h;
-    const lx = kind === 'fixed' ? -R1 : 0;       // 定滑轮：钩码挂在左边那段绳子下
+    const lx = kind === 'fixed' ? -R1 : MX;       // 定滑轮：钩码挂在左边那段绳子下；滑轮组：挂在动滑轮下
     weights.forEach((w, i) => w.position.set(lx, loadTop - i * wH, 0));
     meter.set(F0);
     const L = -meter.hookEnd;     // 圆环到挂钩末端的长度
@@ -80,32 +87,32 @@ export function rig(kind, { top = 0.5, nW = 4, wG = 0.5, gm = 0.3, mu = 0 } = {}
       meter.position.set(R1, endY - L, 0);
       info.end = new THREE.Vector3(R1, endY, 0);
     } else {
-      const PM = new THREE.Vector3(0, loadTop + 0.006 + R2 * 1.35, 0);
+      const PM = new THREE.Vector3(MX, loadTop + 0.006 + R2 * 1.35, 0);
       movW.position.copy(PM);
       if (kind === 'movable') {
-        // 手在横梁右边向上拉（绳端稍向右偏，和课本图丙一样画在旁边）
-        const XE = 0.085;
+        // 和课本图丙一样：左边一段系在横梁上，右边一段竖直向上拉
+        const XE = R2;
         endY = PM.y + 0.06 + s;
         pts.push(new THREE.Vector3(-R2, top, 0), new THREE.Vector3(-R2, PM.y, 0)); arc(PM, R2, Math.PI, 2 * Math.PI, pts); pts.push(new THREE.Vector3(XE, endY, 0));
         meter.position.set(XE, endY + L, 0);
         info.end = new THREE.Vector3(XE, endY, 0);
       } else if (kind === 'g3') {
         // 绳子系在动滑轮的框架上 → 绕过定滑轮 → 绕过动滑轮 → 手向上拉
-        const XE = 0.09 - R2;
-        endY = PF.y - 0.02 - L + s;           // 测力计在横梁左边，挂钩在下
-        pts.push(new THREE.Vector3(0, PM.y + R2 * 1.3, 0), new THREE.Vector3(-R1, PF.y, 0)); arc(PF, R1, Math.PI, 0, pts);
-        pts.push(new THREE.Vector3(R2, PM.y, 0)); arc(PM, R2, 0, -Math.PI, pts); pts.push(new THREE.Vector3(-R2 - 0.0, PM.y, 0));
-        pts.push(new THREE.Vector3(-R2 - XE, endY, 0));
-        meter.position.set(-R2 - XE, endY + L, 0);
-        info.end = new THREE.Vector3(-R2 - XE, endY, 0);
+        const XE = MX - R2;                   // 拉的那段：从动滑轮左边竖直向上，从定滑轮、横梁的左边经过
+        endY = loadBottom0 + nW * wH + 0.006 + R2 * 1.35 + 0.04 + s;           // 测力计挂钩在下，从动滑轮上方不远处开始拉：拉满时测力计也还在画面里
+        pts.push(new THREE.Vector3(TIE, PM.y + R2 * 1.3, 0), new THREE.Vector3(-R1, PF.y, 0)); arc(PF, R1, Math.PI, 0, pts);
+        pts.push(new THREE.Vector3(R1, PM.y, 0)); arc(PM, R2, 0, -Math.PI, pts);
+        pts.push(new THREE.Vector3(XE, endY, 0));
+        meter.position.set(XE, endY + L, 0);
+        info.end = new THREE.Vector3(XE, endY, 0);
       } else {
         // g2：绳子系在定滑轮框架下 → 绕过动滑轮 → 绕过定滑轮 → 手向下拉
         endY = PF.y - 0.05 - s;
-        pts.push(new THREE.Vector3(0, PF.y - R1 * 1.3, 0), new THREE.Vector3(-R2, PM.y, 0)); arc(PM, R2, Math.PI, 2 * Math.PI, pts);
-        pts.push(new THREE.Vector3(R1, PF.y, 0)); arc(PF, R1, 0, Math.PI, pts); pts.push(new THREE.Vector3(-R1 - 0.0, PF.y, 0));
-        pts.push(new THREE.Vector3(-R1 - 0.03, endY, 0));
-        meter.position.set(-R1 - 0.03, endY - L, 0);
-        info.end = new THREE.Vector3(-R1 - 0.03, endY, 0);
+        pts.push(new THREE.Vector3(TIE, PF.y - R1 * 1.3, 0), new THREE.Vector3(TIE, PM.y, 0)); arc(PM, R2, Math.PI, 2 * Math.PI, pts);
+        pts.push(new THREE.Vector3(R1, PF.y, 0)); arc(PF, R1, 0, Math.PI, pts);
+        pts.push(new THREE.Vector3(-R1, endY, 0));       // 拉的那段：从定滑轮左边竖直向下
+        meter.position.set(-R1, endY - L, 0);
+        info.end = new THREE.Vector3(-R1, endY, 0);
       }
     }
     rope.geometry.dispose();
@@ -116,5 +123,7 @@ export function rig(kind, { top = 0.5, nW = 4, wG = 0.5, gm = 0.3, mu = 0 } = {}
   };
   info.set(0);
   info.F = F0;
+  // 绳端最多拉多远：滑轮组甲的测力计竖直往上走，拉到它顶上略高过横梁为止（再高就出了画面）
+  info.sMax = kind === 'g3' ? top + 0.03 - (info.end.y - meter.hookEnd) : Infinity;
   return { group, meter, info, weights, beam };
 }

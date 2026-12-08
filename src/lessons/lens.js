@@ -29,7 +29,7 @@ export default {
     src: '课本第 115–116 页 · 第五章 第1节 透镜',
   },
 
-  create({ tag, look, back, camera }) {
+  create({ tag, look, back, camera, aim }) {
     const group = new THREE.Group();
     const bench = new THREE.Group(), sun = new THREE.Group();
     group.add(bench, sun);
@@ -57,7 +57,7 @@ export default {
 
     // ---- 阳光测焦距 ----
     const paperTex = canvasTex(512, 512, () => {});
-    const paper = new THREE.Mesh(new THREE.PlaneGeometry(0.16, 0.16), new THREE.MeshLambertMaterial({ map: paperTex }));
+    const paper = new THREE.Mesh(new THREE.PlaneGeometry(0.16, 0.16), new THREE.MeshBasicMaterial({ map: paperTex }));     // 纸被太阳照着：颜色就是画上去的明暗，不再被场景灯光压暗
     paper.rotation.x = -Math.PI / 2;
     paper.position.y = 0.001;
     sun.add(paper);
@@ -88,11 +88,9 @@ export default {
       lensHolder.add(lens);
       S.tried.add(k);
       if (sunLensMesh) sunLens.remove(sunLensMesh);
-      if (L.convex) {
-        sunLensMesh = lensMesh({ r: 0.035, convex: true, thick: L.thick });
-        sunLensMesh.rotation.z = Math.PI / 2;
-        sunLens.add(sunLensMesh);
-      }
+      sunLensMesh = lensMesh({ r: 0.035, convex: L.convex, thick: L.thick });
+      sunLensMesh.rotation.z = Math.PI / 2;
+      sunLens.add(sunLensMesh);
     };
     let sunLensMesh = null;
 
@@ -121,39 +119,46 @@ export default {
     const layoutSun = () => {
       const L = LENSES[S.lens];
       sunLens.position.set(0, S.H, 0);
-      sunLens.visible = L.convex;
-      const f = L.f > 0 ? L.f : 0.1;
-      const R = 0.032;
-      const spot = Math.max(0.0012, (R * Math.abs(S.H - f)) / f);
+      const f = L.f;
+      const R = 0.035;          // 透镜半径：照到透镜上的阳光，全部落进纸上的光斑
+      // 凸透镜：光斑半径 R·|H − f| / f；凹透镜：光从虚焦点发散出去，光斑半径 R·(|f| + H) / |f|
+      const spot = f > 0 ? Math.max(0.0012, (R * Math.abs(S.H - f)) / f) : (R * (-f + S.H)) / -f;
       S.spot = spot;
-      // 阳光：从上面竖直射下，经透镜会聚
+      // 阳光：从上面竖直射下，经透镜会聚（凸）或发散（凹）
       const paths = [];
-      for (const dx of [-0.03, -0.015, 0, 0.015, 0.03]) {
-        const k = dx / R;
-        const xEnd = dx - (dx / f) * S.H;
-        paths.push({ pts: [{ x: dx, y: S.H + 0.12 }, { x: dx, y: S.H }, { x: L.convex ? xEnd : dx, y: 0.002 }], color: 0xffd34d });
-        void k;
-      }
+      for (const dx of [-0.03, -0.015, 0, 0.015, 0.03]) paths.push({ pts: [{ x: dx, y: S.H + 0.12 }, { x: dx, y: S.H }, { x: dx - (dx / f) * S.H, y: 0.002 }], color: 0xffd34d });
       sunRays.set(paths, (x, y) => new THREE.Vector3(x, y, 0));
-      const g = paperTex.canvas.getContext('2d'), W = 512, px = W / 0.16;
-      g.fillStyle = '#fbf9f2'; g.fillRect(0, 0, W, W);
-      if (burn > 0.05) { g.fillStyle = `rgba(80,45,20,${Math.min(0.85, burn)})`; g.beginPath(); g.arc(W / 2, W / 2, 6 + burn * 6, 0, Math.PI * 2); g.fill(); }
-      const r = spot * px;
-      const bright = Math.min(1, (0.006 / spot) ** 2 + 0.25);
-      const gr = g.createRadialGradient(W / 2, W / 2, 0, W / 2, W / 2, r);
-      gr.addColorStop(0, `rgba(255,250,200,${bright})`); gr.addColorStop(1, 'rgba(255,230,120,0)');
-      g.fillStyle = gr;
-      g.beginPath(); g.arc(W / 2, W / 2, r, 0, Math.PI * 2); g.fill();
+      // 纸面明暗：纸被阳光照着；透镜挡住的那一圆（透镜的影子）暗下来，挡下的光全都落进光斑里——
+      // 光斑越小，同样多的光挤得越紧，就越亮（亮度 ∝ 透镜面积 / 光斑面积）
+      const g = paperTex.canvas.getContext('2d'), W = 512, px = W / 0.16, c = W / 2;
+      const disc = (r, fill) => { g.fillStyle = fill; g.beginPath(); g.arc(c, c, r, 0, Math.PI * 2); g.fill(); };
+      g.fillStyle = '#e9e1cc'; g.fillRect(0, 0, W, W);
+      disc(R * px, 'rgba(88,74,52,0.5)');
+      const r = spot * px, k = (R / spot) ** 2;
+      if (k < 1) {
+        // 光斑比透镜还大（凹透镜，或凸透镜离纸太远）：光摊开了——影子里只剩摊薄的光，比周围暗；影子外的一圈多了一点光，略亮
+        disc(R * px, `rgba(233,225,204,${k})`);
+        g.beginPath(); g.arc(c, c, r, 0, Math.PI * 2); g.arc(c, c, R * px, 0, Math.PI * 2, true); g.fillStyle = `rgba(255,250,232,${Math.min(0.8, k * 1.2)})`; g.fill();
+      } else {
+        // 光斑比透镜小：越小越亮——外面一圈耀眼的光晕，中心发白
+        const glow = Math.min(1, Math.log2(k) / 8), halo = r + 4 + glow * 26;
+        const gr = g.createRadialGradient(c, c, r * 0.6, c, c, halo);
+        gr.addColorStop(0, `rgba(255,236,150,${0.35 + glow * 0.6})`); gr.addColorStop(1, 'rgba(255,220,120,0)');
+        disc(halo, gr);
+        disc(r, `rgb(255,${Math.round(236 + 19 * glow)},${Math.round(170 + 85 * glow)})`);
+      }
+      if (burn > 0.05) disc(3 + burn * 6, `rgba(80,45,20,${Math.min(0.85, burn)})`);
       paperTex.needsUpdate = true;
       tH.loc(sun, 0.09, S.H, 0).text('透镜到纸的距离：看刻度尺');
       if (G) {
         G.out.set('h', S.H * 100, 1); G.out.set('s', spot * 200, 1);
         if (spot <= 0.0015 && L.convex) G.found();
-        else { G.lost(); G.status('上下移动凸透镜，找纸上<b>最小、最亮</b>的光斑。'); }
+        else { G.lost(); G.status(L.convex ? '上下移动凸透镜，找纸上<b>最小、最亮</b>的光斑。' : '凹透镜使阳光<b>发散</b>：纸上的光斑总比透镜大、比周围还暗，找不到会聚的亮点。'); }
       }
     };
 
     const layout = () => {
+      if (bench.visible !== (S.mode === 0)) aim?.(S.mode === 0 ? [0, 0.17, 0.98] : [0, 0.5, 0.87]);     // 测焦距时从斜上方看，纸上的光斑才看得清
       bench.visible = S.mode === 0; sun.visible = S.mode === 1;
       tF.show(S.mode === 0); tf.show(S.mode === 0 && LENSES[S.lens].f !== 0); tH.show(S.mode === 1);
       if (S.mode === 0) layoutBench(); else layoutSun();
@@ -202,8 +207,30 @@ export default {
             ui.status('光斑最小、最亮了！看刻度尺（可以点“凑近看刻度尺”）：透镜到纸的距离是多少？');
           },
           lost: () => { if (fq && !fq.done) { fq = null; fpick.el.hidden = true; } },
+          mode, lensSel, answer: () => fpick.btns.find((b) => b.textContent === `${fq?.right} cm`)?.click(), done: () => !!fq?.done,
         };
         layout();
+      },
+      debug: {
+        S,
+        qa: (() => {
+          const click = (sel, k) => () => G[sel].el.querySelectorAll('button')[k].click();
+          const need = (ok, msg) => { if (!ok) throw new Error(msg); };
+          const dragTo = (H) => ({ name: `透镜移到离纸 ${Math.round(H * 100)} cm`, mouse: { kind: 'drag', obj: handle, to: () => new THREE.Vector3(-0.075, H, 0) }, run: () => pointer.items()[0].onDrag(new THREE.Vector3(0, H, 0)) });
+          return [
+            { name: '换厚的凸透镜', run: click('lensSel', 0) },
+            { name: '换凹透镜', run: click('lensSel', 2) },
+            { name: '核对：凹透镜发散', run: () => need(lens && S.lens === 2, '凹透镜没换上') },
+            { name: '用阳光测焦距', run: click('mode', 1) },
+            { name: '核对：阳光下的凸透镜看得见', run: () => need(sunLens.visible && sunLensMesh && LENSES[S.lens].convex, '测焦距时看不到凸透镜') },
+            dragTo(0.16),
+            { name: '核对：离焦点远，光斑大', run: () => need(S.spot > 0.01, '离焦点很远光斑却很小') },
+            dragTo(0.1),
+            { name: '读刻度尺上的焦距', run: () => { G.answer(); need(G.done(), '找到最小光斑后读数没有通过'); } },
+            { name: '测焦距时换凹透镜', run: click('lensSel', 2) },
+            { name: '核对：凹透镜看得见、光斑比透镜大', run: () => need(sunLens.visible && sunLensMesh && S.spot > 0.035, '凹透镜在阳光下看不见，或光斑没有发散') },
+          ];
+        })(),
       },
       update(dt) {
         const front = S.mode === 0 && bench.worldToLocal(camera.getWorldPosition(observer)).z > board.position.z;

@@ -157,20 +157,22 @@ export function thermistorRig() {
         start = circuit.terminalWorld(i ? 'N.b' : 'N.a');
       const pts = [
         start.toArray(),
-        [start.x, 0.008, -0.145],
-        [standX + sign * 0.006, 0.018, standZ - 0.012],
-        [standX + sign * 0.006, 0.273, standZ - 0.012],
-        [(standX + p.x) / 2 + sign * 0.003, Math.min(0.273, height + 0.003) - 0.025, -0.018],
-        [p.x + sign * 0.002, height + 0.003, THERMISTOR_WATER.z],
+        [start.x, 0.011, -0.145 + sign * 0.009],
+        [standX - sign * 0.007, 0.018, standZ - 0.022 + sign * 0.006],
+        [standX - sign * 0.007, 0.273, standZ - 0.022 + sign * 0.006],
+        [standX - sign * 0.007, 0.268, standZ + 0.019 - sign * 0.006],
+        [(standX + p.x) / 2 - sign * 0.006, Math.min(0.273, height + 0.003) - 0.025, -0.018 - sign * 0.007],
+        [p.x - sign * 0.002, height + 0.003, THERMISTOR_WATER.z],
       ];
       m.geometry.dispose();
-      const bend = new THREE.CatmullRomCurve3(pts.map((p) => new THREE.Vector3(...p)));
+      const bend = new THREE.CatmullRomCurve3(pts.map((p) => new THREE.Vector3(...p)), false, 'catmullrom', 0.06);
       const supported = new THREE.Curve();
       supported.getPoint = (t, target = new THREE.Vector3()) => {
         bend.getPoint(t, target);
         target.y = Math.max(0.003, target.y); // 余线落在台面上，不能由样条过冲穿到板下。
         return target;
       };
+      m.name = 'circuit-lead';
       m.geometry = new THREE.TubeGeometry(supported, 120, 0.001, 7, false);
     });
     group.updateMatrixWorld(true);

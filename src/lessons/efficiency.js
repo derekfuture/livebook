@@ -7,7 +7,7 @@ import { draggable, clamp } from './kit/interact.js';
 import { rig } from './kit/pulleys.js';
 import { polyline } from '../live/ink.js';
 
-const TOP = 0.62, WG = 0.5;
+const TOP = 0.7, WG = 0.5;          // 横梁高一些：6 个钩码时滑轮组的测力计竖直往上，也能把钩码提起 5 cm 以上
 
 export default {
   id: 'efficiency',
@@ -52,7 +52,7 @@ export default {
     };
     build();
     let start = 0;
-    const pointer = draggable(outer, [{ obj: pick, plane: 'xy', offset: 0, onStart: (p) => { start = p.y - S.s; S.drop?.(); }, onDrag: (p) => { S.s = clamp(p.y - start, 0, 0.24); } }]);
+    const pointer = draggable(outer, [{ obj: pick, plane: 'xy', offset: 0, onStart: (p) => { start = p.y - S.s; S.drop?.(); }, onDrag: (p) => { S.s = clamp(p.y - start, 0, Math.min(0.24, R.info.sMax)); } }]);
     const layout = () => {
       const I = R.info;
       I.set(S.s);

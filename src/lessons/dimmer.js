@@ -159,6 +159,9 @@ export default {
         [TUBE.x + s * 0.005, 0.02, TUBE.z + 0.002],
       ];
       C.wire('L.a', 'T.ia', { points: down(-1), color: 0xd9483b, locked: true }).wire('L.b', 'T.ib', { points: down(1), color: 0xf2f2f2, locked: true }).wire('N.P', 'T.b', { locked: true });
+      const plus = C.terminalWorld('E.+'), clip = C.terminalWorld('N.A');
+      C.wireGuides = [['E.+', 'N.A', [[plus.x, plus.y + 0.009, plus.z + 0.004],
+        [clip.x, clip.y + 0.012, clip.z + 0.006]]]];
       for (const [a, b] of keep || []) C.wire(a, b);
       C.solve();
       bench = new Bench(C, group, { onChange: judge, unscrew: false, locked: [['L.a', 'T.ia'], ['L.b', 'T.ib'], ['N.P', 'T.b']] });

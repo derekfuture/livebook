@@ -38,6 +38,7 @@ export function capacitorRig() {
     }
     const curve = new THREE.CatmullRomCurve3(points, false, 'centripetal');
     const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 32, 0.0014, 7, false), paint(color));
+    tube.name = 'circuit-lead';
     group.add(tube);
     return tube;
   }
@@ -132,7 +133,7 @@ export function capacitorRig() {
   arrowOn(wire(terminal(source, '-'), terminal(resistor, 'a'), 0x4c5758,
     [[-0.126, 0.009, 0.12], [-0.066, 0.008, 0.108]]), 0.48, -1, 0);
   arrowOn(wire(at(throws[1]), terminal(resistor, 'a'), 0x536260,
-    [[-0.002, 0.014, -0.130], [-0.008, 0.007, 0.036]]), 0.72, 0, 1);
+    [[-0.018, 0.017, -0.133], [-0.025, 0.009, -0.157], [-0.190, 0.008, -0.161], [-0.203, 0.008, -0.12], [-0.202, 0.008, 0.11], [-0.176, 0.008, 0.143], [-0.055, 0.01, 0.142], [-0.036, 0.017, 0.116]]), 0.72, 0, 1);
   // 四条表线各有一端已接好。线头移动时，导线弯曲，固定端留在接线柱上。
   const leads = [];
   function meterLead(a, b, color, via, rest, signs) {
@@ -170,7 +171,7 @@ export function capacitorRig() {
   meterLead(at(hinge), postTop(mPos), 0x9d6443,
     [[-0.042, 0.018, -0.037], [0.022, 0.021, -0.026]], [0.016, 0.005, -0.012], [1, -1]);
   meterLead(postTop(positive), postTop(mNeg), 0xa65a40, [], [0.086, 0.005, -0.006], [-1, 1]);
-  arrowOn(wire(at(negative), terminal(resistor, 'b'), 0x56615d,
+  arrowOn(wire(postTop(negative), terminal(resistor, 'b'), 0x56615d,
     [[0.16, 0.014, 0.077], [0.13, 0.009, 0.112], [0.045, 0.012, 0.111]]), 0.57, 1, -1);
   meterLead(postTop(vPos), postTop(positive), 0xbb5039, [[0.175, 0.026, -0.043], [0.146, 0.020, 0.008]], [0.147, 0.005, 0.004]);
   meterLead(postTop(vNeg), postTop(negative), 0x414b4b, [[0.232, 0.026, -0.043], [0.20, 0.012, 0.024]], [0.196, 0.005, 0.048]);

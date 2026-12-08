@@ -3,12 +3,13 @@
 // 像高 / 物高 = 罐长 / 烛焰到小孔的距离；孔大时每个点变成一个光斑，像就糊了。
 import * as THREE from 'three';
 import { seg, slider, readout, goals, note, buttons, table } from './kit/ui.js';
+import { varyBox } from './kit/chemlesson.js';
 import { candle, canvasTex } from './kit/props.js';
 import { RayView, drawFlame } from './kit/optics.js';
 import { draggable, clamp } from './kit/interact.js';
 import { paint, inked, polyline } from '../live/ink.js';
 
-const R = 0.045, L = 0.15;          // 罐子半径、长度（小孔在 x = 0，薄膜在 x = L）
+const R = 0.045, L = 0.15;          // 罐子半径、长度（小孔在 x = 0，薄膜在 x = L）；“换个条件再试”里可以换长短不同的筒，薄膜到小孔的距离是 S.v
 const AXIS = 0.085;                  // 罐子轴线的高度 = 烛焰中部的高度
 const FLAME_TOP = 0.022, FLAME_BOT = -0.008;   // 烛焰上下沿（相对轴线）
 const HOLES = [{ label: '针尖那么小', r: 0.0008 }, { label: '黄豆那么大', r: 0.0035 }, { label: '手指那么粗', r: 0.008 }];
@@ -51,7 +52,9 @@ export default {
     const back = inked(new THREE.Mesh(wallGeo(Math.PI), paint(0xd9dde2, { side: THREE.DoubleSide })), { width: 1.2 });
     const front = new THREE.Mesh(wallGeo(0), paint(0xdfe7ee, { transparent: true, opacity: 0.12, depthWrite: false, side: THREE.DoubleSide }));
     front.renderOrder = 6;
-    can.add(back, front);
+    const tube = new THREE.Group();          // 跟着薄膜走的部分：罐壁、上下两条边、罐口；换长短不同的筒时沿 x 伸缩
+    can.add(tube);
+    tube.add(back, front);
     // 罐底（带小孔）
     const bottomTex = canvasTex(256, 256, () => {});
     const bottom = new THREE.Mesh(new THREE.CircleGeometry(R, 48), new THREE.MeshLambertMaterial({ map: bottomTex, side: THREE.DoubleSide }));
@@ -65,22 +68,23 @@ export default {
     film.rotation.y = Math.PI / 2;
     film.position.x = L;
     film.renderOrder = 8;
-    can.add(film);
+    tube.add(film);
     // 轮廓：两端的圆口（小孔那端画虚线，像课本图4.1-7）、上下两条边
     const ring = (x, dashed) => polyline(Array.from({ length: 49 }, (_, i) => { const a = (i / 48) * Math.PI * 2; return new THREE.Vector3(x, Math.sin(a) * R, Math.cos(a) * R); }), { width: 1.6, dashed, dash: 0.004, gap: 0.003 });
-    can.add(ring(0, true), ring(L, false));
-    for (const y of [R, -R]) can.add(polyline([new THREE.Vector3(0, y, 0), new THREE.Vector3(L, y, 0)], { width: 1.6 }));
+    can.add(ring(0, true)); tube.add(ring(L, false));
+    for (const y of [R, -R]) tube.add(polyline([new THREE.Vector3(0, y, 0), new THREE.Vector3(L, y, 0)], { width: 1.6 }));
     // 橡皮筋
     const band = new THREE.Mesh(new THREE.TorusGeometry(R + 0.0015, 0.0016, 8, 48), paint(0xc0533a, { keep: true }));
     band.rotation.y = Math.PI / 2;
     band.position.x = L - 0.008;
-    can.add(band);
+    tube.add(band);
     // 两个小木托
-    for (const x of [0.03, L - 0.03]) {
+    const supports = [0.03, L - 0.03].map((x) => {
       const v = inked(new THREE.Mesh(new THREE.BoxGeometry(0.018, AXIS - R + 0.006, 0.05), paint(0xc9a878)), { width: 1.1 });
       v.position.set(x, (AXIS - R + 0.006) / 2, 0);
       group.add(v);
-    }
+      return v;
+    });
 
     // ---- 蜡烛 ----
     const cdl = candle({ height: AXIS - 0.014, r: 0.008 });
@@ -95,7 +99,7 @@ export default {
     group.add(rays.group);
 
     const tU = tag('', 'pill'), tImg = tag('', 'pill'), tHole = tag('小孔', 'pill');
-    const S = { u: 0.12, hole: 0, shape: 0, shapes: new Set([0]), mMax: 0, mMin: 9, lean: 0, blowT: 0, pred: true };
+    const S = { u: 0.12, v: L, hole: 0, shape: 0, shapes: new Set([0]), mMax: 0, mMin: 9, lean: 0, blowT: 0, pred: true };
     let G = null;
 
     const drawBottom = () => {
@@ -110,20 +114,22 @@ export default {
 
     const layout = () => {
       cdl.position.set(-S.u, 0, 0);
-      const m = L / S.u;                         // 像是烛焰的几倍
+      tube.scale.x = S.v / L; supports[1].position.x = S.v - 0.03;
+      const m = S.v / S.u;                       // 像是烛焰的几倍
       const hr = HOLES[S.hole].r;
       const paths = [];
       for (const [fy, col] of [[FLAME_TOP, 0xffb020], [FLAME_BOT, 0xff7a2a]]) {
         const src = { x: -S.u, y: AXIS + fy };
-        for (const o of hr > 0.002 ? [-hr, hr] : [0]) paths.push({ pts: S.pred ? [src, { x: 0, y: AXIS + o }] : [src, { x: 0, y: AXIS + o }, { x: L, y: AXIS + o - (fy - o) * m }], color: col });
+        for (const o of hr > 0.002 ? [-hr, hr] : [0]) paths.push({ pts: S.pred ? [src, { x: 0, y: AXIS + o }] : [src, { x: 0, y: AXIS + o }, { x: S.v, y: AXIS + o - (fy - o) * m }], color: col });
       }
       rays.set(paths, (x, y) => new THREE.Vector3(x, y, 0.0005));
       layoutFilm();
       labels(m, hr);
     };
-    // 薄膜上的像：倒立，大小 ∝ m，亮度 ∝ 1/m²，孔越大越糊
+    // 薄膜上的像：倒立，大小 ∝ m，孔越大越糊。
+    // 亮暗：穿过小孔的光 ∝ 1/u²，像的面积 ∝ (v/u)²，所以像上每一处的亮度 ∝ 1/v²——只看薄膜离小孔多远，和蜡烛远近无关
     const layoutFilm = () => {
-      const m = L / S.u, hr = HOLES[S.hole].r;
+      const m = S.v / S.u, hr = HOLES[S.hole].r;
       const g = filmTex.canvas.getContext('2d'), W = 512, px = W / (2 * R);
       g.clearRect(0, 0, W, W);
       g.save(); g.beginPath(); g.arc(W / 2, W / 2, W / 2 - 2, 0, Math.PI * 2); g.clip();
@@ -132,7 +138,7 @@ export default {
       const fg = g.createRadialGradient(W / 2, W / 2, 0, W / 2, W / 2, W / 2); fg.addColorStop(0, 'rgba(92,86,78,.9)'); fg.addColorStop(1, 'rgba(60,56,52,.92)'); g.fillStyle = fg; g.fillRect(0, 0, W, W);
       const size = (FLAME_TOP - FLAME_BOT) * m * px;
       const blurPx = hr * (1 + m) * px * 0.6;
-      const bright = Math.min(1, 1.6 / Math.max(0.6, m * 0.8));
+      const bright = Math.min(1, 0.6 * (L / S.v) ** 2);          // 罐长 15 cm 时 0.6；亮度和 1/v² 成正比，太亮就封顶
       // 倒立：像是烛焰绕小孔转了 180°。烛焰底部（在轴线下方）成像在轴线上方，烛焰尖成像在下方；
       // 烛焰往一边歪，像就往另一边歪。（薄膜上从外面看，水平方向和真实的左右正好对应好了，见注释）
       const baseY = W / 2 + FLAME_BOT * m * px;
@@ -158,7 +164,7 @@ export default {
       // 正倒要学生自己看出来：自己记下“倒立”之前，标签和提示只说大小
       const inv = S.saw ? '倒立、' : '';
       const word = m > 1.15 ? `${inv}放大` : m < 0.87 ? `${inv}缩小` : `${inv}和烛焰差不多大`;
-      tImg.loc(group, L + 0.01, AXIS + R + 0.02, 0).text(hr > 0.004 ? '一团模糊的光' : `薄膜上：${word}的像`);
+      tImg.loc(group, S.v + 0.01, AXIS + R + 0.02, 0).text(hr > 0.004 ? '一团模糊的光' : `薄膜上：${word}的像`);
       S.mMax = Math.max(S.mMax, m); S.mMin = Math.min(S.mMin, m);
       if (!G) return;
       G.out.set('u', S.u * 100, 0); G.out.set('m', `${m.toFixed(1)} 倍`);
@@ -188,7 +194,7 @@ export default {
         const peek = buttons([{ text: '凑近看薄膜', ghost: true, onClick: () => {
           if (!close) {
             setClose(true);
-            look([L * 0.45, AXIS + 0.01, 0], [0.62, 0.12, 0.78], 0.42, () => { setClose(false); goBack(); });
+            look([S.v * 0.45, AXIS + 0.01, 0], [0.62, 0.12, 0.78], 0.42, () => { setClose(false); goBack(); });
             G.goal.done('look');
             ui.status(S.saw ? '凑近看：真实的烛焰尖朝<b>上</b>、蓝色的焰心和灯芯在下面；薄膜上的烛焰尖朝<b>下</b>，灯芯反而在上面——像是<b>倒立</b>的。再“吹一口气”看看。' : '凑近看：真实的烛焰尖朝<b>上</b>，蓝色的焰心和灯芯在下面。薄膜上的烛焰呢？尖朝哪边，灯芯在哪边？看清了就记下来。');
           } else { setClose(false); goBack(); }
@@ -198,26 +204,42 @@ export default {
           ui.status('烛焰被吹得歪向一边，薄膜上的像却歪向<b>另一边</b>，而且上下颠倒——像相当于烛焰绕小孔转了半圈。');
         } }]);
         // 观察记录：学生自己判断“正倒”，程序只填测得的距离和倍数
-        const tb = table(['小孔', '烛焰到小孔/cm', '像是烛焰的', '正立还是倒立', '清楚吗'], { note: '每记一次，先自己判断像是正立还是倒立。' });
+        const tb = table(['小孔', '烛焰到小孔/cm', '薄膜到小孔/cm', '像是烛焰的', '正立还是倒立', '清楚吗'], { note: '每记一次，先自己判断像是正立还是倒立。' });
         const rows = [];
         const rec = (upright) => {
-          const m = L / S.u, hr = HOLES[S.hole].r;
-          const key = `${Math.round(S.u * 100)}|${S.hole}|${S.shape}`;
+          const m = S.v / S.u, hr = HOLES[S.hole].r;
+          const key = `${Math.round(S.u * 100)}|${Math.round(S.v * 100)}|${S.hole}|${S.shape}`;
           if (rows.includes(key)) return ui.status('这一组已经记过了。挪一挪蜡烛，或换一个小孔。');
           const right = upright === false;
           if (!right) return ui.status('再凑近看看薄膜：烛焰尖朝哪边？灯芯在哪边？');
           rows.push(key);
           S.saw = true; layout();
-          tb.add([`${SHAPES[S.shape]}，${['针尖', '黄豆', '手指'][S.hole]}大`, Math.round(S.u * 100), `${m.toFixed(1)} 倍`, '倒立', hr > 0.004 ? '模糊' : '清楚']);
+          tb.add([`${SHAPES[S.shape]}，${['针尖', '黄豆', '手指'][S.hole]}大`, Math.round(S.u * 100), Math.round(S.v * 100), `${m.toFixed(1)} 倍`, '倒立', hr > 0.004 ? '模糊' : '清楚']);
           if (rows.length >= 3) G.goal.done('rec');
           ui.status(`记下了第 ${rows.length} 组。${rows.length < 3 ? '换个距离（或换个孔）再记一组。' : ''}`);
         };
         const recBtns = buttons([{ text: '记下：像是正立的', ghost: true, onClick: () => rec(true) }, { text: '记下：像是倒立的', ghost: true, onClick: () => rec(false) }]);
-        ui.controls.append(su.el, hole.el, shape.el, peek.el, blow.el, out.el, recBtns.el, note(`罐子长 ${L * 100} cm：像高 ÷ 烛焰高 = 罐长 ÷ 烛焰到小孔的距离。`));
+        // 换个条件再试：换长短不同的筒，薄膜离小孔远近不同——看像的大小和亮暗
+        const sv = slider('薄膜到小孔（换长短不同的筒）', { min: 8, max: 24, value: L * 100, fmt: (v) => `${v} cm`, onInput: (v) => {
+          const farther = v / 100 > S.v; S.v = v / 100; layout();
+          ui.status(farther ? '薄膜移远了：像变大，同样多的光摊得更开，像就<b>变暗</b>。' : '薄膜移近了：像变小，同样多的光挤得更紧，像就<b>变亮</b>。');
+        } });
+        const vary = varyBox('蜡烛不动，换长短不同的筒：薄膜离小孔远一些、近一些，看像的大小和亮暗。（蜡烛移近时，穿过小孔的光变多，像也跟着变大，像的亮暗不变。）', sv);
+        ui.controls.append(su.el, hole.el, shape.el, peek.el, blow.el, out.el, recBtns.el, vary, note(`像高 ÷ 烛焰高 = 薄膜到小孔的距离 ÷ 烛焰到小孔的距离（罐子长 ${L * 100} cm）。`));
         ui.data.append(tb.el);
-        G = { out, status: (m) => m && ui.status(m), goal: goals(ui, [['look', '凑近看看薄膜上的像是正还是倒'], ['rec', '换不同的距离或小孔，记 3 组观察'], ['blow', '吹一口气，看烛焰和像各往哪边歪'], ['big', '把蜡烛移近，让像比烛焰大'], ['small', '把蜡烛移远，让像比烛焰小'], ['blur', '把小孔开到“手指那么粗”'], ['shape', '换一个形状的小孔，看像变不变']]), sync: () => su.set(Math.round(S.u * 100)) };
+        G = { sv, out, status: (m) => m && ui.status(m), goal: goals(ui, [['look', '凑近看看薄膜上的像是正还是倒'], ['rec', '换不同的距离或小孔，记 3 组观察'], ['blow', '吹一口气，看烛焰和像各往哪边歪'], ['big', '把蜡烛移近，让像比烛焰大'], ['small', '把蜡烛移远，让像比烛焰小'], ['blur', '把小孔开到“手指那么粗”'], ['shape', '换一个形状的小孔，看像变不变']]), sync: () => su.set(Math.round(S.u * 100)) };
         ui.status('薄膜上的烛焰是正立还是倒立的？');
         layout();
+      },
+      debug: {
+        S,
+        qa: [
+          { name: '蜡烛移近', run: () => pointer.items()[0].onDrag(new THREE.Vector3(-0.07, 0, 0)) },
+          { name: '核对：像变大、亮暗不变', run: () => { if (Math.abs(S.v / S.u - L / 0.07) > 1e-6) throw new Error('像的倍数不对'); } },
+          { name: '薄膜移远（换长筒）', run: () => G.sv.set(22, true) },
+          { name: '薄膜移近（换短筒）', run: () => G.sv.set(9, true) },
+          { name: '核对：像距跟着变', run: () => { if (Math.abs(S.v - 0.09) > 1e-6) throw new Error('薄膜没有移到 9 cm'); } },
+        ],
       },
       predicting(on) { S.pred = on; layout(); },
       update(dt, t) {
