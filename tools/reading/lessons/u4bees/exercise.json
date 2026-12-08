@@ -11,16 +11,16 @@
   {
    "type": "cloze",
    "no": "1b",
-   "q": "Read the text and underline the adjectives the writer uses to describe bees.",
+   "q": "Choose the adjectives the writer uses to describe bees and complete the sentences.",
    "zh": "课文用哪些形容词描写蜜蜂？从下面的词里选出来，填回原句。",
    "items": [
     [
-     "Bees are very ___ animals.",
+     "Bees are very ___ animals, and their greatest work is pollination.",
      "hard-working",
      "p2"
     ],
     [
-     "Many scientists believe that bees are the most ___ animals on this planet.",
+     "For this reason, many scientists believe that bees are the most ___ animals on this planet.",
      "important",
      "p2"
     ],
@@ -62,13 +62,8 @@
      "p2"
     ],
     [
-     "Interesting facts — work hard together to make their ___",
-     "homes",
-     "p3"
-    ],
-    [
-     "Interesting facts — create honeycombs to store ___",
-     "honey",
+     "Interesting facts — work hard together to make their homes: create ___ to store honey",
+     "honeycombs",
      "p3"
     ],
     [

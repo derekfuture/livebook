@@ -89,6 +89,15 @@
       P.mats = [P.leafM, P.flM, P.frM, P.earM].filter(Boolean);
       return P;
     };
+    // 花心接住的花粉留在柱头上，花瓣收起时一起退场。
+    const bzStigmaPollen = (plant) => {
+      const grains = [[-0.0015, 0.001], [0.0011, 0.0028], [0.0023, -0.001]];
+      const cluster = mesh(bzMerge(grains.map(([x, z]) => [
+        SPH6, bzMx(x, 0, z, 0, 0, 0, 0.0016, 0.0016, 0.0016), 0xffbd2e,
+      ])), VC(), plant.flower, 0, plant.top.y, plant.top.z);
+      cluster.visible = false;
+      return cluster;
+    };
     const bzPlantTick = (P, dt, t) => {
       P.bloom = damp(P.bloom, P.bloomTo, 3, dt); P.fruitK = damp(P.fruitK, P.fruitTo, 2.6, dt); P.wilt = damp(P.wilt, P.wiltTo, 2.2, dt);
       if (P.flower) { const b = Math.max(0.001, P.bloom * (1 - 0.45 * P.wilt)); P.flower.scale.setScalar(b); P.flower.position.y = -(1 - P.bloom) * 0.012 - P.wilt * 0.01; P.flower.visible = P.bloom > 0.01; P.flower.rotation.z = P.wilt * 0.9; }
@@ -124,13 +133,16 @@
       const shelf = mesh(bzMerge(sh), M(0xffffff, 0.75, { vertexColors: true }), g); shelf.castShadow = true; SX.shelfM = shelf;
       // 货：每样一个“其余的”网格 + 留下的一件
       const r = bzRand(21), G = {};
-      const add = (key, parts, lone, at) => { const rest = mesh(bzMerge(parts), bzGlowable(VC(0.55)), g); const ln = mesh(bzMerge(lone), bzGlowable(VC(0.55)), g); ln.userData.y0 = 0; G[key] = { rest, lone: ln, k: 1, to: 1, at }; };
+      const add = (key, parts, lone, at) => { const rest = mesh(bzMerge(parts), bzGlowable(VC(0.55)), g); rest.geometry.computeBoundingBox();
+        const box = rest.geometry.boundingBox, pivot = box.getCenter(bzV(0, 0, 0));
+        pivot.y = box.min.y; rest.geometry.translate(-pivot.x, -pivot.y, -pivot.z); rest.position.copy(pivot);
+        const ln = mesh(bzMerge(lone), bzGlowable(VC(0.55)), g); ln.userData.y0 = 0; G[key] = { rest, lone: ln, k: 1, to: 1, at }; };
       { const p = [], l = []; for (let i = 0; i < 8; i++) { const x = -0.115 + i * 0.03, part = i === 6 ? l : p; part.push([BOX, bzMx(x, GY + 0.006 + 0.016, sz + 0.012, 0, 0, 0, 0.017, 0.032, 0.017), 0xf3f3ee], [BOX, bzMx(x, GY + 0.006 + 0.026, sz + 0.0207, 0, 0, 0, 0.017, 0.01, 0.0005), 0x4f7fc0], [CONE, bzMx(x, GY + 0.006 + 0.036, sz + 0.012, 0, Math.PI / 4, 0, 0.012, 0.008, 0.012), 0xe8e8e2]); } add('milk', p, l, [0.065, 0.05, -0.08]); }
       { const p = [], l = []; for (let i = 0; i < 6; i++) { const x = 0.02 + (i % 3) * 0.036, y = GY + 0.062 + 0.008 + Math.floor(i / 3) * 0.017, part = i === 0 ? l : p; part.push([BOX, bzMx(x, y, sz + 0.012, 0, 0, 0, 0.032, 0.015, 0.024), 0xd9c9a3]); for (let k = 0; k < 3; k++) part.push([SPH6, bzMx(x - 0.01 + k * 0.01, y + 0.008, sz + 0.012, 0, 0, 0, 0.0045, 0.0035, 0.0045), 0xf2e6cf]); } add('eggs', p, l, [0.02, 0.1, -0.07]); }
       { const p = [], l = []; for (let i = 0; i < 5; i++) { const x = -0.11 + i * 0.024, part = i === 1 ? l : p; part.push([CYL10, bzMx(x, GY + 0.062 + 0.012, sz + 0.012, 0, 0, 0, 0.009, 0.022, 0.009), 0xe39b23], [CYL10, bzMx(x, GY + 0.062 + 0.025, sz + 0.012, 0, 0, 0, 0.0095, 0.005, 0.0095), 0xf2ece0]); } add('honey', p, l, [-0.086, 0.1, -0.07]); }
       { const p = [], l = []; for (let i = 0; i < 9; i++) { const x = -0.115 + i * 0.029, part = i === 4 ? l : p; part.push([BOX, bzMx(x, GY + 0.118 + 0.015, sz + 0.012, -0.12, 0, 0, 0.02, 0.028, 0.005), 0x6a3f24], [BOX, bzMx(x, GY + 0.118 + 0.02, sz + 0.0152, -0.12, 0, 0, 0.0205, 0.009, 0.0006), 0xb23a33]); } add('chocolate', p, l, [0.0, 0.16, -0.07]); }
-      { const p = [], l = []; const cx = 0.06, cz = 0.075; for (let i = 0; i < 12; i++) { const x = cx - 0.038 + (i % 6) * 0.015, z = cz - 0.012 + Math.floor(i / 6) * 0.022, y = GY + 0.044 + (Math.floor(i / 6) ? -0.003 : 0.003), part = i === 8 ? l : p; const c = i % 6 === 5 || i % 6 === 4 ? 0xf0b43a : i % 3 === 1 ? 0xe5872c : 0xc8322e; if (c === 0xf0b43a) { for (let k = 0; k < 3; k++) part.push([SPH6, bzMx(x - 0.003 + k * 0.003, y + 0.002, z, 0, 0.3, 0.6 + k * 0.1, 0.0035, 0.011, 0.0035), c]); } else part.push([SPH, bzMx(x, y + 0.002, z, 0, 0, 0, 0.0075, 0.007, 0.0075), c]); if (c === 0xc8322e) part.push([CYL6, bzMx(x, y + 0.009, z, 0, 0, 0.2, 0.0007, 0.004, 0.0007), 0x5a4026]); } add('fruits', p, l, [cx, 0.07, cz]); }
-      { const p = [], l = []; const cx = -0.075, cz = 0.075; for (let i = 0; i < 10; i++) { const x = cx - 0.036 + (i % 5) * 0.018, z = cz - 0.012 + Math.floor(i / 5) * 0.022, y = GY + 0.046 + (Math.floor(i / 5) ? -0.003 : 0.003), part = i === 3 ? l : p; if (i % 5 < 2) { part.push([CONE, bzMx(x, y, z, Math.PI / 2, 0, 0.3, 0.0045, 0.024, 0.0045), 0xe9792a], [CONE, bzMx(x - 0.003, y + 0.001, z - 0.013, -Math.PI / 2, 0, 0, 0.003, 0.008, 0.003), 0x5c9a3e]); } else if (i % 5 < 4) part.push([SPH, bzMx(x, y + 0.002, z, 0, 0, 0, 0.0075, 0.0068, 0.0075), 0xd23f34]); else part.push([SPH, bzMx(x, y + 0.004, z, 0, 0, 0, 0.0105, 0.0095, 0.0105), 0x8fb663]); } add('vegetables', p, l, [cx, 0.07, cz]); }
+      { const p = [], l = []; const cx = 0.06, cz = 0.075; for (let i = 0; i < 12; i++) { const x = cx - 0.038 + (i % 6) * 0.015, z = cz - 0.012 + Math.floor(i / 6) * 0.022, y = GY + 0.047 + (z - cz) * Math.tan(0.18), part = i === 8 ? l : p; const c = i % 6 === 5 || i % 6 === 4 ? 0xf0b43a : i % 3 === 1 ? 0xe5872c : 0xc8322e; if (c === 0xf0b43a) { for (let k = 0; k < 3; k++) part.push([SPH6, bzMx(x - 0.003 + k * 0.003, y + 0.002, z, 0, 0.3, 0.6 + k * 0.1, 0.0035, 0.011, 0.0035), c]); } else part.push([SPH, bzMx(x, y + 0.002, z, 0, 0, 0, 0.0075, 0.007, 0.0075), c]); if (c === 0xc8322e) part.push([CYL6, bzMx(x, y + 0.009, z, 0, 0, 0.2, 0.0007, 0.004, 0.0007), 0x5a4026]); } add('fruits', p, l, [cx, 0.07, cz]); }
+      { const p = [], l = []; const cx = -0.075, cz = 0.075; for (let i = 0; i < 10; i++) { const x = cx - 0.036 + (i % 5) * 0.018, z = cz - 0.012 + Math.floor(i / 5) * 0.022, y = GY + 0.047 + (z - cz) * Math.tan(0.18), part = i === 3 ? l : p; if (i % 5 < 2) { part.push([CONE, bzMx(x, y, z, Math.PI / 2, 0, 0.3, 0.0045, 0.024, 0.0045), 0xe9792a], [CONE, bzMx(x - 0.003, y + 0.001, z - 0.013, -Math.PI / 2, 0, 0, 0.003, 0.008, 0.003), 0x5c9a3e]); } else if (i % 5 < 4) part.push([SPH, bzMx(x, y + 0.002, z, 0, 0, 0, 0.0075, 0.0068, 0.0075), 0xd23f34]); else part.push([SPH, bzMx(x, y + 0.004, z, 0, 0, 0, 0.0105, 0.0095, 0.0105), 0x8fb663]); } add('vegetables', p, l, [cx, 0.07, cz]); }
       SX.goods = G; return g;
     };
     // ── 人：今天的衣服；买东西的人提着篮子，科学家穿白大褂、拿夹板
@@ -168,16 +180,18 @@
       return bzMerge(p);
     })();
     const bzWingGeo = (() => { const p = []; for (const s of [-1, 1]) { p.push([new THREE.CircleGeometry(1, 14), bzMx(s * 0.0072, 0.0046, -0.003, -Math.PI / 2 + 0.12, 0, s * 0.18, 0.0074, 0.0034, 1)]); p.push([new THREE.CircleGeometry(1, 12), bzMx(s * 0.0055, 0.0041, -0.0068, -Math.PI / 2 + 0.12, 0, s * 0.42, 0.0048, 0.0024, 1)]); } const g = bzMerge(p.map(([a, b]) => [a, b, 0xffffff])); g.deleteAttribute('color'); return g; })();
-    const bzPolGeo = (() => { const g = bzMerge([[SPH6, bzMx(0.0044, -0.0046, -0.0046, 0, 0, 0, 0.0022, 0.0022, 0.0028), 0xffffff], [SPH6, bzMx(-0.0044, -0.0046, -0.0046, 0, 0, 0, 0.0022, 0.0022, 0.0028), 0xffffff]]); g.deleteAttribute('color'); return g; })();
-    const bzDropGeo = new THREE.SphereGeometry(0.0034, 10, 8);
+    const pollenGrain = SPH6.clone().scale(0.0028, 0.0026, 0.0032);
     const WINGM = new THREE.MeshStandardMaterial({ color: 0xeef4f8, roughness: 0.3, transparent: true, opacity: 0.55, side: THREE.DoubleSide, depthWrite: false });
     const POLM = bzGlowable(bzInk(M(0xf5b52a, 0.6, { emissive: 0xf5b52a, emissiveIntensity: 0.25 })));
     const bzBee = (mat, sc = 1) => {
-      const B = { root: new THREE.Group(), pos: bzV(0, 0.1, 0), prev: bzV(0, 0.1, 0), mode: 'off', home: bzV(0, 0.1, 0), hov: 0.012, ph: SX.bees.length * 1.7, pol: 0, polTo: 0, drop: 0, dropTo: 0, sc, k: 0, kTo: 0, fl: null, flI: 0, wait: 0, speed: 1, flying: true };
+      const B = { root: new THREE.Group(), pos: bzV(0, 0.1, 0), prev: bzV(0, 0.1, 0), mode: 'off', home: bzV(0, 0.1, 0), hov: 0.012, ph: SX.bees.length * 1.7, pol: 0, polTo: 0, sc, k: 0, kTo: 0, fl: null, flI: 0, wait: 0, speed: 1, flying: true };
       B.tilt = joint(B.root); B.body = new THREE.Mesh(bzBeeGeo, mat); B.body.castShadow = true; B.tilt.add(B.body);
       B.wing = new THREE.Mesh(bzWingGeo, WINGM); B.wing.userData.noOutline = true; B.wing.raycast = () => {}; B.tilt.add(B.wing);
-      B.polM = new THREE.Mesh(bzPolGeo, POLM); B.polM.scale.setScalar(0.001); B.tilt.add(B.polM);
-      B.dropM = new THREE.Mesh(bzDropGeo, POLM); B.dropM.position.set(0, -0.007, 0.004); B.dropM.scale.setScalar(0.001); B.tilt.add(B.dropM);
+      B.polM = joint(B.tilt);
+      for (const side of [-1, 1]) {
+        mesh(pollenGrain, POLM, B.polM, side * 0.006, -0.003, -0.005);
+      }
+      B.polM.scale.setScalar(0.001);
       B.root.scale.setScalar(0.001); B.root.visible = false; TH.add(B.root); SX.bees.push(B); return B;
     };
     // 蜜蜂的动作：hover 在一点附近绕；fly 沿一条曲线飞；busy 在一组花之间一朵接一朵地采；crawl 在巢脾上爬；dance 跳摆尾舞
@@ -185,7 +199,7 @@
     const bzHide = (B, d = 0) => { B.kTo = 0; B.kDelay = d; };
     const bzAt = (B, p) => { B.pos.copy(p); B.prev.copy(p); B.home.copy(p); B.mode = 'hover'; B.root.position.copy(p); };
     const bzFly = (B, pts, dur, d = 0, then = 'hover', o = {}) => { const P = [B.pos.clone(), ...pts.map((q) => (q.isVector3 ? q.clone() : bzV(...q)))]; B.path = { c: new THREE.CatmullRomCurve3(P, false, 'centripetal'), dur, t: -d / dur, then, ...o }; B.mode = 'fly'; };
-    const bzBusy = (B, flowers, rate = 1, seed = 1) => { B.mode = 'busy'; B.fl = flowers; B.rng = bzRand(seed + B.ph * 13); B.flI = Math.floor(B.rng() * flowers.length); B.wait = B.rng() * 0.6; B.speed = rate; B.home.copy(flowers[B.flI]); };
+    const bzBusy = (B, flowers, rate = 1, seed = 1) => { B.mode = 'busy'; B.hop = null; B.fl = flowers; B.rng = bzRand(seed + B.ph * 13); B.flI = Math.floor(B.rng() * flowers.length); B.wait = B.rng() * 0.6; B.speed = rate; B.home.copy(B.pos); };
     const bzBeeTick = (B, t, dt) => {
       if (B.kDelay > 0) B.kDelay -= dt; else B.k = damp(B.k, B.kTo, B.kTo > B.k ? 5 : 4, dt);
       if (B.kTo === 0 && B.k < 0.02) { B.root.visible = false; B.k = 0; }
@@ -209,7 +223,6 @@
       B.flying = fly;
       B.wing.scale.x = fly ? 0.55 + 0.45 * Math.sin(t * 88 + B.ph) : B.mode === 'dance' && B.waggle ? 0.7 + 0.3 * Math.sin(t * 60) : 0.62;
       B.pol = damp(B.pol, B.polTo, 4, dt); B.polM.visible = B.pol > 0.01; B.polM.scale.setScalar(Math.max(0.001, B.pol));
-      B.drop = damp(B.drop, B.dropTo, 5, dt); B.dropM.visible = B.drop > 0.01; B.dropM.scale.setScalar(Math.max(0.001, B.drop));
     };
     // ── 奶牛（白底黑斑，低头吃草）、母鸡（啄食）、蝴蝶（扑着翅膀）
     const bzCow = () => {
@@ -257,7 +270,7 @@
       F.root.visible = false; F.root.scale.setScalar(0.001); TH.add(F.root); SX.all.push(F); return F;
     };
     // ── 巢脾（第 3 段）：木框里一面蜂蜡的巢，蜂房一排排从上往下造出来，蜜一排排灌进去
-    const COMB = { x: -0.04, z: 0.06, y0: 0.045, y1: 0.235, w: 0.5, r: 0.0118, rows: 0, cols: 0, bz: 0.011 };
+    const COMB = { x: -0.04, z: 0.06, y0: 0.045, y1: 0.235, w: 0.5, r: 0.0118, rows: 0, cols: 0, bz: 0.0145 };
     const bzComb = () => {
       const g = new THREE.Group(), r = COMB.r, hx = Math.sqrt(3) * r, vy = 1.5 * r, W = COMB.w;
       const cols = Math.floor((W - 0.016) / hx), rows = Math.floor((COMB.y1 - COMB.y0 - 0.014) / vy); COMB.rows = rows; COMB.cols = cols;
@@ -266,15 +279,15 @@
       for (const s of [-1, 1]) { fr.push([BOX, bzMx(s * (W / 2 + 0.004), (COMB.y0 + COMB.y1) / 2, 0, 0, 0, 0, 0.008, COMB.y1 - COMB.y0 + 0.016, 0.012), 0xa8824e]); fr.push([BOX, bzMx(s * (W / 2 - 0.02), GY + (COMB.y0 - GY) / 2, 0, 0, 0, 0, 0.012, COMB.y0 - GY, 0.03), 0x8f6d42]); }
       const frame = mesh(bzMerge(fr), VC(0.8), g); frame.castShadow = true;
       // 观察箱：巢脾两面装上玻璃，外面一圈木条。看蜜蜂跳摆尾舞，真实的办法就是这种玻璃观察箱；玻璃不挡点击
-      { const GZ = COMB.bz + 0.007, gh = COMB.y1 - COMB.y0 + 0.012, gw = W + 0.006, cy = (COMB.y0 + COMB.y1) / 2, gm = M(0xe6eef2, 0.05, { transparent: true, opacity: 0.12, depthWrite: false });
+      { const GZ = 0.040, gh = COMB.y1 - COMB.y0 + 0.032, gw = W + 0.006, cy = (COMB.y0 + COMB.y1) / 2 + 0.010, gm = M(0xe6eef2, 0.05, { transparent: true, opacity: 0.12, depthWrite: false });
         for (const z of [GZ, -0.012]) { const gl = mesh(new THREE.PlaneGeometry(gw, gh), gm, g, 0, cy, z); gl.castShadow = false; gl.raycast = () => {}; }
         const sm = M(0xffffff, 0.1, { transparent: true, opacity: 0.3, depthWrite: false });
         for (const [x, w] of [[-W * 0.3, 0.012], [-W * 0.22, 0.005], [W * 0.31, 0.009]]) { const st = mesh(new THREE.PlaneGeometry(w, gh * 0.95), sm, g, x, cy, GZ + 0.0005); st.rotation.z = -0.5; st.castShadow = false; st.raycast = () => {}; }
-        const rim = []; for (const [x, y, w, h] of [[0, COMB.y1 + 0.0055, gw + 0.012, 0.006], [0, COMB.y0 - 0.0055, gw + 0.012, 0.006], [-(gw / 2 + 0.003), cy, 0.006, gh + 0.006], [gw / 2 + 0.003, cy, 0.006, gh + 0.006]]) rim.push([BOX, bzMx(x, y, GZ, 0, 0, 0, w, h, 0.004), 0xa8824e]);
+        const rim = []; for (const [x, y, w, h] of [[0, COMB.y1 + 0.0255, gw + 0.012, 0.006], [0, COMB.y0 - 0.0055, gw + 0.012, 0.006], [-(gw / 2 + 0.003), cy, 0.006, gh + 0.006], [gw / 2 + 0.003, cy, 0.006, gh + 0.006]]) rim.push([BOX, bzMx(x, y, GZ, 0, 0, 0, w, h, 0.004), 0xa8824e]);
         const rm = mesh(bzMerge(rim), VC(0.8), g); rm.castShadow = false; }
       SX.combBack = mesh(new THREE.PlaneGeometry(W, COMB.y1 - COMB.y0), bzInk(M(0xb98a2e, 0.9)), g, 0, (COMB.y0 + COMB.y1) / 2, -0.004);
       SX.combBack.scale.y = 0.001; SX.combBack.userData.k = 0;
-      const ring = new THREE.CylinderGeometry(r, r, 0.008, 6, 1, true); ring.rotateX(Math.PI / 2); ring.rotateZ(Math.PI / 6);
+      const ring = new THREE.CylinderGeometry(r, r, 0.008, 6, 1, true); ring.rotateX(Math.PI / 2);
       const cap = new THREE.CircleGeometry(r * 0.9, 6); cap.rotateZ(Math.PI / 6);
       const wax = bzGlowable(bzInk(M(0xf0cd72, 0.55, { side: THREE.DoubleSide }))), hon = bzGlowable(bzInk(M(0xe0921a, 0.25, { emissive: 0xffa21a, emissiveIntensity: 0.12 })));
       SX.cells = []; SX.honey = [];
@@ -292,9 +305,15 @@
     };
     const bzCombY = (j) => COMB.y1 - 0.007 - COMB.r - j * 1.5 * COMB.r;
     // 远处那片新花（第 3 段的 new food）和太阳
-    const PATCH = { x: 0.37, z: -0.24 };
-    const bzPatch = () => { const g = new THREE.Group(), pts = bzScatter(0, 0, 0.055, 0.035, 9, 77), m = bzMeadow(pts, 33, 1.35); for (const c of m.g.children) c.userData.glow = true; g.add(m.g); SX.patchMeadow = m; SX.patchMats = m.mats; return g; };
-    // 第 3 段的太阳：一个暖色的圆（在巢脾后上方），只用来说清摆尾舞的方向
+    const PATCH = { x: 0.32, z: -0.187 };
+    const bzPatch = () => {
+      const g = new THREE.Group(), pts = bzScatter(-0.01, 0, 0.048, 0.032, 8, 77);
+      const m = bzMeadow(pts, 33, 1.35), front = bzMeadow([[0.053, 0.024]], 34, 1.35);
+      g.add(m.g, front.g);
+      SX.patchMeadow = m; SX.foodFlower = front.g; SX.patchMats = [...m.mats, ...front.mats];
+      return g;
+    };
+    const patchLanding = (i, height) => SX.patchMeadow.flowers[i].clone().add(bzV(PATCH.x, height, PATCH.z));
     const bzSun = () => { const g = new THREE.Group(), d = new THREE.Mesh(new THREE.CircleGeometry(0.018, 40), new THREE.MeshBasicMaterial({ color: 0xffd27a, transparent: true, opacity: 0, depthWrite: false, toneMapped: false })); bzOff(d); g.add(d); const h = glowHalo(0.05, 0xffc46a, 0); bzOff(h); g.add(h); g.visible = false; SX.sunD = d; SX.sunH = h; return g; };
     // ── 进出场
     const bzIn = (F, d = 0) => { F.root.visible = true; if (!F.pop || F.pop.out) F.root.scale.setScalar(0.001); F.pop = { t: -d / 0.5, out: false }; SX.pops.add(F); };
@@ -315,7 +334,7 @@
     const FARM = { mx: 0.265, mz: 0.0, mrx: 0.17, mrz: 0.165, hive: [0.385, -0.2], cow: [0.05, -0.2], hen: [0.165, 0.225], fly: [0.26, 0.07] };
     const PATCH1 = [[0.045, 0.035, 'straw'], [0.105, 0.11, 'pumpkin'], [0.0, 0.13, 'straw']];
     const ROWX = (i) => -0.39 + i * 0.086, ROWZ = 0.105, ROWK = ['pumpkin', 'egg', 'wheat', 'blue', 'straw', 'straw', 'blue', 'wheat', 'egg', 'pumpkin'], FA = 4, FB = 5;
-    const GARDEN = { cow: [-0.38, -0.2], hen: [0.21, 0.205], sci: [[0.305, -0.03], [0.39, -0.08]], fly: [0.05, -0.06] };
+    const GARDEN = { cow: [-0.335, -0.146], hen: [0.21, 0.205], sci: [[0.305, -0.03], [0.39, -0.08]], fly: [0.05, -0.06] };
     const SHOPPER = { in: [0.12, 0.27], at: [-0.105, 0.1] };
     const SCI4 = [[0.415, 0.135], [0.455, 0.04]];
     const buildMore = () => {
@@ -331,6 +350,7 @@
       // 第 2 段：一排十株植物、后面一片花
       { const g = new THREE.Group(), pts = bzScatter(-0.03, -0.115, 0.31, 0.095, 60, 19, [[FARM.hive[0], FARM.hive[1], 0.07], [GARDEN.cow[0], GARDEN.cow[1], 0.08]]); SX.mB = bzMeadow(pts, 20, 1.2); g.add(SX.mB.g);
         SX.row = ROWK.map((k, i) => { const P = bzPlant(k, 60 + i, 1.5); P.g.position.set(ROWX(i), GY, ROWZ + (i % 2 ? -0.012 : 0.008)); g.add(P.g); return P; });
+        SX.stigmas = [bzStigmaPollen(SX.row[FA]), bzStigmaPollen(SX.row[FB])];
         pc.garden = piece(g, 0, 0, false); }
       pc.comb = piece(bzComb(), COMB.x, COMB.z, false);
       pc.patch = piece(bzPatch(), PATCH.x, PATCH.z, false);
@@ -357,15 +377,16 @@
     const bzGoodsFull = () => { for (const k in SX.goods) { const G = SX.goods[k]; G.k = G.to = 1; G.d = 0; G.rest.scale.setScalar(1); G.rest.visible = true; } };
     const bzCombReset = () => { for (const c of [...SX.cells, ...SX.honey]) { c.userData.k = c.userData.to = 0; c.scale.setScalar(0.001); c.visible = false; } SX.combBack.userData.k = SX.combBack.userData.to = 0; SX.combBack.scale.y = 0.001; SX.sun.visible = false; SX.sunK = SX.sunTo = 0; };
     const bzReset = () => {
-      Object.assign(SX, { padT: 0, vz: null, beeG: 0, relay: -1, relayN: 0, fade: 0, fadeTo: 0, fadeK: -1, bfK: 0, bfTo: 0, cool: false, tour: null, danceT: -1, coldTo: 0 });
+      Object.assign(SX, { padT: 0, vz: null, beeG: 0, relay: -1, relayN: 0, fade: 0, fadeTo: 0, fadeK: -1, bfK: 0, bfTo: 0, bfD: 0, followers: null, slump: 0, slumpK: 0, fists: 0, fistK: 0, cool: false, tour: null, danceT: -1, coldTo: 0 });
       SX.pulses.length = 0; for (const h of SX.hops) h.o.position.y = h.o.userData.hy0; SX.hops.length = 0;
       for (const m of SX.glowM) { m.userData.gl = m.userData.glTo = 0; m.emissiveIntensity = m === POLM ? 0.25 : m === SX.honM ? 0.12 : 0; }
       for (const P of SX.fp) { P.fruitTo = P.fruitK = 1; P.bloomTo = P.bloom = 0; P.wiltTo = P.wilt = 0; P.leafM.userData.dirty = true; }
-      for (const P of SX.row) { P.fruitTo = P.fruitK = 0; P.bloomTo = P.bloom = 1; P.wiltTo = P.wilt = 0; P.leafM.userData.dirty = true; }
+      for (const P of SX.row) { P.gd = P.wd = null; P.wiltQ = false; P.fruitTo = P.fruitK = 0; P.bloomTo = P.bloom = 1; P.wiltTo = P.wilt = 0; P.leafM.userData.dirty = true; }
       for (const m of [SX.mA, SX.mB]) { m.cen.geometry.userData.ranges.forEach((_, i) => bzPaint(m.cen.geometry, i, 0x5d4a22)); m.visited = new Set(); }
       bzMeadowFade(SX.mA, 0, true);
+      for (const grains of SX.stigmas) grains.visible = false;
       SX.bfill.visible = false; SX.bfill.scale.setScalar(0.001); SX.heroHalo.visible = false;
-      for (const B of SX.bees) { if (B.kTo === 0 && B.root.visible) continue; B.root.visible = false; B.k = B.kTo = 0; B.kDelay = 0; B.mode = 'off'; B.pol = B.polTo = 0; B.drop = B.dropTo = 0; B.path = null; B.hop = null; B.waggle = false; B.root.scale.setScalar(0.001); }
+      for (const B of SX.bees) { if (B.kTo === 0 && B.root.visible) continue; B.root.visible = false; B.k = B.kTo = 0; B.kDelay = 0; B.mode = 'off'; B.pol = B.polTo = 0; B.path = null; B.hop = null; B.waggle = false; B.root.scale.setScalar(0.001); }
       SX.cow.grazeTo = SX.cow.graze = 0; SX.hen.peck = 0; SX.hen.peckOn = false;
     };
     const sxReset = () => {          // 从头读：人和动物都收起来
@@ -421,10 +442,11 @@
     // ── 第 2 段一趟飞过的花：从左到右蛇形走一遍，挑出五六十朵
     const bzTour = (m, n) => { const F = m.flowers.map((p, i) => ({ p, i })).sort((a, b) => a.p.x - b.p.x); const band = 3, cols = []; const step = Math.max(1, Math.floor(F.length / n)); const pick = F.filter((_, k) => k % step === 0).slice(0, n); const N = Math.ceil(pick.length / band); for (let c = 0; c < N; c++) { const s = pick.slice(c * band, c * band + band).sort((a, b) => (c % 2 ? b.p.z - a.p.z : a.p.z - b.p.z)); cols.push(...s); } return cols; };
     // 第 3 段的摆尾舞：方向 = 新花相对太阳的方位角（太阳在巢脾正后方，所以竖直向上 = 太阳的方向）
-    const DANCE = (() => { const dx = PATCH.x - COMB.x, dz = PATCH.z - COMB.z, sunDx = 0, sunDz = -1, a = Math.atan2(dx, -dz) - Math.atan2(sunDx, -sunDz); return { ang: a, c: bzV(COMB.x + 0.04, (COMB.y0 + COMB.y1) / 2 - 0.01, COMB.z + COMB.bz), run: 0.08 }; })();
+    const DANCE = (() => { const dx = PATCH.x - COMB.x, dz = PATCH.z - COMB.z, sunDx = 0, sunDz = -1, a = Math.atan2(dx, -dz) - Math.atan2(sunDx, -sunDz); return { ang: a, c: bzV(COMB.x + 0.04, (COMB.y0 + COMB.y1) / 2 - 0.01, COMB.z + 0.0205), run: 0.08 }; })();
+    const combDoor = (y, beyond = 0) => bzV(COMB.x + COMB.w / 2 + 0.045 + beyond, y, COMB.z + 0.024);
     const PX = {
       p1: {
-        anchors: { bal: (t) => (/connected/.test(t || '') ? bzV(0.02, 0.22, 0.0) : bzTop(SX.shopper, 0.02)), folk: (t) => (/almost/.test(t || '') ? bzV(SHOP.x, 0.27, SHOP.z - 0.05) : bzV(0.02, 0.14, 0.04)), chopin: () => bzV(FARM.mx - 0.02, 0.21, FARM.mz - 0.06) },
+        anchors: { bal: (t) => (/connected/.test(t || '') ? bzV(0.02, 0.30, -0.035) : bzTop(SX.shopper, 0.02)), folk: (t) => (/almost/.test(t || '') ? bzV(SHOP.x, 0.27, SHOP.z - 0.05) : bzV(0.02, 0.14, 0.04)), chopin: () => bzV(FARM.mx - 0.02, 0.21, FARM.mz - 0.06) },
         beats: [
           { at: 0, run: () => { bzStart(); bzReset(); bzGoodsFull(); mood('day'); rise(SX.pc.base, 0); rise(SX.pc.shop, 0.25); look('bal', () => bzV(SHOP.x, 0.06, SHOP.z), { ang: 0.5, I: 0.6 }); } },          // Imagine：草地从书上隆起，超市的货架立起来，摆得满满的
           { at: 1, run: () => { const P = SX.shopper; P.root.position.set(SHOPPER.in[0], GY, SHOPPER.in[1]); bzIn(P); bzWalk(P, [[-0.1, 0.15], SHOPPER.at], 1.8, 0.2, [SHOP.x, SHOP.z - 0.05]); look('bal', () => bzTop(P, -0.06), { ang: 0.3, I: 0.8 }); } },          // you go to the supermarket：买东西的人提着空篮子走到货架前
@@ -455,11 +477,12 @@
           { at: 0, run: () => { bzStart(); bzReset(); mood('day'); rise(SX.pc.base, 0); rise(SX.pc.garden, 0.15); rise(SX.pc.hive, 0.3); bzPut(SX.cow, ...GARDEN.cow, [0.0, -0.2], 0.3); SX.cow.grazeTo = 1; bzPut(SX.hen, ...GARDEN.hen, [0.0, 0.25], 0.4); SX.hen.peckOn = true; SX.flyer.c.set(GARDEN.fly[0], 0.075, GARDEN.fly[1]); bzIn(SX.flyer, 0.5);
               bzSwarmTo([...SX.mB.flowers, ...SX.row.filter((P) => !P.wind).map((P) => P.g.position.clone().add(P.top.clone().multiplyScalar(1.5)))], 10, 1, 0.4, 7); look('chopin', () => bzBeesC(SX.swarm), { ang: 0.6, I: 0.6 }); } },          // Bees are very hard-working animals：花地长出来，十只蜜蜂一朵接一朵地忙
           { at: 3, run: () => { for (const B of SX.swarm) B.speed = 1.8; auto2('chopin', 'hard-working'); } },          // hard-working：飞得更勤
-          { at: 6, run: () => { const H = SX.hero, A = SX.row[FA], p = A.g.position.clone().add(A.top.clone().multiplyScalar(1.5)); bzAt(H, hiveDoor()); bzShow(H); bzFly(H, [hiveDoor().lerp(p, 0.5).add(bzV(0, 0.05, 0.03)), p.clone().add(bzV(0, 0.006, 0))], 1.1, 0, 'hover'); H.hov = 0.002; bzGlow([SX.heroM], 0.45); SX.swarm.forEach((B, i) => { if (i >= 6 && i < 10) bzHide(B, 0.1 * (i - 6)); else B.speed = 0.6; }); look('chopin', () => SX.hero.pos, { ang: 0.22, I: 1.0 }); } },          // their greatest work：一只蜜蜂（强调色）从蜂箱飞到最前面那朵草莓花上
-          { at: 9, run: () => { SX.hero.polTo = 0.8; bzGlow([SX.heroM], 0.6); bzGlow([SX.row[FA].flM], 0.35); } },          // is pollination：它腿上沾满花粉
-          { at: 13, run: () => { const H = SX.hero, T = bzTour(SX.mB, 56), m = SX.mB; SX.tour = { m, T }; bzGlow([SX.row[FA].flM], 0); bzFly(H, [H.pos.clone().add(bzV(0.01, 0.04, -0.04)), ...T.map((f) => m.flowers[f.i].clone().add(bzV(0, 0.005, 0))), SX.row[FA].g.position.clone().add(SX.row[FA].top.clone().multiplyScalar(1.5)).add(bzV(0, 0.006, 0))], 2.3, 0, 'hover', { lin: true, onU: (u) => { const n = T.length, k = Math.floor(u * (n + 1)) - 1; for (let i = 0; i <= Math.min(k, n - 1); i++) { const f = T[i].i; if (!m.visited.has(f)) { m.visited.add(f); bzPaint(m.cen.geometry, f, 0xffd21a); } } } }); look('chopin', () => SX.hero.pos, { ang: 0.4, I: 0.9 }); } },          // On one trip, they often visit 50 to 100 flowers：它一趟飞过五十多朵花，每碰一朵，花心就沾上花粉
+          { at: 6, run: () => { const H = SX.hero, A = SX.row[FA], p = A.g.position.clone().add(A.top.clone().multiplyScalar(1.5)); const source = SX.row[FB], from = source.g.position.clone().addScaledVector(source.top, 1.5).add(bzV(0, 0.011, 0));
+              bzAt(H, from); H.polTo = 0.8; bzShow(H); bzFly(H, [from.clone().lerp(p, 0.5).add(bzV(0, 0.035, 0.015)), p.clone().add(bzV(0, 0.011, 0))], 1.1, 0, 'hover', { done: () => { SX.stigmas[0].visible = true; } }); H.hov = 0.002; bzGlow([SX.heroM], 0.45); SX.swarm.forEach((B, i) => { if (i >= 6 && i < 10) bzHide(B, 0.1 * (i - 6)); else B.speed = 0.6; }); look('chopin', () => SX.hero.pos, { ang: 0.22, I: 1.0 }); } },          // their greatest work：一只蜜蜂（强调色）从一朵草莓花把花粉带到另一朵
+          { at: 9, run: () => { SX.hero.polTo = 0.8; bzGlow([SX.heroM], 0.6); bzGlow([SX.row[FA].flM], 0.35); } },          // is pollination：蜜蜂抵达，柱头上留下花粉
+          { at: 13, run: () => { const H = SX.hero, T = bzTour(SX.mB, 56), m = SX.mB; SX.tour = { m, T }; bzGlow([SX.row[FA].flM], 0); bzFly(H, [H.pos.clone().add(bzV(0.01, 0.04, -0.04)), ...T.map((f) => m.flowers[f.i].clone().add(bzV(0, 0.010, 0))), SX.row[FA].g.position.clone().add(SX.row[FA].top.clone().multiplyScalar(1.5)).add(bzV(0, 0.011, 0))], 2.3, 0, 'hover', { lin: true, onU: (u) => { const n = T.length, k = Math.floor(u * (n + 1)) - 1; for (let i = 0; i <= Math.min(k, n - 1); i++) { const f = T[i].i; if (!m.visited.has(f)) { m.visited.add(f); bzPaint(m.cen.geometry, f, 0xffd21a); } } } }); look('chopin', () => SX.hero.pos, { ang: 0.4, I: 0.9 }); } },          // On one trip, they often visit 50 to 100 flowers：它一趟飞过五十多朵花，每碰一朵，花心就沾上花粉
           { at: 21, run: () => { const H = SX.hero; H.hov = 0.0015; H.polTo = 1; look('chopin', () => SX.hero.pos, { ang: 0.22, I: 1.0 }); } },          // As they fly：回到那朵草莓花
-          { at: 24, run: () => { const H = SX.hero, a = H.pos.clone(), B = SX.row[FB], b = B.g.position.clone().add(B.top.clone().multiplyScalar(1.5)).add(bzV(0, 0.006, 0)); bzFly(H, [a.clone().lerp(b, 0.5).add(bzV(0, 0.035, 0.015)), b], 1.2, 0, 'hover'); bzGlow([SX.row[FA].flM], 0.2); bzSnd('buzz', 1.2); } },          // from one flower to another：带着花粉，从一朵飞到另一朵
+          { at: 24, run: () => { const H = SX.hero, a = H.pos.clone(), B = SX.row[FB], b = B.g.position.clone().add(B.top.clone().multiplyScalar(1.5)).add(bzV(0, 0.011, 0)); bzFly(H, [a.clone().lerp(b, 0.5).add(bzV(0, 0.035, 0.015)), b], 1.2, 0, 'hover', { done: () => { SX.stigmas[1].visible = true; } }); bzGlow([SX.row[FA].flM], 0.2); bzSnd('buzz', 1.2); } },          // from one flower to another：带着花粉，从一朵飞到另一朵
           { at: 27, run: () => { bzGlow([SX.row[FB].flM], 0.45); bzGlow([SX.row[FA].flM], 0.12); } },
           { at: 30, run: () => { SX.hero.polTo = 1.25; bzGlow([POLM], 0.9); } },          // they take pollen with them：花粉团亮起来
           { at: 33, run: () => { bzGlow([POLM], 0.25); bzGlow([SX.row[FB].flM, SX.row[FA].flM], 0); } },
@@ -485,24 +508,24 @@
               bzSwarmTo(SX.mB.flowers, 10, 1, 0.2, 13); look('chopin', () => bzBeesC(SX.swarm), { ang: 0.6, I: 0.6 }); } },          // Bees are also：还是那片花地
           { at: 3, run: () => { bzGlow([SX.beeM], 0.8); bzGlow(SX.flyer.mats, 0.35); auto2('chopin', 'one of the most interesting animals'); } },          // one of the most interesting animals：蜜蜂最亮，蝴蝶也淡淡地亮
           { at: 12, run: () => { bzGlow([SX.beeM, ...SX.flyer.mats], 0); sink(SX.pc.garden, 0); sink(SX.pc.hive, 0.1); rise(SX.pc.comb, 0.3); for (const F of SX.animals) bzOut(F, 0.1); SX.combBack.userData.to = 0; look('chopin', () => bzV(COMB.x, 0.12, COMB.z), { ang: 0.5, I: 0.7 }); } },          // For example：花地沉下去，一块巢脾的木框立起来
-          { at: 14, run: () => { SX.combBack.userData.to = 1; SX.swarm.forEach((B, i) => { const u = COMB.x - COMB.w * 0.4 + (i % 5) * COMB.w * 0.2, v = bzCombY(1 + Math.floor(i / 5) * 2); bzFly(B, [bzV(u, v + 0.03, COMB.z + 0.05), bzV(u, v, COMB.z + COMB.bz)], 1.0, 0.05 * i, 'crawl', { done: (Bb) => { Bb.crawl = { u: Bb.pos.x, v: Bb.pos.y, z: COMB.z + COMB.bz, a: i * 1.3, sp: 1, u0: COMB.x - COMB.w * 0.44, u1: COMB.x + COMB.w * 0.44, v0: bzCombY(6) , v1: bzCombY(0) }; } }); B.kTo = 1; B.root.visible = true; }); } },          // they work hard together：蜜蜂都飞到巢脾上
+          { at: 14, run: () => { SX.combBack.userData.to = 1; SX.swarm.forEach((B, i) => { const u = COMB.x + ((i % 4) - 1.5) * COMB.w * 0.22, v = bzCombY(1 + Math.floor(i / 4) * 2); bzFly(B, [combDoor(v + 0.012, 0.04), combDoor(v + 0.012), bzV(u, v, COMB.z + COMB.bz)], 1.0, 0.05 * i, 'crawl', { done: (Bb) => { Bb.crawl = { u: Bb.pos.x, v: Bb.pos.y, z: COMB.z + COMB.bz, a: i * 1.3, sp: 1, u0: COMB.x - COMB.w * 0.44, u1: COMB.x + COMB.w * 0.44, v0: bzCombY(6) , v1: bzCombY(0) }; } }); B.kTo = 1; B.root.visible = true; }); } },          // they work hard together：蜜蜂都飞到巢脾上
           { at: 15, run: () => { for (let j = 0; j < 6; j++) { SX.cells[j].userData.to = 1; SX.cells[j].userData.d = 0.3 + j * 0.28; } } },          // to make their homes：一起从上往下造蜂房
-          { at: 22, run: () => { [SX.swarm[10], SX.swarm[11]].forEach((B, i) => { const a = bzV(0.35, 0.16 + i * 0.03, 0.12 - i * 0.05); bzAt(B, a); bzShow(B, i * 0.15); B.dropTo = 1; bzFly(B, [bzV(0.12, 0.14 + i * 0.02, 0.0), bzV(COMB.x + 0.06 - i * 0.1, bzCombY(7) + 0.01, COMB.z + 0.03)], 1.4, 0.1 + i * 0.15, 'hover'); B.hov = 0.004; }); bzGlow([POLM], 0.6); } },          // In order to store honey：两只采蜜回来的蜜蜂带着蜜滴飞过来
-          { at: 25, run: () => auto2('chopin', 'in order to store honey') },
+          { at: 22, run: () => { [SX.swarm[10], SX.swarm[11]].forEach((B, i) => { const a = bzV(0.35, 0.16 + i * 0.03, 0.12 - i * 0.05); bzAt(B, a); bzShow(B, i * 0.15); bzFly(B, [combDoor(0.15 + i * 0.025), bzV(COMB.x + 0.10 - i * 0.22, bzCombY(4), COMB.z + 0.022)], 1.4, 0.1 + i * 0.15, 'hover'); B.hov = 0.004; }); bzGlow([POLM], 0.6); } },          // In order to store honey：两只采集蜂回到巢脾
+          { at: 25, run: () => { for (let j = 3; j < 6; j++) { SX.honey[j].userData.to = 1; SX.honey[j].userData.d = (j - 3) * 0.10; } auto2('chopin', 'in order to store honey'); } },
           { at: 27, run: () => { for (let j = 6; j < COMB.rows; j++) { SX.cells[j].userData.to = 1; SX.cells[j].userData.d = (j - 6) * 0.22; } for (const B of SX.swarm.slice(0, 10)) if (B.crawl) B.crawl.v0 = bzCombY(COMB.rows - 1); } },          // they create honeycombs：下面几排蜂房也造出来
-          { at: 29, run: () => { for (let j = 0; j < COMB.rows; j++) { SX.honey[j].userData.to = 1; SX.honey[j].userData.d = 0.25 + (COMB.rows - 1 - j) * 0.12; } [SX.swarm[10], SX.swarm[11]].forEach((B, i) => { B.dropTo = 0; bzFly(B, [bzV(B.pos.x, B.pos.y, COMB.z + COMB.bz)], 0.4, 0.1, 'crawl', { done: (Bb) => { Bb.crawl = { u: Bb.pos.x, v: Bb.pos.y, z: COMB.z + COMB.bz, a: 2 + i, sp: 0.8, u0: COMB.x - COMB.w * 0.44, u1: COMB.x + COMB.w * 0.44, v0: bzCombY(COMB.rows - 1), v1: bzCombY(0) }; } }); }); bzGlow([POLM], 0.25); look('chopin', () => bzV(COMB.x, 0.1, COMB.z), { ang: 0.45, I: 0.85 }); } },          // honeycombs：蜜滴放进蜂房，蜜一排排灌满
+          { at: 29, run: () => { for (let j = 6; j < COMB.rows; j++) { SX.honey[j].userData.to = 1; SX.honey[j].userData.d = 0.25 + (COMB.rows - 1 - j) * 0.12; } [SX.swarm[10], SX.swarm[11]].forEach((B, i) => { bzFly(B, [bzV(B.pos.x, B.pos.y, COMB.z + COMB.bz)], 0.4, 0.1, 'crawl', { done: (Bb) => { Bb.crawl = { u: Bb.pos.x, v: Bb.pos.y, z: COMB.z + COMB.bz, a: 2 + i, sp: 0.8, u0: COMB.x - COMB.w * 0.44, u1: COMB.x + COMB.w * 0.44, v0: bzCombY(COMB.rows - 1), v1: bzCombY(0) }; } }); }); bzGlow([POLM], 0.25); look('chopin', () => bzV(COMB.x, 0.1, COMB.z), { ang: 0.45, I: 0.85 }); } },          // honeycombs：下方新造好的巢房也渐渐存满蜂蜜
           { at: 30, run: () => { for (const B of SX.swarm) if (B.crawl) B.crawl.sp = 1.6; } },          // Another interesting thing about bees：巢脾上的蜜蜂动起来
           { at: 36, run: () => { const c = DANCE.c; SX.swarm.slice(0, 10).forEach((B, i) => { if (B.crawl) { B.crawl.u0 = c.x - 0.09; B.crawl.u1 = c.x + 0.09; B.crawl.v0 = c.y - 0.05; B.crawl.v1 = c.y + 0.05; } }); } },          // how they communicate：蜜蜂往巢脾中间凑过来
-          { at: 39, run: () => { SX.sun.visible = true; SX.sunTo = 1; rise(SX.pc.patch, 0.1); for (const P of SX.patchMats) P.userData.glTo = 0.3; const D = SX.dancer; bzAt(D, bzV(PATCH.x, 0.03, PATCH.z)); D.home.copy(D.pos); bzShow(D, 0.4); D.polTo = 0.9; look('folk', () => bzV(PATCH.x, 0.04, PATCH.z), { ang: 0.3, I: 0.9 }); } },          // When a bee finds new food：太阳在巢脾后面；远处开了一片新花，一只蜜蜂在那里
-          { at: 44, run: () => { for (const P of SX.patchMats) P.userData.glTo = 0; SX.swarm.slice(4, 10).forEach((B, i) => bzHide(B, 0.08 * i)); bzGlow([SX.danceM], 0.5); const D = SX.dancer; bzFly(D, [bzV(PATCH.x - 0.12, 0.13, PATCH.z + 0.1), DANCE.c.clone()], 1.0, 0, 'dance'); look('bal', () => DANCE.c, { ang: 0.25, I: 1.0 }); } },          // food → it：它飞回巢脾
+          { at: 39, run: () => { SX.sun.visible = true; SX.sunTo = 1; rise(SX.pc.patch, 0.1); for (const P of SX.patchMats) P.userData.glTo = 0.3; const D = SX.dancer; bzAt(D, patchLanding(0, 0.013)); D.home.copy(D.pos); bzShow(D, 0.4); D.polTo = 0.9; look('folk', () => bzV(PATCH.x, 0.04, PATCH.z), { ang: 0.3, I: 0.9 }); } },          // When a bee finds new food：太阳在巢脾后面；远处开了一片新花，一只蜜蜂在那里
+          { at: 44, run: () => { for (const P of SX.patchMats) P.userData.glTo = 0; SX.swarm.slice(4).forEach((B, i) => bzHide(B, 0.08 * i)); bzGlow([SX.danceM], 0.5); const D = SX.dancer; bzFly(D, [combDoor(DANCE.c.y, 0.06), combDoor(DANCE.c.y), DANCE.c.clone()], 1.0, 0, 'dance'); look('bal', () => DANCE.c, { ang: 0.25, I: 1.0 }); } },          // food → it：它飞回巢脾
           { at: 46, run: () => { SX.danceT = 0; const c = DANCE.c; SX.followers = SX.swarm.slice(0, 4); SX.followers.forEach((B, i) => { B.mode = 'follow'; B.fi = i; }); } },          // uses a dance：摆尾舞（直着跑一段、身子左右摆，绕回来再跑）；四只跟在后面
           { at: 53, run: () => auto2('bal', 'where and how far away') },
-          { at: 55, run: () => { SX.danceT = -1; SX.dancer.mode = 'still'; const t = bzV(PATCH.x, 0.03, PATCH.z); SX.followers.forEach((B, i) => { const a = B.pos.clone(), dir = bzV(Math.sin(DANCE.ang), 0, -Math.cos(DANCE.ang)); bzFly(B, [a.clone().add(bzV(0, 0.02, 0.03)), a.clone().add(dir.clone().multiplyScalar(0.1)).add(bzV(0, 0.06, 0.03)), t.clone().add(bzV((i - 1.5) * 0.015, 0.008, (i % 2) * 0.012))], 1.25, i * 0.06, 'hover'); B.hov = 0.004; }); look('folk', () => bzV(PATCH.x, 0.04, PATCH.z), { ang: 0.4, I: 0.85 }); } },          // where and how far away the food is：其余几只照着这个方向飞出去，落到那片花上
+          { at: 57, run: () => { SX.danceT = -1; SX.dancer.mode = 'still'; SX.followers.forEach((B, i) => { const a = B.pos.clone(); bzFly(B, [combDoor(a.y, 0), combDoor(a.y + 0.012, 0.055), patchLanding([1, 3, 5, 7][i], 0.010)], 0.8, i * 0.04, 'hover'); B.hov = 0.004; }); look('folk', () => bzV(PATCH.x, 0.04, PATCH.z), { ang: 0.4, I: 0.85 }); } },          // where and how far away the food is：其余几只照着这个方向飞出去，落到那片花上
         ],
         tableau: Array(5).fill(() => {}),
       },
       p4: {
-        anchors: { chopin: (t) => (/most/.test(t || '') ? bzBeesC(SX.swarm).add(bzV(0, 0.075, 0)) : /dropping/.test(t || '') ? bzV(FARM.mx, 0.16, FARM.mz) : bzBeesC(SX.swarm).add(bzV(0, 0.065, 0))), bal: () => bzTop(SX.shopper, 0.02) },
+        anchors: { chopin: (t) => (/most/.test(t || '') ? bzV(FARM.mx - 0.045, 0.30, FARM.mz - 0.03) : /dropping/.test(t || '') ? bzV(FARM.mx, 0.16, FARM.mz) : bzBeesC(SX.swarm).add(bzV(0, 0.065, 0))), bal: () => bzTop(SX.shopper, 0.02) },
         beats: [
           { at: 0, run: () => { bzStart(); bzReset(); mood('day'); rise(SX.pc.base, 0); rise(SX.pc.shop, 0.15); rise(SX.pc.farm, 0.2); rise(SX.pc.hive, 0.3); for (const k in SX.goods) SX.goods[k].k = SX.goods[k].to = 0;
               const P = SX.shopper; bzPut(P, ...SHOPPER.at, [0.3, 0.0], 0.2); setFace(P, 'neutral'); bzPut(SX.cow, ...FARM.cow, [0.4, -0.2], 0.3); SX.cow.grazeTo = 1; bzPut(SX.hen, ...FARM.hen, [0.0, 0.1], 0.4); SX.hen.peckOn = true; SX.flyer.c.set(FARM.fly[0], 0.075, FARM.fly[1]); bzIn(SX.flyer, 0.5); bzSwarmTo(SX.mA.flowers, 12, 1, 0.4, 21); look('chopin', () => bzBeesC(SX.swarm), { ang: 0.6, I: 0.6 }); } },          // Bees：还是货架和花田（货架还空着）
@@ -541,6 +564,7 @@
       for (const F of SX.all) {
         if (!F.root.visible) continue;
         if (F.mv) { const w = F.mv; w.t += dt / w.dur; if (w.t >= 0) { const k = clamp01(w.t), d = k * w.L; let j = 1; while (j < w.cum.length - 1 && w.cum[j] < d) j++; const a = w.P[j - 1], b = w.P[j], f = clamp01((d - w.cum[j - 1]) / Math.max(1e-6, w.cum[j] - w.cum[j - 1])); F.root.position.x = a.x + (b.x - a.x) * f; F.root.position.z = a.z + (b.z - a.z) * f; const dx = b.x - a.x, dz = b.z - a.z; if (dx * dx + dz * dz > 1e-8) F.yaw = Math.atan2(dx, dz); if (F.spine) { F.pz = F.pz || {}; F.walkOn = k < 1; } if (k >= 1) { F.mv = null; F.walkOn = false; if (w.face) bzTurn(F, w.face[0], w.face[1]); } } }
+        if (F !== SX.flyer) F.root.position.y = SX.pc.base.g.heightAt(F.root.position.x, F.root.position.z);
         if (F.yaw != null) { const dd = Math.atan2(Math.sin(F.yaw - F.root.rotation.y), Math.cos(F.yaw - F.root.rotation.y)); F.root.rotation.y += dd * Math.min(1, dt * 6); if (Math.abs(dd) < 0.002) F.yaw = null; }
         if (F.spine) { F.pz = F.pz || {}; if (F.walkOn) { if (!F.pz.walk) { F.pzKeep = F.pz; poseSet(F, { walk: 1 }); } } else if (F.pz && F.pz.walk && F.pzKeep) { poseSet(F, F.pzKeep); F.pzKeep = null; } F.baseY = GY; poseTick(F, t, dt); }
       }
@@ -558,8 +582,9 @@
         if (k < run / T) { const s = k / (run / T), w = Math.sin(SX.danceT * 55) * 0.0055; D.waggle = true; u = c.x + ux * (s - 0.5) * L + px * w; v = c.y + uy * (s - 0.5) * L + py * w; hx = ux; hy = uy; }
         else { const s = (k - run / T) / (1 - run / T), r0 = L / 2; D.waggle = false; u = c.x + ux * Math.cos(Math.PI * s) * r0 + side * px * Math.sin(Math.PI * s) * r0 * 0.75; v = c.y + uy * Math.cos(Math.PI * s) * r0 + side * py * Math.sin(Math.PI * s) * r0 * 0.75; hx = -ux * Math.sin(Math.PI * s) + side * px * Math.cos(Math.PI * s); hy = -uy * Math.sin(Math.PI * s) + side * py * Math.cos(Math.PI * s); }
         if (D.mode === 'dance') { D.pos.set(u, v, c.z); D.hd = [hx, hy]; D.root.position.copy(D.pos); D.root.rotation.set(Math.PI / 2, 0, 0); D.tilt.rotation.set(0, Math.atan2(hx, -hy), 0); D.face2 = Math.atan2(hx, -hy); }
-        const [fx, fy] = D.hd || [ux, uy];
-        (SX.followers || []).forEach((B, i) => { if (B.mode !== 'follow') return; const bk = 0.025 + Math.floor(i / 2) * 0.013, sd = (i % 2 ? 1 : -1) * 0.012, tx = D.pos.x - fx * bk - fy * sd, ty = D.pos.y - fy * bk + fx * sd; B.pos.x = damp(B.pos.x, tx, 5, dt); B.pos.y = damp(B.pos.y, ty, 5, dt); B.pos.z = c.z; B.root.position.copy(B.pos); B.root.rotation.set(Math.PI / 2, 0, 0); const a = Math.atan2(D.pos.x - B.pos.x, -(D.pos.y - B.pos.y)); B.face2 = a; B.tilt.rotation.set(0, a, 0); });
+        // 跟随蜂分站在摆尾直道两侧，朝向舞蜂；给折返弧和腹部留出空间。
+        (SX.followers || []).forEach((B, i) => { if (B.mode !== 'follow') return; const side = i % 2 ? 1 : -1, row = i < 2 ? -1 : 1;
+          const tx = c.x + side * 0.091 + (D.pos.x - c.x) * 0.16, ty = c.y + row * 0.029 + (D.pos.y - c.y) * 0.16; B.pos.x = damp(B.pos.x, tx, 5, dt); B.pos.y = damp(B.pos.y, ty, 5, dt); B.pos.z = COMB.z + COMB.bz; B.root.position.copy(B.pos); B.root.rotation.set(Math.PI / 2, 0, 0); const a = Math.atan2(D.pos.x - B.pos.x, -(D.pos.y - B.pos.y)); B.face2 = a; B.tilt.rotation.set(0, a, 0); });
       }
       // 植物
       for (const P of [...SX.fp, ...SX.row]) { if (P.gd != null) { P.gd -= dt; if (P.gd > 0) { P.fruitK = Math.min(P.fruitK, 0.001); P.bloom = Math.max(P.bloom, 0.999); } else P.gd = null; } if (P.wiltQ && P.wd != null) { P.wd -= dt; if (P.wd <= 0) { P.wiltTo = 0.45; P.fruitTo = 0; P.bloomTo = 0.4; P.wd = null; } } if (P.g.parent?.visible !== false) bzPlantTick(P, dt, t); }
@@ -580,18 +605,18 @@
     };
     const LESSON_VIZ = (name) => { SX.vz = name; };          // 这一课没有另做的关系效果
     const LESSON_ENTS = () => {          // 画面里能点、能亮的东西
-      const G = SX.goods, vis = (B) => B.root.visible && B.kTo > 0, bees = [...SX.swarm, SX.hero].filter(vis).map((B) => B.root), row = SX.row, fp = SX.fp;
+      const G = SX.goods, vis = (B) => B.root.visible && B.kTo > 0, bees = [...SX.swarm, SX.hero].filter(vis).map((B) => B.body), row = SX.row, fp = SX.fp;
       const gd = (k) => [G[k].rest, G[k].lone];
       return {
         shopper: [SX.shopper.root], shop: [SX.pc.shop.g], fruits: gd('fruits'), vegetables: gd('vegetables'), honey: gd('honey'), milk: gd('milk'), eggs: gd('eggs'), chocolate: gd('chocolate'),
         goods: Object.keys(G).flatMap(gd), people: [SX.shopper.root, ...SX.sci.map((P) => P.root)], plants: [...fp.map((P) => P.g), SX.mA.pet, SX.mA.stem, SX.mA.cen], bees, hive: [SX.pc.hive.g],
-        animals: [...bees, SX.cow.root, SX.hen.root, SX.flyer.root, ...(SX.dancer.root.visible ? [SX.dancer.root] : [])], cow: [SX.cow.root], hen: [SX.hen.root], flyer: [SX.flyer.root],
+        animals: [SX.cow.root, SX.hen.root, SX.flyer.root, ...bees, ...(SX.dancer.root.visible ? [SX.dancer.body] : [])], cow: [SX.cow.root], hen: [SX.hen.root], flyer: [SX.flyer.root],
         examples: [...bees, SX.cow.root, SX.hen.root], chain: [...bees, ...fp.map((P) => P.g), SX.mA.pet, SX.cow.root, SX.hen.root, G.fruits.lone, G.vegetables.lone, G.honey.lone, G.milk.lone, G.eggs.lone, SX.shopper.root],
-        hero: [SX.hero.root], pollination: [SX.hero.root, row[FA].flower], pollen: [SX.hero.polM], flowerA: [row[FA].flower, row[FA].fruit], flowerB: [row[FB].flower, row[FB].fruit], flowersAB: [row[FA].flower, row[FB].flower],
-        meadow: [SX.mB.pet, SX.mB.cen], plants10: row.map((P) => P.g), plants8: row.filter((P) => !P.wind).map((P) => P.g), wheat: row.filter((P) => P.wind).map((P) => P.g), fruitsRow: row.map((P) => P.fruit || P.ear).filter(Boolean),
+        hero: [SX.hero.root], pollination: [SX.hero.root, row[FA].flower], pollen: [...SX.hero.polM.children].sort((a, b) => toTH(b, 0, 0, 0).z - toTH(a, 0, 0, 0).z), pollentrip: [SX.hero.body, SX.hero.polM], flowerA: [row[FA].flower], flowerB: [row[FB].flower], fruitB: [row[FB].fruit], flowersAB: [row[FA].flower, row[FB].flower],
+        meadow: [SX.mB.pet, SX.mB.cen, row[FA].flower, row[FB].flower], plants10: CUR === 'p2' && S.wi < 37 ? [] : row.map((P) => P.g), plants8: row.filter((P) => !P.wind).map((P) => P.g), wheat: row.filter((P) => P.wind).map((P) => P.g), fruitsRow: row.map((P) => P.fruit || P.ear).filter(Boolean),
         scientists: SX.sci.map((P) => P.root), planet: [SX.pc.base.g], world: [SX.pc.base.g, SX.pc.garden.g.visible ? SX.pc.garden.g : SX.pc.farm.g],
-        comb: [...SX.cells, SX.combBack], honeyC: SX.honey, homes: [...SX.cells, SX.combBack, SX.combFrame], carriers: [SX.swarm[10].root, SX.swarm[11].root], drops: [SX.swarm[10].dropM, SX.swarm[11].dropM], honeyAll: [SX.swarm[10].dropM, SX.swarm[11].dropM, ...SX.honey],
-        dancer: [SX.dancer.root], others: (SX.followers || SX.swarm.slice(0, 4)).map((B) => B.root), food: [SX.pc.patch.g], combBees: SX.swarm.slice(0, 10).filter(vis).map((B) => B.root),
+        comb: [...SX.cells.filter((m, j) => !SX.honey[j].visible), SX.combBack], honeyC: SX.honey.filter(m => m.visible), homes: [...SX.cells, SX.combBack, SX.combFrame], carriers: [SX.swarm[10].root, SX.swarm[11].root],
+        dancer: [SX.dancer.body], others: (SX.followers || SX.swarm.slice(0, 4)).map((B) => B.root), food: [SX.foodFlower, SX.patchMeadow.g], combBees: SX.swarm.slice(0, 10).filter(vis).map((B) => B.root),
         ecosystem: [SX.pc.farm.g, SX.cow.root, SX.hen.root, SX.flyer.root, ...bees, SX.pc.hive.g], few: SX.swarm.slice(0, 2).filter(vis).map((B) => B.root),
       };
     };

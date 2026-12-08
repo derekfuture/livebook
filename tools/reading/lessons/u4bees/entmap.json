@@ -15,7 +15,7 @@
    },
    "2": {
     "ent": "shopper",
-    "focus": 8,
+    "focus": 5,
     "scene": "",
     "play": 1
    },
@@ -132,7 +132,7 @@
     "play": false
    },
    "23": {
-    "ent": "shopper",
+    "ent": "",
     "focus": 24,
     "scene": ""
    },
@@ -187,7 +187,7 @@
     "ent": "shopper",
     "focus": 32,
     "scene": "",
-    "play": 31
+    "play": false
    },
    "33": {
     "ent": "people",
@@ -483,7 +483,7 @@
    },
    "24": {
     "ent": "flowerA",
-    "focus": 28,
+    "focus": 24,
     "scene": "",
     "ground": "flowerB"
    },
@@ -514,7 +514,7 @@
     "scene": ""
    },
    "30": {
-    "ent": "hero",
+    "ent": "pollentrip",
     "focus": 33,
     "scene": "",
     "play": 24
@@ -547,7 +547,7 @@
     "scene": ""
    },
    "36": {
-    "ent": "flowerB",
+    "ent": "fruitB",
     "focus": 38,
     "scene": "",
     "play": 35
@@ -634,10 +634,9 @@
     "scene": ""
    },
    "51": {
-    "ent": "plants10",
+    "ent": "",
     "focus": 53,
-    "scene": "",
-    "ground": "planet"
+    "scene": ""
    },
    "52": {
     "ent": "",
@@ -646,9 +645,10 @@
     "play": false
    },
    "53": {
-    "ent": "planet",
+    "ent": "",
     "focus": 53,
-    "scene": ""
+    "scene": "",
+    "card": "这里的世界和星球说明范围，局部花田不能代表整个地球。"
    },
    "54": {
     "ent": "",
@@ -737,10 +737,9 @@
     "scene": ""
    },
    "69": {
-    "ent": "animals",
+    "ent": "",
     "focus": 71,
-    "scene": "",
-    "ground": "planet"
+    "scene": ""
    },
    "70": {
     "ent": "",
@@ -749,9 +748,10 @@
     "play": false
    },
    "71": {
-    "ent": "planet",
+    "ent": "",
     "focus": 71,
-    "scene": ""
+    "scene": "",
+    "card": "这里的世界和星球说明范围，局部花田不能代表整个地球。"
    }
   },
   "pins": {
@@ -761,14 +761,12 @@
    "scientists": "scientists",
    "pollen": "pollen",
    "flowerA": "flower",
-   "flowerB": "another",
-   "animals": "animals",
-   "planet": "planet"
+   "animals": "animals"
   },
   "pick": [
    "bees",
    "flowerA",
-   "flowerB",
+   "pollen",
    "plants10",
    "meadow",
    "scientists",
@@ -779,7 +777,7 @@
   "words": {
    "0": {
     "ent": "bees",
-    "focus": 0,
+    "focus": 3,
     "scene": ""
    },
    "1": {
@@ -828,10 +826,9 @@
     "scene": ""
    },
    "9": {
-    "ent": "animals",
+    "ent": "",
     "focus": 11,
-    "scene": "",
-    "ground": "planet"
+    "scene": ""
    },
    "10": {
     "ent": "",
@@ -840,9 +837,10 @@
     "play": false
    },
    "11": {
-    "ent": "planet",
+    "ent": "",
     "focus": 11,
-    "scene": ""
+    "scene": "",
+    "card": "in the world 给出比较范围。"
    },
    "12": {
     "ent": "",
@@ -923,7 +921,7 @@
     "play": 22
    },
    "26": {
-    "ent": "drops",
+    "ent": "honeyC",
     "focus": 26,
     "scene": ""
    },
@@ -1019,9 +1017,9 @@
    },
    "42": {
     "ent": "dancer",
-    "focus": 44,
+    "focus": 42,
     "scene": "",
-    "play": 39
+    "play": false
    },
    "43": {
     "ent": "food",
@@ -1047,12 +1045,11 @@
    "47": {
     "ent": "dancer",
     "focus": 48,
-    "scene": "",
-    "play": 46
+    "scene": ""
    },
    "48": {
     "ent": "dancer",
-    "focus": 48,
+    "focus": 50,
     "scene": "",
     "play": 46
    },
@@ -1080,7 +1077,7 @@
    },
    "53": {
     "ent": "food",
-    "focus": 57,
+    "focus": 59,
     "scene": ""
    },
    "54": {
@@ -1091,17 +1088,17 @@
    },
    "55": {
     "ent": "food",
-    "focus": 57,
+    "focus": 59,
     "scene": ""
    },
    "56": {
     "ent": "food",
-    "focus": 57,
+    "focus": 59,
     "scene": ""
    },
    "57": {
     "ent": "food",
-    "focus": 57,
+    "focus": 59,
     "scene": ""
    },
    "58": {
@@ -1126,18 +1123,15 @@
    "comb": "honeycombs",
    "dancer": "bee",
    "food": "food",
-   "others": "others",
-   "drops": "honey",
-   "animals": "animals",
-   "planet": "world"
+   "honeyC": "honey",
+   "animals": "animals"
   },
   "pick": [
    "bees",
    "dancer",
-   "others",
    "food",
    "comb",
-   "drops",
+   "honeyC",
    "animals"
   ]
  },
@@ -1149,8 +1143,8 @@
     "scene": ""
    },
    "1": {
-    "ent": "bees",
-    "focus": 4,
+    "ent": "chain",
+    "focus": 5,
     "scene": "",
     "play": 1
    },
@@ -1187,10 +1181,9 @@
     "scene": ""
    },
    "8": {
-    "ent": "ecosystem",
+    "ent": "",
     "focus": 10,
-    "scene": "",
-    "ground": "planet"
+    "scene": ""
    },
    "9": {
     "ent": "",
@@ -1199,9 +1192,10 @@
     "play": false
    },
    "10": {
-    "ent": "planet",
+    "ent": "",
     "focus": 10,
-    "scene": ""
+    "scene": "",
+    "card": "planet 和 earth 指整个地球，台上只演局部生态。"
    },
    "11": {
     "ent": "",
@@ -1361,7 +1355,7 @@
     "play": false
    },
    "37": {
-    "ent": "shopper",
+    "ent": "",
     "focus": 37,
     "scene": ""
    },
@@ -1375,7 +1369,8 @@
     "ent": "",
     "focus": 41,
     "scene": "",
-    "play": false
+    "play": false,
+    "card": "do 指读者可以采取的行动，课文没有指定做法。"
    },
    "40": {
     "ent": "",
@@ -1385,7 +1380,7 @@
    },
    "41": {
     "ent": "chain",
-    "focus": 41,
+    "focus": 46,
     "scene": "",
     "play": 41
    },
@@ -1422,31 +1417,26 @@
     "scene": ""
    },
    "48": {
-    "ent": "animals",
-    "focus": 49,
-    "scene": "",
-    "ground": "planet"
-   },
-   "49": {
-    "ent": "planet",
+    "ent": "",
     "focus": 49,
     "scene": ""
+   },
+   "49": {
+    "ent": "",
+    "focus": 49,
+    "scene": "",
+    "card": "planet 和 earth 指整个地球，台上只演局部生态。"
    }
   },
   "pins": {
    "bees": "bees",
-   "shopper": "you",
    "scientists": "scientists",
-   "ecosystem": "ecosystem",
-   "animals": "animals",
-   "planet": "planet"
+   "animals": "animals"
   },
   "pick": [
    "bees",
    "scientists",
-   "shopper",
-   "animals",
-   "ecosystem"
+   "animals"
   ]
  }
 }

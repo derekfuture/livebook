@@ -9,7 +9,7 @@
    "se": "谓语",
    "lk": [
     [
-     1,
+     5,
      "object clause · 宾语从句",
      "you go to the supermarket in your area",
      "宾语从句"
@@ -22,7 +22,7 @@
    "pos": "pron",
    "posL": "Subject Pronoun · 主格代词",
    "ipa": "/juː/",
-   "mean": "你（泛指读者）",
+   "mean": "你（设想中去超市的人）",
    "se": "主语",
    "lk": [
     [
@@ -194,7 +194,7 @@
      "predicate · 谓语"
     ],
     [
-     14,
+     17,
      "subject · 主语",
      "fruits vegetables honey milk eggs or chocolate",
      "主语"
@@ -215,7 +215,7 @@
      "introductory word · 引导词"
     ],
     [
-     14,
+     17,
      "subject · 主语",
      "fruits vegetables honey milk eggs or chocolate",
      "主语"
@@ -236,7 +236,7 @@
      "determiner · 限定词"
     ],
     [
-     14,
+     17,
      "subject · 主语",
      "fruits vegetables honey milk eggs or chocolate",
      "主语"
@@ -257,7 +257,7 @@
      "adverbial · 状语"
     ],
     [
-     14,
+     17,
      "subject · 主语",
      "fruits vegetables honey milk eggs or chocolate",
      "主语"
@@ -571,7 +571,7 @@
    "pos": "pron",
    "posL": "Subject Pronoun · 主格代词",
    "ipa": "/juː/",
-   "mean": "你（泛指读者）",
+   "mean": "你（设想中去超市的人）",
    "se": "主语",
    "lk": [
     [
@@ -593,7 +593,7 @@
      "subject · 主语"
     ],
     [
-     33,
+     36,
      "object clause · 宾语从句",
      "people plants and animals are all connected",
      "宾语从句"
@@ -745,7 +745,7 @@
    "pos": "pron",
    "posL": "Subject Pronoun · 主格代词",
    "ipa": "/wiː/",
-   "mean": "我们（人、植物和动物）",
+   "mean": "我们（前面提到的人、植物和动物）",
    "se": "主语",
    "lk": [
     [
@@ -1270,7 +1270,7 @@
    "w": "pollination.",
    "pos": "noun",
    "posL": "Noun (Uncountable) · 不可数名词",
-   "ipa": "/ˌpɒləˈneɪʃn/",
+   "ipa": "/ˌpɒləˈneɪʃən/",
    "mean": "传粉；授粉",
    "se": "表语",
    "lk": [
@@ -1383,7 +1383,7 @@
    "pos": "verb",
    "posL": "Verb (Present Tense) · 动词（一般现在时）",
    "ipa": "/ˈvɪzɪt/",
-   "mean": "去（一朵朵花上）；拜访",
+   "mean": "逐朵造访（花朵）",
    "se": "谓语",
    "lk": [
     [
@@ -1402,7 +1402,7 @@
    "w": "50",
    "pos": "num",
    "posL": "Numeral · 数词",
-   "ipa": "/ˈfɪfti/",
+   "ipa": "/ˈfɪfti/ · fifty",
    "mean": "五十",
    "se": "定语",
    "lk": [
@@ -1431,7 +1431,7 @@
     ],
     [
      19,
-     "attribute · 定语"
+     "object of a preposition · 介词宾语"
     ]
    ],
    "ch": "50 to 100 五十到一百"
@@ -1440,9 +1440,9 @@
    "w": "100",
    "pos": "num",
    "posL": "Numeral · 数词",
-   "ipa": "/wʌn ˈhʌndrəd/",
+   "ipa": "/wʌn ˈhʌndrəd/ · one hundred",
    "mean": "一百",
-   "se": "定语",
+   "se": "介词宾语",
    "lk": [
     [
      20,
@@ -1484,7 +1484,7 @@
    "se": "连词",
    "lk": [
     [
-     21,
+     24,
      "adverbial clause · 状语从句",
      "As they fly from one flower to another",
      "状语从句"
@@ -1683,7 +1683,7 @@
    "pos": "prep",
    "posL": "Preposition · 介词",
    "ipa": "/wɪð/",
-   "mean": "随身带着",
+   "mean": "和……一起（with them 随它们一起）",
    "se": "介词",
    "lk": [
     [
@@ -1936,7 +1936,7 @@
    "w": "80",
    "pos": "num",
    "posL": "Numeral · 数词",
-   "ipa": "/ˈeɪti/",
+   "ipa": "/ˈeɪti/ · eighty",
    "mean": "八十",
    "se": "定语",
    "lk": [
@@ -1984,7 +1984,7 @@
      "attribute · 定语"
     ],
     [
-     53,
+     50,
      "attribute · 定语",
      "of the plants in the world",
      "定语"
@@ -2005,7 +2005,7 @@
    "pos": "prep",
    "posL": "Preposition · 介词",
    "ipa": "/əv/",
-   "mean": "……的（……当中的）",
+   "mean": "……当中的",
    "se": "介词",
    "lk": [
     [
@@ -2249,7 +2249,7 @@
      "subject · 主语"
     ],
     [
-     62,
+     66,
      "object clause · 宾语从句",
      "that bees are the most important animals on this planet",
      "宾语从句"
@@ -2269,7 +2269,7 @@
      "predicate · 谓语"
     ],
     [
-     62,
+     66,
      "object clause · 宾语从句",
      "that bees are the most important animals on this planet",
      "宾语从句"
@@ -2329,7 +2329,7 @@
      "predicative · 表语"
     ]
    ],
-   "ch": "the most + 形容词：最……的（三者或三者以上比）"
+   "ch": "the most + 形容词：最……的（most + 多音节形容词构成最高级）"
   },
   "66": {
    "w": "most",
@@ -2344,7 +2344,7 @@
      "attribute · 定语"
     ]
    ],
-   "ch": "the most + 形容词：最……的（三者或三者以上比）",
+   "ch": "the most + 形容词：最……的（most + 多音节形容词构成最高级）",
    "wb": "important 是多音节词，最高级用 most important，不加 -est"
   },
   "67": {
@@ -2364,7 +2364,7 @@
      "adverbial · 状语"
     ]
    ],
-   "ch": "the most + 形容词：最……的（三者或三者以上比）"
+   "ch": "the most + 形容词：最……的（most + 多音节形容词构成最高级）"
   },
   "68": {
    "w": "animals",
@@ -2391,7 +2391,7 @@
      "定语"
     ]
    ],
-   "ch": "the most + 形容词：最……的（三者或三者以上比）"
+   "ch": "the most + 形容词：最……的（most + 多音节形容词构成最高级）"
   },
   "69": {
    "w": "on",
@@ -2593,7 +2593,7 @@
     ]
    ],
    "ch": "one of the + 最高级 + 复数名词：最……的……之一",
-   "wb": "interest（兴趣）→ interesting（有趣的，说事物）"
+   "wb": "interesting → most interesting（在形容词前加 most）"
   },
   "8": {
    "w": "animals",
@@ -2861,11 +2861,11 @@
   },
   "22": {
    "w": "In",
-   "pos": "phr",
-   "posL": "Phrase · 固定短语（in order to 为了）",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
    "ipa": "/ɪn/",
-   "mean": "为了（in order to）",
-   "se": "目的状语",
+   "mean": "（in order to 合起来表示“为了”）",
+   "se": "介词",
    "lk": [
     [
      22,
@@ -2882,11 +2882,11 @@
   },
   "23": {
    "w": "order",
-   "pos": "phr",
-   "posL": "Phrase · 固定短语（in order to 为了）",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
    "ipa": "/ˈɔːdə/",
-   "mean": "为了（in order to）",
-   "se": "目的状语",
+   "mean": "（in order to 合起来表示“为了”）",
+   "se": "介词宾语",
    "lk": [
     [
      22,
@@ -2903,11 +2903,11 @@
   },
   "24": {
    "w": "to",
-   "pos": "phr",
-   "posL": "Phrase · 固定短语（in order to 为了）",
+   "pos": "part",
+   "posL": "Infinitive Marker · 不定式符号",
    "ipa": "/tə/",
-   "mean": "为了（in order to）",
-   "se": "目的状语",
+   "mean": "（引出表示目的的 store honey）",
+   "se": "不定式",
    "lk": [
     [
      22,
@@ -2998,7 +2998,7 @@
    "pos": "noun",
    "posL": "Noun (Plural) · 可数名词复数",
    "ipa": "/ˈhʌnikəʊmz/",
-   "mean": "蜂巢；蜂房",
+   "mean": "蜂房（由六边形巢室组成的巢脾）",
    "se": "宾语",
    "lk": [
     [
@@ -3006,7 +3006,7 @@
      "predicate · 谓语"
     ]
    ],
-   "wb": "honey（蜂蜜）+ comb（梳子）→ honeycomb（复合名词）"
+   "wb": "honey（蜂蜜）+ comb（巢脾）→ honeycomb（复合名词）"
   },
   "30": {
    "w": "Another",
@@ -3394,7 +3394,7 @@
      "间接宾语"
     ],
     [
-     53,
+     56,
      "direct object · 直接宾语",
      "where and how far away the food is",
      "直接宾语"
@@ -3444,7 +3444,7 @@
    "se": "引导词",
    "lk": [
     [
-     53,
+     56,
      "object clause · 宾语从句",
      "where and how far away the food is",
      "宾语从句"
@@ -3478,7 +3478,7 @@
    "pos": "adv",
    "posL": "Wh-word · 疑问副词",
    "ipa": "/haʊ/",
-   "mean": "多么（how far away 多远）",
+   "mean": "（how far away 问距离）多远",
    "se": "引导词",
    "lk": [
     [
@@ -3486,7 +3486,7 @@
      "predicative · 表语"
     ],
     [
-     53,
+     56,
      "object clause · 宾语从句",
      "where and how far away the food is",
      "宾语从句"
@@ -3662,7 +3662,7 @@
    "pos": "noun",
    "posL": "Noun · 可数名词",
    "ipa": "/pɑːt/",
-   "mean": "作用；角色",
+   "mean": "作用",
    "se": "宾语",
    "lk": [
     [
@@ -4265,8 +4265,8 @@
    "pos": "pron",
    "posL": "Wh-word · 疑问代词",
    "ipa": "/wɒt/",
-   "mean": "什么（引出宾语从句，在从句里作 do 的宾语）",
-   "se": "引导词",
+   "mean": "什么（指你能做的事）",
+   "se": "宾语",
    "lk": [
     [
      39,
@@ -4328,10 +4328,10 @@
     ],
     [
      36,
-     "introductory word · 引导词"
+     "object · 宾语"
     ],
     [
-     40,
+     44,
      "purpose adverbial · 目的状语",
      "to protect one of the most amazing animals on earth",
      "目的状语"
@@ -4347,7 +4347,7 @@
    "se": "不定式",
    "lk": [
     [
-     40,
+     44,
      "purpose adverbial · 目的状语",
      "to protect one of the most amazing animals on earth",
      "目的状语"
@@ -4466,7 +4466,7 @@
     ]
    ],
    "ch": "one of the + 最高级 + 复数名词：最……的……之一",
-   "wb": "amaze（使惊叹）→ amazing（令人惊叹的）"
+   "wb": "amazing → most amazing（在形容词前加 most）"
   },
   "47": {
    "w": "animals",
