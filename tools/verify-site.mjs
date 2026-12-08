@@ -7,6 +7,7 @@ import path from 'node:path';
 import { randomUUID } from 'node:crypto';
 import { FEATURES } from '../src/features.js';
 import { books, visibleBooks, lessonsOf, hiddenLessons, root, subjectOf } from './release-books.mjs';
+import { OFFLINE_SUBJECTS } from '../src/home/offlineSubjects.js';
 
 const [base, ...changed] = process.argv.slice(2);
 const url = new URL(base);
@@ -56,7 +57,9 @@ try {
   const offline = page.locator('button.home-offline');
   if (FEATURES.offline) {
     await offline.click();
-    assert.deepEqual((await page.locator('.offline-subject-name').allTextContents()).sort(), subjects);
+    // 离线面板只列有离线包的学科（英语要带朗读音频，单个 HTML 超出 25 MiB，暂时没有离线版）
+    const offlineSubjects = OFFLINE_SUBJECTS.map((s) => s.label).filter((l) => subjects.includes(l)).sort();
+    assert.deepEqual((await page.locator('.offline-subject-name').allTextContents()).sort(), offlineSubjects);
     await offline.click();
   } else assert.equal(await offline.count(), 0);
 

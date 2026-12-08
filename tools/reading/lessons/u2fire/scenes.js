@@ -25,10 +25,11 @@
     // ── 静止的布景按材质合并成一块画（保留贴图坐标）
     const cfMerge = (parts) => {
       const gs = parts.map(([g, m]) => { const q = g.index ? g.toNonIndexed() : g.clone(); if (m) q.applyMatrix4(m); if (!q.attributes.normal) q.computeVertexNormals(); return q; });
+      const boxes = gs.map((q) => { q.computeBoundingBox(); const b = q.boundingBox; return [b.min.x, b.min.y, b.min.z, b.max.x, b.max.y, b.max.z]; });          // 每一块自己的包围盒：合成一块以后，整体的包围盒罩住大半间屋子，穿模检查要按块算
       const uv = gs.every((q) => q.attributes.uv); let n = 0; for (const q of gs) n += q.attributes.position.count;
       const pos = new Float32Array(n * 3), nor = new Float32Array(n * 3), uvs = uv ? new Float32Array(n * 2) : null; let o = 0;
       for (const q of gs) { pos.set(q.attributes.position.array, o * 3); nor.set(q.attributes.normal.array, o * 3); if (uv) uvs.set(q.attributes.uv.array, o * 2); o += q.attributes.position.count; q.dispose(); }
-      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); if (uv) g.setAttribute('uv', new THREE.BufferAttribute(uvs, 2)); return g;
+      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.BufferAttribute(nor, 3)); if (uv) g.setAttribute('uv', new THREE.BufferAttribute(uvs, 2)); g.userData.partBoxes = boxes; return g;
     };
     const cfBatch = () => { const B = new Map(); return { add(mat, geo, mx) { if (!B.has(mat)) B.set(mat, []); B.get(mat).push([geo, mx]); }, into(g, shadow = true) { for (const [mat, parts] of B) { const m = new THREE.Mesh(cfMerge(parts), mat); m.castShadow = shadow; m.receiveShadow = true; m.raycast = () => {}; m.userData.noFrame = true; g.add(m); } } }; };
     const BOX = new THREE.BoxGeometry(1, 1, 1), CYL = new THREE.CylinderGeometry(1, 1, 1, 18), SPH = new THREE.SphereGeometry(1, 16, 12);

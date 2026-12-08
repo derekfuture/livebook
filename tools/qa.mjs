@@ -61,6 +61,9 @@ const inPage = () => {
         if (!s.geometry.boundingBox) s.geometry.computeBoundingBox();
         const l = s.worldToLocal(pt.clone()), bb = s.geometry.boundingBox, k = 0.0006;
         if (l.x > bb.min.x + k && l.x < bb.max.x - k && l.y > bb.min.y + k && l.y < bb.max.y - k && l.z > bb.min.z + k && l.z < bb.max.z - k) {
+          // 好几块合成一个网格的（geometry.userData.partBoxes 记着每块的包围盒）：点要落在某一块里才算，不按合成后的大包围盒
+          const pb = s.geometry.userData?.partBoxes;
+          if (pb && !pb.some((b) => l.x > b[0] + k && l.x < b[3] - k && l.y > b[1] + k && l.y < b[4] - k && l.z > b[2] + k && l.z < b[5] - k)) continue;
           // 空心圆环和开口圆筒内部是空的，不能把整个包围盒当成实心器材。
           const shape = s.geometry.parameters;
           if (s.geometry.type === 'TorusGeometry' &&
