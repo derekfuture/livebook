@@ -27,6 +27,25 @@ const miniature = `<svg viewBox="-72 -72 144 144" aria-hidden="true" fill="none"
   </g>
 </svg>`;
 
+// 横屏时浏览器的地址栏、工具栏占掉大半高度（可见高度不到 300）：安卓顶栏多一个“全屏”，点了全屏使用；进了全屏或高度够了就收起。
+// 苹果的浏览器不能让网页全屏，那边只把纸卡先收起来（LiveLayer）。
+export const SHORT_LANDSCAPE = 300;
+export function fullscreenChip() {
+  if (!viewport.phone || !/Android/i.test(navigator.userAgent) || !document.fullscreenEnabled) return null;
+  const actions = document.querySelector('#hud-top .hud-actions');
+  if (!actions) return null;
+  let btn = document.getElementById('btn-full');
+  const update = () => { btn.hidden = !viewport.landscape || viewport.height >= SHORT_LANDSCAPE || !!document.fullscreenElement; };
+  if (!btn) {
+    btn = h('button', { id: 'btn-full', class: 'chip', title: '全屏使用，画面更大', onclick: () => document.documentElement.requestFullscreen().catch(() => {}) }, '全屏');
+    actions.append(btn);
+    addEventListener('phoneviewportresize', update);
+    document.addEventListener('fullscreenchange', update);
+  }
+  update();
+  return btn;
+}
+
 export function landscapeHint() {
   if (!viewport.phone) return null;
   const title = h('h2', {}, '请横屏使用');

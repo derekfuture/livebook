@@ -50,7 +50,7 @@ export default {
     const buildCoil = () => {
       if (coilMesh.m) { nail.remove(coilMesh.m); coilMesh.m.geometry.dispose(); }
       const pts = [], n = S.turns === 100 ? 22 : 11, len = S.turns === 100 ? 0.05 : 0.025;
-      for (let i = 0; i <= n * 30; i++) { const t = i / (n * 30), a = t * n * Math.PI * 2; pts.push(new THREE.Vector3(Math.cos(a) * 0.0045, 0.02 - t * len, Math.sin(a) * 0.0045)); }
+      for (let i = 0; i <= n * 30; i++) { const t = i / (n * 30), a = Math.PI + t * (n - 0.5) * Math.PI * 2; pts.push(new THREE.Vector3(Math.cos(a) * 0.0045, 0.02 - t * len, Math.sin(a) * 0.0045)); }
       coilMesh.m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), n * 40, 0.0008, 5, false), paint(0xc8743a));
       nail.add(coilMesh.m);
     };
@@ -99,14 +99,14 @@ export default {
     const sw = switchPart('S'); sw.group.position.set(-0.11, 0, 0.1);
     group.add(bat.group, sw.group);
     // 场景一的导线：线圈两头 → 开关、滑动变阻器（铁钉上下动，导线跟着）
-    const leads = [0, 1].map(() => { const m = new THREE.Mesh(new THREE.BufferGeometry(), paint(0xe08a3c)); nailG.add(m); return m; });
+    const leads = [0, 1].map(() => { const m = new THREE.Mesh(new THREE.BufferGeometry(), paint(0xe08a3c)); m.name = "circuit-lead"; nailG.add(m); return m; });
     const fixed = [];
-    const fwire = (pts) => { const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map((q) => new THREE.Vector3(...q))), 20, 0.0012, 5, false), paint(0xe08a3c)); nailG.add(m); fixed.push(m); };
+    const fwire = (pts) => { const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map((q) => new THREE.Vector3(...q))), 20, 0.0012, 5, false), paint(0xe08a3c)); m.name = "circuit-lead"; nailG.add(m); fixed.push(m); };
     fwire([[-0.11 + 0.022, 0.02, 0.1], [-0.06, 0.02, 0.11], [-0.03 - 0.035, 0.012, 0.11]]);
-    fwire([[-0.03 + 0.035, 0.012, 0.11], [0.03, 0.02, 0.1], [0.1 - 0.045, 0.012, 0.06]]);
+    fwire([[-0.03 + 0.035, 0.012, 0.11], [0.03, 0.02, 0.1], [0.1 - 0.04, 0.012, 0.06]]);
     const updLeads = () => {
       const y = S.ny + 0.045 + 0.02;
-      const ends = [[[0.004, y, 0], [-0.04, y + 0.01, 0.04], [-0.11 - 0.022, 0.02, 0.1]], [[0.004, y - (S.turns === 100 ? 0.05 : 0.025), 0], [0.05, 0.05, 0.03], [0.1, 0.03, 0.06]]];
+      const ends = [[[-0.0045, y, 0], [-0.04, y + 0.01, 0.04], [-0.11 - 0.022, 0.02, 0.1]], [[0.0045, y - (S.turns === 100 ? 0.05 : 0.025), 0], [0.05, 0.05, 0.03], [0.1, 0.03, 0.06]]];
       leads.forEach((m, i) => { m.geometry.dispose(); m.geometry = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(ends[i].map((q) => new THREE.Vector3(...q))), 24, 0.0012, 5, false); });
     };
     const I = () => (S.scene === 'nail' ? (sw.closed ? 0.3 + (1 - S.pos) * 0.7 : 0) : S.btn ? 1 : 0);

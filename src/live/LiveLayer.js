@@ -1,6 +1,6 @@
 import { viewport } from '../ui/viewport.js';
 import { TouchRaycaster } from './TouchRaycaster.js';
-import { landscapeHint } from '../ui/landscapeHint.js';
+import { landscapeHint, fullscreenChip, SHORT_LANDSCAPE } from '../ui/landscapeHint.js';
 import { lessonCommunity } from '../ui/community.js';
 import { rememberRuntimeError } from '../ui/runtimeErrors.js';
 import * as THREE from 'three';
@@ -259,7 +259,10 @@ export class LiveLayer {
     }
     ctx.ui = api;
     if (world) inst.mountWorld?.(api); else { inst.mount?.(api); this.panel.arrange?.(); }
-    if (!world && !stand && inst.panel === 'folded' && MODE === 'float') this.panel.fold(true);          // 活页自己声明“面板先收着”（数学：整张纸是主角，提示写在纸上），收成左边一条书脊，点一下展开
+    // 活页自己声明“面板先收着”（数学：整张纸是主角，提示写在纸上），收成左边一条书脊，点一下展开。
+    // 横屏手机的可见高度太矮（浏览器的栏占掉大半）时也先收着，器材用满整个宽度；点书脊展开（反馈 #61 #64）
+    const shortLand = viewport.landscape && viewport.height < SHORT_LANDSCAPE;
+    if (!world && !stand && (inst.panel === 'folded' || shortLand) && MODE === 'float') this.panel.fold(true);
     // 实验声明了 toggles（例如 ['cards', 'steps']）：右下角视角按钮上面加两个显示开关；没声明的实验（物理）什么都不加
     const toggles = [];
     if (inst.toggles?.length) {
@@ -286,6 +289,7 @@ export class LiveLayer {
     this.hotspots.enabled = false;
     document.body.classList.add('lesson-on'); document.getElementById('c').dataset.tip = '';
     this.turnHint = landscapeHint();
+    fullscreenChip();
     const community = lessonCommunity({capture:()=>this.stage.snapshot(Math.min(viewport.width,1280),Math.round(Math.min(viewport.width,1280)*viewport.height/viewport.width)), lesson:spot.lesson, title:def.title, where: `${this.content.full || this.content.title || ''} · 第 ${pageNum} 页 · ${def.fig || ''}`});
     document.getElementById('viewctl')?.append(community);
     toggles.push(community);
@@ -555,11 +559,17 @@ export class LiveLayer {
     if (!A || A.closing) return false;
     const pointer = A.inst.pointer;
     if (!pointer?.down) return false;
+    let hit;
     if (e.pointerType === 'touch') {
       this.touchRay.start(ndc, e, this.stage.camera, pointer.items?.());
-      return !!pointer.down(this.touchRay, e);
+      hit = !!pointer.down(this.touchRay, e);
+    } else {
+      hit = !!pointer.down(this._ray(ndc), e);
     }
-    return !!pointer.down(this._ray(ndc), e);
+    // 还停在预测页就直接动手了：翻到实验页（步骤栏、观察记录在那里）。所有活页一样；化学的 wrapPointer 也这样做，重复调用没关系
+    const P = this.panel;
+    if (hit && P && !P.explore && P.step === 0 && P.tabs?.length > 1) P.go(1);
+    return hit;
   }
 
   /** 在后台把场景里所有材质的着色器编好（包括暂时看不见的东西）：它们第一次露面时不再卡一下 */
@@ -595,6 +605,9 @@ export class LiveLayer {
     view.pan.copy(shot.pan);
     this._prevShot = null;
   }
+
+  /** 正在凑近看（实验换了临时机位，还没回到全景） */
+  get looking() { return !!(this.active && (this._prevShot || this._lookExit)); }
 
   exitLook() {
     this.stage.zoomMin = null;

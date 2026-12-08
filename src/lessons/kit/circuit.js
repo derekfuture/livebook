@@ -8,6 +8,7 @@
 //   c.wire('E.+', 'S.a').wire('S.b', 'L.a').wire('L.b', 'E.-');
 //   group.add(c.group); 每帧 c.update(dt)；改了开关/导线后 c.solve()
 import * as THREE from 'three';
+import { wireRoutes } from './wireRoutes.js';
 import { paint, inked, hull, glassEdge, INK } from '../../live/ink.js';
 import { canvasTex, glowTexture } from './props.js';
 
@@ -44,7 +45,8 @@ function solveLinear(A, b) {
 export const splitId = (id) => { const k = id.indexOf('.'); return [id.slice(0, k), id.slice(k + 1)]; };
 
 export class Circuit {
-  constructor() {
+  constructor({ showCurrent = true } = {}) {
+    this.showCurrent = showCurrent;
     this.group = new THREE.Group();
     this.parts = new Map();
     this.wires = [];
@@ -67,9 +69,11 @@ export class Circuit {
 
   get(name) { return this.parts.get(name); }
 
-  /** 连一根导线。opts.lift 导线拱起的高度，opts.color。 */
+  /** 连一根导线。wireGuides 中的 [柱一, 柱二, 转折点] 对反向接线也生效。 */
   wire(a, b, opts = {}) {
-    this.wires.push({ a, b, ...opts });
+    const guide = this.wireGuides?.find(([from, to]) => (a === from && b === to) || (b === from && a === to));
+    const points = guide && (a === guide[0] ? guide[2] : [...guide[2]].reverse());
+    this.wires.push({ a, b, points, ...opts });
     this._dirty = true;
     return this;
   }
@@ -153,23 +157,11 @@ export class Circuit {
     return this.branches.filter((b) => b.part.name === partName && b.main !== false).reduce((s, b) => s + b.I, 0);
   }
 
-  /** 从 from（元件 fromName 上的接线柱）直着拉到 to（另一头接线柱 toId）的路上，有没有压过别的器材（桌面上的投影） */
-  _blocked(fromName, toId, from, to) {
-    const [toName] = splitId(toId);
-    for (const q of this.parts.values()) {
-      if (q.name === fromName) continue;
-      const f = this._footprint(q), last = q.name === toName ? 0.8 : 0.97;          // 另一头的元件：只看接线柱前面那一段（从它自己身上跨过去才算）
-      for (let t = 0.03; t <= last; t += 0.035) {
-        const x = from.x + (to.x - from.x) * t, z = from.z + (to.z - from.z) * t;
-        if (x > f.x0 && x < f.x1 && z > f.z0 && z < f.z1) return true;
-      }
-    }
-    return false;
-  }
-
-  /** 元件在桌面上占的地方（电路坐标里的 x、z 范围），算一次记下来（元件不会挪） */
+  /** 元件在桌面上占的地方（电路坐标里的 x、z 范围），元件挪动时重算 */
   _footprint(p) {
-    if (p._foot) return p._foot;
+    p.group.updateMatrix();
+    if (p._footMatrix?.equals(p.group.matrix)) return p._foot;
+    p._footMatrix = p.group.matrix.clone();
     this.group.updateMatrixWorld(true);
     const inv = this.group.matrixWorld.clone().invert(), m = new THREE.Matrix4(), box = new THREE.Box3(), bb = new THREE.Box3();
     p.group.traverse((o) => {
@@ -188,38 +180,11 @@ export class Circuit {
     this._wireTubes = [];
     this.curves = [];
     const copper = paint(0xe08a3c);
+    const routes = wireRoutes(this);
     for (const w of this.wires) {
-      if (w.draw === false) continue; // 接触处的连接由表笔等实物表示。
-      const a = this.terminalWorld(w.a), b = this.terminalWorld(w.b);
-      // 接电表的导线贴着桌面走，不从表盘前面拱过去挡住刻度
-      const meter = [w.a, w.b].some((t) => ['ammeter', 'voltmeter'].includes(this.parts.get(splitId(t)[0])?.kind));
-      const lift = w.lift ?? (meter ? 0.004 : Math.min(0.028, 0.008 + a.distanceTo(b) * 0.1));
-      const mid = new THREE.Vector3();
-      const exit = (id, at, other) => {
-        const [pn, tn] = splitId(id), p = this.parts.get(pn);
-        const isMeter = ['ammeter', 'voltmeter'].includes(p.kind);
-        if (!isMeter && !['switch', 'lamp'].includes(p.kind) && !(p.kind === 'rheostat' && ['A', 'B'].includes(tn))) return [at.clone().add(new THREE.Vector3(0, lift * 0.6, 0))];
-        const local = new THREE.Vector3(...p.terminals[tn]);
-        const toLocal = p.group.worldToLocal(this.group.localToWorld(other.clone()));
-        const pts = [local.clone().add(new THREE.Vector3(0, 0.003, isMeter ? 0.023 : 0.018))];
-        // 开关：另一头和它差不多齐、在同一侧、中间又没有别的器材（比如旁边的灯）就直接过去——以前也一律从侧面绕到后面再折回来，导线成了一个个尖尖的“N”（反馈 2026-11-15 的截图）；
-        // 另一头在后面、在开关另一侧（要从闸刀上面跨过去）、或者中间隔着别的器材（比如要接到电池另一头），照旧绕到后面走
-        const level = toLocal.z >= -0.02 && toLocal.z < 0.025 && Math.sign(toLocal.x - local.x) === Math.sign(local.x);
-        const around = isMeter ? toLocal.z < 0.025 : toLocal.z < 0.025 && !(level && !this._blocked(pn, id === w.a ? w.b : w.a, at, other));
-        if ((isMeter || p.kind === 'switch') && around) {
-          const x = isMeter ? (toLocal.x < local.x ? -1 : 1) * 0.052 : Math.sign(local.x) * 0.04;
-          const z = isMeter ? 0.035 : 0.018;
-          pts.push(new THREE.Vector3(x, local.y + 0.003, z), new THREE.Vector3(x, local.y + 0.003, -0.035));
-        }
-        return pts.map((v) => this.group.worldToLocal(p.group.localToWorld(v)));
-      };
-      const ap = exit(w.a, a, b), bp = exit(w.b, b, a);
-      mid.copy(ap.at(-1)).lerp(bp.at(-1), 0.5);
-      mid.y = Math.max(ap.at(-1).y, bp.at(-1).y) + lift;
-      if (w.via) mid.add(new THREE.Vector3(...w.via));
-      const points = w.points ? [a, ...w.points.map((p) => new THREE.Vector3(...p)), b] : [a, ...ap, mid, ...bp.reverse(), b];
-      const curve = new THREE.CatmullRomCurve3(points, false, 'centripetal');
-      const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 40, 0.0018, 6, false), w.color ? paint(w.color) : copper);
+      const curve = routes.get(w);
+      if (!curve) continue;
+      const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, Math.max(40, Math.ceil(curve.getLength() / 0.003)), 0.0018, 6, false), w.color ? paint(w.color) : copper);
       tube.castShadow = true;
       tube.raycast = () => {};
       const pick = new THREE.Mesh(new THREE.TubeGeometry(curve, 20, 0.006, 6, false), new THREE.MeshBasicMaterial({ visible: false }));
@@ -230,6 +195,7 @@ export class Circuit {
       this._wireTubes.push(tube);
     }
     // 电流点
+    if (!this.showCurrent) return;
     const MAX = 600;
     if (!this.dots) {
       this.dots = new THREE.InstancedMesh(new THREE.SphereGeometry(0.0013, 6, 4), new THREE.MeshBasicMaterial({ color: 0xfff2a8 }), MAX);
@@ -244,7 +210,7 @@ export class Circuit {
     if (this._dirty) this._buildWires();
     this._t += dt;
     for (const p of this.parts.values()) p.update?.(dt, this._t);
-    if (!this.curves?.length || !this.branches) return;
+    if (!this.showCurrent || !this.curves?.length || !this.branches) return;
     const I = this.wireCurrents || [];
     const m = new THREE.Matrix4();
     let k = 0;

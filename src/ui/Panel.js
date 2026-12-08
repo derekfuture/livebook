@@ -58,6 +58,7 @@ export class Panel {
   /** def：实验定义（predict / conclusion / need…）；返回给实验用的接口。 */
   open(def, { pageLabel, onClose, foldable = false, onFold, book, onStep, closeText = '放回书里 ↩', crumb = null, links = null, figText = null } = {}) {
     const el = this.el;
+    this._revealMo?.disconnect();
     const keep = [...el.querySelectorAll(':scope > .board-ear, :scope > .board-tab')];
     el.innerHTML = '';
     el.append(...keep);
@@ -155,6 +156,13 @@ export class Panel {
       h('div', { class: 'p-tabs' }, tabs),
       h('div', { class: 'p-body' }, s1, s2, s3)].filter(Boolean));          // 空的不要放进去（不然会显示成“null”）
     this.go(0);
+    // 后来才出现、要学生回答或操作的块（想一想的题目、题目的选项……）在矮屏上可能落在面板看得见的范围外：出现时把面板滚到整块看得见。
+    // 所有学科共用；大屏上本来就看得见，不会动（反馈 #44：1280×703 的笔记本上“在哪里作答”）
+    const body = el.querySelector('.p-body');
+    this._revealMo = new MutationObserver((recs) => {
+      for (const { target: t } of recs) if (!t.hidden && !t.classList.contains('p-step') && t.querySelector('button')) this._reveal(t, body);
+    });
+    this._revealMo.observe(body, { subtree: true, attributes: true, attributeFilter: ['hidden'] });
     this.need(def.need || '');
     // 上次的记录：只读地放在数据区下面；盖过章的可以直接掀开结论
     const prev = JSON.parse(localStorage.getItem(`livebook.record.${def.id}`) || 'null');
@@ -196,6 +204,18 @@ export class Panel {
   fold(on) {
     this.el.classList.toggle('folded', on);
     this._onFold?.(on);
+  }
+
+  /** 把面板滚到 t 整块看得见（比可见区高就让它的顶贴着可见区上沿）；本来就整块看得见、或者不在当前这一页，不动 */
+  _reveal(t, body) {
+    requestAnimationFrame(() => {
+      if (t.hidden || !t.isConnected) return;
+      const b = body.getBoundingClientRect(), r = t.getBoundingClientRect(), pad = 12;
+      if (!r.height || (r.top >= b.top && r.bottom <= b.bottom)) return;
+      const fits = r.height <= b.height - 2 * pad;
+      const top = r.top < b.top || !fits ? r.top - b.top - pad : r.bottom - b.bottom + pad;
+      body.scrollBy({ top, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    });
   }
 
   go(i) {

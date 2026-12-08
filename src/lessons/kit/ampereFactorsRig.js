@@ -90,7 +90,7 @@ export function ampereFactorsRig() {
   caption(group, '1.5 Ω 10 W', 0.19, 0.0162, -0.07, 0.063, 0.014);
   wire(group, [at(source, '+'), [-0.12, 0.012, 0.24], at(sw, 'a')], 0xa2503e);
   wire(group, [at(sw, 'b'), [0.005, 0.012, 0.24], at(rheostat, 'A')], 0xa2503e);
-  wire(group, [at(rheostat, 'C'), [0.15, 0.02, 0.13], [0.26, 0.018, 0.19], at(meter, '3')], 0xa2503e);
+  wire(group, [at(rheostat, 'C'), [0.012, 0.053, 0.16], [0.013, 0.01, 0.124], [0.145, 0.01, 0.12], [0.166, 0.01, 0.215], [0.25, 0.016, 0.215], at(meter, '3')], 0xa2503e);
   wire(group, [at(meter, '-'), [0.19, 0.02, 0.06], [0.23, 0.016, -0.07], [0.2225, 0.008, -0.07]], 0x475b71);
   const cables = [],
     plugs = [];
@@ -110,10 +110,10 @@ export function ampereFactorsRig() {
       : [
           [0.1575, 0.008, -0.07],
           [0.13, 0.016, -0.08],
-          [0.12, 0.15, -0.015],
-          [0.09, 0.22, 0.025],
+          [0.12, 0.15, -0.038],
+          [0.09, 0.22, -0.034],
         ];
-    path.push([p.x, 0.22, p.z + 0.018], p.toArray());
+    path.push([p.x + (i ? -0.018 : 0.018), 0.22, p.z + (i ? 0.042 : -0.029)], p.toArray());
     cables[i].geometry.dispose();
     cables[i].geometry = wireGeometry(path, 0.001);
   }

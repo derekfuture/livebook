@@ -6,6 +6,7 @@
 import * as THREE from 'three';
 import { buttons, readout, goals, seg } from './kit/ui.js';
 import { draggable, clamp } from './kit/interact.js';
+import { qaFlow } from './kit/chemlesson.js';
 import { alcoholLamp, stand, beaker } from './kit/props.js';
 import { Particles, steam } from './kit/fx.js';
 import { Noise } from './kit/audio.js';
@@ -35,7 +36,7 @@ export default {
     src: '课本第 2–3 页 · 绪言 开启科学探索之旅',
   },
 
-  create({ tag, look, back }) {
+  create({ tag, look, back, camera }) {
     // 器材摆在 x = −0.1 … 0.3 一带：外面再套一层，把整套器材挪到实验台中间
     const root = new THREE.Group(), group = new THREE.Group();
     group.position.x = -0.085; root.add(group);
@@ -170,16 +171,24 @@ export default {
       },
     };
 
+    // 瓶塞在瓶口前面一点的平面上拖：瓶口沿视线投到这个平面上，才是屏幕上看到瓶口的地方（不然热区会偏到一边）
+    const eye = new THREE.Vector3(), seen = new THREE.Vector3();
+    const mouthSeen = () => {
+      const mouth = flask.localToWorld(new THREE.Vector3(0, NECK1, 0));
+      group.updateMatrixWorld(true); group.worldToLocal(mouth);
+      if (!camera) return mouth.setZ(PLUG_HOME.z);
+      group.worldToLocal(camera.getWorldPosition(eye));
+      const t = (PLUG_HOME.z - eye.z) / (mouth.z - eye.z);
+      return seen.copy(eye).lerp(mouth, t).clone();
+    };
     const pointer = draggable(group, [
       { obj: plug, plane: 'xy', offset: PLUG_HOME.z, keepOffset: true, hint: () => (S.plug === 'in' ? '' : '拖到瓶口，塞上瓶塞'),
         enabled: () => S.plug !== 'in',
         onStart: () => { S.plug = 'hand'; },
         onDrag: (p) => { plug.position.set(p.x, Math.max(0.011, p.y), PLUG_HOME.z); },
-        onEnd: () => {
-          const mouth = flask.localToWorld(new THREE.Vector3(0, NECK1, 0)); group.worldToLocal(mouth);
-          if (Math.hypot(plug.position.x - mouth.x, plug.position.y - mouth.y) < 0.035 && S.u < 0.02) A.plugIn();     // 只看屏幕上下左右（瓶塞拖动的平面在瓶口前面一点）
-          if (S.plug !== 'in') { S.plug = 'table'; plug.position.copy(PLUG_HOME); }
-        } },
+        // 靠近瓶口就轻轻吸过去对准，松手就塞上；离得远松手，瓶塞回到桌上
+        dropzones: [{ name: '瓶口', position: mouthSeen, radius: 0.03, enabled: () => S.u < 0.02, onDrop: () => A.plugIn() }],
+        onEnd: () => { if (S.plug !== 'in') { S.plug = 'table'; plug.position.copy(PLUG_HOME); } } },
       { obj: pick, plane: 'xy', offset: 0, hint: () => (S.u < 0.5 ? '按住往右拖：把烧瓶倒过来' : '往左拖：正过来'),
         onStart: (p) => { S.drag0 = p ? { x: p.x, u: S.u } : null; S.dragging = false; },
         onDrag: (p) => {
@@ -340,6 +349,7 @@ export default {
         ui.status('烧瓶里的水正在<b>沸腾</b>。先<b>点一下酒精灯</b>（盖上灯帽），看看会怎样。');
       },
       update(dt, t) {
+        pointer.update(dt);
         S.u += (S.uTo - S.u) * (S.dragging ? 0 : Math.min(1, dt * 3));
         if (Math.abs(S.uTo - S.u) < 0.002 && !S.dragging) S.u = S.uTo;
         place();
@@ -356,8 +366,29 @@ export default {
           setTimeout(() => { W.q.el.hidden = false; status(`水<b>又沸腾了</b>！它刚才停止沸腾时大约 ${Math.round(S.T0 ?? 98)} ℃。现在重新沸腾，水温比那时——`); }, 1800);
         }
       },
-      dispose() { bubs.dispose(); fog.dispose(); stream.dispose(); sound?.stop(); splash?.stop(); },
-      debug: { S, A },
+      dispose() { pointer.dispose(); bubs.dispose(); fog.dispose(); stream.dispose(); sound?.stop(); splash?.stop(); },
+      debug: {
+        S, A,
+        qa: [
+          ...qaFlow(pointer, [
+            { name: '灯还亮着就塞瓶塞', drag: plug, to: mouthSeen, wait: 0.5 },
+            { name: '核对：没熄灯塞不上', run: () => { if (S.plug !== 'table') throw new Error('酒精灯还亮着，瓶塞却塞上了'); if (plug.position.distanceTo(PLUG_HOME) > 1e-6) throw new Error('瓶塞没回到桌上'); } },
+          ]),
+          // 酒精灯是一组零件：真鼠标点它的玻璃灯身
+          { name: '熄灭酒精灯', wait: 3, mouse: { kind: 'tap', obj: lamp.children[0] }, run: () => A.lamp() },
+          ...qaFlow(pointer, [
+            { name: '核对：灯灭了', run: () => { if (S.lamp) throw new Error('点酒精灯没熄灭'); } },
+            { name: '瓶塞拖到瓶口旁边（差一点）', drag: plug, to: () => mouthSeen().add(new THREE.Vector3(0, 0.06, 0)), wait: 0.5 },
+            { name: '核对：离瓶口远，瓶塞回桌上', run: () => { if (S.plug !== 'table') throw new Error('离瓶口很远也塞上了'); } },
+            { name: '瓶塞拖到瓶口', drag: plug, to: mouthSeen },
+            { name: '核对：塞上了', run: () => { if (S.plug !== 'in') throw new Error('瓶塞拖到瓶口没塞上'); } },
+            { name: '把烧瓶倒过来', run: () => A.invert(1), wait: 2 },
+            { name: '向瓶底浇冷水', hold: cup, wait: 3 },
+            { name: '停止浇水', release: cup, wait: 2.5 },
+            { name: '核对：又沸腾了', run: () => { if (!S.seen.has('pour')) throw new Error('浇冷水后没有重新沸腾'); } },
+          ]),
+        ],
+      },
     };
   },
 };

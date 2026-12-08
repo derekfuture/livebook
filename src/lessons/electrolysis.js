@@ -458,6 +458,7 @@ export default {
         const inNeg = h('input', { type: 'number', step: '0.5', min: '0', max: String(MAX_ML), class: 'read-in', placeholder: '负极' });
         let pending = null;
         const okBtn = h('button', { class: 'go', onclick: () => {
+          if (!pending) return status('先通电收集一些气体，再按“读刻度，记录一组数据”。');
           const a = parseFloat(inPos.value), b = parseFloat(inNeg.value);
           if (!(a >= 0) || !(b >= 0)) return status('两根管的读数都要填。');
           const ea = Math.abs(a - pending.pos), eb = Math.abs(b - pending.neg);
@@ -484,6 +485,7 @@ export default {
         // 想一想 ①：体积比（先摆出学生自己记下的数据）
         const ctx1 = h('div', { class: 'sum-ctx' });
         const q = buttons(['约 2∶1', '约 1∶2', '约 1∶1', '约 8∶1'].map((t, j) => ({ text: t, ghost: true, onClick: () => {
+          if (!rows.length) return status('先读刻度，记下至少一组数据，再来比一比。');
           if (j) { const r = rows[rows.length - 1]; return status(`用你表里的数据算一算：负极那根管里的气体（${r.neg.toFixed(1)} mL）是正极（${r.pos.toFixed(1)} mL）的几倍？`); }
           qBox.hidden = true; done('ratio');
           const last = rows[rows.length - 1];
@@ -496,6 +498,7 @@ export default {
         const q2 = buttons(['由氢、氧两种元素组成', '由氢气和氧气组成', '是一种元素'].map((t, j) => ({ text: t, ghost: true, onClick: () => {
           if (j === 1) return status('水是一种纯净物，里面并没有氢气和氧气；氢气、氧气是通电以后<b>新生成</b>的物质。');
           if (j === 2) return status('水通电分解成了两种不同的物质，说明它不是一种元素。');
+          if (!rows.length) return status('先读刻度，记下至少一组数据。');
           q2Box.hidden = true; done('what');
           const r = rows[rows.length - 1];
           q3title.innerHTML = `课本给的是标准状况下的密度（氢气约 0.09 g/L，氧气约 1.43 g/L）；两管气体在同样的温度和压强下收集，室温让两边的密度按同一比例变小，所以算出的<b>比值</b>不受影响：<br>${r.neg.toFixed(1)} mL 氢气 × 0.09 g/L，${r.pos.toFixed(1)} mL 氧气 × 1.43 g/L。`;
@@ -511,6 +514,7 @@ export default {
         const q3 = buttons(['约 1∶8', '约 2∶1', '约 1∶1', '约 8∶1'].map((t, j) => ({ text: t, ghost: true, onClick: () => {
           if (j === 1) return status('2∶1 是<b>体积</b>比。氢气很轻：同样体积，氢气的质量只有氧气的约 1/16。用密度乘一下看看。');
           if (j) return status('把两边的“体积 × 密度”都算出来，再比一比。');
+          if (!rows.length) return status('先读刻度，记下至少一组数据，再来算质量比。');
           const r = rows[rows.length - 1], mH = r.neg * 0.09, mO = r.pos * 1.43;
           q3Box.hidden = true; next.hidden = false; done('mass');
           status(`对：按标准状况密度估算，氢气约 ${mH.toFixed(2)} mg，氧气约 ${mO.toFixed(2)} mg（室温下实际会少几个百分点，两边一样少），质量比约 1∶${(mO / mH).toFixed(1)}，接近 <b>1∶8</b>。体积比 2∶1，质量比却是 1∶8——两种比不要混。`);

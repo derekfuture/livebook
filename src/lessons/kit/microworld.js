@@ -397,9 +397,14 @@ export function microWorld({ mode = 'holo', place = null, scene = litmusScene() 
 
   // ================= 状态 =================
   let st = {}, openK = 0, opening = false, anchor = null, lastEq = '';
+  // 说明字的节奏（反馈 2026-11-25 #57：“钻进去看那个字，太快了”）：一句说明至少留到读得完——按字数给时间；
+  // 下一句想换上来时，这一句还没到时间，就先留着，同时把反应停在这一刻（周围分子照常晃），读完再接着演。字幕和画面始终对得上。
+  const readTime = (html) => { const n = String(html || '').replace(/<[^>]*>/g, '').replace(/\s+/g, '').length; return n ? Math.min(9, 1 + n * 0.17) : 0; };
+  let capShown = null, capAge = 0, capHold = false;
   let yaw = 0.25, pitch = 0.32, dist = 15.5, dragging = null;
   const look = new THREE.Vector3(0, 2.4, 0), focusAt = new THREE.Vector3(0, 2.4, 0); let zoom = 0;
   const reset = () => {
+    capShown = null; capAge = 0; capHold = false;
     events.forEach((e) => e.temp && cleanTemp(e)); events.length = 0;
     while (molecules.length) removeMol(molecules[0]);
     clearLayer();
@@ -407,8 +412,11 @@ export function microWorld({ mode = 'holo', place = null, scene = litmusScene() 
   };
 
   const step = (dt) => {
-    scene.step(ctx, st, dt);
-    for (const e of [...events]) stepEvent(e, dt);
+    capAge += dt;
+    if (!capHold) {          // 上一句还没读完：反应先停在这一刻
+      scene.step(ctx, st, dt);
+      for (const e of [...events]) stepEvent(e, dt);
+    }
     // 乱动：气体里飞得快、液体里挤着晃
     const film = view.film;
     for (const m of molecules) {
@@ -471,7 +479,10 @@ export function microWorld({ mode = 'holo', place = null, scene = litmusScene() 
     const T = scene.text(ctx, st);
     if (T.eq !== lastEq) { eq.innerHTML = T.eq; lastEq = T.eq; }
     eq.classList.toggle('on', events.length > 0 || !!T.on);
-    cap.innerHTML = T.cap;
+    if (T.cap !== capShown) {
+      if (capShown == null || capAge >= readTime(capShown)) { cap.innerHTML = T.cap; capShown = T.cap; capAge = 0; capHold = false; }
+      else capHold = true;
+    } else capHold = false;
   };
 
   // ================= 视窗的位置、打开 / 关上的动画 =================
@@ -481,10 +492,10 @@ export function microWorld({ mode = 'holo', place = null, scene = litmusScene() 
     if (HOLO) {
       const k = ease(openK);
       dim.style.opacity = k.toFixed(3); dim.style.setProperty('--fx', fxp0 + 'px'); dim.style.setProperty('--fy', fyp0 + 'px');
-      const mid = 430 + (innerWidth - 430) / 2;
-      hud.style.cssText = `left:${mid - 300}px;top:72px;width:600px;opacity:${k}`;
+      const mid = innerWidth > 760 ? 430 + (innerWidth - 430) / 2 : innerWidth / 2, hw = Math.min(600, innerWidth - 24);          // 窄屏：说明字不出画面
+      hud.style.cssText = `left:${mid - hw / 2}px;top:72px;width:${hw}px;opacity:${k}`;
       closeB.style.cssText = `left:${innerWidth - 150}px;top:64px;opacity:${k}`;
-      scale.style.cssText = `left:${mid - 300}px;top:40px;width:600px;opacity:${k}`;
+      scale.style.cssText = `left:${mid - hw / 2}px;top:40px;width:${hw}px;opacity:${k}`;
       if (renderer.domElement.width !== Math.round(innerWidth * Math.min(devicePixelRatio, 2))) renderer.setSize(innerWidth, innerHeight);
       return;
     }

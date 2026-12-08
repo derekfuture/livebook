@@ -56,7 +56,7 @@ function makePear(group) {
   );
   pear.position.set(PEAR_X, 0, PEAR_Z);
   group.add(pear);
-  wire(          // 梨梗：长在梨上（挂在梨下面），一头插进果肉
+  const stem = wire(          // 梨梗：长在梨上（挂在梨下面），一头插进果肉
     pear,
     [
       [0, 0.093, 0],
@@ -66,6 +66,7 @@ function makePear(group) {
     0x6d5438,
     0.0015,
   );
+  stem.geometry.name = 'pear-stem';
   block(group, 0.104, 0.003, 0.097, PEAR_X, 0.0015, PEAR_Z, 0xaea68b);
 }
 

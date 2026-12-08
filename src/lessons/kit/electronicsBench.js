@@ -14,13 +14,15 @@ export function caption(parent, text, x, y, z, w = 0.034, h = 0.011) {
   parent.add(tag);
 }
 export function wireGeometry(points, r = 0.0012) {
-  return new THREE.TubeGeometry(
+  const geometry = new THREE.TubeGeometry(
     new THREE.CatmullRomCurve3(points.map((p) => (Array.isArray(p) ? new THREE.Vector3(...p) : p))),
     Math.max(22, points.length * 6),
     r,
     7,
     false,
   );
+  geometry.name = 'bench-wire';
+  return geometry;
 }
 export function wire(parent, points, color, r) {
   const obj = new THREE.Mesh(wireGeometry(points, r), paint(color));

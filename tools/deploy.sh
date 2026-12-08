@@ -156,6 +156,13 @@ sync_home() {
   else echo "主目录没能自动同步（可能有未提交的改动），请在 $home 运行 git pull --ff-only"; fi
   return 0
 }
+# 首页入口对上以后，CDN 还可能有节点短时间发旧页面；线上验站没过就等一分钟再验一次，两次都不过才算失败。
+verify_live() {
+  node tools/verify-site.mjs "$site" ${changed[@]+"${changed[@]}"} && return
+  echo '线上验站没过，可能还有 CDN 节点在发旧页面，60 秒后再验一次。'
+  sleep 60
+  node tools/verify-site.mjs "$site" ${changed[@]+"${changed[@]}"}
+}
 wait_online() {
   local entry deadline remaining delay
   entry=$(python3 -c 'import re; print(re.search(r"<script\b[^>]*type=\"module\"[^>]*src=\"([^\"]+)\"", open("dist/index.html").read())[1])')
@@ -202,5 +209,5 @@ if [[ $mode == dry-run ]]; then echo 'dry-run 通过'; exit 0; fi
 step 推送并确认远端 push_main
 step 部署 wrangler pages deploy "$root/dist" --project-name livebook --branch main --commit-hash "$rev" --commit-dirty=false
 step 等待线上入口 wait_online
-step 线上验站 node tools/verify-site.mjs "$site" ${changed[@]+"${changed[@]}"}
+step 线上验站 verify_live
 step 同步主目录 sync_home

@@ -106,17 +106,17 @@ export default {
     const extTag = tag('', 'pill');
     const wireMat = paint(0xe08a3c);
     let wires = [];
-    const wire = (pts) => { const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map((p) => new THREE.Vector3(...p))), 40, 0.0014, 6, false), wireMat); group.add(m); wires.push(m); };
+    const wire = (pts) => { const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map((p) => new THREE.Vector3(...p))), 40, 0.0014, 6, false), wireMat); m.name = "circuit-lead"; group.add(m); wires.push(m); };
     const buildWires = () => {
       wires.forEach((m) => { group.remove(m); m.geometry.dispose(); }); wires = [];
       const top = CY * 2 + 0.013;
       wire([[-0.05 - 0.108 * 0.8, 0.018 * 0.8, 0.1096], [-0.15, 0.03, 0.12], [-0.15, 0.04, 0.06], [-CX - 0.018, top + 0.01, 0.01], [-CX - 0.018, top, 0.01]]);       // 电源 − → 左容器左端
-      wire([[-CX + 0.018, top, 0.01], [-0.04, top + 0.03, 0.02], [CX - 0.018, top + 0.03, 0.02], [CX - 0.018, top, 0.01]]);           // 左容器 → 右容器
-      wire([[CX + 0.018, top, 0.01], [CX + 0.018, top + 0.01, 0.01], [0.155, top + 0.01, 0.04], [0.15, 0.03, 0.06], [0.08 + 0.022, 0.02, 0.09]]);                                                   // 右容器 → 开关
+      wire([[-CX + 0.018, top, 0.01], [-CX + 0.018, top + 0.002, 0.037], [-CX + 0.024, 0.009, 0.049], [-0.052, 0.005, 0.057], [0.052, 0.005, 0.057], [CX - 0.024, 0.009, 0.049], [CX - 0.018, top + 0.002, 0.037], [CX - 0.018, top, 0.01]]);           // 左容器 → 右容器
+      wire([[CX + 0.018, top, 0.01], [CX + 0.023, top + 0.01, 0.017], [0.155, top + 0.01, 0.04], [0.15, 0.03, 0.06], [0.08 + 0.022, 0.02, 0.09]]);                                                   // 右容器 → 开关
       wire([[0.08 - 0.022, 0.02, 0.09], [0.055, 0.025, 0.12], [0.0364, 0.025, 0.12], [-0.05 + 0.108 * 0.8, 0.018 * 0.8, 0.1096]]);                                                 // 开关 → 电源 +
       if (S.mode === 'I' && S.ext) {
         wire([[CX - 0.018, top, 0.01], [CX - 0.02, top + 0.03, 0.01], [CX - 0.007, CY * 2 + 0.053, 0.01]]);
-        wire([[CX + 0.018, top, 0.01], [CX + 0.02, top + 0.03, 0.01], [CX + 0.017, CY * 2 + 0.053, 0.01]]);
+        wire([[CX + 0.018, top, 0.01], [CX + 0.017, top + 0.03, 0.002], [CX + 0.017, CY * 2 + 0.053, 0.01]]);
       }
       ext.position.set(CX + 0.005, S.ext ? CY * 2 + 0.045 : 0.009, S.ext ? 0.01 : 0.061);
       ext.visible = S.mode === 'I';

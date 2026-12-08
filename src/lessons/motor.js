@@ -95,7 +95,7 @@ export default {
 
     const wires = [];
     const wireMat = paint(0xe08a3c);
-    const wire = (pts) => { const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map((p) => new THREE.Vector3(...p))), 30, 0.0013, 6, false), wireMat); group.add(m); wires.push(m); };
+    const wire = (pts) => { const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map((p) => new THREE.Vector3(...p))), 30, 0.0013, 6, false), wireMat); m.name = "circuit-lead"; group.add(m); wires.push(m); };
     const buildWires = () => {
       wires.forEach((m) => { group.remove(m); m.geometry.dispose(); }); wires.length = 0;
       if (S.scene === 'rod') { wire([[-0.03, 0.022, 0.09], [-0.05, 0.02, 0.1], [-0.06 - 0.022, 0.02, 0.11]]); wire([[0.03, 0.022, 0.09], [0.05, 0.02, 0.1], [0.13, 0.03, 0.13], [0.119, 0.022, 0.135], [0.08 + 0.052 * 0.75, 0.018 * 0.75, 0.119]]); }

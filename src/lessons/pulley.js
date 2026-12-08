@@ -49,7 +49,7 @@ export default {
       S.start = { load: R.info.loadTop, end: R.info.end.y };
     };
     build();
-    const smax = () => RIG[S.kind].n * 0.08;     // 钩码最多升高 8 cm
+    const smax = () => Math.min(RIG[S.kind].n * 0.08, R.info.sMax);     // 钩码最多升高 8 cm；滑轮组甲的测力计竖直往上，拉到横梁旁就停
     const pointer = draggable(outer, [{ obj: pick, plane: 'xy', offset: 0, onStart: (p) => { start = p.y - (RIG[S.kind].down ? -S.s : S.s); S.drop?.(); }, onDrag: (p) => { const d = p.y - start; S.s = clamp(RIG[S.kind].down ? -d : d, 0, smax()); } }]);
     const layout = () => {
       R.info.set(S.s);
@@ -65,7 +65,7 @@ export default {
     layout();
 
     return {
-      group: outer,
+      group: new THREE.Group().add(outer),          // 外面再套一层：测试脚本按第一层子节点（outer）的坐标算鼠标落点
       size: { w: 0.3, d: 0.08, h: 0.86 },
       view: { elev: 4, azim: 0, lookY: 0.46, margin: 0.98 },
       pointer,
@@ -99,11 +99,27 @@ export default {
         };
         ui.controls.append(kind.el, buttons([{ text: '读拉力并记录…', onClick: ask }, { text: '放下钩码', ghost: true, onClick: () => { S.s = 0; S.drop?.(); } }]).el, choices.el, note('<b>拖动测力计</b>把钩码匀速提起来。钩码共 2 N，动滑轮重 0.2 N。'));
         ui.data.append(tb.el);
-        W = { status: (m) => ui.status(m), goal: goals(ui, [['direct', '直接用测力计提起钩码'], ['fixed', '用定滑轮提起钩码'], ['movable', '用动滑轮提起钩码'], ['g3', '用滑轮组提起钩码']]) };
+        W = { kindSel: kind, status: (m) => ui.status(m), goal: goals(ui, [['direct', '直接用测力计提起钩码'], ['fixed', '用定滑轮提起钩码'], ['movable', '用动滑轮提起钩码'], ['g3', '用滑轮组提起钩码']]) };
         ui.status('先直接用测力计把钩码提起来：拖动测力计向上。');
       },
       update() { layout(); },
-      debug: { S },
+      debug: {
+        S,
+        get rig() { return R; },
+        // 每种装置：换上 → 拖测力计把钩码提起 5 cm → 核对每段绳子都竖直（拉力竖直向上或向下）
+        qa: KINDS.flatMap((k, i) => {
+          const lift = () => { const d = RIG[k].n * 0.05; return pick.position.clone().add(new THREE.Vector3(0, RIG[k].down ? -d : d, 0)); };
+          return [
+            { name: `换${RIG[k].label}`, run: () => W.kindSel.el.querySelectorAll('button')[i].click() },
+            { name: `${RIG[k].label}：拉测力计`, mouse: { kind: 'drag', obj: pick, to: lift }, run: () => { const it = pointer.items()[0]; it.onStart(pick.position.clone()); it.onDrag(lift()); it.onEnd?.(true); } },
+            { name: `${RIG[k].label}：绳子都竖直`, run: () => {
+              if (R.info.h < 0.03) throw new Error('钩码没有被提起来');
+              const a = R.group.children.find((o) => o.isLine).geometry.attributes.position;
+              for (let j = 1; j < a.count; j++) if (Math.hypot(a.getX(j) - a.getX(j - 1), a.getY(j) - a.getY(j - 1)) > 0.02 && Math.abs(a.getX(j) - a.getX(j - 1)) > 1e-6) throw new Error(`有一段绳子是斜的（第 ${j} 段）`);
+            } },
+          ];
+        }),
+      },
     };
   },
 };

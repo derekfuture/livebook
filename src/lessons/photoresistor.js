@@ -155,6 +155,7 @@ export default {
       return say('移开手、关闭强光，恢复室内自然光后再读表。', hand);
     }
     pair = meterProbes(circuit, ['P.a', 'P.b', 'R.a', 'R.b'], {
+      obstacles: [sandpaper, lampBase],
       changed(reason) {
         enter();
         stable = 0;

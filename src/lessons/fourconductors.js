@@ -109,6 +109,21 @@ export default {
         changed,
         allow: () => '',
         mayLift: () => '',
+        bearing(name, target) {
+          if (!target) return name === 'red' ? -Math.PI / 2 : Math.PI / 2;
+          if (target.startsWith('a.')) return target === 'a.a' ? 3 * Math.PI / 4 : Math.PI;
+          if (target.startsWith('c.') || (target.startsWith('b.') && name === 'black')) return Math.PI / 2;
+          return 0;
+        },
+        guides(name, target) {
+          if (!target?.startsWith('a.')) return;
+          // 最后排的两柱由右侧绕入。去左柱的线走外圈，右柱的线走内圈。
+          return target === 'a.a'
+            ? [[0.13,0.007,0.30],[0.29,0.006,0.30],[0.316,0.006,0.25],[0.316,0.006,-0.165],
+              [0.291,0.006,-0.179],[-0.219,0.006,-0.174]]
+            : [[0.222,0.007,0.281],[0.288,0.006,0.265],[0.298,0.006,0.23],[0.298,0.006,-0.143],
+              [0.279,0.006,-0.159],[0.016,0.006,-0.159]];
+        },
         bounds: { x: [-0.33, 0.33], z: [-0.32, 0.32] },
         homes: { red: [0.12, 0.001, 0.16], black: [0.23, 0.001, 0.16] },
       },
