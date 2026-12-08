@@ -4890,6 +4890,12 @@
     "fig": "Section B 1b",
     "sec": "Unit 7 A Day to Remember",
     "cap": "Section B 1b · 翻开活页"
+   },
+   "u8duck": {
+    "title": "The Ugly Duckling（丑小鸭）",
+    "fig": "Section B 1b",
+    "sec": "Unit 8 Once upon a Time",
+    "cap": "Section B 1b · 翻开活页"
    }
   },
   "spots": [
@@ -4913,6 +4919,18 @@
      273,
      161,
      287
+    ],
+    "label": "Section B 1b · 翻开活页",
+    "noFigure": true
+   },
+   {
+    "lesson": "u8duck",
+    "page": 70,
+    "bbox": [
+     258,
+     282,
+     371,
+     301
     ],
     "label": "Section B 1b · 翻开活页",
     "noFigure": true
