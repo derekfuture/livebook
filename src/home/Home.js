@@ -3,10 +3,10 @@ import { viewport } from '../ui/viewport.js';
 //   物理：一块三棱镜，一束白光从后面照进去，另一边在桌上散开成一道彩虹（按折射定律算的：红光偏折最少、紫光最多）；
 //   化学：一只锥形瓶，瓶里是蓝色的硫酸铜溶液；
 //   地理：一个复古的桌面地球仪（黄铜子午圈、胡桃木底座），球面就是地理世界那颗地球：按此刻真实的太阳分出昼夜，夜里亮着城市灯光。
-//   英语：一座木头的小剧场（拱顶台口描金边、红丝绒幕布、一排脚灯），台上摊着一本书——英语阅读活页就是从书页上长出来的小剧场。
+//   英语：三块写着字母的木头积木，B、C 并排，A 摞在上面——说到英语，谁都先想到 ABC。
 //   桌签上写着科目、几册、几张活页。
 // 各科一前一后错开着往两边排（物理在前、化学在后、地理在前……；超过 6 科排成前后两排），科目多了镜头往后退一点就都装得下——不像书架那样一层一层往上摞、书越来越小。
-// 指着一科：那一摞书像扑克牌一样错开一点，那件东西动一下（三棱镜转一点、彩虹跟着摆；瓶子晃一晃，像振荡；地球仪转起来；小剧场的幕布往两边收、脚灯和书页亮起来）。
+// 指着一科：那一摞书像扑克牌一样错开一点，那件东西动一下（三棱镜转一点、彩虹跟着摆；瓶子晃一晃，像振荡；地球仪转起来；上面那块积木 A 跳起来转四分之一圈，换成小写 a 朝前）。
 // 点一科：物理、化学——这一摞在桌上摊开成一排（下面一张小纸条：翻到哪、活页做了几张）；点一本，它落到书桌中间，和书里一开始的样子一模一样，
 //   别的书收回那一摞，就在这个舞台上换成书里那本书。地理——屋里的窗光暗下去、变成夜空，星星出来，地球仪的球离开铜圈飞起来、越来越大，
 //   正好飞到地理世界里地球的位置、大小和朝向，换页面时两个叠在一起；从地理世界回来倒着放：地球落回铜圈，屋里的光再亮起来。
@@ -16,6 +16,7 @@ import { viewport } from '../ui/viewport.js';
 // 屏幕上还有：继续上次 / 接着学（两张便签）、搜一节课或一张活页、活页总览。
 import { feedbackButton, githubButton } from '../ui/community.js';
 import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { getBook, bookList, bookHref, getManifest, fileUrl, OFFLINE } from '../content/index.js';
 import { offlineButton } from './offlinePack.js';
 import { FEATURES } from '../features.js';
@@ -136,7 +137,7 @@ export async function bootHome(stage, { enterBook = null, enterWorld = null } = 
     s.sp = Math.max(...items.filter((g) => g.userData.s === s).map((g) => g.userData.W)) + 0.14;          // 摊开时一本和一本之间
     const level = (b) => (/年级/.test(b.vol) ? 0 : 1);          // 学段：初中（几年级）、高中（必修、选择性必修）
     s.levels = [...new Set(s.books.map(level))].sort().map((lv) => s.books.filter((b) => level(b) === lv));
-    s.thing = s.name === '物理' ? prismThing() : s.name === '化学' ? flaskThing() : s.name === '地理' ? deskGlobe() : s.name === '数学' ? compassThing() : s.name === '英语' ? theatreThing() : null;
+    s.thing = s.name === '物理' ? prismThing() : s.name === '化学' ? flaskThing() : s.name === '地理' ? deskGlobe() : s.name === '数学' ? compassThing() : s.name === '英语' ? abcThing() : null;
     if (s.thing) { s.thing.position.set(THING.x, 0, THING.z); s.thing.scale.setScalar(THING_S); root.add(s.thing); }
   }
 
@@ -614,59 +615,51 @@ function tentCard(s) {
 // ================= 每一科的那件东西（底面落在 y = 0；userData.tick(dt, hot, time)：hot = 0 平时，1 指着它） =================
 
 /**
- * 英语：一座木头的小剧场。拱顶的木台口描着金边，两边垂着红丝绒幕布，后面是夜蓝的天幕，台口边一排小脚灯，台上摊着一本书。
- * 英语阅读活页就是这样一个从书页上长出来的小剧场。指着它：幕布往两边收，脚灯和书页亮起来。
+ * 英语：三块写着字母的木头积木——B、C 并排，A 摞在上面。说到英语，谁都先想到 ABC，就像说到地理先想到地球仪。
+ * 前后两面写大写、左右两面写小写；指着它：上面的 A 跳起来、转四分之一圈落回去（A 和 a 轮着朝前），下面两块跟着一颤。
  */
-function theatreThing() {
-  const g = new THREE.Group(), all = new THREE.Group(); g.add(all); all.rotation.y = -0.28;          // 稍微侧过来一点，看得见台口的厚度
-  const M = (color, roughness = 0.6, metalness = 0, extra = {}) => new THREE.MeshStandardMaterial({ color, roughness, metalness, ...extra });
-  const wood = M(0x6a3b22, 0.5), woodDark = M(0x3a2214, 0.6), floorM = M(0xa0703f, 0.55), gold = M(0xdcae55, 0.3, 0.72);
-  const velvet = M(0xa31d2a, 0.74);          // 红丝绒（用普通材质：首页不多编一个着色器）
-  const skyM = M(0x2c3d5c, 0.85, 0, { emissive: 0x3a5584, emissiveIntensity: 0.05 });
-  const pageM = M(0xfff3da, 0.7, 0, { emissive: 0xffd9a0, emissiveIntensity: 0.12 });
-  const bulbM = M(0xfff0c8, 0.35, 0, { emissive: 0xffc46a, emissiveIntensity: 0.3 });
-  const add = (geo, m, x, y, z, parent = all) => { const o = new THREE.Mesh(geo, m); o.position.set(x, y, z); o.castShadow = o.receiveShadow = true; parent.add(o); return o; };
-  const W = 0.2, D = 0.12, H0 = 0.034;          // 台子宽、深、高
-  const OW = 0.15, OH = 0.13, RY = 0.03;          // 台口里面的宽、高（到拱顶）、拱的高
-  add(new THREE.BoxGeometry(W, H0, D), wood, 0, H0 / 2, 0);          // 台子
-  add(new THREE.BoxGeometry(W + 0.008, 0.006, D + 0.008), woodDark, 0, 0.003, 0);          // 台脚一圈深色木线
-  add(new THREE.BoxGeometry(W - 0.012, 0.002, D - 0.014), floorM, 0, H0 + 0.001, -0.002);          // 台面
-  add(new THREE.BoxGeometry(OW + 0.012, OH * 0.6, 0.004), skyM, 0, H0 + OH * 0.3, -D / 2 + 0.024);          // 天幕（夜蓝）：矮一点、靠前一点，从桌子上方看过去藏在台口后面
-  // 台口：一整块木板，中间挖出一个拱顶的口子，顶上微微拱起
-  const FW = W + 0.012, FH = OH + 0.036, zf = D / 2 - 0.012, ya = OH - RY;
-  const sh = new THREE.Shape();
-  sh.moveTo(-FW / 2, 0); sh.lineTo(-OW / 2, 0); sh.lineTo(-OW / 2, ya);
-  sh.absellipse(0, ya, OW / 2, RY, Math.PI, 0, true);          // 口子的拱顶：从左边绕过顶到右边
-  sh.lineTo(OW / 2, 0); sh.lineTo(FW / 2, 0); sh.lineTo(FW / 2, FH - 0.016);
-  sh.quadraticCurveTo(0, FH + 0.014, -FW / 2, FH - 0.016); sh.lineTo(-FW / 2, 0);
-  add(new THREE.ExtrudeGeometry(sh, { depth: 0.01, bevelEnabled: true, bevelThickness: 0.0015, bevelSize: 0.0015, bevelSegments: 2, curveSegments: 28 }), wood, 0, H0, zf);
-  // 金边：沿着口子描一圈，顶上一颗金色的小饰
-  const edge = [new THREE.Vector3(-OW / 2, 0, 0)]; for (let i = 0; i <= 24; i++) { const a = Math.PI - (i / 24) * Math.PI; edge.push(new THREE.Vector3(Math.cos(a) * OW / 2, ya + Math.sin(a) * RY, 0)); } edge.push(new THREE.Vector3(OW / 2, 0, 0));
-  add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(edge, false, 'centripetal'), 80, 0.0022, 6, false), gold, 0, H0, zf + 0.0125);
-  const crest = []; for (let i = 0; i <= 20; i++) { const t = i / 20, x = -FW / 2 + t * FW; crest.push(new THREE.Vector3(x * 0.96, (FH - 0.016) + (1 - (2 * t - 1) ** 2) * 0.015 - 0.004, 0)); }
-  add(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(crest), 40, 0.0018, 6, false), gold, 0, H0, zf + 0.0125);
-  add(new THREE.SphereGeometry(0.0055, 14, 10), gold, 0, H0 + FH + 0.004, zf + 0.006);
-  // 两扇幕布：一道道竖褶（半个圆柱，鼓的一面朝外）；平时收在两边、露出中间的台，指着它时再往两边收
-  const fold = new THREE.CylinderGeometry(0.0068, 0.0068, 1, 12, 1, true, 0, Math.PI), n = 5;
-  const panels = [-1, 1].map((sx) => {
-    const folds = []; for (let i = 0; i < n; i++) { const f = add(fold, velvet, 0, H0 + ya / 2 + 0.002, zf - 0.005); f.scale.y = ya + 0.004; f.rotation.y = -Math.PI / 2; folds.push(f); }
-    return { sx, folds };
-  });
-  const place = (k) => { for (const P of panels) P.folds.forEach((f, i) => { f.position.x = P.sx * (OW / 2 - 0.006 - i * 0.0085 * (1 - 0.5 * k)); }); };
-  place(0);
-  // 脚灯：台口里沿一排小灯
-  const bulbs = []; for (let i = 0; i < 7; i++) bulbs.push(add(new THREE.SphereGeometry(0.0034, 10, 8), bulbM, -OW / 2 + 0.018 + i * ((OW - 0.036) / 6), H0 + 0.0035, zf - 0.012));
-  // 台上一本摊开的书
-  const book = new THREE.Group(); book.position.set(0, H0 + 0.003, -0.006); book.rotation.y = 0.12; all.add(book);
-  for (const sx of [-1, 1]) {
-    const cover = add(new THREE.BoxGeometry(0.035, 0.003, 0.046), M(0x2f5d73, 0.6), sx * 0.0175, 0.001, 0, book); cover.rotation.z = -sx * 0.1;
-    const page = add(new THREE.BoxGeometry(0.032, 0.002, 0.042), pageM, sx * 0.0165, 0.004, 0, book); page.rotation.z = -sx * 0.13;
-  }
-  let k = 0;
+function abcThing() {
+  const g = new THREE.Group(), all = new THREE.Group(); g.add(all); all.rotation.y = -0.18;
+  const S = 0.075, H = S / 2;          // 一块积木的边长（三块摞起来跟旁边的地球仪差不多高）
+  const INK = { A: '#8b2c2a', B: '#25406a', C: '#2e5b3b' };          // 老式字母积木的三种字色：暗红、藏青、墨绿
+  let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;          // 木纹每次画得一样
+  const TEX = new Map();
+  const face = (ch, ink) => {
+    const key = ch + ink; if (TEX.has(key)) return TEX.get(key);
+    const c = document.createElement('canvas'); c.width = c.height = 256; const x = c.getContext('2d');
+    const bg = x.createLinearGradient(0, 0, 256, 256); bg.addColorStop(0, '#efdcb4'); bg.addColorStop(1, '#e2c592'); x.fillStyle = bg; x.fillRect(0, 0, 256, 256);          // 浅色木头
+    for (let i = 0; i < 16; i++) { const y0 = rnd() * 256; x.strokeStyle = `rgba(140, 95, 45, ${0.05 + rnd() * 0.07})`; x.lineWidth = 1 + rnd() * 2.5; x.beginPath(); x.moveTo(-10, y0); x.bezierCurveTo(80, y0 + (rnd() - 0.5) * 14, 170, y0 + (rnd() - 0.5) * 14, 266, y0 + (rnd() - 0.5) * 10); x.stroke(); }          // 木纹
+    x.strokeStyle = ink; x.globalAlpha = 0.85; x.lineWidth = 6; x.strokeRect(22, 22, 212, 212); x.globalAlpha = 1;          // 一圈细框
+    if (ch) { x.fillStyle = ink; x.font = `600 ${ch === ch.toUpperCase() ? 168 : 182}px Georgia, "Times New Roman", serif`; x.textAlign = 'center'; x.textBaseline = 'alphabetic'; const m = x.measureText(ch); x.fillText(ch, 128, 128 + (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2); }
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; TEX.set(key, t); return t;
+  };
+  const geo = new RoundedBoxGeometry(S, S, S, 3, S * 0.09);
+  const block = (up, low, ink) => {
+    const M = (ch) => new THREE.MeshStandardMaterial({ map: face(ch, ink), roughness: 0.62 }), plain = M('');
+    const m = new THREE.Mesh(geo, [M(low), M(low), plain, plain, M(up), M(up)]);          // +x −x +y −y +z −z
+    m.castShadow = m.receiveShadow = true; all.add(m); return m;
+  };
+  const B = block('B', 'b', INK.B), C = block('C', 'c', INK.C), A = block('A', 'a', INK.A);
+  B.position.set(-S * 0.56, H, 0.004); B.rotation.y = 0.07;
+  C.position.set(S * 0.56, H, -0.008); C.rotation.y = -0.12;
+  const AY = S + H; A.position.set(-0.002, AY, -0.002); A.rotation.y = 0.16;
+  const ease = (t) => t * t * (3 - 2 * t);
+  let hop = -1, land = -1, from = 0, was = false;
   g.userData.tick = (dt, hot) => {
-    k += (Math.min(1, hot) - k) * Math.min(1, dt * 3.5);
-    place(k);
-    bulbM.emissiveIntensity = 0.3 + 1.1 * k; pageM.emissiveIntensity = 0.12 + 0.5 * k; skyM.emissiveIntensity = 0.05 + 0.25 * k;
+    const on = hot > 0.5;
+    if (on && !was && hop < 0 && land < 0) { hop = 0; from = A.rotation.y; }          // 刚指上：A 跳一下
+    was = on;
+    if (hop >= 0) {
+      hop += dt / 0.6; const p = Math.min(1, hop);
+      A.position.y = AY + Math.sin(Math.PI * p) * S * 0.85; A.rotation.y = from - (Math.PI / 2) * ease(p);
+      if (p >= 1) { hop = -1; land = 0; }
+    }
+    if (land >= 0) {          // 落下来：下面两块一颤
+      land += dt; const k = land > 0.6 ? 0 : Math.exp(-land * 9) * Math.sin(land * 34) * 0.05;
+      for (const m of [B, C]) { m.scale.y = 1 - k; m.position.y = H * (1 - k); }
+      A.position.y = AY - S * k;
+      if (land > 0.6) land = -1;
+    }
   };
   return g;
 }
