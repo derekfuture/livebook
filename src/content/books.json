@@ -4879,6 +4879,12 @@
   "title": "英语 七年级下册",
   "base": "/books/yingyu-7x/",
   "lessons": {
+   "u1elephant": {
+    "title": "My Favourite Animal: The Elephant（我最喜欢的动物：大象）",
+    "fig": "Section B 1b",
+    "sec": "Unit 1 Animal Friends",
+    "cap": "Section B 1b · 翻开活页"
+   },
    "u5world": {
     "title": "What is happening around the world right now?（此刻的世界）",
     "fig": "Section B 1b",
@@ -4899,6 +4905,18 @@
    }
   },
   "spots": [
+   {
+    "lesson": "u1elephant",
+    "page": 14,
+    "bbox": [
+     70,
+     228,
+     250,
+     251
+    ],
+    "label": "Section B 1b · 翻开活页",
+    "noFigure": true
+   },
    {
     "lesson": "u5world",
     "page": 46,
@@ -4948,6 +4966,12 @@
     "sec": "Unit 2 Home Sweet Home",
     "cap": "Section B 1b · 翻开活页"
    },
+   "u4bees": {
+    "title": "We Can’t Live Without Bees",
+    "fig": "Section B 1b",
+    "sec": "Unit 4 Amazing Plants and Animals",
+    "cap": "Section B 1b · 翻开活页"
+   },
    "u7future": {
     "title": "Ready for Tomorrow?（明天会怎样）",
     "fig": "Section B 1b",
@@ -4970,6 +4994,18 @@
      151,
      440,
      177
+    ],
+    "label": "Section B 1b · 翻开活页",
+    "noFigure": true
+   },
+   {
+    "lesson": "u4bees",
+    "page": 44,
+    "bbox": [
+     131,
+     155,
+     343,
+     185
     ],
     "label": "Section B 1b · 翻开活页",
     "noFigure": true
@@ -5005,6 +5041,12 @@
   "title": "英语 八年级下册",
   "base": "/books/yingyu-8x/",
   "lessons": {
+   "u2fire": {
+    "title": "A Cooking Accident（一次做饭事故）",
+    "fig": "Section B 1b",
+    "sec": "Unit 2 Stay Healthy",
+    "cap": "Section B 1b · 翻开活页"
+   },
    "u4peak5": {
     "title": "Reaching New Heights（登上珠峰）",
     "fig": "Section B 1b",
@@ -5031,6 +5073,18 @@
    }
   },
   "spots": [
+   {
+    "lesson": "u2fire",
+    "page": 24,
+    "bbox": [
+     193,
+     190,
+     323,
+     208
+    ],
+    "label": "Section B 1b · 翻开活页",
+    "noFigure": true
+   },
    {
     "lesson": "u4peak5",
     "page": 44,
@@ -5086,6 +5140,12 @@
   "title": "英语 九年级上册",
   "base": "/books/yingyu-9s/",
   "lessons": {
+   "u2seeds": {
+    "title": "The Inspiring Seed Scientist",
+    "fig": "Section B 1b",
+    "sec": "Unit 2 Inspiring People",
+    "cap": "Section B 1b · 翻开活页"
+   },
    "u5paper": {
     "title": "An Invention That Changed the World（造纸术）",
     "fig": "Section B 1b",
@@ -5112,6 +5172,18 @@
    }
   },
   "spots": [
+   {
+    "lesson": "u2seeds",
+    "page": 24,
+    "bbox": [
+     176,
+     160,
+     344,
+     183
+    ],
+    "label": "Section B 1b · 翻开活页",
+    "noFigure": true
+   },
    {
     "lesson": "u5paper",
     "page": 54,
