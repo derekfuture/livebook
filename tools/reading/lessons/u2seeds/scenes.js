@@ -423,7 +423,7 @@
       SX.zy = sdPerson(HP, { ...zyLook, pack: 0x7d7454 }); SX.zy.pack.visible = false;
       SX.mem = sdPerson(HP, zyLook);
       { const pm = sdInk(M(0xffffff, 0.6)); pm.color.set(LESSON_ACCENT); pm.userData.base = pm.color.clone(); pm.emissive = new THREE.Color(LESSON_ACCENT); pm.emissiveIntensity = 0.35; SX.palm = joint(SX.zy.hand[0], 0, -0.03 * HP, 0.008); const dot = new THREE.IcosahedronGeometry(0.0016, 0); for (let k = 0; k < 7; k++) { const a = k * 0.9; const s = mesh(dot, pm, SX.palm, Math.cos(a) * 0.0028 * (k % 3 ? 1 : 0.4), 0.001 * (k % 2), Math.sin(a) * 0.0028 * (k % 3 ? 1 : 0.4)); s.scale.set(1.3, 0.8, 1); s.raycast = THREE.Mesh.prototype.raycast; } SX.palm.visible = false; SX.palm.scale.setScalar(0.001); }          // 手心里的一小把种子
-      SX.hold = joint(SX.zy.hand[0], 0, -0.028 * HP, 0.006);          // 手里拿罐子的位置
+      SX.hold = joint(SX.zy.hand[0], 0, -0.014 * HP, 0);          // 手里拿罐子的位置：手心（罐子怎么摆见 xjarGrip）
       const ST = [{ top: 0x8a3b3b, legs: 0x3a3e48, pack: 0x5a5e44, hair: 0x15110f, skin: 0xc99a74, note: 0x4f6a7a }, { top: 0x3f6a6a, legs: 0x4a4038, pack: 0x7a5a3a, hair: 0x15110f, skin: 0xbf8f6a, braid: true, woman: true, short: false, note: 0x8a5a3a },
         { top: 0xb48a3a, legs: 0x2e3440, pack: 0x4e5a6a, hair: 0x1a1412, skin: 0xc4946e, note: 0x5a6a4a }, { top: 0x5a4a6e, legs: 0x3e3a36, pack: 0x6a6a5a, hair: 0x15110f, skin: 0xcf9f78, pony: true, woman: true, short: false, note: 0x7a4a4a }];
       SX.team = ST.map((o) => sdPerson(HP * (o.woman ? 0.96 : 1), { ...o, jacket: true, zip: 0x2a2a2a }));
@@ -501,7 +501,12 @@
     const gather = (F, q) => { sdTurn(F, q.x, q.z); F.pointT = q; F.pointI = 0; poseSet(F, { crouch: 1, lean: 0.85, bow: 0.8, hold: 0.5, point: 1 }); setFace(F, 'focus'); };
     const plant4 = (i) => { const [x, z] = PL4[i]; return sdV(x, FLR + 0.014, z); };
     const pluck = () => sdV(PLUCK.x, hPlat(PLUCK.x, PLUCK.z) + 0.014, PLUCK.z);
-    const xjarTo = (where) => { if (where === 'hand') { SX.hold.add(SX.xjar); SX.xjar.position.set(0, -0.016, 0.002); SX.xjar.rotation.set(Math.PI, 0, 0); SX.xjar.scale.setScalar(1.35); } else sdJarHome(SX.xTo >= 1); };
+    const GQ = [new THREE.Quaternion(), new THREE.Quaternion()], GV = new V3();
+    const xjarGrip = () => {          // 罐子拿在手里：罐身竖着（不跟着胳膊倒），贴着手心——罐子中心在手心前面差不多一个罐子半径（原来挂在指尖外面一截，胳膊一伸直就像隔空托着）
+      SX.hold.updateWorldMatrix(true, false); const q = SX.hold.getWorldQuaternion(GQ[0]).invert().multiply(SX.zy.root.getWorldQuaternion(GQ[1])), k = SX.xjar.scale.x;
+      SX.xjar.quaternion.copy(q); GV.set(0, -0.0078 * k, 0).applyQuaternion(q); SX.xjar.position.set(0, 0, 0.0046 * k).add(GV);          // 罐子原点在罐底：往下挪半个罐高，中心落在握点上
+    };
+    const xjarTo = (where) => { if (where === 'hand') { SX.hold.add(SX.xjar); SX.xjar.scale.setScalar(1.35); xjarGrip(); } else sdJarHome(SX.xTo >= 1); };
     const PX = {
       p1: {
         anchors: { bal: () => sdV(SDP.x, 0.07, SDP.z), chopin: (t) => (/food/.test(t || '') ? sdV(FT.x, 0.1, FT.z) : /forever/.test(t || '') ? sdV(WILD.x, 0.13, WILD.z) : BANKC()) },
@@ -733,6 +738,7 @@
       { const k = (SX.caseK = damp(SX.caseK ?? 0, SX.caseTo, 3, dt)); SX.lid.rotation.x = -1.9 * ease(clamp01(k)); SX.kindK = damp(SX.kindK ?? 0, SX.kindTo, 3, dt); SX.kindM.emissiveIntensity = 0.55 * SX.kindK;
         SX.rowK = damp(SX.rowK, SX.rowTo, 3, dt); SX.slotM.emissiveIntensity = 0.9 * SX.rowK * (SX.xjar.parent === SX.case ? 0 : 1) * (1 - (SX.xK ?? 0));
         SX.xK = damp(SX.xK ?? 0, SX.xTo, 2.5, dt); SX.xfill.scale.y = Math.max(0.02, SX.xK); SX.xfill.visible = SX.xK > 0.03; SX.xfM.emissiveIntensity = 0.7 * SX.xK;
+        if (SX.xjar.parent === SX.hold) xjarGrip();
         if (SX.xOut && SX.xjar.parent === SX.hold) { const s = Math.max(0.001, SX.xjar.scale.x - dtR * 2.6); SX.xjar.scale.setScalar(s); if (s <= 0.002) sdJarHome(true); } }
       // 收音机的电波
       SX.waves.forEach((w, i) => { const u = ((t * 0.9 + i / 3) % 1); w.scale.setScalar(0.006 + 0.022 * u); w.material.opacity = SX.wavesOn && SX.pc.desk.g.visible ? 0.6 * (1 - u) : 0; });

@@ -29,6 +29,8 @@ for pk in W:
     chunks, idx, t = [np.zeros(int(SR * 0.1), dtype=np.float32)], {}, 0.1
     for it in items:
         txt = SAY.get(it) or SAY.get(it + ',') or SAY.get(it + '.') or it
+        if txt.startswith('/'): txt = f'[{it}]({txt})'          # say 里写成 /音标/ 的：同一个英语声音照这个音读（拼音人名、地名）
+        elif txt == it: txt = ' '.join(f'[{w}]({SAY[w]})' if SAY.get(w, '').startswith('/') else w for w in it.split())          # 短语里含这样的词（Zhong Yang、Fudan University）
         seg = [np.array(r.audio, dtype=np.float32) for r in m.generate(text=txt.replace('’', "'"), voice='af_heart', speed=0.9, lang_code='a', verbose=False)]
         a = np.concatenate(seg) if seg else np.zeros(1, dtype=np.float32)
         nz = np.where(np.abs(a) > 0.012)[0]

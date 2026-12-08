@@ -1,6 +1,8 @@
 """Reading lesson data, step 1: words with boxes on the book page, Kokoro narration per paragraph, Whisper word times.
-usage: words.py <lesson_dir> [--tts] [--align]
-<lesson_dir>/spec.json: {"pdf": ..., "audio_out": ".../public/audio/...", "paras": {"p1": [[page, block], ...], ...}, "say": {"2008": "two thousand and eight", ...}}
+usage: words.py <lesson_dir> [--tts] [--align] [--only p1,p3]
+<lesson_dir>/spec.json: {"pdf": ..., "audio_out": ".../public/audio/...", "paras": {"p1": [[page, block], ...], ...}, "say": {"2008": "two thousand and eight", "Zhong": "/ʤˈʊŋ/", ...}}
+say 的值写成 /音标/（Kokoro 的英语音标）：还是同一个英语声音，只是这个词照这个音读——拼音人名、地名用它（用英语念出中文的音，Zhong 不会念成 Zhang）
+--only：只重新合成、对齐这几段（别的段的音频和时间不动）
 writes <lesson_dir>/words.json: {pk: {page, words: [{w, b, pg, s, e}], file}}"""
 import json, os, re, subprocess, sys, wave, difflib
 sys.path.append('/Users/scout911/Library/Python/3.9/lib/python/site-packages')
@@ -27,10 +29,20 @@ else:
         print(key, page, len(words), ' '.join(x['w'] for x in words)[:100], flush=True)
     json.dump(W, open(L + 'words.json', 'w'), ensure_ascii=False)
 SAY = SP.get('say', {})
-def speech(words):
+ONLY = next((a.split('=', 1)[1] if '=' in a else sys.argv[sys.argv.index(a) + 1] for a in sys.argv if a.startswith('--only')), '').split(',') if any(a.startswith('--only') for a in sys.argv) else []
+PUN = '.,!?;:”“"'
+def say1(t, tts=True):
+    """一个词位的读法；say 里写成 /音标/ 的，合成时交给 Kokoro 的 [词](/音标/)（标点留在外面），对齐时还是原词"""
+    if t in SAY: v, core, pre, post = SAY[t], t, '', ''
+    else:
+        core = t.strip(PUN); v = SAY.get(core); pre, post = t[:len(t) - len(t.lstrip(PUN))], t[len(t.rstrip(PUN)):]
+        if v is None: return t
+    if v.startswith('/'): return pre + (f'[{core}]({v})' if tts else core) + post
+    return v
+def speech(words, tts=True):
     out = []
     for x in words:
-        t = x['w']; t = SAY.get(t, SAY.get(t.strip('.,!?;:”“"'), t)) if t not in SAY else SAY[t]
+        t = say1(x['w'], tts)
         if x.get('say'): t = x['say']          # 这一个词位单独的读法（比如课文留空的时间：It’s ___ in Chongqing 读成 It's eight p.m.）
         t = t.replace('“', '').replace('”', '').replace('’', "'").replace('—', ' — ')
         out.append(t)
@@ -38,7 +50,7 @@ def speech(words):
 if '--tts' in sys.argv:
     from mlx_audio.tts.generate import generate_audio
     SR = 24000
-    for key in W:
+    for key in [k for k in W if not ONLY or k in ONLY]:
         pre = f'{L}tts/{key}'
         VO = SP.get('voices')
         if not VO:
@@ -68,7 +80,7 @@ if '--tts' in sys.argv:
 if '--align' in sys.argv:
     import mlx_whisper
     norm = lambda s: re.sub(r'[^a-z0-9]', '', s.lower().replace('’', "'"))
-    for key in W:
+    for key in [k for k in W if not ONLY or k in ONLY]:
         with wave.open(f'{L}tts/{key}p.wav') as w:
             sr = w.getframerate(); a = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32) / 32768.0
         idx = np.arange(0, len(a), sr / 16000.0); a = np.interp(idx, np.arange(len(a)), a).astype(np.float32)
@@ -77,7 +89,7 @@ if '--align' in sys.argv:
         page = W[key]['words']; spoken = []
         for i, x in enumerate(page):
             if x['w'] in SP.get('voices', {}) or x['w'] in SP.get('silent', []) or (x['w'] in SP.get('label_pre', []) and i + 1 < len(page) and page[i + 1]['w'] in SP.get('voices', {})): continue          # 说话人标签不朗读
-            for t in speech([x]).split(): spoken.append((i, norm(t)))
+            for t in speech([x], tts=False).split(): spoken.append((i, norm(t)))
         sm = difflib.SequenceMatcher(a=[t for _, t in spoken], b=[norm(h['w']) for h in hw], autojunk=False); hit = {}
         for blk in sm.get_matching_blocks():
             for k in range(blk.size):
