@@ -38,8 +38,8 @@ def c(p, i, pos, ipa, mean, se, lk=(), ch=None, wb=None, **kw):
     d.update(kw); WC.setdefault(p, {})[str(i)] = d
 def name(p, i0, i1, se, lk, mean='钟扬（复旦大学教授，植物学家）'):
     for i in range(i0, i1 + 1): c(p, i, 'person', 'Zhōng Yáng（拼音）', mean, se, lk, grp=list(range(i0, i1 + 1)), head='Zhong Yang')
-FORMAL = 'It is + 形容词 + for 某人 + to do：对某人来说，做……是……的（it 本身不译，指后面的 to do）'
-OFFOR = '形容词说这件事（重要、难）用 for；说人的品质（kind、brave）用 of，如 It was brave of him to …'
+FORMAL = 'it 占主语的位置，真正的主语是后面的不定式短语；for 引出做这件事的人或事物。'
+OFFOR = 'difficult / important 评价事情，用 for；kind / brave 评价人的品质，用 of。如 It was brave of him to go. 他敢去，真勇敢。'
 # ── 第 1 段
 p = 'p1'
 DATE = 'On 25 September 2017'
@@ -54,7 +54,7 @@ c(p, 7, 'auxpass', '/wəz/', '（和 shaken 一起构成被动语态：被……
 c(p, 8, 'ppass', '/ˈʃeɪkən/', '（被）震动；震惊', '谓语', [(7, 'aux'), (6, 's', 'the scientific world', 's'), (11, 'ad', 'by the news', 'ad')], 'be shaken by … 被……震动、震惊', 'shake → shook → shaken')
 c(p, 9, 'prep', '/baɪ/', '被；由（引出让科学界震惊的东西）', '介词', [(11, 'po', 'the news', 'po'), (8, 'p')], 'be shaken by … 被……震动')
 c(p, 10, 'the', '/ðə/', '（特指：下面说的这条消息）', '冠词', [(11, 'po')])
-c(p, 11, 'nu', '/njuːz/', '消息', '介词宾语', [(9, 'pr'), (12, 'iw')], 'the news that …：that 后面讲的就是这条消息的内容', 'news 是不可数名词，不加 -s 也不说 a news')
+c(p, 11, 'nu', '/njuːz/', '消息', '介词宾语', [(9, 'pr'), (12, 'iw')], 'the news that …：that 后面讲的就是这条消息的内容', 'news 以 s 结尾，是不可数名词；一条消息用 a piece of news。')
 c(p, 12, 'sub', '/ðət/', '（引出消息的内容：钟扬在车祸中去世了）', '引导词', [(11, 'po'), (18, 'p', 'had died', 'p')], 'the news that …：that 后面讲的是什么消息')
 c(p, 13, 'adj', '/ˌtʃaɪˈniːz/', '中国的', '定语', [(14, 's', 'Chinese professor Zhong Yang', 's')])
 c(p, 14, 'n', '/prəˈfesə/', '教授', '主语', [(13, 'at'), (15, 's', 'Zhong Yang', 's')], 'professor + 人名：某某教授（这里 professor 和 Zhong Yang 说的是同一个人）')
@@ -107,8 +107,8 @@ c(p, 61, 'prep', '/fə/', '作为（食物）', '介词', [(62, 'po'), (60, 'p')
 c(p, 62, 'nu', '/fuːd/', '食物', '介词宾语', [(61, 'pr')])
 c(p, 63, 'conj', '/ənd/', '而且', '连词', [(50, 'p'), (65, 'p')])
 c(p, 64, 'subj', '/ðeɪ/', '它们（种子库）', '主语', [(65, 'p'), (49, 'ref', 'These special banks', 'ref')])
-c(p, 65, 'vpres', '/meɪk/', '确保（make sure）', '谓语', [(64, 's'), (66, 'pv'), (72, 'ocl', 'that important plants do not disappear from the world forever', 'ocl')], 'make sure (that) … 确保……')
-c(p, 66, 'adj', '/ʃʊə/', '确定的（make sure 确保）', '表语', [(65, 'p')], 'make sure (that) … 确保……')
+c(p, 65, 'vpres', '/meɪk/', '确保（make sure）', '谓语', [(64, 's'), (66, 'p'), (72, 'ocl', 'that important plants do not disappear from the world forever', 'ocl')], 'make sure (that) … 确保……')
+c(p, 66, 'adj', '/ʃʊə/', '（与 make 连用）确保', '谓语', [(65, 'p')], 'make sure (that) … 确保……')
 c(p, 67, 'sub', '/ðət/', '（引出宾语从句：确保什么）', '引导词', [(65, 'p'), (72, 'ocl', 'that important plants do not disappear from the world forever', 'ocl')], 'make sure that … 确保……')
 c(p, 68, 'adj', '/ɪmˈpɔːtnt/', '重要的', '定语', [(69, 's')])
 c(p, 69, 'np', '/plɑːnts/', '植物', '主语', [(68, 'at'), (72, 'p', 'do not disappear', 'p')])
@@ -118,7 +118,7 @@ c(p, 72, 'v', '/ˌdɪsəˈpɪə/', '消失', '谓语', [(69, 's'), (70, 'aux'), 
 c(p, 73, 'prep', '/frəm/', '从', '介词', [(75, 'po', 'the world', 'po'), (72, 'p')], 'disappear from … 从……消失')
 c(p, 74, 'the', '/ðə/', '（特指）', '冠词', [(75, 'po')])
 c(p, 75, 'n', '/wɜːld/', '世界', '介词宾语', [(73, 'pr')])
-c(p, 76, 'adv', '/fərˈevə/', '永远', '状语', [(72, 'p')], 'not … forever 不会永远……（会消失，但不会永远消失）', 'for（为了）+ ever（永远）→ forever')
+c(p, 76, 'adv', '/fərˈevə/', '永远', '状语', [(72, 'p')], 'do not disappear … forever 不会从世界上永久消失', 'for（为了）+ ever（永远）→ forever')
 # ── 第 2 段
 p = 'p2'
 name(p, 0, 1, '主语', [(3, 'p', 'was born', 'p')])
@@ -175,8 +175,8 @@ c(p, 50, 'conj', '/ənd/', '和', '连词', [(49, 's'), (51, 's')])
 c(p, 51, 'nu', '/ˈstʌdi/', '研究；学习', '主语', [(49, 's'), (57, 'lv')])
 c(p, 52, 'prep', '/əv/', '……的', '介词', [(53, 'po'), (49, 's', 'The research and study', 's')])
 c(p, 53, 'np', '/plɑːnts/', '植物', '介词宾语', [(52, 'pr'), (56, 'ap', 'especially the seeds', 'ap')])
-c(p, 54, 'adv', '/ɪˈspeʃəli/', '尤其是', '状语', [(56, 'po', 'the seeds', '同位语'), (53, 'po')], 'A, especially B：A，尤其是 B（B 是 A 里最突出的部分）', 'especial → especially')
-c(p, 55, 'the', '/ðə/', '（特指：植物的种子）', '冠词', [(56, 'po')])
+c(p, 54, 'adv', '/ɪˈspeʃəli/', '尤其是', '状语', [(56, 'ap', 'the seeds', 'ap'), (53, 'po')], 'A, especially B：A，尤其是 B（B 是 A 里最突出的部分）', 'especial → especially')
+c(p, 55, 'the', '/ðə/', '（特指：植物的种子）', '冠词', [(56, 'ap')])
 c(p, 56, 'np', '/siːdz/', '种子', '同位语', [(54, 'ad'), (53, 'po')], 'especially the seeds 尤其是种子（补充说明 plants 里的重点）')
 c(p, 57, 'linkpast', '/bɪˈkeɪm/', '成为', '系动词', [(49, 's', 'The research and study', 's'), (59, 'pv', 'the focus', 'pv')], 'become the focus of … 成为……的重心')
 c(p, 58, 'the', '/ðə/', '（特指）', '冠词', [(59, 'pv')])
@@ -185,34 +185,33 @@ c(p, 60, 'prep', '/əv/', '……的', '介词', [(62, 'po', 'his life', 'po'), 
 c(p, 61, 'poss', '/hɪz/', '他的', '限定词', [(62, 'po')])
 c(p, 62, 'n', '/laɪf/', '一生；生活', '介词宾语', [(60, 'pr'), (61, 'det')])
 AFTER = 'after he became a professor at Fudan University'
-c(p, 63, 'sub', '/ˈɑːftə/', '在……之后（先当上教授，然后种子成了重心）', '连词', [(63, 'avcl', AFTER, 'avcl'), (57, 'lv')], 'after + 句子：在……之后')
+c(p, 63, 'sub', '/ˈɑːftə/', '在……之后（先当上教授，然后种子成了重心）', '连词', [(67, 'avcl', AFTER, 'avcl'), (57, 'lv')], 'after + 句子：在……之后')
 c(p, 64, 'subj', '/hiː/', '他', '主语', [(65, 'lv')])
 c(p, 65, 'linkpast', '/bɪˈkeɪm/', '成为', '系动词', [(64, 's'), (67, 'pv', 'a professor', 'pv')])
 c(p, 66, 'a', '/ə/', '一（名）', '冠词', [(67, 'pv')])
-c(p, 67, 'n', '/prəˈfesə/', '教授', '表语', [(65, 'lv'), (70, 'at', 'at Fudan University', 'at')], wb='profess（教授、讲授）→ professor（教授）')
+c(p, 67, 'n', '/prəˈfesə/', '教授', '表语', [(65, 'lv'), (70, 'at', 'at Fudan University', 'at')], wb='professor 是大学教师的职称')
 c(p, 68, 'prep', '/ət/', '在（某所大学）', '介词', [(70, 'po', 'Fudan University', 'po'), (67, 'pv')], 'a professor at + 学校：某校的教授')
 for i in (69, 70): c(p, i, 'prop', 'Fùdàn（拼音）/ˌjuːnɪˈvɜːsəti/', '复旦大学（在上海）', '介词宾语', [(68, 'pr')], grp=[69, 70], head='Fudan University')
 # ── 第 3 段
 p = 'p3'
 INC = 'to include many different kinds of seeds'
-c(p, 0, 'formal', '/ɪt/', '（形式主语，本身不译；指后面的 to include …）', '形式主语', [(1, 'lv'), (7, 'rs', INC, 'rs')], FORMAL)
+c(p, 0, 'formal', '/ɪt/', '（形式主语，本身不译；指后面的 to include …）', '形式主语', [(1, 'lv'), (7, 'rs', INC, 'rs')], FORMAL + ' ' + OFFOR)
 c(p, 1, 'linkpres', '/ɪz/', '是', '系动词', [(0, 'fs'), (2, 'pv')], FORMAL)
 c(p, 2, 'adj', '/ɪmˈpɔːtnt/', '重要的', '表语', [(1, 'lv'), (5, 'ppr', 'for seed banks', 'ppr')], FORMAL)
-c(p, 3, 'prep', '/fə/', '对……来说（说这件事重要，用 for）', '介词', [(5, 'po', 'seed banks', 'po'), (2, 'pv')], FORMAL, OFFOR)
+c(p, 3, 'prep', '/fə/', '对……来说（说这件事重要，用 for）', '介词', [(5, 'po', 'seed banks', 'po'), (2, 'pv')], FORMAL + ' ' + OFFOR)
 c(p, 4, 'nattr', '/siːd/', '种子（作定语）', '定语', [(5, 'po')], 'seed bank 种子库')
 c(p, 5, 'np', '/bæŋks/', '库（seed banks 种子库）', '介词宾语', [(3, 'pr'), (4, 'at')], 'seed bank 种子库')
-c(p, 6, 'part', '/tə/', '（不定式符号）', '不定式', [(7, 'rs', INC, 'rs')], FORMAL)
+c(p, 6, 'part', '/tə/', '（不定式符号）', '不定式', [(7, 'rs', INC, 'rs')], FORMAL + ' ' + OFFOR)
 c(p, 7, 'vinf', '/ɪnˈkluːd/', '包含；收入', '真正的主语', [(6, 'inf'), (12, 'o', 'many different kinds of seeds', 'o'), (0, 'fs')], FORMAL, 'include → including（包括）')
 c(p, 8, 'quant', '/ˈmeni/', '许多', '定语', [(10, 'o')])
 c(p, 9, 'adj', '/ˈdɪfrənt/', '不同的', '定语', [(10, 'o')], wb='differ（不同）→ different（不同的）→ difference（不同之处）')
 c(p, 10, 'np', '/kaɪndz/', '种类', '宾语', [(7, 'rs'), (12, 'at', 'of seeds', 'at')], 'many different kinds of … 许多不同种类的……')
 c(p, 11, 'prep', '/əv/', '……的', '介词', [(12, 'po'), (10, 'o')])
 c(p, 12, 'np', '/siːdz/', '种子', '介词宾语', [(11, 'pr')])
-WHEND = 'When Zhong Yang discovered that there was not enough research on the seeds from Xizang'
-c(p, 13, 'sub', '/wen/', '当……的时候', '连词', [(13, 'avcl', WHEND, 'avcl'), (29, 'p')])
+c(p, 13, 'sub', '/wen/', '当……的时候', '连词', [(16, 'p'), (29, 'p')], 'When 引出的时间状语从句：发现西藏种子研究不足时，他亲自去了那里。')
 name(p, 14, 15, '主语', [(16, 'p')])
-c(p, 16, 'vpast', '/dɪˈskʌvəd/', '发现', '谓语', [(14, 's', 'Zhong Yang', 's'), (17, 'ocl', 'that there was not enough research on the seeds from Xizang', 'ocl')], 'discover that … 发现……', 'dis-（去掉）+ cover（盖子）→ discover（发现）')
-c(p, 17, 'sub', '/ðət/', '（引出宾语从句：发现了什么）', '引导词', [(16, 'p'), (17, 'ocl', 'that there was not enough research on the seeds from Xizang', 'ocl')])
+c(p, 16, 'vpast', '/dɪˈskʌvəd/', '发现', '谓语', [(14, 's', 'Zhong Yang', 's'), (22, 'ocl', 'that there was not enough research on the seeds from Xizang', 'ocl')], 'discover that … 发现……', 'dis-（去掉）+ cover（盖子）→ discover（发现）')
+c(p, 17, 'sub', '/ðət/', '（引出宾语从句：发现了什么）', '引导词', [(16, 'p'), (22, 'ocl', 'that there was not enough research on the seeds from Xizang', 'ocl')])
 c(p, 18, 'there', '/ðeə/', '（引出“有……”的存在句，本身不译）', '引导词', [(19, 'p'), (22, 's', 'not enough research', 's')], 'there was … 有……（there be 存在句）')
 c(p, 19, 'bethere', '/wəz/', '有', '谓语', [(18, 'iw'), (22, 's', 'not enough research', 's')], 'there was not enough … 没有足够的……')
 c(p, 20, 'advneg', '/nɒt/', '不', '状语', [(21, 'at'), (19, 'p')], 'not enough … 不够的……')
@@ -239,13 +238,13 @@ c(p, 40, 'np', '/ˈtrævlz/', '旅行；游历', '宾语', [(38, 'p'), (42, 'at'
 c(p, 41, 'prep', '/əˈkrɒs/', '遍及；穿过', '介词', [(42, 'po'), (40, 'o')], 'travels across Xizang 走遍西藏')
 c(p, 42, 'prop', 'Xīzàng（拼音）', '西藏', '介词宾语', [(41, 'pr')])
 BRV = 'to brave the cold weather and great heights'
-c(p, 43, 'formal', '/ɪt/', '（形式主语，本身不译；指后面的 to brave …）', '形式主语', [(44, 'lv'), (50, 'rs', BRV, 'rs')], FORMAL)
+c(p, 43, 'formal', '/ɪt/', '（形式主语，本身不译；指后面的 to brave …）', '形式主语', [(44, 'lv'), (52, 'rs', BRV, 'rs')], FORMAL + ' ' + OFFOR)
 c(p, 44, 'linkpast', '/wɒz/', '是', '系动词', [(43, 'fs'), (46, 'pv')], FORMAL)
 c(p, 45, 'adv', '/ˈveri/', '非常', '状语', [(46, 'pv')])
 c(p, 46, 'adj', '/ˈdɪfɪkəlt/', '困难的', '表语', [(44, 'lv'), (45, 'ad'), (48, 'ppr', 'for him', 'ppr')], FORMAL, 'difficult → difficulty（困难，名词）')
-c(p, 47, 'prep', '/fə/', '对……来说（说这件事难，用 for）', '介词', [(48, 'po'), (46, 'pv')], FORMAL, OFFOR)
+c(p, 47, 'prep', '/fə/', '对……来说（说这件事难，用 for）', '介词', [(48, 'po'), (46, 'pv')], FORMAL + ' ' + OFFOR)
 c(p, 48, 'obj', '/hɪm/', '他（宾格）', '介词宾语', [(47, 'pr')])
-c(p, 49, 'part', '/tə/', '（不定式符号）', '不定式', [(50, 'rs', BRV, 'rs')], FORMAL)
+c(p, 49, 'part', '/tə/', '（不定式符号）', '不定式', [(52, 'rs', BRV, 'rs')], FORMAL + ' ' + OFFOR)
 c(p, 50, 'vinf', '/breɪv/', '勇敢面对；冒着', '真正的主语', [(49, 'inf'), (53, 'o', 'the cold weather', 'o'), (56, 'o', 'great heights', 'o'), (43, 'fs')], 'brave the cold weather 冒着严寒',
   'brave 常作形容词“勇敢的”；这里在 to 后面、带着宾语，是动词：看上下文，他要面对的是严寒和高海拔')
 c(p, 51, 'the', '/ðə/', '（特指：那里的）', '冠词', [(53, 'o')])
@@ -270,8 +269,8 @@ p = 'p4'
 INC2 = 'to include more people'
 OCL4 = 'it was better to include more people when doing important work'
 name(p, 0, 1, '主语', [(2, 'p')])
-c(p, 2, 'vpast', '/njuː/', '知道', '谓语', [(0, 's', 'Zhong Yang', 's'), (3, 'ocl', OCL4, 'ocl')], 'know (that) … 知道……（这里省略了 that）', 'know → knew → known')
-c(p, 3, 'formal', '/ɪt/', '（形式主语，本身不译；指后面的 to include more people）', '形式主语', [(4, 'lv'), (7, 'rs', INC2, 'rs')], 'It is better to do …：做……更好（it 是形式主语）')
+c(p, 2, 'vpast', '/njuː/', '知道', '谓语', [(0, 's', 'Zhong Yang', 's'), (8, 'ocl', OCL4, 'ocl')], 'know (that) … 知道……（这里省略了 that）', 'know → knew → known')
+c(p, 3, 'formal', '/ɪt/', '（形式主语，本身不译；指后面的 to include more people）', '形式主语', [(4, 'lv'), (7, 'rs', INC2, 'rs')], 'it 占主语的位置，to include more people 是真正的主语；这句没有点出动作的执行者。' + ' ' + OFFOR)
 c(p, 4, 'linkpast', '/wɒz/', '是', '系动词', [(3, 'fs'), (5, 'pv')], 'It is better to do …：做……更好')
 c(p, 5, 'adjcmp', '/ˈbetə/', '更好的', '表语', [(4, 'lv'), (7, 'rs', INC2, 'rs')], 'It is better to do …：做……更好', 'good → better → best')
 c(p, 6, 'part', '/tə/', '（不定式符号）', '不定式', [(7, 'rs', INC2, 'rs')], 'It is better to do …')
@@ -296,9 +295,9 @@ c(p, 23, 'np', '/ˈstjuːdnts/', '学生', '宾语', [(19, 'at'), (21, 'at'), (2
 c(p, 24, 'prep', '/ɪn/', '在……方面', '介词', [(26, 'po', 'field research', 'po'), (21, 'at')], 'train sb in … 在……方面培训某人')
 c(p, 25, 'nattr', '/fiːld/', '野外（作定语）', '定语', [(26, 'po')], 'field research 野外调查')
 c(p, 26, 'nu', '/rɪˈsɜːtʃ/', '研究；调查', '介词宾语', [(24, 'pr'), (25, 'at')], 'field research 野外调查（到大自然里去研究）')
-c(p, 27, 'part', '/tə/', '（不定式符号，表目的）', '不定式', [(28, 'pua', 'to become scientists', 'pua')])
-c(p, 28, 'vinf', '/bɪˈkʌm/', '成为', '目的状语', [(27, 'inf'), (29, 'pv'), (21, 'at')], 'train sb to become … 培养某人成为……')
-c(p, 29, 'np', '/ˈsaɪəntɪsts/', '科学家', '表语', [(28, 'pua')], wb='science（科学）→ scientist（科学家）')
+c(p, 27, 'part', '/tə/', '（引出学生受训后要成为什么）', '不定式', [(28, 'oc', 'to become scientists', 'oc')])
+c(p, 28, 'vinf', '/bɪˈkʌm/', '成为', '宾语补足语', [(27, 'inf'), (29, 'pv'), (23, 'o')], 'train sb to become … 培养某人成为……')
+c(p, 29, 'np', '/ˈsaɪəntɪsts/', '科学家', '表语', [(28, 'oc')], wb='science（科学）→ scientist（科学家）')
 c(p, 30, 'adv', '/təˈɡeðə/', '一起', '状语', [(35, 'p'), (34, 's', 'he and his team', 's')], 'together 一起（他和团队一起收集）')
 c(p, 31, 'subj', '/hiː/', '他', '主语', [(32, 'cj'), (34, 's'), (35, 'p')])
 c(p, 32, 'conj', '/ənd/', '和', '连词', [(31, 's'), (34, 's')])
@@ -361,10 +360,9 @@ c(p, 20, 'prt', '/ɒn/', '（live on 继续存在）', '小品词', [(19, 'p')],
 c(p, 21, 'prep', '/ɪn/', '在……身上', '介词', [(23, 'po', 'his students', 'po'), (19, 'p')])
 c(p, 22, 'poss', '/hɪz/', '他的', '限定词', [(23, 'po')])
 c(p, 23, 'np', '/ˈstjuːdnts/', '学生', '介词宾语', [(21, 'pr'), (22, 'det')])
-QUOTE = 'My students will continue on the road of scientific exploration and the seeds we have collected may grow hundreds of years from now'
 c(p, 24, 'subj', '/hiː/', '他（钟扬）', '主语', [(26, 'p')])
 c(p, 25, 'adv', '/wʌns/', '曾经', '状语', [(26, 'p')])
-c(p, 26, 'vpast', '/sed/', '说', '谓语', [(24, 's'), (27, 'ds', QUOTE, 'ds')], 'He once said, “…” 他曾经说：“……”', 'say → said → said')
+c(p, 26, 'vpast', '/sed/', '说', '谓语', [(24, 's'), (31, 'ds', 'My students will continue on the road of scientific exploration', 'ds')], 'He once said, “…” 他曾经说：“……” 引号里的两个分句都是他的原话。', 'say → said → said')
 c(p, 27, 'poss', '/maɪ/', '我的（钟扬说自己）', '限定词', [(28, 's')])
 c(p, 28, 'np', '/ˈstjuːdnts/', '学生', '主语', [(27, 'det'), (30, 'p', 'will continue', 'p')])
 c(p, 29, 'will', '/wɪl/', '将会', '助动词', [(30, 'p'), (28, 's')], 'will + 动词原形：一般将来时')
@@ -377,13 +375,13 @@ c(p, 35, 'adj', '/ˌsaɪənˈtɪfɪk/', '科学的', '定语', [(36, 'po')], 'sc
 c(p, 36, 'nu', '/ˌekspləˈreɪʃn/', '探索', '介词宾语', [(34, 'pr'), (35, 'at')], 'scientific exploration 科学探索', 'explore（探索）→ exploration（探索，名词）')
 c(p, 37, 'conj', '/ənd/', '而且（连接两个分句）', '连词', [(30, 'p'), (44, 'p', 'may grow', 'p')])
 c(p, 38, 'the', '/ðə/', '（特指：我们收集的那些）', '冠词', [(39, 's')])
-c(p, 39, 'np', '/siːdz/', '种子', '主语', [(38, 'art'), (42, 'rcl', 'we have collected', 'rcl'), (44, 'p', 'may grow', 'p')])
+c(p, 39, 'np', '/siːdz/', '种子', '主语', [(38, 'art'), (42, 'rcl', 'we have collected', 'rcl'), (44, 'p', 'may grow', 'p')], 'the seeds we have collected 整体作第二个分句的主语；we have collected 修饰 seeds。')
 c(p, 40, 'subj', '/wiː/', '我们（他和团队）', '主语', [(41, 'aux'), (42, 'p'), (40, 'rcl', 'we have collected', 'rcl')])
 c(p, 41, 'auxperf', '/həv/', '（和 collected 一起构成现在完成时）', '助动词', [(42, 'p'), (40, 's')], 'have + 过去分词：现在完成时（到现在为止已经收集了）')
 c(p, 42, 'pp', '/kəˈlektɪd/', '收集', '谓语', [(41, 'aux'), (40, 's'), (39, 'ant', 'the seeds', 'ant')], 'we have collected 修饰 the seeds，省略了关系词 that')
-c(p, 43, 'modal', '/meɪ/', '可能', '情态动词', [(44, 'p'), (39, 's')], 'may + 动词原形：可能……')
-c(p, 44, 'v', '/ɡrəʊ/', '生长', '谓语', [(43, 'mv'), (39, 's', 'the seeds', 's'), (49, 'ta', 'hundreds of years from now', 'ta')], wb='grow → grew → grown')
-c(p, 45, 'n', '/ˈhʌndrədz/', '好几百', '时间状语', [(46, 'pr'), (47, 'po')], 'hundreds of … 成百上千的；好几百……', 'hundred 前有具体数字时不加 -s（two hundred）；hundreds of 表示“好几百”')
+c(p, 43, 'modal', '/meɪ/', '可能', '情态动词', [(44, 'p'), (39, 's', 'the seeds we have collected', 's')], 'may + 动词原形：可能……')
+c(p, 44, 'v', '/ɡrəʊ/', '生长', '谓语', [(43, 'mv'), (39, 's', 'the seeds we have collected', 's'), (49, 'ta', 'hundreds of years from now', 'ta')], wb='grow → grew → grown')
+c(p, 45, 'n', '/ˈhʌndrədz/', '好几百', '时间状语', [(46, 'pr'), (47, 'po')], 'hundreds of years 数百年', 'hundred 前有具体数字时不加 -s（two hundred）；hundreds of 表示“好几百”')
 c(p, 46, 'prep', '/əv/', '（hundreds of 好几百）', '介词', [(45, 'ta'), (47, 'po')], 'hundreds of … 好几百……')
 c(p, 47, 'np', '/jɪəz/', '年', '介词宾语', [(46, 'pr'), (49, 'ad', 'from now', 'ad')], '… years from now 从现在起……年以后')
 c(p, 48, 'prep', '/frəm/', '从', '介词', [(49, 'po'), (47, 'po')], '… years from now 从现在起……年以后')
@@ -398,7 +396,7 @@ for pk in P:
         for r in d['lk']:
             assert 0 <= r[0] < len(ws), (pk, i, r)
             if len(r) > 2:
-                txt = r[2].split(); j = r[0]; ok = any(' '.join(cl(w) for w in ws[a:a + len(txt)]) == r[2] for a in range(max(0, j - len(txt) + 1), j + 1))
+                txt = r[2].split(); j = r[0]; ok = any(' '.join(cl(w) for w in ws[a:a + len(txt)]) == r[2] for a in range(max(0, j - 5, j - len(txt) + 1), j + 1) if a + len(txt) - 1 <= j + 5)
                 assert ok, (pk, i, r)
 json.dump(WC, open(os.path.join(D, 'wordcards.json'), 'w'), ensure_ascii=False, indent=1)
 # ── 旧格式词卡（按 note key）

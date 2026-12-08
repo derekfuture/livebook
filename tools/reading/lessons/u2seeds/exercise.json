@@ -2,23 +2,23 @@
  "ideas": [
   [
    "p1",
-   "Introduction to Zhong Yang and seed banks"
+   "B. Introduction to Zhong Yang and seed banks"
   ],
   [
    "p2",
-   "Becoming interested in seeds"
+   "D. Becoming interested in seeds"
   ],
   [
    "p3",
-   "Starting to work and collect seeds in Xizang"
+   "E. Starting to work and collect seeds in Xizang"
   ],
   [
    "p4",
-   "Training local students to do important work"
+   "A. Training local students to do important work"
   ],
   [
    "p5",
-   "What he left behind"
+   "C. What he left behind"
   ]
  ],
  "tf": [],
@@ -52,12 +52,12 @@
      "p1"
     ],
     [
-     "E. He studied ___ and later became interested in plants.",
+     "E. He studied ___",
      "radio engineering",
      "p2"
     ],
     [
-     "E. He studied radio engineering and later ___.",
+     "E. … and later ___.",
      "became interested in plants",
      "p2"
     ],

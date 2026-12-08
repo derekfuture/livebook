@@ -30,19 +30,22 @@
     "card": "日期：报纸上那一天的消息。"
    },
    "4": {
-    "ent": "bank",
+    "ent": "",
     "focus": 8,
-    "scene": ""
+    "scene": "",
+    "card": "科学界指人们；种子库的灯光表现震惊的气氛。"
    },
    "5": {
-    "ent": "bank",
+    "ent": "",
     "focus": 8,
-    "scene": ""
+    "scene": "",
+    "card": "科学界指人们；种子库的灯光表现震惊的气氛。"
    },
    "6": {
-    "ent": "bank",
+    "ent": "",
     "focus": 8,
-    "scene": ""
+    "scene": "",
+    "card": "科学界指人们；种子库的灯光表现震惊的气氛。"
    },
    "7": {
     "ent": "",
@@ -51,7 +54,7 @@
     "play": false
    },
    "8": {
-    "ent": "bank",
+    "ent": "bankContext",
     "focus": 8,
     "scene": "",
     "play": 8
@@ -59,8 +62,7 @@
    "9": {
     "ent": "paper",
     "focus": 11,
-    "scene": "",
-    "ground": "bank"
+    "scene": ""
    },
    "10": {
     "ent": "paper",
@@ -79,12 +81,12 @@
     "play": false
    },
    "13": {
-    "ent": "photo",
+    "ent": "photoContext",
     "focus": 16,
     "scene": ""
    },
    "14": {
-    "ent": "photo",
+    "ent": "photoContext",
     "focus": 16,
     "scene": ""
    },
@@ -141,17 +143,17 @@
     "card": "车祸只用消息交代，画面不演。"
    },
    "23": {
-    "ent": "photo",
+    "ent": "photoContext",
     "focus": 25,
     "scene": ""
    },
    "24": {
-    "ent": "photo",
+    "ent": "photoContext",
     "focus": 25,
     "scene": ""
    },
    "25": {
-    "ent": "photo",
+    "ent": "photoContext",
     "focus": 25,
     "scene": ""
    },
@@ -200,7 +202,7 @@
     "play": false
    },
    "34": {
-    "ent": "bank",
+    "ent": "bankContext",
     "focus": 34,
     "scene": "",
     "viz": "lit"
@@ -227,47 +229,47 @@
     "card": "over the years 说的是很多年里一直在做。"
    },
    "38": {
-    "ent": "photo",
+    "ent": "photoContext",
     "focus": 38,
     "scene": ""
    },
    "39": {
-    "ent": "bank",
+    "ent": "bankContext",
     "focus": 42,
     "scene": "",
     "play": 38,
     "viz": "team"
    },
    "40": {
-    "ent": "bank",
+    "ent": "bankContext",
     "focus": 42,
     "scene": "",
     "viz": "team"
    },
    "41": {
-    "ent": "bank",
+    "ent": "bankContext",
     "focus": 42,
     "scene": "",
     "viz": "team"
    },
    "42": {
-    "ent": "bank",
+    "ent": "bankContext",
     "focus": 42,
     "scene": "",
     "viz": "team"
    },
    "43": {
-    "ent": "bank",
+    "ent": "bankContext",
     "focus": 46,
     "scene": ""
    },
    "44": {
-    "ent": "bank",
+    "ent": "bankContext",
     "focus": 46,
     "scene": ""
    },
    "45": {
-    "ent": "bank",
+    "ent": "bankContext",
     "focus": 46,
     "scene": ""
    },
@@ -277,13 +279,13 @@
     "scene": ""
    },
    "47": {
-    "ent": "bank",
+    "ent": "bankContext",
     "focus": 49,
     "scene": "",
     "viz": "lit"
    },
    "48": {
-    "ent": "bank",
+    "ent": "bankContext",
     "focus": 49,
     "scene": "",
     "viz": "lit"
@@ -295,57 +297,57 @@
     "viz": "lit"
    },
    "50": {
-    "ent": "bank",
+    "ent": "bankContext",
     "focus": 55,
     "scene": "",
     "viz": "lit",
     "play": false
    },
    "51": {
-    "ent": "bank",
+    "ent": "bankContext",
     "focus": 55,
     "scene": "",
     "viz": "lit"
    },
    "52": {
-    "ent": "bank",
+    "ent": "bankContext",
     "focus": 55,
     "scene": "",
     "viz": "lit"
    },
    "53": {
-    "ent": "bank",
+    "ent": "bankContext",
     "focus": 55,
     "scene": "",
     "viz": "lit"
    },
    "54": {
-    "ent": "bank",
+    "ent": "bankContext",
     "focus": 55,
     "scene": "",
     "viz": "lit"
    },
    "55": {
-    "ent": "bank",
+    "ent": "bankContext",
     "focus": 55,
     "scene": "",
     "viz": "lit"
    },
    "56": {
-    "ent": "crops",
+    "ent": "cropsContext",
     "focus": 62,
     "scene": "",
     "ground": "bank",
     "viz": "food"
    },
    "57": {
-    "ent": "crops",
+    "ent": "cropsContext",
     "focus": 62,
     "scene": "",
     "viz": "food"
    },
    "58": {
-    "ent": "crops",
+    "ent": "cropsContext",
     "focus": 62,
     "scene": "",
     "viz": "food"
@@ -358,7 +360,7 @@
     "card": "we 泛指人们，画面不另画人。"
    },
    "60": {
-    "ent": "crops",
+    "ent": "cropsContext",
     "focus": 62,
     "scene": "",
     "viz": "food",
@@ -383,24 +385,24 @@
     "play": false
    },
    "64": {
-    "ent": "bank",
+    "ent": "bankContext",
     "focus": 64,
     "scene": "",
     "viz": "lit"
    },
    "65": {
-    "ent": "bank",
+    "ent": "",
     "focus": 66,
     "scene": "",
-    "viz": "lit",
-    "play": false
+    "play": false,
+    "card": "make sure 引出种子库保护植物要达到的结果。"
    },
    "66": {
-    "ent": "bank",
+    "ent": "",
     "focus": 66,
     "scene": "",
-    "viz": "lit",
-    "play": false
+    "play": false,
+    "card": "make sure 引出种子库保护植物要达到的结果。"
    },
    "67": {
     "ent": "",
@@ -423,21 +425,21 @@
     "focus": 71,
     "scene": "",
     "play": false,
-    "card": "do not disappear … forever：花消失了，库里的种子又让它长回来——不会永远消失。"
+    "card": "do not disappear … forever：库中保存的种子可让植物再次长出。"
    },
    "71": {
     "ent": "",
     "focus": 71,
     "scene": "",
     "play": false,
-    "card": "do not disappear … forever：花消失了，库里的种子又让它长回来——不会永远消失。"
+    "card": "do not disappear … forever：库中保存的种子可让植物再次长出。"
    },
    "72": {
-    "ent": "",
+    "ent": "wild",
     "focus": 76,
     "scene": "",
-    "play": 73,
-    "card": "do not disappear … forever：花消失了，库里的种子又让它长回来——不会永远消失。"
+    "play": 72,
+    "card": "do not disappear … forever：库中保存的种子可让植物再次长出。"
    },
    "73": {
     "ent": "",
@@ -503,13 +505,13 @@
     "ent": "boy",
     "focus": 5,
     "scene": "",
-    "play": 2
+    "play": false
    },
    "4": {
-    "ent": "s64",
+    "ent": "boy",
     "focus": 5,
     "scene": "",
-    "ground": "boy"
+    "ground": "s64"
    },
    "5": {
     "ent": "s64",
@@ -803,7 +805,7 @@
     "scene": ""
    },
    "57": {
-    "ent": "zy",
+    "ent": "zyContext",
     "focus": 62,
     "scene": "",
     "play": false
@@ -826,12 +828,12 @@
     "play": false
    },
    "61": {
-    "ent": "zy",
+    "ent": "zyContext",
     "focus": 62,
     "scene": ""
    },
    "62": {
-    "ent": "zy",
+    "ent": "zyContext",
     "focus": 62,
     "scene": ""
    },
@@ -841,12 +843,12 @@
     "scene": ""
    },
    "64": {
-    "ent": "zy",
+    "ent": "zyContext",
     "focus": 67,
     "scene": ""
    },
    "65": {
-    "ent": "zy",
+    "ent": "zyContext",
     "focus": 67,
     "scene": "",
     "play": false
@@ -863,10 +865,10 @@
     "scene": ""
    },
    "68": {
-    "ent": "fudan",
+    "ent": "zyContext",
     "focus": 70,
     "scene": "",
-    "ground": "zy"
+    "ground": "fudan"
    },
    "69": {
     "ent": "fudan",
@@ -886,7 +888,6 @@
    "radio": "radio",
    "fudan": "Fudan University",
    "pot": "plants",
-   "book": "things",
    "s64": "1964",
    "palm": "seeds"
   },
@@ -897,7 +898,6 @@
    "radio",
    "pot",
    "fudan",
-   "book",
    "s64",
    "palm"
   ]
@@ -905,10 +905,10 @@
  "p3": {
   "words": {
    "0": {
-    "ent": "bank",
+    "ent": "",
     "focus": 12,
     "scene": "",
-    "viz": "base"
+    "play": false
    },
    "1": {
     "ent": "",
@@ -918,19 +918,19 @@
     "card": "形式主语句：It is important for … to …"
    },
    "2": {
-    "ent": "bank",
+    "ent": "bankContext",
     "focus": 12,
     "scene": "",
     "viz": "base"
    },
    "3": {
-    "ent": "bank",
+    "ent": "bankContext",
     "focus": 5,
     "scene": "",
     "viz": "base"
    },
    "4": {
-    "ent": "bank",
+    "ent": "bankContext",
     "focus": 5,
     "scene": "",
     "viz": "base"
@@ -949,38 +949,38 @@
     "card": "形式主语句：It is important for … to …"
    },
    "7": {
-    "ent": "bank",
+    "ent": "bankContext",
     "focus": 12,
     "scene": "",
     "viz": "base",
     "play": false
    },
    "8": {
-    "ent": "bank",
+    "ent": "bankContext",
     "focus": 12,
     "scene": "",
     "viz": "base"
    },
    "9": {
-    "ent": "bank",
+    "ent": "bankContext",
     "focus": 12,
     "scene": "",
     "viz": "base"
    },
    "10": {
-    "ent": "bank",
+    "ent": "bankContext",
     "focus": 12,
     "scene": "",
     "viz": "base"
    },
    "11": {
-    "ent": "bank",
+    "ent": "bankContext",
     "focus": 12,
     "scene": "",
     "viz": "base"
    },
    "12": {
-    "ent": "bank",
+    "ent": "bankContext",
     "focus": 12,
     "scene": "",
     "viz": "base"
@@ -1028,31 +1028,31 @@
     "card": "that 引出他发现的事；there was 是存在句。"
    },
    "20": {
-    "ent": "row",
+    "ent": "rowContext",
     "focus": 22,
     "scene": "",
     "viz": "xz"
    },
    "21": {
-    "ent": "row",
+    "ent": "rowContext",
     "focus": 22,
     "scene": "",
     "viz": "xz"
    },
    "22": {
-    "ent": "row",
+    "ent": "rowContext",
     "focus": 22,
     "scene": "",
     "viz": "xz"
    },
    "23": {
-    "ent": "row",
+    "ent": "rowContext",
     "focus": 25,
     "scene": "",
     "viz": "xz"
    },
    "24": {
-    "ent": "row",
+    "ent": "rowContext",
     "focus": 27,
     "scene": "",
     "viz": "xz"
@@ -1064,7 +1064,7 @@
     "viz": "xz"
    },
    "26": {
-    "ent": "row",
+    "ent": "rowContext",
     "focus": 27,
     "scene": "",
     "ground": "xizang",
@@ -1117,10 +1117,10 @@
     "scene": ""
    },
    "35": {
-    "ent": "s01",
+    "ent": "zy",
     "focus": 36,
     "scene": "",
-    "ground": "zy"
+    "ground": "s01"
    },
    "36": {
     "ent": "s01",
@@ -1146,13 +1146,15 @@
    "40": {
     "ent": "zy",
     "focus": 42,
-    "scene": ""
+    "scene": "",
+    "play": 38
    },
    "41": {
-    "ent": "road",
+    "ent": "zy",
     "focus": 42,
     "scene": "",
-    "ground": "xizang"
+    "ground": "xizang",
+    "play": 38
    },
    "42": {
     "ent": "xizang",
@@ -1160,9 +1162,10 @@
     "scene": ""
    },
    "43": {
-    "ent": "zy",
+    "ent": "",
     "focus": 56,
-    "scene": ""
+    "scene": "",
+    "play": false
    },
    "44": {
     "ent": "",
@@ -1205,17 +1208,17 @@
     "play": 43
    },
    "51": {
-    "ent": "xizang",
-    "focus": 56,
+    "ent": "snow",
+    "focus": 53,
     "scene": ""
    },
    "52": {
-    "ent": "xizang",
+    "ent": "snow",
     "focus": 53,
     "scene": ""
    },
    "53": {
-    "ent": "xizang",
+    "ent": "snow",
     "focus": 53,
     "scene": ""
    },
@@ -1249,7 +1252,7 @@
    },
    "59": {
     "ent": "zy",
-    "focus": 60,
+    "focus": 59,
     "scene": "",
     "play": 59
    },
@@ -1330,9 +1333,10 @@
     "play": false
    },
    "3": {
-    "ent": "zyTeam",
+    "ent": "",
     "focus": 9,
-    "scene": ""
+    "scene": "",
+    "play": false
    },
    "4": {
     "ent": "",
@@ -1360,12 +1364,12 @@
     "play": 6
    },
    "8": {
-    "ent": "team",
+    "ent": "teamContext",
     "focus": 9,
     "scene": ""
    },
    "9": {
-    "ent": "team",
+    "ent": "teamContext",
     "focus": 9,
     "scene": ""
    },
@@ -1430,8 +1434,8 @@
     "card": "a programme：一个培养当地学生的项目，抽象的说法。"
    },
    "19": {
-    "ent": "team",
-    "focus": 21,
+    "ent": "teamContext",
+    "focus": 19,
     "scene": "",
     "play": 19
    },
@@ -1448,7 +1452,7 @@
     "play": 21
    },
    "22": {
-    "ent": "team",
+    "ent": "teamContext",
     "focus": 23,
     "scene": ""
    },
@@ -1458,17 +1462,17 @@
     "scene": ""
    },
    "24": {
-    "ent": "team",
+    "ent": "teamContext",
     "focus": 26,
     "scene": ""
    },
    "25": {
-    "ent": "team",
+    "ent": "teamContext",
     "focus": 26,
     "scene": ""
    },
    "26": {
-    "ent": "team",
+    "ent": "teamContext",
     "focus": 26,
     "scene": ""
    },
@@ -1479,13 +1483,13 @@
     "play": false
    },
    "28": {
-    "ent": "team",
+    "ent": "teamContext",
     "focus": 29,
     "scene": "",
     "play": 28
    },
    "29": {
-    "ent": "team",
+    "ent": "teamContext",
     "focus": 29,
     "scene": ""
    },
@@ -1511,7 +1515,7 @@
     "scene": ""
    },
    "34": {
-    "ent": "team",
+    "ent": "teamContext",
     "focus": 34,
     "scene": ""
    },
@@ -1589,22 +1593,22 @@
     "viz": "team"
    },
    "47": {
-    "ent": "team",
+    "ent": "teamContext",
     "focus": 49,
     "scene": ""
    },
    "48": {
-    "ent": "team",
+    "ent": "teamContext",
     "focus": 49,
     "scene": ""
    },
    "49": {
-    "ent": "team",
+    "ent": "teamContext",
     "focus": 49,
     "scene": ""
    },
    "50": {
-    "ent": "team",
+    "ent": "notes",
     "focus": 57,
     "scene": "",
     "play": false
@@ -1685,14 +1689,12 @@
    "zy": "Zhong Yang",
    "team": "students",
    "bank": "seeds",
-   "notes": "information",
    "cush": "plants"
   },
   "pick": [
    "zy",
    "team",
    "bank",
-   "notes",
    "cush"
   ]
  },
@@ -1722,14 +1724,18 @@
     "viz": "lit"
    },
    "4": {
-    "ent": "team",
+    "ent": "",
     "focus": 6,
-    "scene": ""
+    "scene": "",
+    "play": false,
+    "card": "more than 表示他还留下了种子以外的影响。"
    },
    "5": {
-    "ent": "team",
+    "ent": "",
     "focus": 6,
-    "scene": ""
+    "scene": "",
+    "play": false,
+    "card": "more than 表示他还留下了种子以外的影响。"
    },
    "6": {
     "ent": "",
@@ -1776,9 +1782,11 @@
     "card": "his love for his job and research：抽象的说法，画面交给学生。"
    },
    "13": {
-    "ent": "team",
+    "ent": "",
     "focus": 13,
-    "scene": ""
+    "scene": "",
+    "play": false,
+    "card": "热爱在下一处 lives on 通过学生的行动表现。"
    },
    "14": {
     "ent": "",
@@ -1966,7 +1974,7 @@
     "ent": "tree",
     "focus": 49,
     "scene": "",
-    "play": 38
+    "play": 44
    },
    "45": {
     "ent": "tree",
@@ -1997,12 +2005,14 @@
   "pins": {
    "team": "students",
    "bank": "collection",
-   "zy": "Zhong Yang"
+   "zy": "Zhong Yang",
+   "road": "road"
   },
   "pick": [
    "team",
    "bank",
-   "zy"
+   "zy",
+   "road"
   ]
  }
 }

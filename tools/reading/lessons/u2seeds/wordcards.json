@@ -235,7 +235,7 @@
     ]
    ],
    "ch": "the news that …：that 后面讲的就是这条消息的内容",
-   "wb": "news 是不可数名词，不加 -s 也不说 a news"
+   "wb": "news 以 s 结尾，是不可数名词；一条消息用 a piece of news。"
   },
   "12": {
    "w": "that",
@@ -1271,7 +1271,7 @@
     ],
     [
      66,
-     "predicative · 表语"
+     "predicate · 谓语"
     ],
     [
      72,
@@ -1287,8 +1287,8 @@
    "pos": "adj",
    "posL": "Adjective · 形容词",
    "ipa": "/ʃʊə/",
-   "mean": "确定的（make sure 确保）",
-   "se": "表语",
+   "mean": "（与 make 连用）确保",
+   "se": "谓语",
    "lk": [
     [
      65,
@@ -1481,7 +1481,7 @@
      "predicate · 谓语"
     ]
    ],
-   "ch": "not … forever 不会永远……（会消失，但不会永远消失）",
+   "ch": "do not disappear … forever 不会从世界上永久消失",
    "wb": "for（为了）+ ever（永远）→ forever"
   }
  },
@@ -2508,7 +2508,7 @@
    "lk": [
     [
      56,
-     "object of a preposition · 介词宾语",
+     "appositive · 同位语",
      "the seeds",
      "同位语"
     ],
@@ -2530,7 +2530,7 @@
    "lk": [
     [
      56,
-     "object of a preposition · 介词宾语"
+     "appositive · 同位语"
     ]
    ]
   },
@@ -2672,7 +2672,7 @@
    "se": "连词",
    "lk": [
     [
-     63,
+     67,
      "adverbial clause · 状语从句",
      "after he became a professor at Fudan University",
      "状语从句"
@@ -2751,7 +2751,7 @@
      "定语"
     ]
    ],
-   "wb": "profess（教授、讲授）→ professor（教授）"
+   "wb": "professor 是大学教师的职称"
   },
   "68": {
    "w": "at",
@@ -2833,7 +2833,7 @@
      "真正的主语"
     ]
    ],
-   "ch": "It is + 形容词 + for 某人 + to do：对某人来说，做……是……的（it 本身不译，指后面的 to do）"
+   "ch": "it 占主语的位置，真正的主语是后面的不定式短语；for 引出做这件事的人或事物。 difficult / important 评价事情，用 for；kind / brave 评价人的品质，用 of。如 It was brave of him to go. 他敢去，真勇敢。"
   },
   "1": {
    "w": "is",
@@ -2852,7 +2852,7 @@
      "predicative · 表语"
     ]
    ],
-   "ch": "It is + 形容词 + for 某人 + to do：对某人来说，做……是……的（it 本身不译，指后面的 to do）"
+   "ch": "it 占主语的位置，真正的主语是后面的不定式短语；for 引出做这件事的人或事物。"
   },
   "2": {
    "w": "important",
@@ -2873,7 +2873,7 @@
      "介词短语"
     ]
    ],
-   "ch": "It is + 形容词 + for 某人 + to do：对某人来说，做……是……的（it 本身不译，指后面的 to do）"
+   "ch": "it 占主语的位置，真正的主语是后面的不定式短语；for 引出做这件事的人或事物。"
   },
   "3": {
    "w": "for",
@@ -2894,8 +2894,7 @@
      "predicative · 表语"
     ]
    ],
-   "ch": "It is + 形容词 + for 某人 + to do：对某人来说，做……是……的（it 本身不译，指后面的 to do）",
-   "wb": "形容词说这件事（重要、难）用 for；说人的品质（kind、brave）用 of，如 It was brave of him to …"
+   "ch": "it 占主语的位置，真正的主语是后面的不定式短语；for 引出做这件事的人或事物。 difficult / important 评价事情，用 for；kind / brave 评价人的品质，用 of。如 It was brave of him to go. 他敢去，真勇敢。"
   },
   "4": {
    "w": "seed",
@@ -2946,7 +2945,7 @@
      "真正的主语"
     ]
    ],
-   "ch": "It is + 形容词 + for 某人 + to do：对某人来说，做……是……的（it 本身不译，指后面的 to do）"
+   "ch": "it 占主语的位置，真正的主语是后面的不定式短语；for 引出做这件事的人或事物。 difficult / important 评价事情，用 for；kind / brave 评价人的品质，用 of。如 It was brave of him to go. 他敢去，真勇敢。"
   },
   "7": {
    "w": "include",
@@ -2971,7 +2970,7 @@
      "formal subject · 形式主语"
     ]
    ],
-   "ch": "It is + 形容词 + for 某人 + to do：对某人来说，做……是……的（it 本身不译，指后面的 to do）",
+   "ch": "it 占主语的位置，真正的主语是后面的不定式短语；for 引出做这件事的人或事物。",
    "wb": "include → including（包括）"
   },
   "8": {
@@ -3065,16 +3064,15 @@
    "se": "连词",
    "lk": [
     [
-     13,
-     "adverbial clause · 状语从句",
-     "When Zhong Yang discovered that there was not enough research on the seeds from Xizang",
-     "状语从句"
+     16,
+     "predicate · 谓语"
     ],
     [
      29,
      "predicate · 谓语"
     ]
-   ]
+   ],
+   "ch": "When 引出的时间状语从句：发现西藏种子研究不足时，他亲自去了那里。"
   },
   "14": {
    "w": "Zhong",
@@ -3129,7 +3127,7 @@
      "主语"
     ],
     [
-     17,
+     22,
      "object clause · 宾语从句",
      "that there was not enough research on the seeds from Xizang",
      "宾语从句"
@@ -3151,7 +3149,7 @@
      "predicate · 谓语"
     ],
     [
-     17,
+     22,
      "object clause · 宾语从句",
      "that there was not enough research on the seeds from Xizang",
      "宾语从句"
@@ -3640,13 +3638,13 @@
      "linking verb · 系动词"
     ],
     [
-     50,
+     52,
      "real subject · 真正的主语",
      "to brave the cold weather and great heights",
      "真正的主语"
     ]
    ],
-   "ch": "It is + 形容词 + for 某人 + to do：对某人来说，做……是……的（it 本身不译，指后面的 to do）"
+   "ch": "it 占主语的位置，真正的主语是后面的不定式短语；for 引出做这件事的人或事物。 difficult / important 评价事情，用 for；kind / brave 评价人的品质，用 of。如 It was brave of him to go. 他敢去，真勇敢。"
   },
   "44": {
    "w": "was",
@@ -3665,7 +3663,7 @@
      "predicative · 表语"
     ]
    ],
-   "ch": "It is + 形容词 + for 某人 + to do：对某人来说，做……是……的（it 本身不译，指后面的 to do）"
+   "ch": "it 占主语的位置，真正的主语是后面的不定式短语；for 引出做这件事的人或事物。"
   },
   "45": {
    "w": "very",
@@ -3704,7 +3702,7 @@
      "介词短语"
     ]
    ],
-   "ch": "It is + 形容词 + for 某人 + to do：对某人来说，做……是……的（it 本身不译，指后面的 to do）",
+   "ch": "it 占主语的位置，真正的主语是后面的不定式短语；for 引出做这件事的人或事物。",
    "wb": "difficult → difficulty（困难，名词）"
   },
   "47": {
@@ -3724,8 +3722,7 @@
      "predicative · 表语"
     ]
    ],
-   "ch": "It is + 形容词 + for 某人 + to do：对某人来说，做……是……的（it 本身不译，指后面的 to do）",
-   "wb": "形容词说这件事（重要、难）用 for；说人的品质（kind、brave）用 of，如 It was brave of him to …"
+   "ch": "it 占主语的位置，真正的主语是后面的不定式短语；for 引出做这件事的人或事物。 difficult / important 评价事情，用 for；kind / brave 评价人的品质，用 of。如 It was brave of him to go. 他敢去，真勇敢。"
   },
   "48": {
    "w": "him",
@@ -3750,13 +3747,13 @@
    "se": "不定式",
    "lk": [
     [
-     50,
+     52,
      "real subject · 真正的主语",
      "to brave the cold weather and great heights",
      "真正的主语"
     ]
    ],
-   "ch": "It is + 形容词 + for 某人 + to do：对某人来说，做……是……的（it 本身不译，指后面的 to do）"
+   "ch": "it 占主语的位置，真正的主语是后面的不定式短语；for 引出做这件事的人或事物。 difficult / important 评价事情，用 for；kind / brave 评价人的品质，用 of。如 It was brave of him to go. 他敢去，真勇敢。"
   },
   "50": {
    "w": "brave",
@@ -4135,7 +4132,7 @@
      "主语"
     ],
     [
-     3,
+     8,
      "object clause · 宾语从句",
      "it was better to include more people when doing important work",
      "宾语从句"
@@ -4163,7 +4160,7 @@
      "真正的主语"
     ]
    ],
-   "ch": "It is better to do …：做……更好（it 是形式主语）"
+   "ch": "it 占主语的位置，to include more people 是真正的主语；这句没有点出动作的执行者。 difficult / important 评价事情，用 for；kind / brave 评价人的品质，用 of。如 It was brave of him to go. 他敢去，真勇敢。"
   },
   "4": {
    "w": "was",
@@ -4606,14 +4603,14 @@
    "pos": "part",
    "posL": "Infinitive Marker · 不定式符号",
    "ipa": "/tə/",
-   "mean": "（不定式符号，表目的）",
+   "mean": "（引出学生受训后要成为什么）",
    "se": "不定式",
    "lk": [
     [
      28,
-     "purpose adverbial · 目的状语",
+     "object complement · 宾语补足语",
      "to become scientists",
-     "目的状语"
+     "宾语补足语"
     ]
    ]
   },
@@ -4623,7 +4620,7 @@
    "posL": "Verb · 动词原形（不定式）",
    "ipa": "/bɪˈkʌm/",
    "mean": "成为",
-   "se": "目的状语",
+   "se": "宾语补足语",
    "lk": [
     [
      27,
@@ -4634,8 +4631,8 @@
      "predicative · 表语"
     ],
     [
-     21,
-     "attribute · 定语"
+     23,
+     "object · 宾语"
     ]
    ],
    "ch": "train sb to become … 培养某人成为……"
@@ -4650,7 +4647,7 @@
    "lk": [
     [
      28,
-     "purpose adverbial · 目的状语"
+     "object complement · 宾语补足语"
     ]
    ],
    "wb": "science（科学）→ scientist（科学家）"
@@ -5782,13 +5779,13 @@
      "subject · 主语"
     ],
     [
-     27,
+     31,
      "direct speech · 直接引语",
-     "My students will continue on the road of scientific exploration and the seeds we have collected may grow hundreds of years from now",
+     "My students will continue on the road of scientific exploration",
      "直接引语"
     ]
    ],
-   "ch": "He once said, “…” 他曾经说：“……”",
+   "ch": "He once said, “…” 他曾经说：“……” 引号里的两个分句都是他的原话。",
    "wb": "say → said → said"
   },
   "27": {
@@ -6039,7 +6036,8 @@
      "may grow",
      "谓语"
     ]
-   ]
+   ],
+   "ch": "the seeds we have collected 整体作第二个分句的主语；we have collected 修饰 seeds。"
   },
   "40": {
    "w": "we",
@@ -6123,7 +6121,9 @@
     ],
     [
      39,
-     "subject · 主语"
+     "subject · 主语",
+     "the seeds we have collected",
+     "主语"
     ]
    ],
    "ch": "may + 动词原形：可能……"
@@ -6143,7 +6143,7 @@
     [
      39,
      "subject · 主语",
-     "the seeds",
+     "the seeds we have collected",
      "主语"
     ],
     [
@@ -6172,7 +6172,7 @@
      "object of a preposition · 介词宾语"
     ]
    ],
-   "ch": "hundreds of … 成百上千的；好几百……",
+   "ch": "hundreds of years 数百年",
    "wb": "hundred 前有具体数字时不加 -s（two hundred）；hundreds of 表示“好几百”"
   },
   "46": {
