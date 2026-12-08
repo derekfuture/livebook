@@ -64,7 +64,7 @@
     "card": "系动词，连接主语和表语。"
    },
    "11": {
-    "ent": "malee",
+    "ent": "mom",
     "focus": 13,
     "scene": ""
    },
@@ -97,7 +97,7 @@
    },
    "17": {
     "ent": "reason",
-    "focus": 17,
+    "focus": 22,
     "scene": ""
    },
    "18": {
@@ -206,7 +206,7 @@
     "card": "系动词，连接主语和表语。"
    },
    "35": {
-    "ent": "malee",
+    "ent": "mom",
     "focus": 37,
     "scene": ""
    },
@@ -410,7 +410,7 @@
    },
    "22": {
     "ent": "momLog",
-    "focus": 22,
+    "focus": 27,
     "scene": "",
     "play": 22
    },
@@ -544,9 +544,9 @@
    },
    "14": {
     "ent": "playW",
-    "focus": 14,
+    "focus": 17,
     "scene": "",
-    "play": 14
+    "play": 12
    },
    "15": {
     "ent": "calf",
@@ -584,7 +584,8 @@
    "21": {
     "ent": "swimmer",
     "focus": 21,
-    "scene": ""
+    "scene": "",
+    "play": 18
    },
    "22": {
     "ent": "herd",
@@ -746,14 +747,14 @@
     "scene": ""
    },
    "48": {
-    "ent": "carers",
-    "focus": 49,
+    "ent": "care",
+    "focus": 51,
     "scene": "",
     "play": 47
    },
    "49": {
-    "ent": "carers",
-    "focus": 49,
+    "ent": "care",
+    "focus": 51,
     "scene": "",
     "play": 47
    },
@@ -820,7 +821,7 @@
    },
    "61": {
     "ent": "helpBaby",
-    "focus": 61,
+    "focus": 64,
     "scene": "",
     "play": 57
    },
@@ -987,13 +988,13 @@
    },
    "21": {
     "ent": "trees",
-    "focus": 22,
+    "focus": 25,
     "scene": "",
     "play": 21
    },
    "22": {
     "ent": "trees",
-    "focus": 22,
+    "focus": 25,
     "scene": "",
     "play": 21
    },
@@ -1029,7 +1030,8 @@
    "28": {
     "ent": "bull",
     "focus": 28,
-    "scene": ""
+    "scene": "",
+    "play": false
    },
    "29": {
     "ent": "bull",
@@ -1055,7 +1057,8 @@
    "33": {
     "ent": "malee",
     "focus": 33,
-    "scene": ""
+    "scene": "",
+    "play": false
    },
    "34": {
     "ent": "forests",
@@ -1091,27 +1094,31 @@
     "ent": "ivoryThings",
     "focus": 40,
     "scene": "",
-    "play": 38
+    "play": false
    },
    "40": {
     "ent": "ivoryThings",
-    "focus": 43,
-    "scene": ""
+    "focus": 40,
+    "scene": "",
+    "play": false
    },
    "41": {
     "ent": "ivoryThings",
-    "focus": 43,
-    "scene": ""
+    "focus": 40,
+    "scene": "",
+    "play": false
    },
    "42": {
     "ent": "ivoryThings",
-    "focus": 43,
-    "scene": ""
+    "focus": 40,
+    "scene": "",
+    "play": false
    },
    "43": {
     "ent": "ivoryThings",
-    "focus": 43,
-    "scene": ""
+    "focus": 40,
+    "scene": "",
+    "play": false
    },
    "44": {
     "ent": "herd",
@@ -1127,7 +1134,7 @@
     "ent": "herd",
     "focus": 46,
     "scene": "",
-    "play": 44
+    "play": false
    }
   },
   "pins": {

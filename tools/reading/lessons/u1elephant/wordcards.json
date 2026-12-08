@@ -130,7 +130,7 @@
    "w": "The",
    "pos": "det",
    "posL": "Definite Article · 定冠词",
-   "ipa": "/ðə/",
+   "ipa": "/ði/",
    "mean": "（the + 单数名词：泛指大象这一类动物）",
    "se": "冠词",
    "lk": [
@@ -572,7 +572,7 @@
    "w": "The",
    "pos": "det",
    "posL": "Definite Article · 定冠词",
-   "ipa": "/ðə/",
+   "ipa": "/ði/",
    "mean": "（the + 单数名词：泛指大象这一类动物）",
    "se": "冠词",
    "lk": [
@@ -1043,7 +1043,7 @@
      "subject · 主语"
     ]
    ],
-   "wb": "huge 比 big 大得多"
+   "wb": "huge 表示“非常大”"
   },
   "10": {
    "w": "They",
@@ -2077,7 +2077,7 @@
      "定语"
     ]
    ],
-   "wb": "place → places（名词复数：加 -s）"
+   "wb": "place → places（加 -s，复数词尾读 /ɪz/）"
   },
   "35": {
    "w": "with",
@@ -2618,14 +2618,14 @@
    "pos": "pron",
    "posL": "Pronoun · 代词（ones 代替前面说过的复数名词）",
    "ipa": "/wʌnz/",
-   "mean": "（代替前面的 elephants：那些……象）",
+   "mean": "象（ones 代替复数名词 elephants，the baby ones 就是小象）",
    "se": "宾语",
    "lk": [
     [
      59,
-     "antecedent · 先行词",
+     "referent · 指代对象",
      "elephants",
-     "先行词"
+     "指代对象"
     ],
     [
      63,
@@ -2774,7 +2774,7 @@
      "object of a preposition · 介词宾语"
     ]
    ],
-   "wb": "Thailand（泰国）→ Thai（泰国的；泰国人；泰语）"
+   "wb": "Thailand（泰国）→ Thai（泰国的）"
   },
   "7": {
    "w": "life",
@@ -3491,7 +3491,7 @@
     ]
    ],
    "ch": "Every … counts. 每一个……都要紧",
-   "wb": "count 本来是“数（数）”，每一个都要数进去，引申为“要紧、算数”"
+   "wb": "第三人称单数：count → counts"
   }
  }
 }

@@ -36,7 +36,7 @@
     ],
     [
      "How can we help save elephants?",
-     "Save the forests and not buy things made of ivory.",
+     "We can save the forests and not buy things made of ivory.",
      "p4"
     ]
    ]
@@ -99,7 +99,6 @@
     ]
    ],
    "extra": [
-    "strong",
     "water"
    ]
   }

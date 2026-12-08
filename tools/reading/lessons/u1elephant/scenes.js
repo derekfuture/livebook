@@ -38,7 +38,7 @@
     const ELRVX = (z) => 0.315 + 0.032 * Math.sin((z + 0.3) * 6.0);
     const ELRVW = (z) => (0.058 + 0.062 * Math.exp(-(((z - 0.0) / 0.13) ** 2))) * Math.sqrt(clamp01((0.24 - z) / 0.12)) * clamp01((z + 0.33) / 0.05);
     const elH = (x, z) => { const w = ELRVW(z); if (w < 1e-4) return ELGY; const d = 1 - elSS(w * 0.5, w * 1.05, Math.abs(x - ELRVX(z))); return ELGY - (ELGY - 0.0012) * d; };
-    const elBase = () => pageBase({ rx: 0.55, rz: 0.345, h: elH, wob: 0.08, seed: 7, color: 0xc2c8ad, rise: 0.16 });
+    const elBase = () => pageBase({ rx: 0.62, rz: 0.40, h: elH, wob: 0.08, seed: 7, color: 0xc2c8ad, rise: 0.16 });
     const elWaterTex = () => { const t = canvasTex(512, 512, (x, w, h) => { x.fillStyle = '#7a98a8'; x.fillRect(0, 0, w, h); const r = elRand(5);
         for (let i = 0; i < 90; i++) { const px = r() * w, py = r() * h, l = 20 + r() * 70; x.strokeStyle = `rgba(${r() < 0.6 ? '232,241,246' : '112,136,150'},${0.16 + r() * 0.2})`; x.lineWidth = 2 + r() * 2.5; for (const dy of [-h, 0, h]) { x.beginPath(); x.moveTo(px - 3, py + dy); x.bezierCurveTo(px, py + dy + l * 0.3, px + 3, py + dy + l * 0.6, px, py + dy + l); x.stroke(); } } }, [1, 1]); t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; };
     const elRiver = () => {
@@ -63,17 +63,36 @@
     const elTreeGeo = (seed, h) => { const { up, st } = elTreeParts(seed, h); return elMerge([...st, ...up]); };
     const elStumpGeo = () => elMerge([[ELCYL6, elMx(0, 0.015, 0, 0, 0, 0, 0.016, 0.03, 0.016), 0x655a4b], [ELCYL6, elMx(0, 0.0308, 0, 0, 0, 0, 0.0155, 0.0016, 0.0155), 0xc4ad8c]]);
     // 竹子一丛（课文 food：大象记得有吃的地方）
-    const elBamboo = () => { const r = elRand(31), p = []; for (let i = 0; i < 11; i++) { const a = r() * 6.28, d = r() * 0.03, h = 0.24 + r() * 0.12, lean = (r() - 0.5) * 0.35, x = Math.cos(a) * d, z = Math.sin(a) * d;
-        p.push([ELCYL6, elMx(x + Math.sin(lean) * h / 2, h / 2, z, 0, 0, -lean, 0.0028, h, 0.0028), 0x8a9a52]); for (let k = 0; k < 4; k++) { const y = h * (0.45 + k * 0.17), xx = x + Math.sin(lean) * y; p.push([ELSPH6, elMx(xx + 0.012 * (k % 2 ? 1 : -1), y, z, 0, r() * 3, (k % 2 ? 0.5 : -0.5), 0.022, 0.003, 0.007), k % 2 ? 0x6f8f4a : 0x7f9d56]); } }
-      const bm = elGlowable(ELVC(0.85)); bm.userData.inkFg = true; const g = new THREE.Group(), m = new THREE.Mesh(elMerge(p), bm); m.castShadow = true; m.raycast = () => {}; m.userData.noFrame = true; m.position.y = ELGY; g.add(m); SX.bambooM = m; return g; };
+    const elBamboo = () => {
+      const rand = elRand(31), group = new THREE.Group();
+      const material = elGlowable(elInk(ELVC(0.85)));
+      SX.bambooMat = material;
+      // 一根竹秆及其叶子共用一个网格，细长道具按各自的轮廓拾取。
+      for (let i = 0; i < 11; i++) {
+        const angle = rand() * 6.28, radius = rand() * 0.03, h = 0.24 + rand() * 0.12;
+        const lean = (rand() - 0.5) * 0.35, x = Math.cos(angle) * radius, z = Math.sin(angle) * radius;
+        const parts = [[ELCYL6, elMx(x + Math.sin(lean) * h / 2, h / 2, z, 0, 0, -lean, 0.003, h, 0.003), 0x8a9a52]];
+        for (let k = 0; k < 4; k++) {
+          const y = h * (0.45 + k * 0.17), side = k % 2 ? 1 : -1;
+          parts.push([ELSPH6, elMx(x + Math.sin(lean) * y + 0.012 * side, y, z, 0, rand() * 3, 0.5 * side, 0.022, 0.003, 0.007), k % 2 ? 0x6f8f4a : 0x7f9d56]);
+        }
+        const stem = new THREE.Mesh(elMerge(parts), material);
+        stem.castShadow = true;
+        stem.userData.noFrame = true;
+        stem.position.y = SX.base.heightAt(...EL3.bamboo);
+        group.add(stem);
+      }
+
+      return group;
+    };
     // ── 林子：后面一片成片画（InstancedMesh），林边一排能倒下、能长回来的树
     const ELFRONT = [[-0.49, -0.2, 0.31, 3], [-0.37, -0.26, 0.33, 5], [-0.06, -0.215, 0.3, 8], [0.07, -0.24, 0.32, 11], [0.18, -0.205, 0.29, 13], [0.45, -0.22, 0.3, 17]];
     const ELLT = { x: -0.375, z: 0.1, h: 0.34 };          // 林子前那棵孤零零的大树（象妈妈用额头顶弯它）
     const ELTEMPLE = { x: -0.33, z: -0.14 };
     const elForest = () => {
       const g = new THREE.Group(), r = elRand(9), spots = [];
-      for (let i = 0; i < 80 && spots.length < 30; i++) { const x = -0.53 + r() * 1.06, z = -0.34 + r() * 0.1; if (x > 0.22 && x < 0.41) continue; if (Math.abs(x - ELTEMPLE.x) < 0.08 && z > -0.3) continue; if (Math.abs(x + 0.24) < 0.05 && z > -0.27) continue; if (Math.hypot(x - 0.11, z + 0.28) < 0.15) continue; if (spots.some(([a, b]) => Math.hypot(a - x, b - z) < 0.055)) continue; spots.push([x, z, 0.29 + r() * 0.07, r() * 6.28]); }
-      for (const [x, z] of [[0.51, -0.27], [0.53, -0.17]]) spots.push([x, z, 0.28 + r() * 0.05, r() * 6.28]);
+      for (let i = 0; i < 80 && spots.length < 30; i++) { const x = -0.53 + r() * 1.06, z = -0.34 + r() * 0.1; if (SX.base.heightAt(x, z) < 0.003 || (x > 0.22 && x < 0.41)) continue; if (Math.abs(x - ELTEMPLE.x) < 0.08 && z > -0.3) continue; if (Math.abs(x + 0.24) < 0.05 && z > -0.27) continue; if (Math.hypot(x - 0.11, z + 0.28) < 0.15) continue; if (spots.some(([a, b]) => Math.hypot(a - x, b - z) < 0.055)) continue; spots.push([x, z, 0.29 + r() * 0.07, r() * 6.28]); }
+      for (const [x, z] of [[0.47, -0.21], [0.5, -0.15]]) spots.push([x, z, 0.28 + r() * 0.05, r() * 6.28]);
       const tg = elTreeGeo(2, 0.4), mat = envM(0xffffff, 0.9, { vertexColors: true });
       const im = new THREE.InstancedMesh(tg, mat, spots.length); im.castShadow = true; im.receiveShadow = true; im.raycast = () => {}; im.userData.noFrame = true;
       const sm = new THREE.InstancedMesh(elStumpGeo(), envM(0xffffff, 0.9, { vertexColors: true }), spots.length); sm.raycast = () => {}; sm.userData.noFrame = true; sm.castShadow = false;
@@ -82,7 +101,7 @@
       // 林边的树：树桩一块、上面一块（轴心在锯口），能倒下、能长回来
       SX.front = [];
       const mkTree = (x, z, h, seed, solo) => { const { up, st } = elTreeParts(seed, h), tm = elGlowable(ELVC(0.88)); if (solo) tm.userData.inkFg = true; const T = { g: new THREE.Group(), fall: 0, fallTo: 0, dir: solo ? -1 : (seed % 2 ? 1 : -1), gone: 0, goneTo: 0, grow: 1, growTo: 1, d: 0, bend: 0, bendTo: 0, h, x, z, mat: tm };
-        T.g.position.set(x, ELGY, z); T.stump = new THREE.Mesh(elMerge(st), tm); T.piv = joint(T.g, 0, 0.03, 0); const um = elMerge(up); um.translate(0, -0.03, 0); T.up = new THREE.Mesh(um, tm); T.piv.add(T.up);
+        T.g.position.set(x, SX.base.heightAt(x, z), z); T.stump = new THREE.Mesh(elMerge(st), tm); T.piv = joint(T.g, 0, 0.03, 0); const um = elMerge(up); um.translate(0, -0.03, 0); T.up = new THREE.Mesh(um, tm); T.piv.add(T.up);
         for (const m of [T.stump, T.up]) { m.castShadow = true; m.receiveShadow = true; m.raycast = () => {}; m.userData.noFrame = true; }
         T.g.add(T.stump); g.add(T.g); return T; };
       for (const [x, z, h, s] of ELFRONT) SX.front.push(mkTree(x, z, h, s));
@@ -91,7 +110,7 @@
     };
     const elBackSync = () => {          // 只在有变化时重写实例矩阵
       const B = SX.back, m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), s = new V3();
-      for (let i = 0; i < B.spots.length; i++) { const [x, z, h, a] = B.spots[i], k = Math.max(0.001, B.k[i]); q.setFromEuler(new THREE.Euler(0, a, 0)); s.set(h / 0.4 * (0.6 + 0.4 * k), (h / 0.4) * k, h / 0.4 * (0.6 + 0.4 * k)); m4.compose(elV(x, ELGY, z), q, s); B.im.setMatrixAt(i, m4); const st = 1 - k > 0.02 ? 1 : 0.001; s.setScalar(st); m4.compose(elV(x, ELGY, z), q, s); B.sm.setMatrixAt(i, m4); }
+      for (let i = 0; i < B.spots.length; i++) { const [x, z, h, a] = B.spots[i], k = Math.max(0.001, B.k[i]); q.setFromEuler(new THREE.Euler(0, a, 0)); s.set(h / 0.4 * (0.6 + 0.4 * k), (h / 0.4) * k, h / 0.4 * (0.6 + 0.4 * k)); m4.compose(elV(x, SX.base.heightAt(x, z), z), q, s); B.im.setMatrixAt(i, m4); const st = 1 - k > 0.02 ? 1 : 0.001; s.setScalar(st); m4.compose(elV(x, SX.base.heightAt(x, z), z), q, s); B.sm.setMatrixAt(i, m4); }
       B.im.instanceMatrix.needsUpdate = true; B.sm.instanceMatrix.needsUpdate = true; B.dirty = false;
     };
     // ── 大象（亚洲象）：身子、头（头顶两个鼓包）、耳朵（比非洲象小，扇开才看得出大）、一节一节能卷的鼻子（鼻尖一个“指头”）、四条柱子一样的腿、尾巴；公象有象牙
@@ -136,7 +155,8 @@
         mesh(ELCONE, trunkM, par, 0, -0.004, 0.022).scale.set(0.012, 0.03, 0.012); mesh(ELSPH6, trunkM, par, 0, 0, 0).scale.set(0.03, 0.012, 0.03); E.tip = par; }
       // 尾巴
       E.tail = joint(E.bodyJ, 0, 0.88, -0.57); mesh(new THREE.CylinderGeometry(0.01, 0.016, 0.38, 6), skin, E.tail, 0, -0.19, 0); mesh(ELSPH6, eye, E.tail, 0, -0.39, 0).scale.set(0.022, 0.05, 0.022); E.tail.rotation.x = 0.18;
-      if (o.tusks) { for (const s of [-1, 1]) { const g = elPlain(elHorn([[0, 0, 0], [s * 0.01, -0.12, 0.08], [s * 0.025, -0.17, 0.22], [s * 0.02, -0.12, 0.34]], 0.026, 0.008)); mesh(g, tusk, E.neck, s * 0.075, -0.12, 0.34); } }
+      E.tusks = [];
+      if (o.tusks) { for (const s of [-1, 1]) { const g = elPlain(elHorn([[0, 0, 0], [s * 0.01, -0.12, 0.08], [s * 0.025, -0.17, 0.22], [s * 0.02, -0.12, 0.34]], 0.026, 0.008)); E.tusks.push(mesh(g, tusk, E.neck, s * 0.075, -0.12, 0.34)); } }
       E.root.visible = false; E.root.scale.setScalar(0.001);
       (o.parent || TH).add(E.root); if (!o.static) SX.els.push(E); return E;
     };
@@ -150,7 +170,7 @@
       if (E.mv) { const w = E.mv; w.t += dt / w.dur; if (w.t >= 0) { const k = clamp01(w.t), u = ease(k) * 0.4 + k * 0.6, d = u * w.L; let j = 1; while (j < w.cum.length - 1 && w.cum[j] < d) j++; const a = w.P[j - 1], b = w.P[j], f = clamp01((d - w.cum[j - 1]) / Math.max(1e-6, w.cum[j] - w.cum[j - 1])); E.root.position.x = a.x + (b.x - a.x) * f; E.root.position.z = a.z + (b.z - a.z) * f; const dx = b.x - a.x, dz = b.z - a.z; if (dx * dx + dz * dz > 1e-8 && !w.back) E.yaw = Math.atan2(dx, dz); E.walking = k < 1; if (k >= 1) { E.mv = null; E.walking = false; if (w.face != null) E.yaw = w.face; } } }
       if (E.yaw != null) { const dd = Math.atan2(Math.sin(E.yaw - E.root.rotation.y), Math.cos(E.yaw - E.root.rotation.y)); E.root.rotation.y += dd * Math.min(1, dt * 3.5); if (Math.abs(dd) < 0.002) E.yaw = null; }
       E.walkK = damp(E.walkK, E.walking || C.sw > 0.5 ? 1 : 0, 5, dt); E.walkPh += dt * (E.walking ? 1.25 : C.sw > 0.5 ? 0.7 : 0) * (0.25 / E.ES) ** 0.5;
-      const sc = E.ES, gh = SX.base ? SX.base.heightAt(E.root.position.x, E.root.position.z) : ELGY, swY = ELWY - 0.88 * sc;
+      const sc = E.ES, gh = SX.base ? SX.base.heightAt(E.root.position.x, E.root.position.z) : ELGY, swY = ELWY - 1.00 * sc;
       E.root.position.y = elL(gh, swY, C.sw);
       // 腿
       const offs = [0.25, 0.75, 0, 0.5];
@@ -227,11 +247,19 @@
       for (const [x, z] of [[-0.035, 0.02], [0.07, -0.022], [0.0, 0.0]]) fr.push([ELSPH, elMx(x, top + 0.008, z, 0, r(), 0.2, 0.0085, 0.008, 0.013), 0xf0902c]);          // 木瓜
       for (let i = 0; i < 3; i++) fr.push([ELCYL6, elMx(-0.02 + i * 0.004, top + 0.004, -0.026, 0, 0, Math.PI / 2 - 0.05, 0.0028, 0.15, 0.0028), 0x7a5a6e]);          // 甘蔗
       const tm = mesh(elMerge(p), elGlowable(elInk(ELVC(0.8))), g); tm.castShadow = true; const fm = mesh(elMerge(fr), elGlowable(elInk(ELVC(0.55))), g); fm.castShadow = true;
+      // 桌沿的一根香蕉单独建模，递给小象时移动同一根。
+      const bananaParts = [];
+      for (let i = -2; i <= 2; i++)
+        bananaParts.push([ELSPH6, elMx(i * 0.005, i * i * 0.0015, 0, 0, 0, i * 0.28, 0.006, 0.0036, 0.0038), 0xe8c75d]);
+      SX.banana = mesh(elMerge(bananaParts), elInk(ELVC(0.8)), g);
+      SX.bananaHome = elV(0.006, top + 0.0035, 0.028);
+      SX.banana.position.copy(SX.bananaHome);
       SX.fruitM = fm; SX.tableMats = [tm.material, fm.material]; return g;
     };
     const elLog = () => { const g = new THREE.Group(), bark = canvasTex(128, 128, (x, w, h) => { x.fillStyle = '#ffffff'; x.fillRect(0, 0, w, h); const r = elRand(12); for (let i = 0; i < 40; i++) { x.strokeStyle = `rgba(50,36,24,${0.15 + r() * 0.2})`; x.lineWidth = 1 + r() * 2; const y = r() * h; x.beginPath(); x.moveTo(0, y); x.lineTo(w, y + (r() - 0.5) * 10); x.stroke(); } });
       const L = joint(g, 0, ELGY + 0.022, 0), m = mesh(new THREE.CylinderGeometry(0.021, 0.024, 0.27, 14), elGlowable(elInk(M(0x7a5c40, 0.9, { map: bark }))), L); m.rotation.x = Math.PI / 2; m.castShadow = true;
       for (const s of [-1, 1]) { const c = mesh(new THREE.CircleGeometry(s > 0 ? 0.021 : 0.024, 14), elInk(M(0xc9a777, 0.8)), L, 0, 0, s * 0.1351); c.rotation.y = s > 0 ? 0 : Math.PI; }
+      L.traverse((part) => { if (part.isMesh) part.raycast = THREE.Mesh.prototype.raycast; });
       SX.logIn = L; SX.logMats = [m.material]; return g; };
     const elBranch = () => { const p = [[ELCYL6, elMx(0, -0.07, 0, 0, 0, 0, 0.0035, 0.14, 0.0035), 0x6b5a44]]; const r = elRand(17); for (let i = 0; i < 11; i++) { const y = -0.05 - i * 0.009, a = i * 2.3; p.push([ELSPH6, elMx(Math.cos(a) * 0.012, y - 0.03, Math.sin(a) * 0.012, r(), r(), r(), 0.016, 0.004, 0.009), i % 2 ? 0x6f8f52 : 0x7f9c5c]); }
       const g = new THREE.Group(), m = new THREE.Mesh(elMerge(p), elGlowable(elInk(ELVC(0.85)))); m.castShadow = true; m.raycast = () => {}; m.userData.noFrame = true; g.add(m); SX.branchM = m; g.visible = false; TH.add(g); return g; };
@@ -282,13 +310,43 @@
     const frKey = () => (S.L.pcard ? 'stageC' : 'stage');
     const camBack = () => setFrame(frKey(), DIR.play);
     const camHome = () => { if (CAM.framed) return; CAM.framed = true; setFrame(frKey(), DIR.play); };
+    // 木头和竹子常与鼻子重叠。只在这两样道具的范围内用真实表面判前后。
+    const elPropPick = (ray) => {
+      const key = CUR === 'p2' ? 'log' : CUR === 'p3' ? 'food' : null;
+      if (!key || !ready || EXP.on || !S.L.wcard) return false;
+      const prop = key === 'log' ? SX.logIn : SX.pc.bamboo.g;
+      if (!shown(prop)) return false;
+      const box = new THREE.Box3().setFromObject(prop), entry = new THREE.Vector3();
+      if (!ray.ray.intersectBox(box, entry)) return false;
+      const surface = ray.intersectObject(prop, true)[0];
+      // 竹叶之间的窄缝也属于这一丛竹子；圆木外面的空角不属于木头。
+      if (!surface && (key === 'log' || !prop.children.some((stem) => ray.ray.intersectsBox(box.setFromObject(stem))))) return false;
+      const depth = surface?.distance ?? ray.ray.origin.distanceTo(entry);
+      const inFront = [];
+      for (const F of [...SX.all, ...SX.els]) {
+        if (!shown(F.root)) continue;
+        F.root.traverseVisible((m) => {
+          if (m.isMesh && m.material.visible && !m.userData.lbwHull)
+            THREE.Mesh.prototype.raycast.call(m, ray, inFront);
+        });
+      }
+      if (inFront.some((h) => h.distance + 0.001 < depth)) return false;
+      const word = entWord(key);
+      if (word != null) {
+        if (S.mode === 'play') pause();
+        tapPiece(word);
+      } else clearTap();
+      return true;
+    };
     const buildMore = () => {
-      frameBox('stage', -0.08, 0.14, -0.02, 1.0, 0.3, 0.62, TH); frameBox('stageC', -0.08, 0.14, 0.04, 1.0, 0.32, 0.76, TH);
+      const stageDown = SELF.pointer.down;
+      SELF.pointer.down = (ray) => elPropPick(ray) || stageDown(ray);
+      frameBox('stage', -0.03, 0.19, -0.02, 1.12, 0.36, 0.76, TH); frameBox('stageC', -0.045, 0.20, 0.10, 1.12, 0.37, 0.93, TH);
       const pc = (SX.pc = {});
       pc.base = piece(elBase(), 0, 0, false); SX.base = pc.base.g;
       pc.river = piece(elRiver(), 0, 0, false);
       pc.forest = piece(elForest(), 0, 0, false); pc.lone = piece(SX.loneG, 0, 0, false);
-      pc.bamboo = piece(elBamboo(), -0.24, -0.2, false);
+      pc.bamboo = piece(elBamboo(), ...EL3.bamboo, false);
       pc.table = piece(elTable(), 0.08, 0.035, false);
       pc.log = piece(elLog(), -0.15, 0.085, false); SX.logG = pc.log.g; SX.logIn.rotation.y = 0.3;
       pc.temple = piece(elTemple(), ELTEMPLE.x, ELTEMPLE.z, false);
@@ -328,6 +386,7 @@
       for (const f of SX.flies) f.visible = false;
       for (const P of [SX.drops, SX.dust, SX.leaves]) { for (const q of P.p) q.life = 0; P.alive = P.n; }
       for (const R of SX.ripples) { R.visible = false; R.userData.t = 9; }
+      SX.banana.position.copy(SX.bananaHome);
       SX.ivoryItems.position.y = ELGY + 0.045; SX.ivoryItems.scale.setScalar(1);
     };
     const elLogHome = () => { const L = SX.logIn; if (L.userData.held && SX.pc.log.to === 0 && SX.pc.log.g.visible) { SX.logG.attach(L); L.userData.held = false; return; }          // 顺着读到下一段：鼻子上的木头就地放下，跟着道具一起沉下去，不跳回原处
@@ -362,6 +421,36 @@
     const elTop = (F, dy = 0.03) => toTH(F.root, 0, (F.H ?? 0.1) + dy, 0);
     const elHeadP = (E, dy = 0) => toTH(E.neck, 0, 0.12 + dy / E.ES, 0.3);
     const elTipP = (E) => toTH(E.tip, 0, 0, 0);
+    // 在鼻根的局部坐标里保留每节长度，把现有姿势弯向接触点。
+    const trunkPoints = Array.from({ length: ELN + 1 }, () => new THREE.Vector3());
+    const trunkDown = new THREE.Vector3(0, -1, 0);
+    const elReach = (E, target, weight) => {
+      const joints = E.tj, parent = joints[0].parent, points = trunkPoints;
+      const origin = points[0].copy(joints[0].position).clone(), length = 0.8 / ELN;
+      const rotation = new THREE.Quaternion(), dir = new THREE.Vector3();
+      for (let i = 0; i < ELN; i++) {
+        rotation.multiply(joints[i].quaternion);
+        points[i + 1].copy(points[i]).addScaledVector(dir.copy(trunkDown).applyQuaternion(rotation), length);
+      }
+      const goal = parent.worldToLocal(TH.localToWorld(target));
+      goal.lerpVectors(points[ELN], goal, weight);
+      for (let pass = 0; pass < 6; pass++) {
+        points[ELN].copy(goal);
+        for (let i = ELN - 1; i >= 0; i--)
+          points[i].sub(points[i + 1]).setLength(length).add(points[i + 1]);
+        points[0].copy(origin);
+        for (let i = 1; i <= ELN; i++)
+          points[i].sub(points[i - 1]).setLength(length).add(points[i - 1]);
+        if (points[ELN].distanceToSquared(goal) < 0.00001) break;
+      }
+      rotation.identity();
+      const inverse = new THREE.Quaternion();
+      for (let i = 0; i < ELN; i++) {
+        dir.subVectors(points[i + 1], points[i]).normalize().applyQuaternion(inverse.copy(rotation).invert());
+        joints[i].quaternion.setFromUnitVectors(trunkDown, dir);
+        rotation.multiply(joints[i].quaternion);
+      }
+    };
     const elHerdC = () => { const v = elV(0, 0, 0); let n = 0; for (const E of SX.herd) if (E.root.visible && !E.pop?.out) { v.add(E.root.position); n++; } return n ? v.multiplyScalar(1 / n).add(elV(0, 0.3, 0)) : elV(0, 0.3, 0); };
     const elMats = (list) => list.flatMap((E) => E.mats);
     // ── 声音：咚（木头落地、树倒）、哗（水）、低吼（重逢）、叮（一头一头亮）
@@ -379,15 +468,15 @@
     // 位置（TH 坐标：x 向右，z 朝镜头）。台子右边是河（中间那汪深水在 x≈0.34、z≈0），左边林子前那棵大树在 ELLT
     const EL1 = { malee: [0.03, 0.2], mom: [-0.15, 0.07], calf: [0.16, 0.17], aunt: [0.13, -0.12], twig: [-0.17, -0.15], table: [0.08, 0.035] };
     const EL2 = { mom: [0.12, 0.0], malee: [0.06, 0.125], dog: [-0.25, 0.2], chick: [0.15, 0.22], aunt: [-0.14, -0.15], calf: [-0.27, -0.03] };
-    const EL3 = { malee: [0.175, 0.2], calf: [0.37, 0.1], mom: [0.06, 0.02], aunt: [-0.12, -0.13], friendFrom: [-0.45, -0.32], friend: [-0.27, -0.07], momMeet: [0.17, -0.05], bamboo: [-0.24, -0.2] };
-    const EL4 = { mom: [-0.17, 0.11], calf: [0.0, 0.15], aunt: [0.36, 0.06], malee: [0.13, 0.215], bull: [0.11, -0.275] };
+    const EL3 = { malee: [0.12, 0.21], calf: [0.37, 0.12], mom: [-0.035, 0.04], aunt: [-0.12, -0.13], friendFrom: [-0.45, -0.32], friend: [-0.18, -0.105], momMeet: [0.29, -0.045], bamboo: [-0.46, 0.07] };
+    const EL4 = { mom: [-0.19, 0.055], calf: [-0.025, 0.19], aunt: [0.22, -0.07], malee: [0.10, 0.23], bull: [0.11, -0.275] };
     const PX = {
       p1: {
         anchors: { bal: () => elTop(SX.malee, 0.02), chopin: (t) => (/symbol/.test(t || '') ? elHerdC().add(elV(0, 0.04, 0)) : elTop(SX.aunt, 0.02)), folk: () => elV(EL1.table[0], 0.15, EL1.table[1]) },
         beats: [
           { at: 0, run: () => { elStart(); elReset(); mood('day'); rise(SX.pc.base, 0); const P = SX.malee; elPut(P, ...EL1.malee, [EL1.malee[0], 1.0], 0.25); setFace(P, 'smile'); poseSet(P, { wave: 1 }); look('bal', () => elTop(P, -0.06), { ang: 0.3, I: 0.9 }); } },          // Hi, I’m Malee：书上隆起一块地，马莉转过来朝我们挥手
           { at: 3, run: () => { poseSet(SX.malee, {}); } },
-          { at: 5, run: () => { rise(SX.pc.forest, 0); rise(SX.pc.lone, 0.1); rise(SX.pc.river, 0.2); rise(SX.pc.bamboo, 0.35); look('bal', () => elV(0.0, 0.1, -0.1), { ang: 0.6, I: 0.5 }); } },          // I live in Thailand：林边、河从地里长出来
+          { at: 5, run: () => { rise(SX.pc.forest, 0); rise(SX.pc.lone, 0.1); rise(SX.pc.river, 0.2); look('bal', () => elV(0.0, 0.1, -0.1), { ang: 0.6, I: 0.5 }); } },          // I live in Thailand：林边、河从地里长出来
           { at: 8, run: () => { const H = [[SX.mom, -0.22, -0.33, EL1.mom, -Math.PI / 2], [SX.calf, 0.02, -0.32, EL1.calf, EL1.malee], [SX.aunt, 0.2, -0.33, EL1.aunt, -Math.PI / 2 - 0.1]];
               H.forEach(([E, x, z, to, face], i) => { elPut(E, x, z, 0, i * 0.15); elWalk(E, [[(x + to[0]) / 2, (z + to[1]) / 2 + 0.03], to], 1.9 + i * 0.15, 0.2 + i * 0.2, face); });
               { const B = SX.branch; TH.add(B); B.visible = true; B.position.set(EL1.twig[0], ELGY + 0.004, EL1.twig[1]); B.rotation.set(0, 0.5, Math.PI / 2); B.scale.setScalar(1); }
@@ -400,7 +489,7 @@
           { at: 23, run: () => { SX.push = 0; elPose(SX.mom, ELPOSE0); poseSet(SX.malee, {}); elPose(SX.calf, ELPOSE0); auto2('chopin', 'a symbol of good luck'); look('chopin', () => elHerdC(), { ang: 0.6, I: 0.55 }); } },          // a symbol of good luck here：树弹回去；一家子站在林边
           { at: 32, run: () => { const P = SX.malee; elFace(P, SX.mom.root.position.x, SX.mom.root.position.z); poseSet(P, { ask: 0.6 }); setFace(P, 'smile'); elPose(SX.mom, { tb: 2.2, tc: 0.12, tt: -0.2, hp: -0.15, earS: 0.6 }, 2.5); } },          // our national animal：马莉摊开手介绍象妈妈，象妈妈扬起鼻子
           { at: 38, run: () => { elPose(SX.mom, ELPOSE0); poseSet(SX.malee, {}); SX.swatT = -1; elPose(SX.aunt, ELPOSE0); SX.branch.visible = false; rise(SX.pc.table, 0); elGo(SX.mom, -0.215, 0.06, 1.1, Math.PI / 2); elFace(SX.aunt, 0); look('folk', () => elV(EL1.table[0], 0.05, EL1.table[1]), { ang: 0.5, I: 0.85 }); } },          // On 13 March：一张矮桌长出来，摆满水果；象妈妈转过身，姨妈从后面伸鼻子
-          { at: 41, run: () => { const P = SX.malee; elWalk(P, [[0.02, 0.16]], 0.8, 0, [0.16, 0.17]); SX.eat = 1; } },          // we celebrate：马莉拿香蕉给小象，大象伸鼻子吃桌上的水果
+          { at: 41, run: () => { const P = SX.malee; elWalk(P, [[0.07, 0.115]], 0.6, 0, [0.16, 0.17]); elFace(SX.calf, 0.07, 0.115); SX.eat = 1; } },          // we celebrate：马莉拿香蕉给小象，大象伸鼻子吃桌上的水果
           { at: 43, run: () => { poseSet(SX.malee, { hold: 0.8 }); setFace(SX.malee, 'joy'); elPose(SX.calf, { tb: 0.9, tc: 0.12, tt: 0.6, hp: -0.05, earS: 0.5 }); auto2('folk', 'Thai Elephant Day'); } },
         ],
         tableau: Array(6).fill(() => {}),
@@ -419,7 +508,7 @@
           { at: 15, run: () => { for (const E of [SX.mom, SX.aunt, SX.calf]) elPose(E, { tb: 1.35, tc: -0.04, tt: 0.15 }, 2.2); } },          // long trunks：鼻子伸直
           { at: 17, run: () => { for (const E of [SX.aunt, SX.calf]) elPose(E, { tb: 0.12, tc: 0.03, tt: 0.25, earS: 0.15, flap: 0 }); elPose(SX.mom, { tb: 0.36, tc: 0.0, tt: 0.9, hp: 0.24, earS: 0.3, flap: 0 }, 3); SX.mom.hold = true; look('chopin', () => toTH(SX.logIn, 0, 0.03, 0), { ang: 0.3, I: 0.9 }); } },          // They can：象妈妈低头，鼻子卷住木头
           { at: 19, run: () => { SX.carry = { E: SX.mom, t: 0 }; elPose(SX.mom, { tb: 1.15, tc: 0.15, tt: 0.6, hp: 0.12, lean: -0.035 }, 1.2); } },          // pick up：慢慢卷起来（木头沉，鼻子卷得紧，头往下压）
-          { at: 22, run: () => { const E = SX.mom; elWalk(E, [[E.root.position.x - 0.08, E.root.position.z + 0.06]], 2.2, 0, -0.87); look('chopin', () => elTipP(SX.mom), { ang: 0.3, I: 0.9 }); auto2('chopin', 'pick up and carry'); } },          // carry：卷着木头往前走
+          { at: 22, run: () => { const E = SX.mom; elWalk(E, [[E.root.position.x - 0.08, E.root.position.z + 0.06]], 0.85, 0.58, -0.87); look('chopin', () => elTipP(SX.mom), { ang: 0.3, I: 0.9 }); auto2('chopin', 'pick up and carry'); } },          // carry：卷着木头往前走
         ],
         tableau: Array(4).fill(() => {}),
       },
@@ -433,22 +522,25 @@
           { at: 7, run: () => { SX.splashT = 0.01; elPose(SX.calf, { tb: 0.5, earS: 0.7, flap: 1 }); SX.maleeSplash = 1; const P = SX.malee; poseSet(P, { crouch: 1 }); setFace(P, 'joy'); look('chopin', () => SX.calf.root.position.clone().add(elV(0, 0.04, 0)), { ang: 0.35, I: 0.9 }); } },          // playful：小象在浅水里踩水，马莉也蹲在水边拍水
           { at: 10, run: () => auto2('chopin', 'playful') },
           { at: 12, run: () => { elPose(SX.mom, { tb: 0.62, tc: 0.0, tt: 0.3, hp: 0.25 }, 3); SX.spray = 0.01; } },          // love to play in the water：象妈妈把鼻子伸进水里吸水，再喷到背上
-          { at: 18, run: () => { SX.spray = 0; elPose(SX.mom, ELPOSE0); const A = SX.aunt; elWalk(A, [[0.2, -0.26], [0.385, -0.25]], 1.0, 0, 0.0); SX.swimIn = { E: A, t: 0 }; look('chopin', () => elV(0.38, 0.06, -0.15), { ang: 0.3, I: 0.95 }); } },          // They are great swimmers：姨妈走进深水，游起来，只露出头顶和举起来的鼻子
+          { at: 18, run: () => { SX.spray = 0; SX.splashT = 0; elWalk(SX.calf, [[0.225, 0.17]], 0.85, 0, -0.55); elPose(SX.mom, ELPOSE0); const A = SX.aunt; elWalk(A, [[0.22, -0.18], [0.335, -0.12]], 0.85, 0, 0.0); SX.swimIn = { E: A, t: 0 }; look('chopin', () => elV(0.38, 0.06, -0.15), { ang: 0.3, I: 0.95 }); } },          // They are great swimmers：姨妈走进深水，游起来，只露出头顶和举起来的鼻子
           { at: 20, run: () => auto2('chopin', 'great swimmers') },
-          { at: 22, run: () => { SX.spray = 0; elPose(SX.mom, ELPOSE0); poseSet(SX.malee, {}); SX.maleeSplash = 0; setFace(SX.malee, 'smile'); SX.splashT = 0; elPose(SX.calf, { tb: 0.12, flap: 0, earS: 0.2 }); } },          // They are also clever
+          { at: 22, run: () => { SX.spray = 0; elPose(SX.mom, ELPOSE0); poseSet(SX.malee, {});
+              // 小象回到浅水时，游泳的成年象已转向上游，两条象鼻在画面上也能分开。
+              if (SX.swimIn) { SX.swimIn.crossing = true; elWalk(SX.aunt, [[0.325, -0.235]], 1.3, 0, Math.PI); }
+              elWalk(SX.calf, [EL3.calf], 1.2, 0, -Math.PI / 2 + 0.25); SX.maleeSplash = 0; setFace(SX.malee, 'smile'); SX.splashT = 0; elPose(SX.calf, { tb: 0.12, flap: 0, earS: 0.2 }); } },          // They are also clever
           { at: 26, run: () => { const F = SX.friend; elPut(F, ...EL3.friendFrom, 0.3, 0); elWalk(F, [[-0.4, -0.18], EL3.friend], 1.5, 0.1, Math.PI / 2); elWalk(SX.mom, [EL3.momMeet], 1.2, 0.2, -Math.PI / 2); elPose(SX.mom, { earS: 0.7, flap: 1, hp: -0.15 }); look('chopin', () => elV(-0.05, 0.2, -0.06), { ang: 0.6, I: 0.6 }); } },          // For example：一头好多年没见的象从林子里走出来；象妈妈转身看见了它
           { at: 30, run: () => { for (const E of [SX.mom, SX.friend]) elPose(E, { tb: 2.45, tc: 0.06, tt: 0.5, tw: 0.3, hp: -0.12, earS: 0.9, flap: 1 }, 2.2); SX.hug = 1; elSnd('rumble'); look('chopin', () => elV(-0.05, 0.26, -0.06), { ang: 0.3, I: 1.0 }); } },          // remember one another：两头象鼻子缠在一起，低低地叫
           { at: 31, run: () => auto2('chopin', 'one another') },
-          { at: 34, run: () => { elPulse([SX.bambooM.material, SX.water.material], 0, 1, 1.6); } },          // and places：竹子那儿（有吃的）、河里那汪水（有水的）亮一下
+          { at: 34, run: () => { elPulse([SX.bambooMat, SX.water.material], 0, 1, 1.6); } },          // and places：竹子那儿（有吃的）、河里那汪水（有水的）亮一下
           { at: 36, run: () => { SX.hug = 0; elPose(SX.mom, { tb: 0.12, tc: 0.03, tt: 0.25, tw: 0, hp: 0, earS: 0.2, flap: 0 }); const F = SX.friend; elPose(F, { tw: 0, earS: 0.2, flap: 0 }); elFace(F, ...EL3.bamboo); SX.eatF = 1; look('folk', () => elV(EL3.bamboo[0], 0.15, EL3.bamboo[1]), { ang: 0.5, I: 0.8 }); } },          // food：老朋友转身就去吃竹子（记得哪里有吃的）
           { at: 38, run: () => { elPulse([SX.water.material], 0, 1.2, 1.4); look('folk', () => elV(0.34, 0.03, 0.0), { ang: 0.6, I: 0.8 }); } },          // water：河里那汪水
-          { at: 42, run: () => { const M = SX.mom; elWalk(M, [[0.03, 0.08]], 1.2, 0, Math.PI / 2 + 0.2); const A = SX.aunt; SX.swimIn = null; SX.swimOut = { E: A, t: 0 }; elWalk(A, [[0.3, -0.17], [0.15, -0.16]], 1.8, 0.2, -Math.PI / 2 - 0.2); look('chopin', () => SX.calf.root.position.clone().add(elV(0, 0.05, 0)), { ang: 0.4, I: 0.85 }); } },          // Elephants are very kind too：象妈妈回到小象身边；姨妈上了岸
+          { at: 42, run: () => { const M = SX.mom; elWalk(M, [[0.04, 0.09]], 0.95, 0, Math.PI / 2 + 0.2); const A = SX.aunt; SX.swimIn = null; SX.swimOut = { E: A, t: 0 }; elWalk(A, [[0.3, -0.17], [0.15, -0.16]], 1.8, 0.2, -Math.PI / 2 - 0.2); look('chopin', () => SX.calf.root.position.clone().add(elV(0, 0.05, 0)), { ang: 0.4, I: 0.85 }); } },          // Elephants are very kind too：象妈妈回到小象身边；姨妈上了岸
           { at: 44, run: () => { elPose(SX.mom, { tb: 1.05, tc: 0.1, tt: 0.5, hp: 0.15 }, 2.5); SX.stroke = 1; elPose(SX.calf, { tb: 0.12, earS: 0.4, flap: 0, hp: -0.1 }); } },          // kind：象妈妈用鼻子轻轻摸小象的背
           { at: 47, run: () => { SX.stroke = 0; SX.eatF = 0; elPose(SX.mom, ELPOSE0); const F = SX.friend; elFace(F, Math.PI / 2); elPose(F, { low: 1, earS: 0, hp: 0.25, tb: 0.5, tc: 0.02, tt: 0.1 }, 1.6); setFace(SX.malee, 'sad'); look('chopin', () => elTop(SX.friend, -0.15), { ang: 0.4, I: 0.9 }); } },          // They：老朋友慢慢趴下去，耳朵耷拉着
-          { at: 48, run: () => { const F = SX.friend, fx = F.root.position.x, fz = F.root.position.z; elWalk(SX.mom, [[0.15, -0.01]], 0.8, 0, -Math.PI / 2 + 0.35); elWalk(SX.aunt, [[0.0, -0.19]], 1.2, 0, [fx, fz]); auto2('chopin', 'look after'); } },          // look after：象妈妈转过来，姨妈也走过来
+          { at: 48, run: () => { const F = SX.friend, fx = F.root.position.x, fz = F.root.position.z; elWalk(SX.mom, [[0.08, 0.025]], 0.85, 0, [fx, fz]); elWalk(SX.aunt, [[-0.02, -0.24]], 1.0, 0, [fx, fz]); auto2('chopin', 'look after'); } },          // look after：象妈妈转过来，姨妈也走过来
           { at: 50, run: () => { for (const E of [SX.mom, SX.aunt]) elPose(E, { tb: 0.9, tc: 0.12, tt: 0.4, hp: 0.2, earS: 0.3 }, 2.2); SX.comfort = 1; } },          // other elephants：用鼻子摸它、轻轻推它
-          { at: 57, run: () => { SX.comfort = 0; const C = SX.calf; SX.climb = { t: 0 }; elPose(C, { tb: 0.9, hp: -0.2, earS: 0.6 }); const M = SX.mom; elPose(M, ELPOSE0); elWalk(M, [[0.05, 0.07]], 0.8, 0, Math.PI / 2 + 0.1); setFace(SX.malee, 'smile'); look('chopin', () => C.root.position.clone().add(elV(0, 0.04, 0)), { ang: 0.35, I: 0.9 }); } },          // The big elephants：小象往岸上爬，滑下来；象妈妈走到它旁边
-          { at: 61, run: () => { elPose(SX.mom, { tb: 1.0, tc: 0.06, tt: 1.1, hp: 0.15 }, 3); SX.climb.push = 1; elWalk(SX.mom, [[-0.03, 0.06]], 1.0, 0.3, Math.PI / 2 + 0.1); } },          // help the baby ones：象妈妈用鼻子把小象推上岸
+          { at: 57, run: () => { SX.comfort = 0; const C = SX.calf; SX.friend.tgt.low = 0; SX.climb = { t: 0 }; elPose(C, { tb: 0.9, hp: -0.2, earS: 0.6 }); const M = SX.mom; elPose(M, ELPOSE0); elWalk(M, [[0.04, 0.1]], 0.7, 0, Math.PI / 2, { back: true }); setFace(SX.malee, 'smile'); look('chopin', () => C.root.position.clone().add(elV(0, 0.04, 0)), { ang: 0.35, I: 0.9 }); } },          // The big elephants：小象往岸上爬，滑下来；象妈妈走到它旁边
+          { at: 61, run: () => { elPose(SX.mom, { tb: 1.0, tc: 0.06, tt: 1.1, hp: 0.15 }, 3); SX.climb.push = 1; elWalk(SX.mom, [[-0.015, 0.1]], 0.85, 0.1, Math.PI / 2, { back: true }); } },          // help the baby ones：象妈妈用鼻子把小象推上岸
         ],
         tableau: Array(8).fill(() => {}),
       },
@@ -460,7 +552,7 @@
               look('folk', () => elV(ELTEMPLE.x, 0.14, ELTEMPLE.z), { ang: 0.5, I: 0.7 }); } },          // Elephants are an important part of Thai life and culture：林边长出一座佛塔，门口两尊石象
           { at: 6, run: () => { const M = SX.mom, P = SX.malee; elWalk(M, [EL4.mom], 1.6, 0, Math.PI / 2 - 0.25); elWalk(P, [EL4.malee], 1.6, 0, [0.3, 0.6]); setFace(P, 'smile'); } },          // Thai life：马莉和象妈妈一起走
           { at: 9, run: () => { elPulse(SX.templeMats, 0, 1, 1.4); } },          // culture：佛塔和石象
-          { at: 10, run: () => { mood('dawn', 1.0); for (const E of [SX.mom, SX.aunt, SX.calf]) elPose(E, { earS: 0.6, hp: -0.08 }); elGo(SX.calf, -0.07, 0.17, 1.0, Math.PI / 2 - 0.4); setFace(SX.malee, 'sad'); look('chopin', () => elHerdC(), { ang: 0.6, I: 0.45 }); } },          // However：光冷下来；象群挤在一起，小象贴着妈妈
+          { at: 10, run: () => { mood('dawn', 1.0); for (const E of [SX.mom, SX.aunt, SX.calf]) elPose(E, { earS: 0.6, hp: -0.08 }); elGo(SX.calf, -0.09, 0.215, 1.0, Math.PI / 2 - 0.4); setFace(SX.malee, 'sad'); look('chopin', () => elHerdC(), { ang: 0.6, I: 0.45 }); } },          // However：光冷下来；象群挤在一起，小象贴着妈妈
           { at: 13, run: () => auto2('chopin', 'in danger') },
           { at: 15, run: () => { for (const T of SX.front) elPulse([T.mat], 0, 0.8, 1.2); const B = SX.bull; elPut(B, 0.33, -0.3, -Math.PI / 2, 0); elWalk(B, [EL4.bull], 1.6, 0.2, -Math.PI / 2 + 0.25); look('folk', () => elV(0.0, 0.2, -0.21), { ang: 0.6, I: 0.6 }); } },          // They live in forests：林边的树；一头长象牙的公象从林子里走出来
           { at: 21, run: () => { const order = [2, 4, 0, 3, 1, 5]; order.forEach((i, n) => { const T = SX.front[i]; T.d = 0.05 + n * 0.2; T.fallTo = 1; }); const B = SX.back; let n = 0; B.spots.forEach((s, i) => { if (i % 4 !== 1) { B.to[i] = 0; B.d[i] = 0.1 + (n++) * 0.05; } }); auto2('folk', 'cut down'); } },          // cut down：林边的树一棵接一棵倒下，只剩树桩
@@ -507,22 +599,57 @@
         SX.flies.forEach((f, i) => { if (!on || SX.flyK > 0.98) { f.visible = false; return; } f.visible = true; const ph = SX.padT * (5 + i * 0.7) + f.userData.ph, r = 0.03 + 0.012 * Math.sin(ph * 0.7), out = SX.flyK * 0.35; f.position.set(c.x + Math.cos(ph) * (r + out) + out * Math.cos(i), c.y + 0.01 * Math.sin(ph * 1.7) + out * 0.5, c.z + Math.sin(ph) * (r + out) * 0.8 + out * Math.sin(i)); f.scale.setScalar(0.0032 * (1 - SX.flyK)); }); }
       // 第 1 段大象日：吃水果（鼻子伸到桌上，再卷到嘴边）
       if (SX.eat && CUR === 'p1') for (const E of [SX.mom, SX.aunt]) { const c = (SX.padT * 0.55 + E.ph * 0.3) % 1; E.tgt.tb = c < 0.5 ? (E === SX.mom ? 0.7 : 0.5) : 1.55; E.tgt.tt = c < 0.5 ? 0.35 : 1.9; E.tgt.tc = c < 0.5 ? 0.02 : 0.12; E.tgt.hp = c < 0.5 ? 0.18 : -0.05; E.rate.tb = 4; E.rate.tt = 4; }
+      if (SX.eat && CUR === 'p1') {
+        SX.eat += dt;
+        const elapsed = SX.eat - 1, hand = toTH(SX.malee.hand[1], 0, -0.002, 0);
+        const table = SX.pc.table.g;
+        const localHand = table.worldToLocal(TH.localToWorld(hand.clone()));
+        SX.banana.position.lerpVectors(SX.bananaHome, localHand, ease(clamp01((elapsed - 0.4) / 0.55)));
+        elReach(SX.calf, hand, clamp01(elapsed - 0.4));
+      }
       // 第 2 段：卷起木头搬走
       if (SX.carry) { const c = SX.carry, E = c.E, L = SX.logIn; c.t += dt; if (!L.userData.held) { L.userData.held = true; L.updateMatrixWorld(true); TH.attach(L); L.userData.p0 = L.position.clone(); L.userData.r0 = L.rotation.y; }
-        const k = ease(clamp01(c.t / 0.9)), tp = toTH(E.tj[ELN - 3], 0, 0, 0.1); L.position.lerpVectors(L.userData.p0, tp, k); L.rotation.set(0, elL(L.userData.r0, E.root.rotation.y + Math.PI / 2, k), 0.04 * Math.sin(c.t * 5) * k); }
+        const k = ease(clamp01(c.t / 0.55)), tp = toTH(E.tj[ELN - 3], 0, 0, 0.1); L.position.lerpVectors(L.userData.p0, tp, k); L.rotation.set(0, elL(L.userData.r0, E.root.rotation.y + Math.PI / 2, k), 0.04 * Math.sin(c.t * 5) * k);
+        // 鼻子在木头中段偏后握住，朝镜头的这一截留给学生看和点。
+        L.translateZ(0.075 * k);
+      }
       // 第 3 段：小象踩水（水花、波纹）；马莉拍水；象妈妈吸水、喷到背上
       if (SX.splashT > 0) { SX.splashT += dt; const C = SX.calf; if (C.root.visible) { C.tgt.lean = Math.sin(SX.splashT * 7) * 0.06; if ((SX.splashT % 0.45) < dt) { const p = toTH(C.legs[(Math.floor(SX.splashT / 0.45) % 2)].knee, 0, -0.22, 0); elRipple(p.x, p.z, 0.025); for (let i = 0; i < 6; i++) elEmit(SX.drops, p.x, ELWY + 0.004, p.z, (Math.random() - 0.5) * 0.12, 0.25 + Math.random() * 0.2, (Math.random() - 0.5) * 0.12, 0.6, 1); elSnd('splash', 0.6); } } }
       if (SX.maleeSplash && SX.malee.root.visible) { const P = SX.malee; SX.mSpl = (SX.mSpl || 0) + dt; if (SX.mSpl > 0.5) { SX.mSpl = 0; const p = toTH(P.root, 0, 0, 0.05); p.x += 0.03; for (let i = 0; i < 5; i++) elEmit(SX.drops, p.x, ELWY + 0.004, p.z, 0.05 + Math.random() * 0.08, 0.2 + Math.random() * 0.15, (Math.random() - 0.5) * 0.08, 0.6, 0.9); elRipple(p.x, p.z, 0.018); } P.pz && (P.pz.push = 0.6 + 0.4 * Math.sin(SX.padT * 8)); }
       if (SX.spray > 0) { SX.spray += dt; const E = SX.mom; if (SX.spray > 0.6 && SX.spray < 0.7) elPose(E, { tb: 3.0, tc: 0.18, tt: 0.3, hp: -0.1 }, 4); if (SX.spray > 1.0) { E.tj[ELN - 1].updateWorldMatrix(true, false); const tp = elTipP(E), dir = toTH(E.tip, 0, -1, 0).sub(tp).normalize(); for (let i = 0; i < 4; i++) elEmit(SX.drops, tp.x, tp.y, tp.z, dir.x * 0.45 + (Math.random() - 0.5) * 0.08, dir.y * 0.45 + 0.05, dir.z * 0.45 + (Math.random() - 0.5) * 0.08, 0.9, 1.5); } }
       // 姨妈游泳：走进深水沉下去，只露头顶，鼻子举出水面；上岸再站起来
-      if (SX.swimIn) { const s = SX.swimIn; s.t += dt; if (s.t > 0.45) { elPose(s.E, { sw: 1, tb: 2.35, tc: 0.08, tt: -0.15, hp: -0.1, earS: 0.2 }, 3); if (!s.started) { s.started = true; elRipple(0.385, -0.24, 0.06); elSnd('splash'); } if (!s.E.mv && s.t > 1.2) elWalk(s.E, [[0.39, -0.16]], 6, 0, 0.0); } }
+      if (SX.swimIn) { const s = SX.swimIn; s.t += dt; if (s.t > 0.45) { elPose(s.E, { sw: 1, tb: 2.85, tc: 0.06, tt: -0.06, hp: -0.1, earS: 0.2 }, 3); if (!s.started) { s.started = true; elRipple(0.335, -0.12, 0.06); elSnd('splash'); } if (!s.E.mv && !s.crossing) { s.crossing = true; elWalk(s.E, [[0.335, -0.05]], 4, 0, 0); }; } }
       if (SX.swimOut) { const s = SX.swimOut; s.t += dt; if (s.t < 0.2) elPose(s.E, { sw: 0, tb: 0.12, tc: 0.03, tt: 0.25, hp: 0 }, 1.8); if (s.t > 2) SX.swimOut = null; }
       // 象妈妈摸小象；照顾趴下的姨妈；把小象推上岸
       if (SX.stroke) { SX.mom.tgt.ts = Math.sin(SX.padT * 3) * 0.6; SX.mom.rate.ts = 3; }
-      if (SX.comfort) for (const [i, E] of [SX.mom, SX.aunt].entries()) { E.tgt.tb = 0.85 + Math.sin(SX.padT * 2.2 + i * 1.6) * 0.18; E.tgt.ts = Math.sin(SX.padT * 1.5 + i) * 0.4; E.rate.ts = 3; }
-      if (SX.climb) { const c = SX.climb, C = SX.calf; c.t += dt; if (!c.push) { const k = (c.t % 1.4) / 1.4; C.tgt.lean = -0.25 * Math.sin(k * Math.PI); C.root.position.x = 0.37 - 0.035 * Math.sin(k * Math.PI); } else { c.pt = (c.pt || 0) + dt; const k = clamp01((c.pt - 0.3) / 1.0); C.tgt.lean = -0.25 * (1 - k); C.root.position.x = elL(0.36, 0.26, ease(k)); } }
+      if (SX.climb) { const c = SX.climb, C = SX.calf; c.t += dt; if (!c.push) { const k = (c.t % 1.4) / 1.4; C.tgt.lean = -0.25 * Math.sin(k * Math.PI); C.root.position.x = 0.37 - 0.035 * Math.sin(k * Math.PI); } else { c.pt = (c.pt || 0) + dt; const k = clamp01((c.pt - 0.3) / 1.0); C.tgt.lean = -0.25 * (1 - k); C.root.position.x = elL(0.37, 0.21, ease(k)); } }
+      // 接触的位置跟着对方移动。相迎时两条鼻尖轻贴，扶幼象时鼻尖贴着小象的额头。
+      if (SX.hug) {
+        SX.hug += dt;
+        const meet = toTH(SX.mom.tj[0], 0, 0, 0).lerp(toTH(SX.friend.tj[0], 0, 0, 0), 0.5);
+        meet.y += 0.05;
+        meet.z += 0.055;
+        for (const [i, E] of [SX.mom, SX.friend].entries())
+          elReach(E, meet.clone().add(elV(0, i * 0.008, 0)), clamp01((SX.hug - 1) * 3));
+      }
+      if (SX.stroke) {
+        SX.stroke += dt;
+        elReach(SX.mom, toTH(SX.calf.bodyJ, 0, 1.04, 0.04), clamp01((SX.stroke - 1) * 3));
+      }
+      if (SX.comfort) {
+        SX.comfort += dt;
+        const weight = clamp01((SX.comfort - 1) * 3);
+        elReach(SX.mom, toTH(SX.friend.neck, 0.15, 0.12, 0.28), weight);
+        elReach(SX.aunt, toTH(SX.friend.bodyJ, -0.25, 0.86, 0.19), weight);
+      }
+      if (SX.climb?.push) {
+        elReach(SX.mom, toTH(SX.calf.neck, 0, 0.11, 0.32), clamp01(SX.climb.pt * 4));
+      }
       // 第 3 段老朋友吃竹子
-      if (SX.eatF && CUR === 'p3') { const E = SX.friend, c = (SX.padT * 0.6) % 1; E.tgt.tb = c < 0.5 ? 1.2 : 1.6; E.tgt.tt = c < 0.5 ? 0.3 : 1.8; E.tgt.hp = -0.1; }
+      if (SX.eatF && CUR === 'p3') { const E = SX.friend; E.tgt.tb = 1.3; E.tgt.tc = 0.025; E.tgt.tt = 0.12; E.tgt.hp = -0.1;
+        SX.eatF += dt;
+        elReach(E, elV(EL3.bamboo[0] + 0.037, 0.255 + 0.012 * Math.sin(SX.padT * 3), EL3.bamboo[1] - 0.025), clamp01((SX.eatF - 1) * 2));
+      }
       // 第 4 段：树倒下、只剩树桩；长回来
       for (const T of [...SX.front, SX.lone]) { if (T.d > 0) { T.d -= dt; continue; } if (T.gd > 0) { T.gd -= dt; continue; }
         T.fall = T.fallTo ? Math.min(1, T.fall + dt * (0.6 + T.fall * 3.2)) : T.fall; if (T.fallTo && T.fall >= 1 && !T.thud) { T.thud = true; T.goneTo = 1; T.goneD = 0.35; const p = toTH(T.g, T.dir * T.h * 0.5, 0, 0); for (let i = 0; i < 6; i++) elEmit(SX.dust, p.x + (Math.random() - 0.5) * 0.1, ELGY + 0.01, p.z + (Math.random() - 0.5) * 0.04, (Math.random() - 0.5) * 0.04, 0.03, (Math.random() - 0.5) * 0.03, 1.1, 1, 1.5); elSnd('thud', 0.7); }
@@ -553,12 +680,12 @@
       const adults = [SX.mom, SX.aunt, SX.friend].filter(vis).map((E) => E.root), M = SX.malee.root;
       const trees = [...SX.front, SX.lone].map((T) => T.g);
       return {
-        malee: [M], land: [SX.pc.base.g, SX.forestG, SX.pc.river.g], herd, herdAll: [...herd, ...(vis(SX.bull) ? [SX.bull.root] : [])], mom: [SX.mom.root], aunt: [SX.aunt.root], calf: [SX.calf.root], friend: [SX.friend.root], bull: [SX.bull.root],
-        reason: [M, ...herd], strong: [SX.mom.root, SX.lone.g], clever: [SX.aunt.root, SX.branch], tree: [SX.lone.g], table: [SX.pc.table.g], ted: [SX.pc.table.g, ...herd, M],
+        malee: [M], land: [SX.base.top, SX.forestG, SX.water], herd, herdAll: [...herd, ...(vis(SX.bull) ? [SX.bull.root] : [])], mom: [SX.mom.root], aunt: [SX.aunt.root], calf: [SX.calf.root], friend: [SX.friend.root], bull: [SX.bull.root],
+        reason: [M, SX.mom.root, SX.lone.g, SX.aunt.root, SX.branch], strong: [SX.mom.root, SX.lone.g], clever: [SX.aunt.root, SX.branch], tree: [SX.lone.g], table: [SX.pc.table.g], ted: [SX.pc.table.g, ...herd, M],
         others: [SX.dog.root, SX.chick.root], dog: [SX.dog.root], chick: [SX.chick.root], ears, momEars: SX.mom.ears, trunks, momTrunk: [SX.mom.tj[0]], log: [SX.logIn], momLog: [SX.mom.root, SX.logIn],
         likeUs: [M, ...herd], kindPair: [SX.mom.root, SX.calf.root], herdA: [SX.mom, SX.aunt, SX.friend].filter(vis).map((E) => E.root),
         water: [SX.pc.river.g], playW: [SX.calf.root, SX.mom.root, SX.pc.river.g], swimmer: [SX.aunt.root], places: [SX.pc.bamboo.g, SX.pc.river.g], food: [SX.pc.bamboo.g], pair: [SX.mom.root, SX.friend.root], adults,
-        carers: [SX.mom.root, SX.friend.root], helpBaby: [SX.mom.root, SX.calf.root], temple: [SX.pc.temple.g], life: [M, SX.mom.root], forests: [...trees, SX.forestG], trees, stumps: trees,
-        ivory: [SX.ivoryItems, ...(vis(SX.bull) ? [SX.bull.root] : [])], ivoryThings: [SX.ivoryItems], stall: [SX.pc.stall.g],
+        carers: [SX.mom.root, SX.aunt.root], care: [SX.mom.root, SX.aunt.root, SX.friend.root], helpBaby: [SX.mom.root, SX.calf.root], temple: [SX.pc.temple.g], life: [M, SX.mom.root], forests: [SX.forestG, SX.lone.g], trees, stumps: trees,
+        ivory: [SX.ivoryItems, ...SX.bull.tusks], ivoryThings: [SX.ivoryItems], stall: [SX.pc.stall.g],
       };
     };
