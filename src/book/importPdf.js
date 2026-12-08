@@ -82,10 +82,10 @@ export function mountImport({ content, manifest, source }) {
   input.onchange = () => { const f = input.files?.[0]; input.value = ''; doImport(f); };
   addEventListener('dragover', (e) => { if ([...(e.dataTransfer?.items || [])].some((x) => x.kind === 'file')) e.preventDefault(); });
   addEventListener('drop', (e) => { const f = [...(e.dataTransfer?.files || [])][0]; if (!f) return; e.preventDefault(); doImport(f); });
-  // 没导入、也没有本地书页（线上）：进书以后冒出来、闪几下；点过“不用了”就不再自动出现
+  // 没导入、也没有本地书页（线上）：进书以后冒出来、闪几下；书自动打开第一张活页时也照样出来、留着；点过“不用了”就不再自动出现
   if (source.kind === 'placeholder' && !localStorage.getItem(QUIET)) {
     setTimeout(() => {
-      if (tip.hidden && !localStorage.getItem(QUIET) && (viewport.phone || !document.body.classList.contains('lesson-on'))) offer(true);
+      if (tip.hidden && !localStorage.getItem(QUIET)) offer(true);
     }, 1200);
   }
 }
