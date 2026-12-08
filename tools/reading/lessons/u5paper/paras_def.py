@@ -215,7 +215,7 @@ P['p5'] = dict(no=5, sent=[[0, 20], [21, 38], [39, 61], [62, 75]],
     {'id': 'notonly', 'parts': [['not only speeded up ', 'ink'], ['the development of Chinese culture,', 'bal']], 'kind': 'trunk', 'ref': 'bal', 'g': '不仅加快了中国文化的发展', 'gl': 'not only …（第一层）', 'ps': R(5, 13)},
     {'id': 'butalso', 'parts': [['but also changed ', 'ink'], ['civilizations around the world.', 'bal']], 'kind': 'mod', 'head': 'notonly', 'ref': 'bal', 'q': 'And what else? 还有呢？', 'g': '而且改变了世界各地的文明', 'gl': 'but also …（第二层，更进一步）', 'ps': R(14, 20)}],
    3: [
-    {'id': 'this', 'parts': [['This', 'folk']], 'kind': 'trunk', 'ref': 'folk', 'g': '这（指书籍数量的迅速增加）', 'gl': '主语 · This 指代上一句的内容', 'ps': [62]},
+    {'id': 'this', 'parts': [['This', 'folk']], 'kind': 'trunk', 'ref': 'folk', 'g': '这（指书籍数量的迅速增加）', 'gl': '主语 · 指上一句', 'ps': [62]},
     {'id': 'resulted', 'parts': [['resulted in', 'ink']], 'kind': 'trunk', 'g': '导致', 'gl': '谓语 · 一般过去时', 'ps': [63, 64]},
     {'id': 'birth', 'parts': [['a new birth of ', 'ink'], ['knowledge,', 'folk']], 'kind': 'trunk', 'ref': 'folk', 'g': '知识的新生', 'gl': '宾语', 'ps': R(65, 69)},
     {'id': 'creating', 'parts': [['creating the world we have today.', 'bal']], 'kind': 'mod', 'head': 'birth', 'ref': 'bal', 'q': 'What did it create? 带来了什么？', 'g': '创造出我们今天拥有的世界', 'gl': '现在分词短语作结果状语', 'ps': R(70, 75)}]},
