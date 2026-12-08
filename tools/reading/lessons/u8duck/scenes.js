@@ -56,19 +56,41 @@
         sh.fragmentShader = sh.fragmentShader.replace('#include <common>', '#include <common>\nuniform sampler2D tRefl;\nuniform float uRefOn, uRip, uTime, uDeep, uBright, uShift;\nuniform vec3 uDeepC;\nvarying vec4 vRefUv;\nvarying vec3 vWp;\nvarying vec2 vLp;')
           .replace('#include <map_fragment>', ['#include <map_fragment>',
             'diffuseColor.rgb *= uBright;',
-            'diffuseColor.rgb *= 1.0 - 0.38 * uDeep * smoothstep(0.26, 0.08, distance(vLp, uDeepC.xz));',
+            'diffuseColor.rgb *= 1.0 - 0.38 * uDeep * (1.0 - smoothstep(0.08, 0.26, distance(vLp, uDeepC.xz)));',
             'if (uRefOn > 0.001) {',
             '  vec2 ruv = vRefUv.xy / vRefUv.w;',
             '  ruv.x += uRip * (sin(vWp.z * 150.0 + uTime * 2.3) * 0.6 + sin(vWp.x * 80.0 - uTime * 1.4) * 0.4) * 0.0035;',
             '  ruv.y += uRip * sin(vWp.x * 120.0 + uTime * 1.7) * 0.0015;',
-            '  ruv.y += uShift * smoothstep(0.24, 0.1, distance(vLp, uDeepC.xz));',          // 他面前那片静水里，倒影整只往前挪出来，不被他自己的身子挡住
+            '  ruv.y += uShift * (1.0 - smoothstep(0.1, 0.24, distance(vLp, uDeepC.xz)));',          // 他面前那片静水里，倒影整只往前挪出来，不被他自己的身子挡住
             '  vec4 rc = texture2D(tRefl, ruv);',
             '  diffuseColor.rgb = mix(diffuseColor.rgb, rc.rgb * vec3(0.88, 0.92, 0.96), clamp(rc.a, 0.0, 1.0) * uRefOn * 0.85);',
             '}'].join('\n'));
       };
       wm.customProgramCacheKey = () => 'dkWaterRefl1'; const obc = wm.onBeforeCompile;
       wm.clone = function () { const c = THREE.MeshStandardMaterial.prototype.clone.call(this); c.onBeforeCompile = obc; c.customProgramCacheKey = () => 'dkWaterRefl1'; return c; };          // 点词时水面换成高亮的拷贝：拷贝也带着倒影
-      const water = new THREE.Mesh(geo, wm); water.receiveShadow = true; water.raycast = () => {}; water.userData.noOutline = true; g.add(water); SX.water = water;
+      // 前水面和后水面共用着色器与倒影坐标。两片都有自己的实际顶点范围，
+      // 引擎可以在鸟群前面拾取一片开阔水面。
+      const soup = geo.toNonIndexed(), indices = [[], []], pos = soup.attributes.position;
+      for (let i = 0; i < pos.count; i += 3) {
+        const z = (pos.getZ(i) + pos.getZ(i + 1) + pos.getZ(i + 2)) / 3;
+        indices[z > 0.1 ? 0 : 1].push(i, i + 1, i + 2);
+      }
+      SX.waters = indices.map((ids) => {
+        const patch = new THREE.BufferGeometry();
+        for (const [key, attr] of Object.entries(soup.attributes)) {
+          const data = new Float32Array(ids.length * attr.itemSize);
+          ids.forEach((id, i) => data.set(attr.array.subarray(id * attr.itemSize, (id + 1) * attr.itemSize), i * attr.itemSize));
+          patch.setAttribute(key, new THREE.BufferAttribute(data, attr.itemSize));
+        }
+        const water = new THREE.Mesh(patch, wm);
+        water.receiveShadow = true; water.userData.noOutline = true; water.userData.noFrame = true;
+        water.raycast = function (ray, hits) {
+          if (CUR === 'p2' || CUR === 'p4') THREE.Mesh.prototype.raycast.call(this, ray, hits);
+        };
+        g.add(water); return water;
+      });
+      SX.water = SX.waters[0];
+      soup.dispose(); geo.dispose();
       // 土台：水边一圈泥滩、岸顶一圈草，往外是土坡一直落回书页（看得出厚度，是从书里长出来的一块地）
       const C = { mud: new THREE.Color(0x8e8672), grass: new THREE.Color(0xa6ae95), soil: new THREE.Color(0xa38d6c), deep: new THREE.Color(0x7d6b54) }, cc = new THREE.Color();
       const rim = dkPolar(16, 160, (t, a) => { const b = dkB(a), rr = 0.965 + 0.33 * t, nz = 0.003 * Math.sin(a * 13 + 1) + 0.002 * Math.sin(a * 29); let y;
@@ -86,7 +108,13 @@
     // 一块从水里隆起的土（岸、河岸、远岸）：边缘没进水里，中间鼓起来
     const dkMound = (cx, cz, rx, rz, h, seed, color, mud = 0x8e8672) => {          // 一块从水里隆起的土（岸、河岸、远岸）：边缘没进水里成一圈泥滩，顶上是草
       const r = (a) => 1 + 0.12 * Math.sin(a * 3 + seed) + 0.07 * Math.sin(a * 5 + seed * 2.1) + 0.04 * Math.sin(a * 11 + seed * 0.7);
-      const hy = (u, x, z) => dkL(h, WY - 0.008, THREE.MathUtils.smoothstep(u, 0.5, 1)) + 0.003 * Math.sin(x * 60 + seed) * Math.sin(z * 50);
+      const hy = (u, x, z) => {
+        const angle = Math.atan2(z / POND.rz, x / POND.rx);
+        const radius = Math.hypot(x / POND.rx, z / POND.rz) / dkB(angle);
+        const edge = (WY - 0.008) * (1 - THREE.MathUtils.smoothstep(radius, 1, 1.2));
+        const relief = 0.003 * Math.sin(x * 60 + seed) * Math.sin(z * 50);
+        return dkL(h + relief, edge, THREE.MathUtils.smoothstep(u, 0.5, 1));
+      };
       const geo = dkPolar(10, 80, (t, a) => { const b = r(a), x = cx + Math.cos(a) * rx * b * t, z = cz + Math.sin(a) * rz * b * t; return [x, hy(t, x, z), z]; });
       const p = geo.attributes.position, col = [], top = new THREE.Color(color), md = new THREE.Color(mud), cc = new THREE.Color(); for (let i = 0; i < p.count; i++) { const y = p.getY(i); cc.copy(md).lerp(top, THREE.MathUtils.smoothstep(y, WY + 0.002, WY + 0.012)); col.push(cc.r, cc.g, cc.b); } geo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
       const m = new THREE.Mesh(geo, envM(0xffffff, 0.95, { vertexColors: true })); m.receiveShadow = true; m.castShadow = true; m.raycast = () => {}; m.userData.noFrame = true;
@@ -129,10 +157,10 @@
       // 脖子：三节，每节一根圆柱 + 关节处一个球；长度可以变（丑小鸭长成天鹅）
       F.nkBase = dkV(0, cy + 0.6 * by * L, 0.62 * bz * L); F.nkR = o.neckR * L; F.seg = o.neckSeg * L;
       const cg = new THREE.CylinderGeometry(1, 1.12, 1, 12); cg.translate(0, 0.5, 0); const sg = new THREE.SphereGeometry(1, 12, 10);
-      F.nk = []; F.nkM = []; let par = F.bob;
-      for (let i = 0; i < 3; i++) { const j = joint(par, i ? 0 : F.nkBase.x, i ? F.seg : F.nkBase.y, i ? 0 : F.nkBase.z); const m = mesh(cg, fe, j); m.scale.set(F.nkR * (1 - i * 0.08), F.seg, F.nkR * (1 - i * 0.08)); const b = mesh(sg, fe, j); b.scale.setScalar(F.nkR * (1 - i * 0.08)); F.nk.push(j); F.nkM.push(m); (F.nkB ??= []).push(b); par = j; }
+      F.neckParts = []; F.nk = []; F.nkM = []; let par = F.bob;
+      for (let i = 0; i < 3; i++) { const j = joint(par, i ? 0 : F.nkBase.x, i ? F.seg : F.nkBase.y, i ? 0 : F.nkBase.z); const segment = joint(j); F.neckParts.push(segment); const m = mesh(cg, fe, segment); m.scale.set(F.nkR * (1 - i * 0.08), F.seg, F.nkR * (1 - i * 0.08)); const b = mesh(sg, fe, segment); b.scale.setScalar(F.nkR * (1 - i * 0.08)); F.nk.push(j); F.nkM.push(m); par = j; }
       const hr = (F.hr = o.headR * L); F.head = joint(par, 0, F.seg, 0); F.headM = mesh(new THREE.SphereGeometry(hr, 18, 14), fe, F.head, 0, hr * 0.35, hr * 0.15); F.headM.scale.set(0.92, 0.95, 1.12);
-      for (const s of [-1, 1]) { const e = mesh(new THREE.SphereGeometry(hr * 0.15, 8, 6), ey, F.headM, s * hr * 0.66, hr * 0.22, hr * 0.42); e.scale.set(0.6, 1, 1); }
+      for (const s of [-1, 1]) { const e = mesh(new THREE.SphereGeometry(hr * 0.15, 8, 6), ey, F.headM, s * hr * 0.88, hr * 0.24, hr * 0.4); e.scale.set(0.6, 1, 1); }
       const bl = o.billLen * L, bw = o.billW ?? 0.42;
       F.billJ = joint(F.headM, 0, -0.1 * hr, 0.75 * hr); const up = mesh(new THREE.SphereGeometry(1, 14, 8, 0, Math.PI * 2, 0, Math.PI / 2), bi, F.billJ, 0, 0, bl * 0.48); up.scale.set(bl * bw * 0.5, bl * (o.billH ?? 0.16), bl * 0.55); up.rotation.x = 0.06;
       F.jaw = joint(F.billJ, 0, -0.002 * L, 0); const lo = mesh(new THREE.SphereGeometry(1, 14, 8, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2), bi, F.jaw, 0, 0, bl * 0.46); lo.scale.set(bl * bw * 0.46, bl * (o.billH ?? 0.16) * 0.7, bl * 0.5);
@@ -166,7 +194,7 @@
       for (const s of [-1, 1]) { const e = mesh(new THREE.ConeGeometry(0.0095, 0.02, 4), plain, F.head, s * 0.016, 0.022, -0.002); e.rotation.z = -s * 0.32; e.rotation.y = Math.PI / 4; const ei = mesh(new THREE.ConeGeometry(0.0055, 0.012, 4), nose, F.head, s * 0.0158, 0.0205, 0.002); ei.rotation.z = -s * 0.32; ei.rotation.y = Math.PI / 4; }
       mesh(new THREE.SphereGeometry(0.012, 10, 8), pale, F.head, 0, -0.008, 0.019).scale.set(1.3, 0.8, 0.8);
       mesh(new THREE.SphereGeometry(0.0032, 6, 5), nose, F.head, 0, -0.002, 0.027);
-      F.eyes = [-1, 1].map((s) => { const e = mesh(new THREE.SphereGeometry(0.0055, 10, 8), dk, F.head, s * 0.0105, 0.005, 0.021); e.scale.set(1.15, 1, 0.5); return e; });
+      F.eyes = [-1, 1].map((s) => { const e = mesh(new THREE.SphereGeometry(0.0055, 10, 8), dk, F.head, s * 0.012, 0.005, 0.0268); e.scale.set(1.15, 1, 0.5); return e; });
       F.H = 0.11; F.ring = { visible: false }; F.root.visible = false; F.root.scale.setScalar(0.001); TH.add(F.root); SX.all.push(F); return F;
     };
     // 母鸡：坐在窝箱里，下蛋时站起来一点
@@ -183,7 +211,7 @@
       mesh(new THREE.SphereGeometry(0.0035, 8, 6), red, F.head, 0, 0.004, 0.017).scale.set(0.8, 1.4, 0.8);
       const bk = mesh(new THREE.ConeGeometry(0.004, 0.011, 6), beak, F.head, 0, 0.013, 0.023); bk.rotation.x = Math.PI / 2 + 0.25;
       for (const s of [-1, 1]) mesh(new THREE.SphereGeometry(0.0022, 6, 5), ey, F.head, s * 0.0115, 0.02, 0.012);
-      for (const s of [-1, 1]) { const l = mesh(new THREE.CylinderGeometry(0.0025, 0.0022, 0.022, 6), lg, F.bob, s * 0.012, 0.003, 0.004); void l; }
+      F.shanks = [-1, 1].map((s) => mesh(new THREE.CylinderGeometry(0.0025, 0.0022, 0.022, 6), lg, F.bob, s * 0.012, 0.003, 0.004));
       F.H = 0.085; F.ring = { visible: false }; F.root.visible = false; F.root.scale.setScalar(0.001); TH.add(F.root); SX.all.push(F); return F;
     };
     // ── 布景
@@ -235,7 +263,10 @@
       SX.fireHalo = glowHalo(0.05, 0xffb060, 0.55); SX.fireHalo.position.set(hx, FARM.y + 0.04, hz + 0.05); g.add(SX.fireHalo);
       const rug = mesh(new THREE.CylinderGeometry(1, 1, 0.003, 36), envM(0x9b6f62, 0.95), g, -0.25, FARM.y + 0.0015, -0.075); rug.scale.set(0.095, 1, 0.065);
       // 窝箱
-      const nb = joint(g, -0.06, FARM.y, -0.2), wood = envM(0x8c6a4a, 0.85); mesh(new THREE.BoxGeometry(0.09, 0.008, 0.075), wood, nb, 0, 0.004, 0); for (const [w, d, x, z] of [[0.09, 0.008, 0, -0.034], [0.09, 0.008, 0, 0.034], [0.008, 0.075, -0.041, 0], [0.008, 0.075, 0.041, 0]]) mesh(new THREE.BoxGeometry(w, 0.032, d), wood, nb, x, 0.016, z);
+      const nb = joint(g, -0.06, FARM.y, -0.2), wood = envM(0x8c6a4a, 0.85); mesh(new THREE.BoxGeometry(0.09, 0.008, 0.075), wood, nb, 0, 0.004, 0); for (const [w, d, x, z] of [[0.09, 0.008, 0, -0.034], [0.09, 0.008, 0, 0.034], [0.008, 0.075, -0.041, 0], [0.008, 0.075, 0.041, 0]]) {
+        const height = z > 0 ? 0.018 : 0.032;
+        mesh(new THREE.BoxGeometry(w, height, d), wood, nb, x, height / 2, z);
+      }
       const straw = mesh(new THREE.TorusGeometry(0.026, 0.01, 6, 20), envM(0xcdb07a, 0.95), nb, 0, 0.022, 0); straw.rotation.x = Math.PI / 2;
       nb.scale.setScalar(1.6); SX.nestBox = nb;
       return g;
@@ -248,7 +279,7 @@
     };
     // 第 4 段：开阔的湖——前后的岸都退下去，水面一直铺到远处；远岸是一道淡淡的低岸和一排很淡的树，前面一层薄雾；只在两角留几丛芦苇、几片睡莲；水面更亮
     const dkLake = () => { const g = new THREE.Group(); const far = dkMound(0.0, -0.37, 0.56, 0.075, WY + 0.016, 6.3, 0xb9c0b2, 0xa9ad9e); g.add(far);
-      const cs = []; const rr = dkRand(23); for (let i = 0; i < 16; i++) { const x = -0.46 + i * 0.062 + rr() * 0.02, s2 = 0.018 + rr() * 0.016; cs.push([new THREE.IcosahedronGeometry(1, 1), dkMx(x, WY + 0.012 + s2 * 0.7, -0.375 - rr() * 0.02, 0, 0, 0, s2 * 1.5, s2, s2)]); } mesh(dkMerge(cs), envM(0xc6cdc3, 0.95), g);          // 远岸一排很淡的树
+      const cs = []; const rr = dkRand(23); for (let i = 0; i < 16; i++) { const x = -0.46 + i * 0.062 + rr() * 0.02, s2 = 0.018 + rr() * 0.016, z = -0.375 - rr() * 0.02, ground = Math.max(0, far.userData.hAt(x, z)); cs.push([new THREE.IcosahedronGeometry(1, 1), dkMx(x, ground + s2 * 0.74, z, 0, 0, 0, s2 * 1.5, s2, s2)]); } mesh(dkMerge(cs), envM(0xc6cdc3, 0.95), g);          // 远岸一排很淡的树
       const mi = dkMist(1.0, 0.1, 0.5); mi.position.set(0, WY + 0.035, -0.32); g.add(mi);
       for (const [x, z, n, h, s2] of [[-0.44, -0.12, 8, 0.15, 51], [-0.38, -0.2, 6, 0.12, 53], [0.43, -0.14, 7, 0.14, 55]]) { const r = dkReeds(n, h, s2); r.position.set(x, WY, z); g.add(r); }
       const pads = []; for (const [x, z, s2, ry] of [[-0.31, 0.1, 1, 0.3], [-0.37, 0.17, 0.8, 1.7], [0.33, 0.16, 0.9, 2.6], [0.39, 0.09, 0.7, 4.1], [-0.24, 0.2, 0.65, 5.2]]) pads.push([new THREE.CylinderGeometry(0.022, 0.022, 0.002, 18, 1, false, 0.35, Math.PI * 2 - 0.35), dkMx(x, WY + 0.002, z, 0, ry, 0, s2, 1, s2)]);
@@ -282,7 +313,9 @@
       const ug = SX.ug, swap = ug && ug.root.visible && Math.abs(SX.ugRK - SX.ugK) > 0.002, keepR = swap ? [...ug.nk.map((j) => j.rotation.x), ug.head.rotation.x, ug.bob.rotation.x] : null;
       if (swap) { dkUgShape(SX.ugRK, true); const A = NECK.swan.rest, k = SX.ugRK; ug.nk.forEach((j, i) => { j.rotation.x = dkL(j.rotation.x, A[i], k); }); ug.head.rotation.x = -(ug.nk[0].rotation.x + ug.nk[1].rotation.x + ug.nk[2].rotation.x); ug.bob.rotation.x *= 1 - k; ug.root.updateMatrixWorld(true); }          // 水里那只是一整只昂着头的白天鹅
       const prevRT = r.getRenderTarget(), au = r.shadowMap.autoUpdate, nu = r.shadowMap.needsUpdate, bg = sc.background, ca = r.getClearAlpha(); r.getClearColor(RF.c0);
-      try { sc.background = null; r.shadowMap.autoUpdate = false; r.shadowMap.needsUpdate = false; r.setRenderTarget(RF.rt); r.setClearColor(0x000000, 0); r.clear(); r.render(sc, vc); }
+      try { sc.background = null; r.shadowMap.autoUpdate = false; r.shadowMap.needsUpdate = false; r.setRenderTarget(RF.rt); r.setClearColor(0x000000, 0); r.clear(); const onLand = ug.land && ug.root.visible;
+        if (onLand) ug.root.visible = false;
+        try { r.render(sc, vc); } finally { if (onLand) ug.root.visible = true; } }
       finally { r.setRenderTarget(prevRT); r.setClearColor(RF.c0, ca); r.shadowMap.autoUpdate = au; r.shadowMap.needsUpdate = nu; sc.background = bg; if (swap) { dkUgShape(SX.ugK, false); ug.nk.forEach((j, i) => { j.rotation.x = keepR[i]; }); ug.head.rotation.x = keepR[3]; ug.bob.rotation.x = keepR[4]; } }
       U.uRefOn.value = 1;
     };
@@ -346,7 +379,7 @@
       SX.coot = dkBird({ kind: 'duck', L: 0.09, feather: 0x26262a, bill: 0xf0eee6, leg: 0x6a8a5a, body: [0.34, 0.32, 0.46], neckR: 0.11, neckSeg: 0.06, headR: 0.17, billLen: 0.16, shield: true, H: 0.6 });
       SX.birds = [SX.heron, SX.goose, SX.coot];
       SX.cat = dkCat(); SX.hen = dkHen(); SX.cat.size.scale.setScalar(1.6); SX.cat.H *= 1.6; SX.hen.size.scale.setScalar(1.45); SX.hen.H *= 1.45;
-      SX.egg = new THREE.Group(); SX.eggM = new THREE.Mesh(new THREE.SphereGeometry(1, 16, 12), dkInk(M(0xd7b48a, 0.5))); SX.eggM.scale.set(0.0125, 0.016, 0.0125); SX.eggM.castShadow = true; SX.egg.add(SX.eggM); SX.egg.visible = false; SX.nestBox.add(SX.egg); SX.egg.position.set(0.004, 0.03, 0.028);
+      SX.egg = new THREE.Group(); SX.eggM = new THREE.Mesh(new THREE.SphereGeometry(1, 16, 12), dkInk(M(0xf2dfc1, 0.5))); SX.eggM.scale.set(0.0125, 0.016, 0.0125); SX.eggM.castShadow = true; SX.egg.add(SX.eggM); SX.egg.visible = false; SX.nestBox.add(SX.egg); SX.egg.position.set(0.008, 0.034, 0.014);
       for (const F of SX.all) F.root.traverse((m) => { if (m.isMesh) m.raycast = THREE.Mesh.prototype.raycast; });
       // 颜色槽：bal = 丑小鸭；folk = 说他不像、不要他的；chopin = 说他是“我们”的
       BA.push(...SX.ug.mats); FO.push(...SX.five.flatMap((F) => F.mats), ...SX.birds.flatMap((F) => F.mats), ...SX.cat.mats, ...SX.hen.mats, SX.eggM.material); CH.push(...SX.mother.mats, ...SX.swans.flatMap((F) => F.mats));
@@ -356,7 +389,7 @@
     };
     const ensurePaper = () => {};
     const dkReset = () => {
-      Object.assign(SX, { syncK: 0, syncTo: 0, mirK: 0, mirTo: 0, brightTo: 1, deepTo: 0, ugK: 0, ugTo: 0, ugRK: 0, ugRTo: 0, ugS: 1, ugSTo: 1, glowK: 0, glowTo: 0, flow: 0, flowTo: 0, ripTo: 1, eggK: 0, eggTo: 0, padT: 0, refDirty: true, vz: null, dipT: -1, dipAt: null, purrOn: false });
+      Object.assign(SX, { swanNamed: false, waterNamed: false, fiveNamed: false, syncK: 0, syncTo: 0, mirK: 0, mirTo: 0, brightTo: 1, deepTo: 0, ugK: 0, ugTo: 0, ugRK: 0, ugRTo: 0, ugS: 1, ugSTo: 1, glowK: 0, glowTo: 0, flow: 0, flowTo: 0, ripTo: 1, eggK: 0, eggTo: 0, padT: 0, refDirty: true, vz: null, dipT: -1, dipAt: null, purrOn: false });
       SX.reflU.uRip.value = 1; SX.reflU.uDeep.value = 0; SX.reflU.uBright.value = 1; SX.reflU.uShift.value = 0; SX.egg.visible = false; SX.ug.size.scale.setScalar(1); dkUgShape(0, false);
     };
     const sxReset = () => {          // 从头读：鸟和猫、母鸡都收起来
@@ -392,11 +425,11 @@
     // 第 1 段：一排（鸭妈妈领头，五只黄的，最后那只大灰的）
     const ROW1P = [[0.29, 0.03], [0.17, 0.06], [0.085, 0.035], [-0.005, 0.07], [-0.09, 0.045], [-0.175, 0.08], [-0.3, 0.075]], ROW1 = { z: 0.06, x: ROW1P.map((q) => q[0]) };          // 跟着鸭妈妈的一串：间距、前后、朝向都有一点变化，大灰鸭在最后
     const ROW2 = { z: -0.1, x: [0.12, 0.0, -0.085, -0.17, -0.255, -0.34] }, UG2 = [-0.25, 0.0];
-    const BIRD2 = { heron: [0.39, -0.09], goose: [0.33, 0.02], coot: [0.23, 0.15] };
-    const SW4 = [[-0.09, -0.08], [-0.3, -0.05], [-0.18, -0.2]], UG4 = [0.24, -0.02];
+    const BIRD2 = { heron: [0.39, -0.09], goose: [0.33, 0.02], coot: [0.32, 0.12] };
+    const SW4 = [[-0.125, -0.07], [-0.29, 0.01], [-0.15, -0.215]], UG4 = [0.19, 0.025];
     const PX = {
       p1: {
-        anchors: { bal: () => dkTop(SX.ug, 0.05), folk: () => dkCenter(SX.five).add(dkV(0, 0.06, 0)), chopin: () => dkTop(SX.mother, 0.05) },
+        anchors: { bal: () => dkTop(SX.ug, 0.05), folk: () => dkCenter(SX.five).add(dkV(0, 0.095, 0)), chopin: () => dkTop(SX.mother, 0.05) },
         beats: [
           { at: 0, run: () => { dkStart(); dkReset(); mood('day'); rise(SX.pc.pond, 0); rise(SX.pc.bank1, 0.25); look('chopin', () => dkV(-0.26, 0.04, -0.16), { ang: 0.5, I: 0.5 }); } },          // Once upon a time：一汪水从书上铺开，岸、芦苇、窝长出来（窝里只剩蛋壳）
           { at: 6, run: () => { const F = SX.mother; dkPut(F, ROW1P[0][0], ROW1P[0][1], [-1, 0.33]); dkPose(F, {}); F.swim = true; look('chopin', () => dkMid(F), { ang: 0.22, I: 0.9 }); } },          // a mother duck：鸭妈妈在水边，回头看着岸上的窝
@@ -409,17 +442,17 @@
           { at: 27, run: () => auto2('bal', 'big and grey') },
           { at: 30, run: () => { SX.ripTo = 0; SX.five.forEach((D, i) => { dkSet(D, { look: 0, neck: 'rest' }); dkTurn(D, ROW1P[6][0], ROW1P[6][1]); }); look('folk', () => dkCenter(SX.five), { ang: 0.45, I: 0.8 }); } },          // He doesn’t look like us：水静下来，五只回头看他；水里五个小黄影、一个大灰影
           { at: 32, run: () => auto2('folk', 'doesn’t look like us') },
-          { at: 35, run: () => { SX.five.forEach((D) => dkSet(D, { laugh: 1, open: 1 })); dkSnd('peep'); dkSet(SX.ug, { neck: 'sad', sad: 1 }); } },          // What an ugly duckling!：五只笑他，他低下头
-          { at: 39, run: () => { look('folk', () => dkCenter(SX.five), { ang: 0.45, I: 0.85 }); } },
+          { at: 35, run: () => { SX.five.forEach((D) => dkSet(D, { open: 1 })); dkSnd('peep'); dkSet(SX.ug, { neck: 'sad', sad: 1 }); } },          // What an ugly duckling!：五只开口评价，他低下头
+          { at: 41, run: () => { SX.fiveNamed = true; look('folk', () => dkCenter(SX.five), { ang: 0.45, I: 0.85 }); } },
           { at: 43, run: () => { SX.ripTo = 1; SX.five.forEach((D) => dkSet(D, { laugh: 0, open: 0 })); const F = SX.mother; dkTurn(F, ROW1P[3][0], ROW1P[3][1]); dkSet(F, { neck: 'fwd', wing: 0.6, open: 1 }); look('chopin', () => dkMid(F), { ang: 0.25, I: 0.95 }); } },          // That’s not nice!：鸭妈妈转过身，张开翅膀制止它们
           { at: 46, run: () => { SX.five.forEach((D) => { dkSet(D, { neck: 'sad' }); }); } },          // said Mother Duck：五只缩回脖子
           { at: 49, run: () => { const F = SX.mother; dkSet(F, { wing: 0, open: 0, neck: 'rest' }); dkGo(F, [[0.27, -0.03], [-0.1, -0.03], [ROW1P[6][0] + 0.02, -0.025]], 1.5, 0, { face: [ROW1P[6][0] + 0.3, ROW1P[6][1]], then: (G2) => dkSet(G2, { wing: 0.35, neck: 'bow' }) }); SX.five.forEach((D) => dkSet(D, { neck: 'rest' })); look('chopin', () => dkMid(SX.ug), { ang: 0.3, I: 0.9 }); } },          // He’s still a duck like us!：她游回队尾，贴在他身边，翅膀护着他
           { at: 52, run: () => { auto2('chopin', 'still a duck like us'); dkSet(SX.ug, { neck: 'rest', sad: 0 }); } },
         ],
-        tableau: [() => {}, () => {}, () => {}, () => {}, () => {}, () => {}],
+        tableau: Array(7).fill(() => {}),
       },
       p2: {
-        anchors: { bal: () => dkTop(SX.ug, 0.05), folk: (t) => (/ugly too/.test(t || '') ? dkCenter(SX.birds).add(dkV(0, 0.06, 0)) : dkCenter(SX.five).add(dkV(0, 0.06, 0))) },
+        anchors: { bal: (text) => text?.startsWith('search') ? dkV(0.14, 0.10, 0.22) : dkTop(SX.ug, 0.05), folk: (t) => (/ugly too/.test(t || '') ? dkCenter(SX.birds).add(dkV(-0.095, 0.102, 0)) : dkCenter(SX.five).add(dkV(0, 0.06, 0))) },
         beats: [
           { at: 0, run: () => { dkStart(); dkReset(); mood('day'); rise(SX.pc.pond, 0); rise(SX.pc.bank2, 0.15); SX.flowTo = 1; SX.ripTo = 1;
               SX.family.forEach((D, i) => { const [x, z] = D === SX.ug ? UG2 : [ROW2.x[i], ROW2.z]; D.swim = true; D.land = false; dkPose(D, {}); if (D.root.visible && !D.pop?.out) { if (D === SX.mother) dkGo(D, [[D.root.position.x + 0.08, -0.18], [0.04, -0.175], [x, z]], 1.7, 0, { face: [1, z] }); else dkGo(D, [[x, z]], 1.3, D === SX.ug ? 0.75 : 0.35 + 0.05 * i, { face: [1, z] }); } else dkPut(D, x, z, [1, z], 0.06 * i); });          // 鸭妈妈从后面绕到前头，小鸭跟上，谁也不穿过谁          // 他游在队尾旁边，和大家一样划
@@ -465,7 +498,7 @@
         tableau: [() => {}, () => {}, () => {}, () => {}],
       },
       p4: {
-        anchors: { bal: () => dkTop(SX.ug, 0.045), chopin: (t) => (/look like/.test(t || '') ? dkTop(SX.swans[0], -0.03) : dkCenter(SX.swans).add(dkV(0, 0.0, 0.02))) },
+        anchors: { bal: () => dkTop(SX.ug, 0.085), chopin: (t) => (/look like/.test(t || '') ? dkTop(SX.swans[0], 0.07) : dkCenter(SX.swans).add(dkV(0.045, 0.105, 0.0))) },
         beats: [
           { at: 0, run: () => { dkStart(); dkReset(); mood('dusk', 2.2); rise(SX.pc.pond, 0); rise(SX.pc.lake, 0.35); SX.brightTo = 1.1; SX.ripTo = 1; const U = SX.ug; dkPose(U, {}); U.land = false; U.swim = true; SX.ugSTo = 1.27;
               if (!U.root.visible || U.pop?.out) { dkPut(U, 0.36, 0.12, [-1, 0]); } dkGo(U, [[0.3, 0.14], [UG4[0] + 0.05, UG4[1] + 0.04], UG4], 2.6, 0.5, { face: [-1, -0.08] }); look('bal', () => dkMid(U), { ang: 0.4, I: 0.7 }); } },          // Some days later：天暗了一下又亮（几天过去），他长大了一些，还是灰的，游到湖上
@@ -478,17 +511,19 @@
           { at: 22, run: () => { dkSet(SX.ug, { neck: 'up' }); look('bal', () => dkMid(SX.ug), { ang: 0.22, I: 0.95 }); } },          // I wish I looked like you!：他伸长脖子望着它们
           { at: 25, run: () => auto2('bal', 'looked like you') },
           { at: 28, run: () => { dkSet(SX.ug, { neck: 'up', open: 1 }); } },          // he cried
-          { at: 30, run: () => { const F = SX.swans[0]; dkSet(SX.ug, { open: 0, neck: 'rest' }); SX.swans.forEach((S2) => dkSet(S2, { neck: 'rest', arch: 0.4 })); dkTurn(F, UG4[0], UG4[1]); dkSet(F, { neck: 'bow', arch: 0.4 }); look('chopin', () => dkMid(F), { ang: 0.22, I: 0.95 }); } },          // My friend, you do look like us!：离他最近的那只转过来，朝他低头
+          { at: 30, run: () => { const F = SX.swans[0]; dkSet(SX.ug, { open: 0, neck: 'rest' }); SX.swans.forEach((S2) => dkSet(S2, { neck: 'rest', arch: 0.4 })); dkTurn(F, UG4[0], UG4[1]); dkSet(F, { neck: 'bow', arch: 0.4, open: 1 }); look('chopin', () => dkMid(F), { ang: 0.22, I: 0.95 }); } },          // My friend, you do look like us!：离他最近的那只转过来，朝他低头
           { at: 34, run: () => auto2('chopin', 'do look like us') },
           { at: 37, run: () => { const F = SX.swans[0]; dkSet(F, { neck: 'dip' }); SX.dipT = 0; SX.ripTo = 0; SX.deepTo = 1; SX.mirTo = 1; look('bal', () => dkV(UG4[0] - 0.03, WY, UG4[1] + 0.07), { ang: 0.3, I: 0.8 }); } },          // Look in the water!：她低头用喙点一下他面前的水，水静下来
-          { at: 41, run: () => { dkSet(SX.swans[0], { neck: 'rest' }); } },
+          { at: 40, run: () => { SX.waterNamed = true; } },
+          { at: 45, run: () => { dkSet(SX.swans[0], { neck: 'rest', open: 0 }); } },
           { at: 48, run: () => { dkSet(SX.ug, { neck: 'down' }); look('bal', () => dkV(UG4[0], 0.02, UG4[1] + 0.06), { ang: 0.28, I: 0.9 }); } },          // The duckling looked down：他低头看水
           { at: 49, run: () => { SX.ugRTo = 1; SX.refDirty = true; } },          // 水里的倒影先变成一只白天鹅
           { at: 51, run: () => { dkSet(SX.ug, { neck: 'down', wing: 0.25 }); } },          // to his surprise：他一愣
           { at: 54, run: () => { dkSet(SX.ug, { neck: 'rest', wing: 0 }); SX.ugTo = 1; SX.ugSTo = 1.385; SX.glowTo = 1; look('bal', () => dkMid(SX.ug), { ang: 0.24, I: 1.0 }); } },          // he saw that he was：他抬起头，自己也慢慢变白
-          { at: 60, run: () => { dkSet(SX.ug, { arch: 1 }); SX.swans.forEach((F) => dkSet(F, { arch: 0.7, neck: 'rest' })); auto2('bal', 'a beautiful white swan'); } },          // a beautiful white swan too!：白羽毛拱起来，和三只天鹅一样
+          { at: 60, run: () => { dkSet(SX.ug, { arch: 1 }); SX.swans.forEach((F) => dkSet(F, { arch: 0.7, neck: 'rest' })); auto2('bal', 'a beautiful white swan'); } },
+          { at: 62, run: () => { SX.swanNamed = true; } },          // a beautiful white swan too!：白羽毛拱起来，和三只天鹅一样
         ],
-        tableau: [() => {}, () => {}, () => {}, () => {}, () => {}],
+        tableau: Array(6).fill(() => {}),
       },
     };
     const dkQ = new THREE.Quaternion();
@@ -508,7 +543,7 @@
       for (const j of F.wing) { j.rotation.z = j.userData.s * (c.wing * 0.95 * (0.85 + 0.15 * Math.sin(t * 10)) + c.arch * 0.3); j.rotation.x = -c.arch * 0.22; j.position.y = F.body.position.y + 0.16 * F.L + c.arch * 0.05 * F.L; }
       // 起伏：在水上一起按同一个节拍划；笑的时候抖；数到它时跳一下
       let by = 0, rz = 0, rx = 0;
-      if (F.swim) by += Math.sin(SX.padT * 6.2 + ph) * 0.035 * F.L;
+      if (F.swim && !F.land) by += Math.sin(SX.padT * 6.2 + ph) * 0.035 * F.L;
       if (c.laugh > 0.05) { by += Math.abs(Math.sin(t * 14 + F.ph)) * 0.05 * F.L * c.laugh; rz += Math.sin(t * 13 + F.ph) * 0.08 * c.laugh; }
       if (F.hop != null) { F.hop -= dt; const k = -F.hop / 0.35; if (k >= 0 && k <= 1) by += Math.sin(k * Math.PI) * 0.25 * F.L; if (k > 1) F.hop = null; }
       rx += c.sad * 0.1 - c.hope * 0.14; by += c.hope * 0.06 * F.L * (1 + 0.15 * Math.sin(t * 5));
@@ -523,7 +558,8 @@
       c.look += (st.look - c.look) * r; c.shake += ((st.shake && (F.shakeAt == null || F.shakeAt <= 0) ? 1 : 0) - c.shake) * r; if (F.shakeAt > 0 && st.shake) F.shakeAt -= dt;
       F.head.rotation.y = c.look * 0.9 + c.shake * 0.55 * Math.sin(t * 10);
       if (F.kind === 'cat') { c.eye += (st.eye - c.eye) * r; for (const e of F.eyes) e.scale.y = Math.max(0.12, c.eye); c.purr += (st.purr - c.purr) * r; F.bob.scale.set(1 + 0.012 * c.purr * Math.sin(t * 50), 1 + 0.01 * c.purr * Math.sin(t * 50 + 1), 1); F.tail.rotation.y = Math.sin(t * 1.6) * 0.15; F.head.rotation.x = -0.22 - c.purr * 0.15; }
-      else { c.lay += (st.lay - c.lay) * Math.min(1, dt * 4); F.bob.position.y = c.lay * 0.02; F.bob.position.z = -c.lay * 0.02; F.bob.rotation.x = -c.lay * 0.12; }
+      else { c.lay += (st.lay - c.lay) * Math.min(1, dt * 4); F.bob.position.y = c.lay * 0.02; F.bob.position.z = -c.lay * 0.008; F.bob.rotation.x = -c.lay * 0.12;
+        for (const leg of F.shanks) { leg.scale.y = 1 + c.lay * 0.02 / 0.022; leg.position.y = 0.003 - c.lay * 0.01; } }
     };
     const sxUpdate = (t, dt, dtR) => {
       SX.padT += dt;
@@ -540,6 +576,7 @@
         if (k >= 1) { F.mv = null; F.walking = false; SX.movers.splice(i, 1); if (w.face) dkTurn(F, w.face[0], w.face[1]); if (w.then) w.then(F); } }
       // 转身（第 2 段别的鸟一只接一只背过身去）
       for (const B of SX.birds || []) if (B.turnAt != null) { B.turnAt -= dt; if (B.turnAt <= 0) { const U = SX.ug; B.yaw = Math.atan2(B.root.position.x - U.root.position.x, B.root.position.z - U.root.position.z); dkSet(B, { neck: B.kind === 'heron' ? 'rest' : 'up' }); B.turnAt = null; } }
+      for (const P of [SX.pc.farm, SX.pc.lake]) if (P.g.visible) { const sp = Math.max(0.001, ease(clamp01(P.t))); P.g.scale.x = P.g.scale.z = sp; }
       // 高度：水上漂、上岸站在地板上、苍鹭站在浅水里
       for (const F of SX.all) {
         if (F.yaw != null) { const dd = Math.atan2(Math.sin(F.yaw - F.root.rotation.y), Math.cos(F.yaw - F.root.rotation.y)); F.root.rotation.y += dd * Math.min(1, dt * 5); if (Math.abs(dd) < 0.002) F.yaw = null; }
@@ -548,7 +585,6 @@
         else if (F.root.visible) { const gh = dkFarmH(F.root.position.x, F.root.position.z), sz = F.size.scale.x, stand = gh - F.footY * sz; F.land = gh > WY + 0.002 && stand > WY; F.root.position.y = F.land ? stand : WY; }
         if (F.root.visible) dkTick(F, t, dt);
       }
-      for (const P of [SX.pc.farm, SX.pc.lake]) if (P.g.visible) { const sp = Math.max(0.001, ease(clamp01(P.t))); P.g.scale.x = P.g.scale.z = sp; }
       // 丑小鸭：倒影先变、他后变；长大
       SX.ugRK = damp(SX.ugRK, Math.max(SX.ugRTo, SX.ugTo), 1.5, dt); SX.ugK = damp(SX.ugK, SX.ugTo, 0.9, dt); SX.glowK = damp(SX.glowK, SX.glowTo, 0.8, dt);
       SX.ugS = damp(SX.ugS, SX.ugSTo, 1.1, dt); SX.ug.size.scale.setScalar(SX.ugS); dkUgShape(SX.ugK, false);
@@ -558,7 +594,7 @@
       // 水：流动、涟漪、倒影
       SX.flow = damp(SX.flow, SX.flowTo, 1.2, dt); if (SX.waterTex) SX.waterTex.offset.x -= dt * 0.018 * SX.flow;
       if (SX.streaks && SX.pc.bank2.g.visible) for (const st of SX.streaks) { st.position.x += dt * st.userData.v * SX.flow; if (st.position.x > 0.42) st.position.x -= 0.84; }
-      SX.syncK = damp(SX.syncK, SX.syncTo, 1.4, dt); SX.mirK = damp(SX.mirK, SX.mirTo, 1.1, dt); SX.reflU.uShift.value = 0.075 * SX.mirK; SX.reflU.uBright.value = damp(SX.reflU.uBright.value, SX.brightTo, 1.2, dt);
+      SX.syncK = damp(SX.syncK, SX.syncTo, 1.4, dt); SX.mirK = damp(SX.mirK, SX.mirTo, 1.1, dt); SX.reflU.uShift.value = 0.045 * SX.mirK * (1 - SX.ugK); SX.reflU.uBright.value = damp(SX.reflU.uBright.value, SX.brightTo, 1.2, dt);
       SX.reflU.uRip.value = damp(SX.reflU.uRip.value, SX.ripTo, 1.6, dt); SX.reflU.uDeep.value = damp(SX.reflU.uDeep.value, SX.deepTo, 1.2, dt); if (SX.reflU.uDeep.value > 0.001) { SX.ug.root.updateMatrixWorld(); SX.water.updateMatrixWorld(); SX.ug.root.updateMatrixWorld(); SX.reflU.uDeepC.value.copy(SX.water.worldToLocal(TH.localToWorld(dkV(SX.ug.root.position.x, WY, SX.ug.root.position.z + 0.1)))); }
       SX.eggK = damp(SX.eggK, SX.eggTo, 3, dt); SX.egg.visible = SX.eggK > 0.02; SX.egg.scale.setScalar(Math.max(0.001, back(clamp01(SX.eggK))));
       if (SX.fire) { const on = SX.pc.farm.g.visible; for (const [i, f] of SX.fire.entries()) if (on) { f.scale.set(1, 0.8 + 0.25 * Math.sin(t * (9 + i * 2.3) + i), 1); } }
@@ -566,9 +602,11 @@
     };
     const LESSON_VIZ = (name) => { SX.vz = name; };          // 这一课没有另做的关系效果
     const LESSON_ENTS = () => ({          // 画面里能点、能亮的东西
-      ugly: [SX.ug.root], mother: [SX.mother.root], five: SX.five.map((F) => F.root), six: [...SX.five.map((F) => F.root), SX.ug.root], family: SX.family.map((F) => F.root),
-      water: [SX.water], birds: SX.birds.map((F) => F.root), heron: [SX.heron.root], goose: [SX.goose.root], cat: [SX.cat.root], hen: [SX.hen.root], two: [SX.cat.root, SX.hen.root], egg: [SX.egg], hen_egg: [SX.hen.root, SX.egg],
-      swans: SX.swans.map((F) => F.root), swan1: [SX.swans[0].root], necks: SX.swans.flatMap((F) => [...F.nkM, ...F.nkB]), feathers: SX.swans.flatMap((F) => [F.body, ...F.wing]), with4: SX.swans.flatMap((F) => [...F.nkM, ...F.nkB, F.body, ...F.wing]),
+      duckling: CUR === 'p4' && !SX.swanNamed ? [SX.ug.root] : [], swan: SX.swanNamed ? [SX.ug.root] : [],
+      namedFive: SX.fiveNamed ? SX.five.map((F) => F.root) : [],
+      ugly: [SX.ug.root], brood: CUR === 'p1' && !SX.fiveNamed ? [...SX.five.map((F) => F.root), SX.ug.root] : [], mother: [SX.mother.root], motherFive: [SX.mother.root, ...SX.five.map((F) => F.root)], five: SX.five.map((F) => F.root), six: [...SX.five.map((F) => F.root), SX.ug.root], family: SX.family.map((F) => F.root),
+      lake: CUR === 'p4' && !SX.waterNamed ? SX.waters : [], lakeWater: SX.waterNamed ? SX.waters : [], water: SX.waters, birds: SX.birds.map((F) => F.root), heron: [SX.heron.root], goose: [SX.goose.root], cat: [SX.cat.root], hen: [SX.hen.root], two: [SX.cat.root, SX.hen.root], egg: [SX.egg], hen_egg: [SX.hen.root, SX.egg],
+      swans: SX.swans.map((F) => F.root), swan1: [SX.swans[0].root], necks: SX.swans.flatMap((F) => F.neckParts), feathers: SX.swans.flatMap((F) => [F.body, ...F.wing]), with4: SX.swans.flatMap((F) => [...F.neckParts, F.body, ...F.wing]),
       nest: [SX.nest], farm: [SX.pc.farm.g], ugMother: [SX.ug.root, SX.mother.root], ugFive: [SX.ug.root, ...SX.five.map((F) => F.root)], ugCatHen: [SX.ug.root, SX.cat.root, SX.hen.root],
       ugSwans: [SX.ug.root, ...SX.swans.map((F) => F.root)], ugFeathers: [SX.ug.body, ...SX.ug.wing],
     });

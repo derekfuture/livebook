@@ -757,7 +757,7 @@
    "w": "the",
    "pos": "det",
    "posL": "Definite Article · 定冠词",
-   "ipa": "/ðə/",
+   "ipa": "/ði/",
    "mean": "那些",
    "se": "冠词",
    "lk": [
@@ -815,13 +815,19 @@
      "主语"
     ],
     [
+     32,
+     "direct speech · 直接引语",
+     "He doesn’t look like us",
+     "直接引语"
+    ],
+    [
      38,
      "direct speech · 直接引语",
-     "He doesn’t look like us What an ugly duckling",
+     "What an ugly duckling",
      "直接引语"
     ]
    ],
-   "ch": "叙述用一般过去时（said）；引号里是说话人当时的原话，用一般现在时",
+   "ch": "said 是 say 的过去式，引出说话人当时的原话",
    "wb": "say → said"
   },
   "43": {
@@ -866,7 +872,7 @@
    "pos": "adj",
    "posL": "Adjective · 形容词",
    "ipa": "/naɪs/",
-   "mean": "友好的；好的",
+   "mean": "友善的",
    "se": "表语",
    "lk": [
     [
@@ -1070,7 +1076,7 @@
      "predicate · 谓语"
     ]
    ],
-   "ch": "at the river 在河里"
+   "ch": "at the river 在河边（交代游泳的地点）"
   },
   "1": {
    "w": "the",
@@ -1103,13 +1109,13 @@
      "predicate · 谓语"
     ]
    ],
-   "ch": "at the river 在河里"
+   "ch": "at the river 在河边（交代游泳的地点）"
   },
   "3": {
    "w": "the",
    "pos": "det",
    "posL": "Definite Article · 定冠词",
-   "ipa": "/ðə/",
+   "ipa": "/ði/",
    "mean": "那（只）",
    "se": "冠词",
    "lk": [
@@ -1248,7 +1254,7 @@
    "w": "the",
    "pos": "det",
    "posL": "Definite Article · 定冠词",
-   "ipa": "/ðə/",
+   "ipa": "/ði/",
    "mean": "那些",
    "se": "冠词",
    "lk": [
@@ -1316,7 +1322,7 @@
    "w": "the",
    "pos": "det",
    "posL": "Definite Article · 定冠词",
-   "ipa": "/ðə/",
+   "ipa": "/ði/",
    "mean": "那些",
    "se": "冠词",
    "lk": [
@@ -1381,7 +1387,7 @@
    "pos": "verb",
    "posL": "Verb (Past Tense) · 动词过去式（一般过去时）",
    "ipa": "/lɑːft/",
-   "mean": "笑",
+   "mean": "嘲笑（和 at 连用）",
    "se": "谓语",
    "lk": [
     [
@@ -2256,7 +2262,7 @@
    "pos": "verb",
    "posL": "Verb · 动词原形",
    "ipa": "/lɪv/",
-   "mean": "生活；居住",
+   "mean": "居住",
    "se": "宾语补足语",
    "lk": [
     [
@@ -2491,7 +2497,7 @@
   "10": {
    "w": "“May",
    "pos": "aux",
-   "posL": "Modal Verb · 情态动词（一般现在时）",
+   "posL": "Modal Verb · 情态动词（请求许可）",
    "ipa": "/meɪ/",
    "mean": "可以（礼貌地请求）",
    "se": "情态动词",
@@ -2530,7 +2536,7 @@
    "pos": "verb",
    "posL": "Verb · 动词原形",
    "ipa": "/steɪ/",
-   "mean": "待；住下",
+   "mean": "留下来",
    "se": "谓语",
    "lk": [
     [
@@ -2619,7 +2625,7 @@
      "直接引语"
     ]
    ],
-   "ch": "叙述用一般过去时（said）；引号里是说话人当时的原话，用一般现在时",
+   "ch": "asked 是 ask 的过去式；May I …? 用来礼貌地请求许可",
    "wb": "ask + -ed"
   },
   "17": {
@@ -2848,7 +2854,7 @@
      "predicate · 谓语"
     ],
     [
-     36,
+     33,
      "reason adverbial · 原因状语",
      "because he could not purr or lay eggs",
      "原因状语"
@@ -2955,7 +2961,7 @@
    "pos": "conj",
    "posL": "Coordinating Conjunction · 并列连词",
    "ipa": "/ɔː/",
-   "mean": "或；（否定句里）也不",
+   "mean": "也不（not … or …）",
    "se": "连词",
    "lk": [
     [
@@ -3070,7 +3076,7 @@
    "w": "the",
    "pos": "det",
    "posL": "Definite Article · 定冠词",
-   "ipa": "/ðə/",
+   "ipa": "/ði/",
    "mean": "那（只）",
    "se": "冠词",
    "lk": [
@@ -3419,14 +3425,14 @@
      "predicate · 谓语"
     ]
    ],
-   "ch": "I wish I + 过去式 但愿我……（现在其实不是这样）"
+   "ch": "wish 后用过去式，表达他当时觉得难以实现的愿望"
   },
   "23": {
    "w": "wish",
    "pos": "verb",
    "posL": "Verb (Present Tense) · 动词（一般现在时）",
    "ipa": "/wɪʃ/",
-   "mean": "希望；但愿",
+   "mean": "但愿",
    "se": "谓语",
    "lk": [
     [
@@ -3440,7 +3446,7 @@
      "宾语从句"
     ]
    ],
-   "ch": "I wish I + 过去式 但愿我……（现在其实不是这样）"
+   "ch": "wish 后用过去式，表达他当时觉得难以实现的愿望"
   },
   "24": {
    "w": "I",
@@ -3467,7 +3473,7 @@
    "pos": "verb",
    "posL": "Linking Verb (Past Form) · 系动词过去式（用在 wish 后面）",
    "ipa": "/lʊkt/",
-   "mean": "看起来（用过去式，表示一个和现在事实相反的愿望）",
+   "mean": "看起来（他希望自己长得像天鹅）",
    "se": "系动词",
    "lk": [
     [
@@ -3555,7 +3561,7 @@
      "直接引语"
     ]
    ],
-   "ch": "叙述用一般过去时（said）；引号里是说话人当时的原话，用一般现在时",
+   "ch": "cried 是 cry 的过去式，这里指大声说出愿望",
    "wb": "cry → cried（y 变 i 加 -ed）"
   },
   "30": {
@@ -3632,7 +3638,7 @@
   "34": {
    "w": "look",
    "pos": "verb",
-   "posL": "Linking Verb (Present Tense) · 系动词（一般现在时）",
+   "posL": "Linking Verb · 系动词原形（跟在强调用的 do 后面）",
    "ipa": "/lʊk/",
    "mean": "看起来",
    "se": "系动词",
@@ -3837,13 +3843,19 @@
      "主语"
     ],
     [
+     34,
+     "direct speech · 直接引语",
+     "My friend you do look like us",
+     "直接引语"
+    ],
+    [
      40,
      "direct speech · 直接引语",
-     "My friend you do look like us Look in the water",
+     "Look in the water",
      "直接引语"
     ]
    ],
-   "ch": "叙述用一般过去时（said）；引号里是说话人当时的原话，用一般现在时",
+   "ch": "said 是 say 的过去式，引出说话人当时的原话",
    "wb": "say → said"
   },
   "46": {
@@ -4007,7 +4019,7 @@
      "subject · 主语"
     ],
     [
-     63,
+     59,
      "object clause · 宾语从句",
      "that he was a beautiful white swan too",
      "宾语从句"
@@ -4028,7 +4040,7 @@
      "predicate · 谓语"
     ],
     [
-     63,
+     59,
      "object clause · 宾语从句",
      "that he was a beautiful white swan too",
      "宾语从句"

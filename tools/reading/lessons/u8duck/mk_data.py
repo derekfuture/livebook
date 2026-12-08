@@ -10,9 +10,9 @@ PL = {'n': ('noun', 'Noun · 可数名词'), 'np': ('noun', 'Noun (Plural) · �
       'vpast': ('verb', 'Verb (Past Tense) · 动词过去式（一般过去时）'), 'vpres': ('verb', 'Verb (Present Tense) · 动词（一般现在时）'), 'v': ('verb', 'Verb · 动词原形'),
       'vimp': ('verb', 'Verb (Imperative) · 动词原形（祈使句）'), 'bepast': ('verb', 'Verb (Past Tense) · be 的过去式（一般过去时）'),
       'linkpast': ('verb', 'Linking Verb (Past Tense) · 系动词过去式（一般过去时）'), 'linkpres': ('verb', 'Linking Verb (Present Tense) · 系动词（一般现在时）'),
-      'linkbase': ('verb', 'Linking Verb · 系动词原形（跟在 doesn’t 后面）'), 'linkwish': ('verb', 'Linking Verb (Past Form) · 系动词过去式（用在 wish 后面）'),
+      'linkbase': ('verb', 'Linking Verb · 系动词原形（跟在 doesn’t 后面）'), 'linkemph': ('verb', 'Linking Verb · 系动词原形（跟在强调用的 do 后面）'), 'linkwish': ('verb', 'Linking Verb (Past Form) · 系动词过去式（用在 wish 后面）'),
       'auxpres': ('aux', 'Auxiliary Verb · 助动词（一般现在时）'), 'auxpast': ('aux', 'Auxiliary Verb · 助动词（一般过去时）'),
-      'modal': ('aux', 'Modal Verb · 情态动词（一般现在时）'), 'modalpast': ('aux', 'Modal Verb (Past) · 情态动词（can 的过去式）'),
+      'modal': ('aux', 'Modal Verb · 情态动词（请求许可）'), 'modalpast': ('aux', 'Modal Verb (Past) · 情态动词（can 的过去式）'),
       'adj': ('adj', 'Adjective · 形容词'), 'adv': ('adv', 'Adverb · 副词'), 'prep': ('prep', 'Preposition · 介词'),
       'subj': ('pron', 'Subject Pronoun · 主格代词'), 'obj': ('pron', 'Object Pronoun · 宾格代词'), 'indef': ('pron', 'Indefinite Pronoun · 不定代词'), 'there': ('adv', 'There be · 引导词'),
       'thats': ('pron', 'Pronoun + be · That is 的缩写（一般现在时）'), 'hes': ('pron', 'Pronoun + be · He is 的缩写（一般现在时）'),
@@ -41,7 +41,7 @@ THEREBE = 'there was … 从前有……（there be 的一般过去时）'
 LOOKLIKE = 'look like … 看起来像……'
 NEG_PRES = 'doesn’t + 动词原形：一般现在时的否定（引号里是说话时的现在）'
 NEG_PAST = 'did not + 动词原形：一般过去时的否定'
-SAID = '叙述用一般过去时（said）；引号里是说话人当时的原话，用一般现在时'
+SAID = 'said 是 say 的过去式，引出说话人当时的原话'
 # ── 第 1 段
 p = 'p1'
 c(p, 0, 'adv', '/wʌns/', '从前', '时间状语', [(4, 'iw'), (5, 'p'), (8, 's', 'a mother duck', 's')], OUT)
@@ -83,13 +83,13 @@ c(p, 35, 'excl', '/wɒt/', '多么', '限定词', [(38, 'exl', 'What an ugly duc
 c(p, 36, 'a', '/ən/', '一（只）', '冠词', [(38, 'exl')], wb='ugly 以元音开头，前面用 an')
 c(p, 37, 'adj', '/ˈʌɡli/', '丑的', '定语', [(38, 'exl')])
 c(p, 38, 'n', '/ˈdʌklɪŋ/', '小鸭子', '感叹语', [(35, 'det'), (37, 'at')], 'What + a/an + 形容词 + 名词！多么……的……啊！', '感叹句，省略了 he is')
-c(p, 39, 'the', '/ðə/', '那些', '冠词', [(41, 's')])
+c(p, 39, 'the', '/ði/', '那些', '冠词', [(41, 's')])
 c(p, 40, 'adj', '/ˈʌðə/', '其他的', '定语', [(41, 's')], 'the other + 复数名词 其余的那些')
 c(p, 41, 'np', '/ˈdʌklɪŋz/', '小鸭子', '主语', [(40, 'at'), (42, 'p')])
-c(p, 42, 'vpast', '/sed/', '说', '谓语', [(41, 's', 'the other ducklings', 's'), (38, 'ds', 'He doesn’t look like us What an ugly duckling', 'ds')], SAID, 'say → said')
+c(p, 42, 'vpast', '/sed/', '说', '谓语', [(41, 's', 'the other ducklings', 's'), (32, 'ds', 'He doesn’t look like us', 'ds'), (38, 'ds', 'What an ugly duckling', 'ds')], SAID, 'say → said')
 c(p, 43, 'thats', '/ðæts/', '那（样说）是', '主语＋系动词', [(45, 'pv'), (44, 'ad')], wb='that is → that’s')
 c(p, 44, 'adv', '/nɒt/', '不', '状语', [(43, 'slv'), (45, 'pv')])
-c(p, 45, 'adj', '/naɪs/', '友好的；好的', '表语', [(43, 'slv'), (44, 'ad')])
+c(p, 45, 'adj', '/naɪs/', '友善的', '表语', [(43, 'slv'), (44, 'ad')])
 c(p, 46, 'vpast', '/sed/', '说', '谓语', [(48, 's', 'Mother Duck', 's'), (45, 'ds', 'That’s not nice', 'ds')], 'said Mother Duck：说话人放在 said 后面，意思和 Mother Duck said 一样', 'say → said')
 c(p, 47, 'name', '/ˈmʌðə dʌk/', '鸭妈妈', '主语', [(46, 'p')], wb='当名字用，Mother 和 Duck 都大写', grp=[47, 48], head='Mother Duck')
 c(p, 48, 'name', '/ˈmʌðə dʌk/', '鸭妈妈', '主语', [(46, 'p')], wb='当名字用，Mother 和 Duck 都大写', grp=[47, 48], head='Mother Duck')
@@ -101,10 +101,10 @@ c(p, 53, 'prep', '/laɪk/', '像……一样的', '介词', [(54, 'po'), (52, 'p
 c(p, 54, 'obj', '/ʌs/', '我们（鸭妈妈和小鸭们）', '介词宾语', [(53, 'pr')], 'a duck like us 和我们一样的鸭子')
 # ── 第 2 段
 p = 'p2'
-c(p, 0, 'prep', '/ət/', '在', '介词', [(2, 'po'), (6, 'p')], 'at the river 在河里')
+c(p, 0, 'prep', '/ət/', '在', '介词', [(2, 'po'), (6, 'p')], 'at the river 在河边（交代游泳的地点）')
 c(p, 1, 'the', '/ðə/', '那条', '冠词', [(2, 'po')])
-c(p, 2, 'n', '/ˈrɪvə/', '河', '介词宾语', [(0, 'pr'), (6, 'p')], 'at the river 在河里')
-c(p, 3, 'the', '/ðə/', '那（只）', '冠词', [(5, 's')])
+c(p, 2, 'n', '/ˈrɪvə/', '河', '介词宾语', [(0, 'pr'), (6, 'p')], 'at the river 在河边（交代游泳的地点）')
+c(p, 3, 'the', '/ði/', '那（只）', '冠词', [(5, 's')])
 c(p, 4, 'adj', '/ˈʌɡli/', '丑的', '定语', [(5, 's')], 'the ugly duckling 丑小鸭')
 c(p, 5, 'n', '/ˈdʌklɪŋ/', '小鸭子', '主语', [(4, 'at'), (6, 'p')], 'the ugly duckling 丑小鸭')
 c(p, 6, 'vpast', '/swæm/', '游泳', '谓语', [(5, 's', 'the ugly duckling', 's'), (7, 'ma')], wb='swim → swam')
@@ -112,15 +112,15 @@ c(p, 7, 'adv', '/wel/', '好', '方式状语', [(6, 'p')], wb='good 的副词是
 c(p, 8, 'adv', '/dʒʌst/', '正好；完全', '状语', [(9, 'pr'), (6, 'p')], 'just like … 正像……一样')
 c(p, 9, 'prep', '/laɪk/', '像……一样', '介词', [(13, 'po', 'all the other ducklings', 'po'), (6, 'p')], 'just like … 正像……一样')
 c(p, 10, 'quant', '/ɔːl/', '所有的', '限定词', [(13, 'po')], 'all the + 复数名词 所有的……')
-c(p, 11, 'the', '/ðə/', '那些', '冠词', [(13, 'po')])
+c(p, 11, 'the', '/ði/', '那些', '冠词', [(13, 'po')])
 c(p, 12, 'adj', '/ˈʌðə/', '其他的', '定语', [(13, 'po')])
 c(p, 13, 'np', '/ˈdʌklɪŋz/', '小鸭子', '介词宾语', [(9, 'pr'), (10, 'det'), (12, 'at')])
 c(p, 14, 'but', '/bʌt/', '但是（游得一样好，还是被笑）', '连词', [(6, 'p'), (19, 'p')])
-c(p, 15, 'the', '/ðə/', '那些', '冠词', [(17, 's')])
+c(p, 15, 'the', '/ði/', '那些', '冠词', [(17, 's')])
 c(p, 16, 'adj', '/ˈʌðə/', '其他的', '定语', [(17, 's')])
 c(p, 17, 'np', '/ˈdʌklɪŋz/', '小鸭子', '主语', [(16, 'at'), (19, 'p'), (23, 'p')])
 c(p, 18, 'adv', '/stɪl/', '还是；仍然', '状语', [(19, 'p')])
-c(p, 19, 'vpast', '/lɑːft/', '笑', '谓语', [(17, 's', 'the other ducklings', 's'), (20, 'pr'), (21, 'po')], 'laugh at sb. 嘲笑某人', 'laugh + -ed')
+c(p, 19, 'vpast', '/lɑːft/', '嘲笑（和 at 连用）', '谓语', [(17, 's', 'the other ducklings', 's'), (20, 'pr'), (21, 'po')], 'laugh at sb. 嘲笑某人', 'laugh + -ed')
 c(p, 20, 'prep', '/ət/', '（laugh at：嘲笑）', '介词', [(19, 'p'), (21, 'po')], 'laugh at sb. 嘲笑某人')
 c(p, 21, 'obj', '/hɪm/', '他（丑小鸭）', '介词宾语', [(20, 'pr')], 'laugh at sb. 嘲笑某人')
 c(p, 22, 'conj', '/ənd/', '并且', '连词', [(19, 'p'), (23, 'p')])
@@ -166,7 +166,7 @@ c(p, 61, 'adv', '/nɒt/', '不', '状语', [(60, 'aux'), (62, 'p')], NEG_PAST)
 c(p, 62, 'v', '/wɒnt/', '想要', '谓语', [(59, 's'), (60, 'aux'), (63, 'o'), (65, 'oc', 'to live with them', 'oc')], 'want sb. to do sth. 想要某人做某事')
 c(p, 63, 'obj', '/hɪm/', '他（丑小鸭）', '宾语', [(62, 'p'), (65, 'oc', 'to live with them', 'oc')], 'want sb. to do sth. 想要某人做某事')
 c(p, 64, 'part', '/tə/', '（不定式符号）', '不定式', [(65, 'inf', 'to live with them', 'oc')])
-c(p, 65, 'v', '/lɪv/', '生活；居住', '宾语补足语', [(63, 'o'), (66, 'pr'), (67, 'po')], 'live with sb. 和某人一起生活')
+c(p, 65, 'v', '/lɪv/', '居住', '宾语补足语', [(63, 'o'), (66, 'pr'), (67, 'po')], 'live with sb. 和某人一起生活')
 c(p, 66, 'prep', '/wɪð/', '和……一起', '介词', [(67, 'po'), (65, 'oc')], 'live with sb. 和某人一起生活')
 c(p, 67, 'obj', '/ðəm/', '他们（那些鸟自己）', '介词宾语', [(66, 'pr'), (59, 'ref')])
 # ── 第 3 段
@@ -183,11 +183,11 @@ c(p, 8, 'a', '/ə/', '一（只）', '冠词', [(9, 'o')])
 c(p, 9, 'n', '/hen/', '母鸡', '宾语', [(4, 'p'), (7, 'cj'), (6, 'o')])
 c(p, 10, 'modal', '/meɪ/', '可以（礼貌地请求）', '情态动词', [(11, 's'), (12, 'p')], 'May I …? 我可以……吗？（比 Can I …? 客气）')
 c(p, 11, 'subj', '/aɪ/', '我（丑小鸭）', '主语', [(10, 'mv'), (12, 'p')])
-c(p, 12, 'v', '/steɪ/', '待；住下', '谓语', [(11, 's'), (10, 'mv'), (14, 'po')], 'stay with sb. 和某人待在一起')
+c(p, 12, 'v', '/steɪ/', '留下来', '谓语', [(11, 's'), (10, 'mv'), (14, 'po')], 'stay with sb. 和某人待在一起')
 c(p, 13, 'prep', '/wɪð/', '和……一起', '介词', [(14, 'po'), (12, 'p')], 'stay with sb. 和某人待在一起')
 c(p, 14, 'obj', '/juː/', '你们（猫和母鸡）', '介词宾语', [(13, 'pr')], 'stay with sb. 和某人待在一起')
 c(p, 15, 'subj', '/hiː/', '他（丑小鸭）', '主语', [(16, 'p')])
-c(p, 16, 'vpast', '/ɑːskt/', '问', '谓语', [(15, 's'), (17, 'ma'), (14, 'ds', 'May I stay with you', 'ds')], SAID, 'ask + -ed')
+c(p, 16, 'vpast', '/ɑːskt/', '问', '谓语', [(15, 's'), (17, 'ma'), (14, 'ds', 'May I stay with you', 'ds')], 'asked 是 ask 的过去式；May I …? 用来礼貌地请求许可', 'ask + -ed')
 c(p, 17, 'adv', '/ˈhəʊpfəli/', '满怀希望地', '方式状语', [(16, 'p')], wb='hope + -ful（充满……的）+ -ly（……地）')
 c(p, 18, 'but', '/bʌt/', '但是', '连词', [(16, 'p'), (22, 'p')])
 c(p, 19, 'the', '/ðə/', '这', '冠词', [(21, 's')])
@@ -200,12 +200,12 @@ c(p, 25, 'auxpast', '/dɪd/', '（和 not 一起表示过去“不”）', '助�
 c(p, 26, 'adv', '/nɒt/', '不', '状语', [(25, 'aux'), (27, 'p')], NEG_PAST)
 c(p, 27, 'v', '/laɪk/', '喜欢', '谓语', [(24, 's'), (25, 'aux'), (28, 'o')])
 c(p, 28, 'obj', '/hɪm/', '他（丑小鸭）', '宾语', [(27, 'p')])
-c(p, 29, 'sub', '/bɪˈkɒz/', '因为（引出原因）', '连词', [(27, 'p'), (36, 'ra', 'because he could not purr or lay eggs', 'ra')], 'because + 句子 因为……')
+c(p, 29, 'sub', '/bɪˈkɒz/', '因为（引出原因）', '连词', [(27, 'p'), (33, 'ra', 'because he could not purr or lay eggs', 'ra')], 'because + 句子 因为……')
 c(p, 30, 'subj', '/hiː/', '他（丑小鸭）', '主语', [(31, 'mv'), (33, 'p'), (35, 'p')])
 c(p, 31, 'modalpast', '/kʊd/', '能', '情态动词', [(30, 's'), (32, 'ad'), (33, 'p'), (35, 'p')], wb='can → could')
 c(p, 32, 'adv', '/nɒt/', '不', '状语', [(31, 'mv'), (33, 'p')], 'not … or … 既不……也不……')
 c(p, 33, 'v', '/pɜː/', '（猫）打呼噜', '谓语', [(30, 's'), (31, 'mv'), (34, 'cj'), (35, 'p')])
-c(p, 34, 'conj', '/ɔː/', '或；（否定句里）也不', '连词', [(33, 'p'), (35, 'p')], 'not … or … 既不……也不……')
+c(p, 34, 'conj', '/ɔː/', '也不（not … or …）', '连词', [(33, 'p'), (35, 'p')], 'not … or … 既不……也不……')
 c(p, 35, 'v', '/leɪ/', '下（蛋）', '谓语', [(30, 's'), (31, 'mv'), (36, 'o')], 'lay eggs 下蛋')
 c(p, 36, 'np', '/eɡz/', '蛋', '宾语', [(35, 'p')], 'lay eggs 下蛋')
 # ── 第 4 段
@@ -213,7 +213,7 @@ p = 'p4'
 c(p, 0, 'quant', '/sʌm/', '几（天）', '限定词', [(1, 'ta')], 'some days later 几天以后')
 c(p, 1, 'np', '/deɪz/', '天', '时间状语', [(0, 'det'), (2, 'ta'), (6, 'p')], 'some days later 几天以后')
 c(p, 2, 'adv', '/ˈleɪtə/', '……以后', '时间状语', [(1, 'ta'), (6, 'p')], 'some days later 几天以后')
-c(p, 3, 'the', '/ðə/', '那（只）', '冠词', [(5, 's')])
+c(p, 3, 'the', '/ði/', '那（只）', '冠词', [(5, 's')])
 c(p, 4, 'adj', '/ˈʌɡli/', '丑的', '定语', [(5, 's')], 'the ugly duckling 丑小鸭')
 c(p, 5, 'n', '/ˈdʌklɪŋ/', '小鸭子', '主语', [(4, 'at'), (6, 'p')], 'the ugly duckling 丑小鸭')
 c(p, 6, 'vpast', '/keɪm/', '来', '谓语', [(5, 's', 'the ugly duckling', 's'), (9, 'pa', 'to a lake', 'pa')], 'come to … 来到……', 'come → came')
@@ -232,19 +232,19 @@ c(p, 18, 'np', '/neks/', '脖子', '介词宾语', [(16, 'pr'), (17, 'at')], 'lo
 c(p, 19, 'conj', '/ənd/', '和', '连词', [(18, 'po'), (21, 'po')])
 c(p, 20, 'adj', '/waɪt/', '白色的', '定语', [(21, 'po')], 'white feathers 白羽毛')
 c(p, 21, 'np', '/ˈfeðəz/', '羽毛', '介词宾语', [(16, 'pr'), (20, 'at')], 'white feathers 白羽毛')
-c(p, 22, 'subj', '/aɪ/', '我（丑小鸭）', '主语', [(23, 'p')], 'I wish I + 过去式 但愿我……（现在其实不是这样）')
-c(p, 23, 'vpres', '/wɪʃ/', '希望；但愿', '谓语', [(22, 's'), (27, 'ocl', 'I looked like you', 'ocl')], 'I wish I + 过去式 但愿我……（现在其实不是这样）')
+c(p, 22, 'subj', '/aɪ/', '我（丑小鸭）', '主语', [(23, 'p')], 'wish 后用过去式，表达他当时觉得难以实现的愿望')
+c(p, 23, 'vpres', '/wɪʃ/', '但愿', '谓语', [(22, 's'), (27, 'ocl', 'I looked like you', 'ocl')], 'wish 后用过去式，表达他当时觉得难以实现的愿望')
 c(p, 24, 'subj', '/aɪ/', '我（丑小鸭）', '主语', [(25, 'lv'), (27, 'pv', 'like you', 'pv')])
-c(p, 25, 'linkwish', '/lʊkt/', '看起来（用过去式，表示一个和现在事实相反的愿望）', '系动词', [(24, 's'), (27, 'pv', 'like you', 'pv')], LOOKLIKE)
+c(p, 25, 'linkwish', '/lʊkt/', '看起来（他希望自己长得像天鹅）', '系动词', [(24, 's'), (27, 'pv', 'like you', 'pv')], LOOKLIKE)
 c(p, 26, 'prep', '/laɪk/', '像', '介词', [(27, 'po'), (25, 'lv')], LOOKLIKE)
 c(p, 27, 'obj', '/juː/', '你们（三只天鹅）', '介词宾语', [(26, 'pr'), (15, 'ref', 'three beautiful swans')], LOOKLIKE)
 c(p, 28, 'subj', '/hiː/', '他（丑小鸭）', '主语', [(29, 'p')])
-c(p, 29, 'vpast', '/kraɪd/', '喊', '谓语', [(28, 's'), (27, 'ds', 'I wish I looked like you', 'ds')], SAID, 'cry → cried（y 变 i 加 -ed）')
+c(p, 29, 'vpast', '/kraɪd/', '喊', '谓语', [(28, 's'), (27, 'ds', 'I wish I looked like you', 'ds')], 'cried 是 cry 的过去式，这里指大声说出愿望', 'cry → cried（y 变 i 加 -ed）')
 c(p, 30, 'poss', '/maɪ/', '我的', '限定词', [(31, 'voc')], 'my friend 我的朋友（称呼对方）')
 c(p, 31, 'n', '/frend/', '朋友（天鹅这样称呼丑小鸭）', '呼语', [(30, 'det'), (32, 's')], 'my friend 我的朋友（称呼对方）')
 c(p, 32, 'subj', '/juː/', '你（丑小鸭）', '主语', [(33, 'aux'), (34, 'lv')])
 c(p, 33, 'auxpres', '/duː/', '确实（加强语气）', '助动词', [(32, 's'), (34, 'lv')], 'do + 动词原形：强调“确实、真的”')
-c(p, 34, 'linkpres', '/lʊk/', '看起来', '系动词', [(32, 's'), (33, 'aux'), (36, 'pv', 'like us', 'pv')], LOOKLIKE)
+c(p, 34, 'linkemph', '/lʊk/', '看起来', '系动词', [(32, 's'), (33, 'aux'), (36, 'pv', 'like us', 'pv')], LOOKLIKE)
 c(p, 35, 'prep', '/laɪk/', '像', '介词', [(36, 'po'), (34, 'lv')], LOOKLIKE)
 c(p, 36, 'obj', '/ʌs/', '我们（天鹅）', '介词宾语', [(35, 'pr')], LOOKLIKE)
 c(p, 37, 'vimp', '/lʊk/', '看', '谓语', [(40, 'pa', 'in the water', 'pa')], 'look in … 往……里看')
@@ -255,7 +255,7 @@ c(p, 41, 'indef', '/wʌn/', '一只', '主语', [(44, 'at', 'of the swans', 'at'
 c(p, 42, 'prep', '/əv/', '……当中的', '介词', [(44, 'po'), (41, 's')], 'one of … ……当中的一个')
 c(p, 43, 'the', '/ðə/', '那些', '冠词', [(44, 'po')])
 c(p, 44, 'np', '/swɒnz/', '天鹅', '介词宾语', [(42, 'pr')], 'one of … ……当中的一个')
-c(p, 45, 'vpast', '/sed/', '说', '谓语', [(41, 's', 'one of the swans', 's'), (40, 'ds', 'My friend you do look like us Look in the water', 'ds')], SAID, 'say → said')
+c(p, 45, 'vpast', '/sed/', '说', '谓语', [(41, 's', 'one of the swans', 's'), (34, 'ds', 'My friend you do look like us', 'ds'), (40, 'ds', 'Look in the water', 'ds')], SAID, 'say → said')
 c(p, 46, 'the', '/ðə/', '那（只）', '冠词', [(47, 's')])
 c(p, 47, 'n', '/ˈdʌklɪŋ/', '小鸭子（丑小鸭）', '主语', [(48, 'p')])
 c(p, 48, 'vpast', '/lʊkt/', '看', '谓语', [(47, 's', 'The duckling', 's'), (49, 'ad')], 'look down 往下看', 'look + -ed')
@@ -265,8 +265,8 @@ c(p, 51, 'prep', '/tə/', '（to one’s surprise：让某人吃惊的是）', '
 c(p, 52, 'poss', '/hɪz/', '他的', '限定词', [(53, 'po')], 'to one’s surprise 让某人吃惊的是')
 c(p, 53, 'nu', '/səˈpraɪz/', '惊讶', '介词宾语', [(51, 'pr'), (52, 'det')], 'to one’s surprise 让某人吃惊的是')
 c(p, 54, 'subj', '/hiː/', '他（丑小鸭）', '主语', [(55, 'p')])
-c(p, 55, 'vpast', '/sɔː/', '看见', '谓语', [(54, 's'), (63, 'ocl', 'that he was a beautiful white swan too', 'ocl')], wb='see → saw')
-c(p, 56, 'sub', '/ðət/', '（引出宾语从句，本身不译）', '连词', [(55, 'p'), (63, 'ocl', 'that he was a beautiful white swan too', 'ocl')])
+c(p, 55, 'vpast', '/sɔː/', '看见', '谓语', [(54, 's'), (59, 'ocl', 'that he was a beautiful white swan too', 'ocl')], wb='see → saw')
+c(p, 56, 'sub', '/ðət/', '（引出宾语从句，本身不译）', '连词', [(55, 'p'), (59, 'ocl', 'that he was a beautiful white swan too', 'ocl')])
 c(p, 57, 'subj', '/hiː/', '他（丑小鸭自己）', '主语', [(58, 'lv'), (62, 'pv', 'a beautiful white swan', 'pv')])
 c(p, 58, 'linkpast', '/wəz/', '是', '系动词', [(57, 's'), (62, 'pv', 'a beautiful white swan', 'pv')], wb='is → was')
 c(p, 59, 'a', '/ə/', '一（只）', '冠词', [(62, 'pv')])
