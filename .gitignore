@@ -43,3 +43,8 @@ public/audio/yingyu-8s/u2home/local/
 public/audio/yingyu-7s/u7birthday/local/
 public/audio/yingyu-8x/u4peak/local/
 public/audio/yingyu-8x/u7garden/local/
+# 以后的阅读课都放在 <课>/local/ 下：一条盖住，不用每加一课补一行
+public/audio/yingyu-*/*/local/
+# 合成朗读、单词发音时的中间 wav（words.py、wordtts.py 会重新生成）
+tools/reading/lessons/*/tts/
+tools/reading/lessons/*/wtts/
