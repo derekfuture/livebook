@@ -882,6 +882,21 @@ export default {
       let k = o.seed || 0; for (let c = 0; c < cols; c++) for (let r = 0; r < rows; r++) { k++; if (o.gap && (k * 7) % o.gap === 0) continue; x.fillText(HANZI[(k * 5 + c * 3) % HANZI.length], W - (c + 0.5) * cw, (r + 0.5) * ch); }
       if (o.after) o.after(x, W, H);
     });
+    const kidPageTex = (s) => canvasTex(512, 692, (x, W, H) => {          // 孩子手里那本书摊开的一页（s：-1 左页，1 右页）：印好的一行行字，左页上面有标题和一幅小插图；靠书脊那边稍暗
+      x.fillStyle = '#f7f1e3'; x.fillRect(0, 0, W, H);
+      const sp = s < 0 ? W : 0, g = x.createLinearGradient(sp, 0, s < 0 ? W - 70 : 70, 0); g.addColorStop(0, 'rgba(110,86,52,0.30)'); g.addColorStop(1, 'rgba(110,86,52,0)'); x.fillStyle = g; x.fillRect(0, 0, W, H);
+      const L = 58, R = W - 58; let y = 72;
+      if (s < 0) {
+        x.fillStyle = '#3a2f26'; x.fillRect(L, y, 210, 20); y += 52;
+        x.fillStyle = '#dfe8ee'; x.fillRect(L, y, R - L, 190);
+        x.fillStyle = '#9db7a2'; x.beginPath(); x.moveTo(L, y + 190); x.lineTo(L + 120, y + 90); x.lineTo(L + 250, y + 190); x.fill();
+        x.fillStyle = '#6f9278'; x.beginPath(); x.moveTo(L + 150, y + 190); x.lineTo(L + 290, y + 70); x.lineTo(R, y + 160); x.lineTo(R, y + 190); x.fill();
+        x.fillStyle = '#e8b04a'; x.beginPath(); x.arc(R - 70, y + 50, 22, 0, Math.PI * 2); x.fill();
+        y += 226;
+      }
+      x.fillStyle = 'rgba(52,42,34,0.62)';
+      for (let i = 0; y < H - 64; i++, y += 31) { const end = i % 7 === 6 ? 0.5 : 0.9 + 0.1 * Math.abs(Math.sin(i * 2.3 + s)); x.fillRect(L, y, (R - L) * Math.min(1, end), 10); }
+    });
     const decalM = (tex) => { const m = new THREE.MeshStandardMaterial({ map: tex, transparent: true, opacity: 0, roughness: 0.9, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -3, side: THREE.DoubleSide }); m.userData.base = new THREE.Color(1, 1, 1); m.userData.inkKeepTextures = true; return m; };
     const decal = (parent, geo, tex, list) => { const m = new THREE.Mesh(geo, decalM(tex)); m.userData.noOutline = true; m.userData.noFrame = true; m.raycast = () => {}; m.renderOrder = 3; parent.add(m); if (list) list.push(m.material); return m; };
     // 薄纸侧对镜头时，整张纸的世界包围盒会穿过手指。局部命中面随纸转动，仅供点选。
@@ -960,7 +975,7 @@ export default {
       SX.mags = piece((() => { const g = new THREE.Group(); mesh(box(0.2, 0.24, 0.01), wood, g, 0, 0.12, -0.03); SX.magP = []; [[0.06, 0.012], [0.155, -0.004]].forEach(([y, z], r) => { mesh(box(0.2, 0.01, 0.04), wood, g, 0, y - 0.045, z + 0.01); for (let c = 0; c < 3; c++) { const p = joint(g, -0.062 + c * 0.062, y, z); const m = mesh(box(0.056, 0.074, 0.004), covers[r * 3 + c], p, 0, 0, 0); p.rotation.x = -0.2; SX.magP.push(p); } }); pickBox('folk', g, 0.2, 0.24, 0.06, 0, 0.12, 0); return g; })(), 0.32, -0.08, false); SX.mags.g.rotation.y = -0.45;
       // 孩子（you）和他手里的书
       SX.kid = modernKid(); ACT.bal.mats.push(...SX.kid.mats); pickBox('bal', SX.kid.root, 0.1, 0.26, 0.1, 0, 0.13, 0); SX.all.push(SX.kid);
-      SX.kidBook = joint(SX.kid.spine, 0, 0.255 * 0.25, 0.16 * 0.25); { const pm = keep(roleM('folk', 0xffffff, 0.8, { map: hanTex(8, 8, 1, 1, { bg: '#f5efe2' }) })), cv = roleM('folk', 0xa8322f, 0.7); for (const s of [-1, 1]) { const p = joint(SX.kidBook, 0, 0, 0); p.rotation.z = s * 0.28; mesh(box(0.034, 0.002, 0.046), pm, p, s * 0.017, 0.002, 0); mesh(box(0.035, 0.002, 0.047), cv, p, s * 0.017, 0, 0); } SX.kidBook.rotation.x = 0.75; }
+      SX.kidBook = joint(SX.kid.spine, 0, 0.255 * 0.25, 0.16 * 0.25); { const cv = roleM('folk', 0xa8322f, 0.7); for (const s of [-1, 1]) { const p = joint(SX.kidBook, 0, 0, 0); p.rotation.z = s * 0.28; mesh(box(0.034, 0.002, 0.046), keep(roleM('folk', 0xffffff, 0.8, { map: kidPageTex(s) })), p, s * 0.017, 0.002, 0); mesh(box(0.035, 0.002, 0.047), cv, p, s * 0.017, 0, 0); } SX.kidBook.rotation.x = 0.75; }
       // 一卷纸（papermaking）：从左往右在三样东西脚下铺开
       SX.bigG = joint(TH, -0.42, 0.0035, -0.15); SX.bigG.visible = false;
       { const geo = new THREE.PlaneGeometry(0.84, 0.3, 1, 1); geo.rotateX(-Math.PI / 2); geo.translate(0.42, 0, 0); const pm = roleM('chopin', 0xf7f0de, 0.92, { side: THREE.DoubleSide }); SX.bigSheet = new THREE.Mesh(geo, pm); SX.bigSheet.receiveShadow = true; SX.bigSheet.raycast = () => {}; SX.bigSheet.userData.noFrame = true; SX.bigG.add(SX.bigSheet); SX.roll = mesh(cyl(0.02, 0.02, 0.305, 20), roleM('chopin', 0xefe5cc, 0.9), SX.bigG, 0, 0.02, 0); SX.roll.rotation.x = Math.PI / 2; pickBox('chopin', SX.bigG, 0.84, 0.02, 0.3, 0.42, 0.01, 0); }
