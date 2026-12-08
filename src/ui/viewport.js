@@ -11,8 +11,10 @@ export const viewport = {
 const root = document.documentElement;
 const view = window.visualViewport;
 let width = innerWidth, height = innerHeight, scale = 1;
+// 触屏、屏幕比设计尺寸（横过来约 1100×640）小的都按手机横屏等比缩放：手机，以及展开的折叠屏（例如 940×665）。
+// 全尺寸平板（长边 ≥ 1100，如 iPad、iPad mini）和电脑不变。只区分设备，不参与排版。
 const phone = matchMedia('(pointer: coarse)').matches &&
-  matchMedia('(max-device-width: 599px), (max-device-height: 599px)').matches; // 只区分手机和平板，不参与排版。
+  matchMedia('(max-device-width: 599px), (max-device-height: 599px), (max-device-width: 1099px) and (max-device-height: 1099px)').matches;
 
 if (phone) {
   const key = 'livebook.phonescale', setting = new URLSearchParams(location.search).get('phonescale');

@@ -548,6 +548,11 @@ body.predicting:not(.hide-steps):has(#panel.folded) .lbar.do { display:flex; }
   .lbar .lb-main { flex: 1 0 calc(100% - 48px); max-height: 4.35em; overflow-y: auto; overflow-wrap: anywhere; }
   .lbar .lb-steps { flex: 1 1 76px; max-width: none; }
 }
+/* 电脑上的窄窗口（放映条不到约 640 宽）：字幕先占一整行，镜头编号和按钮折到下面，字幕不会被挤成一列（反馈 #68） */
+@media (min-width:761px) and (max-width:1110px) {
+  html:not(.phone-scaled) .lbar.film { flex-wrap: wrap; row-gap: 2px; }
+  html:not(.phone-scaled) .lbar.film .lb-main { flex: 1 0 calc(100% - 48px); }
+}
 @media (max-width:360px) and (orientation: portrait) {
   .lbar .lb-steps { gap: 3px; }
   .lbar .lb-steps i { width: 17px; height: 17px; line-height: 15px; }

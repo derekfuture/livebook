@@ -427,11 +427,24 @@ async function bootBook(id, { stage = null, handoff = null } = {}) {
   const viewctl = h('div', { id: 'viewctl' },
     h('button', { class: 'zoom-in', title: '放大（滚轮 / 双指捏合）', onclick: () => { zoomView(0.8); updateViewCtl(); } }, '＋'),
     h('button', { class: 'zoom-out', title: '缩小', onclick: () => { zoomView(1.25); updateViewCtl(); } }, '－'),
-    h('button', { class: 'reset', title: '复位视角（双击空白处）', onclick: () => { stage.resetView(); updateViewCtl(); } }, '⟲'),
+    h('button', { class: 'reset', title: '复位视角（双击空白处）', onclick: () => { if (closeUp()) live.exitLook(); else stage.resetView(); updateViewCtl(); } }, '⟲'),
     helpButton());          // “?”：怎么用（一张操作说明卡）
   document.body.append(viewctl);
-  function updateViewCtl() { setTimeout(() => viewctl.classList.toggle('changed', stage.viewChanged), 30); }
-  stage.updaters.add(() => { if (stage._interacting) updateViewCtl(); });
+  // 凑近看的时候 ⟲ 亮起来，点它回到全景（所有活页一样；手机上画面被器材占满时找不到“空白处”可点）。放演示时不算
+  const closeUp = () => live.isOpen && live.looking && !document.querySelector('.lbar.film');
+  const resetBtn = viewctl.querySelector('.reset');
+  function updateViewCtl() {
+    setTimeout(() => {
+      const near = closeUp();
+      viewctl.classList.toggle('changed', stage.viewChanged || near);
+      resetBtn.title = near ? '回到全景' : '复位视角（双击空白处）';
+    }, 30);
+  }
+  let wasNear = false;
+  stage.updaters.add(() => {
+    const near = closeUp();
+    if (stage._interacting || near !== wasNear) { wasNear = near; updateViewCtl(); }
+  });
 
   addEventListener('keydown', (e) => {
     if (document.querySelector('dialog:modal') || e.target.closest?.('input, textarea')) return;
