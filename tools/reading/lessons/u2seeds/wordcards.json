@@ -546,7 +546,7 @@
    "pos": "verb",
    "posL": "Verb (Past Participle) · 过去分词",
    "ipa": "/spent/",
-   "mean": "度过；花（时间）",
+   "mean": "把（一生）用在……上",
    "se": "谓语",
    "lk": [
     [
@@ -2118,7 +2118,7 @@
    "pos": "adj",
    "posL": "Adjective · 形容词",
    "ipa": "/ˈɜːli/",
-   "mean": "早的；小的",
+   "mean": "年纪很小的",
    "se": "定语",
    "lk": [
     [
@@ -2445,7 +2445,7 @@
    "pos": "noun",
    "posL": "Noun (Uncountable) · 不可数名词",
    "ipa": "/ˈstʌdi/",
-   "mean": "研究；学习",
+   "mean": "研究",
    "se": "主语",
    "lk": [
     [
@@ -3857,7 +3857,7 @@
    "pos": "adj",
    "posL": "Adjective · 形容词",
    "ipa": "/ɡreɪt/",
-   "mean": "很高的；极大的",
+   "mean": "很高的（指海拔）",
    "se": "定语",
    "lk": [
     [
@@ -4776,7 +4776,7 @@
    "pos": "adv",
    "posL": "Adverb · 副词",
    "ipa": "/mɔː/",
-   "mean": "更多（more than 超过）",
+   "mean": "超过（more than）",
    "se": "定语",
    "lk": [
     [
@@ -5460,7 +5460,7 @@
    "pos": "noun",
    "posL": "Noun · 可数名词",
    "ipa": "/kəˈlekʃn/",
-   "mean": "收藏；收集起来的东西",
+   "mean": "一大批收集起来的种子",
    "se": "介词宾语",
    "lk": [
     [
@@ -5983,7 +5983,7 @@
    "pos": "conj",
    "posL": "Coordinating Conjunction · 并列连词",
    "ipa": "/ənd/",
-   "mean": "而且（连接两个分句）",
+   "mean": "并且（连接两个并列分句）",
    "se": "连词",
    "lk": [
     [

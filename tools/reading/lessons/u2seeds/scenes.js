@@ -45,7 +45,12 @@
       geo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); return g;
     };
     // 人站在哪一块地上：几块地里此刻最高的那一块（地在长出来、沉下去时，人跟着它升降）
-    const sdGY = (q, x, z) => { const P = q.P, o = P.fl || P.g; if (!o || !o.visible) return 0; return Math.max(0, q.h(x, z) * o.scale.y + (P.fl ? o.position.y : 0)); };
+    const sdGY = (q, x, z) => {
+      const o = q.P.fl || q.P.g;
+      if (!o.visible) return 0;
+      const h = q.surface.heightAt(x / o.scale.x, z / o.scale.z);
+      return Math.max(0, h * o.scale.y + o.position.y);
+    };
     const sdH = (x, z) => { let y = 0; for (const q of SX.grounds) y = Math.max(y, sdGY(q, x, z)); return y; };
     const hFlat = () => FLR;
     const hMead = (x, z) => FLR - 0.0012 * (0.5 + 0.5 * Math.sin(x * 53 + z * 31) * Math.sin(z * 47 - x * 13));          // 草甸：只往下起伏，不顶穿后来铺上的地砖
@@ -134,8 +139,8 @@
     };
     // ── 种子的光点：从一处飞到另一处
     const sdMoteMake = () => { const g = new THREE.Group(), m = new THREE.Mesh(new THREE.SphereGeometry(0.0034, 10, 8), new THREE.MeshBasicMaterial({ color: LESSON_ACCENT, toneMapped: false })), h = glowHalo(0.013, LESSON_ACCENT, 0.75); g.add(m, h); sdOff(g); g.visible = false; TH.add(g); return { g, t: 2, dur: 1, cv: null, on: null }; };
-    const moteFly = (a, b, dur, d = 0, on = null, lift = 0.08) => { let M0 = SX.motes.find((q) => q.t >= 1 && !q.g.visible); if (!M0) { M0 = sdMoteMake(); SX.motes.push(M0); } const mid = a.clone().lerp(b, 0.5); mid.y = Math.max(a.y, b.y) + lift; M0.cv = new THREE.QuadraticBezierCurve3(a.clone(), mid, b.clone()); M0.t = -d / dur; M0.dur = dur; M0.on = on; M0.g.visible = false; return M0; };
-    const sdMotes = (dt) => { for (const M0 of SX.motes) { if (M0.t >= 1) { M0.g.visible = false; continue; } M0.t += dt / M0.dur; if (M0.t < 0) { M0.g.visible = false; continue; } const k = clamp01(M0.t); M0.g.visible = k < 1; M0.cv.getPoint(ease(k), M0.g.position); if (k >= 1 && M0.on) { const f = M0.on; M0.on = null; f(); } } };
+    const moteFly = (a, b, dur, d = 0, on = null, lift = 0.08) => { let M0 = SX.motes.find((q) => q.t >= 1 && !q.g.visible); if (!M0) { M0 = sdMoteMake(); SX.motes.push(M0); } const mid = a.clone().lerp(b, 0.5); mid.y = Math.max(a.y, b.y) + lift; M0.cv = new THREE.QuadraticBezierCurve3(a.clone(), mid, b.clone()); M0.t = -d / dur; M0.dur = dur; M0.on = on; M0.target = null; M0.g.visible = false; return M0; };
+    const sdMotes = (dt) => { for (const M0 of SX.motes) { if (M0.t >= 1) { M0.g.visible = false; continue; } M0.t += dt / M0.dur; if (M0.t < 0) { M0.g.visible = false; continue; } const k = clamp01(M0.t); if (M0.target) M0.cv.v2.copy(M0.target()); M0.g.visible = k < 1; M0.cv.getPoint(ease(k), M0.g.position); if (k >= 1 && M0.on) { const f = M0.on; M0.on = null; f(); } } };
     const motesClear = () => { for (const M0 of SX.motes) { M0.t = 2; M0.on = null; M0.g.visible = false; } };
     const jarTop = (i) => SX.jarPos[i].clone().add(sdV(0, 0.012, 0.004));
 
@@ -193,8 +198,8 @@
       const b = joint(g, UNI.bx, 0, UNI.bz); mesh(new THREE.BoxGeometry(0.3, 0.095, 0.04), wall, b, 0, FLR + 0.0475, 0); mesh(new THREE.BoxGeometry(0.31, 0.007, 0.048), roof, b, 0, FLR + 0.098, 0);
       for (let k = 0; k < 6; k++) for (let j = 0; j < 2; j++) { const x = -0.125 + k * 0.042; if (x > 0.02) continue; mesh(new THREE.BoxGeometry(0.018, 0.022, 0.002), win, b, x, FLR + 0.028 + j * 0.038, 0.0205); }
       mesh(new THREE.BoxGeometry(0.03, 0.026, 0.002), win, b, DESK.x - UNI.bx + 0.012, FLR + 0.07, 0.0205); mesh(new THREE.BoxGeometry(0.036, 0.003, 0.012), wall, b, DESK.x - UNI.bx + 0.012, FLR + 0.0565, 0.025);          // 桌子上方的窗和窗台
-      const gt = joint(g, UNI.gx, 0, UNI.gz); for (const s of [-1, 1]) mesh(new THREE.BoxGeometry(0.01, 0.082, 0.01), wall, gt, s * 0.04, FLR + 0.041, 0);
-      mesh(new THREE.BoxGeometry(0.1, 0.012, 0.014), wall, gt, 0, FLR + 0.087, 0); mesh(new THREE.BoxGeometry(0.056, 0.008, 0.004), dark, gt, 0, FLR + 0.087, 0.0075);
+      const gt = joint(g, UNI.gx, 0, UNI.gz); for (const s of [-1, 1]) mesh(new THREE.BoxGeometry(0.01, 0.14, 0.01), wall, gt, s * 0.04, FLR + 0.07, 0);
+      mesh(new THREE.BoxGeometry(0.1, 0.012, 0.014), wall, gt, 0, FLR + 0.144, 0); mesh(new THREE.BoxGeometry(0.056, 0.008, 0.004), dark, gt, 0, FLR + 0.144, 0.0075);
       g.traverse((m) => { if (m.isMesh) { m.raycast = THREE.Mesh.prototype.raycast; SX.uniParts.push(m); } });
       const pot = (SX.pot = joint(g, DESK.x + 0.012, FLR + 0.058, UNI.bz + 0.025)); mesh(new THREE.CylinderGeometry(0.0055, 0.004, 0.009, 10), sdInk(M(0xa66a4a, 0.8)), pot, 0, 0.0045, 0); const pl = sdInk(M(0x7f9a62, 0.8));          // 窗台上一盆植物
       for (let k = 0; k < 6; k++) { const a = k * 1.05, l = mesh(new THREE.SphereGeometry(0.006, 8, 6), pl, pot, Math.cos(a) * 0.004, 0.013 + (k % 3) * 0.004, Math.sin(a) * 0.004); l.scale.set(0.5, 1.3, 0.9); l.rotation.set(Math.sin(a) * 0.6, 0, -Math.cos(a) * 0.6); }
@@ -244,14 +249,25 @@
       for (const [x, z, s, hk] of list) parts.push([ico, sdMx(x, hf(x, z) + s * (hk ?? 0.45) * 0.55, z, r() * 0.5, r() * 6, r() * 0.4, s * (1 + 0.2 * r()), s * (hk ?? 0.45), s * (0.9 + 0.2 * r()))]);
       const m = new THREE.Mesh(sdMerge(parts), envM(col, 0.95, { flatShading: true })); m.castShadow = true; m.receiveShadow = true; return m; };
     const sdCase = () => { const g = new THREE.Group(), wd = sdInk(M(0x5d4a38, 0.75)), inner = sdInk(M(0x3e3128, 0.85));          // 野外用的种子箱：一格格小罐，各种颜色的种子；西藏那一格空着
-      mesh(new THREE.BoxGeometry(0.074, 0.006, 0.046), wd, g, 0, 0.003, 0); for (const s of [-1, 1]) { mesh(new THREE.BoxGeometry(0.074, 0.016, 0.004), wd, g, 0, 0.008, s * 0.021); mesh(new THREE.BoxGeometry(0.004, 0.016, 0.046), wd, g, s * 0.035, 0.008, 0); }
+      // 拾取边界跟着箱体和铰接的盖子；底板、内衬不会隔着前排罐子抢命中。
+      const box = new THREE.BoxGeometry(1, 1, 1);
+      const panel = (x, y, z, w, h, d) => [box, sdMx(x, y, z, 0, 0, 0, w, h, d)];
+      const wood = [panel(0, 0.003, 0, 0.074, 0.006, 0.046)];
+      for (const side of [-1, 1]) {
+        wood.push(panel(0, 0.008, side * 0.021, 0.074, 0.016, 0.004),
+          panel(side * 0.035, 0.008, 0, 0.004, 0.016, 0.046));
+      }
+      const tray = mesh(sdMerge(wood), wd, g);
       mesh(new THREE.BoxGeometry(0.066, 0.001, 0.038), inner, g, 0, 0.0062, 0);
-      SX.lid = joint(g, 0, 0.016, -0.023); mesh(new THREE.BoxGeometry(0.074, 0.004, 0.046), wd, SX.lid, 0, 0.002, 0.023); mesh(new THREE.BoxGeometry(0.074, 0.01, 0.004), wd, SX.lid, 0, -0.003, 0.044);
+      SX.lid = joint(g, 0, 0.016, -0.023);
+      const cover = mesh(sdMerge([panel(0, 0.002, 0.023, 0.074, 0.004, 0.046),
+        panel(0, -0.003, 0.044, 0.074, 0.01, 0.004)]), wd, SX.lid);
+      box.dispose();
       const parts = [], pal = [0xe8b04a, 0x9a5a34, 0xd6c49a, 0x6e5034, 0xc7883a, 0xe2d6b6, 0x7a7a3a, 0xb24a32, 0xd9a86a, 0x4e4038, 0xc6a24a], cyl = new THREE.CylinderGeometry(0.0046, 0.0046, 0.011, 9); SX.slot = sdV(0.024, 0.0065, 0.012);
       for (let i = 0; i < 4; i++) for (let j = 0; j < 3; j++) { const x = -0.024 + i * 0.016, z = -0.012 + j * 0.012; if (i === 3 && j === 2) continue; parts.push([cyl, sdMx(x, 0.0118, z), new THREE.Color(pal[(i * 3 + j) % pal.length])]); }
       SX.kindM = sdInk(M(0xffffff, 0.7, { vertexColors: true })); SX.kindM.emissive = new THREE.Color(0x553311); SX.kindM.emissiveIntensity = 0; SX.kinds = new THREE.Mesh(sdMergeCol(parts), SX.kindM); SX.kinds.castShadow = true; SX.kinds.raycast = THREE.Mesh.prototype.raycast; g.add(SX.kinds);
       SX.slotM = M(0x3e3128, 0.6); SX.slotM.emissive = new THREE.Color(LESSON_ACCENT); SX.slotM.emissiveIntensity = 0; sdInk(SX.slotM); const ring = mesh(new THREE.TorusGeometry(0.0058, 0.0011, 6, 20), SX.slotM, g, SX.slot.x, 0.0068, SX.slot.z); ring.rotation.x = Math.PI / 2; ring.castShadow = false;          // 空着的那一格（空的时候亮强调色）
-      SX.caseParts = []; g.traverse((m) => { if (m.isMesh) { m.raycast = THREE.Mesh.prototype.raycast; SX.caseParts.push(m); } });
+      SX.caseParts = [tray, cover]; sdPick(g);
       return g; };
     const sdXJar = () => { const g = new THREE.Group(), gm = new THREE.MeshStandardMaterial({ color: 0xf2f6f8, roughness: 0.2, transparent: true, opacity: 0.72, depthWrite: false });          // 西藏那一格的罐子：先是空的，采到的种子装进去，亮起来
       sdOff(mesh(new THREE.CylinderGeometry(0.0052, 0.0052, 0.013, 12, 1, true), gm, g, 0, 0.0065, 0));
@@ -265,12 +281,20 @@
         if (s > 0.6 && n > 0.45) c.lerp(new THREE.Color(0.95, 0.96, 0.97), 0.85); else if (s > 0.9 && n > 0.0) c.lerp(new THREE.Color(0.93, 0.94, 0.96), 0.5); if (y < 0.006) c.lerp(new THREE.Color(0.76, 0.74, 0.69), 0.6); }, true); g.add(fl);
       g.add((SX.road = sdRoad(hPlat)));
       g.add(sdRocks([[-0.38, -0.05, 0.03], [0.31, 0.0, 0.026], [0.35, -0.07, 0.032, 0.6], [-0.27, -0.17, 0.034], [0.07, 0.022, 0.016], [-0.06, -0.21, 0.03, 0.7], [0.2, -0.235, 0.03, 0.8], [0.42, -0.12, 0.024]], hPlat, 0x8e8f8c, 11));
-      g.add(sdRocks([[CASE.x, CASE.z, 0.03, 0.7]], hPlat, 0x9a958c, 3));          // 放种子箱的大石（顶上平一点）
-      g.add(sdRocks([[ROCK.x, ROCK.z, 0.021, 1.25]], hPlat, 0x928d84, 7));          // 路边一块能坐的石头
+      const ledge = (site, top, radius, col) => {
+        const depth = top - hPlat(site.x, site.z) + 0.024;
+        const stone = mesh(new THREE.CylinderGeometry(radius, radius * 1.2, depth, 8), envM(col, 0.95, { flatShading: true }),
+          g, site.x, top - depth / 2, site.z);
+        stone.scale.z = 0.72;
+        stone.rotation.y = 0.35;
+      };
+      ledge(CASE, caseY(), 0.053, 0x9a958c);
+      ledge(ROCK, ROCKTOP(), 0.024, 0x928d84);
       g.add((SX.cush3 = sdCushions(PL3, hPlat, 31)));
-      const cs = (SX.case = sdCase()); cs.position.set(CASE.x, hPlat(CASE.x, CASE.z) + 0.023, CASE.z); cs.rotation.y = 0.35; g.add(cs);
+      const cs = (SX.case = sdCase()); cs.position.set(CASE.x, caseY(), CASE.z); cs.rotation.y = 0.35; g.add(cs);
       return g;
     };
+    const caseY = () => hPlat(CASE.x, CASE.z) + 0.026;
     const ROCKTOP = () => hPlat(ROCK.x, ROCK.z) + 0.021 * 1.25 * 1.45;
     // 雪山：几座多面的山，平涂的一块块面；高处、朝上的面是雪
     const sdPeak = (r, h, seed) => {
@@ -322,6 +346,7 @@
       if (o.pack != null) { const pm = mk(o.pack, 0.85); P.pack = joint(P.spine, 0, 0.2 * H, -0.075 * H); mesh(new THREE.BoxGeometry(0.11 * H, 0.16 * H, 0.06 * H), pm, P.pack); mesh(new THREE.BoxGeometry(0.1 * H, 0.05 * H, 0.03 * H), pm, P.pack, 0, -0.04 * H, -0.04 * H); const st = mk(0x4a4434, 0.8); for (const s of [-1, 1]) { const b = mesh(new THREE.BoxGeometry(0.014 * H, 0.15 * H, 0.012 * H), st, P.spine, s * 0.045 * H, 0.22 * H, 0.03 * H); b.rotation.x = -0.25; } }          // 背包和两条肩带
       if (o.note) { const nm = mk(0xf3efe4, 0.85), cv = mk(o.note, 0.8); P.note = joint(P.hand[1], 0, -0.03 * H, 0.012 * H); mesh(new THREE.BoxGeometry(0.05 * H, 0.004 * H, 0.065 * H), cv, P.note, 0, 0, 0); P.notePg = mesh(new THREE.BoxGeometry(0.046 * H, 0.004 * H, 0.06 * H), nm, P.note, 0, 0.003 * H, 0); P.note.rotation.x = 0.5; }          // 手里的野外记录本
       for (const m of mats) m.userData.inkFg = true;
+      P.shoes = P.shin.map((shin) => shin.children.find((part) => part.geometry?.type === 'SphereGeometry'));
       P.size = new THREE.Group(); while (P.root.children.length) P.size.add(P.root.children[0]); P.root.add(P.size); P.sc = 1;
       P.pz = {}; P.pk = {}; P.lookY = 0; P.lookTo = 0; P.baseY = FLR; P.op = 1;
       P.root.visible = false; P.root.scale.setScalar(0.001); TH.add(P.root); P.root.traverse((m) => { if (m.isMesh && m.material.isMeshStandardMaterial && !m.userData.noOutline) m.raycast = THREE.Mesh.prototype.raycast; }); setFace(P, o.face || 'neutral'); SX.all.push(P); return P;
@@ -372,10 +397,10 @@
       frameBox('stage', -0.02, 0.16, 0.0, 0.98, 0.3, 0.62, TH); frameBox('stageC', -0.02, 0.16, 0.05, 1.06, 0.31, 0.77, TH);
       const CH = ACT.chopin.mats, BA = ACT.bal.mats, FO = ACT.folk.mats, pc = (SX.pc = {});
       // 四块地（各自一个布景片：地先铺开，上面的东西再长起来）
-      pc.bank = piece(sdBank(), 0, 0, false); SX.grounds.push({ P: pc.bank, h: hFlat });
-      pc.campus = piece(sdCampus(), 0, 0, false); SX.grounds.push({ P: pc.campus, h: hFlat });
-      pc.plat = piece(sdPlateau(), 0, 0, false); SX.grounds.push({ P: pc.plat, h: hPlat });
-      pc.mead = piece(sdMeadow(), 0, 0, false); SX.grounds.push({ P: pc.mead, h: hMead });
+      pc.bank = piece(sdBank(), 0, 0, false); SX.grounds.push({ P: pc.bank, surface: pc.bank.g.children[0] });
+      pc.campus = piece(sdCampus(), 0, 0, false); SX.grounds.push({ P: pc.campus, surface: pc.campus.g.children[0] });
+      pc.plat = piece(sdPlateau(), 0, 0, false); SX.grounds.push({ P: pc.plat, surface: pc.plat.g.children[0] });
+      pc.mead = piece(sdMeadow(), 0, 0, false); SX.grounds.push({ P: pc.mead, surface: pc.mead.g.children[0] });
       pc.peaks = piece(sdPeaks(), 0, 0, false);
       // 地下面一层晕开的淡色（一直在，跟着有没有地淡入淡出；不算布景片）
       { const wb = pageBase({ ...GO, h: () => 0, wash: 0xd9dbd6 }); SX.wash = wb.wash; wb.remove(wb.wash); wb.top.geometry.dispose(); TH.add(SX.wash); SX.wash.material.opacity = 0; }
@@ -412,18 +437,18 @@
     const ensurePaper = () => {};
     const sdReset = () => {          // 这一课自己的动画状态回到起点
       Object.assign(SX, { lastRead: null, padT: 0, vz: null, shakeT: -1, bankBTo: 1, vzBeat: null, rowTo: 0, rowK: SX.rowK ?? 0, paperK: 0, paperTo: 0, paperLift: 0, wildK: SX.wildK ?? 0, wildTo: 0, wildFast: false, wjTo: 0,
-        wavesOn: false, showScientistsAt: null, palmTo: 0, snowTo: 0, snowK: SX.snowK ?? 0, treeK: SX.treeK ?? 0, treeTo: 0, lapseT: -1, fadeT: -1, rewT: -1, growT: -1, glowTeam: 0, glowTeamTo: 0,
+        wavesOn: false, showScientistsAt: null, palmTo: 0, snowTo: 0, snowK: SX.snowK ?? 0, treeK: SX.treeK ?? 0, treeTo: 0, lapseT: -1, fadeT: -1, growT: -1, glowTeam: 0, glowTeamTo: 0,
         caseTo: SX.caseTo ?? 0, kindTo: 0, xTo: SX.xTo ?? 0, xOut: false, memTo: 0, memK: SX.memK ?? 0 });
       motesClear();
     };
     const sdJarHome = (full) => { SX.case.add(SX.xjar); SX.xjar.position.copy(SX.slot); SX.xjar.rotation.set(0, 0, 0); SX.xjar.scale.setScalar(1); SX.xjar.visible = true; SX.xTo = SX.xK = full ? 1 : 0; SX.xOut = false; };          // 罐子放回种子箱里那一格
     const sxReset = () => {          // 从头读：人都收起来，库回到 2017 年的样子
-      for (const F of SX.all) { F.root.visible = false; F.root.scale.setScalar(1); F.sxPop = null; F.mv = null; F.walking = false; F.sxYaw = null; poseSet(F, {}); sdOpacity(F, 1); F.size.scale.setScalar(1); F.sc = 1; F.scTo = null; F.lookTo = 0; F.pk = {}; F.stepPh = 0; F.armUp = null; F.armK = 0; F.noteOpen = 0; F.seat = 0; F.seatK = 0; }
+      for (const F of SX.all) { F.root.visible = false; F.root.scale.setScalar(1); F.sxPop = null; F.mv = null; F.walking = false; F.sxYaw = null; poseSet(F, {}); sdOpacity(F, 1); F.size.scale.setScalar(1); F.sc = 1; F.scTo = null; F.lookTo = 0; F.pk = {}; F.stepPh = 0; F.armUp = null; F.armK = 0; F.noteOpen = 0; F.seat = 0; F.seatK = 0; F.onTrail = false; }
       SX.pops.clear(); SX.movers.length = 0; sdReset(); SX.on = CUR; SX.prev = null; SX.fwd = false; SX.rowK = 0; SX.wildK = 0; SX.treeK = 0; SX.snowK = 0; SX.caseK = SX.caseTo = 0; SX.memK = 0;
       SX.paper.visible = false; SX.wild.visible = false; SX.tree.visible = false; SX.book.visible = false; SX.zy.pack.visible = false; SX.palm.visible = false; jarsState(2); SX.bankB = SX.bankBTo = 1; sdJarHome(false);
       MEL.sTo = 0; MEL.aTo = 0; OBJ.plTo = 0;
     };
-    const KEEP = { p2: ['bank'], p4: ['plat', 'peaks'], p5: ['bank'] };          // 顺着往下读时，上一段的地先留着，等这一段的地铺开再收
+    const KEEP = { p2: ['bank'], p3: ['campus'], p4: ['plat', 'peaks'], p5: ['bank'] };          // 顺着往下读时，上一段的地先留着，等这一段的地铺开再收
     const sceneTo = (key) => {          // 换段：用不着的布景依次沉回去；人按段退场（顺着往下读时接着演的人留着，走到新位置）
       const pc = SX.pc, prev = SX.on, fwd = !!prev && +key.slice(1) === +prev.slice(1) + 1; SX.on = key; SX.fwd = fwd; SX.prev = prev;
       const keep = new Set((fwd ? KEEP[key] || [] : []).map((k) => pc[k]));
@@ -447,7 +472,10 @@
     const sdTop = (F, dy = 0.02) => toTH(F.root, 0, F.H * (F.sc || 1) + dy, 0);
     const sdMid = (F) => toTH(F.root, 0, F.H * 0.55 * (F.sc || 1), 0);
     const sdCenter = (Fs, dy = 0) => { const v = sdV(0, 0, 0); let n = 0; for (const F of Fs) if (F.root.visible) { v.add(sdTop(F, dy)); n++; } return n ? v.multiplyScalar(1 / n) : sdV(0, 0.2, -0.05); };
-    const auto2 = (ref, text) => { for (const g of GW) if (!g.tap) g.out = true; PH.phrase(ref, text, 'auto'); };          // 读到关键短语：它从它说的那个人、那样东西上升起来
+    const auto2 = (ref, text) => {
+      for (const g of GW) if (!g.tap) g.out = true;
+      PH.phrase(ref, text, 'auto');
+    };          // 读到关键短语：它从它说的那个人、那样东西上升起来
     const sdStart = () => { G.growTo = 0; G.floorTo = 0; blob.userData.to = 0; OBJ.chandTo = 0; };
     const up = (P) => P.to > 0;
     const BANKC = () => sdV(0, BJ.y0 + BJ.H + 0.04, -0.19);
@@ -458,6 +486,18 @@
     const ZY1 = [-0.142, 0.056];          // 第 3 段开头：种子箱旁边
     const TEAM4 = [[-0.15, -0.058], [-0.08, 0.034], [0.09, 0.034], [0.16, -0.075]], TEAM4S = [[-0.37, -0.1], [-0.36, 0.05], [0.4, 0.05], [0.42, -0.1]], ZY4 = [0.0, -0.028];
     const teamPlants = [1, 2, 3, 4];
+    // 在同一段上坡路上按弧长排队，两次前进都保持原来的队序。
+    const sdTeamWalk = (offset, entering, dur) => {
+      const base = SX.roadAt[7] + 5, stride = 17, step = 14;
+      SX.team.forEach((F, i) => {
+        const end = base + i * stride + offset * step;
+        const pts = entering ? [SX.roadPts[end]] : SX.roadPts.slice(end - step, end + 1);
+        if (entering && i === 1) pts.unshift([-0.013, 0.052], [-0.013, -0.02]);
+        poseSet(F, entering ? {} : { slope: 0.4 });
+        F.noteOpen = 0; F.onTrail = !entering;
+        sdGo(F, pts, dur, 0, { face: SX.roadPts[end + 1], then: (student) => poseSet(student, {}) });
+      });
+    };
     const gather = (F, q) => { sdTurn(F, q.x, q.z); F.pointT = q; F.pointI = 0; poseSet(F, { crouch: 1, lean: 0.85, bow: 0.8, hold: 0.5, point: 1 }); setFace(F, 'focus'); };
     const plant4 = (i) => { const [x, z] = PL4[i]; return sdV(x, FLR + 0.014, z); };
     const pluck = () => sdV(PLUCK.x, hPlat(PLUCK.x, PLUCK.z) + 0.014, PLUCK.z);
@@ -494,9 +534,9 @@
         beats: [
           { at: 0, run: () => { sdStart(); sdReset(); mood('day', 1.2);
               if (SX.prev === 'p1' && SX.fwd && up(SX.pc.bank)) {          // 从第 1 段接着读：时间倒回——罐子的灯从上往下、从右往左一格格暗回去，报纸飞走，架子沉下去，校园铺开
-                SX.rewT = 0; SX.paper.visible = true; SX.paperK = 1; SX.paperTo = 0; SX.paperLift = 1; SX.wildTo = 0;
+                SX.paper.visible = true; SX.paperK = 1; SX.paperTo = 0; SX.paperLift = 1; SX.wildTo = 0;
                 for (let i = 0; i < BJ.N; i++) { SX.jT[i] = 0; SX.jD[i] = (BJ.rows - 1 - jarRow(i)) * 0.06 + (44 - jarCol(i)) * 0.003; } SX.jDirty = true;
-                sink(SX.pc.bank, 0.6); rise(SX.pc.campus, 1.0);
+                sink(SX.pc.bank, 0.65); rise(SX.pc.campus, 0.8);
               } else { rise(SX.pc.campus, 0); SX.wildTo = 0; }
               rise(SX.pc.s64, 1.5); look('chopin', () => sdV(0, 0.12, -0.12), { ang: 0.6, I: 0.5 }); } },          // 倒回 1964
           { at: 4, run: () => { const F = SX.boy; sdPut(F, SCH.x + 0.006, SCH.z + 0.07, CAMV); F.sc = 0.62; F.size.scale.setScalar(0.62); poseSet(F, {}); setFace(F, 'smile'); look('bal', () => sdMid(F), { ang: 0.22, I: 0.9 }); } },          // was born in 1964：小学教室门口出现一个小孩，旁边 1964 的石碑
@@ -504,8 +544,8 @@
           { at: 6, run: () => { const F = SX.boy; F.scTo = 0.7; SX.book.visible = true; poseSet(F, { crouch: 0.7, hold: 1 }); F.lookTo = 0; setFace(F, 'focus'); } },          // When he was young：他蹲在教室门口捧着一本书
           { at: 18, run: () => { const F = SX.boy; setFace(F, 'surprise'); F.lookTo = 0.4; poseSet(F, { crouch: 0.7, hold: 1, up: 0.5 }); } },          // a curiosity about the things he studied：抬起头、侧过脸，好奇
           { at: 19, run: () => auto2('bal', 'a curiosity') },
-          { at: 24, run: () => { const F = SX.boy; SX.book.visible = false; poseSet(F, {}); setFace(F, 'smile'); F.lookTo = 0; F.scTo = 0.9; sdGo(F, [[SCH.x + 0.02, -0.03], [-0.2, 0.0], [UNI.gx - 0.02, 0.0]], 1.65, 0.1, { face: CAMV }); look('bal', () => sdMid(F), { ang: 0.3, I: 0.9 }); } },          // He was an excellent student：他沿着石板路一边走一边长大
-          { at: 29, run: () => { rise(SX.pc.uni, 0); rise(SX.pc.desk, 0.3); sdGo(SX.boy, [[UNI.gx, -0.03], [UNI.gx, UNI.gz - 0.012]], 0.85, 0.3, { face: CAMV }); look('bal', () => sdV(UNI.gx, 0.07, UNI.gz), { ang: 0.3, I: 0.9 }); } },          // entering university：大学的门和楼升起来，他走进门
+          { at: 24, run: () => { const F = SX.boy; SX.book.visible = false; rise(SX.pc.uni, 0.5); poseSet(F, {}); setFace(F, 'smile'); F.lookTo = 0; F.scTo = 0.9; sdGo(F, [[SCH.x + 0.02, -0.03], [-0.2, 0.0], [UNI.gx - 0.02, 0.0]], 1.65, 0.1, { face: CAMV }); look('bal', () => sdMid(F), { ang: 0.3, I: 0.9 }); } },          // He was an excellent student：他沿着石板路一边走一边长大
+          { at: 29, run: () => { rise(SX.pc.desk, 0.1); sdGo(SX.boy, [[UNI.gx, -0.03], [UNI.gx, UNI.gz - 0.012]], 0.85, 0.3, { face: CAMV }); look('bal', () => sdV(UNI.gx, 0.07, UNI.gz), { ang: 0.3, I: 0.9 }); } },          // entering university：大学的门和楼升起来，他走进门
           { at: 33, run: () => auto2('bal', 'the early age of 15') },
           { at: 38, run: () => { const F = SX.boy; sdGo(F, [[UNI.gx + 0.035, UNI.gz - 0.022], [DESK.x - 0.05, DESK.z + 0.012]], 0.72, 0, { face: [DESK.x, DESK.z + 0.012] }); F.pointI = 0; F.pointT = sdV(DESK.x - 0.012, FLR + 0.054, DESK.z + 0.004); poseSet(F, { hold: 1, lean: 0.3, point: 1 }); setFace(F, 'focus'); SX.wavesOn = true; look('bal', () => sdV(DESK.x - 0.02, 0.06, DESK.z), { ang: 0.22, I: 0.95 }); } },          // There, he studied radio engineering：他在窗下的桌前摆弄收音机，电波一圈圈出来
           { at: 45, run: () => { const F = SX.boy; SX.wavesOn = false; F.lookTo = -0.3; poseSet(F, { lean: 0.2, up: 0.6, think: 1 }); setFace(F, 'smile'); look('bal', () => sdV(DESK.x + 0.012, 0.08, UNI.bz + 0.025), { ang: 0.2, I: 0.95 }); } },          // and later became interested in plants：抬头看窗台上那盆植物
@@ -518,11 +558,11 @@
         tableau: Array(5).fill(() => {}),
       },
       p3: {
-        anchors: { bal: () => sdTop(SX.zy, 0.035), chopin: () => caseTop().add(sdV(0, 0.05, 0)) },
+        anchors: { bal: () => sdTop(SX.zy, 0.105), chopin: () => caseTop().add(sdV(0, 0.19, 0)) },
         beats: [
-          { at: 0, run: () => { sdStart(); sdReset(); mood('day', 1.5); const fromCampus = SX.prev === 'p2' && SX.fwd; rise(SX.pc.plat, fromCampus ? 0.45 : 0); rise(SX.pc.peaks, fromCampus ? 0.8 : 0.3); sdJarHome(false);          // 校园的房子先沉下去，高原再升起来 SX.caseTo = 0; SX.palmTo = 0;
+          { at: 0, run: () => { sdStart(); sdReset(); mood('day', 1.5); const fromCampus = SX.prev === 'p2' && SX.fwd; if (fromCampus) sink(SX.pc.campus, 0.35); rise(SX.pc.plat, fromCampus ? 0.45 : 0); rise(SX.pc.peaks, fromCampus ? 0.8 : 0.3); sdJarHome(false); SX.caseTo = 0; SX.palmTo = 0;          // 校园的房子先沉下去，高原再升起来
               const Z = SX.zy; Z.armUp = 0; poseSet(Z, {}); setFace(Z, 'neutral');
-              if (Z.root.visible && !Z.sxPop?.out) sdGo(Z, [[0.1, 0.0], [ZY1[0] + 0.04, ZY1[1] + 0.012], ZY1], 2.2, 0.1, { face: [CASE.x, CASE.z] });          // 从复旦楼前走过来，校园在他脚下沉下去，高原升起来
+              if (Z.root.visible && !Z.sxPop?.out) sdGo(Z, [[0.1, 0.0], [0.0, 0.102], [ZY1[0], 0.102], ZY1], 2.2, 0.1, { face: [CASE.x, CASE.z] });          // 从复旦楼前走过来，校园在他脚下沉下去，高原升起来
               else sdPut(Z, ...ZY1, [CASE.x, CASE.z]);
               look('chopin', () => caseTop(), { ang: 0.4, I: 0.7 }); } },
           { at: 2, run: () => { SX.caseTo = 1; SX.kindTo = 1; } },          // It is important for seed banks to include many different kinds of seeds：种子箱打开，一格格各种颜色的种子
@@ -531,23 +571,30 @@
           { at: 16, run: () => { const Z = SX.zy; SX.rowTo = 1; xjarTo('hand'); Z.armUp = 1; poseSet(Z, { bow: 0.3 }); setFace(Z, 'surprise'); look('chopin', () => xjarPos(), { ang: 0.2, I: 1.0 }); } },          // discovered that there was not enough research on the seeds from Xizang：西藏那一格是空的，他拿起那只空罐
           { at: 21, run: () => auto2('chopin', 'not enough research') },
           { at: 26, run: () => { const Z = SX.zy; poseSet(Z, { up: 0.6 }); Z.lookTo = 0.25; setFace(Z, 'focus'); } },          // from Xizang：他抬头望向远处的雪山
-          { at: 28, run: () => { const Z = SX.zy; Z.lookTo = 0; poseSet(Z, {}); Z.armUp = 0.4; Z.pack.visible = true; Z.packK = 0; SX.caseTo = 0; sdGo(Z, [[RD[1][0] + 0.005, RD[1][1]]], 0.6, 0.3, { face: [RD[2][0], RD[2][1]] }); look('bal', () => sdMid(Z), { ang: 0.24, I: 1.0 }); } },          // he went there to collect seeds himself：他背上包，拿着空罐走到路口
+          { at: 28, run: () => { const Z = SX.zy; Z.lookTo = 0; poseSet(Z, {}); Z.armUp = 0.4; Z.pack.visible = true; Z.packK = 0; SX.caseTo = 0; Z.onTrail = true; sdGo(Z, [[RD[1][0] + 0.005, RD[1][1]]], 0.6, 0.3, { face: [RD[2][0], RD[2][1]] }); look('bal', () => sdMid(Z), { ang: 0.24, I: 1.0 }); } },          // he went there to collect seeds himself：他背上包，拿着空罐走到路口
           { at: 34, run: () => auto2('bal', 'himself') },
           { at: 36, run: () => { rise(SX.pc.s01, 0); look('bal', () => sdV(-0.215, 0.06, 0.03), { ang: 0.25, I: 0.9 }); } },          // In 2001：路口的 2001 石碑立起来
           { at: 38, run: () => { const Z = SX.zy; poseSet(Z, { slope: 0.6 }); sdGo(Z, [...roadPts(1, 9), [ROCK.x, ROCK.z + 0.032]], Math.max(1, startOf(59) - startOf(38) - 0.15), 0.05, { face: CAMV }); look('bal', () => sdMid(Z), { ang: 0.35, I: 0.9 }); } },          // he began his travels across Xizang：沿着折上去的山路往高处走
           { at: 43, run: () => { const Z = SX.zy; SX.snowTo = 1; mood('dusk', 1.0); poseSet(Z, { slope: 1, brace: 1 }); setFace(Z, 'focus'); } },          // It was very difficult：风雪起来，天色压下来，他弓着身子顶着风
           { at: 50, run: () => { SX.snowTo = 1.4; sdSnd('wind'); } },          // brave the cold weather and great heights
           { at: 51, run: () => auto2('bal', 'brave the cold weather and great heights') },
-          { at: 59, run: () => { const Z = SX.zy; Z.mv = null; Z.walking = false; walkLegs(Z, 0, 0); sdStand(Z, Z.root.position.x, Z.root.position.z, null); sdTurn(Z, ...CAMV); sdGo(Z, [[ROCK.x, ROCK.z + 0.009]], 0.35, 0, { face: CAMV, back: true }); Z.seat = 1; poseSet(Z, { pant: 1 }); setFace(Z, 'sad'); look('bal', () => sdMid(Z), { ang: 0.22, I: 1.0 }); } },          // He sometimes fell sick：他坐倒在路边的石头上喘气
+          { at: 59, run: () => { const Z = SX.zy; Z.mv = null; Z.walking = false; Z.onTrail = false; walkLegs(Z, 0, 0); sdStand(Z, Z.root.position.x, Z.root.position.z, null); sdTurn(Z, ...CAMV); sdGo(Z, [[ROCK.x, ROCK.z + 0.009]], 0.35, 0, { face: CAMV, back: true }); Z.seat = 1; poseSet(Z, { pant: 1 }); setFace(Z, 'sad'); look('bal', () => sdMid(Z), { ang: 0.22, I: 1.0 }); } },          // He sometimes fell sick：他坐倒在路边的石头上喘气
           { at: 61, run: () => { SX.snowTo = 0.8; } },          // but：风雪稍歇，到 continued 时再起身
           { at: 64, run: () => { const Z = SX.zy; Z.seat = 0; poseSet(Z, {}); setFace(Z, 'focus'); sdGo(Z, [[PLUCK.x, PLUCK.z - 0.024]], 0.3, 0.1, { face: [PLUCK.x, PLUCK.z], then: (F) => gather(F, pluck()) }); } },          // he always continued with his work：站起来，蹲到一丛小草前采种子
-          { at: 64, run: () => { for (let n = 0; n < 6; n++) moteFly(pluck(), xjarPos(), 0.32, 0.5 + n * 0.07, n === 5 ? () => { SX.xTo = 1; } : null, 0.02); sdSnd('chime'); mood('day', 1.0); } },          // 采到的种子落进他手里的罐子，罐子亮起来
+          { at: 65, run: () => {
+              for (let n = 0; n < 6; n++) {
+                const flight = moteFly(pluck(), xjarPos(), 0.22, n * 0.045,
+                  () => { SX.xK = SX.xTo = (n + 1) / 6; }, 0.018);
+                flight.target = xjarPos;
+              }
+              sdSnd('chime'); mood('day', 1.0);
+            } },
           { at: 65, run: () => { auto2('bal', 'always continued'); look('chopin', () => xjarPos(), { ang: 0.25, I: 0.95 }); } },
         ],
         tableau: Array(5).fill(() => {}),
       },
       p4: {
-        anchors: { bal: () => sdTop(SX.zy, 0.035), folk: () => sdCenter(SX.team, 0.03), chopin: () => BANKC() },
+        anchors: { bal: () => sdTop(SX.zy, 0.105), folk: () => sdCenter(SX.team, 0.10), chopin: () => BANKC() },
         beats: [
           { at: 0, run: () => { sdStart(); sdReset(); mood('day', 1.5); rise(SX.pc.mead, 0); rise(SX.pc.peaks, 0); if (up(SX.pc.plat)) sink(SX.pc.plat, 0.6); SX.rowTo = 0;          // 草甸先铺开，坡再沉下去
               const Z = SX.zy; Z.pack.visible = true; Z.packK = 1; Z.seat = 0; setFace(Z, 'focus'); Z.lookTo = 0; Z.armUp = 0; if (SX.xjar.parent === SX.hold) SX.xOut = true;
@@ -573,7 +620,7 @@
         tableau: Array(4).fill(() => {}),
       },
       p5: {
-        anchors: { folk: (t) => (/road/.test(t || '') ? sdV(0.0, 0.2, -0.16) : sdCenter(SX.team, 0.03)), chopin: (t) => (/hundreds/.test(t || '') ? sdV(TREE.x, 0.33, TREE.z) : /seeds we/.test(t || '') ? caseTop().add(sdV(0, 0.04, 0)) : BANKC()) },
+        anchors: { folk: (t) => (/road/.test(t || '') ? sdV(0.0, 0.33, -0.16) : sdCenter(SX.team, 0.15)), chopin: (t) => (/hundreds/.test(t || '') ? sdV(TREE.x, 0.33, TREE.z) : /seeds we/.test(t || '') ? caseTop().add(sdV(0, 0.04, 0)) : BANKC()) },
         beats: [
           { at: 0, run: () => { sdStart(); sdReset(); mood('day', 1.5); if (!up(SX.pc.bank)) rise(SX.pc.bank, 0); jarsState(2); SX.bankB = SX.bankBTo = 1; SX.wild.visible = true; SX.wildK = SX.wildTo = 1; sdJarHome(true); SX.caseTo = SX.caseK = 0;          // 种子库里，架子都亮着
               const Z = SX.zy; if (!Z.root.visible || Z.sxPop?.out) sdPut(Z, ...ZY4, CAMV); Z.pack.visible = true; Z.packK = 1; poseSet(Z, {}); setFace(Z, 'neutral'); sdOpacity(Z, 1);
@@ -584,11 +631,11 @@
           { at: 8, run: () => { look('chopin', () => BANKC(), { ang: 0.6, I: 0.85 }); SX.vzBeat = 'lit'; } },          // a huge collection of seeds：满架的罐子
           { at: 9, run: () => auto2('chopin', 'a huge collection of seeds') },
           { at: 12, run: () => { SX.vzBeat = null; sink(SX.pc.bank, 0); rise(SX.pc.plat, 0.6); rise(SX.pc.peaks, 0.9);          // His love for his job and research：库沉下去，第 3 段他走过的那条山路又升起来
-              const way = [6, 5, 3, 4]; SX.team.forEach((F, i) => { poseSet(F, {}); F.noteOpen = 0; sdGo(F, [RD[way[i]]], 1.5, i * 0.08, { face: [RD[way[i] + 1][0], RD[way[i] + 1][1]] }); });
+              sdTeamWalk(0, true, 1.5);
               look('folk', () => sdCenter(SX.team), { ang: 0.55, I: 0.9 }); } },
-          { at: 19, run: () => { const way = [6, 5, 3, 4], to = [9, 8, 6, 7]; SX.team.forEach((F, i) => { poseSet(F, { slope: 0.4 }); sdGo(F, roadPts(way[i], to[i]), 2.6, i * 0.12, { face: [RD[to[i] + 1][0], RD[to[i] + 1][1]] }); }); } },          // lives on in his students：他们走上他走过的路
+          { at: 19, run: () => sdTeamWalk(1, false, 1.25) },
           { at: 20, run: () => auto2('folk', 'lives on in his students') },
-          { at: 30, run: () => { const fr = [9, 8, 6, 7], to = [11, 10, 9, 8]; SX.team.forEach((F, i) => { sdGo(F, roadPts(fr[i], to[i]), 2.0, i * 0.08, { face: [0.3, -0.3] }); }); } },          // continue on the road of scientific exploration：一直往高处、往雪山里走
+          { at: 30, run: () => sdTeamWalk(2, false, 1.6) },
           { at: 34, run: () => auto2('folk', 'the road of scientific exploration') },
           { at: 38, run: () => { SX.caseTo = 1; SX.kindTo = 1; moteFly(caseTop(), sdV(TREE.x, hPlat(TREE.x, TREE.z) + 0.003, TREE.z), 0.8, 0.45, () => { SX.tree.visible = true; }, 0.1); look('chopin', () => caseTop(), { ang: 0.35, I: 0.9 }); } },          // the seeds we have collected：路口那只种子箱亮起来，一粒种子跳出来，落在路边
           { at: 44, run: () => { SX.growT = 0; SX.lapseT = 0; SX.kindTo = 0; look('chopin', () => sdV(TREE.x, 0.12, TREE.z), { ang: 0.45, I: 0.9 }); } },          // may grow hundreds of years from now：几轮昼夜里，它长成一棵大树
@@ -597,6 +644,22 @@
         ],
         tableau: Array(3).fill(() => {}),
       },
+    };
+    const soleMatrix = new THREE.Matrix4(), solePoint = new V3();
+    const sdFeet = (F) => {
+      // 鞋是椭球。用变换矩阵求椭球最低点，再按该点在坡面的位置贴地。
+      let lift = -Infinity;
+      for (const shoe of F.shoes) {
+        shoe.updateWorldMatrix(true, false);
+        soleMatrix.multiplyMatrices(SX.thInverse, shoe.matrixWorld);
+        const m = soleMatrix.elements, len = Math.hypot(m[1], m[5], m[9]);
+        const r = shoe.geometry.parameters.radius / len;
+        solePoint.set(-r * m[1], -r * m[5], -r * m[9]).applyMatrix4(soleMatrix);
+        lift = Math.max(lift, sdH(solePoint.x, solePoint.z) - solePoint.y);
+      }
+      // 在路面上行走：路带高出土面，坐在石头上时由座面承重。
+      if (F.onTrail && SX.pc.plat.g.visible) lift += 0.0035 * SX.pc.plat.g.scale.y;
+      F.root.position.y += lift * (1 - (F.seatK || 0));
     };
     const sdTickPerson = (F, t, dt, dtR) => {
       if (F.sxYaw != null) { const dd = Math.atan2(Math.sin(F.sxYaw - F.root.rotation.y), Math.cos(F.sxYaw - F.root.rotation.y)); F.root.rotation.y += dd * Math.min(1, dt * 4); if (Math.abs(dd) < 0.002) F.sxYaw = null; }
@@ -611,9 +674,20 @@
       if (F === SX.zy && F.armUp != null) { const k = (F.armK = damp(F.armK ?? 0, F.armUp, 4, dt)); if (k > 0.01) { const P0 = F.sh[0].quaternion.clone(); reach(F, 0, sdV(-0.2 * F.H, 0.36 * F.H, 0.27 * F.H), sdV(-1, -1, 0)); F.sh[0].quaternion.copy(P0.slerp(F.sh[0].quaternion, k)); } }
     };
     const sxUpdate = (t, dt, dtR) => {
+      // 通用停点在词尾后 0.9 秒；collected 要在 grow 的昼夜变化前停住。
+      // 从点中的词取停点，让显示和收起词卡两种读法一致。
+      if (CUR === 'p5' && S.mode === 'freeze' && OV.tap?.length === 1 && OV.tap[0] === 42 &&
+          Math.abs(S.readPos - endOf(42)) > 0.01) {
+        seekTo(endOf(42), 'stop');
+        const quiet = QUIET;
+        try { QUIET = true; tapPiece(42); } finally { QUIET = quiet; }
+        return;
+      }
       // 拆句镜头给左侧控制卡留出空间。每次打开只取一次景，拖动拆句时保持稳定。
       if (EXP.on && SX.expToken !== EXP.tok) {
         SX.expToken = EXP.tok;
+        // 第一段在侧视时容易读成 worldwas，分开主语和谓语。
+        if (CUR === 'p1' && EXP.si === 0) expBy('w').T.x -= 0.07;
         const f = frames.exp, occupied = Math.min(0.3, (TB.el?.getBoundingClientRect().right || 0) / innerWidth);
         f.position.x -= f.scale.x * occupied * 0.68;
         f.scale.x *= 1 + occupied * 0.6;
@@ -629,6 +703,8 @@
         }
       }
       SX.padT += dt;
+      const peaks = SX.pc.peaks.g;
+      if (peaks.visible) peaks.position.y = -0.04 * (1 - clamp01(peaks.scale.y));
       // 地下面那层淡色：有地的时候在
       { let k = 0; for (const q of SX.grounds) k = Math.max(k, q.P.t); SX.wash.material.opacity = 0.55 * clamp01(k * 1.5); SX.wash.visible = k > 0.002; }
       // 人长出来、退场
@@ -642,11 +718,10 @@
         F.walking = k < 1 && !w.back; F.root.position.x = x; F.root.position.z = z; F.baseY = sdH(x, z);
         if (F.walking) { const dx = b.x - a.x, dz = b.z - a.z; if (dx * dx + dz * dz > 1e-8) { F.root.rotation.y = Math.atan2(dx, dz); F.sxYaw = null; } walkLegs(F, t * (F.pk.slope ? 6 : 8), 0.8); F.root.position.y = F.baseY + (F.root.position.y - F.baseY) * F.sc; }
         if (k >= 1) { F.mv = null; F.walking = false; SX.movers.splice(i, 1); if (!w.back) walkLegs(F, 0, 0); if (w.face) sdTurn(F, w.face[0], w.face[1]); if (w.then) w.then(F); } }
-      for (const F of SX.all) if (F.root.visible) sdTickPerson(F, t, dt, dtR);
+      TH.updateWorldMatrix(true, false); (SX.thInverse ??= new THREE.Matrix4()).copy(TH.matrixWorld).invert();
+      for (const F of SX.all) if (F.root.visible) { sdTickPerson(F, t, dt, dtR); sdFeet(F); }
       // 第 1 段那个安静的身影：淡淡地出现、淡去（跟着朗读走）
       { const k = (SX.memK = damp(SX.memK ?? 0, SX.memTo ?? 0, 2.2, dt)); const F = SX.mem; if (k > 0.01) { F.root.visible = true; F.root.scale.setScalar(1); sdOpacity(F, 0.55 * k); } else if (F.root.visible && !SX.memTo) { F.root.visible = false; } }
-      // 第 2 段开头：时间倒回（天色快速地往回翻一下）
-      if (SX.rewT >= 0) { const w0 = SX.rewT; SX.rewT += dt; if (w0 === 0) mood('dusk', 5); if (w0 < 0.6 && SX.rewT >= 0.6) mood('dawn', 5); if (w0 < 1.2 && SX.rewT >= 1.2) mood('day', 2.5); if (SX.rewT > 1.6) SX.rewT = -1; }
       // 报纸：飘下来落在长凳上（倒回时飞起来走）
       { const tgt = SX.paperTo; SX.paperK = tgt > SX.paperK ? Math.min(tgt, SX.paperK + dt / 1.2) : Math.max(tgt, SX.paperK - dt / 0.8); const P0 = SX.paper; if (P0.visible) { const k = SX.paperK, e = ease(k), fall = 1 - e;
           P0.position.set(SDP.x + 0.05 * Math.sin(fall * 5) * fall + (SX.paperLift ? 0.2 * fall : 0), SDP.y * Math.max(0.2, SX.pc.bank.g.scale.y) + 0.26 * fall, SDP.z - 0.03 * fall); P0.rotation.set(0.6 * Math.sin(fall * 6) * fall, SDP.ry + fall * 1.2, 0.4 * Math.sin(fall * 4.3) * fall); if (k <= 0.001 && tgt === 0) P0.visible = false; } }
@@ -675,7 +750,7 @@
       if (SX.growT >= 0) { SX.growT += dt; } const gk = SX.growT >= 0 ? clamp01(SX.growT / 1.35) : 0; SX.treeOut = damp(SX.treeOut ?? 1, CUR === 'p5' ? 1 : 0, 3, dtR); if (SX.tree.visible) { const s = Math.max(0.001, (0.04 + 0.96 * ease(gk)) * SX.treeOut); SX.tree.scale.setScalar(s); SX.tree.position.set(TREE.x, sdH(TREE.x, TREE.z) - 0.002, TREE.z); if (CUR !== 'p5' && SX.treeOut < 0.01) SX.tree.visible = false; }
       if (SX.lapseT >= 0) { const w0 = SX.lapseT; SX.lapseT += dt; for (let k = 0; k < 3; k++) { const tn = k * 0.6, td = tn + 0.3; if (w0 < tn + 0.01 && SX.lapseT >= tn + 0.01) mood('night', 7); if (w0 < td && SX.lapseT >= td) mood('day', 7); } if (SX.lapseT > 2.0) SX.lapseT = -1; }
     };
-    const LESSON_VIZ = (name) => { SX.vz = name || null; SX.jDirty = true; };          // 点词时架子上的罐子：粮食那三罐、他收的那几层、整个库
+    const LESSON_VIZ = (name) => { SX.vz = name || null; SX.jDirty = true; };
     const LESSON_ENTS = () => {
       if (SX.entities) return SX.entities;
       const entities = {          // 画面里能点、能亮的东西

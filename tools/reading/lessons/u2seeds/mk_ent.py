@@ -12,8 +12,8 @@ e(p, R(0, 3), '', 3, **NP)
 e(p, [4, 5, 6], '', 8); e(p, 7, '', 8, **NP); e(p, 8, 'bank', 8, play=8)
 e(p, 9, 'paper', 11); e(p, [10, 11], 'paper', 11); e(p, 12, '', 12, **NP)
 e(p, R(13, 16), 'photo', 16); e(p, 17, '', 18, **NP); e(p, 18, '', 18, **NP); e(p, R(19, 22), '', 22, **NP)
-e(p, R(23, 25), 'photo', 25); e(p, 26, '', 30, **NP); e(p, 27, 'trail', 30, play=26); e(p, R(28, 30), 'trail', 30)
-e(p, 31, 'cush', 32, **NP); e(p, 32, 'cush', 32); e(p, 33, '', 34, **NP); e(p, 34, 'bank', 34, viz='lit')
+e(p, R(23, 25), 'photo', 25); e(p, 26, '', 30, **NP); e(p, 27, 'zyMem', 30, **NP); e(p, R(28, 30), 'zyMem', 30)
+e(p, 31, 'zyMem', 32, **NP); e(p, 32, 'wild', 32); e(p, 33, '', 34, **NP); e(p, 34, 'bank', 34, viz='lit')
 e(p, R(35, 37), '', 37, **NP); e(p, 38, 'photo', 38); e(p, 39, 'bank', 42, play=38, viz='team'); e(p, R(40, 42), 'bank', 42, viz='team')
 e(p, 43, 'bank', 46); e(p, R(44, 46), 'bank', 46)
 e(p, R(47, 49), 'bank', 49, viz='lit'); e(p, 50, 'bank', 55, viz='lit', **NP); e(p, R(51, 55), 'bank', 55, viz='lit')
@@ -40,17 +40,17 @@ E[p]['pins'] = {'boy': 'Zhong Yang', 'zy': 'professor', 'uni': 'university', 'ra
 E[p]['pick'] = ['boy', 'zy', 'uni', 'radio', 'pot', 'fudan', 's64', 'palm']
 # ── 第 3 段：墙（原有的六排、空着的西藏那一排）、钟扬、2001 的石碑、路、雪山
 p = 'p3'
-e(p, 0, '', 12, **NP); e(p, 1, '', 12, **NP); e(p, 2, 'bank', 12, viz='base'); e(p, 3, 'bank', 5, viz='base'); e(p, [4, 5], 'bank', 5, viz='base')
-e(p, 6, '', 12, **NP); e(p, 7, 'bank', 12, viz='base', **NP); e(p, R(8, 12), 'bank', 12, viz='base')
+e(p, 0, '', 12, **NP); e(p, 1, '', 12, **NP); e(p, 2, '', 12); e(p, [3, 4, 5], '', 5)
+e(p, 6, '', 12, **NP); e(p, 7, 'kinds', 12, **NP); e(p, R(8, 12), 'kinds', 12)
 e(p, 13, 'zy', 16); e(p, [14, 15], 'zy', 16); e(p, 16, 'zy', 22, play=16); e(p, 17, '', 22, **NP); e(p, [18, 19], '', 22, **NP)
-e(p, [20, 21, 22], 'row', 22, viz='xz'); e(p, 23, 'row', 25, viz='xz'); e(p, [24, 25], 'row', 27, viz='xz'); e(p, 26, 'row', 27, ground='xizang', viz='xz'); e(p, 27, 'xizang', 27)
+e(p, [20, 21, 22], 'row', 22); e(p, 23, 'row', 25); e(p, [24, 25], 'row', 27); e(p, 26, 'row', 27, ground='xizang'); e(p, 27, 'xizang', 27)
 e(p, 28, 'zy', 34); e(p, 29, 'zy', 34, play=28); e(p, 30, 'xizang', 30); e(p, 31, '', 34, **NP); e(p, 32, 'zy', 34, **NP); e(p, 33, '', 34, **NP); e(p, 34, 'zy', 34)
 e(p, 35, 'zy', 36, ground='s01'); e(p, 36, 's01', 36); e(p, 37, 'zy', 42); e(p, 38, 'zy', 42, play=38); e(p, 39, 'zy', 42); e(p, 40, 'zy', 42, play=38); e(p, 41, 'zy', 42, ground='xizang', play=38); e(p, 42, 'xizang', 42)
 e(p, 43, '', 56, **NP); e(p, 44, '', 56, **NP); e(p, [45, 46], 'zy', 56); e(p, 47, 'zy', 48); e(p, 48, 'zy', 48); e(p, 49, '', 56, **NP); e(p, 50, 'zy', 56, play=43)
 e(p, 51, 'snow', 53); e(p, [52, 53], 'snow', 53); e(p, 54, '', 56, **NP); e(p, [55, 56], 'xizang', 56)
 e(p, 57, 'zy', 60); e(p, 58, '', 60, **NP); e(p, 59, 'zy', 59, play=59); e(p, 60, 'zy', 60); e(p, 61, 'zy', 63); e(p, 62, 'zy', 64); e(p, 63, 'zy', 64); e(p, 64, 'zy', 67, play=61); e(p, 65, '', 67, **NP); e(p, [66, 67], 'zy', 67)
-E[p]['pins'] = {'zy': 'Zhong Yang', 'bank': 'banks', 'row': 'seeds', 'xizang': 'Xizang', 's01': '2001'}
-E[p]['pick'] = ['zy', 'bank', 'row', 'xizang', 's01']
+E[p]['pins'] = {'zy': 'Zhong Yang', 'row': 'seeds', 'xizang': 'Xizang', 's01': '2001', 'kinds': 'seeds'}
+E[p]['pick'] = ['zy', 'row', 'xizang', 's01', 'kinds']
 # ── 第 4 段：钟扬和四个当地学生、墙亮满、记录本
 p = 'p4'
 e(p, [0, 1], 'zy', 1); e(p, 2, 'zy', 2, **NP); e(p, 3, '', 9, **NP); e(p, 4, '', 9, **NP); e(p, 5, 'zyTeam', 9); e(p, 6, '', 9, **NP); e(p, 7, 'zyTeam', 9, play=6); e(p, [8, 9], 'team', 9)
@@ -60,9 +60,9 @@ e(p, [22, 23], 'team', 23); e(p, 24, 'team', 26); e(p, [25, 26], 'team', 26); e(
 e(p, 30, 'zyTeam', 30); e(p, 31, 'zy', 34); e(p, 32, '', 34, **NP); e(p, 33, 'zy', 34); e(p, 34, 'team', 34)
 e(p, 35, 'bank', 46, play=35, viz='team'); e(p, [36, 37], 'bank', 46, viz='team'); e(p, R(38, 40), 'bank', 46, viz='team'); e(p, 41, 'bank', 46, viz='team'); e(p, R(42, 46), 'bank', 46, viz='team')
 e(p, 47, 'team', 49); e(p, [48, 49], 'team', 49); e(p, 50, 'notes', 57, **NP); e(p, [51, 52], '', 57, **NP); e(p, 53, '', 57, **NP); e(p, [54, 55, 56], 'notes', 57); e(p, 57, 'notes', 57)
-e(p, 58, '', 60, **NP); e(p, 59, 'cush', 60); e(p, 60, 'cush', 60); e(p, [61, 62], '', 62, **NP)
-E[p]['pins'] = {'zy': 'Zhong Yang', 'team': 'students', 'bank': 'seeds', 'cush': 'plants'}
-E[p]['pick'] = ['zy', 'team', 'bank', 'cush']
+e(p, 58, '', 60, **NP); e(p, 59, '', 60); e(p, 60, '', 60); e(p, [61, 62], '', 62, **NP)
+E[p]['pins'] = {'zy': 'Zhong Yang', 'team': 'students', 'bank': 'seeds'}
+E[p]['pick'] = ['zy', 'team', 'bank']
 # ── 第 5 段：他淡去；墙（一大批种子）；学生们在路上；一粒种子长成树
 p = 'p5'
 e(p, [0, 1], 'zy', 1); e(p, 2, 'bank', 3, play=2, viz='lit'); e(p, 3, 'bank', 3, viz='lit')
@@ -71,14 +71,14 @@ e(p, 12, '', 13, **NP); e(p, 13, '', 13, **NP); e(p, [14, 15], '', 18, **NP); e(
 e(p, 19, 'team', 23, play=19); e(p, 20, 'team', 23); e(p, 21, 'team', 23); e(p, [22, 23], 'team', 23)
 e(p, [24, 25], '', 26, **NP); e(p, 26, '', 26, **NP); e(p, 27, '', 28, **NP); e(p, 28, 'team', 28); e(p, 29, '', 30, **NP); e(p, 30, 'team', 33, play=30)
 e(p, 31, 'team', 33, ground='road'); e(p, [32, 33], 'road', 33); e(p, 34, 'road', 36); e(p, [35, 36], 'road', 36)
-e(p, 37, '', 39, **NP); e(p, [38, 39], 'bank', 39, viz='lit'); e(p, 40, '', 42, **NP); e(p, 41, '', 42, **NP); e(p, 42, 'bank', 42, viz='lit', **NP)
+e(p, 37, '', 39, **NP); e(p, [38, 39], 'case', 39); e(p, 40, '', 42, **NP); e(p, 41, '', 42, **NP); e(p, 42, 'case', 42, **NP)
 e(p, 43, '', 44, **NP); e(p, 44, 'tree', 49, play=44); e(p, R(45, 49), 'tree', 49)
-E[p]['pins'] = {'team': 'students', 'bank': 'collection', 'zy': 'Zhong Yang', 'road': 'road'}
-E[p]['pick'] = ['team', 'bank', 'zy', 'road']
+E[p]['pins'] = {'team': 'students', 'bank': 'collection', 'zy': 'Zhong Yang', 'road': 'road', 'case': 'seeds'}
+E[p]['pick'] = ['team', 'bank', 'zy', 'road', 'case']
 
 # 标签与实物拾取要回到原文中的名字。其他词仍可用同一实物演动作或关系。
 for pk, names in {'p1': ('photo', 'bank', 'crops'), 'p2': ('zy',),
-                  'p3': ('bank', 'row'), 'p4': ('team',)}.items():
+                  'p3': ('row',), 'p4': ('team',)}.items():
     for ent in names:
         label = E[pk]['pins'][ent].lower()
         for i, data in E[pk]['words'].items():
@@ -91,8 +91,8 @@ for pk, rules in {
     'p1': [([4, 5, 6], '科学界指人们；种子库的灯光表现震惊的气氛。'), ([65, 66], 'make sure 引出种子库保护植物要达到的结果。'), (R(0, 3), '日期：报纸上那一天的消息。'), ([17, 18], '课文只说消息里讲他去世了；画面只演消息传来，不演事故。'), (R(19, 22), '车祸只用消息交代，画面不演。'), (R(35, 37), 'over the years 说的是很多年里一直在做。'),
            ([59], 'we 泛指人们，画面不另画人。'), ([70, 71, 72], 'do not disappear … forever：库中保存的种子可让植物再次长出。'), ([73, 74, 75], 'from the world：从这个世界上。')],
     'p2': [([12, 15, 16, 17], 'a deep love for and a curiosity about：for 和 about 后面共用 the things he studied。'), ([42], 'and 连接两件先后发生的事。'), (R(48, 52), '“对植物的研究”是抽象的说法，画面交给手心里的种子。'), ([58, 60, 66], '')],
-    'p3': [([1, 6], '形式主语句：It is important for … to …'), ([17, 18, 19], 'that 引出他发现的事；there was 是存在句。'), ([31, 33], 'to collect seeds 说他去西藏的目的。'), ([44, 49], '形式主语句：It was very difficult for him to …'), ([58], 'sometimes 有时。')],
-    'p4': [([4, 6], '形式主语句：it was better to …'), ([10, 11, 12, 13], 'when doing important work 做重要的工作时。'), ([16, 17, 18], 'a programme：一个培养当地学生的项目，抽象的说法。'), ([51, 52, 53], 'the world 指世界上的人，画面不另画。'), ([61, 62], 'in China 在中国。')],
+    'p3': [([2, 3, 4, 5], '这里说种子库保存多种种子的重要性；高原上展示的是野外采集箱。'), ([1, 6], '形式主语句：It is important for … to …'), ([17, 18, 19], 'that 引出他发现的事；there was 是存在句。'), ([31, 33], 'to collect seeds 说他去西藏的目的。'), ([44, 49], '形式主语句：It was very difficult for him to …'), ([58], 'sometimes 有时。')],
+    'p4': [([59, 60], '这里泛指中国的植物，记录本呈现调查所得的信息。'), ([4, 6], '形式主语句：it was better to …'), ([10, 11, 12, 13], 'when doing important work 做重要的工作时。'), ([16, 17, 18], 'a programme：一个培养当地学生的项目，抽象的说法。'), ([51, 52, 53], 'the world 指世界上的人，画面不另画。'), ([61, 62], 'in China 在中国。')],
     'p5': [([4, 5], 'more than 表示他还留下了种子以外的影响。'), ([13], '热爱在下一处 lives on 通过学生的行动表现。'), ([6], 'just 仅仅。'), ([12, 14, 15, 16, 17, 18], 'his love for his job and research：抽象的说法，画面交给学生。'), ([24, 25, 26], '他已经不在了，这句是他曾经说过的话。'), ([27, 29], ''), ([40, 41], 'we have collected：我们（他和团队）收集的。'), ([43], 'may 可能。')],
 }.items():
     for indices, reason in rules:
