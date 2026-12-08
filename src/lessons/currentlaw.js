@@ -54,7 +54,7 @@ export default {
       A = C.add(meterPart('A', { type: 'A' }), AP[P]);
       A.group.scale.setScalar(0.85);
       group.add(C.group);
-      const via = (x, y, p) => { if (P === p) C.wire(x, 'A.0.6').wire('A.-', y); else C.wire(x, y, !ser && P === 'B' && p === 'A' ? { via: [0.04, 0, 0] } : {}); };
+      const via = (x, y, p) => { if (P === p) C.wire(x, 'A.0.6').wire('A.-', y); else C.wire(x, y); };
       if (ser) {
         // 电流从正极出发：E.+ → (C) → L₂ → (B) → L₁ → (A) → S → E.-
         via('E.+', 'L2.b', 'C');
@@ -63,7 +63,7 @@ export default {
         C.wire('S.b', 'E.-');
       } else {
         // 干路：E.+ → (C) → 分支点（L₁.b、L₂.b 连在一起）；两条支路回到开关 → E.-
-        if (P === 'C') C.wire('E.+', 'A.0.6').wire('A.-', 'L2.b'); else C.wire('E.+', 'L2.b');
+        if (P === 'C') C.wire('E.+', 'A.0.6', { points: [[0.091, 0.019, -0.096], [0.186, 0.009, -0.083], [0.201, 0.008, -0.036], [0.19, 0.009, 0.002], [0.153, 0.025, 0.002]] }).wire('A.-', 'L2.b'); else C.wire('E.+', 'L2.b');
         C.wire('L2.b', 'L1.b');
         via('L1.a', 'S.a', 'A');
         via('L2.a', 'S.a', 'B');

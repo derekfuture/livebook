@@ -42,67 +42,12 @@ export function selfInductionRig() {
   caption(common.group, 'R₁ · 调正常亮度', 0, 0.08, 0.125);
   lamps.forEach((p, i) => caption(p.group, 'A' + (i + 1) + ' · 4 V', 0, 0.033));
   caption(sw.group, 'S', 0, 0.027, 0.03);
-  circuit.wire('E.+', 'R1.A', {
-    points: [
-      [-0.23, 0.018, 0.15],
-      [-0.18, 0.012, 0.18],
-    ],
-    color: 0xac4b39,
-  });
-  circuit.wire('R1.C', 'S.a', {
-    points: [
-      [-0.14, 0.055, 0.22],
-      [0.07, 0.018, 0.22],
-    ],
-  });
-  circuit.wire('S.b', 'L.a', {
-    points: [
-      [0.18, 0.02, 0.22],
-      [0.2, 0.015, 0.27],
-      [-0.2, 0.015, 0.27],
-      [-0.19, 0.018, 0.10],
-      [-0.19, 0.018, -0.04],
-      [-0.2, 0.018, -0.08],
-    ],
-  });
-  circuit.wire('L.a', 'R.A', {
-    points: [
-      [-0.175, 0.02, -0.06],
-      [-0.175, 0.02, 0.035],
-    ],
-  });
-  circuit.wire('L.b', 'A1.a');
-  circuit.wire('R.C', 'A2.a', {
-    points: [
-      [-0.14, 0.055, 0.075],
-      [0.065, 0.025, 0.075],
-    ],
-  });
-  circuit.wire('A1.b', 'A2.b', {
-    points: [
-      [0.18, 0.02, -0.07],
-      [0.18, 0.02, 0.035],
-    ],
-  });
-  circuit.wire('A2.b', 'E.-', {
-    points: [
-      [0.2, 0.02, 0.11],
-      [-0.235, 0.015, 0.11],
-      [-0.245, 0.058, 0.052],
-      [-0.245, 0.058, 0.022],
-    ],
-    color: 0x465857,
-  });
-  circuit.wire('A1.a', 'V.6', {
-    points: [
-      [0.095, 0.02, -0.14],
-      [0.31, 0.025, -0.14],
-      [0.31, 0.022, 0.016],
-      [0.276, 0.022, 0.016],
-    ],
-    color: 0xa94b39,
-  });
-  circuit.wire('A1.b', 'V.-', { points: [[0.20, 0.023, -0.01], [0.20, 0.022, 0.019], [0.216, 0.022, 0.019]], color: 0x465857 });
+  circuit.wire('E.+', 'R1.A', { color: 0xac4b39 })
+    .wire('R1.C', 'S.a').wire('S.b', 'L.a').wire('L.a', 'R.A')
+    .wire('L.b', 'A1.a').wire('R.C', 'A2.a').wire('A1.b', 'A2.b')
+    .wire('A2.b', 'E.-', { color: 0x465857 })
+    .wire('A1.a', 'V.6', { color: 0xa94b39 })
+    .wire('A1.b', 'V.-', { color: 0x465857 });
   circuit.update(0);
   const clockTex = canvasTex(768, 210, () => {});
   textures.push(clockTex);

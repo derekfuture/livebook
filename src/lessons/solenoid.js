@@ -96,7 +96,7 @@ export default {
     group.add(bat.group, sw.group);
     tag('点电池盒：正负极对调', 'pill').loc(group, -0.04, 0.005, PD / 2 + 0.075);
     const wires = [];
-    const wire = (pts) => { const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map((p) => new THREE.Vector3(...p))), 30, 0.0013, 6, false), paint(0xe08a3c)); group.add(m); wires.push(m); };
+    const wire = (pts) => { const m = new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map((p) => new THREE.Vector3(...p))), 30, 0.0013, 6, false), paint(0xe08a3c)); m.name = "circuit-lead"; group.add(m); wires.push(m); };
     const connect = () => {
       for (const m of wires) { group.remove(m); m.geometry.dispose(); }
       wires.length = 0;

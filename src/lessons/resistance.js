@@ -63,6 +63,14 @@ export default {
       p.group.position.y = 0.008;
       return p;
     });
+    // 从每行右柱水平出板，过板边才垂到桌面。
+    C.wireGuides = parts.map((wire) => {
+      const row = wire.group.position.z;
+      return [wire.name + '.b', 'S.b', [
+        [0.177, 0.020, row], [0.194, 0.018, row + 0.004], [0.199, 0.007, row + 0.023],
+        [0.199, 0.006, 0.051], [0.161, 0.014, 0.080],
+      ]];
+    });
     group.add(C.group);
     C.wire('S.a', 'A.0.6').wire('A.-', 'E.-');
     for (const [txt, x, z] of [['电源', -0.1, -0.135], ['开关', 0.12, 0.112], ['电流表', -0.07, 0.115]]) tag(txt, 'pill').loc(group, x, 0.005, z);

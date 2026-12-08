@@ -73,7 +73,9 @@ export function mutualInductionRig() {
   };
   const wire = (points, color = 0.0) => {
     const curve = new THREE.CatmullRomCurve3(points.map((p) => new THREE.Vector3(...p)));
-    return new THREE.Mesh(new THREE.TubeGeometry(curve, 36, 0.0013, 7, false), paint(color));
+    const lead = new THREE.Mesh(new THREE.TubeGeometry(curve, 36, 0.0013, 7, false), paint(color));
+    lead.name = 'circuit-lead';
+    return lead;
   };
   function coil(radius, inside, height, turns, name) {
     const g = new THREE.Group();
@@ -95,9 +97,10 @@ export function mutualInductionRig() {
       rim.position.y = y;
       g.add(rim);
     }
+    const side = name === 'A' ? -1 : 1;
     const points = Array.from({ length: turns * 24 + 1 }, (_, i) => {
       const t = i / (turns * 24),
-        a = t * turns * 2 * Math.PI;
+        a = (side < 0 ? Math.PI : 0) + t * turns * 2 * Math.PI + side * (t - 0.5) * 0.46;
       return new THREE.Vector3(radius * Math.cos(a), 0.001 + t * (height - 0.002), -radius * Math.sin(a));
     });
     g.add(
@@ -106,38 +109,17 @@ export function mutualInductionRig() {
         paint(0xb47b48),
       ),
     );
-    const posts = [-1, 1].map((s) => {
-      const p = new THREE.Mesh(new THREE.CylinderGeometry(0.0025, 0.0025, 0.008, 12), paint(0x8f99a8));
-      p.position.set(s * (radius - 0.004), height + 0.004, 0.006);
-      g.add(p);
-      return p;
+    // 内线圈从左侧出线，外线圈从右侧出线。绕组首尾各沿自己一侧的筒壁接到柱顶。
+    const posts = [1, -1].map((front, i) => {
+      const post = new THREE.Mesh(new THREE.CylinderGeometry(0.0025, 0.0025, 0.008, 12), paint(0x8f99a8));
+      post.position.set(side * (radius - 0.005), height + 0.004, front * radius * (name === 'A' ? 0.19 : 0.43));
+      g.add(post);
+      const end = points[i ? points.length - 1 : 0];
+      g.add(wire([end.toArray(), [side * (radius + 0.002), end.y + 0.002, front * radius * (name === 'A' ? 0.20 : 0.36)],
+        [side * (radius + 0.002), height + 0.008, front * radius * (name === 'A' ? 0.19 : 0.44)],
+        [post.position.x, height + 0.008, post.position.z]], i ? 0x9a553d : 0x5a6060));
+      return post;
     });
-    // a 为下端引线，b 为上端；正电流从下到上绕行，俯视逆时针。
-    g.add(
-      wire(
-        [
-          [radius, 0.001, 0],
-          [radius + 0.001, 0.001, 0.006],
-          [radius + 0.004, height + 0.009, 0.006],
-          [radius + 0.004, height + 0.020, 0.022],
-          [-radius + 0.004, height + 0.020, 0.022],
-          [-radius + 0.004, height + 0.009, 0.006],
-        ],
-        0x5a6060,
-      ),
-    );
-    g.add(
-      wire(
-        [
-          [radius, height - 0.001, 0],
-          [radius + 0.004, height + 0.014, 0.016],
-          [radius - 0.004, height + 0.014, 0.016],
-          [radius - 0.004, height + 0.010, 0.006],
-          [radius - 0.004, height + 0.008, 0.006],
-        ],
-        0x9a553d,
-      ),
-    );
     const badge = label(g, name, 0, height + 0.011, -0.012, 0.018);
     return { group: g, posts, height, badge };
   }
@@ -188,29 +170,29 @@ export function mutualInductionRig() {
   const sliderPick = pick(rheostat.slider, [0.023, 0.022, 0.026], [0, 0.038, 0]);
   const meterPick = pick(G.group, [0.071, 0.071, 0.033], [0, 0.036, 0]);
   group.add(G.group);
-  circuit.wire('E.+', 'S.a', { points: [[-0.27, 0.018, -0.035]], color: 0xa65140 });
+  circuit.wire('E.+', 'S.a', { points: [[-0.167, 0.055, -0.102], [-0.156, 0.030, -0.080], [-0.174, 0.009, -0.045], [-0.225, 0.008, -0.023], [-0.25, 0.017, -0.009]], color: 0xa65140 });
   circuit.wire('S.b', 'R.A', {
     points: [
-      [-0.178, 0.016, 0.059],
-      [-0.21, 0.012, 0.122],
+      [-0.207, 0.014, 0.059], [-0.215, 0.008, 0.131],
+      [-0.202, 0.014, 0.160],
     ],
     color: 0xa65140,
   });
   circuit.update(0);
   const postPos = (o, p) => {
     group.updateMatrixWorld(true);
-    return group.worldToLocal(p.getWorldPosition(new THREE.Vector3())).toArray();
+    return group.worldToLocal(p.localToWorld(new THREE.Vector3(0, 0.004, 0))).toArray();
   };
   const primaryEnds = () => inner.posts.map((p) => postPos(inner.group, p));
   const ends = outer.posts.map((p) => postPos(outer.group, p)),
     gEnds = G.posts.map((p) => postPos(G.group, p));
   group.add(
     wire(
-      [ends[0], [-0.018, 0.08, -0.065], [-0.015, 0.035, -0.105], [0.107, 0.014, -0.095], [0.107, 0.011, 0.061], [0.133, 0.011, 0.076], gEnds[0]],
+      [ends[0], [0.058, 0.086, 0.006], [0.089, 0.026, 0.042], [0.131, 0.016, 0.08], [0.153, 0.016, 0.075], gEnds[0]],
       0x454c4f,
     ),
   );
-  group.add(wire([ends[1], [0.1, 0.08, -0.015], [0.12, 0.015, 0.07], [0.22, 0.01, 0.065], gEnds[1]], 0xa65140));
+  group.add(wire([ends[1], [0.068, 0.084, -0.069], [0.135, 0.014, -0.072], [0.247, 0.012, -0.058], [0.258, 0.011, 0.042], [0.234, 0.014, 0.077], gEnds[1]], 0xa65140));
   const incoming = () => [-0.115 - 0.066, 0.05, 0.14],
     outgoing = () => {
       const p = source.group.localToWorld(new THREE.Vector3(...source.terminals['-']));
@@ -229,10 +211,10 @@ export function mutualInductionRig() {
     dynamic.length = 0;
     const e = primaryEnds();
     dynamic.push(
-      wire([incoming(), [-0.17, 0.055, 0.2], [-0.045, 0.03, 0.19], [-0.04, bottom + 0.1, 0.035], e[0]], 0xa65140),
+      wire([incoming(), [-0.182, 0.052, 0.120], [-0.161, 0.030, 0.098], [-0.061, 0.021, 0.088], [-0.04, bottom + 0.1, 0.035], e[0]], 0xa65140),
     );
     dynamic.push(
-      wire([e[1], [0.085, bottom + 0.11, -0.1], [0.06, 0.035, -0.17], [-0.17, 0.032, -0.19], [-0.212, 0.066, -0.158], outgoing()], 0x454c4f),
+      wire([e[1], [-0.012, bottom + 0.082, -0.040], [-0.047, bottom + 0.092, -0.068], [-0.09, bottom + 0.085, -0.120], [-0.14, 0.040, -0.170], [-0.17, 0.032, -0.19], [-0.212, 0.066, -0.158], outgoing()], 0x454c4f),
     );
     dynamic.forEach((o) => group.add(o));
   }

@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { paint } from '../../live/ink.js';
+import { wireRoutes, roundedWire } from './wireRoutes.js';
 import { clamp } from './interact.js';
 
 export function meterProbeHandle(color, rotation) {
@@ -35,6 +36,9 @@ export function meterProbes(
     allow,
     mayLift,
     dock = null,
+    obstacles = [],
+    bearing,  // 落笔时握柄绕竖轴的方向（弧度）
+    guides,   // 特定测点的软线转折点，使用电路局部坐标
     bounds = { x: [-0.23, 0.24], z: [-0.17, 0.16] },
     homes = { red: [-0.025, 0.001, 0.078], black: [-0.052, 0.001, 0.078] },
   },
@@ -49,36 +53,78 @@ export function meterProbes(
     const { handle, grip } = meterProbeHandle(color, name === 'red' ? -0.35 : 0.35);
     group.add(handle);
     const lead = new THREE.Mesh(new THREE.BufferGeometry(), paint(color));
+    lead.name = name + '-probe-lead';
     group.add(lead);
     lead.raycast = () => {};
     const home = new THREE.Vector3(...homes[name]);
     probes[name] = { handle, grip, lead, home, target: null };
   }
-  function cable(name, lifted = false) {
-    const { handle, grip, lead } = probes[name];
+  function cableEnds(name, lifted = false) {
+    const { handle, grip } = probes[name];
+    if (bearing && !lifted) handle.rotation.y = bearing(name, probes[name].target);
     // 落笔后笔尾靠在桌面。接较高的柱时，从接点向下斜放。
     grip.rotation.x = lifted
       ? 1.1
       : Math.acos(clamp((0.013 - handle.position.y) / (0.037 * Math.cos(grip.rotation.z)), -1, 1));
     const socket = circuit.terminalWorld('M.' + name),
       end = group.worldToLocal(grip.localToWorld(new THREE.Vector3(0, 0.037, 0)));
-    const bend = socket.clone().add(new THREE.Vector3(name === 'red' ? 0.008 : -0.016, 0, 0.034));
-    const mid = bend.clone().lerp(end, 0.45);
-    mid.y = 0.004;
-    mid.z += dock && name === 'black' ? 0.041 : 0.024;
-    const footprint = circuit._footprint(circuit.get('M'));
-    const points = [socket, bend, mid, end];
-    if (end.z < footprint.z1 + 0.006 && end.x > footprint.x0 && end.x < footprint.x1) {
-      const x = socket.x < (footprint.x0 + footprint.x1) / 2 ? footprint.x0 - 0.012 : footprint.x1 + 0.012;
-      points.splice(2, 1,
-        new THREE.Vector3(x, 0.006, bend.z + 0.006),
-        new THREE.Vector3(x, 0.006, end.z),
-      );
+    const digital = circuit.get('M').kind === 'voltmeter';
+    if (digital) socket.y += 0.0045;
+    const dx = digital ? (name === 'red' ? -0.022 : 0.022) : (name === 'red' ? 0.008 : -0.016);
+    const bend = socket.clone().add(new THREE.Vector3(dx, 0, 0.034));
+    const direction = end.clone().sub(handle.position);
+    direction.y = 0;
+    direction.normalize();
+    const body = circuit.parts.get('M');
+    const foot = circuit._footprint(body);
+    if (shorted && name === 'red' && !digital) bend.set(foot.x1 + 0.014, socket.y, socket.z - 0.007);
+    else bend.z = Math.max(bend.z, foot.z1 + 0.01);
+    const tail = end.clone().addScaledVector(direction, 0.014);
+    return { socket, bend, tail, end };
+  }
+  function cable(name, lifted = false) {
+    if (lifted) {
+      const { socket, bend, tail, end } = cableEnds(name, true);
+      draw(probes[name], roundedWire([socket, bend, tail, end]));
+    } else layCables();
+  }
+  function draw(probe, curve) {
+    probe.lead.geometry.dispose();
+    probe.lead.geometry = new THREE.TubeGeometry(curve, Math.max(40, Math.ceil(curve.getLength()/0.003)), 0.0013, 7, false);
+  }
+  function layCables() {
+    // 先从笔尾顺着握柄退出一小段，再把两根软线一起铺到桌上。
+    const parts = new Map(circuit.parts), endpoints = new Map(), wires = [], occupied = [];
+    if (circuit._dirty) circuit._buildWires();
+    obstacles.forEach((group,i) => parts.set('obstacle'+i,{group}));
+    const reserve = curve => occupied.push(curve.getSpacedPoints(Math.ceil(curve.getLength()/0.0025)));
+    for (const lead of circuit.curves || []) reserve(lead.curve);
+    group.traverseVisible(mesh => {
+      if (mesh.name === 'circuit-lead' && mesh.geometry?.parameters?.path) reserve(mesh.geometry.parameters.path);
+    });
+    for (const [name, probe] of Object.entries(probes)) {
+      probe.ends = cableEnds(name);
+      const {socket, bend, tail, end} = probe.ends;
+      for (const [suffix, point] of [['socket',bend],['tail',tail]]) {
+        const id = name + suffix;
+        parts.set(id,{group:probe.handle, foot:{x0:point.x-0.001,x1:point.x+0.001,z0:point.z-0.001,z1:point.z+0.001}});
+        endpoints.set(id+'.tip',point);
+      }
+      reserve(new THREE.LineCurve3(probe.handle.position, end));
+      reserve(new THREE.LineCurve3(end, tail));
+      reserve(new THREE.LineCurve3(socket,bend));
+      const points = guides?.(name, probe.target, shorted);
+      wires.push({a:name+'socket.tip',b:name+'tail.tip',probe,points,rounded:true});
     }
-    const curve = new THREE.CatmullRomCurve3(points);
-    lead.geometry.dispose();
-    lead.geometry = new THREE.TubeGeometry(curve, 32, 0.0013, 7, false);
-    handle.updateMatrixWorld(true);
+    const routes = wireRoutes({parts,wires,terminalWorld:id=>endpoints.get(id).clone(),_footprint:p=>p.foot||circuit._footprint(p)}, occupied);
+    for (const [wire, middle] of routes) {
+      const {socket,bend,tail,end}=wire.probe.ends;
+      const path=new THREE.CurvePath();
+      path.add(new THREE.LineCurve3(socket,bend));
+      path.add(middle);
+      path.add(new THREE.LineCurve3(tail,end));
+      draw(wire.probe,path);
+    }
   }
   function disconnect(name) {
     const p = probes[name];
@@ -93,8 +139,8 @@ export function meterProbes(
     for (const name of Object.keys(probes)) {
       disconnect(name);
       probes[name].handle.position.copy(probes[name].home);
-      cable(name);
     }
+    layCables();
   }
   const drags = Object.keys(probes).map((name) => {
     const p = probes[name],

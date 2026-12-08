@@ -91,6 +91,13 @@ export default {
     const bar = lessonBar({ ...ctx, group, back: leave,
       steps: steps.map(([id, title]) => ({ id, title, todo: title, target: () => ui?.step === 1 ? aim : null })) });
     pair = meterProbes(circuit, [lampLeft, lampRight, pin, 'R.a', 'R.b'], {
+      bearing: (name, target) => target === lampRight ? Math.PI / 4 : target === lampLeft && name === 'red' ? -Math.PI / 4 : 0,
+      guides(name, target, joined) {
+        if (joined && name === 'red') {
+          const tip = pair.probes.red.handle.position;
+          return [[tip.x + 0.038, 0.009, tip.z - 0.016], [tip.x + 0.047, 0.007, tip.z + 0.030], [tip.x + 0.035, 0.007, tip.z + 0.057]];
+        }
+      },
       dock: { radius: 0.02, miss: '笔尖没有碰到接点，表笔回到原位。' },
       homes: { red: [-0.015, 0.001, 0.067], black: [-0.061, 0.001, 0.067] },
       allow(name, target) {

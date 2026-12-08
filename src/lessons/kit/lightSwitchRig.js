@@ -158,7 +158,8 @@ export function lightSwitchRig() {
   port('n2', 0.092, 0.095, '−', 0x444d50);
   port('c', 0.132, 0.027, 'c', 0x96684a);
   wire(group, [vs, [0.139, 0.003, -0.044], ports.p2, ports.p1], 0xa96349);
-  wire(group, [negative, [0.014, 0.003, -0.078], [-0.013, 0.003, 0.093], ports.n1, ports.n2], 0x424a4a);
+  wire(group, [negative, [0.015, 0.008, -0.104], [-0.153, 0.005, -0.105], [-0.18, 0.005, -0.078], [-0.18, 0.005, 0.097], [-0.14, 0.005, 0.110], [0.025, 0.005, 0.110], ports.n1], 0x424a4a);
+  wire(group, [ports.n1, ports.n2], 0x424a4a);
   const transistor = new THREE.Mesh(new THREE.CylinderGeometry(0.007, 0.007, 0.011, 20), paint(0x353d40));
   transistor.position.set(0.128, 0.017, 0.053);
   group.add(transistor);
@@ -175,8 +176,8 @@ export function lightSwitchRig() {
       [SENSOR_X + 0.01, SENSOR_Y - 0.004, SENSOR_Z],
       [SENSOR_X + 0.026, 0.004, SENSOR_Z - 0.001],
       [-0.040, 0.003, 0.004],
-      [0.061, 0.003, 0.003],
-      [0.092, 0.003, 0.039],
+      [-0.010, 0.003, 0.026], [0.012, 0.003, 0.074], [0.075, 0.003, 0.078],
+      [0.105, 0.003, 0.063],
       base,
     ],
     0x8e715a,
@@ -230,15 +231,16 @@ export function lightSwitchRig() {
   });
   function route(i) {
     const { anchor, plug, cable } = leads[i],
-      end = plug.position;
+      end = leads[i].to ? ports[leads[i].to] : plug.position;
     // R₁ 从旋钮座后侧出线。RG 的线沿板的左侧引出。
     const points = [anchor];
     if (i === 0) {
       points.push(v(0.040, 0.006, -0.001));
-      if (end.z > 0.012) points.push(v(0.076, 0.006, 0.003), v(0.086, 0.006, 0.058));
+      if (end.z > 0.012) points.push(v(0.115, 0.006, 0.012), v(0.142, 0.006, 0.025),
+        v(0.156, 0.006, 0.066), v(0.162, 0.006, 0.094), v(0.145, 0.006, 0.107), v(0.085, 0.006, 0.107));
     } else if (i === 1) {
       points.push(v(-0.142, 0.006, 0.012), v(-0.126, 0.004, 0.074));
-      if (end.x > 0) points.push(v(-0.052, 0.005, 0.108), v(0.031, 0.005, 0.109));
+      if (end.x > 0) points.push(v(-0.052, 0.005, 0.092), v(0.031, 0.005, 0.089));
     } else {
       points.push(v(0.181, 0.008, 0.023));
     }
