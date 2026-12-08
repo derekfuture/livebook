@@ -53,7 +53,7 @@ E[p]['pins'] = {'bees': 'bees', 'comb': 'honeycombs', 'dancer': 'bee', 'food': '
 E[p]['pick'] = ['bees', 'dancer', 'food', 'comb', 'honeyC', 'animals']
 # ── 第 4 段
 p = 'p4'
-e(p, 0, 'bees', 0); e(p, 1, 'chain', 5, play=1); e(p, [2, 3, 4], 'bees', 4); e(p, 5, 'bees', 7, ground='ecosystem'); e(p, 6, '', 7, play=False); e(p, 7, 'ecosystem', 7)
+e(p, 0, 'bees', 0); e(p, 1, 'fieldChain', 5, play=1); e(p, [2, 3, 4], 'bees', 4); e(p, 5, 'bees', 7, ground='ecosystem'); e(p, 6, '', 7, play=False); e(p, 7, 'ecosystem', 7)
 e(p, 8, '', 10); e(p, 9, '', 10, play=False); e(p, 10, '', 10)
 e(p, 11, '', 17, play=False); e(p, 12, '', 17, play=False); e(p, 13, 'bees', 17); e(p, 14, 'bees', 17); e(p, 15, 'bees', 17); e(p, 16, '', 17, play=False); e(p, 17, 'bees', 17, play=13)
 e(p, 18, '', 21, play=False); e(p, 19, 'scientists', 21); e(p, 20, '', 21, play=False); e(p, 21, 'scientists', 21)
