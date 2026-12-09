@@ -6,6 +6,7 @@ import { canvasTex } from './kit/props.js';
 import { opticalBench, benchPost, lensMesh, screenBoard } from './kit/optics.js';
 import { describeImage } from './kit/lensbench.js';
 import { draggable, clamp } from './kit/interact.js';
+import { varyBox, qaFlow } from './kit/chemlesson.js';
 import { paint, inked } from '../live/ink.js';
 
 const LEN = 1.0, LENS_X = 0.5, F = 0.1, H = 0.12;
@@ -69,9 +70,16 @@ export default {
     sp.mount.add(scr);
     group.add(sp);
     for (const p of [src, lp, sp]) p.position.y = y0;
+    // 换个条件再试：一块纸板挡住透镜上半边（贴在透镜靠光源的一侧）
+    const card = inked(new THREE.Mesh(new THREE.BoxGeometry(0.003, 0.046, 0.094), paint(0xb08d5e)), { width: 1.2 });
+    card.position.set(-0.012, 0.023, 0);
+    card.visible = false;
+    lens.add(card);
+    // 支架可以调高低：托着的东西升降，支杆跟着伸缩
+    const lift = (post, base, d) => { post.mount.position.y = base + d; const rod = post.children[1]; rod.scale.y = (base + d) / base; rod.position.y = (base + d) / 2; };
 
     const tU = tag('', 'pill'), tV = tag('', 'pill'), tS = tag('', 'pill');
-    const S = { u: 0.3, s: 0.15, look: false, rows: [], zones: new Set() };
+    const S = { u: 0.3, s: 0.15, look: false, rows: [], zones: new Set(), cover: false, ly: 0, lh: 0, sh: 0 };       // ly/lh/sh：光源、透镜、光屏的中心比原来高多少（米）
     let G = null, W = null, onBack = null;
     // 虚像（透过透镜看时才出现）
     // 透过透镜看到的样子：只在镜片范围内，看到放大、正立的“F”
@@ -115,6 +123,8 @@ export default {
     const layout = () => {
       src.position.x = LENS_X - S.u;
       sp.position.x = LENS_X + S.s;
+      lift(src, H - 0.02, S.ly); lift(lp, H - 0.04, S.lh); lift(sp, H - 0.05, S.sh);
+      card.visible = S.cover;
       const d = describeImage(S.u, F);
       const real = d.real && Number.isFinite(d.v);
       const blurPx = real ? Math.min(60, (Math.abs(S.s - d.v) / Math.max(0.02, d.v)) * 260) : 999;
@@ -135,11 +145,15 @@ export default {
           gr.addColorStop(0, 'rgba(255,70,50,.5)'); gr.addColorStop(1, 'rgba(255,70,50,0)');
           g.fillStyle = gr; g.fillRect(0, 0, W, Hh);
         }
+        // 像的中心在光屏上的高低：光沿直线穿过透镜中心——物体低了，像就高（像是倒立的）
+        const up = S.lh + (S.lh - S.ly) * (S.s / S.u) - S.sh;
+        S.off = up;
         g.save();
-        g.translate(W / 2, Hh / 2);
+        g.translate(W / 2, Hh / 2 - up * px);
         g.scale(1, -1);             // 光屏迎光面和光源朝向相反，两面的纹理横轴也相反
         g.filter = `blur(${blurPx.toFixed(1)}px)`;
-        g.globalAlpha = Math.min(1, 1.3 / Math.max(0.6, m));
+        // 纸板挡住透镜上半边：每一点的光只剩一半穿过透镜，像还完整，只是暗一半
+        g.globalAlpha = Math.min(1, 1.3 / Math.max(0.6, m)) * (S.cover ? 0.5 : 1);
         g.drawImage(ledTex.canvas, -size / 2, -size / 2, size, size);
         g.restore();
       });
@@ -166,6 +180,8 @@ export default {
     const pointer = draggable(group, [
       { obj: src, plane: 'xy', onDrag: (p) => { if (S.look) lookBack(); S.u = Math.round(clamp(LENS_X - p.x, 0.04, 0.45) * 100) / 100; layout(); G?.sync(); } },
       { obj: sp, plane: 'xy', onDrag: (p) => { S.s = clamp(p.x - LENS_X, 0.06, 0.48); layout(); G?.sync(); } },
+      // 透镜固定在 50 cm 处，只能上下调高低
+      { obj: lens, anchor: lens, plane: 'xy', keepOffset: true, hint: '上下拖：调透镜的高低', onDrag: (p) => { S.lh = clamp(p.y - (y0 + H), -0.03, 0.03); layout(); G?.sync(); G?.heightSaid(); } },
     ]);
 
     return {
@@ -190,7 +206,29 @@ export default {
           (1 - span) / 2 - (eye.y - ghost.position.y) * depthRatio / imageSize);
       },
       // 自动化测试用：直接设置位置、记录、透过透镜看
-      debug: { set: (u, sc) => { S.u = u; S.s = sc ?? describeImage(u, F).v; layout(); G?.sync(); }, record: () => recordNow(), look: () => lookThrough(), back: () => lookBack() },
+      debug: {
+        set: (u, sc) => { S.u = u; S.s = sc ?? describeImage(u, F).v; layout(); G?.sync(); }, record: () => recordNow(), look: () => lookThrough(), back: () => lookBack(),
+        S,
+        // 换个条件再试：遮住透镜上半边；光源调低 → 像上移 → 拖透镜调回中央；光源调高 → 调光屏调回中央
+        qa: (() => {
+          const need = (ok, msg) => { if (!ok) throw new Error(msg); };
+          const lensAt = () => new THREE.Vector3(LENS_X, y0 + H + S.ly * S.s / (S.u + S.s), 0);       // 透镜中心和光源、像在一条直线上时像居中
+          return [
+            { name: '光屏放到像的位置', run: () => { S.u = 0.3; S.s = describeImage(0.3, F).v; layout(); G.sync(); } },
+            { name: '纸板遮住透镜上半边', run: () => G.cover.el.querySelectorAll('button')[1].click() },
+            { name: '核对：纸板挡着、像还清楚', run: () => need(card.visible && S.cover && S.sharp, '纸板没挡上，或像不清楚了') },
+            { name: '拿掉纸板', run: () => G.cover.el.querySelectorAll('button')[0].click() },
+            { name: '光源调低 2 cm', run: () => G.ly.set(-2, true) },
+            { name: '核对：像往上跑', run: () => need(S.off > 0.005, '光源低了像却没有往上') },
+            ...qaFlow(pointer, [{ name: '往下拖透镜，把像调回中央', drag: lens, to: lensAt }]),
+            { name: '核对：像回到中央', run: () => need(Math.abs(S.off) < 0.003, '像没有回到光屏中央') },
+            { name: '透镜调回原来的高度、光源调高 2 cm', run: () => { G.lh.set(0, true); G.ly.set(2, true); } },
+            { name: '核对：像往下跑', run: () => need(S.off < -0.005, '光源高了像却没有往下') },
+            { name: '光屏调低 1 cm', run: () => G.sh.set(-1, true) },
+            { name: '核对：像又回到中央', run: () => need(Math.abs(S.off) < 0.003, '调光屏后像没有回到中央') },
+          ];
+        })(),
+      },
       // 世界内界面下的机位
       worldView: { card: { elev: 16, azim: -26, lookY: 0.5, lookZ: 0.02, margin: 0.92 }, page: { elev: 40, azim: 0, margin: 0.94 }, desk: { elev: 42, azim: 0, margin: 1.0 } },
       mountWorld(ui) {
@@ -260,12 +298,31 @@ export default {
         } }]);
         const pick = buttons([0, 1, 2].map(() => ({ text: '', ghost: true, onClick: () => {} })));
         pick.el.hidden = true;
-        ui.controls.append(us.el, ss.el, peek.el, out.el, rec.el, pick.el, scale.el, look.el, auto.el, note('也可以直接拖动光源和光屏。'));
+        // 换个条件再试：课本第 123 页讨论的两件事——遮住透镜的一部分；光源变低了，像往哪儿跑、怎样调回光屏中央
+        const cover = seg('用纸板遮住透镜', ['不遮', '遮住上半边'], (_, k) => {
+          S.cover = !!k; layout();
+          ui.status(k ? '光屏上的像<b>还是完整的</b>，只是<b>变暗</b>了：物体上每一点发出的光，仍有一部分从透镜下半边穿过，会聚到像上同一点；穿过透镜的光少了一半，像就暗了。' : '拿掉纸板，像又亮了。');
+        });
+        const cm = (v) => `${v > 0 ? '+' : ''}${v} cm`;
+        const ly = slider('光源的高低（像蜡烛烧短了）', { min: -3, max: 3, step: 0.5, value: 0, fmt: cm, onInput: (v) => { S.ly = v / 100; layout(); G.heightSaid(true); } });
+        const lh = slider('透镜的高低（也可以上下拖透镜）', { min: -3, max: 3, step: 0.5, value: 0, fmt: cm, onInput: (v) => { S.lh = v / 100; layout(); G.heightSaid(); } });
+        const sh = slider('光屏的高低', { min: -3, max: 3, step: 0.5, value: 0, fmt: cm, onInput: (v) => { S.sh = v / 100; layout(); G.heightSaid(); } });
+        const vary = varyBox('遮住透镜的一部分，光屏上的像会少一块吗？把光源调低，像往哪边跑？再调透镜或光屏的高低，把像移回光屏中央。', cover.el, ly.el, lh.el, sh.el);
+        ui.controls.append(us.el, ss.el, peek.el, out.el, rec.el, pick.el, scale.el, look.el, auto.el, vary, note('也可以直接拖动光源和光屏。'));
         ui.data.append(tb.el);
         G = {
           out, rec, ui,
           goal: goals(ui, [['far', '物距大于 2 倍焦距时记录一次'], ['eq', '物距等于 2 倍焦距时记录一次'], ['mid', '物距在 1 倍和 2 倍焦距之间记录一次'], ['virtual', '物距小于焦距时，透过透镜看']]),
-          sync: () => { us.set(Math.round(S.u * 200) / 2); ss.set(Math.round(S.s * 200) / 2); },
+          cover, ly, lh, sh,
+          sync: () => { us.set(Math.round(S.u * 200) / 2); ss.set(Math.round(S.s * 200) / 2); lh.set(Math.round(S.lh * 200) / 2); },
+          // 调了高低以后说一句现在像在哪儿
+          heightSaid: (source) => {
+            const d = describeImage(S.u, F);
+            if (!d.real) return;
+            const off = S.off ?? 0;
+            if (Math.abs(off) < 0.003) return ui.status(source ? '像还在光屏中央。' : '像回到<b>光屏中央</b>了。');
+            ui.status(`${source ? (S.ly < 0 ? '光源低了，像反而<b>往上</b>跑：' : '光源高了，像反而<b>往下</b>跑：') + '光沿直线穿过透镜中心，物体在下，像就在上。' : ''}像${off > 0 ? '偏上' : '偏下'}了，${source ? '调透镜或光屏的高低，把它移回光屏中央。' : '接着调。'}`);
+          },
         };
         // 透过透镜看、记录这些动作在两种界面下共用
         W = { status: (m) => ui.status(m), done: (id) => G.goal.done(id), record: (cells) => tb.add(cells) };

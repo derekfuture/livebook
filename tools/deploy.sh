@@ -84,6 +84,18 @@ PY
   changed=()
   while IFS= read -r id; do changed+=("$id"); done < "$tmp/changed"
   echo "改动课：${changed[*]:-无}"
+  # 冒烟范围：只改了课（src/lessons 下，改动课已按 import 算进来）、文档和测试工具，就只冒烟改动课；
+  # 碰了网站外壳（src 下其它文件、样式、书目）、public、index.html、打包配置，所有课都可能受影响，全部冒烟。
+  smoke_all=0
+  while IFS= read -r f; do
+    case $f in
+      src/lessons/*|*.md|docs/*|.gitignore) ;;
+      tools/website-public.mjs|tools/offline_data.mjs|tools/release-books.mjs|tools/build_offline.mjs|tools/strip_pages.sh) smoke_all=1 ;;
+      tools/*) ;;
+      *) smoke_all=1 ;;
+    esac
+  done < <(git diff --name-only "$base" HEAD)
+  if ((smoke_all)); then echo '冒烟：全部上线课（改到了网站外壳或打包）'; else echo '冒烟：只测改动课'; fi
 }
 covers() {
   node --input-type=module -e "import {checkCovers} from './tools/release-books.mjs'; checkCovers(process.argv[1])" "$1"
@@ -105,6 +117,14 @@ strip() {
   local page
   page=$(find dist/books \( -type l -o \( -type f \( -path '*/hi/*' -o -path '*/mid/*' -o -path '*/lo/*' \) ! -name '000.jpg' \) \) -print -quit)
   [[ -z $page && ! -e dist/mock ]] || die "dist 中有内页或未剥离的目录：$page"
+}
+# 英语的分段朗读不在 git 里（自己合成、能重新生成），打包只会带上发布目录里有的；少了，线上朗读就直接失效，前面的检查也看不出来。
+check_audio() {
+  local b missing=()
+  while read -r b; do
+    compgen -G "dist/audio/$b/*/local/*.m4a" > /dev/null || missing+=("$b")
+  done < <(node --input-type=module -e "import { visibleBooks } from './tools/release-books.mjs'; for (const b of visibleBooks) if (b.id.startsWith('yingyu-')) console.log(b.id)")
+  ((${#missing[@]} == 0)) || die "打包里缺英语朗读：${missing[*]}。先把英语工作目录的 public/audio/yingyu-*/*/local/ 同步到这里再发布。"
 }
 check_zip() {
   while read -r subject; do
@@ -133,6 +153,15 @@ PY
     sleep 0.2
   done
   die '预览首页与本次构建不同'
+}
+# 改动课流程：8 路并行跑；没过的课单独再跑一次（并行时机器忙，个别课的时机检查偶尔误报），单独也不过才算失败
+flows() {
+  local id failed=()
+  if env LB_PORT="$port" node tools/qa.mjs "${changed[@]}" --flow --par=8 | tee "$tmp/flows"; then return 0; fi
+  while IFS= read -r id; do failed+=("$id"); done < <(sed -n 's/^✗ \([A-Za-z0-9_-]*\).*/\1/p' "$tmp/flows")
+  ((${#failed[@]})) || return 1
+  echo "并行时没过的 ${#failed[@]} 课单独重跑一次：${failed[*]}"
+  env LB_PORT="$port" node tools/qa.mjs "${failed[@]}" --flow --par=1
 }
 check_main() {
   clean
@@ -191,6 +220,7 @@ if [[ -s $tmp/subjects ]]; then step 并行离线包 node tools/build_offline.mj
 step 网站打包 npm run build
 step 剥离与内页检查 strip
 step 成品封面检查 covers dist
+step 英语朗读检查 check_audio
 if [[ $mode == preview ]]; then
   step 启动预览 start_preview
   wait "$pid"
@@ -200,8 +230,10 @@ step 语法兼容检查 node tools/jsparse-check.mjs dist/assets
 step 离线ZIP完整性 check_zip
 step 启动预览 start_preview
 step 本地验站 node tools/verify-site.mjs "$preview" ${changed[@]+"${changed[@]}"}
-if [[ -s $tmp/changed ]]; then step 改动课流程 env LB_PORT="$port" node tools/qa.mjs "${changed[@]}" --flow --par=3; fi
-step 全部上线课冒烟 env LB_URL="$preview" node tools/smoke.mjs --published --par=6
+# 并行：15 核的机器上流程 8 路、冒烟 10 路实测稳定（38 课流程 348→204 秒）
+if [[ -s $tmp/changed ]]; then step 改动课流程 flows; fi
+if ((smoke_all)); then step 全部上线课冒烟 env LB_URL="$preview" node tools/smoke.mjs --published --par=10
+elif [[ -s $tmp/changed ]]; then step 改动课冒烟 env LB_URL="$preview" node tools/smoke.mjs --published --par=10 "${changed[@]}"; fi
 stop_preview
 step Cloudflare登录 auth
 step 复核主线 check_main

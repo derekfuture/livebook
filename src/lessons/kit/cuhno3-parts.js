@@ -77,7 +77,7 @@ export function nitricScene() {
     labelOnly: (k, m) => !(m.busy && !m.g.visible) && (k === 'NO2' || k === 'NO' || !!m.rep || (k === 'NO3-' && m.busy)),          // H⁺ 一次有 4~8 个、水也多：只标一个代表
     init(c, st) {
       conc = !!st.conc; xNow = st.x ?? (conc ? 1 : 0); toNO2 = st.only ? st.only === 'NO2' : xNow >= 0.5; mixed = xNow > 0.02 && xNow < 0.98; cNow = st.c || 0;
-      c.view.film = FILM; c.view.paper = null; c.view.liquid = conc ? 0xe8ecd8 : 0xdde9ef;
+      c.view.film = FILM; c.view.floor = Y0 + 1.55; c.view.paper = null; c.view.liquid = conc ? 0xe8ecd8 : 0xdde9ef;
       ev = null; made = 0; wait = 0.6; fillT = 0; clearDots();
       if (st.contact) for (const p of sites) c.add('Cu', p.clone(), { fixed: true });
       for (let i = 0; i < NP(); i++) { c.add('H+', back(c)); c.add('NO3-', back(c)); }
@@ -86,7 +86,7 @@ export function nitricScene() {
       repCu(c); repWait(c);
     },
     step(c, st, dt) {
-      c.view.film = FILM; c.view.paper = null; c.view.liquid = conc ? 0xe8ecd8 : 0xdde9ef;
+      c.view.film = FILM; c.view.floor = Y0 + 1.55; c.view.paper = null; c.view.liquid = conc ? 0xe8ecd8 : 0xdde9ef;
       c.view.speed = st.hot ? 1.3 : 1; cNow = st.c || cNow; xNow = st.x ?? xNow; mixed = xNow > 0.02 && xNow < 0.98;
       if (!ev) toNO2 = st.only ? st.only === 'NO2' : xNow >= 0.5;
       // 等着的离子、水待在后上方（不挡铜表面和正在反应的那一组）

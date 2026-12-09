@@ -29,7 +29,7 @@ public/offline.zip
 public/offline-*.html
 public/offline-*.zip
 
-# 英语：用本机课本 PDF 生成的分段朗读（课文有版权，只留在本机，不提交、不上线）
+# 英语：分段朗读是我们自己合成的，文件多、能重新生成，所以不提交；发布时随网站上线（发布前先从英语的工作目录同步过来，tools/deploy.sh 会查）
 public/audio/yingyu-9s/u6/local/
 public/audio/yingyu-9s/u7/local/
 public/audio/yingyu-9s/u7a/local/
