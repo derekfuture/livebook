@@ -106,6 +106,14 @@ strip() {
   page=$(find dist/books \( -type l -o \( -type f \( -path '*/hi/*' -o -path '*/mid/*' -o -path '*/lo/*' \) ! -name '000.jpg' \) \) -print -quit)
   [[ -z $page && ! -e dist/mock ]] || die "dist 中有内页或未剥离的目录：$page"
 }
+# 英语的分段朗读不在 git 里（自己合成、能重新生成），打包只会带上发布目录里有的；少了，线上朗读就直接失效，前面的检查也看不出来。
+check_audio() {
+  local b missing=()
+  while read -r b; do
+    compgen -G "dist/audio/$b/*/local/*.m4a" > /dev/null || missing+=("$b")
+  done < <(node --input-type=module -e "import { visibleBooks } from './tools/release-books.mjs'; for (const b of visibleBooks) if (b.id.startsWith('yingyu-')) console.log(b.id)")
+  ((${#missing[@]} == 0)) || die "打包里缺英语朗读：${missing[*]}。先把英语工作目录的 public/audio/yingyu-*/*/local/ 同步到这里再发布。"
+}
 check_zip() {
   while read -r subject; do
     [[ -s dist/offline-$subject.html ]] || die "$subject 离线 HTML 缺失"
@@ -191,6 +199,7 @@ if [[ -s $tmp/subjects ]]; then step 并行离线包 node tools/build_offline.mj
 step 网站打包 npm run build
 step 剥离与内页检查 strip
 step 成品封面检查 covers dist
+step 英语朗读检查 check_audio
 if [[ $mode == preview ]]; then
   step 启动预览 start_preview
   wait "$pid"
