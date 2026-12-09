@@ -84,6 +84,18 @@ PY
   changed=()
   while IFS= read -r id; do changed+=("$id"); done < "$tmp/changed"
   echo "改动课：${changed[*]:-无}"
+  # 冒烟范围：只改了课（src/lessons 下，改动课已按 import 算进来）、文档和测试工具，就只冒烟改动课；
+  # 碰了网站外壳（src 下其它文件、样式、书目）、public、index.html、打包配置，所有课都可能受影响，全部冒烟。
+  smoke_all=0
+  while IFS= read -r f; do
+    case $f in
+      src/lessons/*|*.md|docs/*|.gitignore) ;;
+      tools/website-public.mjs|tools/offline_data.mjs|tools/release-books.mjs|tools/build_offline.mjs|tools/strip_pages.sh) smoke_all=1 ;;
+      tools/*) ;;
+      *) smoke_all=1 ;;
+    esac
+  done < <(git diff --name-only "$base" HEAD)
+  if ((smoke_all)); then echo '冒烟：全部上线课（改到了网站外壳或打包）'; else echo '冒烟：只测改动课'; fi
 }
 covers() {
   node --input-type=module -e "import {checkCovers} from './tools/release-books.mjs'; checkCovers(process.argv[1])" "$1"
@@ -209,8 +221,10 @@ step 语法兼容检查 node tools/jsparse-check.mjs dist/assets
 step 离线ZIP完整性 check_zip
 step 启动预览 start_preview
 step 本地验站 node tools/verify-site.mjs "$preview" ${changed[@]+"${changed[@]}"}
-if [[ -s $tmp/changed ]]; then step 改动课流程 env LB_PORT="$port" node tools/qa.mjs "${changed[@]}" --flow --par=3; fi
-step 全部上线课冒烟 env LB_URL="$preview" node tools/smoke.mjs --published --par=6
+# 并行：15 核的机器上流程 8 路、冒烟 10 路实测稳定（38 课流程 348→204 秒）
+if [[ -s $tmp/changed ]]; then step 改动课流程 env LB_PORT="$port" node tools/qa.mjs "${changed[@]}" --flow --par=8; fi
+if ((smoke_all)); then step 全部上线课冒烟 env LB_URL="$preview" node tools/smoke.mjs --published --par=10
+elif [[ -s $tmp/changed ]]; then step 改动课冒烟 env LB_URL="$preview" node tools/smoke.mjs --published --par=10 "${changed[@]}"; fi
 stop_preview
 step Cloudflare登录 auth
 step 复核主线 check_main
