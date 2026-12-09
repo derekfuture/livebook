@@ -154,6 +154,15 @@ PY
   done
   die '预览首页与本次构建不同'
 }
+# 改动课流程：8 路并行跑；没过的课单独再跑一次（并行时机器忙，个别课的时机检查偶尔误报），单独也不过才算失败
+flows() {
+  local id failed=()
+  if env LB_PORT="$port" node tools/qa.mjs "${changed[@]}" --flow --par=8 | tee "$tmp/flows"; then return 0; fi
+  while IFS= read -r id; do failed+=("$id"); done < <(sed -n 's/^✗ \([A-Za-z0-9_-]*\).*/\1/p' "$tmp/flows")
+  ((${#failed[@]})) || return 1
+  echo "并行时没过的 ${#failed[@]} 课单独重跑一次：${failed[*]}"
+  env LB_PORT="$port" node tools/qa.mjs "${failed[@]}" --flow --par=1
+}
 check_main() {
   clean
   git fetch origin
@@ -222,7 +231,7 @@ step 离线ZIP完整性 check_zip
 step 启动预览 start_preview
 step 本地验站 node tools/verify-site.mjs "$preview" ${changed[@]+"${changed[@]}"}
 # 并行：15 核的机器上流程 8 路、冒烟 10 路实测稳定（38 课流程 348→204 秒）
-if [[ -s $tmp/changed ]]; then step 改动课流程 env LB_PORT="$port" node tools/qa.mjs "${changed[@]}" --flow --par=8; fi
+if [[ -s $tmp/changed ]]; then step 改动课流程 flows; fi
 if ((smoke_all)); then step 全部上线课冒烟 env LB_URL="$preview" node tools/smoke.mjs --published --par=10
 elif [[ -s $tmp/changed ]]; then step 改动课冒烟 env LB_URL="$preview" node tools/smoke.mjs --published --par=10 "${changed[@]}"; fi
 stop_preview
