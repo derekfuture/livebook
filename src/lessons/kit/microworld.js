@@ -370,7 +370,7 @@ export function microWorld({ mode = 'holo', place = null, scene = litmusScene() 
   };
 
   // ================= 给场景用的 =================
-  const view = { paper: null, film: 0, liquid: 0x5cc2f0, speed: 1 };
+  const view = { paper: null, film: 0, liquid: 0x5cc2f0, speed: 1, floor: 0 };        // floor：底上铺着一层固体时，自由粒子不能低于这个高度（不钻进固体里）
   // 在底座的圆里均匀撒（视窗模式：在长方形里）
   const inDisc = (y) => { if (!HOLO) return new THREE.Vector3(rnd(-BOX.x, BOX.x), y, rnd(-BOX.z, BOX.z)); const r = Math.sqrt(Math.random()) * (HR - 1.4), a = rnd(0, Math.PI * 2); return new THREE.Vector3(Math.cos(a) * r, y, Math.sin(a) * r); };
   // 场景自己画的东西（原子结构示意之类不是分子的）：放进 layer，重来时清空
@@ -391,8 +391,8 @@ export function microWorld({ mode = 'holo', place = null, scene = litmusScene() 
       return true;
     },
     nearest: (list, p) => list.reduce((b, m) => (!b || m.g.position.distanceTo(p) < b.g.position.distanceTo(p) ? m : b), null),
-    inLiquid: () => inDisc(rnd(0.55, Math.max(0.6, view.film - 0.55))),
-    inGas: () => inDisc(rnd(view.film + 1.2, BOX.top)),
+    inLiquid: () => { const lo = Math.max(0.55, view.floor); return inDisc(rnd(lo, Math.max(lo + 0.05, view.film - 0.55))); },
+    inGas: () => inDisc(rnd(Math.max(view.film + 1.2, view.floor), BOX.top)),
   };
 
   // ================= 状态 =================
@@ -431,7 +431,7 @@ export function microWorld({ mode = 'holo', place = null, scene = litmusScene() 
       if (HOLO) { const rr = Math.hypot(p.x, p.z), lim = HR - 1; if (rr > lim) { p.x *= lim / rr; p.z *= lim / rr; m.v.x *= -0.5; m.v.z *= -0.5; } }
       else { p.x = Math.max(-BOX.x, Math.min(BOX.x, p.x)); p.z = Math.max(-BOX.z, Math.min(BOX.z, p.z)); }
       if (!m.leaving) {
-        const lo = gas ? (film > 0.05 ? film + 0.9 : 0.9) : 0.5, hi = gas ? BOX.top : Math.max(0.5, film - 0.5);
+        const lo = Math.max(gas ? (film > 0.05 ? film + 0.9 : 0.9) : 0.5, view.floor), hi = gas ? BOX.top : Math.max(0.5, film - 0.5);
         if (p.y < lo) { p.y = lo; m.v.y = Math.abs(m.v.y) * 0.6; } if (p.y > hi) { p.y = hi; m.v.y = -Math.abs(m.v.y) * 0.6; }
       }
       if (m.glowS) { const M = MOL[m.kind]; m.glow = Math.max(0, m.glow - dt * 0.45); m.glowS.material.opacity = (M.glowBase || 0) + 0.6 * m.glow; }
@@ -785,6 +785,7 @@ export function neutralScene() {
 // 金属表面是一层排好的金属原子；溶液里是离子。活泼的金属原子变成离子跑进溶液，溶液里不活泼金属的离子落到表面、变成原子。
 export function metalScene() {
   const FILM = 6, NEV = 5, SP = 1.36, Y0 = 0.75;
+  const FLOOR = Y0 + 1.55;  // 溶液里的粒子只在金属表面以上活动，不钻进金属里（反馈 #77）
   const ION = { 0: ['Cu2+', 'SO4 2-'], 1: ['Ag+', 'NO3-'], 2: ['Al3+', 'SO4 2-'], HCl: ['H+', 'Cl-'], H2SO4: ['H+', 'SO4 2-'] };
   const ACID = (st) => st.sol === 'HCl' || st.sol === 'H2SO4';
   const RUSTU = 4;          // 铁锈：最多画 4 个 Fe₂O₃
@@ -844,10 +845,11 @@ export function metalScene() {
       c.add('FeR', pa, { fixed: true, unit: u }); c.add('FeR', pb, { fixed: true, unit: u });
       [mid.clone().add(c.V([0, 0.9, 0])), pa.clone().add(c.V([0, 0.75, 0.55])), pb.clone().add(c.V([0, 0.75, -0.55]))].forEach((p) => c.add('Or', p, { fixed: true, unit: u }));
     }
-    const [cat, an] = ION[st.sol];
-    for (let i = 0; i < (cat === 'Al3+' ? 4 : 6); i++) c.add(cat, c.inLiquid());
-    for (let i = 0; i < (an === 'SO4 2-' && cat === 'H+' ? 3 : 6); i++) c.add(an, c.inLiquid());
-    for (let i = 0; i < 3; i++) c.add('H2O', c.inLiquid());
+    // 稀溶液：水分子比离子多；离子按电荷成对（HCl 4H⁺+4Cl⁻，H₂SO₄ 4H⁺+2SO₄²⁻，Al₂(SO₄)₃ 2Al³⁺+3SO₄²⁻）
+    const [cat, an] = ION[st.sol], [nc, na] = pairOf(cat, an), k = cat === 'Al3+' ? 1 : 4 / nc;
+    for (let i = 0; i < nc * k; i++) c.add(cat, c.inLiquid());
+    for (let i = 0; i < na * k; i++) c.add(an, c.inLiquid());
+    for (let i = 0; i < 9; i++) c.add('H2O', c.inLiquid());
     // 已经反应过的：直接换好（不放动画）
     const R = rx(st), n = R && !R.acid ? Math.round(st.dep * NEV) : 0;
     for (let k = 0; k < n; k++) {
@@ -860,14 +862,14 @@ export function metalScene() {
   };
   return {
     labels: (k) => ['Al3+', 'Cu2+', 'Ag+', 'Mg2+', 'Zn2+', 'Fe2+', 'Fe3+', 'H+'].includes(k), dim: 0.55,        // 只标金属离子（酸根离子不参加反应，标了反而乱）
-    init(c, st) { key = `${st.metal}|${st.sol}|${!!st.film}`; c.view.film = FILM; c.view.paper = null; bounce = null; tryT = 1.5; build(c, st); },
+    init(c, st) { key = `${st.metal}|${st.sol}|${!!st.film}`; c.view.film = FILM; c.view.floor = FLOOR; c.view.paper = null; bounce = null; tryT = 1.5; build(c, st); },
     step(c, st, dt) {
-      c.view.film = FILM; c.view.paper = null;
+      c.view.film = FILM; c.view.floor = FLOOR; c.view.paper = null;
       c.view.liquid = st.rust != null ? new THREE.Color(0xc4e6f2).lerp(new THREE.Color(0xf2d264), Math.min(0.75, (st.yel ?? 0) * 0.75)).getHex() : st.sol === 'HCl' || st.sol === 'H2SO4' ? (st.metal === 'Fe' ? new THREE.Color(0xc4e6f2).lerp(new THREE.Color(0x9fe0a8), Math.min(1, made / 12)).getHex() : 0xc4e6f2) : st.sol === 0 ? new THREE.Color(0x8fd0f0).lerp(new THREE.Color(0x3f8fe0), 0.6 * (1 - 0.6 * st.dep)).getHex() : st.sol === 1 && st.metal === 'Cu' ? new THREE.Color(0xa9d8ef).lerp(new THREE.Color(0x3f8fe0), 0.5 * st.dep).getHex() : 0xa9d8ef;
       const [cat] = ION[st.sol], R = st.film && st.metal === 'Al' ? null : rx(st);
       // 溶液里的离子：远处的溶液会补过来（不会一下用光，但越来越少——蓝色变浅）
       const an = ION[st.sol][1];
-      if (R && !R.acid && c.count(cat) < Math.max(3, Math.round(6 * (1 - 0.5 * st.dep))) && Math.random() < dt) c.pairIn(cat, an);      // 远处的溶液补过来（离子成对，电荷平衡）
+      if (R && !R.acid && c.count(cat) < Math.max(3, Math.round(4 * (1 - 0.5 * st.dep))) && Math.random() < dt) c.pairIn(cat, an);      // 远处的溶液补过来（离子成对，电荷平衡）
       if (R && !R.acid && c.count(R.out[0]) > 5 && Math.random() < dt) c.pairOut(R.out[0], an);                                         // 生成的离子走远了
       // 铁锈先和酸反应：Fe₂O₃ + 6H⁺ ══ 2Fe³⁺ + 3H₂O
       const units = [...new Set(c.mols.filter((m) => m.kind === 'FeR' && !m.busy).map((m) => m.unit))];
@@ -890,7 +892,7 @@ export function metalScene() {
       }
       if (R?.acid) {
         // 酸：一直在反应（镁快、锌慢一些、铁更慢），快慢跟着放出氢气的速率；酸是过量的，H⁺ 一直补得上
-        if (c.count('H+') < 6 && Math.random() < dt * 2) c.pairIn('H+', ION[st.sol][1]);          // 酸是过量的：H⁺ 一直补得上（带着酸根）
+        if (c.count('H+') < 4 && Math.random() < dt * 2) c.pairIn('H+', ION[st.sol][1]);          // 酸是过量的：H⁺ 一直补得上（带着酸根）
         if (c.count(st.metal + '2+') > 5 && Math.random() < dt) c.pairOut(st.metal + '2+', ION[st.sol][1]);
         tryT -= dt;
         if (st.rate > 0 && tryT <= 0 && c.events.length < 2) { const pk = pick(c, R); if (pk) { made++; c.start(reaction(c, R, pk.nM, pk.mols.slice(0, pk.nM)), pk.mols); } tryT = 1.5 * Math.pow(2.6 / Math.max(0.02, st.rate), 0.45); }
@@ -910,7 +912,7 @@ export function metalScene() {
       if (bounce) {
         const b = bounce; b.t += dt;
         if (b.t < 1.6) b.ion.g.position.lerp(b.to, Math.min(1, dt * 2.2));
-        else if (!b.hit) { b.hit = true; c.burst(b.to.clone().add(c.V([0, -0.6, 0])), 0xc8cdd6); b.ion.busy = false; b.ion.v.set(c.rnd(-1, 1), 3.2, c.rnd(-1, 1)); b.ion.labelT = 2; }
+        else if (!b.hit) { b.hit = true; b.ion.busy = false; b.ion.v.set(c.rnd(-1, 1), 3.2, c.rnd(-1, 1)); b.ion.labelT = 2; }
         else if (b.t > 3) { bounce = null; tryT = 3.5; }
       }
     },
@@ -960,7 +962,7 @@ export function airScene() {
   return {
     labels: (k) => k === 'O2' || k === 'P2O5', dim: 0.5,
     init(c, st) {
-      c.view.film = 0; c.view.paper = null; bounce = null;
+      c.view.film = 0; c.view.floor = Y0 + 1.55; c.view.paper = null; bounce = null;        // 气体分子不钻进红磷里
       for (const p of sites) c.add('P', p.clone(), { fixed: true });
       for (let i = 0; i < N_N2; i++) c.add('N2', c.inGas(), { gas: true });
       for (let i = 0; i < wantO(st); i++) c.add('O2', c.inGas(), { gas: true });

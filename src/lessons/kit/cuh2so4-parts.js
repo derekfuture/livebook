@@ -44,7 +44,7 @@ export function cuAcidScene() {
     labels: (k, m) => k === 'SO2' || !!m.rep,
     labelOnly: (k, m) => !(m.busy && !m.g.visible) && (k === 'SO2' || !!m.rep || (k === 'H2SO4' && m.busy)),          // 反应的两个 H₂SO₄ 在反应时标；水、其余的不标
     init(c, st) {
-      c.view.film = FILM; c.view.paper = null; c.view.liquid = 0xdde6ea;
+      c.view.film = FILM; c.view.floor = Y0 + 1.55; c.view.paper = null; c.view.liquid = 0xdde6ea;
       ev = null; made = 0; wait = 0.6; units = []; swap = null; clearDots();
       const n0 = st.made ? Math.max(1, Math.min(3, st.n || 1)) : 0;
       sites.forEach((p, q) => {
@@ -55,7 +55,7 @@ export function cuAcidScene() {
       rep(c);
     },
     step(c, st, dt) {
-      c.view.film = FILM; c.view.paper = null; c.view.liquid = 0xdde6ea;
+      c.view.film = FILM; c.view.floor = Y0 + 1.55; c.view.paper = null; c.view.liquid = 0xdde6ea;
       c.view.speed = st.hot ? 1.4 : st.cold ? 0.7 : 1;
       // 等着的 H₂SO₄ 待在后上方（不挡铜表面、生成的 CuSO₄ 和正在反应的那两个）
       for (const m of c.mols) if (m.kind === 'H2SO4' && !m.busy) { const p = m.g.position; if (p.y < AY) { p.y = AY; m.v.y = Math.abs(m.v.y); } if (p.z > BZ) { p.z = BZ; m.v.z = -Math.abs(m.v.z); } }
