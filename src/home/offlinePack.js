@@ -76,24 +76,47 @@ export function offlineButton({ link = false } = {}) {          // link：首页
     const books = new Map(bookList().filter(({ id }) => !FEATURES.hiddenBooks?.includes(id)).map((book) => [book.id, book]));
     const available = OFFLINE_SUBJECTS.filter(pack => [...books.values()].some(book => includesBook(pack, book)));
     const selected = new Set();
-    const title = '选择科目或英语分册（可多选）';
+    const title = '选择科目（可多选）';
     const group = el('div', { className: 'offline-subjects' });
     group.setAttribute('role', 'group');
     group.setAttribute('aria-label', title);
+    const volumes = el('fieldset', { className: 'offline-volumes', id: 'offline-english-volumes', hidden: true },
+      el('legend', { textContent: '英语分册' }));
+    const volumeList = el('div', { className: 'offline-volume-list' });
+    volumes.append(volumeList);
+    const englishHint = el('small', { textContent: '选分册' });
     const options = available.map((subject) => {
-      const mb = el('small');
-      const check = el('span', { className: 'offline-check' });
-      check.setAttribute('aria-hidden', 'true');
-      const option = el('button', { type: 'button', className: 'offline-subject' },
-        check, el('span', { className: 'offline-subject-name', textContent: subject.label }), mb);
+      const book = books.get(subject.bookId);
+      const option = el('button', { type: 'button', className: book ? 'offline-volume' : 'offline-subject' });
+      let mb;
+      if (book) {
+        option.textContent = book.vol;
+        volumeList.append(option);
+      } else {
+        const check = el('span', { className: 'offline-check' });
+        check.setAttribute('aria-hidden', 'true');
+        mb = el('small');
+        option.append(check, el('span', { className: 'offline-subject-name', textContent: subject.label }), mb);
+        group.append(option);
+      }
       option.onclick = () => {
         if (selected.has(subject)) selected.delete(subject);
         else selected.add(subject);
         render();
       };
-      group.append(option);
       return { subject, option, mb };
     });
+    if (volumeList.childElementCount) {
+      const english = el('button', { type: 'button', className: 'offline-subject offline-english' },
+        el('span', { className: 'offline-subject-name', textContent: '英语' }), englishHint);
+      english.setAttribute('aria-expanded', 'false');
+      english.setAttribute('aria-controls', volumes.id);
+      english.onclick = () => {
+        volumes.hidden = !volumes.hidden;
+        english.setAttribute('aria-expanded', String(!volumes.hidden));
+      };
+      group.append(english);
+    }
     const size = el('p'), includes = el('p', { className: 'imp-how' });
     size.setAttribute('aria-live', 'polite');
     const actions = acts(['下载', null], ['取消', hide, true]);
@@ -104,6 +127,8 @@ export function offlineButton({ link = false } = {}) {          // link：首页
       const current = ++request;
       const subjects = available.filter((subject) => selected.has(subject));
       const pdfs = imported?.filter(([id]) => books.has(id) && subjects.some(pack => includesBook(pack, books.get(id)))) ?? [];
+      const count = subjects.filter(pack => pack.bookId).length;
+      englishHint.textContent = count ? `已选 ${count} 册` : '选分册';
       const [single] = subjects;
       const describe = (zipBytes = null) => {
         let total = 0;
@@ -114,7 +139,7 @@ export function offlineButton({ link = false } = {}) {          // link：首页
             ? Math.round(zipBytes / 1e6) || subject.zipMB
             : Math.round(subject.htmlMB + pdfBytes * 1.34 / 1e6);
           option.setAttribute('aria-pressed', String(checked));
-          mb.textContent = `约 ${estimate} MB`;
+          if (mb) mb.textContent = `约 ${estimate} MB`;
           if (checked) total += estimate;
         }
         size.textContent = subjects.length ? `合计约 ${total} MB · 解压后不用联网。` : '请选择要下载的内容。';
@@ -132,7 +157,7 @@ export function offlineButton({ link = false } = {}) {          // link：首页
       downloadBtn.disabled = false;
     };
     show(el('b', { textContent: title }),
-      group, size,
+      group, volumes, size,
       el('p', { textContent: '解压后，用 Chrome 或 Edge 打开对应的 HTML。' }),
       includes,
       el('p', { className: 'imp-how', textContent: '离线版保存的是本次下载时的内容。活页课本会持续更新，想使用新内容，可以回到网站重新下载。关注“德里克的 AI 教学实验室”，了解更新消息。' }),

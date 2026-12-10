@@ -57,8 +57,21 @@ try {
   const offline = page.locator('button.home-offline');
   if (FEATURES.offline) {
     await offline.click();
-    const offlineSubjects = OFFLINE_SUBJECTS.filter(pack => visibleBooks.some(book => includesBook(pack, book))).map(pack => pack.label).sort();
+    const packs = OFFLINE_SUBJECTS.filter(pack => visibleBooks.some(book => includesBook(pack, book)));
+    const offlineSubjects = [...new Set(packs.map(pack => pack.bookId ? '英语' : pack.label))].sort();
     assert.deepEqual((await page.locator('.offline-subject-name').allTextContents()).sort(), offlineSubjects);
+    const volumes = packs.filter(pack => pack.bookId);
+    if (volumes.length) {
+      const english = page.locator('.offline-english');
+      assert.equal(await page.locator('.offline-volume:visible').count(), 0);
+      await english.click();
+      assert.equal(await page.locator('.offline-volume:visible').count(), volumes.length);
+      await page.locator('.offline-volume').first().click();
+      await english.click();
+      assert.match(await english.innerText(), /已选 1 册/);
+      await english.click();
+      assert.equal(await page.locator('.offline-volume').first().getAttribute('aria-pressed'), 'true');
+    }
     await offline.click();
   } else assert.equal(await offline.count(), 0);
 
