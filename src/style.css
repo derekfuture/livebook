@@ -710,7 +710,7 @@ body.shelf-leave #hud-top, body.shelf-leave #hud-pager, body.shelf-leave #hint, 
 .offline-tip.up::before { left: calc(var(--offline-arrow, 50%) - 6px); }
 .offline-tip .imp-acts { flex-wrap: wrap; }
 .offline-tip .imp-btn:disabled { opacity: .45; cursor: not-allowed; }
-.offline-subjects { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 8px 0 10px; }
+.offline-subjects { max-height: min(32vh, 210px); overflow-y: auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 8px 0 10px; }
 .offline-subject { display: grid; grid-template-columns: 16px auto; justify-content: center; align-items: center; gap: 2px 7px; padding: 7px 4px; border: 1px solid rgba(244, 234, 216, .3); border-radius: 8px; background: transparent; color: #f4ead8; line-height: 1.35; text-align: left; cursor: pointer; }
 .offline-subject-name { font-weight: 600; }
 .offline-check { grid-row: span 2; display: grid; place-items: center; width: 16px; height: 16px; border: 1px solid #c7a878; border-radius: 3px; }

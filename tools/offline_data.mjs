@@ -4,6 +4,7 @@ import fs from 'fs';
 import os from 'os';
 import path from 'path';
 import { execFileSync } from 'child_process';
+import { addEnglishMedia } from './english-offline.mjs';
 import { normalizePath } from 'vite';
 import { FEATURES } from '../src/features.js';
 
@@ -53,6 +54,7 @@ export function offlineData(on, bookIds) {
       if (!on) return `export const manifests = ${JSON.stringify(books)}; export default null;`;
       const files = {}, pdfjs = { cMapUrl: {}, standardFontDataUrl: {}, wasmUrl: {} };
       for (const b of Object.values(selected)) {
+        if (b.id.startsWith('yingyu-')) addEnglishMedia(files, b);
         const dir = `public${b.base}`;          // public/books/<id>/
         files[`${b.base}hi/000.jpg`] = `data:image/jpeg;base64,${coverB64(`${dir}hi/000.jpg`)}`;          // 只要封面（大图缩一下）；小图（lo）不另放，下面直接指到这一张
       }

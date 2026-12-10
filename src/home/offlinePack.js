@@ -4,7 +4,7 @@ import { bookName } from '../content/editions.js';
 import { bookList, getBook } from '../content/index.js';
 import { FEATURES } from '../features.js';
 import { offlinePackReadme } from './offlineReadme.js';
-import { OFFLINE_SUBJECTS, offlineHtmlName, offlinePath, offlineZipName } from './offlineSubjects.js';
+import { OFFLINE_SUBJECTS, includesBook, offlineFolder, offlineHtmlName, offlinePath, offlineZipName } from './offlineSubjects.js';
 import { rememberRuntimeError } from '../ui/runtimeErrors.js';
 
 const el = (tag, attrs = {}, ...kids) => { const e = Object.assign(document.createElement(tag), attrs); for (const k of kids.flat()) if (k != null) e.append(k); return e; };
@@ -24,8 +24,9 @@ const downloadServerZip = (subject) => { const a = el('a', { href: offlinePath(s
 async function fetchOfflineHtml(subject, onProgress) {
   for (let attempt = 1; ; attempt++) {
     try {
-      const r = await fetch(offlinePath(subject, 'html'));
-      if (!r.ok || !(r.headers.get('content-type') || '').includes('html')) throw Object.assign(new Error('网站上没有离线版'), { final: true });
+      const type = subject.bookId ? 'zip' : 'html';
+      const r = await fetch(offlinePath(subject, type));
+      if (!r.ok || !(r.headers.get('content-type') || '').includes(type)) throw Object.assign(new Error('网站上没有离线版'), { final: true });
       let bytes;
       if (r.body?.getReader) {
         const reader = r.body.getReader(), parts = []; let got = 0;
@@ -33,7 +34,12 @@ async function fetchOfflineHtml(subject, onProgress) {
         bytes = new Uint8Array(got); let o = 0; for (const p of parts) { bytes.set(p, o); o += p.length; }
       } else bytes = new Uint8Array(await r.arrayBuffer());
       if (bytes.length < 1e6) throw new Error('离线版没下载完整');
-      return bytes;
+      if (!subject.bookId) return bytes;
+      const { unzipSync } = await import('three/addons/libs/fflate.module.js');
+      const name = offlineFolder(subject) + '/活页课本.html';
+      const html = unzipSync(bytes, { filter: entry => entry.name === name })[name];
+      if (!html?.length) throw new Error('英语离线包里缺少课本 HTML');
+      return html;
     } catch (e) {
       if (e.final || attempt >= 3) throw e;
       await wait(1500 * attempt);
@@ -68,10 +74,9 @@ export function offlineButton({ link = false } = {}) {          // link：首页
   btn.onclick = async () => {
     if (!tip.hidden) return hide();
     const books = new Map(bookList().filter(({ id }) => !FEATURES.hiddenBooks?.includes(id)).map((book) => [book.id, book]));
-    const labels = new Set([...books.values()].map((book) => book.subject));
-    const available = OFFLINE_SUBJECTS.filter(({ label }) => labels.has(label));
-    const selected = new Set(available);
-    const title = '选择科目（可多选）';
+    const available = OFFLINE_SUBJECTS.filter(pack => [...books.values()].some(book => includesBook(pack, book)));
+    const selected = new Set();
+    const title = '选择科目或英语分册（可多选）';
     const group = el('div', { className: 'offline-subjects' });
     group.setAttribute('role', 'group');
     group.setAttribute('aria-label', title);
@@ -98,13 +103,13 @@ export function offlineButton({ link = false } = {}) {          // link：首页
     const render = async () => {
       const current = ++request;
       const subjects = available.filter((subject) => selected.has(subject));
-      const pdfs = imported?.filter(([id]) => subjects.some(({ label }) => books.get(id)?.subject === label)) ?? [];
+      const pdfs = imported?.filter(([id]) => books.has(id) && subjects.some(pack => includesBook(pack, books.get(id)))) ?? [];
       const [single] = subjects;
       const describe = (zipBytes = null) => {
         let total = 0;
         for (const { subject, option, mb } of options) {
           const checked = selected.has(subject);
-          const pdfBytes = (imported ?? []).reduce((sum, [id, rec]) => books.get(id)?.subject === subject.label ? sum + (rec.size ?? rec.blob?.size ?? 0) : sum, 0);
+          const pdfBytes = (imported ?? []).reduce((sum, [id, rec]) => books.has(id) && includesBook(subject, books.get(id)) ? sum + (rec.size ?? rec.blob?.size ?? 0) : sum, 0);
           const estimate = checked && zipBytes != null
             ? Math.round(zipBytes / 1e6) || subject.zipMB
             : Math.round(subject.htmlMB + pdfBytes * 1.34 / 1e6);
@@ -112,7 +117,7 @@ export function offlineButton({ link = false } = {}) {          // link：首页
           mb.textContent = `约 ${estimate} MB`;
           if (checked) total += estimate;
         }
-        size.textContent = subjects.length ? `合计约 ${total} MB · 解压后不用联网。` : '请至少选一科，才能下载。';
+        size.textContent = subjects.length ? `合计约 ${total} MB · 解压后不用联网。` : '请选择要下载的内容。';
       };
       downloadBtn.disabled = true;
       describe();
@@ -128,7 +133,7 @@ export function offlineButton({ link = false } = {}) {          // link：首页
     };
     show(el('b', { textContent: title }),
       group, size,
-      el('p', { textContent: '解压后，用 Chrome 或 Edge 打开对应科目的 HTML。' }),
+      el('p', { textContent: '解压后，用 Chrome 或 Edge 打开对应的 HTML。' }),
       includes,
       el('p', { className: 'imp-how', textContent: '离线版保存的是本次下载时的内容。活页课本会持续更新，想使用新内容，可以回到网站重新下载。关注“德里克的 AI 教学实验室”，了解更新消息。' }),
       actions);
@@ -158,8 +163,9 @@ export function offlineButton({ link = false } = {}) {          // link：首页
       const folder = '活页课本', files = [];
       for (const [i, subject] of subjects.entries()) {
         currentSubject = subject;
+        const downloadMB = subject.bookId ? subject.zipMB : subject.htmlMB;
         const progress = (got) => {
-          msg.textContent = `正在下载${subject.label}离线版（${i + 1}/${subjects.length}）…… ${Math.min(subject.htmlMB, Math.floor(got / 1e6))} / ${subject.htmlMB} MB`;
+          msg.textContent = `正在下载${subject.label}离线版（${i + 1}/${subjects.length}）…… ${Math.min(downloadMB, Math.floor(got / 1e6))} / ${downloadMB} MB`;
         };
         progress(0);
         const html = await fetchOfflineHtml(subject, progress);
