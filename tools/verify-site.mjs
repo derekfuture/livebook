@@ -67,7 +67,8 @@ try {
       await english.click();
       assert.equal(await page.locator('.offline-volume:visible').count(), volumes.length);
       await page.locator('.offline-volume').first().click();
-      await english.click();
+      assert.equal(await page.locator('.offline-subject-name:visible').count(), 0);
+      await page.locator('.offline-back').click();
       assert.match(await english.innerText(), /已选 1 册/);
       await english.click();
       assert.equal(await page.locator('.offline-volume').first().getAttribute('aria-pressed'), 'true');
