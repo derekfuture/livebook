@@ -188,16 +188,11 @@ export async function bootHome(stage, { enterBook = null, enterWorld = null } = 
   const last = books.some((b) => b.id === saved?.book) ? saved : null;
   const next = nextLesson(books, last);
   const backBtn = h('button', { class: 'paper-btn', hidden: true, onclick: () => closeFan() }, '‹ 全部科目');
-  const offlineAction = OFFLINE
-    ? h('a', { class: 'home-link home-offline', href: 'https://livebook.derekfuture.club/', target: '_blank', rel: 'noopener' }, '联网下载新版')
-    : (FEATURES.offline || import.meta.env.DEV) ? offlineButton({ link: true }) : null;
   const ui = h('div', { id: 'home' },
     h('header', { class: 'home-top' },
       h('div', { class: 'home-brand' }, h('b', {}, '活页课本'), h('span', {}, '纸上得来，不再浅')),
       h('div', { class: 'home-find' }, searchBox(books, manifests),          // 找内容的放一起：搜索框，下面是活页总览
-        h('div', { class: 'home-actions' },
-          h('button', { class: 'home-link home-overview', onclick: () => openOverview(books, manifests, subjects, pagesOk) }, '⊞ 活页总览'),
-          offlineAction))),
+        h('button', { class: 'home-link home-overview', onclick: () => openOverview(books, manifests, subjects, pagesOk) }, '⊞ 活页总览'))),
     h('section', { class: 'home-notes' },
       last ? h('a', { class: 'note-card', href: bookHref(last.book) + (last.lesson ? `#live=${last.lesson}` : `#p=${last.page || 0}`) }, h('small', {}, '继续上次'), h('b', {}, last.title), h('span', {}, last.where)) : null,
       next ? h('a', { class: 'note-card next', href: next.href }, h('small', {}, last ? '接着学' : '从这里开始'), h('b', {}, next.title), h('span', {}, next.where)) : null),
@@ -206,7 +201,9 @@ export async function bootHome(stage, { enterBook = null, enterWorld = null } = 
       authorCard(),
       h('a', { class: 'home-link home-wechat', href: 'https://derekfuture.club/', target: '_blank', rel: 'noopener', title: '打开个人微信好友二维码' }, '联系我'),
     ], [
-      feedbackButton(), githubButton(),
+      githubButton(), feedbackButton(),
+      OFFLINE ? h('a', { class: 'home-link', href: 'https://livebook.derekfuture.club/', target: '_blank', rel: 'noopener' }, '联网下载新版')
+        : (FEATURES.offline || import.meta.env.DEV) ? offlineButton({ link: true }) : null,
     ]));
   document.body.append(ui);
   document.querySelector('#loader')?.classList.add('done');

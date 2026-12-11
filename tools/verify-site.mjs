@@ -51,10 +51,12 @@ try {
     }));
     assert.deepEqual(shelf, { ids, subjects, overflow: false, entries: [entry] }, `首页 ${width}×${height}`);
     assert.doesNotMatch(await page.locator('#home').innerText(), /隐藏书签测试/);
-    if (width === 390) {
-      assert.ok(await page.getByRole('link', { name: '联系我' }).isVisible());
-      if (FEATURES.offline) assert.ok(await page.locator('.home-actions button.home-offline').isVisible());
-    }
+    const footer = page.locator('nav.home-line');
+    const contact = footer.getByRole('link', { name: '联系我' });
+    assert.ok(await contact.isVisible());
+    assert.equal(await contact.evaluate(el => getComputedStyle(el).textDecorationLine), 'none');
+    assert.ok(await footer.locator('.feedback-entry svg').isVisible());
+    if (FEATURES.offline) assert.ok(await footer.locator('button.home-offline svg').isVisible());
     console.log(`${width}×${height}：${subjects.join('、')}，${ids.length} 册封面就绪`);
   }
 
