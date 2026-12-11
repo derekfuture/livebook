@@ -55,6 +55,7 @@ try {
     const contact = footer.getByRole('link', { name: '联系我' });
     assert.ok(await contact.isVisible());
     assert.equal(await contact.evaluate(el => getComputedStyle(el).textDecorationLine), 'none');
+    assert.equal(await contact.evaluate(el => getComputedStyle(el).fontWeight), await footer.evaluate(el => getComputedStyle(el).fontWeight));
     assert.ok(await footer.locator('.feedback-entry svg').isVisible());
     if (FEATURES.offline) assert.ok(await footer.locator('button.home-offline svg').isVisible());
     console.log(`${width}×${height}：${subjects.join('、')}，${ids.length} 册封面就绪`);

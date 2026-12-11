@@ -1209,8 +1209,8 @@ body.mood .home-line { color: rgba(240,228,205,.74); text-shadow: 0 1px 8px rgba
 .home-link, .home-line .feedback-entry, .home-line .github-entry { display: inline-flex; align-items: center; gap: 0; border: 0; padding: 4px 0; min-height: 0; background: none; box-shadow: none; border-radius: 0;
   font: inherit; letter-spacing: inherit; color: inherit; text-decoration: none; cursor: pointer; transform: none; }
 .home-line .github-entry svg { display: none; }
-.home-line .feedback-entry, .home-line .home-offline { gap: 4px; }
-.home-line .feedback-entry svg, .home-line .home-offline svg { display: block; width: 14px; height: 14px; flex: none; }
+.home-line .feedback-entry, .home-line .home-offline { gap: 5px; }
+.home-line .feedback-entry svg, .home-line .home-offline svg { display: block; width: 15px; height: 15px; flex: none; stroke-width: 1.65; }
 .home-link:hover, .home-line .feedback-entry:hover, .home-line .github-entry:hover { color: #fff3d6; background: none; box-shadow: none; transform: none; text-decoration: underline; text-underline-offset: 4px; }
 body:not(.mood) .home-link:hover, body:not(.mood) .home-line .feedback-entry:hover, body:not(.mood) .home-line .github-entry:hover { color: #1f4f8f; }
 .home-line .home-author { position: relative; left: auto; right: auto; top: auto; bottom: auto; z-index: 3; }
@@ -1257,7 +1257,6 @@ body.mood .home-overview { color: #f1e6cc; text-shadow: 0 1px 8px rgba(0,0,0,.4)
   .home-line > .home-sep { display: none; }
   .home-link-row { justify-content: center; }
   .home-line .home-link, .home-line .github-entry, .home-line .feedback-entry, .home-line button.author-chip { min-height: 32px; }
-  .home-line .home-wechat { font-weight: 600; }
   body.mood .home-line { color: #f0e4ce; }
   body:not(.mood) .home-line { color: #463927; }
   .home-line .author-qr { white-space: normal; }

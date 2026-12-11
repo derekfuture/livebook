@@ -57,7 +57,7 @@ async function pdfScript(id, rec) {
 
 export function offlineButton({ link = false } = {}) {          // link：首页左下角那一行里的小字样式
   const btn = el('button', { className: link ? 'home-link home-offline' : 'paper-btn', textContent: link ? '下载离线版' : '⤓ 下载离线版' });
-  if (link) btn.insertAdjacentHTML('afterbegin', '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>');
+  if (link) btn.insertAdjacentHTML('afterbegin', '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.75v12m-4.5-4.5 4.5 4.5 4.5-4.5M4 20h16"/></svg>');
   const tip = el('div', { className: 'imp-tip up offline-tip', hidden: true });
   document.body.append(tip);
   const place = () => {
