@@ -51,6 +51,10 @@ try {
     }));
     assert.deepEqual(shelf, { ids, subjects, overflow: false, entries: [entry] }, `首页 ${width}×${height}`);
     assert.doesNotMatch(await page.locator('#home').innerText(), /隐藏书签测试/);
+    if (width === 390) {
+      assert.ok(await page.getByRole('link', { name: '加我微信' }).isVisible());
+      if (FEATURES.offline) assert.ok(await page.locator('button.home-offline').isVisible());
+    }
     console.log(`${width}×${height}：${subjects.join('、')}，${ids.length} 册封面就绪`);
   }
 

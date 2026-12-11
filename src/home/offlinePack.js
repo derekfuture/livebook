@@ -63,6 +63,7 @@ export function offlineButton({ link = false } = {}) {          // link：首页
     const r = btn.getBoundingClientRect(), center = r.left + r.width / 2, width = tip.offsetWidth;
     const left = Math.max(12, Math.min(center - width / 2, innerWidth - width - 12));
     tip.style.left = `${left}px`;
+    tip.style.setProperty('--offline-max-height', `${Math.max(1, r.top - 24)}px`);
     tip.style.bottom = `${innerHeight - r.top + 12}px`;
     tip.style.setProperty('--offline-arrow', `${Math.max(16, Math.min(center - left, width - 16))}px`);
   };

@@ -197,12 +197,14 @@ export async function bootHome(stage, { enterBook = null, enterWorld = null } = 
       last ? h('a', { class: 'note-card', href: bookHref(last.book) + (last.lesson ? `#live=${last.lesson}` : `#p=${last.page || 0}`) }, h('small', {}, '继续上次'), h('b', {}, last.title), h('span', {}, last.where)) : null,
       next ? h('a', { class: 'note-card next', href: next.href }, h('small', {}, last ? '接着学' : '从这里开始'), h('b', {}, next.title), h('span', {}, next.where)) : null),
     h('footer', { class: 'home-foot' }, backBtn),          // 摊开一科时的“‹ 全部科目”
-    homeLine(          // 左下角一行浅色小字：作者小签（指着出二维码）· 反馈与建议 · GitHub · 下载离线版（作者 2026-11-10：首页各种按钮太乱，收成一行）
+    homeLine([
       authorCard(),
-      h('a', { class: 'home-link', href: 'https://derekfuture.club/', target: '_blank', rel: 'noopener', title: '德里克未来：作者主页和联系方式（新窗口）' }, '联系我'),          // 作者 2026-11-13：主站 derekfuture.club 也是联系方式；交流群、微信都放在那边，公众号里不放（导流规范）
+      h('a', { class: 'home-link home-wechat', href: 'https://derekfuture.club/', target: '_blank', rel: 'noopener', title: '打开个人微信好友二维码' }, '加我微信'),
+    ], [
       feedbackButton(), githubButton(),
-      !OFFLINE && (FEATURES.offline || import.meta.env.DEV) ? offlineButton({ link: true }) : null,          // 开关在 src/features.js；离线版里不用再下载
-      OFFLINE ? h('a', { class: 'home-link', href: 'https://livebook.derekfuture.club/', target: '_blank', rel: 'noopener' }, '联网后可回网站下载新版') : null));
+      !OFFLINE && (FEATURES.offline || import.meta.env.DEV) ? offlineButton({ link: true }) : null,
+      OFFLINE ? h('a', { class: 'home-link', href: 'https://livebook.derekfuture.club/', target: '_blank', rel: 'noopener' }, '联网后可回网站下载新版') : null,
+    ]));
   document.body.append(ui);
   document.querySelector('#loader')?.classList.add('done');
 
@@ -951,24 +953,22 @@ function openOverview(books, manifests, subjects, pagesOk) {
   show(subjects[0].books[0].id);
 }
 
-// 左下角的作者小签：公众号头像 + 名字；悬停（手机上点一下）展开二维码。只放在首页，书里和活页里不打扰。
-/** 左下角那一行：几样东西排成一行，中间用“·”隔开 */
-function homeLine(...items) {
-  const kids = [];
-  for (const it of items.filter(Boolean)) { if (kids.length) kids.push(h('i', { class: 'home-sep' + (it.classList?.contains('home-offline') ? ' home-offline' : ''), 'aria-hidden': 'true' }, '·')); kids.push(it); }          // 分隔点跟着后面那一项：手机上藏“下载离线版”时连点一起藏
-  return h('nav', { class: 'home-line', 'aria-label': '关于、反馈与下载' }, ...kids);
+// 宽屏排成一行，手机把作者入口与反馈、下载分成两行。
+function homeLine(contacts, tools) {
+  const sep = () => h('i', { class: 'home-sep', 'aria-hidden': 'true' }, '·');
+  const row = (items) => h('div', { class: 'home-link-row' }, ...items.filter(Boolean).flatMap((item, i) => i ? [sep(), item] : [item]));
+  return h('nav', { class: 'home-line', 'aria-label': '关于、反馈与下载' }, row(contacts), sep(), row(tools));
 }
 
 function authorCard() {
   const card = h('div', { class: 'home-author' },
     h('div', { class: 'author-qr', role: 'dialog', 'aria-label': '公众号二维码' },
       h('img', { src: fileUrl('/brand/gzh-qr.jpg'), width: 132, height: 132, alt: '德里克的 AI 教学实验室 公众号二维码' }),
-      h('p', {}, '新的活页、新的尝试，都在这里分享'),
-      h('p', {}, '使用中遇到问题，或想交流 AI 教学，欢迎联系我。'),
+      h('p', {}, '关注公众号，看新活页和 AI 教学实践，一起探索未来教育。'),
       h('small', {}, '微信扫一扫，或在微信里长按识别')),
     h('button', { class: 'author-chip', 'aria-expanded': 'false', onclick: (e) => { e.stopPropagation(); toggle(); } },
       h('img', { src: fileUrl('/brand/gzh-avatar.jpg'), width: 30, height: 30, alt: '' }),
-      h('span', {}, h('b', {}, '德里克的 AI 教学实验室'), h('small', {}, '用 AI 做真实的教学实践，一起探索未来教育'))));
+      h('span', {}, h('b', {}, '公众号 · 德里克的 AI 教学实验室'), h('small', {}, '用 AI 做真实的教学实践，一起探索未来教育'))));
   const toggle = (open = !card.classList.contains('open')) => {
     card.classList.toggle('open', open);
     card.querySelector('.author-chip').setAttribute('aria-expanded', String(open));
