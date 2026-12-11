@@ -710,7 +710,7 @@ body.shelf-leave #hud-top, body.shelf-leave #hud-pager, body.shelf-leave #hint, 
 @media (max-height: 500px) {
   .offline-tip { max-height: var(--offline-max-height); overflow-y: auto; box-sizing: border-box; }
 }
-.offline-tip.up::before { left: calc(var(--offline-arrow, 50%) - 6px); }
+.offline-tip::before { right: auto; left: calc(var(--offline-arrow, 50%) - 6px); }
 .offline-tip .imp-acts { flex-wrap: wrap; }
 .offline-tip .imp-btn:disabled { opacity: .45; cursor: not-allowed; }
 .offline-subjects { max-height: min(32vh, 210px); overflow-y: auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin: 8px 0 10px; }
@@ -1218,6 +1218,9 @@ body:not(.mood) .home-link:hover, body:not(.mood) .home-line .feedback-entry:hov
 .home-line .author-chip:hover b { color: #fff3d6; text-decoration: underline; text-underline-offset: 4px; }
 .home-line .author-qr { text-shadow: none; left: -6px; bottom: calc(100% + 12px); }
 .home-find { display: flex; flex-direction: column; align-items: flex-end; gap: 9px; }
+.home-actions { display: flex; align-items: center; gap: 12px; }
+.home-actions .home-offline { color: inherit; font: 13px/1.2 var(--sans); }
+body.mood .home-actions { color: #f1e6cc; }
 .home-overview { font: 600 14px/1 var(--song); letter-spacing: .12em; color: #2c3245; padding: 6px 2px; }
 body.mood .home-overview { color: #f1e6cc; text-shadow: 0 1px 8px rgba(0,0,0,.4); }
 .home-foot { left: auto; right: max(22px, env(safe-area-inset-right)); justify-content: flex-end; }
@@ -1241,7 +1244,9 @@ body.mood .home-overview { color: #f1e6cc; text-shadow: 0 1px 8px rgba(0,0,0,.4)
   .home-brand b { font-size: 21px; letter-spacing: .1em; white-space: nowrap; }
   .home-brand span { margin-top: 0; font-size: 12.5px; letter-spacing: .08em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .home-find { display: contents; }
-  .home-overview { grid-column: 2; grid-row: 1; font-size: 12.5px; letter-spacing: .06em; padding: 4px 0; white-space: nowrap; }
+  .home-actions { grid-column: 2; grid-row: 1; gap: 10px; white-space: nowrap; }
+  .home-actions .home-offline, .home-actions .home-overview { min-height: 32px; }
+  .home-overview { font-size: 12.5px; letter-spacing: .06em; padding: 4px 0; white-space: nowrap; }
   .home-search { grid-column: 1 / -1; grid-row: 2; width: 100%; }
   .home-search input { padding: 9px 12px; font-size: 13.5px; }
   .home-notes { left: 10px; right: 10px; bottom: calc(76px + env(safe-area-inset-bottom)); gap: 8px; }
@@ -1262,6 +1267,10 @@ body.mood .home-overview { color: #f1e6cc; text-shadow: 0 1px 8px rgba(0,0,0,.4)
   .home-line .author-chip img { width: 18px; height: 18px; }
   .home-line .home-sep { margin: 0 6px; }
   .home-foot { bottom: calc(150px + env(safe-area-inset-bottom)); }
+}
+
+@media (max-width: 355px) {
+  .home-brand { flex-direction: column; gap: 1px; }
 }
 
 /* 轻量引导（src/ui/tips.js）：贴在右下角按钮左边的小纸条；“?”点开的操作说明卡 */

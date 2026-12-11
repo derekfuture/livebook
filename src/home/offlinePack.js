@@ -55,16 +55,16 @@ async function pdfScript(id, rec) {
   return new TextEncoder().encode(`(window.__LB_PDF__ ||= {})[${JSON.stringify(id)}] = ${JSON.stringify({ name: rec.name, pages: rec.pages })};\nwindow.__LB_PDF__[${JSON.stringify(id)}].data = "${b64}";\n`);
 }
 
-export function offlineButton({ link = false } = {}) {          // link：首页左下角那一行里的小字样式
+export function offlineButton({ link = false } = {}) {          // link：首页工具入口
   const btn = el('button', { className: link ? 'home-link home-offline' : 'paper-btn', textContent: link ? '下载离线版' : '⤓ 下载离线版' });
-  const tip = el('div', { className: 'imp-tip up offline-tip', hidden: true });
+  const tip = el('div', { className: 'imp-tip offline-tip', hidden: true });
   document.body.append(tip);
   const place = () => {
     const r = btn.getBoundingClientRect(), center = r.left + r.width / 2, width = tip.offsetWidth;
     const left = Math.max(12, Math.min(center - width / 2, innerWidth - width - 12));
     tip.style.left = `${left}px`;
-    tip.style.setProperty('--offline-max-height', `${Math.max(1, r.top - 24)}px`);
-    tip.style.bottom = `${innerHeight - r.top + 12}px`;
+    tip.style.setProperty('--offline-max-height', `${Math.max(1, innerHeight - r.bottom - 24)}px`);
+    tip.style.top = `${r.bottom + 12}px`;
     tip.style.setProperty('--offline-arrow', `${Math.max(16, Math.min(center - left, width - 16))}px`);
   };
   const hide = () => { tip.hidden = true; };

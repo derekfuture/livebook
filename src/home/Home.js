@@ -188,22 +188,25 @@ export async function bootHome(stage, { enterBook = null, enterWorld = null } = 
   const last = books.some((b) => b.id === saved?.book) ? saved : null;
   const next = nextLesson(books, last);
   const backBtn = h('button', { class: 'paper-btn', hidden: true, onclick: () => closeFan() }, '‹ 全部科目');
+  const offlineAction = OFFLINE
+    ? h('a', { class: 'home-link home-offline', href: 'https://livebook.derekfuture.club/', target: '_blank', rel: 'noopener' }, '联网下载新版')
+    : (FEATURES.offline || import.meta.env.DEV) ? offlineButton({ link: true }) : null;
   const ui = h('div', { id: 'home' },
     h('header', { class: 'home-top' },
       h('div', { class: 'home-brand' }, h('b', {}, '活页课本'), h('span', {}, '纸上得来，不再浅')),
       h('div', { class: 'home-find' }, searchBox(books, manifests),          // 找内容的放一起：搜索框，下面是活页总览
-        h('button', { class: 'home-link home-overview', onclick: () => openOverview(books, manifests, subjects, pagesOk) }, '⊞ 活页总览'))),
+        h('div', { class: 'home-actions' },
+          h('button', { class: 'home-link home-overview', onclick: () => openOverview(books, manifests, subjects, pagesOk) }, '⊞ 活页总览'),
+          offlineAction))),
     h('section', { class: 'home-notes' },
       last ? h('a', { class: 'note-card', href: bookHref(last.book) + (last.lesson ? `#live=${last.lesson}` : `#p=${last.page || 0}`) }, h('small', {}, '继续上次'), h('b', {}, last.title), h('span', {}, last.where)) : null,
       next ? h('a', { class: 'note-card next', href: next.href }, h('small', {}, last ? '接着学' : '从这里开始'), h('b', {}, next.title), h('span', {}, next.where)) : null),
     h('footer', { class: 'home-foot' }, backBtn),          // 摊开一科时的“‹ 全部科目”
     homeLine([
       authorCard(),
-      h('a', { class: 'home-link home-wechat', href: 'https://derekfuture.club/', target: '_blank', rel: 'noopener', title: '打开个人微信好友二维码' }, '加我微信'),
+      h('a', { class: 'home-link home-wechat', href: 'https://derekfuture.club/', target: '_blank', rel: 'noopener', title: '打开个人微信好友二维码' }, '联系我'),
     ], [
       feedbackButton(), githubButton(),
-      !OFFLINE && (FEATURES.offline || import.meta.env.DEV) ? offlineButton({ link: true }) : null,
-      OFFLINE ? h('a', { class: 'home-link', href: 'https://livebook.derekfuture.club/', target: '_blank', rel: 'noopener' }, '联网后可回网站下载新版') : null,
     ]));
   document.body.append(ui);
   document.querySelector('#loader')?.classList.add('done');
@@ -953,22 +956,22 @@ function openOverview(books, manifests, subjects, pagesOk) {
   show(subjects[0].books[0].id);
 }
 
-// 宽屏排成一行，手机把作者入口与反馈、下载分成两行。
+// 宽屏排成一行，手机把作者与项目链接分成两行。
 function homeLine(contacts, tools) {
   const sep = () => h('i', { class: 'home-sep', 'aria-hidden': 'true' }, '·');
   const row = (items) => h('div', { class: 'home-link-row' }, ...items.filter(Boolean).flatMap((item, i) => i ? [sep(), item] : [item]));
-  return h('nav', { class: 'home-line', 'aria-label': '关于、反馈与下载' }, row(contacts), sep(), row(tools));
+  return h('nav', { class: 'home-line', 'aria-label': '作者与项目' }, row(contacts), sep(), row(tools));
 }
 
 function authorCard() {
   const card = h('div', { class: 'home-author' },
     h('div', { class: 'author-qr', role: 'dialog', 'aria-label': '公众号二维码' },
       h('img', { src: fileUrl('/brand/gzh-qr.jpg'), width: 132, height: 132, alt: '德里克的 AI 教学实验室 公众号二维码' }),
-      h('p', {}, '关注公众号，看新活页和 AI 教学实践，一起探索未来教育。'),
+      h('p', {}, '分享新活页和 AI 教学实践，一起探索未来教育。'),
       h('small', {}, '微信扫一扫，或在微信里长按识别')),
     h('button', { class: 'author-chip', 'aria-expanded': 'false', onclick: (e) => { e.stopPropagation(); toggle(); } },
       h('img', { src: fileUrl('/brand/gzh-avatar.jpg'), width: 30, height: 30, alt: '' }),
-      h('span', {}, h('b', {}, '公众号 · 德里克的 AI 教学实验室'), h('small', {}, '用 AI 做真实的教学实践，一起探索未来教育'))));
+      h('span', {}, h('b', {}, '德里克的 AI 教学实验室'), h('small', {}, '用 AI 做真实的教学实践，一起探索未来教育'))));
   const toggle = (open = !card.classList.contains('open')) => {
     card.classList.toggle('open', open);
     card.querySelector('.author-chip').setAttribute('aria-expanded', String(open));
