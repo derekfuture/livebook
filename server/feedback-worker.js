@@ -1,5 +1,3 @@
-const BASE = 'APx3b8dxJa6URAsFa0ccss47nSh';
-const TABLE = 'tblaj7rfvIbJ6Joa';
 const MAX = 20 * 1024 * 1024;
 const json = (data, status = 200) => Response.json(data, {status, headers:{'Cache-Control':'no-store'}});
 export default {
@@ -8,7 +6,8 @@ export default {
     if (url.pathname !== '/api/feedback') return env.ASSETS.fetch(request);
     if (request.method !== 'POST') return json({error:'Method not allowed'},405);
     if (request.headers.get('Origin') !== url.origin) return json({error:'请求来源无效。'},403);
-    if (!env.FEISHU_APP_ID || !env.FEISHU_APP_SECRET) return json({error:'提交服务暂时不可用，请稍后重试。'},503);
+    if (!env.FEISHU_APP_ID || !env.FEISHU_APP_SECRET || !env.FEISHU_BASE_ID || !env.FEISHU_TABLE_ID) return json({error:'提交服务暂时不可用，请稍后重试。'},503);
+    const BASE = env.FEISHU_BASE_ID, TABLE = env.FEISHU_TABLE_ID;
     try {
       if (!request.headers.get('Content-Type')?.startsWith('multipart/form-data')) return json({error:'格式不正确。'},400);
       const reader=request.body.getReader(); const chunks=[]; let size=0;
