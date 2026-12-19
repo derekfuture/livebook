@@ -16,6 +16,10 @@ import { bootHome } from './home/Home.js';
 import { bookmark, rememberLast } from './home/progress.js';
 import { bootGeoWorld } from './world/GeoWorld.js';
 import { helpButton, firstLesson, firstStamp } from './ui/tips.js';
+import { initI18n } from './i18n.js';
+
+// Initialize the bilingual interface before rendering the bookshelf or lessons.
+initI18n();
 
 const $ = (s) => document.querySelector(s);
 
