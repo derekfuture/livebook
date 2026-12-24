@@ -1649,7 +1649,15 @@ export default {
       if ((++PERF.n) % 3 === 0 || PERF.n <= 3 || !spot.shadow.map) R.shadowMap.needsUpdate = true;
       PERF.t += dt; if (PERF.t < 2) return; PERF.ema += (Math.min(dt, 0.2) - PERF.ema) * 0.05;
       if (PERF.quiet > 0) { PERF.quiet -= dt; return; }
-      if (PERF.ema > 1 / 40) { const steps = [2, 1.5, 1, 0.8], cur = R.getPixelRatio(), nx = steps.find((v) => v < cur - 0.01); if (nx) { R.setPixelRatio(nx); const c = R.domElement, w = c.clientWidth, h = c.clientHeight; R.setSize(w, h, false); PERF.lvl++; } PERF.quiet = 2.5; }
+      // 画不过来就降一点清晰度，但字要一直看得清：
+      // - 降了一级没变快（不是像素多造成的），退回去、不再降；
+      // - 画布本来就小（手机小窗口）降了也帮不上，不降；大屏幕最多降到 1 倍（再低画面里的字就糊了）
+      const c = R.domElement, size = () => R.setSize(c.clientWidth, c.clientHeight, false);
+      if (PERF.tried) { const tr = PERF.tried; PERF.tried = null; if (PERF.ema > tr.ema * 0.85) { R.setPixelRatio(tr.pr); size(); PERF.lvl--; PERF.stop = true; return; } }
+      if (PERF.stop || PERF.ema <= 1 / 40) return;
+      if (c.clientWidth * c.clientHeight < 600000) { PERF.stop = true; return; }
+      const steps = [2, 1.5, 1], cur = R.getPixelRatio(), nx = steps.find((v) => v < cur - 0.01);
+      if (nx) { PERF.tried = { pr: cur, ema: PERF.ema }; R.setPixelRatio(nx); size(); PERF.lvl++; PERF.quiet = 2.5; } else PERF.stop = true;
     };
     const perfRestore = () => { const R = PERF.R; if (!R || !PERF.init) return; R.shadowMap.autoUpdate = PERF.auto0; if (PERF.lvl) { R.setPixelRatio(PERF.pr0); R.setSize(R.domElement.clientWidth, R.domElement.clientHeight, false); } };
     const AGY = (() => {          // 声音由 Gemini（agy）写的程序当场合成：小厅里一个个人的掌声带房间混响、远处的教堂钟、石板上的细雨
@@ -2088,7 +2096,7 @@ function rain(ctx, dest, { level = 0.4 } = {}) {
       CUR = key;
       if (IS5(key)) { WORDS = P5.W; SENT = P5.sent; PIECE = P5.piece; CHUNKS = P5.chunks; REFS = P5.refs; NOTE = P5.note; NOTE_OF = P5.noteOf; BEATS = BEATS5; TABLEAU = TABLEAU5; ANAT5 = ANAT5_P5; MARKS = MARKS5; }
       else { const Dd = PARA_DATA[key], Xx = PX[key]; WORDS = { page: Dd.page, words: Dd.words }; SENT = Dd.sent; PIECE = {}; CHUNKS = Dd.chunks; REFS = Object.fromEntries(Object.entries(Dd.refs).map(([k, spans]) => [k, { color: P5.refs[k].color, hex: P5.refs[k].hex, spans }])); NOTE = Dd.note; NOTE_OF = Dd.noteOf; BEATS = Xx.beats; TABLEAU = Xx.tableau; ANAT5 = Dd.anat; MARKS = Dd.marks.map((L) => ({ un: L.filter((m) => m[0] === 'under').flatMap((m) => m[1]), bx: L.filter((m) => m[0] === 'box').flatMap((m) => m[1]) })); }
-      ORDER = CHUNKS.flat(); TOTAL = WORDS.words[WORDS.words.length - 1].e; buildText();
+      ORDER = CHUNKS.flat(); TOTAL = WORDS.words[WORDS.words.length - 1].e; buildText(); pcPlace();          /* 换段那一帧就把段落卡摆好，不等下一次 */
       if (IS5(key)) setOverlayRect(LEFT, 150, 1384, 1300, 1604); else { const bs = WORDS.words.filter((w) => w.pg == null || w.pg === WORDS.page).map((w) => w.b); setOverlayRect(WORDS.page, Math.min(...bs.map((b) => b[0])) - 38, Math.min(...bs.map((b) => b[1])) - 18, Math.max(...bs.map((b) => b[2])) + 46, Math.max(...bs.map((b) => b[3])) + 18); }
       AURL = paraURL(key); audio.src = srcOf(AURL); audio.playbackRate = S.rate; waKey = ''; wa.pause(); waEnd = 0; blobGet(AURL); if (WAUD[key]) blobGet(audioUrl(`words_${key}.m4a`));
       if (key === 'p3' || key === 'p7') ensurePaper();
@@ -2470,6 +2478,7 @@ function rain(ctx, dest, { level = 0.4 } = {}) {
 .u7pc .w.rel{box-shadow:inset 0 -2px 0 var(--sel);color:#fff}
 .u7pc .w.tap,.u7pc .w.pk{background:var(--sel)!important;color:#fff!important;box-shadow:none!important}
 .u7pc .pc-sents{cursor:pointer;touch-action:none}
+@media (max-width:451px){.u7pc .pc-bar{gap:8px}.u7pc .pc-sents{min-width:0;gap:3px}.u7pc .pc-sents .sg{min-width:0;flex:1 1 0}.u7pc .pc-sents .sg span{visibility:hidden;white-space:nowrap}.u7pc .pc-sents .sg.on span{visibility:visible}.u7pc .pc-spd .rule{display:none}.u7pc .pc-spd .val{cursor:pointer;padding:8px 4px;margin:-8px -4px}}          /* 窄屏（手机竖屏）：句子进度条平分、能缩，只标当前那一句的编号；语速尺收起来，点“1.0×”换一档。放在基础规则后面才盖得住 */
 .u7wc .wc-link:has(.wc-prole){flex-wrap:wrap;text-align:left}.u7wc .wc-prole{flex-basis:100%;color:#9097a2;font-size:11px;line-height:1.35}
 .u7pins{position:fixed;inset:0;pointer-events:none;z-index:40;display:none}.u7pins.on{display:block}
 .u7pin{position:absolute;transform:translate(-50%,-100%);pointer-events:auto;display:inline-flex;gap:5px;align-items:baseline;white-space:nowrap;padding:4px 9px 5px;border:0;border-radius:999px;background:rgba(255,255,255,.9);box-shadow:0 3px 10px rgba(20,24,32,.18);font:12px/1.2 system-ui,-apple-system,"PingFang SC",sans-serif;color:#2b2e35;cursor:pointer;transition:transform .15s,box-shadow .15s}
@@ -2631,19 +2640,43 @@ function rain(ctx, dest, { level = 0.4 } = {}) {
     };
     const uiK = () => (document.documentElement.classList.contains('phone-scaled') ? parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ui-scale')) || 1 : 1);          // 手机横屏：纸卡按这个比例缩小（站上统一的做法），脚本算的位置要除以它
     const tbFit = (k = uiK()) => {          // 左边面板装不下（矮屏幕、手机横屏）：只到段落卡上沿为止，多的在面板里滚动；收起时只留最上面一行
-      if (!TB.el) return; const r = PC.el && PC.el.offsetParent ? PC.el.getBoundingClientRect() : null, bottom = r && r.height ? r.top / k - 10 : innerHeight / k - 12;
+      if (!TB.el) return; const r = PC.el && PC.el.getClientRects().length && !PC.el.classList.contains('off') && !PC.shift ? PC.el.getBoundingClientRect() : null, bottom = r && r.height ? r.top / k - 10 : innerHeight / k - 12;          // 段落卡是 position:fixed，不能用 offsetParent；卡挪到面板旁边时面板不用停在卡上面
       const room = Math.max(120, Math.round(bottom - 68)); TB.el.style.maxHeight = `${room}px`; TB.el.classList.toggle('tight', room < 420);          // 68：面板的 top
     };
     const pcPlace = () => {          // 段落卡放在书下方：面板右边那块画面的正中
       if (!PC.el) return; const k = uiK(), pr = PNL.el?.closest('aside,section,div[class*=panel]')?.getBoundingClientRect?.() || PNL.el?.getBoundingClientRect(); const L = pr && pr.right < innerWidth * 0.6 ? pr.right : 0, W = innerWidth - L;
-      PC.el.style.left = `${Math.round((L + W / 2) / k)}px`; PC.el.style.maxWidth = `${Math.round(Math.min(860, W / k - 64))}px`;
+      const def = { left: `${Math.round((L + W / 2) / k)}px`, maxWidth: `${Math.round(Math.min(860, W / k - 64))}px`, minWidth: innerWidth / k < 452 ? `${Math.round(innerWidth / k - 16)}px` : '' };          // 原来的放法：书下方居中；屏幕比卡的最小宽度（420）还窄时（手机竖屏），卡不超出屏幕两边
+      let pos = def;
+      // 窄一点的屏幕：居中放时段落卡的左边会钻到左边面板底下（面板本来有多长按内容算，不按它眼下被压短的高度算）。这时段落卡挪到面板右边那块里居中，宽度不超出那块；宽屏碰不到面板，位置一点不变
+      const t = TB.el && TB.el.getClientRects().length && !TB.el.classList.contains('off') ? TB.el.getBoundingClientRect() : null;          // 面板是 position:fixed，不能用 offsetParent 判断有没有显示
+      if (!(t && t.width && S.L.pcard)) PC.shift = false;
+      else {
+        // 右边要让开的那一列按钮（缩放、复位、反馈……）：量它们实际最靠左的边，不写死
+        let right = innerWidth - 12; for (const b of document.querySelectorAll('#viewctl button, #viewctl a')) { if (!b.getClientRects().length) continue; const r = b.getBoundingClientRect(); if (r.width && r.left > innerWidth * 0.6) right = Math.min(right, r.left - 12); }
+        // 挪不挪按这一课所有段落里最“占地方”的那一段定：同一课、同一个窗口大小，段落卡从头到尾一个位置，换段不左右跳；窗口大小或面板收放变了才重算
+        const key = [innerWidth, innerHeight, k, TB.el.classList.contains('min'), Math.round(right)].join(' ');
+        if (PC.shiftKey !== key) {
+          PC.shiftKey = key; PC.shift = false; const tBottom = t.top + TB.el.scrollHeight * k;
+          const texts = [...(PKEYS.includes('p5') ? [P5.W.words] : []), ...Object.values(PARA_DATA).map((d) => d.words)].map((ws) => ws.map((w) => w.w).join(' '));
+          const room = (right - t.right - 12) / k;          /* 面板右边剩下多宽：放不下一张正常宽度的卡（手机竖屏）就不挪，照原来整宽放在下面、面板自己缩短让开 */
+          if (room < 420 && !TB.autoMin && t.right > innerWidth * 0.5) { TB.autoMin = true; TB.el.classList.add('min'); }          /* 手机竖屏：面板旁边放不下卡、面板又占了大半个屏幕，打开时先收起来，用户自己点开；电脑、平板、手机横屏不变 */
+          if (room >= 420) {
+            const cl = PC.el.cloneNode(true); Object.assign(cl.style, def, { visibility: 'hidden', pointerEvents: 'none' }); cl.classList.remove('off', 'min'); document.body.appendChild(cl); const tx = cl.querySelector('.pc-txt');          // 在一张看不见的副本上按原来的放法量，不动真的那张
+            for (const txt of texts) { if (tx) tx.textContent = txt; const r = cl.getBoundingClientRect(); if (r.left < t.right + 12 && tBottom > r.top - 10) { PC.shift = true; break; } }
+            cl.remove();
+          }
+        }
+        if (PC.shift) { const L2 = t.right + 12, W2 = right - L2; pos = { left: `${Math.round((L2 + W2 / 2) / k)}px`, maxWidth: `${Math.round(W2 / k)}px`, minWidth: `${Math.round(Math.min(420, W2 / k))}px` }; }
+      }
+      // 算好了一次写完，和现在一样就不动（中途写一次居中的宽度，卡里的文字会瞬间装得下、滚动位置被清零）
+      for (const [kk, v] of Object.entries(pos)) if (PC.el.style[kk] !== v) PC.el.style[kk] = v;
       tbFit(k);
     };
     const buildCard = () => {          // 段落卡：深色半透明，只放这一段的英文、分句进度、播放和语速
       const el = (PC.el = mk('div', 'u7pc')), txt = (PC.txt = mk('div', 'pc-txt')), bar = mk('div', 'pc-bar');
       PC.play = mk('button', 'pc-play'); PC.play.title = '播放 / 暂停（空格）'; PC.icon = mk('span', 'ic'); PC.play.append(PC.icon); PC.play.onclick = (e) => { e.stopPropagation(); toggle(); };
       PC.sents = mk('div', 'pc-sents');
-      const sp = mk('div', 'pc-spd'), val = mk('span', 'val'), rl = mkRuler((v) => { S.rate = Math.round(clamp01(v - 0.5) * 20) / 20 + 0.5; audio.playbackRate = S.rate; panelSync(); }); sp.append(rl.rule, val); PC.spd = { kn: rl.kn, val };
+      const sp = mk('div', 'pc-spd'), val = mk('span', 'val'), rl = mkRuler((v) => { S.rate = Math.round(clamp01(v - 0.5) * 20) / 20 + 0.5; audio.playbackRate = S.rate; panelSync(); }); sp.append(rl.rule, val); PC.spd = { kn: rl.kn, val }; val.onclick = (e) => { if (!matchMedia('(max-width:451px)').matches) return; e.stopPropagation(); const steps = [0.75, 1, 1.25], i = steps.findIndex((v) => v > S.rate + 0.01); S.rate = steps[i < 0 ? 0 : i]; audio.playbackRate = S.rate; panelSync(); };          // 窄屏收起语速尺，点“1.0×”换一档
       const fold = mk('button', 'pc-fold'); fold.title = '收起 / 展开文字'; fold.innerHTML = ICON.fold; fold.onclick = (e) => { e.stopPropagation(); PC.min = !PC.min; panelSync(); };
       bar.append(PC.play, PC.sents, sp, fold); el.append(txt, bar); el.addEventListener('pointerdown', (e) => e.stopPropagation()); el.addEventListener('wheel', (e) => e.stopPropagation(), { passive: true });
       document.body.appendChild(el); addEventListener('resize', pcPlace); pcPlace();
@@ -2964,6 +2997,7 @@ function rain(ctx, dest, { level = 0.4 } = {}) {
         for (const g of PC.segs) { const a = startOf(g.a), b = endOf(g.b), k = clamp01((OV.readT - a) / Math.max(0.01, b - a)); g.fl.style.width = `${Math.round(k * 100)}%`; g.sg.classList.toggle('on', S.mode !== 'idle' && sentOf(g.a) === S.si); }
         const pk = WC.live?.p, pk2 = WC.pinned?.p;
         for (const [p, sp] of PC.words) { const read = startOf(p) <= OV.readT + 0.01, ref = refOf(p); sp.className = ['w', read ? '' : 'unread', chunk.includes(p) ? 'now' : '', OV.tap && OV.tap.includes(p) ? 'tap' : '', p === pk || p === pk2 ? 'pk' : '', WC.rel && WC.rel.has(p) ? 'rel' : ''].filter(Boolean).join(' '); } PC.el.style.setProperty('--sel', WC.col || '#ffd27a');
+        { const tx = PC.txt, cur = chunk.length ? PC.words.get(chunk[0]) : null; if (tx && cur && tx.scrollHeight > tx.clientHeight + 2 && cur !== PC.scrolledTo) { PC.scrolledTo = cur; const y = cur.offsetTop - tx.offsetTop, h = tx.clientHeight; if (y < tx.scrollTop || y + cur.offsetHeight > tx.scrollTop + h) tx.scrollTo({ top: Math.max(0, y - h * 0.3), behavior: 'smooth' }); } }          /* 段落长、卡里装不下时，正在读的那一行滚到看得见的地方 */
         for (const st of PC.stars) st.el.classList.toggle('off', !(endOf(st.last) <= OV.readT + 0.05) || S.mode === 'idle');
       }
       for (const st of PNL.stars) { st.el.classList.toggle('off', !(endOf(st.last) <= OV.readT + 0.05) || S.mode === 'idle'); st.el.classList.toggle('lit', EXP.on && EXP.si === st.si); }
