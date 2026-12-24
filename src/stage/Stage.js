@@ -23,6 +23,7 @@ export class Stage {
     const bg = this.theme === 'day' ? 0xe9e1d3 : 0x2a211b;
     scene.background = new THREE.Color(bg);
     scene.fog = new THREE.Fog(bg, this.theme === 'day' ? 7 : 9, this.theme === 'day' ? 18 : 22);
+    this.fog = scene.fog; this.fog0 = [scene.fog.near, scene.fog.far];
     document.body.classList.add(`theme-${this.theme}`);
 
     this.camera = new THREE.PerspectiveCamera(30, 1, 0.02, 60);
@@ -243,6 +244,12 @@ export class Stage {
       const target = r.cur.target.clone().add(u.cur.pan);
       this.camera.position.copy(target).addScaledVector(tmp, r.cur.dist * u.cur.zoom);
       this.camera.lookAt(target);
+      // 雾跟着镜头往后退（只在书里，main.js 打开）：手机竖屏上镜头要退得很远才装得下，雾还从老地方起，看的东西就蒙上一层白。电脑和横屏镜头近，退 0，和原来一样
+      if (this.fogFollows && this.scene.fog === this.fog) {
+        this._fogK = Math.min(1, (this._fogK || 0) + dt * 2.5);          // 从书桌拿书进来的那一刻慢慢接上，不一下子变
+        const e = Math.max(0, r.cur.dist - this.fog0[0]) * this._fogK;
+        if (e !== (this._fogE || 0)) { this._fogE = e; this.fog.near = this.fog0[0] + e; this.fog.far = this.fog0[1] + e; }
+      }
       // 面板占了屏幕一侧（或手机上的下半屏）时，用视口偏移把画面中心挪到空出来的那块
       const off = this._offset(dt);
       if (Math.abs(off.x) > 0.5 || Math.abs(off.y) > 0.5) this.camera.setViewOffset(viewport.width, viewport.height, -off.x, off.y, viewport.width, viewport.height);

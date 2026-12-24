@@ -53,6 +53,7 @@ async function bootBook(id, { stage = null, handoff = null } = {}) {
   document.title = `活页课本 · ${content.full}`;
 
   stage ||= new Stage($('#c'));
+  stage.fogFollows = true;
   const source = await createPageSource(content, manifest);
   const textures = new PageTextures(source, manifest.pageCount, stage.renderer);
   mountImport({ content, manifest, source });
