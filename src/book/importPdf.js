@@ -43,6 +43,12 @@ export function mountImport({ content, manifest, source }) {
     acts(['导入 PDF', () => input.click()], ['不用了', () => { localStorage.setItem(QUIET, '1'); hide(); }, true]));
   const say = (text, ...bs) => show(false, el('p', { innerHTML: text }), bs.length ? acts(...bs) : null);
 
+  // 换了课本要刷新一次：刷新完翻回刚才开着的那张活页。不然只剩书页，会以为活页没了
+  const reload = () => {
+    const a = window.__lb?.live?.active, id = !a?.closing && a?.spot?.lesson;
+    if (id && new URLSearchParams(location.hash.slice(1)).get('live') !== id) try { history.replaceState(null, '', `#live=${encodeURIComponent(id)}`); } catch { /* 改不了地址就停在这一页 */ }
+    location.reload();
+  };
   const save = async (file, n) => {
     say('正在保存到这台电脑……');
     try {
@@ -53,7 +59,7 @@ export function mountImport({ content, manifest, source }) {
       return say('浏览器未能保存教材。请检查可用空间，并在普通浏览窗口中重试。', ['重新选择', () => input.click()], ['关闭', hide, true]);
     }
     say('导入好了，正在打开……');
-    setTimeout(() => location.reload(), 400);
+    setTimeout(reload, 400);
   };
   const doImport = async (file) => {
     if (!file || !/pdf$/i.test(file.type || file.name)) return say('请选择课本的 PDF 文件。', ['重新选择', () => input.click()], ['关闭', hide, true]);
@@ -77,7 +83,7 @@ export function mountImport({ content, manifest, source }) {
     if (!imported) return offer(false);
     if (bundled) return show(false, el('p', { textContent: `用的是离线包里带的教材 PDF：${short}。` }), acts(['换一份', () => input.click()], ['关闭', hide, true]));
     show(false, el('p', { textContent: `用的是导入的教材 PDF：${short}。只在本机使用。` }),
-      acts(['换一份', () => input.click()], ['移除', async () => { await removePdf(content.id); location.reload(); }, true], ['关闭', hide, true]));
+      acts(['换一份', () => input.click()], ['移除', async () => { await removePdf(content.id); reload(); }, true], ['关闭', hide, true]));
   };
   input.onchange = () => { const f = input.files?.[0]; input.value = ''; doImport(f); };
   addEventListener('dragover', (e) => { if ([...(e.dataTransfer?.items || [])].some((x) => x.kind === 'file')) e.preventDefault(); });
