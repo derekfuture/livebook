@@ -1,0 +1,3924 @@
+{
+ "p1": {
+  "0": {
+   "w": "Healthy",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/ˈhelθi/",
+   "mean": "健康的",
+   "se": "定语",
+   "lk": [
+    [
+     1,
+     "subject · 主语"
+    ]
+   ],
+   "ch": "healthy eating 健康饮食"
+  },
+  "1": {
+   "w": "eating",
+   "pos": "noun",
+   "posL": "Gerund · 动名词（作名词用）",
+   "ipa": "/ˈiːtɪŋ/",
+   "mean": "饮食；吃（动名词，像名词一样用）",
+   "se": "主语",
+   "lk": [
+    [
+     0,
+     "attribute · 定语"
+    ],
+    [
+     2,
+     "linking verb · 系动词"
+    ],
+    [
+     3,
+     "predicative · 表语"
+    ]
+   ],
+   "ch": "healthy eating 健康饮食",
+   "wb": "eat（吃）+ -ing → eating 饮食；吃"
+  },
+  "2": {
+   "w": "is",
+   "pos": "verb",
+   "posL": "Linking Verb (Present Tense) · 系动词（一般现在时）",
+   "ipa": "/ɪz/",
+   "mean": "是",
+   "se": "系动词",
+   "lk": [
+    [
+     1,
+     "subject · 主语"
+    ],
+    [
+     3,
+     "predicative · 表语"
+    ]
+   ]
+  },
+  "3": {
+   "w": "important",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/ɪmˈpɔːtnt/",
+   "mean": "重要的",
+   "se": "表语",
+   "lk": [
+    [
+     2,
+     "linking verb · 系动词"
+    ],
+    [
+     9,
+     "adverbial · 状语",
+     "for a healthy body and mind",
+     "状语"
+    ]
+   ],
+   "ch": "be important for … 对……重要"
+  },
+  "4": {
+   "w": "for",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/fə/",
+   "mean": "对……来说",
+   "se": "介词",
+   "lk": [
+    [
+     7,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     9,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     3,
+     "predicative · 表语"
+    ]
+   ],
+   "ch": "be important for … 对……重要"
+  },
+  "5": {
+   "w": "a",
+   "pos": "det",
+   "posL": "Indefinite Article · 不定冠词",
+   "ipa": "/ə/",
+   "mean": "一个",
+   "se": "冠词",
+   "lk": [
+    [
+     7,
+     "object of a preposition · 介词宾语"
+    ]
+   ]
+  },
+  "6": {
+   "w": "healthy",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/ˈhelθi/",
+   "mean": "健康的",
+   "se": "定语",
+   "lk": [
+    [
+     7,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     9,
+     "object of a preposition · 介词宾语"
+    ]
+   ],
+   "ch": "a healthy body and mind 健康的身体和头脑"
+  },
+  "7": {
+   "w": "body",
+   "pos": "noun",
+   "posL": "Noun (Countable) · 可数名词",
+   "ipa": "/ˈbɒdi/",
+   "mean": "身体",
+   "se": "介词宾语",
+   "lk": [
+    [
+     4,
+     "preposition · 介词"
+    ],
+    [
+     6,
+     "attribute · 定语"
+    ],
+    [
+     9,
+     "object of a preposition · 介词宾语",
+     "body and mind",
+     "介词宾语"
+    ]
+   ],
+   "ch": "a healthy body and mind 健康的身心"
+  },
+  "8": {
+   "w": "and",
+   "pos": "conj",
+   "posL": "Coordinating Conjunction · 并列连词",
+   "ipa": "/ənd/",
+   "mean": "和",
+   "se": "连词",
+   "lk": [
+    [
+     7,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     9,
+     "object of a preposition · 介词宾语"
+    ]
+   ]
+  },
+  "9": {
+   "w": "mind.",
+   "pos": "noun",
+   "posL": "Noun (Countable) · 可数名词",
+   "ipa": "/maɪnd/",
+   "mean": "头脑；精神",
+   "se": "介词宾语",
+   "lk": [
+    [
+     4,
+     "preposition · 介词"
+    ],
+    [
+     7,
+     "object of a preposition · 介词宾语",
+     "body and mind",
+     "介词宾语"
+    ]
+   ],
+   "ch": "body and mind 身心（身体和精神）"
+  },
+  "10": {
+   "w": "Both",
+   "pos": "conj",
+   "posL": "Correlative Conjunction · 关联连词（both … and …）",
+   "ipa": "/bəʊθ/",
+   "mean": "（both … and …：……和……都）",
+   "se": "连词",
+   "lk": [
+    [
+     14,
+     "conjunction · 连词"
+    ],
+    [
+     13,
+     "subject · 主语",
+     "what we eat",
+     "主语"
+    ],
+    [
+     17,
+     "subject · 主语",
+     "how we eat",
+     "主语"
+    ]
+   ],
+   "ch": "both A and B：A 和 B 都（作主语时谓语用复数 are）"
+  },
+  "11": {
+   "w": "what",
+   "pos": "pron",
+   "posL": "Pronoun · 代词（what 引出从句：……的东西）",
+   "ipa": "/wɒt/",
+   "mean": "……的东西（what we eat：我们吃的东西）",
+   "se": "宾语",
+   "lk": [
+    [
+     13,
+     "subject · 主语",
+     "what we eat",
+     "主语"
+    ],
+    [
+     18,
+     "linking verb · 系动词"
+    ]
+   ],
+   "ch": "what we eat 我们吃什么（吃的东西）"
+  },
+  "12": {
+   "w": "we",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/wiː/",
+   "mean": "我们（泛指：大家）",
+   "se": "主语",
+   "lk": [
+    [
+     13,
+     "predicate · 谓语"
+    ],
+    [
+     13,
+     "subject · 主语",
+     "what we eat",
+     "主语"
+    ]
+   ]
+  },
+  "13": {
+   "w": "eat",
+   "pos": "verb",
+   "posL": "Verb (Present Tense) · 动词（一般现在时）",
+   "ipa": "/iːt/",
+   "mean": "吃",
+   "se": "谓语",
+   "lk": [
+    [
+     12,
+     "subject · 主语"
+    ],
+    [
+     11,
+     "object · 宾语"
+    ],
+    [
+     13,
+     "subject · 主语",
+     "what we eat",
+     "主语"
+    ]
+   ],
+   "ch": "what we eat 我们吃的东西"
+  },
+  "14": {
+   "w": "and",
+   "pos": "conj",
+   "posL": "Coordinating Conjunction · 并列连词",
+   "ipa": "/ənd/",
+   "mean": "和（both … and …）",
+   "se": "连词",
+   "lk": [
+    [
+     10,
+     "conjunction · 连词"
+    ]
+   ],
+   "ch": "both A and B：A 和 B 都"
+  },
+  "15": {
+   "w": "how",
+   "pos": "adv",
+   "posL": "Adverb · 副词（how 引出从句：怎样……）",
+   "ipa": "/haʊ/",
+   "mean": "怎样（how we eat：我们怎么吃）",
+   "se": "状语",
+   "lk": [
+    [
+     17,
+     "subject · 主语",
+     "how we eat",
+     "主语"
+    ],
+    [
+     17,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "how we eat 我们怎么吃（吃饭的方式、习惯）"
+  },
+  "16": {
+   "w": "we",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/wiː/",
+   "mean": "我们（泛指：大家）",
+   "se": "主语",
+   "lk": [
+    [
+     17,
+     "predicate · 谓语"
+    ],
+    [
+     17,
+     "subject · 主语",
+     "how we eat",
+     "主语"
+    ]
+   ]
+  },
+  "17": {
+   "w": "eat",
+   "pos": "verb",
+   "posL": "Verb (Present Tense) · 动词（一般现在时）",
+   "ipa": "/iːt/",
+   "mean": "吃",
+   "se": "谓语",
+   "lk": [
+    [
+     16,
+     "subject · 主语"
+    ],
+    [
+     15,
+     "adverbial · 状语"
+    ],
+    [
+     17,
+     "subject · 主语",
+     "how we eat",
+     "主语"
+    ]
+   ],
+   "ch": "how we eat 我们怎么吃"
+  },
+  "18": {
+   "w": "are",
+   "pos": "verb",
+   "posL": "Linking Verb (Present Tense) · 系动词（一般现在时）",
+   "ipa": "/ɑː/",
+   "mean": "是（两件事一起作主语，用 are）",
+   "se": "系动词",
+   "lk": [
+    [
+     13,
+     "subject · 主语",
+     "what we eat",
+     "主语"
+    ],
+    [
+     17,
+     "subject · 主语",
+     "how we eat",
+     "主语"
+    ],
+    [
+     19,
+     "predicative · 表语"
+    ]
+   ]
+  },
+  "19": {
+   "w": "important!",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/ɪmˈpɔːtnt/",
+   "mean": "重要的",
+   "se": "表语",
+   "lk": [
+    [
+     18,
+     "linking verb · 系动词"
+    ]
+   ]
+  }
+ },
+ "p2": {
+  "0": {
+   "w": "For",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/fə/",
+   "mean": "（for example：例如）",
+   "se": "状语",
+   "lk": [
+    [
+     1,
+     "adverbial · 状语",
+     "For example",
+     "状语"
+    ]
+   ],
+   "ch": "for example 例如（举例子）"
+  },
+  "1": {
+   "w": "example,",
+   "pos": "noun",
+   "posL": "Noun (Countable) · 可数名词",
+   "ipa": "/ɪɡˈzɑːmpl/",
+   "mean": "例子（for example：例如）",
+   "se": "状语",
+   "lk": [
+    [
+     0,
+     "adverbial · 状语",
+     "For example",
+     "状语"
+    ]
+   ],
+   "ch": "for example 例如（举例子）"
+  },
+  "2": {
+   "w": "some",
+   "pos": "det",
+   "posL": "Quantifier · 数量限定词",
+   "ipa": "/sʌm/",
+   "mean": "有些",
+   "se": "限定词",
+   "lk": [
+    [
+     3,
+     "subject · 主语"
+    ]
+   ],
+   "ch": "some people 有些人"
+  },
+  "3": {
+   "w": "people",
+   "pos": "noun",
+   "posL": "Noun (Plural) · 可数名词复数",
+   "ipa": "/ˈpiːpl/",
+   "mean": "人；人们（people 本身就是复数）",
+   "se": "主语",
+   "lk": [
+    [
+     2,
+     "determiner · 限定词"
+    ],
+    [
+     4,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "some people 有些人",
+   "wb": "person 一个人 → people 人们"
+  },
+  "4": {
+   "w": "have",
+   "pos": "verb",
+   "posL": "Verb (Present Tense) · 动词（一般现在时）",
+   "ipa": "/hæv/",
+   "mean": "吃",
+   "se": "谓语",
+   "lk": [
+    [
+     3,
+     "subject · 主语"
+    ],
+    [
+     6,
+     "object · 宾语",
+     "fast food",
+     "宾语"
+    ],
+    [
+     8,
+     "time adverbial · 时间状语",
+     "every week",
+     "时间状语"
+    ]
+   ],
+   "ch": "have fast food 吃快餐（have 在这里是“吃”）"
+  },
+  "5": {
+   "w": "fast",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/fɑːst/",
+   "mean": "快的（fast food：快餐）",
+   "se": "定语",
+   "lk": [
+    [
+     6,
+     "object · 宾语",
+     "fast food",
+     "宾语"
+    ]
+   ],
+   "ch": "fast food 快餐"
+  },
+  "6": {
+   "w": "food",
+   "pos": "noun",
+   "posL": "Noun (Uncountable) · 不可数名词",
+   "ipa": "/fuːd/",
+   "mean": "食物（fast food：快餐）",
+   "se": "宾语",
+   "lk": [
+    [
+     4,
+     "predicate · 谓语"
+    ],
+    [
+     5,
+     "attribute · 定语"
+    ],
+    [
+     6,
+     "object · 宾语",
+     "fast food",
+     "宾语"
+    ]
+   ],
+   "ch": "fast food 快餐（不可数）"
+  },
+  "7": {
+   "w": "every",
+   "pos": "det",
+   "posL": "Quantifier · 数量限定词",
+   "ipa": "/ˈevri/",
+   "mean": "每个",
+   "se": "限定词",
+   "lk": [
+    [
+     8,
+     "time adverbial · 时间状语",
+     "every week",
+     "时间状语"
+    ]
+   ],
+   "ch": "every week 每周"
+  },
+  "8": {
+   "w": "week.",
+   "pos": "noun",
+   "posL": "Noun (Countable) · 可数名词",
+   "ipa": "/wiːk/",
+   "mean": "周；星期",
+   "se": "时间状语",
+   "lk": [
+    [
+     7,
+     "determiner · 限定词"
+    ],
+    [
+     8,
+     "time adverbial · 时间状语",
+     "every week",
+     "时间状语"
+    ],
+    [
+     4,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "every week 每周（说多久一次）"
+  },
+  "9": {
+   "w": "It",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/ɪt/",
+   "mean": "它（快餐）",
+   "se": "主语",
+   "lk": [
+    [
+     10,
+     "linking verb · 系动词"
+    ],
+    [
+     6,
+     "referent · 指代对象",
+     "food",
+     "指代对象"
+    ]
+   ]
+  },
+  "10": {
+   "w": "is",
+   "pos": "verb",
+   "posL": "Linking Verb (Present Tense) · 系动词（一般现在时）",
+   "ipa": "/ɪz/",
+   "mean": "是",
+   "se": "系动词",
+   "lk": [
+    [
+     9,
+     "subject · 主语"
+    ],
+    [
+     11,
+     "predicative · 表语"
+    ],
+    [
+     13,
+     "predicative · 表语"
+    ]
+   ]
+  },
+  "11": {
+   "w": "easy",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/ˈiːzi/",
+   "mean": "容易的；方便的",
+   "se": "表语",
+   "lk": [
+    [
+     10,
+     "linking verb · 系动词"
+    ],
+    [
+     12,
+     "conjunction · 连词"
+    ]
+   ],
+   "ch": "easy and delicious 方便又好吃"
+  },
+  "12": {
+   "w": "and",
+   "pos": "conj",
+   "posL": "Coordinating Conjunction · 并列连词",
+   "ipa": "/ənd/",
+   "mean": "和；又",
+   "se": "连词",
+   "lk": [
+    [
+     11,
+     "predicative · 表语"
+    ],
+    [
+     13,
+     "predicative · 表语"
+    ]
+   ]
+  },
+  "13": {
+   "w": "delicious!",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/dɪˈlɪʃəs/",
+   "mean": "美味的；好吃的",
+   "se": "表语",
+   "lk": [
+    [
+     10,
+     "linking verb · 系动词"
+    ],
+    [
+     12,
+     "conjunction · 连词"
+    ]
+   ],
+   "ch": "easy and delicious 方便又好吃"
+  },
+  "14": {
+   "w": "But",
+   "pos": "conj",
+   "posL": "Coordinating Conjunction · 并列连词（表转折）",
+   "ipa": "/bət/",
+   "mean": "但是",
+   "se": "连词",
+   "lk": [
+    [
+     13,
+     "predicative · 表语"
+    ],
+    [
+     17,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "But 转折：方便好吃，但是……"
+  },
+  "15": {
+   "w": "it",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/ɪt/",
+   "mean": "它（快餐）",
+   "se": "主语",
+   "lk": [
+    [
+     17,
+     "predicate · 谓语"
+    ],
+    [
+     6,
+     "referent · 指代对象",
+     "food",
+     "指代对象"
+    ]
+   ]
+  },
+  "16": {
+   "w": "often",
+   "pos": "adv",
+   "posL": "Adverb of Frequency · 频度副词",
+   "ipa": "/ˈɒfn/",
+   "mean": "经常",
+   "se": "状语",
+   "lk": [
+    [
+     17,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "频度副词放在实义动词前面：often has"
+  },
+  "17": {
+   "w": "has",
+   "pos": "verb",
+   "posL": "Verb (Present Tense, Third Person Singular) · 动词第三人称单数（一般现在时）",
+   "ipa": "/hæz/",
+   "mean": "有；含有",
+   "se": "谓语",
+   "lk": [
+    [
+     15,
+     "subject · 主语"
+    ],
+    [
+     16,
+     "adverbial · 状语"
+    ],
+    [
+     20,
+     "object · 宾语"
+    ],
+    [
+     21,
+     "object · 宾语"
+    ],
+    [
+     23,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "have lots of … 含有许多……"
+  },
+  "18": {
+   "w": "lots",
+   "pos": "noun",
+   "posL": "Noun · 名词（lots of 许多）",
+   "ipa": "/lɒts/",
+   "mean": "（lots of：许多）",
+   "se": "定语",
+   "lk": [
+    [
+     19,
+     "attribute · 定语",
+     "lots of",
+     "定语"
+    ],
+    [
+     20,
+     "object · 宾语"
+    ],
+    [
+     23,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "lots of + 不可数名词或可数名词复数：许多（lots of salt 许多盐）"
+  },
+  "19": {
+   "w": "of",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/əv/",
+   "mean": "（lots of：许多）",
+   "se": "定语",
+   "lk": [
+    [
+     18,
+     "attribute · 定语",
+     "lots of",
+     "定语"
+    ],
+    [
+     20,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "lots of + 不可数名词或可数名词复数：许多（lots of salt 许多盐）"
+  },
+  "20": {
+   "w": "salt,",
+   "pos": "noun",
+   "posL": "Noun (Uncountable) · 不可数名词",
+   "ipa": "/sɔːlt/",
+   "mean": "盐",
+   "se": "宾语",
+   "lk": [
+    [
+     17,
+     "predicate · 谓语"
+    ],
+    [
+     19,
+     "attribute · 定语",
+     "lots of",
+     "定语"
+    ],
+    [
+     21,
+     "object · 宾语"
+    ],
+    [
+     23,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "lots of salt 许多盐（不可数：说多少，不说几个）"
+  },
+  "21": {
+   "w": "fat,",
+   "pos": "noun",
+   "posL": "Noun (Uncountable) · 不可数名词",
+   "ipa": "/fæt/",
+   "mean": "脂肪",
+   "se": "宾语",
+   "lk": [
+    [
+     17,
+     "predicate · 谓语"
+    ],
+    [
+     19,
+     "attribute · 定语",
+     "lots of",
+     "定语"
+    ],
+    [
+     20,
+     "object · 宾语"
+    ],
+    [
+     23,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "lots of fat 许多脂肪（fat 作名词不可数；作形容词是“胖的”）"
+  },
+  "22": {
+   "w": "and",
+   "pos": "conj",
+   "posL": "Coordinating Conjunction · 并列连词",
+   "ipa": "/ənd/",
+   "mean": "和",
+   "se": "连词",
+   "lk": [
+    [
+     21,
+     "object · 宾语"
+    ],
+    [
+     23,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "salt, fat, and sugar：三样并列，最后一样前用 and"
+  },
+  "23": {
+   "w": "sugar.",
+   "pos": "noun",
+   "posL": "Noun (Uncountable) · 不可数名词",
+   "ipa": "/ˈʃʊɡə/",
+   "mean": "糖",
+   "se": "宾语",
+   "lk": [
+    [
+     17,
+     "predicate · 谓语"
+    ],
+    [
+     19,
+     "attribute · 定语",
+     "lots of",
+     "定语"
+    ],
+    [
+     20,
+     "object · 宾语"
+    ],
+    [
+     21,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "lots of sugar 许多糖（不可数）"
+  },
+  "24": {
+   "w": "That",
+   "pos": "pron",
+   "posL": "Demonstrative Pronoun · 指示代词",
+   "ipa": "/ðæt/",
+   "mean": "那（指上一句：快餐里盐、脂肪、糖多）",
+   "se": "主语",
+   "lk": [
+    [
+     25,
+     "predicate · 谓语"
+    ],
+    [
+     23,
+     "referent · 指代对象",
+     "lots of salt, fat, and sugar",
+     "指代对象"
+    ]
+   ]
+  },
+  "25": {
+   "w": "makes",
+   "pos": "verb",
+   "posL": "Verb (Present Tense, Third Person Singular) · 动词第三人称单数（一般现在时）",
+   "ipa": "/meɪks/",
+   "mean": "使；让",
+   "se": "谓语",
+   "lk": [
+    [
+     24,
+     "subject · 主语"
+    ],
+    [
+     26,
+     "object · 宾语"
+    ],
+    [
+     29,
+     "object complement · 宾语补足语",
+     "put on weight",
+     "宾语补足语"
+    ]
+   ],
+   "ch": "make sb do sth 让某人做某事（do 用原形）"
+  },
+  "26": {
+   "w": "us",
+   "pos": "pron",
+   "posL": "Object Pronoun · 宾格代词",
+   "ipa": "/ʌs/",
+   "mean": "我们（泛指：大家）",
+   "se": "宾语",
+   "lk": [
+    [
+     25,
+     "predicate · 谓语"
+    ],
+    [
+     29,
+     "object complement · 宾语补足语",
+     "put on weight",
+     "宾语补足语"
+    ]
+   ],
+   "ch": "make us put on weight 让我们长胖"
+  },
+  "27": {
+   "w": "put",
+   "pos": "verb",
+   "posL": "Verb · 动词原形（make sb do sth）",
+   "ipa": "/pʊt/",
+   "mean": "（put on weight：长胖）",
+   "se": "宾语补足语",
+   "lk": [
+    [
+     29,
+     "object complement · 宾语补足语",
+     "put on weight",
+     "宾语补足语"
+    ],
+    [
+     26,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "put on weight 体重增加；长胖"
+  },
+  "28": {
+   "w": "on",
+   "pos": "adv",
+   "posL": "Adverb · 副词（短语里的小品词）",
+   "ipa": "/ɒn/",
+   "mean": "（put on weight：长胖）",
+   "se": "宾语补足语",
+   "lk": [
+    [
+     29,
+     "object complement · 宾语补足语",
+     "put on weight",
+     "宾语补足语"
+    ]
+   ],
+   "ch": "put on weight 体重增加；长胖"
+  },
+  "29": {
+   "w": "weight.",
+   "pos": "noun",
+   "posL": "Noun (Uncountable) · 不可数名词",
+   "ipa": "/weɪt/",
+   "mean": "体重",
+   "se": "宾语补足语",
+   "lk": [
+    [
+     27,
+     "object complement · 宾语补足语"
+    ],
+    [
+     29,
+     "object complement · 宾语补足语",
+     "put on weight",
+     "宾语补足语"
+    ]
+   ],
+   "ch": "put on weight 长胖（weight 不可数）"
+  },
+  "30": {
+   "w": "Eating",
+   "pos": "verb",
+   "posL": "Gerund · 动名词",
+   "ipa": "/ˈiːtɪŋ/",
+   "mean": "吃（动名词，带着后面的词一起作主语）",
+   "se": "主语",
+   "lk": [
+    [
+     32,
+     "object · 宾语",
+     "fast food",
+     "宾语"
+    ],
+    [
+     38,
+     "adverbial · 状语",
+     "too often",
+     "状语"
+    ],
+    [
+     40,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "eating fast food too often 太常吃快餐（动名词短语作主语）",
+   "wb": "eat + -ing → eating"
+  },
+  "31": {
+   "w": "fast",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/fɑːst/",
+   "mean": "快的（fast food：快餐）",
+   "se": "定语",
+   "lk": [
+    [
+     32,
+     "object · 宾语",
+     "fast food",
+     "宾语"
+    ]
+   ],
+   "ch": "fast food 快餐"
+  },
+  "32": {
+   "w": "food",
+   "pos": "noun",
+   "posL": "Noun (Uncountable) · 不可数名词",
+   "ipa": "/fuːd/",
+   "mean": "食物（fast food：快餐）",
+   "se": "宾语",
+   "lk": [
+    [
+     30,
+     "subject · 主语"
+    ],
+    [
+     31,
+     "attribute · 定语"
+    ],
+    [
+     36,
+     "attribute · 定语",
+     "like pizza and hamburgers",
+     "定语"
+    ]
+   ],
+   "ch": "fast food like pizza and hamburgers 像比萨、汉堡这样的快餐"
+  },
+  "33": {
+   "w": "like",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/laɪk/",
+   "mean": "像；比如",
+   "se": "介词",
+   "lk": [
+    [
+     34,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     36,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     32,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "like pizza and hamburgers 像比萨和汉堡这样的（举例）"
+  },
+  "34": {
+   "w": "pizza",
+   "pos": "noun",
+   "posL": "Noun (Uncountable) · 不可数名词",
+   "ipa": "/ˈpiːtsə/",
+   "mean": "比萨饼",
+   "se": "介词宾语",
+   "lk": [
+    [
+     33,
+     "preposition · 介词"
+    ],
+    [
+     36,
+     "object of a preposition · 介词宾语"
+    ]
+   ],
+   "ch": "pizza 泛指这种食物时不可数（like pizza）；整个饼可数（a pizza），一块说 a piece of pizza"
+  },
+  "35": {
+   "w": "and",
+   "pos": "conj",
+   "posL": "Coordinating Conjunction · 并列连词",
+   "ipa": "/ənd/",
+   "mean": "和",
+   "se": "连词",
+   "lk": [
+    [
+     34,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     36,
+     "object of a preposition · 介词宾语"
+    ]
+   ]
+  },
+  "36": {
+   "w": "hamburgers",
+   "pos": "noun",
+   "posL": "Noun (Plural) · 可数名词复数",
+   "ipa": "/ˈhæmbɜːɡəz/",
+   "mean": "汉堡包（复数）",
+   "se": "介词宾语",
+   "lk": [
+    [
+     33,
+     "preposition · 介词"
+    ],
+    [
+     34,
+     "object of a preposition · 介词宾语"
+    ]
+   ],
+   "ch": "hamburger 可数：a hamburger、two hamburgers",
+   "wb": "hamburger → hamburgers（加 -s）"
+  },
+  "37": {
+   "w": "too",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/tuː/",
+   "mean": "太",
+   "se": "状语",
+   "lk": [
+    [
+     38,
+     "adverbial · 状语",
+     "too often",
+     "状语"
+    ]
+   ],
+   "ch": "too often 太经常"
+  },
+  "38": {
+   "w": "often",
+   "pos": "adv",
+   "posL": "Adverb of Frequency · 频度副词",
+   "ipa": "/ˈɒfn/",
+   "mean": "经常",
+   "se": "状语",
+   "lk": [
+    [
+     37,
+     "adverbial · 状语"
+    ],
+    [
+     38,
+     "adverbial · 状语",
+     "too often",
+     "状语"
+    ],
+    [
+     30,
+     "subject · 主语"
+    ]
+   ],
+   "ch": "too often 太经常；太频繁"
+  },
+  "39": {
+   "w": "may",
+   "pos": "aux",
+   "posL": "Modal Verb · 情态动词",
+   "ipa": "/meɪ/",
+   "mean": "可能",
+   "se": "情态动词",
+   "lk": [
+    [
+     40,
+     "predicate · 谓语"
+    ],
+    [
+     30,
+     "subject · 主语"
+    ]
+   ],
+   "ch": "may + 动词原形：可能会……（不是一定）"
+  },
+  "40": {
+   "w": "cause",
+   "pos": "verb",
+   "posL": "Verb · 动词原形（跟在情态动词或 don’t 后面）",
+   "ipa": "/kɔːz/",
+   "mean": "造成；导致",
+   "se": "谓语",
+   "lk": [
+    [
+     39,
+     "modal verb · 情态动词"
+    ],
+    [
+     30,
+     "subject · 主语"
+    ],
+    [
+     42,
+     "object · 宾语",
+     "heart problems",
+     "宾语"
+    ]
+   ],
+   "ch": "cause … problems 造成……问题"
+  },
+  "41": {
+   "w": "heart",
+   "pos": "noun",
+   "posL": "Noun as Modifier · 名词作定语",
+   "ipa": "/hɑːt/",
+   "mean": "心脏（作定语）",
+   "se": "定语",
+   "lk": [
+    [
+     42,
+     "object · 宾语",
+     "heart problems",
+     "宾语"
+    ]
+   ],
+   "ch": "heart problems 心脏问题；心脏病"
+  },
+  "42": {
+   "w": "problems",
+   "pos": "noun",
+   "posL": "Noun (Plural) · 可数名词复数",
+   "ipa": "/ˈprɒbləmz/",
+   "mean": "问题（复数）",
+   "se": "宾语",
+   "lk": [
+    [
+     40,
+     "predicate · 谓语"
+    ],
+    [
+     41,
+     "attribute · 定语"
+    ]
+   ],
+   "ch": "heart problems 心脏问题"
+  },
+  "43": {
+   "w": "later.",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/ˈleɪtə/",
+   "mean": "以后；后来",
+   "se": "时间状语",
+   "lk": [
+    [
+     40,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "可能不是现在，而是以后"
+  },
+  "44": {
+   "w": "If",
+   "pos": "conj",
+   "posL": "Subordinating Conjunction · 从属连词（引出条件状语从句）",
+   "ipa": "/ɪf/",
+   "mean": "如果",
+   "se": "连词",
+   "lk": [
+    [
+     50,
+     "adverbial clause · 状语从句",
+     "If you cook your own meals instead",
+     "状语从句"
+    ],
+    [
+     53,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "if 引出条件：先有这件事（if 从句），才有后面的结果（主句）"
+  },
+  "45": {
+   "w": "you",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/juː/",
+   "mean": "你（泛指：任何人）",
+   "se": "主语",
+   "lk": [
+    [
+     46,
+     "predicate · 谓语"
+    ],
+    [
+     50,
+     "adverbial clause · 状语从句",
+     "If you cook your own meals instead",
+     "状语从句"
+    ]
+   ]
+  },
+  "46": {
+   "w": "cook",
+   "pos": "verb",
+   "posL": "Verb (Present Tense) · 动词（一般现在时）",
+   "ipa": "/kʊk/",
+   "mean": "做饭；烹调",
+   "se": "谓语",
+   "lk": [
+    [
+     45,
+     "subject · 主语"
+    ],
+    [
+     49,
+     "object · 宾语",
+     "your own meals",
+     "宾语"
+    ],
+    [
+     50,
+     "adverbial · 状语"
+    ]
+   ],
+   "ch": "cook your own meals 自己做饭"
+  },
+  "47": {
+   "w": "your",
+   "pos": "det",
+   "posL": "Possessive Determiner · 形容词性物主代词",
+   "ipa": "/jɔː/",
+   "mean": "你的",
+   "se": "限定词",
+   "lk": [
+    [
+     49,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "your own … 你自己的……"
+  },
+  "48": {
+   "w": "own",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/əʊn/",
+   "mean": "自己的",
+   "se": "定语",
+   "lk": [
+    [
+     49,
+     "object · 宾语"
+    ],
+    [
+     47,
+     "determiner · 限定词"
+    ]
+   ],
+   "ch": "your own meals 你自己的饭菜"
+  },
+  "49": {
+   "w": "meals",
+   "pos": "noun",
+   "posL": "Noun (Plural) · 可数名词复数",
+   "ipa": "/miːlz/",
+   "mean": "一餐；一顿饭（复数）",
+   "se": "宾语",
+   "lk": [
+    [
+     46,
+     "predicate · 谓语"
+    ],
+    [
+     48,
+     "attribute · 定语"
+    ]
+   ],
+   "ch": "meal 可数：a meal、three meals"
+  },
+  "50": {
+   "w": "instead,",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/ɪnˈsted/",
+   "mean": "代替；（换成）这样做",
+   "se": "状语",
+   "lk": [
+    [
+     46,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "instead 代替：不吃快餐，换成自己做饭"
+  },
+  "51": {
+   "w": "you",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/juː/",
+   "mean": "你（泛指：任何人）",
+   "se": "主语",
+   "lk": [
+    [
+     52,
+     "modal verb · 情态动词"
+    ],
+    [
+     53,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "52": {
+   "w": "can",
+   "pos": "aux",
+   "posL": "Modal Verb · 情态动词",
+   "ipa": "/kən/",
+   "mean": "能",
+   "se": "情态动词",
+   "lk": [
+    [
+     53,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "can + 动词原形"
+  },
+  "53": {
+   "w": "make",
+   "pos": "verb",
+   "posL": "Verb · 动词原形（跟在情态动词或 don’t 后面）",
+   "ipa": "/meɪk/",
+   "mean": "做（饭菜）",
+   "se": "谓语",
+   "lk": [
+    [
+     51,
+     "subject · 主语"
+    ],
+    [
+     52,
+     "modal verb · 情态动词"
+    ],
+    [
+     56,
+     "object · 宾语",
+     "healthy balanced meals",
+     "宾语"
+    ],
+    [
+     50,
+     "adverbial clause · 状语从句",
+     "If you cook your own meals instead",
+     "状语从句"
+    ]
+   ],
+   "ch": "make meals 做饭菜"
+  },
+  "54": {
+   "w": "healthy",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/ˈhelθi/",
+   "mean": "健康的",
+   "se": "定语",
+   "lk": [
+    [
+     56,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "healthy balanced meals 健康均衡的饭菜"
+  },
+  "55": {
+   "w": "balanced",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/ˈbælənst/",
+   "mean": "均衡的；搭配合理的",
+   "se": "定语",
+   "lk": [
+    [
+     56,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "balanced meals 均衡的饭菜（荤素、主食搭配好）",
+   "wb": "balance（平衡）+ -ed → balanced 均衡的"
+  },
+  "56": {
+   "w": "meals.",
+   "pos": "noun",
+   "posL": "Noun (Plural) · 可数名词复数",
+   "ipa": "/miːlz/",
+   "mean": "一餐；一顿饭（复数）",
+   "se": "宾语",
+   "lk": [
+    [
+     53,
+     "predicate · 谓语"
+    ],
+    [
+     54,
+     "attribute · 定语"
+    ],
+    [
+     55,
+     "attribute · 定语"
+    ]
+   ],
+   "ch": "meal 可数：a meal、meals"
+  }
+ },
+ "p3": {
+  "0": {
+   "w": "Eating",
+   "pos": "verb",
+   "posL": "Gerund · 动名词",
+   "ipa": "/ˈiːtɪŋ/",
+   "mean": "吃（动名词，带着后面的词一起作主语）",
+   "se": "主语",
+   "lk": [
+    [
+     4,
+     "subject · 主语",
+     "Eating three meals a day",
+     "主语"
+    ],
+    [
+     5,
+     "linking verb · 系动词"
+    ]
+   ],
+   "ch": "eating three meals a day 一日三餐（动名词短语作主语，谓语用 is）"
+  },
+  "1": {
+   "w": "three",
+   "pos": "num",
+   "posL": "Number · 数词",
+   "ipa": "/θriː/",
+   "mean": "三",
+   "se": "定语",
+   "lk": [
+    [
+     2,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "three meals 三顿饭"
+  },
+  "2": {
+   "w": "meals",
+   "pos": "noun",
+   "posL": "Noun (Plural) · 可数名词复数",
+   "ipa": "/miːlz/",
+   "mean": "一餐；一顿饭（复数）",
+   "se": "宾语",
+   "lk": [
+    [
+     0,
+     "subject · 主语"
+    ],
+    [
+     1,
+     "attribute · 定语"
+    ]
+   ],
+   "ch": "three meals a day 一日三餐（meal 可数）"
+  },
+  "3": {
+   "w": "a",
+   "pos": "det",
+   "posL": "Indefinite Article · 不定冠词",
+   "ipa": "/ə/",
+   "mean": "每一（a day：每天）",
+   "se": "冠词",
+   "lk": [
+    [
+     4,
+     "adverbial · 状语",
+     "a day",
+     "状语"
+    ]
+   ],
+   "ch": "three meals a day 一天三顿（a 在这里是“每一”）"
+  },
+  "4": {
+   "w": "day",
+   "pos": "noun",
+   "posL": "Noun (Countable) · 可数名词",
+   "ipa": "/deɪ/",
+   "mean": "天",
+   "se": "状语",
+   "lk": [
+    [
+     3,
+     "article · 冠词"
+    ],
+    [
+     4,
+     "adverbial · 状语",
+     "a day",
+     "状语"
+    ],
+    [
+     0,
+     "subject · 主语"
+    ]
+   ],
+   "ch": "a day 每天；一天"
+  },
+  "5": {
+   "w": "is",
+   "pos": "verb",
+   "posL": "Linking Verb (Present Tense) · 系动词（一般现在时）",
+   "ipa": "/ɪz/",
+   "mean": "是（动名词短语作主语，用 is）",
+   "se": "系动词",
+   "lk": [
+    [
+     4,
+     "subject · 主语",
+     "Eating three meals a day",
+     "主语"
+    ],
+    [
+     6,
+     "predicative · 表语"
+    ]
+   ]
+  },
+  "6": {
+   "w": "important.",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/ɪmˈpɔːtnt/",
+   "mean": "重要的",
+   "se": "表语",
+   "lk": [
+    [
+     5,
+     "linking verb · 系动词"
+    ]
+   ]
+  },
+  "7": {
+   "w": "But",
+   "pos": "conj",
+   "posL": "Coordinating Conjunction · 并列连词（表转折）",
+   "ipa": "/bət/",
+   "mean": "但是",
+   "se": "连词",
+   "lk": [
+    [
+     6,
+     "predicative · 表语"
+    ],
+    [
+     11,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "But 转折：三餐重要，但是有人……"
+  },
+  "8": {
+   "w": "some",
+   "pos": "det",
+   "posL": "Quantifier · 数量限定词",
+   "ipa": "/sʌm/",
+   "mean": "有些",
+   "se": "限定词",
+   "lk": [
+    [
+     9,
+     "subject · 主语"
+    ]
+   ],
+   "ch": "some people 有些人"
+  },
+  "9": {
+   "w": "people",
+   "pos": "noun",
+   "posL": "Noun (Plural) · 可数名词复数",
+   "ipa": "/ˈpiːpl/",
+   "mean": "人；人们",
+   "se": "主语",
+   "lk": [
+    [
+     8,
+     "determiner · 限定词"
+    ],
+    [
+     11,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "some people 有些人"
+  },
+  "10": {
+   "w": "don’t",
+   "pos": "aux",
+   "posL": "Auxiliary Verb · 助动词（don’t = do not）",
+   "ipa": "/dəʊnt/",
+   "mean": "不（don’t = do not）",
+   "se": "助动词",
+   "lk": [
+    [
+     11,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "否定句：don’t + 动词原形"
+  },
+  "11": {
+   "w": "have",
+   "pos": "verb",
+   "posL": "Verb · 动词原形（跟在情态动词或 don’t 后面）",
+   "ipa": "/hæv/",
+   "mean": "吃（have breakfast：吃早饭）",
+   "se": "谓语",
+   "lk": [
+    [
+     9,
+     "subject · 主语"
+    ],
+    [
+     10,
+     "auxiliary verb · 助动词"
+    ],
+    [
+     12,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "have breakfast 吃早饭（不加 the 或 a）"
+  },
+  "12": {
+   "w": "breakfast.",
+   "pos": "noun",
+   "posL": "Noun (Uncountable) · 不可数名词",
+   "ipa": "/ˈbrekfəst/",
+   "mean": "早饭",
+   "se": "宾语",
+   "lk": [
+    [
+     11,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "have breakfast 吃早饭（三餐名词前一般不加冠词）",
+   "wb": "break（打破）+ fast（禁食）→ breakfast 早饭"
+  },
+  "13": {
+   "w": "Maybe",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/ˈmeɪbi/",
+   "mean": "也许",
+   "se": "状语",
+   "lk": [
+    [
+     16,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "maybe 也许（放在句首）"
+  },
+  "14": {
+   "w": "they",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/ðeɪ/",
+   "mean": "他们（不吃早饭的人）",
+   "se": "主语",
+   "lk": [
+    [
+     16,
+     "linking verb · 系动词"
+    ],
+    [
+     9,
+     "referent · 指代对象",
+     "people",
+     "指代对象"
+    ]
+   ]
+  },
+  "15": {
+   "w": "don’t",
+   "pos": "aux",
+   "posL": "Auxiliary Verb · 助动词（don’t = do not）",
+   "ipa": "/dəʊnt/",
+   "mean": "不（don’t = do not）",
+   "se": "助动词",
+   "lk": [
+    [
+     16,
+     "linking verb · 系动词"
+    ]
+   ],
+   "ch": "否定句：don’t + 动词原形"
+  },
+  "16": {
+   "w": "feel",
+   "pos": "verb",
+   "posL": "Linking Verb · 系动词原形",
+   "ipa": "/fiːl/",
+   "mean": "感觉",
+   "se": "系动词",
+   "lk": [
+    [
+     14,
+     "subject · 主语"
+    ],
+    [
+     15,
+     "auxiliary verb · 助动词"
+    ],
+    [
+     17,
+     "predicative · 表语"
+    ]
+   ],
+   "ch": "feel hungry 觉得饿（feel + 形容词）"
+  },
+  "17": {
+   "w": "hungry",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/ˈhʌŋɡri/",
+   "mean": "饿的",
+   "se": "表语",
+   "lk": [
+    [
+     16,
+     "linking verb · 系动词"
+    ]
+   ],
+   "ch": "feel hungry 觉得饿"
+  },
+  "18": {
+   "w": "in",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/ɪn/",
+   "mean": "在（in the morning：在早上）",
+   "se": "介词",
+   "lk": [
+    [
+     20,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     20,
+     "time adverbial · 时间状语",
+     "in the morning",
+     "时间状语"
+    ]
+   ],
+   "ch": "in the morning 在早上"
+  },
+  "19": {
+   "w": "the",
+   "pos": "det",
+   "posL": "Definite Article · 定冠词",
+   "ipa": "/ðə/",
+   "mean": "（in the morning：在早上）",
+   "se": "冠词",
+   "lk": [
+    [
+     20,
+     "object of a preposition · 介词宾语"
+    ]
+   ],
+   "ch": "in the morning 在早上"
+  },
+  "20": {
+   "w": "morning,",
+   "pos": "noun",
+   "posL": "Noun (Countable) · 可数名词",
+   "ipa": "/ˈmɔːnɪŋ/",
+   "mean": "早上",
+   "se": "介词宾语",
+   "lk": [
+    [
+     18,
+     "preposition · 介词"
+    ],
+    [
+     19,
+     "article · 冠词"
+    ],
+    [
+     18,
+     "time adverbial · 时间状语",
+     "in the morning",
+     "时间状语"
+    ]
+   ],
+   "ch": "in the morning 在早上"
+  },
+  "21": {
+   "w": "or",
+   "pos": "conj",
+   "posL": "Coordinating Conjunction · 并列连词（表选择）",
+   "ipa": "/ɔː/",
+   "mean": "或者",
+   "se": "连词",
+   "lk": [
+    [
+     16,
+     "linking verb · 系动词"
+    ],
+    [
+     23,
+     "linking verb · 系动词"
+    ]
+   ],
+   "ch": "or 连接两个可能的原因：不饿，或者太忙"
+  },
+  "22": {
+   "w": "they",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/ðeɪ/",
+   "mean": "他们（不吃早饭的人）",
+   "se": "主语",
+   "lk": [
+    [
+     23,
+     "linking verb · 系动词"
+    ],
+    [
+     9,
+     "referent · 指代对象",
+     "people",
+     "指代对象"
+    ]
+   ]
+  },
+  "23": {
+   "w": "are",
+   "pos": "verb",
+   "posL": "Linking Verb (Present Tense) · 系动词（一般现在时）",
+   "ipa": "/ɑː/",
+   "mean": "是",
+   "se": "系动词",
+   "lk": [
+    [
+     22,
+     "subject · 主语"
+    ],
+    [
+     25,
+     "predicative · 表语"
+    ]
+   ]
+  },
+  "24": {
+   "w": "too",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/tuː/",
+   "mean": "太（too … to：太……而不能）",
+   "se": "状语",
+   "lk": [
+    [
+     25,
+     "predicative · 表语"
+    ],
+    [
+     26,
+     "infinitive · 不定式"
+    ]
+   ],
+   "ch": "too + 形容词 + to do：太……而不能做……"
+  },
+  "25": {
+   "w": "busy",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/ˈbɪzi/",
+   "mean": "忙的",
+   "se": "表语",
+   "lk": [
+    [
+     23,
+     "linking verb · 系动词"
+    ],
+    [
+     24,
+     "adverbial · 状语"
+    ],
+    [
+     28,
+     "adverbial · 状语",
+     "to eat anything",
+     "状语"
+    ]
+   ],
+   "ch": "too busy to eat 忙得顾不上吃"
+  },
+  "26": {
+   "w": "to",
+   "pos": "part",
+   "posL": "Infinitive Marker · 不定式符号",
+   "ipa": "/tə/",
+   "mean": "（不定式符号；too … to）",
+   "se": "不定式",
+   "lk": [
+    [
+     28,
+     "adverbial · 状语",
+     "to eat anything",
+     "状语"
+    ],
+    [
+     24,
+     "adverbial · 状语"
+    ]
+   ],
+   "ch": "too … to …：太……而不能……"
+  },
+  "27": {
+   "w": "eat",
+   "pos": "verb",
+   "posL": "Verb · 动词原形（不定式）",
+   "ipa": "/iːt/",
+   "mean": "吃",
+   "se": "状语",
+   "lk": [
+    [
+     26,
+     "infinitive · 不定式"
+    ],
+    [
+     28,
+     "object · 宾语"
+    ],
+    [
+     28,
+     "adverbial · 状语",
+     "to eat anything",
+     "状语"
+    ]
+   ],
+   "ch": "too busy to eat anything 忙得什么都顾不上吃"
+  },
+  "28": {
+   "w": "anything.",
+   "pos": "pron",
+   "posL": "Indefinite Pronoun · 不定代词",
+   "ipa": "/ˈeniθɪŋ/",
+   "mean": "任何东西",
+   "se": "宾语",
+   "lk": [
+    [
+     27,
+     "adverbial · 状语"
+    ]
+   ],
+   "ch": "not … anything 什么都不（这里 too … to 已经是否定的意思）"
+  },
+  "29": {
+   "w": "But",
+   "pos": "conj",
+   "posL": "Coordinating Conjunction · 并列连词（表转折）",
+   "ipa": "/bət/",
+   "mean": "但是",
+   "se": "连词",
+   "lk": [
+    [
+     31,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "But 转折：不吃有原因，但是……"
+  },
+  "30": {
+   "w": "food",
+   "pos": "noun",
+   "posL": "Noun (Uncountable) · 不可数名词",
+   "ipa": "/fuːd/",
+   "mean": "食物",
+   "se": "主语",
+   "lk": [
+    [
+     31,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "food 一般不可数（指吃的东西）"
+  },
+  "31": {
+   "w": "gives",
+   "pos": "verb",
+   "posL": "Verb (Present Tense, Third Person Singular) · 动词第三人称单数（一般现在时）",
+   "ipa": "/ɡɪvz/",
+   "mean": "给",
+   "se": "谓语",
+   "lk": [
+    [
+     30,
+     "subject · 主语"
+    ],
+    [
+     32,
+     "indirect object · 间接宾语"
+    ],
+    [
+     33,
+     "direct object · 直接宾语"
+    ]
+   ],
+   "ch": "give sb sth 给某人某物"
+  },
+  "32": {
+   "w": "us",
+   "pos": "pron",
+   "posL": "Object Pronoun · 宾格代词",
+   "ipa": "/ʌs/",
+   "mean": "我们（泛指：大家）",
+   "se": "间接宾语",
+   "lk": [
+    [
+     31,
+     "predicate · 谓语"
+    ],
+    [
+     33,
+     "direct object · 直接宾语"
+    ]
+   ],
+   "ch": "give us energy 给我们能量"
+  },
+  "33": {
+   "w": "energy.",
+   "pos": "noun",
+   "posL": "Noun (Uncountable) · 不可数名词",
+   "ipa": "/ˈenədʒi/",
+   "mean": "能量；精力",
+   "se": "直接宾语",
+   "lk": [
+    [
+     31,
+     "predicate · 谓语"
+    ],
+    [
+     32,
+     "indirect object · 间接宾语"
+    ]
+   ],
+   "ch": "give sb energy 给某人能量（energy 不可数）"
+  },
+  "34": {
+   "w": "If",
+   "pos": "conj",
+   "posL": "Subordinating Conjunction · 从属连词（引出条件状语从句）",
+   "ipa": "/ɪf/",
+   "mean": "如果",
+   "se": "连词",
+   "lk": [
+    [
+     38,
+     "adverbial clause · 状语从句",
+     "If we don’t eat breakfast",
+     "状语从句"
+    ],
+    [
+     40,
+     "linking verb · 系动词"
+    ]
+   ],
+   "ch": "if 引出条件：先有这件事（if 从句），才有后面的结果（主句）"
+  },
+  "35": {
+   "w": "we",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/wiː/",
+   "mean": "我们（泛指：大家）",
+   "se": "主语",
+   "lk": [
+    [
+     37,
+     "predicate · 谓语"
+    ],
+    [
+     38,
+     "adverbial clause · 状语从句",
+     "If we don’t eat breakfast",
+     "状语从句"
+    ]
+   ]
+  },
+  "36": {
+   "w": "don’t",
+   "pos": "aux",
+   "posL": "Auxiliary Verb · 助动词（don’t = do not）",
+   "ipa": "/dəʊnt/",
+   "mean": "不（don’t = do not）",
+   "se": "助动词",
+   "lk": [
+    [
+     37,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "否定句：don’t + 动词原形"
+  },
+  "37": {
+   "w": "eat",
+   "pos": "verb",
+   "posL": "Verb · 动词原形（跟在情态动词或 don’t 后面）",
+   "ipa": "/iːt/",
+   "mean": "吃",
+   "se": "谓语",
+   "lk": [
+    [
+     35,
+     "subject · 主语"
+    ],
+    [
+     36,
+     "auxiliary verb · 助动词"
+    ],
+    [
+     38,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "eat breakfast 吃早饭"
+  },
+  "38": {
+   "w": "breakfast,",
+   "pos": "noun",
+   "posL": "Noun (Uncountable) · 不可数名词",
+   "ipa": "/ˈbrekfəst/",
+   "mean": "早饭",
+   "se": "宾语",
+   "lk": [
+    [
+     37,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "eat / have breakfast 吃早饭"
+  },
+  "39": {
+   "w": "it",
+   "pos": "pron",
+   "posL": "Pronoun · 代词（it 作形式主语）",
+   "ipa": "/ɪt/",
+   "mean": "（形式主语，真正的主语是 to feel sleepy）",
+   "se": "形式主语",
+   "lk": [
+    [
+     40,
+     "linking verb · 系动词"
+    ],
+    [
+     44,
+     "real subject · 真正的主语",
+     "to feel sleepy",
+     "真正的主语"
+    ]
+   ],
+   "ch": "It is easy to do …：做……很容易（it 先占主语的位置）"
+  },
+  "40": {
+   "w": "is",
+   "pos": "verb",
+   "posL": "Linking Verb (Present Tense) · 系动词（一般现在时）",
+   "ipa": "/ɪz/",
+   "mean": "是",
+   "se": "系动词",
+   "lk": [
+    [
+     39,
+     "formal subject · 形式主语"
+    ],
+    [
+     41,
+     "predicative · 表语"
+    ]
+   ]
+  },
+  "41": {
+   "w": "easy",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/ˈiːzi/",
+   "mean": "容易的",
+   "se": "表语",
+   "lk": [
+    [
+     40,
+     "linking verb · 系动词"
+    ],
+    [
+     44,
+     "real subject · 真正的主语",
+     "to feel sleepy",
+     "真正的主语"
+    ]
+   ],
+   "ch": "It is easy to … 很容易……"
+  },
+  "42": {
+   "w": "to",
+   "pos": "part",
+   "posL": "Infinitive Marker · 不定式符号",
+   "ipa": "/tə/",
+   "mean": "（不定式符号）",
+   "se": "不定式",
+   "lk": [
+    [
+     44,
+     "real subject · 真正的主语",
+     "to feel sleepy",
+     "真正的主语"
+    ]
+   ],
+   "ch": "It is easy to do …"
+  },
+  "43": {
+   "w": "feel",
+   "pos": "verb",
+   "posL": "Linking Verb · 系动词原形（不定式）",
+   "ipa": "/fiːl/",
+   "mean": "感觉",
+   "se": "真正的主语",
+   "lk": [
+    [
+     42,
+     "infinitive · 不定式"
+    ],
+    [
+     44,
+     "predicative · 表语"
+    ],
+    [
+     44,
+     "real subject · 真正的主语",
+     "to feel sleepy",
+     "真正的主语"
+    ]
+   ],
+   "ch": "feel sleepy 犯困（feel + 形容词）"
+  },
+  "44": {
+   "w": "sleepy.",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/ˈsliːpi/",
+   "mean": "困倦的；想睡的",
+   "se": "表语",
+   "lk": [
+    [
+     43,
+     "real subject · 真正的主语"
+    ]
+   ],
+   "ch": "feel sleepy 觉得困",
+   "wb": "sleep（睡觉）+ -y → sleepy 困倦的"
+  },
+  "45": {
+   "w": "It",
+   "pos": "pron",
+   "posL": "Pronoun · 代词（it 作形式主语）",
+   "ipa": "/ɪt/",
+   "mean": "（形式主语，真正的主语是 to focus on …）",
+   "se": "形式主语",
+   "lk": [
+    [
+     46,
+     "linking verb · 系动词"
+    ],
+    [
+     55,
+     "real subject · 真正的主语",
+     "to focus on our work or studies",
+     "真正的主语"
+    ]
+   ],
+   "ch": "It is hard to do …：做……很难"
+  },
+  "46": {
+   "w": "is",
+   "pos": "verb",
+   "posL": "Linking Verb (Present Tense) · 系动词（一般现在时）",
+   "ipa": "/ɪz/",
+   "mean": "是",
+   "se": "系动词",
+   "lk": [
+    [
+     45,
+     "formal subject · 形式主语"
+    ],
+    [
+     48,
+     "predicative · 表语"
+    ]
+   ]
+  },
+  "47": {
+   "w": "also",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/ˈɔːlsəʊ/",
+   "mean": "也",
+   "se": "状语",
+   "lk": [
+    [
+     48,
+     "predicative · 表语"
+    ]
+   ],
+   "ch": "also 放在 be 动词后面"
+  },
+  "48": {
+   "w": "hard",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/hɑːd/",
+   "mean": "难的",
+   "se": "表语",
+   "lk": [
+    [
+     46,
+     "linking verb · 系动词"
+    ],
+    [
+     55,
+     "real subject · 真正的主语",
+     "to focus on our work or studies",
+     "真正的主语"
+    ]
+   ],
+   "ch": "It is hard to … 很难……"
+  },
+  "49": {
+   "w": "to",
+   "pos": "part",
+   "posL": "Infinitive Marker · 不定式符号",
+   "ipa": "/tə/",
+   "mean": "（不定式符号）",
+   "se": "不定式",
+   "lk": [
+    [
+     55,
+     "real subject · 真正的主语",
+     "to focus on our work or studies",
+     "真正的主语"
+    ]
+   ],
+   "ch": "It is hard to do …"
+  },
+  "50": {
+   "w": "focus",
+   "pos": "verb",
+   "posL": "Verb · 动词原形（不定式）",
+   "ipa": "/ˈfəʊkəs/",
+   "mean": "集中注意力（focus on：专心于）",
+   "se": "真正的主语",
+   "lk": [
+    [
+     49,
+     "infinitive · 不定式"
+    ],
+    [
+     51,
+     "preposition · 介词"
+    ],
+    [
+     55,
+     "real subject · 真正的主语",
+     "to focus on our work or studies",
+     "真正的主语"
+    ]
+   ],
+   "ch": "focus on … 专心于……；集中注意力于……"
+  },
+  "51": {
+   "w": "on",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/ɒn/",
+   "mean": "（focus on：专心于）",
+   "se": "介词",
+   "lk": [
+    [
+     50,
+     "real subject · 真正的主语"
+    ],
+    [
+     53,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     55,
+     "object of a preposition · 介词宾语"
+    ]
+   ],
+   "ch": "focus on … 专心于……"
+  },
+  "52": {
+   "w": "our",
+   "pos": "det",
+   "posL": "Possessive Determiner · 形容词性物主代词",
+   "ipa": "/ˈaʊə/",
+   "mean": "我们的",
+   "se": "限定词",
+   "lk": [
+    [
+     53,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     55,
+     "object of a preposition · 介词宾语"
+    ]
+   ]
+  },
+  "53": {
+   "w": "work",
+   "pos": "noun",
+   "posL": "Noun (Uncountable) · 不可数名词",
+   "ipa": "/wɜːk/",
+   "mean": "工作",
+   "se": "介词宾语",
+   "lk": [
+    [
+     51,
+     "preposition · 介词"
+    ],
+    [
+     52,
+     "determiner · 限定词"
+    ],
+    [
+     55,
+     "object of a preposition · 介词宾语"
+    ]
+   ],
+   "ch": "our work or studies 我们的工作或学习（work 作“工作”讲不可数）"
+  },
+  "54": {
+   "w": "or",
+   "pos": "conj",
+   "posL": "Coordinating Conjunction · 并列连词（表选择）",
+   "ipa": "/ɔː/",
+   "mean": "或者",
+   "se": "连词",
+   "lk": [
+    [
+     53,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     55,
+     "object of a preposition · 介词宾语"
+    ]
+   ]
+  },
+  "55": {
+   "w": "studies.",
+   "pos": "noun",
+   "posL": "Noun (Plural) · 可数名词复数",
+   "ipa": "/ˈstʌdiz/",
+   "mean": "学习；学业（复数）",
+   "se": "介词宾语",
+   "lk": [
+    [
+     51,
+     "preposition · 介词"
+    ],
+    [
+     52,
+     "determiner · 限定词"
+    ],
+    [
+     53,
+     "object of a preposition · 介词宾语"
+    ]
+   ],
+   "ch": "studies 学业（常用复数）",
+   "wb": "study → studies（辅音字母 + y：变 y 为 i 加 -es）"
+  }
+ },
+ "p4": {
+  "0": {
+   "w": "Some",
+   "pos": "det",
+   "posL": "Quantifier · 数量限定词",
+   "ipa": "/sʌm/",
+   "mean": "有些",
+   "se": "限定词",
+   "lk": [
+    [
+     1,
+     "subject · 主语"
+    ]
+   ],
+   "ch": "some people 有些人"
+  },
+  "1": {
+   "w": "people",
+   "pos": "noun",
+   "posL": "Noun (Plural) · 可数名词复数",
+   "ipa": "/ˈpiːpl/",
+   "mean": "人；人们",
+   "se": "主语",
+   "lk": [
+    [
+     0,
+     "determiner · 限定词"
+    ],
+    [
+     3,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "some people 有些人"
+  },
+  "2": {
+   "w": "also",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/ˈɔːlsəʊ/",
+   "mean": "也",
+   "se": "状语",
+   "lk": [
+    [
+     3,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "also 放在实义动词前面"
+  },
+  "3": {
+   "w": "eat",
+   "pos": "verb",
+   "posL": "Verb (Present Tense) · 动词（一般现在时）",
+   "ipa": "/iːt/",
+   "mean": "吃",
+   "se": "谓语",
+   "lk": [
+    [
+     1,
+     "subject · 主语"
+    ],
+    [
+     2,
+     "adverbial · 状语"
+    ],
+    [
+     7,
+     "object · 宾语",
+     "too many sweet things",
+     "宾语"
+    ]
+   ]
+  },
+  "4": {
+   "w": "too",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/tuː/",
+   "mean": "太",
+   "se": "状语",
+   "lk": [
+    [
+     5,
+     "attribute · 定语"
+    ]
+   ],
+   "ch": "too many 太多（后接可数名词复数）"
+  },
+  "5": {
+   "w": "many",
+   "pos": "det",
+   "posL": "Quantifier · 数量限定词",
+   "ipa": "/ˈmeni/",
+   "mean": "许多（修饰可数名词复数）",
+   "se": "定语",
+   "lk": [
+    [
+     4,
+     "adverbial · 状语"
+    ],
+    [
+     7,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "too many + 可数名词复数；too much + 不可数名词"
+  },
+  "6": {
+   "w": "sweet",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/swiːt/",
+   "mean": "甜的",
+   "se": "定语",
+   "lk": [
+    [
+     7,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "sweet things 甜的东西"
+  },
+  "7": {
+   "w": "things.",
+   "pos": "noun",
+   "posL": "Noun (Plural) · 可数名词复数",
+   "ipa": "/θɪŋz/",
+   "mean": "东西（复数）",
+   "se": "宾语",
+   "lk": [
+    [
+     3,
+     "predicate · 谓语"
+    ],
+    [
+     5,
+     "attribute · 定语"
+    ],
+    [
+     6,
+     "attribute · 定语"
+    ]
+   ],
+   "ch": "too many sweet things 太多甜食（thing 可数）"
+  },
+  "8": {
+   "w": "Ice",
+   "pos": "noun",
+   "posL": "Noun (Uncountable) · 不可数名词",
+   "ipa": "/aɪs kriːm/",
+   "mean": "冰激凌",
+   "se": "主语",
+   "lk": [
+    [
+     13,
+     "linking verb · 系动词"
+    ]
+   ],
+   "ch": "ice cream 冰激凌（不可数；一个说 an ice cream 也可以）",
+   "grp": [
+    8,
+    9
+   ],
+   "head": "ice cream"
+  },
+  "9": {
+   "w": "cream,",
+   "pos": "noun",
+   "posL": "Noun (Uncountable) · 不可数名词",
+   "ipa": "/aɪs kriːm/",
+   "mean": "冰激凌",
+   "se": "主语",
+   "lk": [
+    [
+     13,
+     "linking verb · 系动词"
+    ]
+   ],
+   "ch": "ice cream 冰激凌（不可数；一个说 an ice cream 也可以）",
+   "grp": [
+    8,
+    9
+   ],
+   "head": "ice cream"
+  },
+  "10": {
+   "w": "sweets,",
+   "pos": "noun",
+   "posL": "Noun (Plural) · 可数名词复数",
+   "ipa": "/swiːts/",
+   "mean": "糖果（复数）",
+   "se": "主语",
+   "lk": [
+    [
+     13,
+     "linking verb · 系动词"
+    ]
+   ],
+   "ch": "sweet 作名词“糖果”可数：a sweet、sweets",
+   "wb": "sweet 甜的 → sweets 糖果（作名词，加 -s）"
+  },
+  "11": {
+   "w": "and",
+   "pos": "conj",
+   "posL": "Coordinating Conjunction · 并列连词",
+   "ipa": "/ənd/",
+   "mean": "和",
+   "se": "连词",
+   "lk": [
+    [
+     10,
+     "subject · 主语"
+    ],
+    [
+     12,
+     "subject · 主语"
+    ]
+   ],
+   "ch": "三样并列：ice cream, sweets, and chocolate"
+  },
+  "12": {
+   "w": "chocolate",
+   "pos": "noun",
+   "posL": "Noun (Uncountable) · 不可数名词",
+   "ipa": "/ˈtʃɒklət/",
+   "mean": "巧克力",
+   "se": "主语",
+   "lk": [
+    [
+     13,
+     "linking verb · 系动词"
+    ]
+   ],
+   "ch": "chocolate 作巧克力（食物）讲不可数；一块说 a piece / bar of chocolate"
+  },
+  "13": {
+   "w": "are",
+   "pos": "verb",
+   "posL": "Linking Verb (Present Tense) · 系动词（一般现在时）",
+   "ipa": "/ɑː/",
+   "mean": "是（三样东西作主语，用 are）",
+   "se": "系动词",
+   "lk": [
+    [
+     9,
+     "subject · 主语",
+     "Ice cream",
+     "主语"
+    ],
+    [
+     10,
+     "subject · 主语"
+    ],
+    [
+     12,
+     "subject · 主语"
+    ],
+    [
+     14,
+     "predicative · 表语"
+    ]
+   ]
+  },
+  "14": {
+   "w": "delicious,",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/dɪˈlɪʃəs/",
+   "mean": "美味的；好吃的",
+   "se": "表语",
+   "lk": [
+    [
+     13,
+     "linking verb · 系动词"
+    ]
+   ]
+  },
+  "15": {
+   "w": "but",
+   "pos": "conj",
+   "posL": "Coordinating Conjunction · 并列连词（表转折）",
+   "ipa": "/bət/",
+   "mean": "但是",
+   "se": "连词",
+   "lk": [
+    [
+     14,
+     "predicative · 表语"
+    ],
+    [
+     18,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "but 转折：好吃，但是……"
+  },
+  "16": {
+   "w": "they",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/ðeɪ/",
+   "mean": "它们（冰激凌、糖果、巧克力）",
+   "se": "主语",
+   "lk": [
+    [
+     18,
+     "predicate · 谓语"
+    ],
+    [
+     12,
+     "referent · 指代对象",
+     "Ice cream, sweets, and chocolate",
+     "指代对象"
+    ]
+   ]
+  },
+  "17": {
+   "w": "usually",
+   "pos": "adv",
+   "posL": "Adverb of Frequency · 频度副词",
+   "ipa": "/ˈjuːʒuəli/",
+   "mean": "通常",
+   "se": "状语",
+   "lk": [
+    [
+     18,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "频度副词放在实义动词前面：usually have"
+  },
+  "18": {
+   "w": "have",
+   "pos": "verb",
+   "posL": "Verb (Present Tense) · 动词（一般现在时）",
+   "ipa": "/hæv/",
+   "mean": "有；含有",
+   "se": "谓语",
+   "lk": [
+    [
+     16,
+     "subject · 主语"
+    ],
+    [
+     17,
+     "adverbial · 状语"
+    ],
+    [
+     21,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "have lots of sugar 含有许多糖"
+  },
+  "19": {
+   "w": "lots",
+   "pos": "noun",
+   "posL": "Noun · 名词（lots of 许多）",
+   "ipa": "/lɒts/",
+   "mean": "（lots of：许多）",
+   "se": "定语",
+   "lk": [
+    [
+     20,
+     "attribute · 定语",
+     "lots of",
+     "定语"
+    ],
+    [
+     21,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "lots of + 不可数名词或可数名词复数：许多（lots of salt 许多盐）"
+  },
+  "20": {
+   "w": "of",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/əv/",
+   "mean": "（lots of：许多）",
+   "se": "定语",
+   "lk": [
+    [
+     19,
+     "attribute · 定语",
+     "lots of",
+     "定语"
+    ],
+    [
+     21,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "lots of + 不可数名词或可数名词复数：许多（lots of salt 许多盐）"
+  },
+  "21": {
+   "w": "sugar.",
+   "pos": "noun",
+   "posL": "Noun (Uncountable) · 不可数名词",
+   "ipa": "/ˈʃʊɡə/",
+   "mean": "糖",
+   "se": "宾语",
+   "lk": [
+    [
+     18,
+     "predicate · 谓语"
+    ],
+    [
+     20,
+     "attribute · 定语",
+     "lots of",
+     "定语"
+    ]
+   ],
+   "ch": "lots of sugar 许多糖（不可数）"
+  },
+  "22": {
+   "w": "This",
+   "pos": "pron",
+   "posL": "Demonstrative Pronoun · 指示代词",
+   "ipa": "/ðɪs/",
+   "mean": "这（指上一句：糖多）",
+   "se": "主语",
+   "lk": [
+    [
+     24,
+     "predicate · 谓语"
+    ],
+    [
+     21,
+     "referent · 指代对象",
+     "lots of sugar",
+     "指代对象"
+    ]
+   ]
+  },
+  "23": {
+   "w": "can",
+   "pos": "aux",
+   "posL": "Modal Verb · 情态动词",
+   "ipa": "/kən/",
+   "mean": "能；会",
+   "se": "情态动词",
+   "lk": [
+    [
+     24,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "can + 动词原形：会……（可能这样）"
+  },
+  "24": {
+   "w": "cause",
+   "pos": "verb",
+   "posL": "Verb · 动词原形（跟在情态动词或 don’t 后面）",
+   "ipa": "/kɔːz/",
+   "mean": "造成；导致",
+   "se": "谓语",
+   "lk": [
+    [
+     22,
+     "subject · 主语"
+    ],
+    [
+     23,
+     "modal verb · 情态动词"
+    ],
+    [
+     26,
+     "object · 宾语",
+     "tooth problems",
+     "宾语"
+    ]
+   ],
+   "ch": "cause … problems 造成……问题"
+  },
+  "25": {
+   "w": "tooth",
+   "pos": "noun",
+   "posL": "Noun as Modifier · 名词作定语",
+   "ipa": "/tuːθ/",
+   "mean": "牙齿（作定语）",
+   "se": "定语",
+   "lk": [
+    [
+     26,
+     "object · 宾语",
+     "tooth problems",
+     "宾语"
+    ]
+   ],
+   "ch": "tooth problems 牙齿问题",
+   "wb": "tooth 一颗牙 → teeth 牙齿（复数）"
+  },
+  "26": {
+   "w": "problems.",
+   "pos": "noun",
+   "posL": "Noun (Plural) · 可数名词复数",
+   "ipa": "/ˈprɒbləmz/",
+   "mean": "问题（复数）",
+   "se": "宾语",
+   "lk": [
+    [
+     24,
+     "predicate · 谓语"
+    ],
+    [
+     25,
+     "attribute · 定语"
+    ]
+   ],
+   "ch": "tooth problems 牙齿问题"
+  },
+  "27": {
+   "w": "When",
+   "pos": "conj",
+   "posL": "Subordinating Conjunction · 从属连词（引出时间状语从句）",
+   "ipa": "/wen/",
+   "mean": "当……的时候",
+   "se": "连词",
+   "lk": [
+    [
+     31,
+     "adverbial clause · 状语从句",
+     "When you want a snack",
+     "状语从句"
+    ],
+    [
+     35,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "when 引出时间状语从句：……的时候"
+  },
+  "28": {
+   "w": "you",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/juː/",
+   "mean": "你（泛指：任何人）",
+   "se": "主语",
+   "lk": [
+    [
+     29,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "29": {
+   "w": "want",
+   "pos": "verb",
+   "posL": "Verb (Present Tense) · 动词（一般现在时）",
+   "ipa": "/wɒnt/",
+   "mean": "想要",
+   "se": "谓语",
+   "lk": [
+    [
+     28,
+     "subject · 主语"
+    ],
+    [
+     31,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "want a snack 想吃零食"
+  },
+  "30": {
+   "w": "a",
+   "pos": "det",
+   "posL": "Indefinite Article · 不定冠词",
+   "ipa": "/ə/",
+   "mean": "一份",
+   "se": "冠词",
+   "lk": [
+    [
+     31,
+     "object · 宾语"
+    ]
+   ]
+  },
+  "31": {
+   "w": "snack,",
+   "pos": "noun",
+   "posL": "Noun (Countable) · 可数名词",
+   "ipa": "/snæk/",
+   "mean": "零食；小吃",
+   "se": "宾语",
+   "lk": [
+    [
+     29,
+     "predicate · 谓语"
+    ],
+    [
+     30,
+     "article · 冠词"
+    ]
+   ],
+   "ch": "a snack 一份零食（snack 可数）"
+  },
+  "32": {
+   "w": "why",
+   "pos": "adv",
+   "posL": "Question Adverb · 疑问副词",
+   "ipa": "/waɪ/",
+   "mean": "为什么（why don’t you …?：何不……？）",
+   "se": "状语",
+   "lk": [
+    [
+     35,
+     "predicate · 谓语"
+    ],
+    [
+     34,
+     "subject · 主语"
+    ]
+   ],
+   "ch": "Why don’t you …? 你为什么不……？（提建议）"
+  },
+  "33": {
+   "w": "don’t",
+   "pos": "aux",
+   "posL": "Auxiliary Verb · 助动词（don’t = do not）",
+   "ipa": "/dəʊnt/",
+   "mean": "不（don’t = do not）",
+   "se": "助动词",
+   "lk": [
+    [
+     35,
+     "predicate · 谓语"
+    ],
+    [
+     32,
+     "adverbial · 状语"
+    ]
+   ],
+   "ch": "Why don’t you + 动词原形？提建议"
+  },
+  "34": {
+   "w": "you",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/juː/",
+   "mean": "你",
+   "se": "主语",
+   "lk": [
+    [
+     35,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "35": {
+   "w": "have",
+   "pos": "verb",
+   "posL": "Verb · 动词原形（跟在情态动词或 don’t 后面）",
+   "ipa": "/hæv/",
+   "mean": "吃",
+   "se": "谓语",
+   "lk": [
+    [
+     34,
+     "subject · 主语"
+    ],
+    [
+     33,
+     "auxiliary verb · 助动词"
+    ],
+    [
+     37,
+     "object · 宾语"
+    ],
+    [
+     38,
+     "adverbial · 状语"
+    ]
+   ],
+   "ch": "have some fruit 吃点水果"
+  },
+  "36": {
+   "w": "some",
+   "pos": "det",
+   "posL": "Quantifier · 数量限定词",
+   "ipa": "/səm/",
+   "mean": "一些",
+   "se": "限定词",
+   "lk": [
+    [
+     37,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "some fruit 一些水果（提建议的问句里用 some）"
+  },
+  "37": {
+   "w": "fruit",
+   "pos": "noun",
+   "posL": "Noun (Uncountable) · 不可数名词",
+   "ipa": "/fruːt/",
+   "mean": "水果",
+   "se": "宾语",
+   "lk": [
+    [
+     35,
+     "predicate · 谓语"
+    ],
+    [
+     36,
+     "determiner · 限定词"
+    ]
+   ],
+   "ch": "fruit 泛指水果时不可数：some fruit"
+  },
+  "38": {
+   "w": "instead?",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/ɪnˈsted/",
+   "mean": "代替；（换成）这样",
+   "se": "状语",
+   "lk": [
+    [
+     35,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "instead 代替：不吃甜食，换成水果"
+  },
+  "39": {
+   "w": "After",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/ˈɑːftə/",
+   "mean": "（after all：毕竟）",
+   "se": "状语",
+   "lk": [
+    [
+     40,
+     "adverbial · 状语",
+     "After all",
+     "状语"
+    ]
+   ],
+   "ch": "after all 毕竟；终归"
+  },
+  "40": {
+   "w": "all,",
+   "pos": "pron",
+   "posL": "Pronoun · 代词",
+   "ipa": "/ɔːl/",
+   "mean": "（after all：毕竟）",
+   "se": "状语",
+   "lk": [
+    [
+     39,
+     "adverbial · 状语",
+     "After all",
+     "状语"
+    ]
+   ],
+   "ch": "after all 毕竟；终归"
+  },
+  "41": {
+   "w": "an",
+   "pos": "det",
+   "posL": "Indefinite Article · 不定冠词",
+   "ipa": "/ən/",
+   "mean": "一个（apple 以元音音素开头，用 an）",
+   "se": "冠词",
+   "lk": [
+    [
+     42,
+     "subject · 主语"
+    ]
+   ],
+   "ch": "an apple 一个苹果"
+  },
+  "42": {
+   "w": "apple",
+   "pos": "noun",
+   "posL": "Noun (Countable) · 可数名词",
+   "ipa": "/ˈæpl/",
+   "mean": "苹果",
+   "se": "主语",
+   "lk": [
+    [
+     41,
+     "article · 冠词"
+    ],
+    [
+     45,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "an apple 一个苹果（apple 可数）"
+  },
+  "43": {
+   "w": "a",
+   "pos": "det",
+   "posL": "Indefinite Article · 不定冠词",
+   "ipa": "/ə/",
+   "mean": "每一（a day：每天）",
+   "se": "冠词",
+   "lk": [
+    [
+     44,
+     "adverbial · 状语",
+     "a day",
+     "状语"
+    ]
+   ],
+   "ch": "an apple a day 一天一个苹果"
+  },
+  "44": {
+   "w": "day",
+   "pos": "noun",
+   "posL": "Noun (Countable) · 可数名词",
+   "ipa": "/deɪ/",
+   "mean": "天",
+   "se": "状语",
+   "lk": [
+    [
+     43,
+     "article · 冠词"
+    ],
+    [
+     44,
+     "adverbial · 状语",
+     "a day",
+     "状语"
+    ]
+   ],
+   "ch": "a day 每天"
+  },
+  "45": {
+   "w": "keeps",
+   "pos": "verb",
+   "posL": "Verb (Present Tense, Third Person Singular) · 动词第三人称单数（一般现在时）",
+   "ipa": "/kiːps/",
+   "mean": "使……保持（keep … away：使……远离）",
+   "se": "谓语",
+   "lk": [
+    [
+     42,
+     "subject · 主语"
+    ],
+    [
+     47,
+     "object · 宾语"
+    ],
+    [
+     48,
+     "object complement · 宾语补足语"
+    ]
+   ],
+   "ch": "keep sb away 让某人走开；使……远离"
+  },
+  "46": {
+   "w": "the",
+   "pos": "det",
+   "posL": "Definite Article · 定冠词",
+   "ipa": "/ðə/",
+   "mean": "（特指：医生）",
+   "se": "冠词",
+   "lk": [
+    [
+     47,
+     "object · 宾语"
+    ]
+   ]
+  },
+  "47": {
+   "w": "doctor",
+   "pos": "noun",
+   "posL": "Noun (Countable) · 可数名词",
+   "ipa": "/ˈdɒktə/",
+   "mean": "医生",
+   "se": "宾语",
+   "lk": [
+    [
+     45,
+     "predicate · 谓语"
+    ],
+    [
+     46,
+     "article · 冠词"
+    ],
+    [
+     48,
+     "object complement · 宾语补足语"
+    ]
+   ],
+   "ch": "An apple a day keeps the doctor away. 一天一苹果，医生远离我。"
+  },
+  "48": {
+   "w": "away.",
+   "pos": "adv",
+   "posL": "Adverb · 副词（短语里的小品词）",
+   "ipa": "/əˈweɪ/",
+   "mean": "离开；在别处",
+   "se": "宾语补足语",
+   "lk": [
+    [
+     45,
+     "predicate · 谓语"
+    ],
+    [
+     47,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "keep the doctor away 让医生走开（不用去看病）"
+  }
+ },
+ "p5": {
+  "0": {
+   "w": "Remember:",
+   "pos": "verb",
+   "posL": "Verb · 动词原形（祈使句）",
+   "ipa": "/rɪˈmembə/",
+   "mean": "记住",
+   "se": "谓语",
+   "lk": [
+    [
+     5,
+     "object · 宾语",
+     "You are what you eat",
+     "宾语"
+    ]
+   ],
+   "ch": "Remember: … 记住：……（祈使句，没有主语）"
+  },
+  "1": {
+   "w": "You",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/juː/",
+   "mean": "你（泛指：任何人）",
+   "se": "主语",
+   "lk": [
+    [
+     2,
+     "linking verb · 系动词"
+    ]
+   ],
+   "ch": "You are what you eat. 吃什么，就成为什么样的人。"
+  },
+  "2": {
+   "w": "are",
+   "pos": "verb",
+   "posL": "Linking Verb (Present Tense) · 系动词（一般现在时）",
+   "ipa": "/ɑː/",
+   "mean": "是",
+   "se": "系动词",
+   "lk": [
+    [
+     1,
+     "subject · 主语"
+    ],
+    [
+     5,
+     "predicative · 表语",
+     "what you eat",
+     "表语从句"
+    ]
+   ]
+  },
+  "3": {
+   "w": "what",
+   "pos": "pron",
+   "posL": "Pronoun · 代词（what 引出从句：……的东西）",
+   "ipa": "/wɒt/",
+   "mean": "……的东西（what you eat：你吃的东西）",
+   "se": "宾语",
+   "lk": [
+    [
+     5,
+     "predicative · 表语",
+     "what you eat",
+     "表语从句"
+    ],
+    [
+     5,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "what you eat 你吃的东西"
+  },
+  "4": {
+   "w": "you",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/juː/",
+   "mean": "你（泛指：任何人）",
+   "se": "主语",
+   "lk": [
+    [
+     5,
+     "predicate · 谓语"
+    ],
+    [
+     5,
+     "predicative · 表语",
+     "what you eat",
+     "表语从句"
+    ]
+   ]
+  },
+  "5": {
+   "w": "eat.",
+   "pos": "verb",
+   "posL": "Verb (Present Tense) · 动词（一般现在时）",
+   "ipa": "/iːt/",
+   "mean": "吃",
+   "se": "谓语",
+   "lk": [
+    [
+     4,
+     "subject · 主语"
+    ],
+    [
+     3,
+     "object · 宾语"
+    ],
+    [
+     5,
+     "predicative · 表语",
+     "what you eat",
+     "表语从句"
+    ]
+   ],
+   "ch": "what you eat 你吃的东西"
+  },
+  "6": {
+   "w": "Healthy",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/ˈhelθi/",
+   "mean": "健康的",
+   "se": "定语",
+   "lk": [
+    [
+     7,
+     "subject · 主语"
+    ]
+   ],
+   "ch": "healthy eating 健康饮食"
+  },
+  "7": {
+   "w": "eating",
+   "pos": "noun",
+   "posL": "Gerund · 动名词（作名词用）",
+   "ipa": "/ˈiːtɪŋ/",
+   "mean": "饮食（动名词，像名词一样用）",
+   "se": "主语",
+   "lk": [
+    [
+     6,
+     "attribute · 定语"
+    ],
+    [
+     8,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "healthy eating 健康饮食"
+  },
+  "8": {
+   "w": "means",
+   "pos": "verb",
+   "posL": "Verb (Present Tense, Third Person Singular) · 动词第三人称单数（一般现在时）",
+   "ipa": "/miːnz/",
+   "mean": "意思是；意味着",
+   "se": "谓语",
+   "lk": [
+    [
+     7,
+     "subject · 主语"
+    ],
+    [
+     11,
+     "object · 宾语",
+     "eating healthy food",
+     "宾语"
+    ],
+    [
+     16,
+     "object · 宾语",
+     "having good eating habits",
+     "宾语"
+    ]
+   ],
+   "ch": "mean doing sth 意味着做某事"
+  },
+  "9": {
+   "w": "eating",
+   "pos": "verb",
+   "posL": "Gerund · 动名词",
+   "ipa": "/ˈiːtɪŋ/",
+   "mean": "吃（动名词，带着后面的词一起作宾语）",
+   "se": "宾语",
+   "lk": [
+    [
+     8,
+     "predicate · 谓语"
+    ],
+    [
+     11,
+     "object · 宾语",
+     "eating healthy food",
+     "宾语"
+    ]
+   ],
+   "ch": "eating healthy food 吃健康的食物"
+  },
+  "10": {
+   "w": "healthy",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/ˈhelθi/",
+   "mean": "健康的",
+   "se": "定语",
+   "lk": [
+    [
+     11,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "healthy food 健康的食物"
+  },
+  "11": {
+   "w": "food",
+   "pos": "noun",
+   "posL": "Noun (Uncountable) · 不可数名词",
+   "ipa": "/fuːd/",
+   "mean": "食物",
+   "se": "宾语",
+   "lk": [
+    [
+     9,
+     "object · 宾语"
+    ],
+    [
+     10,
+     "attribute · 定语"
+    ]
+   ],
+   "ch": "healthy food 健康的食物（food 不可数）"
+  },
+  "12": {
+   "w": "and",
+   "pos": "conj",
+   "posL": "Coordinating Conjunction · 并列连词",
+   "ipa": "/ənd/",
+   "mean": "和",
+   "se": "连词",
+   "lk": [
+    [
+     11,
+     "object · 宾语",
+     "eating healthy food",
+     "宾语"
+    ],
+    [
+     16,
+     "object · 宾语",
+     "having good eating habits",
+     "宾语"
+    ]
+   ],
+   "ch": "and 连起两件事：吃健康的食物、有好的饮食习惯"
+  },
+  "13": {
+   "w": "having",
+   "pos": "verb",
+   "posL": "Gerund · 动名词",
+   "ipa": "/ˈhævɪŋ/",
+   "mean": "有（动名词，带着后面的词一起作宾语）",
+   "se": "宾语",
+   "lk": [
+    [
+     8,
+     "predicate · 谓语"
+    ],
+    [
+     16,
+     "object · 宾语",
+     "having good eating habits",
+     "宾语"
+    ]
+   ],
+   "ch": "have good habits 有好习惯",
+   "wb": "have → having（去 e 加 -ing）"
+  },
+  "14": {
+   "w": "good",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/ɡʊd/",
+   "mean": "好的",
+   "se": "定语",
+   "lk": [
+    [
+     16,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "good eating habits 好的饮食习惯"
+  },
+  "15": {
+   "w": "eating",
+   "pos": "noun",
+   "posL": "Noun as Modifier · 名词作定语",
+   "ipa": "/ˈiːtɪŋ/",
+   "mean": "饮食（作定语）",
+   "se": "定语",
+   "lk": [
+    [
+     16,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "eating habits 饮食习惯"
+  },
+  "16": {
+   "w": "habits.",
+   "pos": "noun",
+   "posL": "Noun (Plural) · 可数名词复数",
+   "ipa": "/ˈhæbɪts/",
+   "mean": "习惯（复数）",
+   "se": "宾语",
+   "lk": [
+    [
+     13,
+     "object · 宾语"
+    ],
+    [
+     14,
+     "attribute · 定语"
+    ],
+    [
+     15,
+     "attribute · 定语"
+    ]
+   ],
+   "ch": "eating habits 饮食习惯（habit 可数）"
+  }
+ }
+}

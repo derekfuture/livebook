@@ -1,0 +1,2193 @@
+{
+ "p1": {
+  "0": {
+   "w": "Hi,",
+   "pos": "interj",
+   "posL": "Interjection · 感叹词",
+   "ipa": "/haɪ/",
+   "mean": "你好；嗨（打招呼）",
+   "se": "问候语",
+   "lk": [],
+   "ch": "Hi! 打招呼（比 Hello 更随便）"
+  },
+  "1": {
+   "w": "I’m",
+   "pos": "pron",
+   "posL": "Pronoun + be · I am 的缩写",
+   "ipa": "/aɪm/",
+   "mean": "我是（I am 的缩写）",
+   "se": "主语＋系动词",
+   "lk": [
+    [
+     2,
+     "predicative · 表语"
+    ],
+    [
+     4,
+     "attribute · 定语",
+     "from Ireland",
+     "定语"
+    ]
+   ],
+   "ch": "I’m = I am；I’m Lily. 我是 Lily。"
+  },
+  "2": {
+   "w": "Lily",
+   "pos": "noun",
+   "posL": "Proper Noun · 专有名词",
+   "ipa": "/ˈlɪli/",
+   "mean": "莉莉（人名）",
+   "se": "表语",
+   "lk": [
+    [
+     1,
+     "subject + linking verb · 主语＋系动词"
+    ],
+    [
+     4,
+     "attribute · 定语",
+     "from Ireland",
+     "定语"
+    ]
+   ],
+   "ch": "Lily from Ireland 来自爱尔兰的 Lily"
+  },
+  "3": {
+   "w": "from",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/frəm/",
+   "mean": "来自",
+   "se": "介词",
+   "lk": [
+    [
+     4,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     2,
+     "predicative · 表语"
+    ]
+   ],
+   "ch": "from + 地方：来自某地"
+  },
+  "4": {
+   "w": "Ireland.",
+   "pos": "noun",
+   "posL": "Proper Noun · 专有名词",
+   "ipa": "/ˈaɪələnd/",
+   "mean": "爱尔兰",
+   "se": "介词宾语",
+   "lk": [
+    [
+     3,
+     "preposition · 介词"
+    ],
+    [
+     2,
+     "predicative · 表语"
+    ]
+   ],
+   "ch": "Ireland 爱尔兰（欧洲西部的岛国，首都都柏林）"
+  },
+  "5": {
+   "w": "I",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/aɪ/",
+   "mean": "我（Lily）",
+   "se": "主语",
+   "lk": [
+    [
+     6,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "6": {
+   "w": "love",
+   "pos": "verb",
+   "posL": "Verb (Present Tense) · 动词（一般现在时）",
+   "ipa": "/lʌv/",
+   "mean": "爱",
+   "se": "谓语",
+   "lk": [
+    [
+     5,
+     "subject · 主语"
+    ],
+    [
+     9,
+     "object · 宾语",
+     "my big family",
+     "宾语"
+    ]
+   ],
+   "ch": "love + 人：爱……（一般现在时：一直都是这样）"
+  },
+  "7": {
+   "w": "my",
+   "pos": "det",
+   "posL": "Possessive Determiner · 形容词性物主代词",
+   "ipa": "/maɪ/",
+   "mean": "我的",
+   "se": "限定词",
+   "lk": [
+    [
+     9,
+     "object · 宾语"
+    ]
+   ]
+  },
+  "8": {
+   "w": "big",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/bɪɡ/",
+   "mean": "大的（人多的）",
+   "se": "定语",
+   "lk": [
+    [
+     9,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "a big family 大家庭（家里人多）"
+  },
+  "9": {
+   "w": "family.",
+   "pos": "noun",
+   "posL": "Noun (Countable) · 可数名词",
+   "ipa": "/ˈfæməli/",
+   "mean": "家；家庭",
+   "se": "宾语",
+   "lk": [
+    [
+     6,
+     "predicate · 谓语"
+    ],
+    [
+     7,
+     "determiner · 限定词"
+    ],
+    [
+     8,
+     "attribute · 定语"
+    ]
+   ],
+   "ch": "my big family 我的大家庭"
+  },
+  "10": {
+   "w": "Here’s",
+   "pos": "adv",
+   "posL": "Adverb + be · here is 的缩写",
+   "ipa": "/hɪəz/",
+   "mean": "这就是（here is 的缩写）",
+   "se": "状语＋系动词",
+   "lk": [
+    [
+     12,
+     "subject · 主语",
+     "a photo",
+     "主语"
+    ]
+   ],
+   "ch": "Here’s … = Here is …：拿出东西给人看时说（真正的主语 a photo 在后面）"
+  },
+  "11": {
+   "w": "a",
+   "pos": "det",
+   "posL": "Indefinite Article · 不定冠词",
+   "ipa": "/ə/",
+   "mean": "一（张）",
+   "se": "冠词",
+   "lk": [
+    [
+     12,
+     "subject · 主语"
+    ]
+   ]
+  },
+  "12": {
+   "w": "photo",
+   "pos": "noun",
+   "posL": "Noun (Countable) · 可数名词",
+   "ipa": "/ˈfəʊtəʊ/",
+   "mean": "照片",
+   "se": "主语",
+   "lk": [
+    [
+     10,
+     "adverbial + linking verb · 状语＋系动词"
+    ],
+    [
+     14,
+     "attribute · 定语",
+     "of us",
+     "定语"
+    ]
+   ],
+   "ch": "a photo of us 我们的一张照片",
+   "wb": "photo 是 photograph 的简写"
+  },
+  "13": {
+   "w": "of",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/əv/",
+   "mean": "……的",
+   "se": "介词",
+   "lk": [
+    [
+     14,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     12,
+     "subject · 主语"
+    ]
+   ],
+   "ch": "a photo of + 人：……的照片"
+  },
+  "14": {
+   "w": "us.",
+   "pos": "pron",
+   "posL": "Object Pronoun · 宾格代词",
+   "ipa": "/ʌs/",
+   "mean": "我们（宾格：Lily 一家人）",
+   "se": "介词宾语",
+   "lk": [
+    [
+     13,
+     "preposition · 介词"
+    ]
+   ],
+   "ch": "we 我们 → us（放在介词后面用宾格）"
+  },
+  "15": {
+   "w": "I’m",
+   "pos": "pron",
+   "posL": "Pronoun + be · I am 的缩写",
+   "ipa": "/aɪm/",
+   "mean": "我是（I am 的缩写）",
+   "se": "主语＋系动词",
+   "lk": [
+    [
+     17,
+     "predicative · 表语",
+     "the one",
+     "表语"
+    ]
+   ],
+   "ch": "I’m = I am"
+  },
+  "16": {
+   "w": "the",
+   "pos": "det",
+   "posL": "Definite Article · 定冠词",
+   "ipa": "/ðə/",
+   "mean": "（特指照片里那一个）",
+   "se": "冠词",
+   "lk": [
+    [
+     17,
+     "predicative · 表语"
+    ]
+   ]
+  },
+  "17": {
+   "w": "one",
+   "pos": "pron",
+   "posL": "Pronoun · 代词（one 代替一个人或东西，不用再说一遍名词）",
+   "ipa": "/wʌn/",
+   "mean": "那一个（人）",
+   "se": "表语",
+   "lk": [
+    [
+     15,
+     "subject + linking verb · 主语＋系动词"
+    ],
+    [
+     21,
+     "attribute · 定语",
+     "with the pink hat",
+     "定语"
+    ]
+   ],
+   "ch": "the one with … 带着……的那一个（one 代替人，不用再说 girl）"
+  },
+  "18": {
+   "w": "with",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/wɪð/",
+   "mean": "带着；有",
+   "se": "介词",
+   "lk": [
+    [
+     21,
+     "object of a preposition · 介词宾语",
+     "the pink hat",
+     "介词宾语"
+    ],
+    [
+     17,
+     "predicative · 表语"
+    ]
+   ],
+   "ch": "with the pink hat 戴着粉色帽子的（with 表示“带有”）"
+  },
+  "19": {
+   "w": "the",
+   "pos": "det",
+   "posL": "Definite Article · 定冠词",
+   "ipa": "/ðə/",
+   "mean": "（特指那一顶）",
+   "se": "冠词",
+   "lk": [
+    [
+     21,
+     "object of a preposition · 介词宾语"
+    ]
+   ]
+  },
+  "20": {
+   "w": "pink",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/pɪŋk/",
+   "mean": "粉红色的",
+   "se": "定语",
+   "lk": [
+    [
+     21,
+     "object of a preposition · 介词宾语"
+    ]
+   ],
+   "ch": "the pink hat 粉色的帽子"
+  },
+  "21": {
+   "w": "hat.",
+   "pos": "noun",
+   "posL": "Noun (Countable) · 可数名词",
+   "ipa": "/hæt/",
+   "mean": "帽子",
+   "se": "介词宾语",
+   "lk": [
+    [
+     18,
+     "preposition · 介词"
+    ],
+    [
+     20,
+     "attribute · 定语"
+    ]
+   ],
+   "ch": "with the pink hat 戴粉色帽子的"
+  }
+ },
+ "p2": {
+  "0": {
+   "w": "This",
+   "pos": "pron",
+   "posL": "Demonstrative Pronoun · 指示代词",
+   "ipa": "/ðɪs/",
+   "mean": "这（个人）",
+   "se": "主语",
+   "lk": [
+    [
+     1,
+     "linking verb · 系动词"
+    ],
+    [
+     3,
+     "predicative · 表语",
+     "my dad",
+     "表语"
+    ]
+   ],
+   "ch": "This is … 这是……（介绍一个人）"
+  },
+  "1": {
+   "w": "is",
+   "pos": "verb",
+   "posL": "Linking Verb (Present Tense) · 系动词 be（一般现在时）",
+   "ipa": "/ɪz/",
+   "mean": "是",
+   "se": "系动词",
+   "lk": [
+    [
+     0,
+     "subject · 主语"
+    ],
+    [
+     3,
+     "predicative · 表语"
+    ]
+   ],
+   "ch": "主语 this 是单数，用 is"
+  },
+  "2": {
+   "w": "my",
+   "pos": "det",
+   "posL": "Possessive Determiner · 形容词性物主代词",
+   "ipa": "/maɪ/",
+   "mean": "我的",
+   "se": "限定词",
+   "lk": [
+    [
+     3,
+     "predicative · 表语"
+    ]
+   ]
+  },
+  "3": {
+   "w": "dad,",
+   "pos": "noun",
+   "posL": "Noun (Countable) · 可数名词",
+   "ipa": "/dæd/",
+   "mean": "爸爸",
+   "se": "表语",
+   "lk": [
+    [
+     1,
+     "linking verb · 系动词"
+    ],
+    [
+     2,
+     "determiner · 限定词"
+    ],
+    [
+     4,
+     "appositive · 同位语"
+    ]
+   ],
+   "ch": "my dad 我的爸爸（dad 是口语，比 father 亲切）"
+  },
+  "4": {
+   "w": "Fred.",
+   "pos": "noun",
+   "posL": "Proper Noun · 专有名词",
+   "ipa": "/fred/",
+   "mean": "弗雷德（人名，Lily 的爸爸）",
+   "se": "同位语",
+   "lk": [
+    [
+     3,
+     "predicative · 表语"
+    ]
+   ],
+   "ch": "my dad, Fred：Fred 就是 my dad（同位语）"
+  },
+  "5": {
+   "w": "He’s",
+   "pos": "pron",
+   "posL": "Pronoun + be · he is 的缩写",
+   "ipa": "/hiːz/",
+   "mean": "他是（he is 的缩写）",
+   "se": "主语＋系动词",
+   "lk": [
+    [
+     7,
+     "predicative · 表语"
+    ],
+    [
+     4,
+     "referent · 指代对象",
+     "Fred",
+     "指代对象"
+    ]
+   ],
+   "ch": "He’s = He is；he 指爸爸 Fred"
+  },
+  "6": {
+   "w": "very",
+   "pos": "adv",
+   "posL": "Adverb of Degree · 程度副词",
+   "ipa": "/ˈveri/",
+   "mean": "很；非常",
+   "se": "状语",
+   "lk": [
+    [
+     7,
+     "predicative · 表语"
+    ]
+   ],
+   "ch": "very handsome 很英俊"
+  },
+  "7": {
+   "w": "handsome.",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/ˈhænsəm/",
+   "mean": "英俊的",
+   "se": "表语",
+   "lk": [
+    [
+     5,
+     "subject + linking verb · 主语＋系动词"
+    ],
+    [
+     6,
+     "adverbial · 状语"
+    ]
+   ],
+   "ch": "handsome 英俊的（多用来说男子）"
+  },
+  "8": {
+   "w": "He",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/hiː/",
+   "mean": "他（爸爸 Fred）",
+   "se": "主语",
+   "lk": [
+    [
+     10,
+     "predicate · 谓语"
+    ],
+    [
+     4,
+     "referent · 指代对象",
+     "Fred",
+     "指代对象"
+    ]
+   ]
+  },
+  "9": {
+   "w": "often",
+   "pos": "adv",
+   "posL": "Adverb of Frequency · 频度副词",
+   "ipa": "/ˈɒfn/",
+   "mean": "经常",
+   "se": "状语",
+   "lk": [
+    [
+     10,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "often 经常：一般现在时里说“多久一次”，放在实义动词前面（He often plays …）"
+  },
+  "10": {
+   "w": "plays",
+   "pos": "verb",
+   "posL": "Verb (Present Tense, Third Person Singular) · 动词三单（一般现在时）",
+   "ipa": "/pleɪz/",
+   "mean": "打（球）",
+   "se": "谓语",
+   "lk": [
+    [
+     8,
+     "subject · 主语"
+    ],
+    [
+     9,
+     "adverbial · 状语"
+    ],
+    [
+     11,
+     "object · 宾语"
+    ],
+    [
+     13,
+     "adverbial · 状语",
+     "with me",
+     "状语"
+    ]
+   ],
+   "ch": "play tennis 打网球（球类运动前面不加 the）",
+   "wb": "play → plays（一般现在时：主语是第三人称单数（he、she），动词加 -s）"
+  },
+  "11": {
+   "w": "tennis",
+   "pos": "noun",
+   "posL": "Noun (Uncountable) · 不可数名词",
+   "ipa": "/ˈtenɪs/",
+   "mean": "网球（运动）",
+   "se": "宾语",
+   "lk": [
+    [
+     10,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "play tennis 打网球"
+  },
+  "12": {
+   "w": "with",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/wɪð/",
+   "mean": "和……一起",
+   "se": "介词",
+   "lk": [
+    [
+     13,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     10,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "with me 和我一起"
+  },
+  "13": {
+   "w": "me.",
+   "pos": "pron",
+   "posL": "Object Pronoun · 宾格代词",
+   "ipa": "/miː/",
+   "mean": "我（宾格：Lily）",
+   "se": "介词宾语",
+   "lk": [
+    [
+     12,
+     "preposition · 介词"
+    ]
+   ],
+   "ch": "I → me（放在介词后面用宾格）"
+  },
+  "14": {
+   "w": "My",
+   "pos": "det",
+   "posL": "Possessive Determiner · 形容词性物主代词",
+   "ipa": "/maɪ/",
+   "mean": "我的",
+   "se": "限定词",
+   "lk": [
+    [
+     16,
+     "subject · 主语"
+    ]
+   ]
+  },
+  "15": {
+   "w": "little",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/ˈlɪtl/",
+   "mean": "小的（little brother 弟弟）",
+   "se": "定语",
+   "lk": [
+    [
+     16,
+     "subject · 主语"
+    ]
+   ],
+   "ch": "little brother 弟弟（little sister 妹妹）"
+  },
+  "16": {
+   "w": "brother,",
+   "pos": "noun",
+   "posL": "Noun (Countable) · 可数名词",
+   "ipa": "/ˈbrʌðə/",
+   "mean": "兄弟（little brother 弟弟）",
+   "se": "主语",
+   "lk": [
+    [
+     14,
+     "determiner · 限定词"
+    ],
+    [
+     15,
+     "attribute · 定语"
+    ],
+    [
+     17,
+     "appositive · 同位语"
+    ],
+    [
+     18,
+     "linking verb · 系动词"
+    ]
+   ],
+   "ch": "my little brother 我的弟弟"
+  },
+  "17": {
+   "w": "Sam,",
+   "pos": "noun",
+   "posL": "Proper Noun · 专有名词",
+   "ipa": "/sæm/",
+   "mean": "萨姆（人名，Lily 的弟弟）",
+   "se": "同位语",
+   "lk": [
+    [
+     16,
+     "subject · 主语"
+    ]
+   ],
+   "ch": "my little brother, Sam：Sam 就是我的弟弟（同位语）"
+  },
+  "18": {
+   "w": "is",
+   "pos": "verb",
+   "posL": "Linking Verb (Present Tense) · 系动词 be（一般现在时）",
+   "ipa": "/ɪz/",
+   "mean": "在",
+   "se": "系动词",
+   "lk": [
+    [
+     16,
+     "subject · 主语"
+    ],
+    [
+     21,
+     "predicative · 表语",
+     "on his knee",
+     "表语"
+    ]
+   ],
+   "ch": "be on … 在……上面"
+  },
+  "19": {
+   "w": "on",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/ɒn/",
+   "mean": "在……上",
+   "se": "介词",
+   "lk": [
+    [
+     21,
+     "object of a preposition · 介词宾语",
+     "his knee",
+     "介词宾语"
+    ],
+    [
+     18,
+     "linking verb · 系动词"
+    ]
+   ],
+   "ch": "on his knee 在他的膝盖上（on 表示在上面、贴着）"
+  },
+  "20": {
+   "w": "his",
+   "pos": "det",
+   "posL": "Possessive Determiner · 形容词性物主代词",
+   "ipa": "/hɪz/",
+   "mean": "他的（爸爸的）",
+   "se": "限定词",
+   "lk": [
+    [
+     21,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     4,
+     "referent · 指代对象",
+     "Fred",
+     "指代对象"
+    ]
+   ]
+  },
+  "21": {
+   "w": "knee.",
+   "pos": "noun",
+   "posL": "Noun (Countable) · 可数名词",
+   "ipa": "/niː/",
+   "mean": "膝；膝盖",
+   "se": "介词宾语",
+   "lk": [
+    [
+     19,
+     "preposition · 介词"
+    ],
+    [
+     20,
+     "determiner · 限定词"
+    ]
+   ],
+   "ch": "on his knee 在他膝上（knee 开头的 k 不发音）"
+  },
+  "22": {
+   "w": "Sam",
+   "pos": "noun",
+   "posL": "Proper Noun · 专有名词",
+   "ipa": "/sæm/",
+   "mean": "萨姆（Lily 的弟弟）",
+   "se": "主语",
+   "lk": [
+    [
+     23,
+     "linking verb · 系动词"
+    ],
+    [
+     24,
+     "predicative · 表语"
+    ]
+   ]
+  },
+  "23": {
+   "w": "is",
+   "pos": "verb",
+   "posL": "Linking Verb (Present Tense) · 系动词 be（一般现在时）",
+   "ipa": "/ɪz/",
+   "mean": "是",
+   "se": "系动词",
+   "lk": [
+    [
+     22,
+     "subject · 主语"
+    ],
+    [
+     24,
+     "predicative · 表语"
+    ]
+   ]
+  },
+  "24": {
+   "w": "seven,",
+   "pos": "num",
+   "posL": "Numeral · 数词",
+   "ipa": "/ˈsevn/",
+   "mean": "七（岁）",
+   "se": "表语",
+   "lk": [
+    [
+     23,
+     "linking verb · 系动词"
+    ],
+    [
+     22,
+     "subject · 主语"
+    ]
+   ],
+   "ch": "Sam is seven. Sam 七岁（说年龄，后面的 years old 可以不说）"
+  },
+  "25": {
+   "w": "and",
+   "pos": "conj",
+   "posL": "Coordinating Conjunction · 并列连词",
+   "ipa": "/ənd/",
+   "mean": "而且",
+   "se": "连词",
+   "lk": [
+    [
+     24,
+     "predicative · 表语"
+    ],
+    [
+     28,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "and 连接两个分句"
+  },
+  "26": {
+   "w": "he",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/hiː/",
+   "mean": "他（Sam）",
+   "se": "主语",
+   "lk": [
+    [
+     28,
+     "predicate · 谓语"
+    ],
+    [
+     22,
+     "referent · 指代对象",
+     "Sam",
+     "指代对象"
+    ]
+   ]
+  },
+  "27": {
+   "w": "really",
+   "pos": "adv",
+   "posL": "Adverb of Degree · 程度副词",
+   "ipa": "/ˈriːəli/",
+   "mean": "非常；确实",
+   "se": "状语",
+   "lk": [
+    [
+     28,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "really likes 真的很喜欢（really 放在动词前面，加强语气）"
+  },
+  "28": {
+   "w": "likes",
+   "pos": "verb",
+   "posL": "Verb (Present Tense, Third Person Singular) · 动词三单（一般现在时）",
+   "ipa": "/laɪks/",
+   "mean": "喜欢",
+   "se": "谓语",
+   "lk": [
+    [
+     26,
+     "subject · 主语"
+    ],
+    [
+     27,
+     "adverbial · 状语"
+    ],
+    [
+     29,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "like + 东西：喜欢……",
+   "wb": "like → likes（一般现在时：主语是第三人称单数（he、she），动词加 -s）"
+  },
+  "29": {
+   "w": "chess.",
+   "pos": "noun",
+   "posL": "Noun (Uncountable) · 不可数名词",
+   "ipa": "/tʃes/",
+   "mean": "国际象棋",
+   "se": "宾语",
+   "lk": [
+    [
+     28,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "chess 国际象棋（中国象棋是 Chinese chess）"
+  },
+  "30": {
+   "w": "This",
+   "pos": "pron",
+   "posL": "Demonstrative Pronoun · 指示代词",
+   "ipa": "/ðɪs/",
+   "mean": "这（个人）",
+   "se": "主语",
+   "lk": [
+    [
+     31,
+     "linking verb · 系动词"
+    ],
+    [
+     33,
+     "predicative · 表语",
+     "my mum",
+     "表语"
+    ]
+   ],
+   "ch": "This is … 这是……（介绍一个人）"
+  },
+  "31": {
+   "w": "is",
+   "pos": "verb",
+   "posL": "Linking Verb (Present Tense) · 系动词 be（一般现在时）",
+   "ipa": "/ɪz/",
+   "mean": "是",
+   "se": "系动词",
+   "lk": [
+    [
+     30,
+     "subject · 主语"
+    ],
+    [
+     33,
+     "predicative · 表语"
+    ]
+   ]
+  },
+  "32": {
+   "w": "my",
+   "pos": "det",
+   "posL": "Possessive Determiner · 形容词性物主代词",
+   "ipa": "/maɪ/",
+   "mean": "我的",
+   "se": "限定词",
+   "lk": [
+    [
+     33,
+     "predicative · 表语"
+    ]
+   ]
+  },
+  "33": {
+   "w": "mum,",
+   "pos": "noun",
+   "posL": "Noun (Countable) · 可数名词",
+   "ipa": "/mʌm/",
+   "mean": "妈妈",
+   "se": "表语",
+   "lk": [
+    [
+     31,
+     "linking verb · 系动词"
+    ],
+    [
+     32,
+     "determiner · 限定词"
+    ],
+    [
+     34,
+     "appositive · 同位语"
+    ]
+   ],
+   "ch": "mum 妈妈（英式说法；美式说 mom）"
+  },
+  "34": {
+   "w": "Jane.",
+   "pos": "noun",
+   "posL": "Proper Noun · 专有名词",
+   "ipa": "/dʒeɪn/",
+   "mean": "简（人名，Lily 的妈妈）",
+   "se": "同位语",
+   "lk": [
+    [
+     33,
+     "predicative · 表语"
+    ]
+   ],
+   "ch": "my mum, Jane：Jane 就是我妈妈（同位语）"
+  },
+  "35": {
+   "w": "She’s",
+   "pos": "pron",
+   "posL": "Pronoun + be · she is 的缩写",
+   "ipa": "/ʃiːz/",
+   "mean": "她是（she is 的缩写）",
+   "se": "主语＋系动词",
+   "lk": [
+    [
+     36,
+     "predicative · 表语"
+    ],
+    [
+     38,
+     "predicative · 表语"
+    ],
+    [
+     34,
+     "referent · 指代对象",
+     "Jane",
+     "指代对象"
+    ]
+   ],
+   "ch": "She’s = She is；she 指妈妈 Jane"
+  },
+  "36": {
+   "w": "beautiful",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/ˈbjuːtɪfl/",
+   "mean": "美丽的",
+   "se": "表语",
+   "lk": [
+    [
+     35,
+     "subject + linking verb · 主语＋系动词"
+    ],
+    [
+     37,
+     "conjunction · 连词"
+    ],
+    [
+     38,
+     "predicative · 表语"
+    ]
+   ],
+   "ch": "beautiful and kind 又美丽又和蔼",
+   "wb": "beauty（美）+ -ful → beautiful"
+  },
+  "37": {
+   "w": "and",
+   "pos": "conj",
+   "posL": "Coordinating Conjunction · 并列连词",
+   "ipa": "/ənd/",
+   "mean": "和；又",
+   "se": "连词",
+   "lk": [
+    [
+     36,
+     "predicative · 表语"
+    ],
+    [
+     38,
+     "predicative · 表语"
+    ]
+   ],
+   "ch": "A and B：连接两个形容词"
+  },
+  "38": {
+   "w": "kind.",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/kaɪnd/",
+   "mean": "和蔼的；善良的",
+   "se": "表语",
+   "lk": [
+    [
+     35,
+     "subject + linking verb · 主语＋系动词"
+    ],
+    [
+     36,
+     "predicative · 表语"
+    ]
+   ],
+   "ch": "kind 和蔼的、善良的（待人好）"
+  },
+  "39": {
+   "w": "She",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/ʃiː/",
+   "mean": "她（妈妈 Jane）",
+   "se": "主语",
+   "lk": [
+    [
+     41,
+     "predicate · 谓语"
+    ],
+    [
+     34,
+     "referent · 指代对象",
+     "Jane",
+     "指代对象"
+    ]
+   ]
+  },
+  "40": {
+   "w": "always",
+   "pos": "adv",
+   "posL": "Adverb of Frequency · 频度副词",
+   "ipa": "/ˈɔːlweɪz/",
+   "mean": "总是",
+   "se": "状语",
+   "lk": [
+    [
+     41,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "always 总是（每一次都这样）：一般现在时里说“多久一次”，放在实义动词前面"
+  },
+  "41": {
+   "w": "reads",
+   "pos": "verb",
+   "posL": "Verb (Present Tense, Third Person Singular) · 动词三单（一般现在时）",
+   "ipa": "/riːdz/",
+   "mean": "读书；阅读",
+   "se": "谓语",
+   "lk": [
+    [
+     39,
+     "subject · 主语"
+    ],
+    [
+     40,
+     "adverbial · 状语"
+    ],
+    [
+     43,
+     "adverbial · 状语",
+     "with me",
+     "状语"
+    ],
+    [
+     45,
+     "time adverbial · 时间状语",
+     "at night",
+     "时间状语"
+    ]
+   ],
+   "ch": "read with me 和我一起读书",
+   "wb": "read → reads（一般现在时：主语是第三人称单数（he、she），动词加 -s）"
+  },
+  "42": {
+   "w": "with",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/wɪð/",
+   "mean": "和……一起",
+   "se": "介词",
+   "lk": [
+    [
+     43,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     41,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "with me 和我一起"
+  },
+  "43": {
+   "w": "me",
+   "pos": "pron",
+   "posL": "Object Pronoun · 宾格代词",
+   "ipa": "/miː/",
+   "mean": "我（宾格：Lily）",
+   "se": "介词宾语",
+   "lk": [
+    [
+     42,
+     "preposition · 介词"
+    ]
+   ],
+   "ch": "I → me（放在介词后面用宾格）"
+  },
+  "44": {
+   "w": "at",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/ət/",
+   "mean": "在（at night 在夜里）",
+   "se": "介词",
+   "lk": [
+    [
+     45,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     41,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "at night 在夜里"
+  },
+  "45": {
+   "w": "night.",
+   "pos": "noun",
+   "posL": "Noun (Countable) · 可数名词",
+   "ipa": "/naɪt/",
+   "mean": "夜晚",
+   "se": "介词宾语",
+   "lk": [
+    [
+     44,
+     "preposition · 介词"
+    ],
+    [
+     45,
+     "time adverbial · 时间状语",
+     "at night",
+     "时间状语"
+    ]
+   ],
+   "ch": "at night 在夜里（night 前面不加 the）"
+  },
+  "46": {
+   "w": "These",
+   "pos": "pron",
+   "posL": "Demonstrative Pronoun · 指示代词",
+   "ipa": "/ðiːz/",
+   "mean": "这些（人）",
+   "se": "主语",
+   "lk": [
+    [
+     47,
+     "linking verb · 系动词"
+    ],
+    [
+     49,
+     "predicative · 表语",
+     "my grandparents",
+     "表语"
+    ]
+   ],
+   "ch": "These are … 这些是……（介绍两个以上的人）；these 是 this 的复数"
+  },
+  "47": {
+   "w": "are",
+   "pos": "verb",
+   "posL": "Linking Verb (Present Tense) · 系动词 be（一般现在时）",
+   "ipa": "/ɑː/",
+   "mean": "是",
+   "se": "系动词",
+   "lk": [
+    [
+     46,
+     "subject · 主语"
+    ],
+    [
+     49,
+     "predicative · 表语"
+    ]
+   ],
+   "ch": "主语 these 是复数，用 are"
+  },
+  "48": {
+   "w": "my",
+   "pos": "det",
+   "posL": "Possessive Determiner · 形容词性物主代词",
+   "ipa": "/maɪ/",
+   "mean": "我的",
+   "se": "限定词",
+   "lk": [
+    [
+     49,
+     "predicative · 表语"
+    ]
+   ]
+  },
+  "49": {
+   "w": "grandparents,",
+   "pos": "noun",
+   "posL": "Noun (Plural) · 可数名词复数",
+   "ipa": "/ˈɡrænpeərənts/",
+   "mean": "祖父母（这里是爷爷奶奶）",
+   "se": "表语",
+   "lk": [
+    [
+     47,
+     "linking verb · 系动词"
+    ],
+    [
+     48,
+     "determiner · 限定词"
+    ],
+    [
+     52,
+     "appositive · 同位语",
+     "Jack and Sarah",
+     "同位语"
+    ]
+   ],
+   "ch": "grandparents 祖父母或外祖父母；这里是爸爸的父母：爷爷奶奶",
+   "wb": "grand + parents → grandparents（父母的父母）"
+  },
+  "50": {
+   "w": "Jack",
+   "pos": "noun",
+   "posL": "Proper Noun · 专有名词",
+   "ipa": "/dʒæk/",
+   "mean": "杰克（人名，爷爷）",
+   "se": "同位语",
+   "lk": [
+    [
+     49,
+     "predicative · 表语"
+    ],
+    [
+     51,
+     "conjunction · 连词"
+    ],
+    [
+     52,
+     "appositive · 同位语"
+    ]
+   ],
+   "ch": "Jack and Sarah 就是 my grandparents（同位语）"
+  },
+  "51": {
+   "w": "and",
+   "pos": "conj",
+   "posL": "Coordinating Conjunction · 并列连词",
+   "ipa": "/ənd/",
+   "mean": "和",
+   "se": "连词",
+   "lk": [
+    [
+     50,
+     "appositive · 同位语"
+    ],
+    [
+     52,
+     "appositive · 同位语"
+    ]
+   ]
+  },
+  "52": {
+   "w": "Sarah.",
+   "pos": "noun",
+   "posL": "Proper Noun · 专有名词",
+   "ipa": "/ˈseərə/",
+   "mean": "萨拉（人名，奶奶）",
+   "se": "同位语",
+   "lk": [
+    [
+     49,
+     "predicative · 表语"
+    ],
+    [
+     50,
+     "appositive · 同位语"
+    ]
+   ],
+   "ch": "Jack and Sarah 就是 my grandparents（同位语）"
+  },
+  "53": {
+   "w": "They’re",
+   "pos": "pron",
+   "posL": "Pronoun + be · they are 的缩写",
+   "ipa": "/ðeə/",
+   "mean": "他们是（they are 的缩写）",
+   "se": "主语＋系动词",
+   "lk": [
+    [
+     56,
+     "predicative · 表语",
+     "my dad’s parents",
+     "表语"
+    ],
+    [
+     49,
+     "referent · 指代对象",
+     "grandparents",
+     "指代对象"
+    ]
+   ],
+   "ch": "They’re = They are；they 指爷爷奶奶"
+  },
+  "54": {
+   "w": "my",
+   "pos": "det",
+   "posL": "Possessive Determiner · 形容词性物主代词",
+   "ipa": "/maɪ/",
+   "mean": "我的",
+   "se": "限定词",
+   "lk": [
+    [
+     55,
+     "attribute · 定语"
+    ]
+   ],
+   "ch": "my dad’s parents：my 修饰 dad（我的爸爸）"
+  },
+  "55": {
+   "w": "dad’s",
+   "pos": "noun",
+   "posL": "Noun (Possessive) · 名词所有格",
+   "ipa": "/dædz/",
+   "mean": "爸爸的",
+   "se": "定语",
+   "lk": [
+    [
+     54,
+     "determiner · 限定词"
+    ],
+    [
+     56,
+     "predicative · 表语"
+    ]
+   ],
+   "ch": "dad’s parents 爸爸的父母（名词 + ’s 表示“……的”）",
+   "wb": "dad + ’s → dad’s（读 /dædz/）"
+  },
+  "56": {
+   "w": "parents.",
+   "pos": "noun",
+   "posL": "Noun (Plural) · 可数名词复数",
+   "ipa": "/ˈpeərənts/",
+   "mean": "父母",
+   "se": "表语",
+   "lk": [
+    [
+     53,
+     "subject + linking verb · 主语＋系动词"
+    ],
+    [
+     55,
+     "attribute · 定语"
+    ]
+   ],
+   "ch": "my dad’s parents 我爸爸的父母，也就是我的爷爷奶奶"
+  },
+  "57": {
+   "w": "They",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/ðeɪ/",
+   "mean": "他们（爷爷奶奶）",
+   "se": "主语",
+   "lk": [
+    [
+     58,
+     "predicate · 谓语"
+    ],
+    [
+     49,
+     "referent · 指代对象",
+     "grandparents",
+     "指代对象"
+    ]
+   ]
+  },
+  "58": {
+   "w": "have",
+   "pos": "verb",
+   "posL": "Verb (Present Tense) · 动词（一般现在时）",
+   "ipa": "/hæv/",
+   "mean": "有；养",
+   "se": "谓语",
+   "lk": [
+    [
+     57,
+     "subject · 主语"
+    ],
+    [
+     60,
+     "object · 宾语",
+     "a dog",
+     "宾语"
+    ]
+   ],
+   "ch": "have a dog 养了一只狗（主语 they 是复数，用 have）"
+  },
+  "59": {
+   "w": "a",
+   "pos": "det",
+   "posL": "Indefinite Article · 不定冠词",
+   "ipa": "/ə/",
+   "mean": "一（只）",
+   "se": "冠词",
+   "lk": [
+    [
+     60,
+     "object · 宾语"
+    ]
+   ]
+  },
+  "60": {
+   "w": "dog.",
+   "pos": "noun",
+   "posL": "Noun (Countable) · 可数名词",
+   "ipa": "/dɒɡ/",
+   "mean": "狗",
+   "se": "宾语",
+   "lk": [
+    [
+     58,
+     "predicate · 谓语"
+    ],
+    [
+     59,
+     "article · 冠词"
+    ]
+   ],
+   "ch": "have a dog 养狗"
+  },
+  "61": {
+   "w": "His",
+   "pos": "det",
+   "posL": "Possessive Determiner · 形容词性物主代词",
+   "ipa": "/hɪz/",
+   "mean": "它的（指那只狗）",
+   "se": "限定词",
+   "lk": [
+    [
+     62,
+     "subject · 主语"
+    ],
+    [
+     60,
+     "referent · 指代对象",
+     "dog",
+     "指代对象"
+    ]
+   ],
+   "ch": "His name 它的名字：说自家的宠物，公的常用 his、母的用 her"
+  },
+  "62": {
+   "w": "name",
+   "pos": "noun",
+   "posL": "Noun (Countable) · 可数名词",
+   "ipa": "/neɪm/",
+   "mean": "名字",
+   "se": "主语",
+   "lk": [
+    [
+     61,
+     "determiner · 限定词"
+    ],
+    [
+     63,
+     "linking verb · 系动词"
+    ],
+    [
+     64,
+     "predicative · 表语"
+    ]
+   ],
+   "ch": "His name is … 它的名字叫……"
+  },
+  "63": {
+   "w": "is",
+   "pos": "verb",
+   "posL": "Linking Verb (Present Tense) · 系动词 be（一般现在时）",
+   "ipa": "/ɪz/",
+   "mean": "是",
+   "se": "系动词",
+   "lk": [
+    [
+     62,
+     "subject · 主语"
+    ],
+    [
+     64,
+     "predicative · 表语"
+    ]
+   ]
+  },
+  "64": {
+   "w": "Oscar.",
+   "pos": "noun",
+   "posL": "Proper Noun · 专有名词",
+   "ipa": "/ˈɒskə/",
+   "mean": "奥斯卡（狗的名字）",
+   "se": "表语",
+   "lk": [
+    [
+     63,
+     "linking verb · 系动词"
+    ],
+    [
+     62,
+     "subject · 主语"
+    ]
+   ]
+  }
+ },
+ "p3": {
+  "0": {
+   "w": "My",
+   "pos": "det",
+   "posL": "Possessive Determiner · 形容词性物主代词",
+   "ipa": "/maɪ/",
+   "mean": "我的",
+   "se": "限定词",
+   "lk": [
+    [
+     1,
+     "subject · 主语"
+    ]
+   ]
+  },
+  "1": {
+   "w": "grandparents",
+   "pos": "noun",
+   "posL": "Noun (Plural) · 可数名词复数",
+   "ipa": "/ˈɡrænpeərənts/",
+   "mean": "祖父母（这里是爷爷奶奶）",
+   "se": "主语",
+   "lk": [
+    [
+     0,
+     "determiner · 限定词"
+    ],
+    [
+     2,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "my grandparents 我的爷爷奶奶"
+  },
+  "2": {
+   "w": "have",
+   "pos": "verb",
+   "posL": "Verb (Present Tense) · 动词（一般现在时）",
+   "ipa": "/hæv/",
+   "mean": "有",
+   "se": "谓语",
+   "lk": [
+    [
+     1,
+     "subject · 主语"
+    ],
+    [
+     4,
+     "object · 宾语",
+     "three grandchildren",
+     "宾语"
+    ]
+   ],
+   "ch": "have three grandchildren 有三个孙辈（主语复数，用 have）"
+  },
+  "3": {
+   "w": "three",
+   "pos": "num",
+   "posL": "Numeral · 数词",
+   "ipa": "/θriː/",
+   "mean": "三（个）",
+   "se": "定语",
+   "lk": [
+    [
+     4,
+     "object · 宾语"
+    ]
+   ]
+  },
+  "4": {
+   "w": "grandchildren:",
+   "pos": "noun",
+   "posL": "Noun (Plural) · 可数名词复数（不规则变化）",
+   "ipa": "/ˈɡrænˌtʃɪldrən/",
+   "mean": "孙辈（孙子、孙女……）",
+   "se": "宾语",
+   "lk": [
+    [
+     2,
+     "predicate · 谓语"
+    ],
+    [
+     3,
+     "attribute · 定语"
+    ],
+    [
+     10,
+     "appositive · 同位语",
+     "Sam, my cousin Lucy, and me",
+     "同位语"
+    ]
+   ],
+   "ch": "grandchild 孙辈 → grandchildren（不规则复数，像 child → children）",
+   "wb": "grand + child → grandchild"
+  },
+  "5": {
+   "w": "Sam,",
+   "pos": "noun",
+   "posL": "Proper Noun · 专有名词",
+   "ipa": "/sæm/",
+   "mean": "萨姆（Lily 的弟弟）",
+   "se": "同位语",
+   "lk": [
+    [
+     4,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "冒号后面列出是哪三个孙辈"
+  },
+  "6": {
+   "w": "my",
+   "pos": "det",
+   "posL": "Possessive Determiner · 形容词性物主代词",
+   "ipa": "/maɪ/",
+   "mean": "我的",
+   "se": "限定词",
+   "lk": [
+    [
+     7,
+     "appositive · 同位语"
+    ]
+   ]
+  },
+  "7": {
+   "w": "cousin",
+   "pos": "noun",
+   "posL": "Noun (Countable) · 可数名词",
+   "ipa": "/ˈkʌzn/",
+   "mean": "堂（表）兄弟姐妹",
+   "se": "同位语",
+   "lk": [
+    [
+     6,
+     "determiner · 限定词"
+    ],
+    [
+     8,
+     "appositive · 同位语"
+    ]
+   ],
+   "ch": "my cousin Lucy 我的堂（表）姐妹 Lucy（爸爸的兄弟姐妹的孩子，英语都叫 cousin）"
+  },
+  "8": {
+   "w": "Lucy,",
+   "pos": "noun",
+   "posL": "Proper Noun · 专有名词",
+   "ipa": "/ˈluːsi/",
+   "mean": "露西（人名）",
+   "se": "同位语",
+   "lk": [
+    [
+     7,
+     "appositive · 同位语"
+    ]
+   ],
+   "ch": "my cousin Lucy：Lucy 就是我的 cousin"
+  },
+  "9": {
+   "w": "and",
+   "pos": "conj",
+   "posL": "Coordinating Conjunction · 并列连词",
+   "ipa": "/ənd/",
+   "mean": "和",
+   "se": "连词",
+   "lk": [
+    [
+     8,
+     "appositive · 同位语"
+    ],
+    [
+     10,
+     "appositive · 同位语"
+    ]
+   ],
+   "ch": "A, B, and C：列三个，最后两个之间用 and"
+  },
+  "10": {
+   "w": "me.",
+   "pos": "pron",
+   "posL": "Object Pronoun · 宾格代词",
+   "ipa": "/miː/",
+   "mean": "我（宾格：Lily）",
+   "se": "同位语",
+   "lk": [
+    [
+     4,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "和 grandchildren 一起作宾语的一部分，用宾格 me"
+  },
+  "11": {
+   "w": "They",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/ðeɪ/",
+   "mean": "他们（爷爷奶奶）",
+   "se": "主语",
+   "lk": [
+    [
+     13,
+     "predicate · 谓语"
+    ],
+    [
+     1,
+     "referent · 指代对象",
+     "grandparents",
+     "指代对象"
+    ]
+   ]
+  },
+  "12": {
+   "w": "often",
+   "pos": "adv",
+   "posL": "Adverb of Frequency · 频度副词",
+   "ipa": "/ˈɒfn/",
+   "mean": "经常",
+   "se": "状语",
+   "lk": [
+    [
+     13,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "often 经常：一般现在时里说“多久一次”，放在实义动词前面（They often say …）"
+  },
+  "13": {
+   "w": "say",
+   "pos": "verb",
+   "posL": "Verb (Present Tense) · 动词（一般现在时）",
+   "ipa": "/seɪ/",
+   "mean": "说",
+   "se": "谓语",
+   "lk": [
+    [
+     11,
+     "subject · 主语"
+    ],
+    [
+     12,
+     "adverbial · 状语"
+    ],
+    [
+     17,
+     "object clause · 宾语从句",
+     "I’m their favourite grandchild",
+     "宾语从句"
+    ]
+   ],
+   "ch": "say + 句子：说……（后面的句子就是说的内容）"
+  },
+  "14": {
+   "w": "I’m",
+   "pos": "pron",
+   "posL": "Pronoun + be · I am 的缩写",
+   "ipa": "/aɪm/",
+   "mean": "我是（I am 的缩写）",
+   "se": "主语＋系动词",
+   "lk": [
+    [
+     17,
+     "predicative · 表语",
+     "their favourite grandchild",
+     "表语"
+    ],
+    [
+     13,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "say I’m …：前面省略了 that"
+  },
+  "15": {
+   "w": "their",
+   "pos": "det",
+   "posL": "Possessive Determiner · 形容词性物主代词",
+   "ipa": "/ðeə/",
+   "mean": "他们的（爷爷奶奶的）",
+   "se": "限定词",
+   "lk": [
+    [
+     17,
+     "predicative · 表语"
+    ]
+   ]
+  },
+  "16": {
+   "w": "favourite",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/ˈfeɪvərɪt/",
+   "mean": "最喜爱的",
+   "se": "定语",
+   "lk": [
+    [
+     17,
+     "predicative · 表语"
+    ]
+   ],
+   "ch": "favourite 最喜爱的（英式拼写；美式写 favorite）"
+  },
+  "17": {
+   "w": "grandchild,",
+   "pos": "noun",
+   "posL": "Noun (Countable) · 可数名词",
+   "ipa": "/ˈɡræntʃaɪld/",
+   "mean": "孙辈；孙子（女）",
+   "se": "表语",
+   "lk": [
+    [
+     14,
+     "subject + linking verb · 主语＋系动词"
+    ],
+    [
+     15,
+     "determiner · 限定词"
+    ],
+    [
+     16,
+     "attribute · 定语"
+    ]
+   ],
+   "ch": "their favourite grandchild 他们最喜欢的孙辈"
+  },
+  "18": {
+   "w": "but",
+   "pos": "conj",
+   "posL": "Coordinating Conjunction · 并列连词（表转折）",
+   "ipa": "/bət/",
+   "mean": "但是",
+   "se": "连词",
+   "lk": [
+    [
+     13,
+     "predicate · 谓语"
+    ],
+    [
+     20,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "but 转折：他们这么说，但是……"
+  },
+  "19": {
+   "w": "I",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/aɪ/",
+   "mean": "我（Lily）",
+   "se": "主语",
+   "lk": [
+    [
+     20,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "20": {
+   "w": "think",
+   "pos": "verb",
+   "posL": "Verb (Present Tense) · 动词（一般现在时）",
+   "ipa": "/θɪŋk/",
+   "mean": "认为；觉得",
+   "se": "谓语",
+   "lk": [
+    [
+     19,
+     "subject · 主语"
+    ],
+    [
+     25,
+     "object clause · 宾语从句",
+     "they say the same thing",
+     "宾语从句"
+    ]
+   ],
+   "ch": "I think + 句子：我觉得……（前面省略了 that）"
+  },
+  "21": {
+   "w": "they",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/ðeɪ/",
+   "mean": "他们（爷爷奶奶）",
+   "se": "主语",
+   "lk": [
+    [
+     22,
+     "predicate · 谓语"
+    ],
+    [
+     1,
+     "referent · 指代对象",
+     "grandparents",
+     "指代对象"
+    ]
+   ]
+  },
+  "22": {
+   "w": "say",
+   "pos": "verb",
+   "posL": "Verb (Present Tense) · 动词（一般现在时）",
+   "ipa": "/seɪ/",
+   "mean": "说",
+   "se": "谓语",
+   "lk": [
+    [
+     21,
+     "subject · 主语"
+    ],
+    [
+     25,
+     "object · 宾语",
+     "the same thing",
+     "宾语"
+    ],
+    [
+     29,
+     "adverbial · 状语",
+     "to all of us",
+     "状语"
+    ]
+   ],
+   "ch": "say the same thing to … 对……说同样的话"
+  },
+  "23": {
+   "w": "the",
+   "pos": "det",
+   "posL": "Definite Article · 定冠词",
+   "ipa": "/ðə/",
+   "mean": "（the same 和 the 连用）",
+   "se": "冠词",
+   "lk": [
+    [
+     25,
+     "object · 宾语"
+    ]
+   ]
+  },
+  "24": {
+   "w": "same",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/seɪm/",
+   "mean": "相同的",
+   "se": "定语",
+   "lk": [
+    [
+     25,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "the same thing 同样的话（same 前面要加 the）"
+  },
+  "25": {
+   "w": "thing",
+   "pos": "noun",
+   "posL": "Noun (Countable) · 可数名词",
+   "ipa": "/θɪŋ/",
+   "mean": "事情；话",
+   "se": "宾语",
+   "lk": [
+    [
+     22,
+     "predicate · 谓语"
+    ],
+    [
+     24,
+     "attribute · 定语"
+    ]
+   ],
+   "ch": "the same thing 同样的事；同样的话"
+  },
+  "26": {
+   "w": "to",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/tə/",
+   "mean": "对；向",
+   "se": "介词",
+   "lk": [
+    [
+     29,
+     "object of a preposition · 介词宾语",
+     "all of us",
+     "介词宾语"
+    ],
+    [
+     22,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "say … to sb 对某人说……"
+  },
+  "27": {
+   "w": "all",
+   "pos": "pron",
+   "posL": "Indefinite Pronoun · 不定代词",
+   "ipa": "/ɔːl/",
+   "mean": "全部；所有",
+   "se": "介词宾语",
+   "lk": [
+    [
+     26,
+     "preposition · 介词"
+    ],
+    [
+     29,
+     "attribute · 定语",
+     "of us",
+     "定语"
+    ]
+   ],
+   "ch": "all of us 我们所有人（这里是三个孙辈）"
+  },
+  "28": {
+   "w": "of",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/əv/",
+   "mean": "……中的",
+   "se": "介词",
+   "lk": [
+    [
+     29,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     27,
+     "object of a preposition · 介词宾语"
+    ]
+   ],
+   "ch": "all of us 我们所有人"
+  },
+  "29": {
+   "w": "us!",
+   "pos": "pron",
+   "posL": "Object Pronoun · 宾格代词",
+   "ipa": "/ʌs/",
+   "mean": "我们（宾格）",
+   "se": "介词宾语",
+   "lk": [
+    [
+     28,
+     "preposition · 介词"
+    ]
+   ],
+   "ch": "we → us（放在介词后面用宾格）"
+  }
+ }
+}

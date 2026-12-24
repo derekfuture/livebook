@@ -1,0 +1,2350 @@
+{
+ "p1": {
+  "words": {
+   "0": {
+    "ent": "",
+    "focus": 6,
+    "scene": "",
+    "play": false,
+    "card": "Would you like to …：文章直接问读者（画面里他坐在书桌前）。"
+   },
+   "1": {
+    "ent": "hero",
+    "focus": 1,
+    "scene": ""
+   },
+   "2": {
+    "ent": "",
+    "focus": 6,
+    "scene": "",
+    "play": false,
+    "card": "Would you like to …：文章直接问读者（画面里他坐在书桌前）。"
+   },
+   "3": {
+    "ent": "",
+    "focus": 6,
+    "scene": "",
+    "play": false,
+    "card": "Would you like to …：文章直接问读者（画面里他坐在书桌前）。"
+   },
+   "4": {
+    "ent": "memoryContext",
+    "focus": 6,
+    "scene": "",
+    "play": 4
+   },
+   "5": {
+    "ent": "",
+    "focus": 6,
+    "scene": "",
+    "play": false
+   },
+   "6": {
+    "ent": "memory",
+    "focus": 6,
+    "scene": ""
+   },
+   "7": {
+    "ent": "",
+    "focus": 14,
+    "scene": "",
+    "play": false,
+    "card": "To start with：首先。"
+   },
+   "8": {
+    "ent": "",
+    "focus": 14,
+    "scene": "",
+    "play": false,
+    "card": "To start with：首先。"
+   },
+   "9": {
+    "ent": "",
+    "focus": 14,
+    "scene": "",
+    "play": false,
+    "card": "To start with：首先。"
+   },
+   "10": {
+    "ent": "",
+    "focus": 14,
+    "scene": "",
+    "play": false,
+    "card": "it is important to understand …：先弄懂记忆是怎样运作的——下面就讲。"
+   },
+   "11": {
+    "ent": "",
+    "focus": 14,
+    "scene": "",
+    "play": false,
+    "card": "it is important to understand …：先弄懂记忆是怎样运作的——下面就讲。"
+   },
+   "12": {
+    "ent": "",
+    "focus": 14,
+    "scene": "",
+    "play": false,
+    "card": "it is important to understand …：先弄懂记忆是怎样运作的——下面就讲。"
+   },
+   "13": {
+    "ent": "",
+    "focus": 14,
+    "scene": "",
+    "play": false,
+    "card": "it is important to understand …：先弄懂记忆是怎样运作的——下面就讲。"
+   },
+   "14": {
+    "ent": "",
+    "focus": 17,
+    "scene": "",
+    "play": false,
+    "card": "it is important to understand …：先弄懂记忆是怎样运作的——下面就讲。"
+   },
+   "15": {
+    "ent": "memoryContext",
+    "focus": 17,
+    "scene": "",
+    "play": 15
+   },
+   "16": {
+    "ent": "memory",
+    "focus": 17,
+    "scene": ""
+   },
+   "17": {
+    "ent": "memoryContext",
+    "focus": 17,
+    "scene": "",
+    "play": 15
+   }
+  },
+  "pins": {
+   "hero": "you",
+   "memory": "memory"
+  },
+  "pick": [
+   "hero",
+   "memory"
+  ]
+ },
+ "p2": {
+  "words": {
+   "0": {
+    "ent": "",
+    "focus": 6,
+    "scene": "",
+    "play": false,
+    "card": "There are two main kinds of memory：书房里两样东西——桌角的便签板（短时记忆）和身后的书架（长时记忆）。"
+   },
+   "1": {
+    "ent": "",
+    "focus": 6,
+    "scene": "",
+    "play": false,
+    "card": "There are two main kinds of memory：书房里两样东西——桌角的便签板（短时记忆）和身后的书架（长时记忆）。"
+   },
+   "2": {
+    "ent": "memory",
+    "focus": 11,
+    "scene": ""
+   },
+   "4": {
+    "ent": "memory",
+    "focus": 11,
+    "scene": ""
+   },
+   "3": {
+    "ent": "",
+    "focus": 6,
+    "scene": "",
+    "play": false,
+    "card": "There are two main kinds of memory：书房里两样东西——桌角的便签板（短时记忆）和身后的书架（长时记忆）。"
+   },
+   "5": {
+    "ent": "",
+    "focus": 6,
+    "scene": "",
+    "play": false,
+    "card": "There are two main kinds of memory：书房里两样东西——桌角的便签板（短时记忆）和身后的书架（长时记忆）。"
+   },
+   "6": {
+    "ent": "memory",
+    "focus": 11,
+    "scene": ""
+   },
+   "7": {
+    "ent": "boardContext",
+    "focus": 8,
+    "scene": ""
+   },
+   "8": {
+    "ent": "board",
+    "focus": 8,
+    "scene": ""
+   },
+   "9": {
+    "ent": "",
+    "focus": 11,
+    "scene": "",
+    "play": false,
+    "card": "and：和。"
+   },
+   "10": {
+    "ent": "shelfContext",
+    "focus": 11,
+    "scene": ""
+   },
+   "11": {
+    "ent": "shelf",
+    "focus": 11,
+    "scene": ""
+   },
+   "12": {
+    "ent": "boardContext",
+    "focus": 13,
+    "scene": ""
+   },
+   "13": {
+    "ent": "board",
+    "focus": 13,
+    "scene": ""
+   },
+   "14": {
+    "ent": "",
+    "focus": 17,
+    "scene": "",
+    "play": false,
+    "card": "helps you remember：帮你记住。"
+   },
+   "15": {
+    "ent": "hero",
+    "focus": 17,
+    "scene": ""
+   },
+   "16": {
+    "ent": "notesContext",
+    "focus": 17,
+    "scene": "",
+    "play": false
+   },
+   "17": {
+    "ent": "notes",
+    "focus": 17,
+    "scene": ""
+   },
+   "18": {
+    "ent": "notesContext",
+    "focus": 22,
+    "scene": "",
+    "play": false
+   },
+   "19": {
+    "ent": "hero",
+    "focus": 22,
+    "scene": ""
+   },
+   "20": {
+    "ent": "",
+    "focus": 26,
+    "scene": "",
+    "play": false,
+    "card": "may only need for a short time：只在短时间里要用。"
+   },
+   "21": {
+    "ent": "",
+    "focus": 26,
+    "scene": "",
+    "play": false,
+    "card": "may only need for a short time：只在短时间里要用。"
+   },
+   "22": {
+    "ent": "",
+    "focus": 26,
+    "scene": "",
+    "play": false,
+    "card": "may only need for a short time：只在短时间里要用。"
+   },
+   "23": {
+    "ent": "",
+    "focus": 26,
+    "scene": "",
+    "play": false,
+    "card": "may only need for a short time：只在短时间里要用。"
+   },
+   "24": {
+    "ent": "",
+    "focus": 26,
+    "scene": "",
+    "play": false,
+    "card": "may only need for a short time：只在短时间里要用。"
+   },
+   "25": {
+    "ent": "",
+    "focus": 26,
+    "scene": "",
+    "play": false,
+    "card": "may only need for a short time：只在短时间里要用。"
+   },
+   "26": {
+    "ent": "",
+    "focus": 26,
+    "scene": "",
+    "play": false,
+    "card": "may only need for a short time：只在短时间里要用。"
+   },
+   "27": {
+    "ent": "",
+    "focus": 29,
+    "scene": "",
+    "play": false,
+    "card": "like：比如——下面的电话号码。"
+   },
+   "28": {
+    "ent": "numContext",
+    "focus": 29,
+    "scene": ""
+   },
+   "29": {
+    "ent": "num",
+    "focus": 29,
+    "scene": ""
+   },
+   "30": {
+    "ent": "",
+    "focus": 37,
+    "scene": "",
+    "play": false,
+    "card": "when you need to …：要打电话的时候。"
+   },
+   "31": {
+    "ent": "hero",
+    "focus": 37,
+    "scene": ""
+   },
+   "32": {
+    "ent": "",
+    "focus": 37,
+    "scene": "",
+    "play": false,
+    "card": "when you need to …：要打电话的时候。"
+   },
+   "33": {
+    "ent": "",
+    "focus": 37,
+    "scene": "",
+    "play": false,
+    "card": "when you need to …：要打电话的时候。"
+   },
+   "34": {
+    "ent": "phoneContext",
+    "focus": 37,
+    "scene": "",
+    "play": 34
+   },
+   "35": {
+    "ent": "",
+    "focus": 37,
+    "scene": "",
+    "play": false,
+    "card": "a：一（个）。"
+   },
+   "36": {
+    "ent": "phone",
+    "focus": 37,
+    "scene": ""
+   },
+   "37": {
+    "ent": "phoneContext",
+    "focus": 37,
+    "scene": "",
+    "play": 34
+   },
+   "38": {
+    "ent": "shelfContext",
+    "focus": 39,
+    "scene": ""
+   },
+   "39": {
+    "ent": "shelf",
+    "focus": 39,
+    "scene": ""
+   },
+   "40": {
+    "ent": "",
+    "focus": 44,
+    "scene": "",
+    "play": false,
+    "card": "is the ability to …：是……的能力。"
+   },
+   "41": {
+    "ent": "",
+    "focus": 44,
+    "scene": "",
+    "play": false,
+    "card": "is the ability to …：是……的能力。"
+   },
+   "43": {
+    "ent": "",
+    "focus": 44,
+    "scene": "",
+    "play": false,
+    "card": "is the ability to …：是……的能力。"
+   },
+   "42": {
+    "ent": "shelfContext",
+    "focus": 44,
+    "scene": ""
+   },
+   "44": {
+    "ent": "shelfContext",
+    "focus": 45,
+    "scene": "",
+    "play": false
+   },
+   "45": {
+    "ent": "oldCards",
+    "focus": 45,
+    "scene": ""
+   },
+   "46": {
+    "ent": "",
+    "focus": 52,
+    "scene": "",
+    "play": false,
+    "card": "for days, years, or even a lifetime：书架上的卡片一张比一张旧。"
+   },
+   "47": {
+    "ent": "days",
+    "focus": 47,
+    "scene": ""
+   },
+   "48": {
+    "ent": "years",
+    "focus": 48,
+    "scene": ""
+   },
+   "49": {
+    "ent": "",
+    "focus": 52,
+    "scene": "",
+    "play": false,
+    "card": "for days, years, or even a lifetime：书架上的卡片一张比一张旧。"
+   },
+   "50": {
+    "ent": "",
+    "focus": 52,
+    "scene": "",
+    "play": false,
+    "card": "even a lifetime：最旧的那一张是小时候画的。"
+   },
+   "51": {
+    "ent": "",
+    "focus": 52,
+    "scene": "",
+    "play": false,
+    "card": "even a lifetime：最旧的那一张是小时候画的。"
+   },
+   "52": {
+    "ent": "life",
+    "focus": 52,
+    "scene": ""
+   },
+   "53": {
+    "ent": "",
+    "focus": 62,
+    "scene": "",
+    "play": false,
+    "card": "So the real question is：真正的问题是——下面这个问句。"
+   },
+   "54": {
+    "ent": "",
+    "focus": 62,
+    "scene": "",
+    "play": false,
+    "card": "So the real question is：真正的问题是——下面这个问句。"
+   },
+   "55": {
+    "ent": "",
+    "focus": 62,
+    "scene": "",
+    "play": false,
+    "card": "So the real question is：真正的问题是——下面这个问句。"
+   },
+   "56": {
+    "ent": "",
+    "focus": 62,
+    "scene": "",
+    "play": false,
+    "card": "So the real question is：真正的问题是——下面这个问句。"
+   },
+   "57": {
+    "ent": "",
+    "focus": 62,
+    "scene": "",
+    "play": false,
+    "card": "So the real question is：真正的问题是——下面这个问句。"
+   },
+   "58": {
+    "ent": "",
+    "focus": 62,
+    "scene": "",
+    "play": false,
+    "card": "How do you …：你怎样……（问句，还没回答：卡片停在半路）。"
+   },
+   "59": {
+    "ent": "",
+    "focus": 62,
+    "scene": "",
+    "play": false,
+    "card": "How do you …：你怎样……（问句，还没回答：卡片停在半路）。"
+   },
+   "60": {
+    "ent": "hero",
+    "focus": 62,
+    "scene": ""
+   },
+   "61": {
+    "ent": "qShelf",
+    "focus": 69,
+    "scene": "",
+    "play": false
+   },
+   "62": {
+    "ent": "qShelf",
+    "focus": 69,
+    "scene": "",
+    "play": false
+   },
+   "63": {
+    "ent": "q",
+    "focus": 65,
+    "scene": ""
+   },
+   "64": {
+    "ent": "hero",
+    "focus": 65,
+    "scene": ""
+   },
+   "65": {
+    "ent": "qContext",
+    "focus": 65,
+    "scene": "",
+    "play": 63
+   },
+   "66": {
+    "ent": "qShelf",
+    "focus": 69,
+    "scene": "",
+    "play": 66
+   },
+   "67": {
+    "ent": "",
+    "focus": 69,
+    "scene": "",
+    "play": false
+   },
+   "68": {
+    "ent": "shelfContext",
+    "focus": 69,
+    "scene": ""
+   },
+   "69": {
+    "ent": "shelf",
+    "focus": 69,
+    "scene": ""
+   },
+   "70": {
+    "ent": "",
+    "focus": 80,
+    "scene": "",
+    "play": false,
+    "card": "By using … and leading …：用记忆技巧、过健康的生活——后面几段一条条讲。"
+   },
+   "71": {
+    "ent": "",
+    "focus": 80,
+    "scene": "",
+    "play": false,
+    "card": "By using … and leading …：用记忆技巧、过健康的生活——后面几段一条条讲。"
+   },
+   "72": {
+    "ent": "",
+    "focus": 80,
+    "scene": "",
+    "play": false,
+    "card": "By using … and leading …：用记忆技巧、过健康的生活——后面几段一条条讲。"
+   },
+   "73": {
+    "ent": "",
+    "focus": 80,
+    "scene": "",
+    "play": false,
+    "card": "By using … and leading …：用记忆技巧、过健康的生活——后面几段一条条讲。"
+   },
+   "74": {
+    "ent": "",
+    "focus": 80,
+    "scene": "",
+    "play": false,
+    "card": "By using … and leading …：用记忆技巧、过健康的生活——后面几段一条条讲。"
+   },
+   "75": {
+    "ent": "",
+    "focus": 80,
+    "scene": "",
+    "play": false,
+    "card": "By using … and leading …：用记忆技巧、过健康的生活——后面几段一条条讲。"
+   },
+   "76": {
+    "ent": "",
+    "focus": 80,
+    "scene": "",
+    "play": false,
+    "card": "By using … and leading …：用记忆技巧、过健康的生活——后面几段一条条讲。"
+   },
+   "77": {
+    "ent": "",
+    "focus": 80,
+    "scene": "",
+    "play": false,
+    "card": "By using … and leading …：用记忆技巧、过健康的生活——后面几段一条条讲。"
+   },
+   "78": {
+    "ent": "",
+    "focus": 80,
+    "scene": "",
+    "play": false,
+    "card": "By using … and leading …：用记忆技巧、过健康的生活——后面几段一条条讲。"
+   },
+   "79": {
+    "ent": "",
+    "focus": 80,
+    "scene": "",
+    "play": false,
+    "card": "By using … and leading …：用记忆技巧、过健康的生活——后面几段一条条讲。"
+   },
+   "80": {
+    "ent": "",
+    "focus": 80,
+    "scene": "",
+    "play": false,
+    "card": "By using … and leading …：用记忆技巧、过健康的生活——后面几段一条条讲。"
+   },
+   "81": {
+    "ent": "hero",
+    "focus": 86,
+    "scene": ""
+   },
+   "82": {
+    "ent": "",
+    "focus": 86,
+    "scene": "",
+    "play": false,
+    "card": "will see some great results：书架亮了一下。"
+   },
+   "83": {
+    "ent": "shelfContext",
+    "focus": 86,
+    "scene": "",
+    "play": false
+   },
+   "84": {
+    "ent": "",
+    "focus": 86,
+    "scene": "",
+    "play": false,
+    "card": "will see some great results：书架亮了一下。"
+   },
+   "85": {
+    "ent": "shelfContext",
+    "focus": 86,
+    "scene": ""
+   },
+   "86": {
+    "ent": "shelfContext",
+    "focus": 86,
+    "scene": ""
+   },
+   "87": {
+    "ent": "heroContext",
+    "focus": 90,
+    "scene": "",
+    "play": 87
+   },
+   "88": {
+    "ent": "heroContext",
+    "focus": 90,
+    "scene": "",
+    "play": 87
+   },
+   "89": {
+    "ent": "",
+    "focus": 90,
+    "scene": "",
+    "play": false,
+    "card": "a：一（下）。"
+   },
+   "90": {
+    "ent": "heroContext",
+    "focus": 90,
+    "scene": ""
+   }
+  },
+  "pins": {
+   "hero": "you",
+   "board": "memory",
+   "shelf": "memory",
+   "num": "numbers",
+   "phone": "phone",
+   "q": "what",
+   "days": "days",
+   "years": "years",
+   "life": "lifetime",
+   "notes": "things"
+  },
+  "pick": [
+   "num",
+   "q",
+   "days",
+   "years",
+   "life",
+   "phone",
+   "notes",
+   "hero",
+   "board",
+   "shelf"
+  ]
+ },
+ "p3": {
+  "words": {
+   "0": {
+    "ent": "",
+    "focus": 2,
+    "scene": "",
+    "play": false,
+    "card": "First：第一条方法。"
+   },
+   "1": {
+    "ent": "heroContext",
+    "focus": 2,
+    "scene": "",
+    "play": 1
+   },
+   "2": {
+    "ent": "heroContext",
+    "focus": 2,
+    "scene": ""
+   },
+   "3": {
+    "ent": "",
+    "focus": 11,
+    "scene": "",
+    "play": false,
+    "card": "However：可是——就算专心，也可能记不全。"
+   },
+   "4": {
+    "ent": "hero",
+    "focus": 11,
+    "scene": ""
+   },
+   "5": {
+    "ent": "",
+    "focus": 11,
+    "scene": "",
+    "play": false,
+    "card": "might fail to remember：可能记不住。"
+   },
+   "6": {
+    "ent": "bitsContext",
+    "focus": 11,
+    "scene": "",
+    "play": 6
+   },
+   "7": {
+    "ent": "",
+    "focus": 11,
+    "scene": "",
+    "play": false,
+    "card": "might fail to remember：可能记不住。"
+   },
+   "8": {
+    "ent": "bitsContext",
+    "focus": 11,
+    "scene": "",
+    "play": false
+   },
+   "9": {
+    "ent": "",
+    "focus": 11,
+    "scene": "",
+    "play": false,
+    "card": "all the details：一小片一小片的细节掉下去了。"
+   },
+   "10": {
+    "ent": "",
+    "focus": 11,
+    "scene": "",
+    "play": false,
+    "card": "all the details：一小片一小片的细节掉下去了。"
+   },
+   "11": {
+    "ent": "bits",
+    "focus": 11,
+    "scene": ""
+   },
+   "12": {
+    "ent": "",
+    "focus": 20,
+    "scene": "",
+    "play": false,
+    "card": "So：所以——他拿起笔。"
+   },
+   "13": {
+    "ent": "heroContext",
+    "focus": 15,
+    "scene": "",
+    "play": 13
+   },
+   "14": {
+    "ent": "sumPen",
+    "focus": 15,
+    "scene": "",
+    "play": 13
+   },
+   "15": {
+    "ent": "sumContext",
+    "focus": 15,
+    "scene": ""
+   },
+   "16": {
+    "ent": "",
+    "focus": 20,
+    "scene": "",
+    "play": false,
+    "card": "by：通过（写下要点的方式）。"
+   },
+   "17": {
+    "ent": "sumPen",
+    "focus": 20,
+    "scene": "",
+    "play": 13
+   },
+   "18": {
+    "ent": "sumPen",
+    "focus": 20,
+    "scene": "",
+    "play": false
+   },
+   "19": {
+    "ent": "sumContext",
+    "focus": 20,
+    "scene": ""
+   },
+   "20": {
+    "ent": "sumContext",
+    "focus": 20,
+    "scene": ""
+   },
+   "21": {
+    "ent": "",
+    "focus": 29,
+    "scene": "",
+    "play": false,
+    "card": "After all, it is easier to …：毕竟……更容易。"
+   },
+   "22": {
+    "ent": "",
+    "focus": 29,
+    "scene": "",
+    "play": false,
+    "card": "After all, it is easier to …：毕竟……更容易。"
+   },
+   "23": {
+    "ent": "",
+    "focus": 29,
+    "scene": "",
+    "play": false,
+    "card": "After all, it is easier to …：毕竟……更容易。"
+   },
+   "24": {
+    "ent": "",
+    "focus": 29,
+    "scene": "",
+    "play": false,
+    "card": "After all, it is easier to …：毕竟……更容易。"
+   },
+   "25": {
+    "ent": "sumContext",
+    "focus": 29,
+    "scene": "",
+    "play": false
+   },
+   "26": {
+    "ent": "",
+    "focus": 29,
+    "scene": "",
+    "play": false,
+    "card": "After all, it is easier to …：毕竟……更容易。"
+   },
+   "27": {
+    "ent": "sumContext",
+    "focus": 29,
+    "scene": "",
+    "play": 28
+   },
+   "28": {
+    "ent": "",
+    "focus": 29,
+    "scene": "",
+    "play": false,
+    "card": "a：一份。"
+   },
+   "29": {
+    "ent": "sum",
+    "focus": 29,
+    "scene": ""
+   },
+   "30": {
+    "ent": "pageContext",
+    "focus": 35,
+    "scene": "",
+    "play": 30,
+    "card": "than every word in a passage：整页的字往书架凑，太大放不下，又落了回去。"
+   },
+   "31": {
+    "ent": "",
+    "focus": 35,
+    "scene": "",
+    "play": false,
+    "card": "than every word in a passage：整页的字往书架凑，太大放不下，又落了回去。"
+   },
+   "32": {
+    "ent": "pageContext",
+    "focus": 35,
+    "scene": ""
+   },
+   "33": {
+    "ent": "",
+    "focus": 35,
+    "scene": "",
+    "play": false,
+    "card": "than every word in a passage：整页的字往书架凑，太大放不下，又落了回去。"
+   },
+   "34": {
+    "ent": "",
+    "focus": 35,
+    "scene": "",
+    "play": false,
+    "card": "than every word in a passage：整页的字往书架凑，太大放不下，又落了回去。"
+   },
+   "35": {
+    "ent": "page",
+    "focus": 35,
+    "scene": ""
+   }
+  },
+  "pins": {
+   "hero": "you",
+   "page": "passage",
+   "sum": "summary",
+   "bits": "details"
+  },
+  "pick": [
+   "sum",
+   "bits",
+   "page",
+   "hero"
+  ]
+ },
+ "p4": {
+  "words": {
+   "0": {
+    "ent": "",
+    "focus": 5,
+    "scene": "",
+    "play": false,
+    "card": "Second：第二条方法。"
+   },
+   "1": {
+    "ent": "sum",
+    "focus": 2,
+    "scene": "",
+    "play": 1
+   },
+   "2": {
+    "ent": "sum",
+    "focus": 2,
+    "scene": ""
+   },
+   "3": {
+    "ent": "",
+    "focus": 5,
+    "scene": "",
+    "play": false,
+    "card": "or：否则。"
+   },
+   "4": {
+    "ent": "lost",
+    "focus": 5,
+    "scene": "",
+    "play": 3
+   },
+   "5": {
+    "ent": "lost",
+    "focus": 5,
+    "scene": ""
+   },
+   "6": {
+    "ent": "",
+    "focus": 12,
+    "scene": "",
+    "play": false,
+    "card": "The more …, the more …：越……，就越……——他回头看一次，那张卡片就亮一次。"
+   },
+   "7": {
+    "ent": "sum",
+    "focus": 12,
+    "scene": "",
+    "play": false
+   },
+   "8": {
+    "ent": "hero",
+    "focus": 12,
+    "scene": ""
+   },
+   "9": {
+    "ent": "sum",
+    "focus": 12,
+    "scene": "",
+    "play": 9
+   },
+   "10": {
+    "ent": "sum",
+    "focus": 12,
+    "scene": ""
+   },
+   "11": {
+    "ent": "hero",
+    "focus": 12,
+    "scene": ""
+   },
+   "12": {
+    "ent": "sum",
+    "focus": 12,
+    "scene": "",
+    "play": false
+   },
+   "13": {
+    "ent": "",
+    "focus": 19,
+    "scene": "",
+    "play": false,
+    "card": "The more …, the more …：越……，就越……——他回头看一次，那张卡片就亮一次。"
+   },
+   "14": {
+    "ent": "sum",
+    "focus": 19,
+    "scene": "",
+    "play": false
+   },
+   "15": {
+    "ent": "sum",
+    "focus": 19,
+    "scene": "",
+    "play": false
+   },
+   "16": {
+    "ent": "hero",
+    "focus": 19,
+    "scene": ""
+   },
+   "17": {
+    "ent": "",
+    "focus": 19,
+    "scene": "",
+    "play": false,
+    "card": "will：将会。"
+   },
+   "18": {
+    "ent": "sum",
+    "focus": 19,
+    "scene": "",
+    "play": 14
+   },
+   "19": {
+    "ent": "sum",
+    "focus": 19,
+    "scene": ""
+   },
+   "20": {
+    "ent": "",
+    "focus": 27,
+    "scene": "",
+    "play": false,
+    "card": "However：可是——也不能把大脑累坏。"
+   },
+   "21": {
+    "ent": "hero",
+    "focus": 27,
+    "scene": ""
+   },
+   "22": {
+    "ent": "",
+    "focus": 27,
+    "scene": "",
+    "play": false,
+    "card": "should not：不应该。"
+   },
+   "23": {
+    "ent": "",
+    "focus": 27,
+    "scene": "",
+    "play": false,
+    "card": "should not：不应该。"
+   },
+   "24": {
+    "ent": "heroContext",
+    "focus": 27,
+    "scene": "",
+    "play": 21
+   },
+   "25": {
+    "ent": "heroContext",
+    "focus": 27,
+    "scene": "",
+    "play": false
+   },
+   "26": {
+    "ent": "",
+    "focus": 27,
+    "scene": "",
+    "play": false,
+    "card": "your：你的。"
+   },
+   "27": {
+    "ent": "heroContext",
+    "focus": 27,
+    "scene": ""
+   },
+   "28": {
+    "ent": "heroContext",
+    "focus": 31,
+    "scene": "",
+    "play": false
+   },
+   "29": {
+    "ent": "heroContext",
+    "focus": 31,
+    "scene": "",
+    "play": 28
+   },
+   "30": {
+    "ent": "",
+    "focus": 31,
+    "scene": "",
+    "play": false,
+    "card": "for：（表示持续多久）"
+   },
+   "31": {
+    "ent": "clock",
+    "focus": 31,
+    "scene": ""
+   },
+   "32": {
+    "ent": "clock",
+    "focus": 31,
+    "scene": ""
+   },
+   "33": {
+    "ent": "",
+    "focus": 37,
+    "scene": "",
+    "play": false,
+    "card": "and then：然后。"
+   },
+   "34": {
+    "ent": "",
+    "focus": 37,
+    "scene": "",
+    "play": false,
+    "card": "and then：然后。"
+   },
+   "35": {
+    "ent": "heroContext",
+    "focus": 37,
+    "scene": "",
+    "play": 35
+   },
+   "36": {
+    "ent": "",
+    "focus": 37,
+    "scene": "",
+    "play": false,
+    "card": "a：一（次）。"
+   },
+   "37": {
+    "ent": "heroContext",
+    "focus": 37,
+    "scene": ""
+   },
+   "38": {
+    "ent": "hero",
+    "focus": 46,
+    "scene": ""
+   },
+   "39": {
+    "ent": "",
+    "focus": 46,
+    "scene": "",
+    "play": false,
+    "card": "can also：也可以。"
+   },
+   "40": {
+    "ent": "",
+    "focus": 46,
+    "scene": "",
+    "play": false,
+    "card": "can also：也可以。"
+   },
+   "41": {
+    "ent": "qContext",
+    "focus": 46,
+    "scene": "",
+    "play": false
+   },
+   "42": {
+    "ent": "q",
+    "focus": 42,
+    "scene": ""
+   },
+   "43": {
+    "ent": "",
+    "focus": 46,
+    "scene": "",
+    "play": false,
+    "card": "by：通过。"
+   },
+   "44": {
+    "ent": "heroFriend",
+    "focus": 46,
+    "scene": "",
+    "play": 43
+   },
+   "45": {
+    "ent": "qContext",
+    "focus": 46,
+    "scene": ""
+   },
+   "46": {
+    "ent": "",
+    "focus": 46,
+    "scene": "",
+    "play": false,
+    "card": "with：和。"
+   },
+   "47": {
+    "ent": "friend",
+    "focus": 46,
+    "scene": ""
+   },
+   "48": {
+    "ent": "",
+    "focus": 51,
+    "scene": "",
+    "play": false,
+    "card": "or：或者。"
+   },
+   "49": {
+    "ent": "",
+    "focus": 51,
+    "scene": "",
+    "play": false,
+    "card": "by：通过。"
+   },
+   "50": {
+    "ent": "heroFriend",
+    "focus": 51,
+    "scene": "",
+    "play": 50
+   },
+   "51": {
+    "ent": "friend",
+    "focus": 51,
+    "scene": ""
+   }
+  },
+  "pins": {
+   "hero": "you",
+   "friend": "others",
+   "q": "information"
+  },
+  "pick": [
+   "q",
+   "friend",
+   "hero"
+  ]
+ },
+ "p5": {
+  "words": {
+   "0": {
+    "ent": "",
+    "focus": 9,
+    "scene": "",
+    "play": false,
+    "card": "A third way is to make use of your senses：第三条方法——利用你的感官（看、听……）。"
+   },
+   "1": {
+    "ent": "",
+    "focus": 9,
+    "scene": "",
+    "play": false,
+    "card": "A third way is to make use of your senses：第三条方法——利用你的感官（看、听……）。"
+   },
+   "2": {
+    "ent": "",
+    "focus": 9,
+    "scene": "",
+    "play": false,
+    "card": "A third way is to make use of your senses：第三条方法——利用你的感官（看、听……）。"
+   },
+   "3": {
+    "ent": "",
+    "focus": 9,
+    "scene": "",
+    "play": false,
+    "card": "A third way is to make use of your senses：第三条方法——利用你的感官（看、听……）。"
+   },
+   "4": {
+    "ent": "",
+    "focus": 9,
+    "scene": "",
+    "play": false,
+    "card": "A third way is to make use of your senses：第三条方法——利用你的感官（看、听……）。"
+   },
+   "5": {
+    "ent": "heroContext",
+    "focus": 9,
+    "scene": "",
+    "play": false
+   },
+   "6": {
+    "ent": "",
+    "focus": 9,
+    "scene": "",
+    "play": false,
+    "card": "A third way is to make use of your senses：第三条方法——利用你的感官（看、听……）。"
+   },
+   "7": {
+    "ent": "",
+    "focus": 9,
+    "scene": "",
+    "play": false,
+    "card": "A third way is to make use of your senses：第三条方法——利用你的感官（看、听……）。"
+   },
+   "8": {
+    "ent": "",
+    "focus": 9,
+    "scene": "",
+    "play": false,
+    "card": "A third way is to make use of your senses：第三条方法——利用你的感官（看、听……）。"
+   },
+   "9": {
+    "ent": "heroContext",
+    "focus": 9,
+    "scene": ""
+   },
+   "10": {
+    "ent": "images",
+    "focus": 18,
+    "scene": "",
+    "play": 10
+   },
+   "11": {
+    "ent": "images",
+    "focus": 18,
+    "scene": ""
+   },
+   "12": {
+    "ent": "",
+    "focus": 18,
+    "scene": "",
+    "play": false,
+    "card": "by using：通过使用。"
+   },
+   "13": {
+    "ent": "",
+    "focus": 18,
+    "scene": "",
+    "play": false,
+    "card": "by using：通过使用。"
+   },
+   "14": {
+    "ent": "table",
+    "focus": 14,
+    "scene": ""
+   },
+   "15": {
+    "ent": "graph",
+    "focus": 15,
+    "scene": ""
+   },
+   "16": {
+    "ent": "",
+    "focus": 18,
+    "scene": "",
+    "play": false,
+    "card": "and：和。"
+   },
+   "17": {
+    "ent": "mmapContext",
+    "focus": 18,
+    "scene": ""
+   },
+   "18": {
+    "ent": "mmap",
+    "focus": 18,
+    "scene": ""
+   },
+   "19": {
+    "ent": "",
+    "focus": 21,
+    "scene": "",
+    "play": false,
+    "card": "to：为了。"
+   },
+   "20": {
+    "ent": "mmapContext",
+    "focus": 21,
+    "scene": "",
+    "play": 20
+   },
+   "21": {
+    "ent": "mmapContext",
+    "focus": 21,
+    "scene": ""
+   },
+   "22": {
+    "ent": "hero",
+    "focus": 38,
+    "scene": ""
+   },
+   "23": {
+    "ent": "",
+    "focus": 38,
+    "scene": "",
+    "play": false,
+    "card": "can also：也可以。"
+   },
+   "24": {
+    "ent": "",
+    "focus": 38,
+    "scene": "",
+    "play": false,
+    "card": "can also：也可以。"
+   },
+   "25": {
+    "ent": "filmContext",
+    "focus": 29,
+    "scene": "",
+    "play": 25
+   },
+   "26": {
+    "ent": "",
+    "focus": 29,
+    "scene": "",
+    "play": false,
+    "card": "a story with information：用要记的内容编成的故事。"
+   },
+   "27": {
+    "ent": "filmContext",
+    "focus": 29,
+    "scene": ""
+   },
+   "28": {
+    "ent": "",
+    "focus": 29,
+    "scene": "",
+    "play": false,
+    "card": "a story with information：用要记的内容编成的故事。"
+   },
+   "29": {
+    "ent": "filmContext",
+    "focus": 29,
+    "scene": ""
+   },
+   "30": {
+    "ent": "",
+    "focus": 38,
+    "scene": "",
+    "play": false,
+    "card": "and：并且。"
+   },
+   "31": {
+    "ent": "heroContext",
+    "focus": 38,
+    "scene": "",
+    "play": 31
+   },
+   "32": {
+    "ent": "filmContext",
+    "focus": 38,
+    "scene": ""
+   },
+   "33": {
+    "ent": "",
+    "focus": 38,
+    "scene": "",
+    "play": false,
+    "card": "in your mind：在脑海里。"
+   },
+   "34": {
+    "ent": "",
+    "focus": 38,
+    "scene": "",
+    "play": false,
+    "card": "in your mind：在脑海里。"
+   },
+   "35": {
+    "ent": "heroContext",
+    "focus": 38,
+    "scene": ""
+   },
+   "36": {
+    "ent": "",
+    "focus": 38,
+    "scene": "",
+    "play": false,
+    "card": "like a film：像一部电影。"
+   },
+   "37": {
+    "ent": "",
+    "focus": 38,
+    "scene": "",
+    "play": false,
+    "card": "like a film：像一部电影。"
+   },
+   "38": {
+    "ent": "film",
+    "focus": 38,
+    "scene": ""
+   },
+   "39": {
+    "ent": "",
+    "focus": 46,
+    "scene": "",
+    "play": false,
+    "card": "In addition, make use of your other senses：另外，也用上别的感官。"
+   },
+   "40": {
+    "ent": "",
+    "focus": 46,
+    "scene": "",
+    "play": false,
+    "card": "In addition, make use of your other senses：另外，也用上别的感官。"
+   },
+   "41": {
+    "ent": "heroContext",
+    "focus": 46,
+    "scene": "",
+    "play": false
+   },
+   "42": {
+    "ent": "",
+    "focus": 46,
+    "scene": "",
+    "play": false,
+    "card": "In addition, make use of your other senses：另外，也用上别的感官。"
+   },
+   "43": {
+    "ent": "",
+    "focus": 46,
+    "scene": "",
+    "play": false,
+    "card": "In addition, make use of your other senses：另外，也用上别的感官。"
+   },
+   "44": {
+    "ent": "",
+    "focus": 46,
+    "scene": "",
+    "play": false,
+    "card": "In addition, make use of your other senses：另外，也用上别的感官。"
+   },
+   "45": {
+    "ent": "",
+    "focus": 46,
+    "scene": "",
+    "play": false,
+    "card": "In addition, make use of your other senses：另外，也用上别的感官。"
+   },
+   "46": {
+    "ent": "heroContext",
+    "focus": 46,
+    "scene": ""
+   },
+   "47": {
+    "ent": "",
+    "focus": 51,
+    "scene": "",
+    "play": false,
+    "card": "For example：例如。"
+   },
+   "48": {
+    "ent": "",
+    "focus": 51,
+    "scene": "",
+    "play": false,
+    "card": "For example：例如。"
+   },
+   "49": {
+    "ent": "phones",
+    "focus": 51,
+    "scene": "",
+    "play": 49
+   },
+   "50": {
+    "ent": "",
+    "focus": 51,
+    "scene": "",
+    "play": false,
+    "card": "to：（listen to 听）"
+   },
+   "51": {
+    "ent": "recorder",
+    "focus": 51,
+    "scene": ""
+   },
+   "52": {
+    "ent": "q",
+    "focus": 51,
+    "scene": ""
+   },
+   "53": {
+    "ent": "",
+    "focus": 56,
+    "scene": "",
+    "play": false,
+    "card": "can be very effective：很有效——那张卡片飞上了书架。"
+   },
+   "54": {
+    "ent": "",
+    "focus": 56,
+    "scene": "",
+    "play": false,
+    "card": "can be very effective：很有效——那张卡片飞上了书架。"
+   },
+   "55": {
+    "ent": "",
+    "focus": 56,
+    "scene": "",
+    "play": false,
+    "card": "can be very effective：很有效——那张卡片飞上了书架。"
+   },
+   "56": {
+    "ent": "qContext",
+    "focus": 56,
+    "scene": "",
+    "play": 55
+   }
+  },
+  "pins": {
+   "hero": "you",
+   "table": "tables",
+   "graph": "graphs",
+   "mmap": "maps",
+   "film": "film",
+   "q": "information"
+  },
+  "pick": [
+   "q",
+   "table",
+   "graph",
+   "mmap",
+   "film",
+   "hero"
+  ]
+ },
+ "p6": {
+  "words": {
+   "0": {
+    "ent": "",
+    "focus": 3,
+    "scene": "",
+    "play": false,
+    "card": "Last but not least：最后一条，但同样重要。"
+   },
+   "1": {
+    "ent": "",
+    "focus": 3,
+    "scene": "",
+    "play": false,
+    "card": "Last but not least：最后一条，但同样重要。"
+   },
+   "2": {
+    "ent": "",
+    "focus": 3,
+    "scene": "",
+    "play": false,
+    "card": "Last but not least：最后一条，但同样重要。"
+   },
+   "3": {
+    "ent": "",
+    "focus": 3,
+    "scene": "",
+    "play": false,
+    "card": "Last but not least：最后一条，但同样重要。"
+   },
+   "4": {
+    "ent": "shelfContext",
+    "focus": 6,
+    "scene": "",
+    "play": 4
+   },
+   "5": {
+    "ent": "",
+    "focus": 6,
+    "scene": "",
+    "play": false,
+    "card": "your：你的。"
+   },
+   "6": {
+    "ent": "shelf",
+    "focus": 6,
+    "scene": ""
+   },
+   "7": {
+    "ent": "",
+    "focus": 9,
+    "scene": "",
+    "play": false,
+    "card": "by：通过。"
+   },
+   "8": {
+    "ent": "heroContext",
+    "focus": 9,
+    "scene": "",
+    "play": false
+   },
+   "9": {
+    "ent": "heroContext",
+    "focus": 9,
+    "scene": ""
+   },
+   "10": {
+    "ent": "heroContext",
+    "focus": 11,
+    "scene": "",
+    "play": 7
+   },
+   "11": {
+    "ent": "heroContext",
+    "focus": 11,
+    "scene": ""
+   },
+   "12": {
+    "ent": "",
+    "focus": 14,
+    "scene": "",
+    "play": false,
+    "card": "While：在……的时候。"
+   },
+   "13": {
+    "ent": "hero",
+    "focus": 14,
+    "scene": ""
+   },
+   "14": {
+    "ent": "heroContext",
+    "focus": 14,
+    "scene": "",
+    "play": false
+   },
+   "15": {
+    "ent": "",
+    "focus": 19,
+    "scene": "",
+    "play": false,
+    "card": "your：你的。"
+   },
+   "16": {
+    "ent": "heroContext",
+    "focus": 19,
+    "scene": ""
+   },
+   "17": {
+    "ent": "shelfContext",
+    "focus": 19,
+    "scene": "",
+    "play": 15
+   },
+   "18": {
+    "ent": "",
+    "focus": 19,
+    "scene": "",
+    "play": false,
+    "card": "your：你的。"
+   },
+   "19": {
+    "ent": "shelfContext",
+    "focus": 19,
+    "scene": ""
+   },
+   "20": {
+    "ent": "heroContext",
+    "focus": 21,
+    "scene": ""
+   },
+   "21": {
+    "ent": "heroContext",
+    "focus": 21,
+    "scene": "",
+    "play": 20
+   },
+   "22": {
+    "ent": "",
+    "focus": 32,
+    "scene": "",
+    "play": false,
+    "card": "makes it harder for … to …：让……更难……——他翻来覆去，那张新卡片飞不上书架。"
+   },
+   "23": {
+    "ent": "",
+    "focus": 32,
+    "scene": "",
+    "play": false,
+    "card": "makes it harder for … to …：让……更难……——他翻来覆去，那张新卡片飞不上书架。"
+   },
+   "24": {
+    "ent": "n6Context",
+    "focus": 32,
+    "scene": "",
+    "play": false
+   },
+   "25": {
+    "ent": "",
+    "focus": 32,
+    "scene": "",
+    "play": false,
+    "card": "makes it harder for … to …：让……更难……——他翻来覆去，那张新卡片飞不上书架。"
+   },
+   "26": {
+    "ent": "n6Context",
+    "focus": 27,
+    "scene": ""
+   },
+   "27": {
+    "ent": "n6",
+    "focus": 27,
+    "scene": ""
+   },
+   "28": {
+    "ent": "",
+    "focus": 32,
+    "scene": "",
+    "play": false,
+    "card": "makes it harder for … to …：让……更难……——他翻来覆去，那张新卡片飞不上书架。"
+   },
+   "29": {
+    "ent": "n6Context",
+    "focus": 32,
+    "scene": "",
+    "play": 29
+   },
+   "30": {
+    "ent": "",
+    "focus": 32,
+    "scene": "",
+    "play": false,
+    "card": "makes it harder for … to …：让……更难……——他翻来覆去，那张新卡片飞不上书架。"
+   },
+   "31": {
+    "ent": "shelfContext",
+    "focus": 32,
+    "scene": ""
+   },
+   "32": {
+    "ent": "shelf",
+    "focus": 32,
+    "scene": ""
+   },
+   "33": {
+    "ent": "heroContext",
+    "focus": 34,
+    "scene": "",
+    "play": 33
+   },
+   "34": {
+    "ent": "heroContext",
+    "focus": 34,
+    "scene": ""
+   },
+   "35": {
+    "ent": "",
+    "focus": 38,
+    "scene": "",
+    "play": false,
+    "card": "Your：你的。"
+   },
+   "36": {
+    "ent": "heroContext",
+    "focus": 43,
+    "scene": ""
+   },
+   "37": {
+    "ent": "foodContext",
+    "focus": 38,
+    "scene": "",
+    "play": false
+   },
+   "38": {
+    "ent": "food",
+    "focus": 38,
+    "scene": ""
+   },
+   "39": {
+    "ent": "",
+    "focus": 43,
+    "scene": "",
+    "play": false,
+    "card": "like an engine needs fuel：就像发动机需要燃料——他吃着早饭，书架一层层亮起来。"
+   },
+   "40": {
+    "ent": "",
+    "focus": 43,
+    "scene": "",
+    "play": false,
+    "card": "like an engine needs fuel：就像发动机需要燃料——他吃着早饭，书架一层层亮起来。"
+   },
+   "41": {
+    "ent": "",
+    "focus": 43,
+    "scene": "",
+    "play": false,
+    "card": "like an engine needs fuel：就像发动机需要燃料——他吃着早饭，书架一层层亮起来。"
+   },
+   "42": {
+    "ent": "",
+    "focus": 43,
+    "scene": "",
+    "play": false,
+    "card": "like an engine needs fuel：就像发动机需要燃料——他吃着早饭，书架一层层亮起来。"
+   },
+   "43": {
+    "ent": "",
+    "focus": 43,
+    "scene": "",
+    "play": false,
+    "card": "like an engine needs fuel：就像发动机需要燃料——他吃着早饭，书架一层层亮起来。"
+   },
+   "44": {
+    "ent": "foodDrink",
+    "focus": 47,
+    "scene": ""
+   },
+   "45": {
+    "ent": "food",
+    "focus": 45,
+    "scene": ""
+   },
+   "46": {
+    "ent": "",
+    "focus": 47,
+    "scene": "",
+    "play": false,
+    "card": "and：和。"
+   },
+   "47": {
+    "ent": "glass",
+    "focus": 47,
+    "scene": "",
+    "play": 47
+   },
+   "48": {
+    "ent": "",
+    "focus": 54,
+    "scene": "",
+    "play": false,
+    "card": "will help your brain work：会帮你的大脑工作。"
+   },
+   "49": {
+    "ent": "",
+    "focus": 54,
+    "scene": "",
+    "play": false,
+    "card": "will help your brain work：会帮你的大脑工作。"
+   },
+   "50": {
+    "ent": "",
+    "focus": 54,
+    "scene": "",
+    "play": false,
+    "card": "will help your brain work：会帮你的大脑工作。"
+   },
+   "51": {
+    "ent": "heroContext",
+    "focus": 54,
+    "scene": ""
+   },
+   "52": {
+    "ent": "n6Context",
+    "focus": 54,
+    "scene": "",
+    "play": 53
+   },
+   "53": {
+    "ent": "n6Context",
+    "focus": 54,
+    "scene": "",
+    "play": false
+   },
+   "54": {
+    "ent": "n6Context",
+    "focus": 54,
+    "scene": "",
+    "play": false
+   },
+   "55": {
+    "ent": "heroContext",
+    "focus": 55,
+    "scene": "",
+    "play": 55
+   },
+   "56": {
+    "ent": "",
+    "focus": 60,
+    "scene": "",
+    "play": false,
+    "card": "A healthy and active body：健康、爱活动的身体。"
+   },
+   "57": {
+    "ent": "heroContext",
+    "focus": 60,
+    "scene": ""
+   },
+   "59": {
+    "ent": "heroContext",
+    "focus": 60,
+    "scene": ""
+   },
+   "60": {
+    "ent": "heroContext",
+    "focus": 60,
+    "scene": ""
+   },
+   "58": {
+    "ent": "",
+    "focus": 60,
+    "scene": "",
+    "play": false,
+    "card": "A healthy and active body：健康、爱活动的身体。"
+   },
+   "61": {
+    "ent": "shelfContext",
+    "focus": 64,
+    "scene": "",
+    "play": 61
+   },
+   "62": {
+    "ent": "",
+    "focus": 64,
+    "scene": "",
+    "play": false,
+    "card": "both your memory and your mind：记忆力和头脑都……"
+   },
+   "63": {
+    "ent": "",
+    "focus": 64,
+    "scene": "",
+    "play": false,
+    "card": "both your memory and your mind：记忆力和头脑都……"
+   },
+   "64": {
+    "ent": "shelf",
+    "focus": 64,
+    "scene": ""
+   },
+   "65": {
+    "ent": "",
+    "focus": 67,
+    "scene": "",
+    "play": false,
+    "card": "both your memory and your mind：记忆力和头脑都……"
+   },
+   "66": {
+    "ent": "",
+    "focus": 67,
+    "scene": "",
+    "play": false,
+    "card": "both your memory and your mind：记忆力和头脑都……"
+   },
+   "67": {
+    "ent": "heroContext",
+    "focus": 67,
+    "scene": ""
+   },
+   "68": {
+    "ent": "heroContext",
+    "focus": 74,
+    "scene": ""
+   },
+   "69": {
+    "ent": "",
+    "focus": 74,
+    "scene": "",
+    "play": false,
+    "card": "can also：也能。"
+   },
+   "70": {
+    "ent": "",
+    "focus": 74,
+    "scene": "",
+    "play": false,
+    "card": "can also：也能。"
+   },
+   "71": {
+    "ent": "heroContext",
+    "focus": 74,
+    "scene": "",
+    "play": 71
+   },
+   "72": {
+    "ent": "",
+    "focus": 74,
+    "scene": "",
+    "play": false,
+    "card": "stress and anxiety：压力和焦虑——他停下来，长出一口气，松快了。"
+   },
+   "73": {
+    "ent": "",
+    "focus": 74,
+    "scene": "",
+    "play": false,
+    "card": "stress and anxiety：压力和焦虑——他停下来，长出一口气，松快了。"
+   },
+   "74": {
+    "ent": "",
+    "focus": 74,
+    "scene": "",
+    "play": false,
+    "card": "stress and anxiety：压力和焦虑——他停下来，长出一口气，松快了。"
+   }
+  },
+  "pins": {
+   "hero": "you",
+   "shelf": "memory",
+   "food": "food",
+   "glass": "drink",
+   "n6": "information"
+  },
+  "pick": [
+   "n6",
+   "food",
+   "glass",
+   "hero",
+   "shelf"
+  ]
+ },
+ "p7": {
+  "words": {
+   "0": {
+    "ent": "",
+    "focus": 10,
+    "scene": "",
+    "play": false,
+    "card": "Many more memory techniques：还有很多记忆方法。"
+   },
+   "1": {
+    "ent": "",
+    "focus": 10,
+    "scene": "",
+    "play": false,
+    "card": "Many more memory techniques：还有很多记忆方法。"
+   },
+   "2": {
+    "ent": "",
+    "focus": 10,
+    "scene": "",
+    "play": false,
+    "card": "Many more memory techniques：还有很多记忆方法。"
+   },
+   "3": {
+    "ent": "",
+    "focus": 10,
+    "scene": "",
+    "play": false,
+    "card": "Many more memory techniques：还有很多记忆方法。"
+   },
+   "4": {
+    "ent": "",
+    "focus": 10,
+    "scene": "",
+    "play": false,
+    "card": "can be found in …：能在……里找到。"
+   },
+   "5": {
+    "ent": "",
+    "focus": 10,
+    "scene": "",
+    "play": false,
+    "card": "can be found in …：能在……里找到。"
+   },
+   "6": {
+    "ent": "",
+    "focus": 10,
+    "scene": "",
+    "play": false,
+    "card": "can be found in …：能在……里找到。"
+   },
+   "7": {
+    "ent": "",
+    "focus": 10,
+    "scene": "",
+    "play": false,
+    "card": "can be found in …：能在……里找到。"
+   },
+   "8": {
+    "ent": "books",
+    "focus": 8,
+    "scene": ""
+   },
+   "9": {
+    "ent": "",
+    "focus": 10,
+    "scene": "",
+    "play": false,
+    "card": "or：或者。"
+   },
+   "10": {
+    "ent": "phone",
+    "focus": 10,
+    "scene": ""
+   },
+   "11": {
+    "ent": "methods",
+    "focus": 14,
+    "scene": "",
+    "play": 11
+   },
+   "12": {
+    "ent": "",
+    "focus": 14,
+    "scene": "",
+    "play": false,
+    "card": "some different methods：几种不同的方法——要点卡片、耳机、思维导图轮流亮。"
+   },
+   "13": {
+    "ent": "",
+    "focus": 14,
+    "scene": "",
+    "play": false,
+    "card": "some different methods：几种不同的方法——要点卡片、耳机、思维导图轮流亮。"
+   },
+   "14": {
+    "ent": "methods",
+    "focus": 14,
+    "scene": ""
+   },
+   "15": {
+    "ent": "",
+    "focus": 22,
+    "scene": "",
+    "play": false,
+    "card": "to see：看看。"
+   },
+   "16": {
+    "ent": "",
+    "focus": 22,
+    "scene": "",
+    "play": false,
+    "card": "to see：看看。"
+   },
+   "17": {
+    "ent": "mmap",
+    "focus": 22,
+    "scene": ""
+   },
+   "18": {
+    "ent": "mmap",
+    "focus": 22,
+    "scene": ""
+   },
+   "19": {
+    "ent": "n7",
+    "focus": 22,
+    "scene": "",
+    "play": 19
+   },
+   "20": {
+    "ent": "",
+    "focus": 22,
+    "scene": "",
+    "play": false,
+    "card": "work best for you：对你最有效。"
+   },
+   "21": {
+    "ent": "",
+    "focus": 22,
+    "scene": "",
+    "play": false,
+    "card": "work best for you：对你最有效。"
+   },
+   "22": {
+    "ent": "hero",
+    "focus": 22,
+    "scene": ""
+   },
+   "23": {
+    "ent": "hero",
+    "focus": 29,
+    "scene": ""
+   },
+   "24": {
+    "ent": "",
+    "focus": 29,
+    "scene": "",
+    "play": false,
+    "card": "are sure to improve your memory：一定会提高你的记忆力——书架满满地亮着。"
+   },
+   "25": {
+    "ent": "heroContext",
+    "focus": 29,
+    "scene": "",
+    "play": false
+   },
+   "26": {
+    "ent": "",
+    "focus": 29,
+    "scene": "",
+    "play": false,
+    "card": "are sure to improve your memory：一定会提高你的记忆力——书架满满地亮着。"
+   },
+   "27": {
+    "ent": "shelfContext",
+    "focus": 29,
+    "scene": "",
+    "play": 24
+   },
+   "28": {
+    "ent": "",
+    "focus": 29,
+    "scene": "",
+    "play": false,
+    "card": "are sure to improve your memory：一定会提高你的记忆力——书架满满地亮着。"
+   },
+   "29": {
+    "ent": "shelf",
+    "focus": 29,
+    "scene": ""
+   }
+  },
+  "pins": {
+   "hero": "you",
+   "books": "books",
+   "shelf": "memory"
+  },
+  "pick": [
+   "books",
+   "hero",
+   "shelf"
+  ]
+ }
+}

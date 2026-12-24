@@ -1,0 +1,2170 @@
+{
+ "p1": {
+  "p1w0": {
+   "pos": "verb",
+   "role": "想要（would like）",
+   "scene": "",
+   "links": []
+  },
+  "p1w1": {
+   "pos": "pron",
+   "role": "你",
+   "scene": "",
+   "links": []
+  },
+  "p1w2": {
+   "pos": "verb",
+   "role": "想要（would like）",
+   "scene": "",
+   "links": []
+  },
+  "p1w3": {
+   "pos": "part",
+   "role": "（不定式符号）",
+   "scene": "",
+   "links": []
+  },
+  "p1w4": {
+   "pos": "verb",
+   "role": "提高；改进",
+   "scene": "",
+   "links": []
+  },
+  "p1w5": {
+   "pos": "det",
+   "role": "你的",
+   "scene": "",
+   "links": []
+  },
+  "p1w6": {
+   "pos": "noun",
+   "role": "记忆力；记忆",
+   "scene": "",
+   "links": []
+  },
+  "p1w7": {
+   "pos": "part",
+   "role": "（to start with 首先）",
+   "scene": "",
+   "links": []
+  },
+  "p1w8": {
+   "pos": "verb",
+   "role": "开始（to start with 首先）",
+   "scene": "",
+   "links": []
+  },
+  "p1w9": {
+   "pos": "prep",
+   "role": "（to start with 首先）",
+   "scene": "",
+   "links": []
+  },
+  "p1w10": {
+   "pos": "pron",
+   "role": "（形式主语，不译）",
+   "scene": "",
+   "links": []
+  },
+  "p1w11": {
+   "pos": "verb",
+   "role": "是",
+   "scene": "",
+   "links": []
+  },
+  "p1w12": {
+   "pos": "adj",
+   "role": "重要的",
+   "scene": "",
+   "links": []
+  },
+  "p1w13": {
+   "pos": "part",
+   "role": "（不定式符号）",
+   "scene": "",
+   "links": []
+  },
+  "p1w14": {
+   "pos": "verb",
+   "role": "理解；了解",
+   "scene": "",
+   "links": []
+  },
+  "p1w15": {
+   "pos": "adv",
+   "role": "怎样",
+   "scene": "",
+   "links": []
+  },
+  "p1w16": {
+   "pos": "noun",
+   "role": "记忆",
+   "scene": "",
+   "links": []
+  },
+  "p1w17": {
+   "pos": "verb",
+   "role": "运作；起作用",
+   "scene": "",
+   "links": []
+  }
+ },
+ "p2": {
+  "p2w0": {
+   "pos": "adv",
+   "role": "（there be 有）",
+   "scene": "",
+   "links": []
+  },
+  "p2w1": {
+   "pos": "verb",
+   "role": "有",
+   "scene": "",
+   "links": []
+  },
+  "p2w2": {
+   "pos": "num",
+   "role": "两（个）",
+   "scene": "",
+   "links": []
+  },
+  "p2w3": {
+   "pos": "adj",
+   "role": "主要的",
+   "scene": "",
+   "links": []
+  },
+  "p2w4": {
+   "pos": "noun",
+   "role": "种类",
+   "scene": "",
+   "links": []
+  },
+  "p2w5": {
+   "pos": "prep",
+   "role": "……的",
+   "scene": "",
+   "links": []
+  },
+  "p2w6": {
+   "pos": "noun",
+   "role": "记忆",
+   "scene": "",
+   "links": []
+  },
+  "p2w7": {
+   "pos": "adj",
+   "role": "短期的",
+   "scene": "",
+   "links": []
+  },
+  "p2w8": {
+   "pos": "noun",
+   "role": "记忆",
+   "scene": "",
+   "links": []
+  },
+  "p2w9": {
+   "pos": "conj",
+   "role": "和",
+   "scene": "",
+   "links": []
+  },
+  "p2w10": {
+   "pos": "adj",
+   "role": "长期的",
+   "scene": "",
+   "links": []
+  },
+  "p2w11": {
+   "pos": "noun",
+   "role": "记忆",
+   "scene": "",
+   "links": []
+  },
+  "p2w12": {
+   "pos": "adj",
+   "role": "短期的",
+   "scene": "",
+   "links": []
+  },
+  "p2w13": {
+   "pos": "noun",
+   "role": "记忆",
+   "scene": "",
+   "links": []
+  },
+  "p2w14": {
+   "pos": "verb",
+   "role": "帮助",
+   "scene": "",
+   "links": []
+  },
+  "p2w15": {
+   "pos": "pron",
+   "role": "你（泛指每个人）",
+   "scene": "",
+   "links": []
+  },
+  "p2w16": {
+   "pos": "verb",
+   "role": "记住",
+   "scene": "",
+   "links": []
+  },
+  "p2w17": {
+   "pos": "noun",
+   "role": "事情；东西",
+   "scene": "",
+   "links": []
+  },
+  "p2w18": {
+   "pos": "pron",
+   "role": "（引导定语从句，在从句里作 need 的宾语）",
+   "scene": "",
+   "links": []
+  },
+  "p2w19": {
+   "pos": "pron",
+   "role": "你",
+   "scene": "",
+   "links": []
+  },
+  "p2w20": {
+   "pos": "verb",
+   "role": "可能",
+   "scene": "",
+   "links": []
+  },
+  "p2w21": {
+   "pos": "adv",
+   "role": "只；仅仅",
+   "scene": "",
+   "links": []
+  },
+  "p2w22": {
+   "pos": "verb",
+   "role": "需要",
+   "scene": "",
+   "links": []
+  },
+  "p2w23": {
+   "pos": "prep",
+   "role": "（表示持续多久）",
+   "scene": "",
+   "links": []
+  },
+  "p2w24": {
+   "pos": "det",
+   "role": "一段",
+   "scene": "",
+   "links": []
+  },
+  "p2w25": {
+   "pos": "adj",
+   "role": "短的",
+   "scene": "",
+   "links": []
+  },
+  "p2w26": {
+   "pos": "noun",
+   "role": "时间",
+   "scene": "",
+   "links": []
+  },
+  "p2w27": {
+   "pos": "prep",
+   "role": "像；例如",
+   "scene": "",
+   "links": []
+  },
+  "p2w28": {
+   "pos": "noun",
+   "role": "电话（的）",
+   "scene": "",
+   "links": []
+  },
+  "p2w29": {
+   "pos": "noun",
+   "role": "号码",
+   "scene": "",
+   "links": []
+  },
+  "p2w30": {
+   "pos": "conj",
+   "role": "当……的时候",
+   "scene": "",
+   "links": []
+  },
+  "p2w31": {
+   "pos": "pron",
+   "role": "你",
+   "scene": "",
+   "links": []
+  },
+  "p2w32": {
+   "pos": "verb",
+   "role": "需要",
+   "scene": "",
+   "links": []
+  },
+  "p2w33": {
+   "pos": "part",
+   "role": "（不定式符号）",
+   "scene": "",
+   "links": []
+  },
+  "p2w34": {
+   "pos": "verb",
+   "role": "打（电话）",
+   "scene": "",
+   "links": []
+  },
+  "p2w35": {
+   "pos": "det",
+   "role": "一个",
+   "scene": "",
+   "links": []
+  },
+  "p2w36": {
+   "pos": "noun",
+   "role": "电话",
+   "scene": "",
+   "links": []
+  },
+  "p2w37": {
+   "pos": "noun",
+   "role": "（打一次）电话",
+   "scene": "",
+   "links": []
+  },
+  "p2w38": {
+   "pos": "adj",
+   "role": "长期的",
+   "scene": "",
+   "links": []
+  },
+  "p2w39": {
+   "pos": "noun",
+   "role": "记忆",
+   "scene": "",
+   "links": []
+  },
+  "p2w40": {
+   "pos": "verb",
+   "role": "是",
+   "scene": "",
+   "links": []
+  },
+  "p2w41": {
+   "pos": "det",
+   "role": "（特指）",
+   "scene": "",
+   "links": []
+  },
+  "p2w42": {
+   "pos": "noun",
+   "role": "能力",
+   "scene": "",
+   "links": []
+  },
+  "p2w43": {
+   "pos": "part",
+   "role": "（不定式符号）",
+   "scene": "",
+   "links": []
+  },
+  "p2w44": {
+   "pos": "verb",
+   "role": "记住",
+   "scene": "",
+   "links": []
+  },
+  "p2w45": {
+   "pos": "noun",
+   "role": "事情；东西",
+   "scene": "",
+   "links": []
+  },
+  "p2w46": {
+   "pos": "prep",
+   "role": "（表示持续多久）",
+   "scene": "",
+   "links": []
+  },
+  "p2w47": {
+   "pos": "noun",
+   "role": "几天",
+   "scene": "",
+   "links": []
+  },
+  "p2w48": {
+   "pos": "noun",
+   "role": "几年",
+   "scene": "",
+   "links": []
+  },
+  "p2w49": {
+   "pos": "conj",
+   "role": "或者",
+   "scene": "",
+   "links": []
+  },
+  "p2w50": {
+   "pos": "adv",
+   "role": "甚至",
+   "scene": "",
+   "links": []
+  },
+  "p2w51": {
+   "pos": "det",
+   "role": "一（辈子）",
+   "scene": "",
+   "links": []
+  },
+  "p2w52": {
+   "pos": "noun",
+   "role": "一生；一辈子",
+   "scene": "",
+   "links": []
+  },
+  "p2w53": {
+   "pos": "adv",
+   "role": "所以；那么",
+   "scene": "",
+   "links": []
+  },
+  "p2w54": {
+   "pos": "det",
+   "role": "（特指）",
+   "scene": "",
+   "links": []
+  },
+  "p2w55": {
+   "pos": "adj",
+   "role": "真正的",
+   "scene": "",
+   "links": []
+  },
+  "p2w56": {
+   "pos": "noun",
+   "role": "问题",
+   "scene": "",
+   "links": []
+  },
+  "p2w57": {
+   "pos": "verb",
+   "role": "是",
+   "scene": "",
+   "links": []
+  },
+  "p2w58": {
+   "pos": "adv",
+   "role": "怎样",
+   "scene": "",
+   "links": []
+  },
+  "p2w59": {
+   "pos": "verb",
+   "role": "（助动词，构成疑问句）",
+   "scene": "",
+   "links": []
+  },
+  "p2w60": {
+   "pos": "pron",
+   "role": "你",
+   "scene": "",
+   "links": []
+  },
+  "p2w61": {
+   "pos": "verb",
+   "role": "（make sure 确保）",
+   "scene": "",
+   "links": []
+  },
+  "p2w62": {
+   "pos": "adj",
+   "role": "（make sure 确保）",
+   "scene": "",
+   "links": []
+  },
+  "p2w63": {
+   "pos": "pron",
+   "role": "……的东西",
+   "scene": "",
+   "links": []
+  },
+  "p2w64": {
+   "pos": "pron",
+   "role": "你",
+   "scene": "",
+   "links": []
+  },
+  "p2w65": {
+   "pos": "verb",
+   "role": "学；学到",
+   "scene": "",
+   "links": []
+  },
+  "p2w66": {
+   "pos": "verb",
+   "role": "进入",
+   "scene": "",
+   "links": []
+  },
+  "p2w67": {
+   "pos": "det",
+   "role": "你的",
+   "scene": "",
+   "links": []
+  },
+  "p2w68": {
+   "pos": "adj",
+   "role": "长期的",
+   "scene": "",
+   "links": []
+  },
+  "p2w69": {
+   "pos": "noun",
+   "role": "记忆",
+   "scene": "",
+   "links": []
+  },
+  "p2w70": {
+   "pos": "prep",
+   "role": "通过",
+   "scene": "",
+   "links": []
+  },
+  "p2w71": {
+   "pos": "verb",
+   "role": "使用",
+   "scene": "",
+   "links": []
+  },
+  "p2w72": {
+   "pos": "det",
+   "role": "一些",
+   "scene": "",
+   "links": []
+  },
+  "p2w73": {
+   "pos": "adj",
+   "role": "聪明的；巧妙的",
+   "scene": "",
+   "links": []
+  },
+  "p2w74": {
+   "pos": "noun",
+   "role": "记忆（的）",
+   "scene": "",
+   "links": []
+  },
+  "p2w75": {
+   "pos": "noun",
+   "role": "技巧；方法",
+   "scene": "",
+   "links": []
+  },
+  "p2w76": {
+   "pos": "conj",
+   "role": "和",
+   "scene": "",
+   "links": []
+  },
+  "p2w77": {
+   "pos": "verb",
+   "role": "过（某种生活）",
+   "scene": "",
+   "links": []
+  },
+  "p2w78": {
+   "pos": "det",
+   "role": "一种",
+   "scene": "",
+   "links": []
+  },
+  "p2w79": {
+   "pos": "adj",
+   "role": "健康的",
+   "scene": "",
+   "links": []
+  },
+  "p2w80": {
+   "pos": "noun",
+   "role": "生活",
+   "scene": "",
+   "links": []
+  },
+  "p2w81": {
+   "pos": "pron",
+   "role": "你",
+   "scene": "",
+   "links": []
+  },
+  "p2w82": {
+   "pos": "verb",
+   "role": "将会",
+   "scene": "",
+   "links": []
+  },
+  "p2w83": {
+   "pos": "verb",
+   "role": "看到",
+   "scene": "",
+   "links": []
+  },
+  "p2w84": {
+   "pos": "det",
+   "role": "一些",
+   "scene": "",
+   "links": []
+  },
+  "p2w85": {
+   "pos": "adj",
+   "role": "很好的",
+   "scene": "",
+   "links": []
+  },
+  "p2w86": {
+   "pos": "noun",
+   "role": "效果；结果",
+   "scene": "",
+   "links": []
+  },
+  "p2w87": {
+   "pos": "verb",
+   "role": "让我们（let us）",
+   "scene": "",
+   "links": []
+  },
+  "p2w88": {
+   "pos": "verb",
+   "role": "（take a look 看一看）",
+   "scene": "",
+   "links": []
+  },
+  "p2w89": {
+   "pos": "det",
+   "role": "一（下）",
+   "scene": "",
+   "links": []
+  },
+  "p2w90": {
+   "pos": "noun",
+   "role": "看",
+   "scene": "",
+   "links": []
+  }
+ },
+ "p3": {
+  "p3w0": {
+   "pos": "num",
+   "role": "第一",
+   "scene": "",
+   "links": []
+  },
+  "p3w1": {
+   "pos": "verb",
+   "role": "（pay attention 注意）",
+   "scene": "",
+   "links": []
+  },
+  "p3w2": {
+   "pos": "noun",
+   "role": "注意；专心",
+   "scene": "",
+   "links": []
+  },
+  "p3w3": {
+   "pos": "adv",
+   "role": "然而；可是",
+   "scene": "",
+   "links": []
+  },
+  "p3w4": {
+   "pos": "pron",
+   "role": "你",
+   "scene": "",
+   "links": []
+  },
+  "p3w5": {
+   "pos": "verb",
+   "role": "可能",
+   "scene": "",
+   "links": []
+  },
+  "p3w6": {
+   "pos": "verb",
+   "role": "没能；失败",
+   "scene": "",
+   "links": []
+  },
+  "p3w7": {
+   "pos": "part",
+   "role": "（不定式符号）",
+   "scene": "",
+   "links": []
+  },
+  "p3w8": {
+   "pos": "verb",
+   "role": "记住",
+   "scene": "",
+   "links": []
+  },
+  "p3w9": {
+   "pos": "det",
+   "role": "所有的",
+   "scene": "",
+   "links": []
+  },
+  "p3w10": {
+   "pos": "det",
+   "role": "（特指）",
+   "scene": "",
+   "links": []
+  },
+  "p3w11": {
+   "pos": "noun",
+   "role": "细节",
+   "scene": "",
+   "links": []
+  },
+  "p3w12": {
+   "pos": "adv",
+   "role": "所以",
+   "scene": "",
+   "links": []
+  },
+  "p3w13": {
+   "pos": "verb",
+   "role": "试着",
+   "scene": "",
+   "links": []
+  },
+  "p3w14": {
+   "pos": "verb",
+   "role": "（take notes 记笔记）",
+   "scene": "",
+   "links": []
+  },
+  "p3w15": {
+   "pos": "noun",
+   "role": "笔记",
+   "scene": "",
+   "links": []
+  },
+  "p3w16": {
+   "pos": "prep",
+   "role": "通过",
+   "scene": "",
+   "links": []
+  },
+  "p3w17": {
+   "pos": "verb",
+   "role": "写",
+   "scene": "",
+   "links": []
+  },
+  "p3w18": {
+   "pos": "part",
+   "role": "（write down 写下）",
+   "scene": "",
+   "links": []
+  },
+  "p3w19": {
+   "pos": "adj",
+   "role": "关键的；主要的",
+   "scene": "",
+   "links": []
+  },
+  "p3w20": {
+   "pos": "noun",
+   "role": "要点",
+   "scene": "",
+   "links": []
+  },
+  "p3w21": {
+   "pos": "prep",
+   "role": "（after all 毕竟）",
+   "scene": "",
+   "links": []
+  },
+  "p3w22": {
+   "pos": "pron",
+   "role": "（after all 毕竟）",
+   "scene": "",
+   "links": []
+  },
+  "p3w23": {
+   "pos": "pron",
+   "role": "（形式主语，不译）",
+   "scene": "",
+   "links": []
+  },
+  "p3w24": {
+   "pos": "verb",
+   "role": "是",
+   "scene": "",
+   "links": []
+  },
+  "p3w25": {
+   "pos": "adj",
+   "role": "更容易的",
+   "scene": "",
+   "links": []
+  },
+  "p3w26": {
+   "pos": "part",
+   "role": "（不定式符号）",
+   "scene": "",
+   "links": []
+  },
+  "p3w27": {
+   "pos": "verb",
+   "role": "记住",
+   "scene": "",
+   "links": []
+  },
+  "p3w28": {
+   "pos": "det",
+   "role": "一份",
+   "scene": "",
+   "links": []
+  },
+  "p3w29": {
+   "pos": "noun",
+   "role": "摘要；概括",
+   "scene": "",
+   "links": []
+  },
+  "p3w30": {
+   "pos": "conj",
+   "role": "比",
+   "scene": "",
+   "links": []
+  },
+  "p3w31": {
+   "pos": "det",
+   "role": "每一个",
+   "scene": "",
+   "links": []
+  },
+  "p3w32": {
+   "pos": "noun",
+   "role": "词",
+   "scene": "",
+   "links": []
+  },
+  "p3w33": {
+   "pos": "prep",
+   "role": "在……里",
+   "scene": "",
+   "links": []
+  },
+  "p3w34": {
+   "pos": "det",
+   "role": "一段",
+   "scene": "",
+   "links": []
+  },
+  "p3w35": {
+   "pos": "noun",
+   "role": "（文章的）一段",
+   "scene": "",
+   "links": []
+  }
+ },
+ "p4": {
+  "p4w0": {
+   "pos": "num",
+   "role": "第二",
+   "scene": "",
+   "links": []
+  },
+  "p4w1": {
+   "pos": "verb",
+   "role": "使用",
+   "scene": "",
+   "links": []
+  },
+  "p4w2": {
+   "pos": "pron",
+   "role": "它（指学到的东西）",
+   "scene": "",
+   "links": []
+  },
+  "p4w3": {
+   "pos": "conj",
+   "role": "否则",
+   "scene": "",
+   "links": []
+  },
+  "p4w4": {
+   "pos": "verb",
+   "role": "失去",
+   "scene": "",
+   "links": []
+  },
+  "p4w5": {
+   "pos": "pron",
+   "role": "它（指学到的东西）",
+   "scene": "",
+   "links": []
+  },
+  "p4w6": {
+   "pos": "adv",
+   "role": "（the + 比较级，越……）",
+   "scene": "",
+   "links": []
+  },
+  "p4w7": {
+   "pos": "adv",
+   "role": "更多地",
+   "scene": "",
+   "links": []
+  },
+  "p4w8": {
+   "pos": "pron",
+   "role": "你",
+   "scene": "",
+   "links": []
+  },
+  "p4w9": {
+   "pos": "verb",
+   "role": "复习",
+   "scene": "",
+   "links": []
+  },
+  "p4w10": {
+   "pos": "pron",
+   "role": "……的东西",
+   "scene": "",
+   "links": []
+  },
+  "p4w11": {
+   "pos": "pron",
+   "role": "你",
+   "scene": "",
+   "links": []
+  },
+  "p4w12": {
+   "pos": "verb",
+   "role": "学；学到",
+   "scene": "",
+   "links": []
+  },
+  "p4w13": {
+   "pos": "adv",
+   "role": "（the + 比较级，就越……）",
+   "scene": "",
+   "links": []
+  },
+  "p4w14": {
+   "pos": "adv",
+   "role": "更",
+   "scene": "",
+   "links": []
+  },
+  "p4w15": {
+   "pos": "adv",
+   "role": "很可能",
+   "scene": "",
+   "links": []
+  },
+  "p4w16": {
+   "pos": "pron",
+   "role": "你",
+   "scene": "",
+   "links": []
+  },
+  "p4w17": {
+   "pos": "verb",
+   "role": "将会",
+   "scene": "",
+   "links": []
+  },
+  "p4w18": {
+   "pos": "verb",
+   "role": "记住",
+   "scene": "",
+   "links": []
+  },
+  "p4w19": {
+   "pos": "pron",
+   "role": "它（指你学到的东西）",
+   "scene": "",
+   "links": []
+  },
+  "p4w20": {
+   "pos": "adv",
+   "role": "然而；可是",
+   "scene": "",
+   "links": []
+  },
+  "p4w21": {
+   "pos": "pron",
+   "role": "你",
+   "scene": "",
+   "links": []
+  },
+  "p4w22": {
+   "pos": "verb",
+   "role": "应该",
+   "scene": "",
+   "links": []
+  },
+  "p4w23": {
+   "pos": "adv",
+   "role": "不",
+   "scene": "",
+   "links": []
+  },
+  "p4w24": {
+   "pos": "verb",
+   "role": "（wear out 使疲乏）",
+   "scene": "",
+   "links": []
+  },
+  "p4w25": {
+   "pos": "part",
+   "role": "（wear out 使疲乏）",
+   "scene": "",
+   "links": []
+  },
+  "p4w26": {
+   "pos": "det",
+   "role": "你的",
+   "scene": "",
+   "links": []
+  },
+  "p4w27": {
+   "pos": "noun",
+   "role": "大脑",
+   "scene": "",
+   "links": []
+  },
+  "p4w28": {
+   "pos": "verb",
+   "role": "试着",
+   "scene": "",
+   "links": []
+  },
+  "p4w29": {
+   "pos": "verb",
+   "role": "学习",
+   "scene": "",
+   "links": []
+  },
+  "p4w30": {
+   "pos": "prep",
+   "role": "（表示持续多久）",
+   "scene": "",
+   "links": []
+  },
+  "p4w31": {
+   "pos": "num",
+   "role": "四十",
+   "scene": "",
+   "links": []
+  },
+  "p4w32": {
+   "pos": "noun",
+   "role": "分钟",
+   "scene": "",
+   "links": []
+  },
+  "p4w33": {
+   "pos": "conj",
+   "role": "然后；和",
+   "scene": "",
+   "links": []
+  },
+  "p4w34": {
+   "pos": "adv",
+   "role": "然后",
+   "scene": "",
+   "links": []
+  },
+  "p4w35": {
+   "pos": "verb",
+   "role": "（take a break 休息一下）",
+   "scene": "",
+   "links": []
+  },
+  "p4w36": {
+   "pos": "det",
+   "role": "一（次）",
+   "scene": "",
+   "links": []
+  },
+  "p4w37": {
+   "pos": "noun",
+   "role": "休息",
+   "scene": "",
+   "links": []
+  },
+  "p4w38": {
+   "pos": "pron",
+   "role": "你",
+   "scene": "",
+   "links": []
+  },
+  "p4w39": {
+   "pos": "verb",
+   "role": "能；可以",
+   "scene": "",
+   "links": []
+  },
+  "p4w40": {
+   "pos": "adv",
+   "role": "也",
+   "scene": "",
+   "links": []
+  },
+  "p4w41": {
+   "pos": "verb",
+   "role": "复习",
+   "scene": "",
+   "links": []
+  },
+  "p4w42": {
+   "pos": "noun",
+   "role": "信息；学过的内容",
+   "scene": "",
+   "links": []
+  },
+  "p4w43": {
+   "pos": "prep",
+   "role": "通过",
+   "scene": "",
+   "links": []
+  },
+  "p4w44": {
+   "pos": "verb",
+   "role": "讨论",
+   "scene": "",
+   "links": []
+  },
+  "p4w45": {
+   "pos": "pron",
+   "role": "它（指学过的内容）",
+   "scene": "",
+   "links": []
+  },
+  "p4w46": {
+   "pos": "prep",
+   "role": "和；跟",
+   "scene": "",
+   "links": []
+  },
+  "p4w47": {
+   "pos": "pron",
+   "role": "别人",
+   "scene": "",
+   "links": []
+  },
+  "p4w48": {
+   "pos": "conj",
+   "role": "或者",
+   "scene": "",
+   "links": []
+  },
+  "p4w49": {
+   "pos": "prep",
+   "role": "通过",
+   "scene": "",
+   "links": []
+  },
+  "p4w50": {
+   "pos": "verb",
+   "role": "教",
+   "scene": "",
+   "links": []
+  },
+  "p4w51": {
+   "pos": "pron",
+   "role": "别人",
+   "scene": "",
+   "links": []
+  }
+ },
+ "p5": {
+  "p5w0": {
+   "pos": "det",
+   "role": "一（种）",
+   "scene": "",
+   "links": []
+  },
+  "p5w1": {
+   "pos": "num",
+   "role": "第三",
+   "scene": "",
+   "links": []
+  },
+  "p5w2": {
+   "pos": "noun",
+   "role": "方法",
+   "scene": "",
+   "links": []
+  },
+  "p5w3": {
+   "pos": "verb",
+   "role": "是",
+   "scene": "",
+   "links": []
+  },
+  "p5w4": {
+   "pos": "part",
+   "role": "（不定式符号）",
+   "scene": "",
+   "links": []
+  },
+  "p5w5": {
+   "pos": "verb",
+   "role": "（make use of 利用）",
+   "scene": "",
+   "links": []
+  },
+  "p5w6": {
+   "pos": "noun",
+   "role": "用处；利用",
+   "scene": "",
+   "links": []
+  },
+  "p5w7": {
+   "pos": "prep",
+   "role": "（make use of 利用）",
+   "scene": "",
+   "links": []
+  },
+  "p5w8": {
+   "pos": "det",
+   "role": "你的",
+   "scene": "",
+   "links": []
+  },
+  "p5w9": {
+   "pos": "noun",
+   "role": "感官（视觉、听觉等）",
+   "scene": "",
+   "links": []
+  },
+  "p5w10": {
+   "pos": "verb",
+   "role": "创造；制作",
+   "scene": "",
+   "links": []
+  },
+  "p5w11": {
+   "pos": "noun",
+   "role": "图像",
+   "scene": "",
+   "links": []
+  },
+  "p5w12": {
+   "pos": "prep",
+   "role": "通过",
+   "scene": "",
+   "links": []
+  },
+  "p5w13": {
+   "pos": "verb",
+   "role": "使用",
+   "scene": "",
+   "links": []
+  },
+  "p5w14": {
+   "pos": "noun",
+   "role": "表格",
+   "scene": "",
+   "links": []
+  },
+  "p5w15": {
+   "pos": "noun",
+   "role": "图表",
+   "scene": "",
+   "links": []
+  },
+  "p5w16": {
+   "pos": "conj",
+   "role": "和",
+   "scene": "",
+   "links": []
+  },
+  "p5w17": {
+   "pos": "noun",
+   "role": "思维（的）",
+   "scene": "",
+   "links": []
+  },
+  "p5w18": {
+   "pos": "noun",
+   "role": "图；导图",
+   "scene": "",
+   "links": []
+  },
+  "p5w19": {
+   "pos": "part",
+   "role": "（不定式符号）",
+   "scene": "",
+   "links": []
+  },
+  "p5w20": {
+   "pos": "verb",
+   "role": "整理；组织",
+   "scene": "",
+   "links": []
+  },
+  "p5w21": {
+   "pos": "noun",
+   "role": "信息",
+   "scene": "",
+   "links": []
+  },
+  "p5w22": {
+   "pos": "pron",
+   "role": "你",
+   "scene": "",
+   "links": []
+  },
+  "p5w23": {
+   "pos": "verb",
+   "role": "能；可以",
+   "scene": "",
+   "links": []
+  },
+  "p5w24": {
+   "pos": "adv",
+   "role": "也",
+   "scene": "",
+   "links": []
+  },
+  "p5w25": {
+   "pos": "verb",
+   "role": "创造；编",
+   "scene": "",
+   "links": []
+  },
+  "p5w26": {
+   "pos": "det",
+   "role": "一个",
+   "scene": "",
+   "links": []
+  },
+  "p5w27": {
+   "pos": "noun",
+   "role": "故事",
+   "scene": "",
+   "links": []
+  },
+  "p5w28": {
+   "pos": "prep",
+   "role": "用；带有",
+   "scene": "",
+   "links": []
+  },
+  "p5w29": {
+   "pos": "noun",
+   "role": "信息",
+   "scene": "",
+   "links": []
+  },
+  "p5w30": {
+   "pos": "conj",
+   "role": "并且",
+   "scene": "",
+   "links": []
+  },
+  "p5w31": {
+   "pos": "verb",
+   "role": "看；观看",
+   "scene": "",
+   "links": []
+  },
+  "p5w32": {
+   "pos": "pron",
+   "role": "它（指这个故事）",
+   "scene": "",
+   "links": []
+  },
+  "p5w33": {
+   "pos": "prep",
+   "role": "在……里",
+   "scene": "",
+   "links": []
+  },
+  "p5w34": {
+   "pos": "det",
+   "role": "你的",
+   "scene": "",
+   "links": []
+  },
+  "p5w35": {
+   "pos": "noun",
+   "role": "头脑；脑海",
+   "scene": "",
+   "links": []
+  },
+  "p5w36": {
+   "pos": "prep",
+   "role": "像",
+   "scene": "",
+   "links": []
+  },
+  "p5w37": {
+   "pos": "det",
+   "role": "一部",
+   "scene": "",
+   "links": []
+  },
+  "p5w38": {
+   "pos": "noun",
+   "role": "电影",
+   "scene": "",
+   "links": []
+  },
+  "p5w39": {
+   "pos": "prep",
+   "role": "（in addition 另外）",
+   "scene": "",
+   "links": []
+  },
+  "p5w40": {
+   "pos": "noun",
+   "role": "（in addition 另外）",
+   "scene": "",
+   "links": []
+  },
+  "p5w41": {
+   "pos": "verb",
+   "role": "（make use of 利用）",
+   "scene": "",
+   "links": []
+  },
+  "p5w42": {
+   "pos": "noun",
+   "role": "用处；利用",
+   "scene": "",
+   "links": []
+  },
+  "p5w43": {
+   "pos": "prep",
+   "role": "（make use of 利用）",
+   "scene": "",
+   "links": []
+  },
+  "p5w44": {
+   "pos": "det",
+   "role": "你的",
+   "scene": "",
+   "links": []
+  },
+  "p5w45": {
+   "pos": "adj",
+   "role": "其他的",
+   "scene": "",
+   "links": []
+  },
+  "p5w46": {
+   "pos": "noun",
+   "role": "感官",
+   "scene": "",
+   "links": []
+  },
+  "p5w47": {
+   "pos": "prep",
+   "role": "（for example 例如）",
+   "scene": "",
+   "links": []
+  },
+  "p5w48": {
+   "pos": "noun",
+   "role": "（for example 例如）",
+   "scene": "",
+   "links": []
+  },
+  "p5w49": {
+   "pos": "verb",
+   "role": "听",
+   "scene": "",
+   "links": []
+  },
+  "p5w50": {
+   "pos": "prep",
+   "role": "（listen to 听）",
+   "scene": "",
+   "links": []
+  },
+  "p5w51": {
+   "pos": "adj",
+   "role": "录下来的",
+   "scene": "",
+   "links": []
+  },
+  "p5w52": {
+   "pos": "noun",
+   "role": "信息",
+   "scene": "",
+   "links": []
+  },
+  "p5w53": {
+   "pos": "verb",
+   "role": "能；可以",
+   "scene": "",
+   "links": []
+  },
+  "p5w54": {
+   "pos": "verb",
+   "role": "是",
+   "scene": "",
+   "links": []
+  },
+  "p5w55": {
+   "pos": "adv",
+   "role": "非常",
+   "scene": "",
+   "links": []
+  },
+  "p5w56": {
+   "pos": "adj",
+   "role": "有效的",
+   "scene": "",
+   "links": []
+  }
+ },
+ "p6": {
+  "p6w0": {
+   "pos": "adj",
+   "role": "最后的",
+   "scene": "",
+   "links": []
+  },
+  "p6w1": {
+   "pos": "conj",
+   "role": "但是",
+   "scene": "",
+   "links": []
+  },
+  "p6w2": {
+   "pos": "adv",
+   "role": "不",
+   "scene": "",
+   "links": []
+  },
+  "p6w3": {
+   "pos": "adj",
+   "role": "最不（重要）的",
+   "scene": "",
+   "links": []
+  },
+  "p6w4": {
+   "pos": "verb",
+   "role": "增强；促进",
+   "scene": "",
+   "links": []
+  },
+  "p6w5": {
+   "pos": "det",
+   "role": "你的",
+   "scene": "",
+   "links": []
+  },
+  "p6w6": {
+   "pos": "noun",
+   "role": "记忆力",
+   "scene": "",
+   "links": []
+  },
+  "p6w7": {
+   "pos": "prep",
+   "role": "通过",
+   "scene": "",
+   "links": []
+  },
+  "p6w8": {
+   "pos": "verb",
+   "role": "保持",
+   "scene": "",
+   "links": []
+  },
+  "p6w9": {
+   "pos": "adj",
+   "role": "健康的",
+   "scene": "",
+   "links": []
+  },
+  "p6w10": {
+   "pos": "verb",
+   "role": "睡觉",
+   "scene": "",
+   "links": []
+  },
+  "p6w11": {
+   "pos": "adv",
+   "role": "好",
+   "scene": "",
+   "links": []
+  },
+  "p6w12": {
+   "pos": "conj",
+   "role": "当……的时候",
+   "scene": "",
+   "links": []
+  },
+  "p6w13": {
+   "pos": "pron",
+   "role": "你",
+   "scene": "",
+   "links": []
+  },
+  "p6w14": {
+   "pos": "verb",
+   "role": "睡觉",
+   "scene": "",
+   "links": []
+  },
+  "p6w15": {
+   "pos": "det",
+   "role": "你的",
+   "scene": "",
+   "links": []
+  },
+  "p6w16": {
+   "pos": "noun",
+   "role": "大脑",
+   "scene": "",
+   "links": []
+  },
+  "p6w17": {
+   "pos": "verb",
+   "role": "整理；组织",
+   "scene": "",
+   "links": []
+  },
+  "p6w18": {
+   "pos": "det",
+   "role": "你的",
+   "scene": "",
+   "links": []
+  },
+  "p6w19": {
+   "pos": "noun",
+   "role": "记忆（记住的东西）",
+   "scene": "",
+   "links": []
+  },
+  "p6w20": {
+   "pos": "adj",
+   "role": "不好的",
+   "scene": "",
+   "links": []
+  },
+  "p6w21": {
+   "pos": "noun",
+   "role": "睡眠",
+   "scene": "",
+   "links": []
+  },
+  "p6w22": {
+   "pos": "verb",
+   "role": "使",
+   "scene": "",
+   "links": []
+  },
+  "p6w23": {
+   "pos": "pron",
+   "role": "（形式宾语，不译）",
+   "scene": "",
+   "links": []
+  },
+  "p6w24": {
+   "pos": "adj",
+   "role": "更难的",
+   "scene": "",
+   "links": []
+  },
+  "p6w25": {
+   "pos": "prep",
+   "role": "（for sth to do 让某事做……）",
+   "scene": "",
+   "links": []
+  },
+  "p6w26": {
+   "pos": "adj",
+   "role": "新的",
+   "scene": "",
+   "links": []
+  },
+  "p6w27": {
+   "pos": "noun",
+   "role": "信息",
+   "scene": "",
+   "links": []
+  },
+  "p6w28": {
+   "pos": "part",
+   "role": "（不定式符号）",
+   "scene": "",
+   "links": []
+  },
+  "p6w29": {
+   "pos": "verb",
+   "role": "进入",
+   "scene": "",
+   "links": []
+  },
+  "p6w30": {
+   "pos": "det",
+   "role": "你的",
+   "scene": "",
+   "links": []
+  },
+  "p6w31": {
+   "pos": "adj",
+   "role": "长期的",
+   "scene": "",
+   "links": []
+  },
+  "p6w32": {
+   "pos": "noun",
+   "role": "记忆",
+   "scene": "",
+   "links": []
+  },
+  "p6w33": {
+   "pos": "verb",
+   "role": "吃",
+   "scene": "",
+   "links": []
+  },
+  "p6w34": {
+   "pos": "adv",
+   "role": "好",
+   "scene": "",
+   "links": []
+  },
+  "p6w35": {
+   "pos": "det",
+   "role": "你的",
+   "scene": "",
+   "links": []
+  },
+  "p6w36": {
+   "pos": "noun",
+   "role": "大脑",
+   "scene": "",
+   "links": []
+  },
+  "p6w37": {
+   "pos": "verb",
+   "role": "需要",
+   "scene": "",
+   "links": []
+  },
+  "p6w38": {
+   "pos": "noun",
+   "role": "食物",
+   "scene": "",
+   "links": []
+  },
+  "p6w39": {
+   "pos": "conj",
+   "role": "像……一样",
+   "scene": "",
+   "links": []
+  },
+  "p6w40": {
+   "pos": "det",
+   "role": "一个",
+   "scene": "",
+   "links": []
+  },
+  "p6w41": {
+   "pos": "noun",
+   "role": "发动机",
+   "scene": "",
+   "links": []
+  },
+  "p6w42": {
+   "pos": "verb",
+   "role": "需要",
+   "scene": "",
+   "links": []
+  },
+  "p6w43": {
+   "pos": "noun",
+   "role": "燃料",
+   "scene": "",
+   "links": []
+  },
+  "p6w44": {
+   "pos": "adj",
+   "role": "健康的",
+   "scene": "",
+   "links": []
+  },
+  "p6w45": {
+   "pos": "noun",
+   "role": "食物",
+   "scene": "",
+   "links": []
+  },
+  "p6w46": {
+   "pos": "conj",
+   "role": "和",
+   "scene": "",
+   "links": []
+  },
+  "p6w47": {
+   "pos": "noun",
+   "role": "饮料",
+   "scene": "",
+   "links": []
+  },
+  "p6w48": {
+   "pos": "verb",
+   "role": "将会",
+   "scene": "",
+   "links": []
+  },
+  "p6w49": {
+   "pos": "verb",
+   "role": "帮助",
+   "scene": "",
+   "links": []
+  },
+  "p6w50": {
+   "pos": "det",
+   "role": "你的",
+   "scene": "",
+   "links": []
+  },
+  "p6w51": {
+   "pos": "noun",
+   "role": "大脑",
+   "scene": "",
+   "links": []
+  },
+  "p6w52": {
+   "pos": "verb",
+   "role": "工作；运转",
+   "scene": "",
+   "links": []
+  },
+  "p6w53": {
+   "pos": "adv",
+   "role": "……得多",
+   "scene": "",
+   "links": []
+  },
+  "p6w54": {
+   "pos": "adv",
+   "role": "更好地",
+   "scene": "",
+   "links": []
+  },
+  "p6w55": {
+   "pos": "verb",
+   "role": "锻炼",
+   "scene": "",
+   "links": []
+  },
+  "p6w56": {
+   "pos": "det",
+   "role": "一个",
+   "scene": "",
+   "links": []
+  },
+  "p6w57": {
+   "pos": "adj",
+   "role": "健康的",
+   "scene": "",
+   "links": []
+  },
+  "p6w58": {
+   "pos": "conj",
+   "role": "和",
+   "scene": "",
+   "links": []
+  },
+  "p6w59": {
+   "pos": "adj",
+   "role": "活跃的；爱活动的",
+   "scene": "",
+   "links": []
+  },
+  "p6w60": {
+   "pos": "noun",
+   "role": "身体",
+   "scene": "",
+   "links": []
+  },
+  "p6w61": {
+   "pos": "verb",
+   "role": "增强；促进",
+   "scene": "",
+   "links": []
+  },
+  "p6w62": {
+   "pos": "conj",
+   "role": "（both … and … 两个都）",
+   "scene": "",
+   "links": []
+  },
+  "p6w63": {
+   "pos": "det",
+   "role": "你的",
+   "scene": "",
+   "links": []
+  },
+  "p6w64": {
+   "pos": "noun",
+   "role": "记忆力",
+   "scene": "",
+   "links": []
+  },
+  "p6w65": {
+   "pos": "conj",
+   "role": "和",
+   "scene": "",
+   "links": []
+  },
+  "p6w66": {
+   "pos": "det",
+   "role": "你的",
+   "scene": "",
+   "links": []
+  },
+  "p6w67": {
+   "pos": "noun",
+   "role": "头脑；精神",
+   "scene": "",
+   "links": []
+  },
+  "p6w68": {
+   "pos": "noun",
+   "role": "锻炼",
+   "scene": "",
+   "links": []
+  },
+  "p6w69": {
+   "pos": "verb",
+   "role": "能；可以",
+   "scene": "",
+   "links": []
+  },
+  "p6w70": {
+   "pos": "adv",
+   "role": "也",
+   "scene": "",
+   "links": []
+  },
+  "p6w71": {
+   "pos": "verb",
+   "role": "减轻；减少",
+   "scene": "",
+   "links": []
+  },
+  "p6w72": {
+   "pos": "noun",
+   "role": "压力",
+   "scene": "",
+   "links": []
+  },
+  "p6w73": {
+   "pos": "conj",
+   "role": "和",
+   "scene": "",
+   "links": []
+  },
+  "p6w74": {
+   "pos": "noun",
+   "role": "焦虑；担心",
+   "scene": "",
+   "links": []
+  }
+ },
+ "p7": {
+  "p7w0": {
+   "pos": "adj",
+   "role": "许多",
+   "scene": "",
+   "links": []
+  },
+  "p7w1": {
+   "pos": "det",
+   "role": "更多的",
+   "scene": "",
+   "links": []
+  },
+  "p7w2": {
+   "pos": "noun",
+   "role": "记忆（的）",
+   "scene": "",
+   "links": []
+  },
+  "p7w3": {
+   "pos": "noun",
+   "role": "技巧；方法",
+   "scene": "",
+   "links": []
+  },
+  "p7w4": {
+   "pos": "verb",
+   "role": "能；可以",
+   "scene": "",
+   "links": []
+  },
+  "p7w5": {
+   "pos": "verb",
+   "role": "（被）",
+   "scene": "",
+   "links": []
+  },
+  "p7w6": {
+   "pos": "verb",
+   "role": "找到（被找到）",
+   "scene": "",
+   "links": []
+  },
+  "p7w7": {
+   "pos": "prep",
+   "role": "在……里",
+   "scene": "",
+   "links": []
+  },
+  "p7w8": {
+   "pos": "noun",
+   "role": "书",
+   "scene": "",
+   "links": []
+  },
+  "p7w9": {
+   "pos": "conj",
+   "role": "或者",
+   "scene": "",
+   "links": []
+  },
+  "p7w10": {
+   "pos": "adv",
+   "role": "在网上",
+   "scene": "",
+   "links": []
+  },
+  "p7w11": {
+   "pos": "verb",
+   "role": "试；尝试",
+   "scene": "",
+   "links": []
+  },
+  "p7w12": {
+   "pos": "det",
+   "role": "一些",
+   "scene": "",
+   "links": []
+  },
+  "p7w13": {
+   "pos": "adj",
+   "role": "不同的",
+   "scene": "",
+   "links": []
+  },
+  "p7w14": {
+   "pos": "noun",
+   "role": "方法",
+   "scene": "",
+   "links": []
+  },
+  "p7w15": {
+   "pos": "part",
+   "role": "（不定式符号）",
+   "scene": "",
+   "links": []
+  },
+  "p7w16": {
+   "pos": "verb",
+   "role": "看看；弄清",
+   "scene": "",
+   "links": []
+  },
+  "p7w17": {
+   "pos": "det",
+   "role": "哪些",
+   "scene": "",
+   "links": []
+  },
+  "p7w18": {
+   "pos": "pron",
+   "role": "（指 methods）方法",
+   "scene": "",
+   "links": []
+  },
+  "p7w19": {
+   "pos": "verb",
+   "role": "起作用；有效",
+   "scene": "",
+   "links": []
+  },
+  "p7w20": {
+   "pos": "adv",
+   "role": "最好地",
+   "scene": "",
+   "links": []
+  },
+  "p7w21": {
+   "pos": "prep",
+   "role": "对……来说",
+   "scene": "",
+   "links": []
+  },
+  "p7w22": {
+   "pos": "pron",
+   "role": "你",
+   "scene": "",
+   "links": []
+  },
+  "p7w23": {
+   "pos": "pron",
+   "role": "你",
+   "scene": "",
+   "links": []
+  },
+  "p7w24": {
+   "pos": "verb",
+   "role": "是",
+   "scene": "",
+   "links": []
+  },
+  "p7w25": {
+   "pos": "adj",
+   "role": "一定的；确定的",
+   "scene": "",
+   "links": []
+  },
+  "p7w26": {
+   "pos": "part",
+   "role": "（不定式符号）",
+   "scene": "",
+   "links": []
+  },
+  "p7w27": {
+   "pos": "verb",
+   "role": "提高",
+   "scene": "",
+   "links": []
+  },
+  "p7w28": {
+   "pos": "det",
+   "role": "你的",
+   "scene": "",
+   "links": []
+  },
+  "p7w29": {
+   "pos": "noun",
+   "role": "记忆力",
+   "scene": "",
+   "links": []
+  }
+ }
+}

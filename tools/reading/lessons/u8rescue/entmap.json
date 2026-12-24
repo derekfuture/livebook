@@ -1,0 +1,2016 @@
+{
+ "p1": {
+  "words": {
+   "0": {
+    "ent": "ladies",
+    "focus": 2,
+    "scene": ""
+   },
+   "1": {
+    "ent": "",
+    "focus": 2,
+    "scene": "",
+    "play": false
+   },
+   "2": {
+    "ent": "gents",
+    "focus": 2,
+    "scene": ""
+   },
+   "3": {
+    "ent": "meContext",
+    "focus": 4,
+    "scene": "",
+    "play": 3
+   },
+   "4": {
+    "ent": "aud",
+    "focus": 4,
+    "scene": ""
+   },
+   "5": {
+    "ent": "",
+    "focus": 7,
+    "scene": "",
+    "play": false
+   },
+   "6": {
+    "ent": "aud",
+    "focus": 7,
+    "scene": "",
+    "play": false
+   },
+   "7": {
+    "ent": "me",
+    "focus": 7,
+    "scene": ""
+   },
+   "8": {
+    "ent": "",
+    "focus": 11,
+    "scene": "",
+    "play": false
+   },
+   "9": {
+    "ent": "meContext",
+    "focus": 11,
+    "scene": "",
+    "play": 9
+   },
+   "10": {
+    "ent": "",
+    "focus": 11,
+    "scene": "",
+    "play": false
+   },
+   "11": {
+    "ent": "aud",
+    "focus": 11,
+    "scene": ""
+   },
+   "12": {
+    "ent": "",
+    "focus": 15,
+    "scene": "",
+    "play": false
+   },
+   "13": {
+    "ent": "bsr",
+    "focus": 15,
+    "scene": ""
+   },
+   "14": {
+    "ent": "bsr",
+    "focus": 15,
+    "scene": ""
+   },
+   "15": {
+    "ent": "bsr",
+    "focus": 15,
+    "scene": ""
+   },
+   "16": {
+    "ent": "",
+    "focus": 16,
+    "scene": "",
+    "play": false
+   },
+   "17": {
+    "ent": "",
+    "focus": 19,
+    "scene": "",
+    "play": false
+   },
+   "18": {
+    "ent": "me",
+    "focus": 19,
+    "scene": ""
+   },
+   "19": {
+    "ent": "meContext",
+    "focus": 23,
+    "scene": "",
+    "play": false
+   },
+   "20": {
+    "ent": "",
+    "focus": 23,
+    "scene": "",
+    "play": false
+   },
+   "21": {
+    "ent": "meContext",
+    "focus": 23,
+    "scene": ""
+   },
+   "22": {
+    "ent": "meContext",
+    "focus": 23,
+    "scene": ""
+   },
+   "23": {
+    "ent": "meContext",
+    "focus": 23,
+    "scene": ""
+   }
+  },
+  "pins": {
+   "ladies": "Ladies",
+   "gents": "gentlemen",
+   "bsr": "Blue Sky Rescue",
+   "me": "me"
+  },
+  "pick": [
+   "me",
+   "ladies",
+   "gents",
+   "bsr"
+  ]
+ },
+ "p2": {
+  "words": {
+   "0": {
+    "ent": "",
+    "focus": 2,
+    "scene": "",
+    "play": false,
+    "card": "Back in 2008：故事回到 2008 年——整个讲台换成了那年夜里的山。"
+   },
+   "1": {
+    "ent": "",
+    "focus": 2,
+    "scene": "",
+    "play": false,
+    "card": "Back in 2008：故事回到 2008 年——整个讲台换成了那年夜里的山。"
+   },
+   "2": {
+    "ent": "",
+    "focus": 2,
+    "scene": "",
+    "play": false,
+    "card": "Back in 2008：故事回到 2008 年——整个讲台换成了那年夜里的山。"
+   },
+   "3": {
+    "ent": "me",
+    "focus": 5,
+    "scene": ""
+   },
+   "4": {
+    "ent": "",
+    "focus": 5,
+    "scene": "",
+    "play": false
+   },
+   "5": {
+    "ent": "us2",
+    "focus": 5,
+    "scene": "",
+    "play": 3
+   },
+   "6": {
+    "ent": "",
+    "focus": 8,
+    "scene": "",
+    "play": false
+   },
+   "7": {
+    "ent": "",
+    "focus": 8,
+    "scene": "",
+    "play": false
+   },
+   "8": {
+    "ent": "mtn",
+    "focus": 8,
+    "scene": ""
+   },
+   "9": {
+    "ent": "",
+    "focus": 11,
+    "scene": "",
+    "play": false
+   },
+   "10": {
+    "ent": "",
+    "focus": 11,
+    "scene": "",
+    "play": false
+   },
+   "11": {
+    "ent": "friends",
+    "focus": 11,
+    "scene": ""
+   },
+   "12": {
+    "ent": "",
+    "focus": 16,
+    "scene": "",
+    "play": false
+   },
+   "13": {
+    "ent": "hurt",
+    "focus": 16,
+    "scene": ""
+   },
+   "14": {
+    "ent": "",
+    "focus": 16,
+    "scene": "",
+    "play": false
+   },
+   "15": {
+    "ent": "friendsContext",
+    "focus": 15,
+    "scene": ""
+   },
+   "16": {
+    "ent": "hurtContext",
+    "focus": 16,
+    "scene": "",
+    "play": 13
+   },
+   "17": {
+    "ent": "",
+    "focus": 22,
+    "scene": "",
+    "play": false
+   },
+   "18": {
+    "ent": "hurtContext",
+    "focus": 22,
+    "scene": "",
+    "play": 18
+   },
+   "19": {
+    "ent": "",
+    "focus": 22,
+    "scene": "",
+    "play": false
+   },
+   "20": {
+    "ent": "head",
+    "focus": 22,
+    "scene": ""
+   },
+   "21": {
+    "ent": "head",
+    "focus": 22,
+    "scene": ""
+   },
+   "22": {
+    "ent": "head",
+    "focus": 22,
+    "scene": ""
+   },
+   "23": {
+    "ent": "us2",
+    "focus": 26,
+    "scene": ""
+   },
+   "24": {
+    "ent": "",
+    "focus": 26,
+    "scene": "",
+    "play": false
+   },
+   "25": {
+    "ent": "",
+    "focus": 26,
+    "scene": "",
+    "play": false
+   },
+   "26": {
+    "ent": "meContext",
+    "focus": 28,
+    "scene": "",
+    "play": false
+   },
+   "27": {
+    "ent": "",
+    "focus": 28,
+    "scene": "",
+    "play": false
+   },
+   "28": {
+    "ent": "",
+    "focus": 28,
+    "scene": "",
+    "play": false
+   },
+   "29": {
+    "ent": "",
+    "focus": 31,
+    "scene": "",
+    "play": false
+   },
+   "30": {
+    "ent": "us2",
+    "focus": 31,
+    "scene": ""
+   },
+   "31": {
+    "ent": "meContext",
+    "focus": 34,
+    "scene": "",
+    "play": 31
+   },
+   "32": {
+    "ent": "",
+    "focus": 34,
+    "scene": "",
+    "play": false
+   },
+   "33": {
+    "ent": "phoneContext",
+    "focus": 34,
+    "scene": ""
+   },
+   "34": {
+    "ent": "phone",
+    "focus": 34,
+    "scene": ""
+   },
+   "35": {
+    "ent": "",
+    "focus": 38,
+    "scene": "",
+    "play": false,
+    "card": "It was already dark：天黑透了，只剩手机那一点光。"
+   },
+   "36": {
+    "ent": "",
+    "focus": 38,
+    "scene": "",
+    "play": false,
+    "card": "It was already dark：天黑透了，只剩手机那一点光。"
+   },
+   "37": {
+    "ent": "",
+    "focus": 38,
+    "scene": "",
+    "play": false,
+    "card": "It was already dark：天黑透了，只剩手机那一点光。"
+   },
+   "38": {
+    "ent": "",
+    "focus": 38,
+    "scene": "",
+    "play": false,
+    "card": "It was already dark：天黑透了，只剩手机那一点光。"
+   },
+   "39": {
+    "ent": "",
+    "focus": 38,
+    "scene": "",
+    "play": false
+   },
+   "40": {
+    "ent": "us2",
+    "focus": 43,
+    "scene": ""
+   },
+   "41": {
+    "ent": "",
+    "focus": 43,
+    "scene": "",
+    "play": false
+   },
+   "42": {
+    "ent": "",
+    "focus": 43,
+    "scene": "",
+    "play": false
+   },
+   "43": {
+    "ent": "meContext",
+    "focus": 46,
+    "scene": "",
+    "play": 43
+   },
+   "44": {
+    "ent": "",
+    "focus": 46,
+    "scene": "",
+    "play": false
+   },
+   "45": {
+    "ent": "us2",
+    "focus": 46,
+    "scene": ""
+   },
+   "46": {
+    "ent": "",
+    "focus": 46,
+    "scene": "",
+    "play": false
+   },
+   "47": {
+    "ent": "",
+    "focus": 49,
+    "scene": "",
+    "play": false
+   },
+   "48": {
+    "ent": "",
+    "focus": 49,
+    "scene": "",
+    "play": false
+   },
+   "49": {
+    "ent": "",
+    "focus": 49,
+    "scene": "",
+    "play": false
+   },
+   "50": {
+    "ent": "us2",
+    "focus": 51,
+    "scene": ""
+   },
+   "51": {
+    "ent": "meContext",
+    "focus": 53,
+    "scene": "",
+    "play": 51
+   },
+   "52": {
+    "ent": "dog2",
+    "focus": 53,
+    "scene": ""
+   },
+   "53": {
+    "ent": "dog2Context",
+    "focus": 53,
+    "scene": "",
+    "play": 51
+   },
+   "54": {
+    "ent": "",
+    "focus": 56,
+    "scene": "",
+    "play": false
+   },
+   "55": {
+    "ent": "",
+    "focus": 56,
+    "scene": "",
+    "play": false
+   },
+   "56": {
+    "ent": "rescContext",
+    "focus": 62,
+    "scene": "",
+    "play": false
+   },
+   "57": {
+    "ent": "",
+    "focus": 62,
+    "scene": "",
+    "play": false
+   },
+   "58": {
+    "ent": "",
+    "focus": 62,
+    "scene": "",
+    "play": false
+   },
+   "59": {
+    "ent": "rescContext",
+    "focus": 62,
+    "scene": ""
+   },
+   "60": {
+    "ent": "rescContext",
+    "focus": 62,
+    "scene": ""
+   },
+   "61": {
+    "ent": "rescContext",
+    "focus": 62,
+    "scene": ""
+   },
+   "62": {
+    "ent": "resc",
+    "focus": 62,
+    "scene": ""
+   },
+   "63": {
+    "ent": "me",
+    "focus": 66,
+    "scene": ""
+   },
+   "64": {
+    "ent": "",
+    "focus": 66,
+    "scene": "",
+    "play": false
+   },
+   "65": {
+    "ent": "meContext",
+    "focus": 66,
+    "scene": "",
+    "play": 63
+   },
+   "66": {
+    "ent": "meContext",
+    "focus": 66,
+    "scene": "",
+    "play": 63
+   },
+   "67": {
+    "ent": "us2",
+    "focus": 70,
+    "scene": ""
+   },
+   "68": {
+    "ent": "",
+    "focus": 70,
+    "scene": "",
+    "play": false
+   },
+   "69": {
+    "ent": "",
+    "focus": 70,
+    "scene": "",
+    "play": false
+   },
+   "70": {
+    "ent": "us2",
+    "focus": 70,
+    "scene": ""
+   },
+   "71": {
+    "ent": "",
+    "focus": 74,
+    "scene": "",
+    "play": false
+   },
+   "72": {
+    "ent": "rescContext",
+    "focus": 74,
+    "scene": ""
+   },
+   "73": {
+    "ent": "rescContext",
+    "focus": 74,
+    "scene": "",
+    "play": 72
+   },
+   "74": {
+    "ent": "us2",
+    "focus": 74,
+    "scene": ""
+   }
+  },
+  "pins": {
+   "me": "I",
+   "friends": "friends",
+   "hurt": "one",
+   "resc": "team",
+   "dog2": "dogs",
+   "mtn": "mountains",
+   "phone": "number"
+  },
+  "pick": [
+   "me",
+   "friends",
+   "hurt",
+   "resc",
+   "dog2",
+   "mtn"
+  ]
+ },
+ "p3": {
+  "words": {
+   "0": {
+    "ent": "meContext",
+    "focus": 4,
+    "scene": ""
+   },
+   "1": {
+    "ent": "",
+    "focus": 4,
+    "scene": "",
+    "play": false
+   },
+   "2": {
+    "ent": "meContext",
+    "focus": 4,
+    "scene": "",
+    "play": false,
+    "card": "I’ve never forgotten：从那天到现在一直没忘——那圈暖光还留在他脚下。"
+   },
+   "3": {
+    "ent": "",
+    "focus": 4,
+    "scene": "",
+    "play": false
+   },
+   "4": {
+    "ent": "",
+    "focus": 4,
+    "scene": "",
+    "play": false
+   },
+   "5": {
+    "ent": "",
+    "focus": 6,
+    "scene": "",
+    "play": false
+   },
+   "6": {
+    "ent": "",
+    "focus": 6,
+    "scene": "",
+    "play": false
+   },
+   "7": {
+    "ent": "meContext",
+    "focus": 12,
+    "scene": ""
+   },
+   "8": {
+    "ent": "meContext",
+    "focus": 12,
+    "scene": "",
+    "play": false,
+    "card": "I’ve wanted to help others：从那天起一直想帮别人。"
+   },
+   "9": {
+    "ent": "",
+    "focus": 12,
+    "scene": "",
+    "play": false
+   },
+   "10": {
+    "ent": "",
+    "focus": 12,
+    "scene": "",
+    "play": false
+   },
+   "11": {
+    "ent": "",
+    "focus": 12,
+    "scene": "",
+    "play": false
+   },
+   "12": {
+    "ent": "",
+    "focus": 12,
+    "scene": "",
+    "play": false
+   },
+   "13": {
+    "ent": "me",
+    "focus": 15,
+    "scene": ""
+   },
+   "14": {
+    "ent": "meContext",
+    "focus": 19,
+    "scene": "",
+    "play": 13
+   },
+   "15": {
+    "ent": "meContext",
+    "focus": 19,
+    "scene": "",
+    "play": 13
+   },
+   "16": {
+    "ent": "",
+    "focus": 19,
+    "scene": "",
+    "play": false
+   },
+   "17": {
+    "ent": "bsr",
+    "focus": 19,
+    "scene": ""
+   },
+   "18": {
+    "ent": "bsr",
+    "focus": 19,
+    "scene": ""
+   },
+   "19": {
+    "ent": "bsr",
+    "focus": 19,
+    "scene": ""
+   },
+   "20": {
+    "ent": "",
+    "focus": 21,
+    "scene": "",
+    "play": false
+   },
+   "21": {
+    "ent": "",
+    "focus": 21,
+    "scene": "",
+    "play": false
+   },
+   "22": {
+    "ent": "",
+    "focus": 28,
+    "scene": "",
+    "play": false
+   },
+   "23": {
+    "ent": "meContext",
+    "focus": 28,
+    "scene": ""
+   },
+   "24": {
+    "ent": "meContext",
+    "focus": 28,
+    "scene": "",
+    "play": false
+   },
+   "25": {
+    "ent": "",
+    "focus": 28,
+    "scene": "",
+    "play": false
+   },
+   "26": {
+    "ent": "meContext",
+    "focus": 28,
+    "scene": ""
+   },
+   "27": {
+    "ent": "meContext",
+    "focus": 28,
+    "scene": "",
+    "play": false,
+    "card": "ever since：从 2009 年穿上这身队服，一直穿到现在。"
+   },
+   "28": {
+    "ent": "meContext",
+    "focus": 28,
+    "scene": "",
+    "play": false,
+    "card": "ever since：从 2009 年穿上这身队服，一直穿到现在。"
+   },
+   "29": {
+    "ent": "teach",
+    "focus": 32,
+    "scene": ""
+   },
+   "30": {
+    "ent": "teach",
+    "focus": 35,
+    "scene": "",
+    "play": false
+   },
+   "31": {
+    "ent": "",
+    "focus": 35,
+    "scene": "",
+    "play": false
+   },
+   "32": {
+    "ent": "school",
+    "focus": 35,
+    "scene": ""
+   },
+   "33": {
+    "ent": "",
+    "focus": 35,
+    "scene": "",
+    "play": false
+   },
+   "34": {
+    "ent": "",
+    "focus": 35,
+    "scene": "",
+    "play": false
+   },
+   "35": {
+    "ent": "comm",
+    "focus": 35,
+    "scene": ""
+   },
+   "36": {
+    "ent": "",
+    "focus": 40,
+    "scene": "",
+    "play": false
+   },
+   "37": {
+    "ent": "teach",
+    "focus": 40,
+    "scene": "",
+    "play": 36
+   },
+   "38": {
+    "ent": "kids",
+    "focus": 40,
+    "scene": ""
+   },
+   "39": {
+    "ent": "",
+    "focus": 40,
+    "scene": "",
+    "play": false
+   },
+   "40": {
+    "ent": "adult",
+    "focus": 40,
+    "scene": ""
+   },
+   "41": {
+    "ent": "",
+    "focus": 44,
+    "scene": "",
+    "play": false
+   },
+   "42": {
+    "ent": "",
+    "focus": 44,
+    "scene": "",
+    "play": false
+   },
+   "43": {
+    "ent": "kidsContext",
+    "focus": 44,
+    "scene": "",
+    "play": 41
+   },
+   "44": {
+    "ent": "kidsContext",
+    "focus": 44,
+    "scene": ""
+   },
+   "45": {
+    "ent": "",
+    "focus": 49,
+    "scene": "",
+    "play": false
+   },
+   "46": {
+    "ent": "adultContext",
+    "focus": 49,
+    "scene": "",
+    "play": 46
+   },
+   "47": {
+    "ent": "",
+    "focus": 49,
+    "scene": "",
+    "play": false
+   },
+   "48": {
+    "ent": "",
+    "focus": 49,
+    "scene": "",
+    "play": false
+   },
+   "49": {
+    "ent": "kit",
+    "focus": 49,
+    "scene": "",
+    "play": false
+   },
+   "50": {
+    "ent": "boatV",
+    "focus": 55,
+    "scene": ""
+   },
+   "51": {
+    "ent": "",
+    "focus": 55,
+    "scene": "",
+    "play": false
+   },
+   "52": {
+    "ent": "boatV",
+    "focus": 55,
+    "scene": "",
+    "play": 52
+   },
+   "53": {
+    "ent": "saved1",
+    "focus": 55,
+    "scene": ""
+   },
+   "54": {
+    "ent": "",
+    "focus": 55,
+    "scene": "",
+    "play": false
+   },
+   "55": {
+    "ent": "water",
+    "focus": 55,
+    "scene": ""
+   },
+   "56": {
+    "ent": "medic",
+    "focus": 59,
+    "scene": ""
+   },
+   "57": {
+    "ent": "medic",
+    "focus": 59,
+    "scene": "",
+    "play": 56
+   },
+   "58": {
+    "ent": "aidKitContext",
+    "focus": 59,
+    "scene": ""
+   },
+   "59": {
+    "ent": "aidKit",
+    "focus": 59,
+    "scene": ""
+   },
+   "60": {
+    "ent": "",
+    "focus": 64,
+    "scene": "",
+    "play": false
+   },
+   "61": {
+    "ent": "searcher",
+    "focus": 64,
+    "scene": "",
+    "play": 60
+   },
+   "62": {
+    "ent": "",
+    "focus": 64,
+    "scene": "",
+    "play": false
+   },
+   "63": {
+    "ent": "trappedContext",
+    "focus": 64,
+    "scene": ""
+   },
+   "64": {
+    "ent": "trapped",
+    "focus": 64,
+    "scene": ""
+   },
+   "65": {
+    "ent": "",
+    "focus": 67,
+    "scene": "",
+    "play": false
+   },
+   "66": {
+    "ent": "disasters",
+    "focus": 67,
+    "scene": ""
+   },
+   "67": {
+    "ent": "disasters",
+    "focus": 67,
+    "scene": ""
+   },
+   "68": {
+    "ent": "",
+    "focus": 73,
+    "scene": "",
+    "play": false
+   },
+   "69": {
+    "ent": "",
+    "focus": 73,
+    "scene": "",
+    "play": false
+   },
+   "70": {
+    "ent": "",
+    "focus": 73,
+    "scene": "",
+    "play": false,
+    "card": "2013 年：雅安地震（4 月）和菲律宾台风（11 月）是同一年。"
+   },
+   "71": {
+    "ent": "quake",
+    "focus": 73,
+    "scene": ""
+   },
+   "72": {
+    "ent": "quakeContext",
+    "focus": 73,
+    "scene": "",
+    "ground": "me"
+   },
+   "73": {
+    "ent": "quakeContext",
+    "focus": 73,
+    "scene": ""
+   },
+   "74": {
+    "ent": "",
+    "focus": 79,
+    "scene": "",
+    "play": false
+   },
+   "75": {
+    "ent": "",
+    "focus": 79,
+    "scene": "",
+    "play": false
+   },
+   "76": {
+    "ent": "palms",
+    "focus": 79,
+    "scene": "",
+    "play": false
+   },
+   "77": {
+    "ent": "palmsContext",
+    "focus": 79,
+    "scene": "",
+    "ground": "me"
+   },
+   "78": {
+    "ent": "",
+    "focus": 79,
+    "scene": "",
+    "play": false
+   },
+   "79": {
+    "ent": "palmsContext",
+    "focus": 79,
+    "scene": ""
+   },
+   "80": {
+    "ent": "",
+    "focus": 83,
+    "scene": "",
+    "play": false,
+    "card": "2013 年：雅安地震（4 月）和菲律宾台风（11 月）是同一年。"
+   },
+   "81": {
+    "ent": "",
+    "focus": 83,
+    "scene": "",
+    "play": false,
+    "card": "2013 年：雅安地震（4 月）和菲律宾台风（11 月）是同一年。"
+   },
+   "82": {
+    "ent": "",
+    "focus": 83,
+    "scene": "",
+    "play": false,
+    "card": "2013 年：雅安地震（4 月）和菲律宾台风（11 月）是同一年。"
+   },
+   "83": {
+    "ent": "",
+    "focus": 83,
+    "scene": "",
+    "play": false,
+    "card": "2013 年：雅安地震（4 月）和菲律宾台风（11 月）是同一年。"
+   },
+   "84": {
+    "ent": "",
+    "focus": 85,
+    "scene": "",
+    "play": false
+   },
+   "85": {
+    "ent": "",
+    "focus": 85,
+    "scene": "",
+    "play": false
+   },
+   "86": {
+    "ent": "vTurk",
+    "focus": 95,
+    "scene": ""
+   },
+   "87": {
+    "ent": "",
+    "focus": 95,
+    "scene": "",
+    "play": false
+   },
+   "88": {
+    "ent": "vTurk",
+    "focus": 95,
+    "scene": "",
+    "play": 88
+   },
+   "89": {
+    "ent": "",
+    "focus": 95,
+    "scene": "",
+    "play": false
+   },
+   "90": {
+    "ent": "turkContext",
+    "focus": 95,
+    "scene": ""
+   },
+   "91": {
+    "ent": "turkContext",
+    "focus": 95,
+    "scene": "",
+    "ground": "me"
+   },
+   "92": {
+    "ent": "turkContext",
+    "focus": 95,
+    "scene": "",
+    "ground": "me"
+   },
+   "93": {
+    "ent": "turkContext",
+    "focus": 95,
+    "scene": "",
+    "ground": "me"
+   },
+   "94": {
+    "ent": "",
+    "focus": 95,
+    "scene": "",
+    "play": false
+   },
+   "95": {
+    "ent": "turk",
+    "focus": 95,
+    "scene": ""
+   }
+  },
+  "pins": {
+   "me": "I",
+   "bsr": "Blue Sky Rescue",
+   "school": "schools",
+   "comm": "communities",
+   "kids": "children",
+   "adult": "adults",
+   "saved1": "people",
+   "water": "emergencies",
+   "aidKit": "aid",
+   "trapped": "people",
+   "quake": "earthquake",
+   "palms": "typhoon",
+   "turk": "Türkiye"
+  },
+  "pick": [
+   "me",
+   "bsr",
+   "school",
+   "comm",
+   "kids",
+   "adult",
+   "saved1",
+   "water",
+   "aidKit",
+   "trapped",
+   "quake",
+   "palms",
+   "turk"
+  ]
+ },
+ "p4": {
+  "words": {
+   "0": {
+    "ent": "meContext",
+    "focus": 3,
+    "scene": "",
+    "play": false
+   },
+   "1": {
+    "ent": "",
+    "focus": 3,
+    "scene": "",
+    "play": false
+   },
+   "2": {
+    "ent": "",
+    "focus": 3,
+    "scene": "",
+    "play": false
+   },
+   "3": {
+    "ent": "meContext",
+    "focus": 3,
+    "scene": ""
+   },
+   "4": {
+    "ent": "",
+    "focus": 10,
+    "scene": "",
+    "play": false
+   },
+   "5": {
+    "ent": "meContext",
+    "focus": 10,
+    "scene": "",
+    "play": false
+   },
+   "6": {
+    "ent": "me",
+    "focus": 10,
+    "scene": ""
+   },
+   "7": {
+    "ent": "",
+    "focus": 10,
+    "scene": "",
+    "play": false
+   },
+   "8": {
+    "ent": "skills",
+    "focus": 10,
+    "scene": ""
+   },
+   "9": {
+    "ent": "skills",
+    "focus": 10,
+    "scene": ""
+   },
+   "10": {
+    "ent": "skills",
+    "focus": 10,
+    "scene": ""
+   },
+   "11": {
+    "ent": "",
+    "focus": 20,
+    "scene": "",
+    "play": false
+   },
+   "12": {
+    "ent": "",
+    "focus": 20,
+    "scene": "",
+    "play": false
+   },
+   "13": {
+    "ent": "",
+    "focus": 20,
+    "scene": "",
+    "play": false
+   },
+   "14": {
+    "ent": "",
+    "focus": 20,
+    "scene": "",
+    "play": false
+   },
+   "15": {
+    "ent": "me",
+    "focus": 16,
+    "scene": ""
+   },
+   "16": {
+    "ent": "meContext",
+    "focus": 20,
+    "scene": "",
+    "play": false
+   },
+   "17": {
+    "ent": "",
+    "focus": 20,
+    "scene": "",
+    "play": false
+   },
+   "18": {
+    "ent": "team4Context",
+    "focus": 20,
+    "scene": ""
+   },
+   "19": {
+    "ent": "",
+    "focus": 20,
+    "scene": "",
+    "play": false
+   },
+   "20": {
+    "ent": "team4",
+    "focus": 20,
+    "scene": ""
+   },
+   "21": {
+    "ent": "",
+    "focus": 27,
+    "scene": "",
+    "play": false
+   },
+   "22": {
+    "ent": "team4Context",
+    "focus": 27,
+    "scene": ""
+   },
+   "23": {
+    "ent": "",
+    "focus": 27,
+    "scene": "",
+    "play": false
+   },
+   "24": {
+    "ent": "team4Context",
+    "focus": 27,
+    "scene": ""
+   },
+   "25": {
+    "ent": "",
+    "focus": 27,
+    "scene": "",
+    "play": false
+   },
+   "26": {
+    "ent": "rescueOK",
+    "focus": 27,
+    "scene": ""
+   },
+   "27": {
+    "ent": "rescueOK",
+    "focus": 27,
+    "scene": ""
+   },
+   "28": {
+    "ent": "",
+    "focus": 30,
+    "scene": "",
+    "play": false
+   },
+   "29": {
+    "ent": "",
+    "focus": 30,
+    "scene": "",
+    "play": false
+   },
+   "30": {
+    "ent": "",
+    "focus": 30,
+    "scene": "",
+    "play": false
+   },
+   "31": {
+    "ent": "meContext",
+    "focus": 33,
+    "scene": "",
+    "play": false
+   },
+   "32": {
+    "ent": "",
+    "focus": 33,
+    "scene": "",
+    "play": false
+   },
+   "33": {
+    "ent": "meContext",
+    "focus": 33,
+    "scene": ""
+   },
+   "34": {
+    "ent": "",
+    "focus": 41,
+    "scene": "",
+    "play": false
+   },
+   "35": {
+    "ent": "meContext",
+    "focus": 41,
+    "scene": "",
+    "play": false
+   },
+   "36": {
+    "ent": "me",
+    "focus": 41,
+    "scene": ""
+   },
+   "37": {
+    "ent": "",
+    "focus": 41,
+    "scene": "",
+    "play": false
+   },
+   "39": {
+    "ent": "",
+    "focus": 41,
+    "scene": "",
+    "play": false
+   },
+   "38": {
+    "ent": "savedContext",
+    "focus": 41,
+    "scene": ""
+   },
+   "40": {
+    "ent": "savedContext",
+    "focus": 41,
+    "scene": ""
+   },
+   "41": {
+    "ent": "saved",
+    "focus": 41,
+    "scene": ""
+   }
+  },
+  "pins": {
+   "me": "me",
+   "team4": "teamwork",
+   "saved": "life"
+  },
+  "pick": [
+   "me",
+   "team4",
+   "saved"
+  ]
+ },
+ "p5": {
+  "words": {
+   "0": {
+    "ent": "",
+    "focus": 3,
+    "scene": "",
+    "play": false
+   },
+   "1": {
+    "ent": "volsContext",
+    "focus": 3,
+    "scene": ""
+   },
+   "2": {
+    "ent": "",
+    "focus": 3,
+    "scene": "",
+    "play": false
+   },
+   "3": {
+    "ent": "volsContext",
+    "focus": 3,
+    "scene": ""
+   },
+   "4": {
+    "ent": "",
+    "focus": 9,
+    "scene": "",
+    "play": false
+   },
+   "5": {
+    "ent": "meContext",
+    "focus": 9,
+    "scene": ""
+   },
+   "6": {
+    "ent": "",
+    "focus": 9,
+    "scene": "",
+    "play": false
+   },
+   "7": {
+    "ent": "volsContext",
+    "focus": 9,
+    "scene": ""
+   },
+   "8": {
+    "ent": "",
+    "focus": 9,
+    "scene": "",
+    "play": false
+   },
+   "9": {
+    "ent": "meContext",
+    "focus": 9,
+    "scene": "",
+    "play": false,
+    "card": "aren’t paid：没有报酬——他摊开空着的手。"
+   },
+   "10": {
+    "ent": "volsContext",
+    "focus": 16,
+    "scene": ""
+   },
+   "11": {
+    "ent": "",
+    "focus": 16,
+    "scene": "",
+    "play": false
+   },
+   "12": {
+    "ent": "volsContext",
+    "focus": 16,
+    "scene": "",
+    "play": false
+   },
+   "13": {
+    "ent": "",
+    "focus": 16,
+    "scene": "",
+    "play": false
+   },
+   "14": {
+    "ent": "food",
+    "focus": 16,
+    "scene": ""
+   },
+   "15": {
+    "ent": "",
+    "focus": 16,
+    "scene": "",
+    "play": false
+   },
+   "16": {
+    "ent": "bag",
+    "focus": 16,
+    "scene": ""
+   },
+   "17": {
+    "ent": "",
+    "focus": 31,
+    "scene": "",
+    "play": false
+   },
+   "18": {
+    "ent": "volsContext",
+    "focus": 31,
+    "scene": ""
+   },
+   "19": {
+    "ent": "",
+    "focus": 31,
+    "scene": "",
+    "play": false
+   },
+   "20": {
+    "ent": "",
+    "focus": 31,
+    "scene": "",
+    "play": false,
+    "card": "our primary goal has always been …：一直以来的首要目标。"
+   },
+   "21": {
+    "ent": "",
+    "focus": 31,
+    "scene": "",
+    "play": false
+   },
+   "22": {
+    "ent": "",
+    "focus": 31,
+    "scene": "",
+    "play": false
+   },
+   "23": {
+    "ent": "",
+    "focus": 31,
+    "scene": "",
+    "play": false,
+    "card": "our primary goal has always been …：一直以来的首要目标。"
+   },
+   "24": {
+    "ent": "",
+    "focus": 31,
+    "scene": "",
+    "play": false
+   },
+   "25": {
+    "ent": "volsContext",
+    "focus": 31,
+    "scene": "",
+    "play": false
+   },
+   "26": {
+    "ent": "",
+    "focus": 31,
+    "scene": "",
+    "play": false
+   },
+   "29": {
+    "ent": "",
+    "focus": 31,
+    "scene": "",
+    "play": false
+   },
+   "31": {
+    "ent": "",
+    "focus": 31,
+    "scene": "",
+    "play": false
+   },
+   "27": {
+    "ent": "savedContext",
+    "focus": 31,
+    "scene": ""
+   },
+   "28": {
+    "ent": "saved",
+    "focus": 31,
+    "scene": ""
+   },
+   "30": {
+    "ent": "volsContext",
+    "focus": 31,
+    "scene": ""
+   },
+   "32": {
+    "ent": "meContext",
+    "focus": 36,
+    "scene": ""
+   },
+   "33": {
+    "ent": "",
+    "focus": 36,
+    "scene": "",
+    "play": false
+   },
+   "34": {
+    "ent": "",
+    "focus": 36,
+    "scene": "",
+    "play": false
+   },
+   "35": {
+    "ent": "meContext",
+    "focus": 36,
+    "scene": ""
+   },
+   "36": {
+    "ent": "meContext",
+    "focus": 36,
+    "scene": ""
+   },
+   "37": {
+    "ent": "",
+    "focus": 41,
+    "scene": "",
+    "play": false
+   },
+   "38": {
+    "ent": "meContext",
+    "focus": 41,
+    "scene": ""
+   },
+   "39": {
+    "ent": "meContext",
+    "focus": 41,
+    "scene": "",
+    "play": 39
+   },
+   "40": {
+    "ent": "quake",
+    "focus": 41,
+    "scene": "",
+    "ground": "me"
+   },
+   "41": {
+    "ent": "quake",
+    "focus": 41,
+    "scene": ""
+   },
+   "42": {
+    "ent": "",
+    "focus": 49,
+    "scene": "",
+    "play": false
+   },
+   "43": {
+    "ent": "",
+    "focus": 49,
+    "scene": "",
+    "play": false
+   },
+   "44": {
+    "ent": "volsContext",
+    "focus": 49,
+    "scene": ""
+   },
+   "45": {
+    "ent": "volsContext",
+    "focus": 49,
+    "scene": ""
+   },
+   "46": {
+    "ent": "",
+    "focus": 49,
+    "scene": "",
+    "play": false
+   },
+   "47": {
+    "ent": "volsContext",
+    "focus": 49,
+    "scene": ""
+   },
+   "48": {
+    "ent": "volsContext",
+    "focus": 49,
+    "scene": ""
+   },
+   "49": {
+    "ent": "volsContext",
+    "focus": 49,
+    "scene": ""
+   },
+   "50": {
+    "ent": "",
+    "focus": 58,
+    "scene": "",
+    "play": false
+   },
+   "51": {
+    "ent": "",
+    "focus": 58,
+    "scene": "",
+    "play": false
+   },
+   "52": {
+    "ent": "saved",
+    "focus": 58,
+    "scene": ""
+   },
+   "53": {
+    "ent": "volsContext",
+    "focus": 58,
+    "scene": ""
+   },
+   "54": {
+    "ent": "volsContext",
+    "focus": 58,
+    "scene": "",
+    "play": false
+   },
+   "55": {
+    "ent": "",
+    "focus": 58,
+    "scene": "",
+    "play": false
+   },
+   "56": {
+    "ent": "",
+    "focus": 58,
+    "scene": "",
+    "play": false
+   },
+   "57": {
+    "ent": "fam",
+    "focus": 58,
+    "scene": ""
+   },
+   "58": {
+    "ent": "fam",
+    "focus": 58,
+    "scene": ""
+   },
+   "59": {
+    "ent": "me",
+    "focus": 63,
+    "scene": ""
+   },
+   "60": {
+    "ent": "meContext",
+    "focus": 63,
+    "scene": "",
+    "play": false
+   },
+   "61": {
+    "ent": "volsContext",
+    "focus": 63,
+    "scene": ""
+   },
+   "62": {
+    "ent": "",
+    "focus": 63,
+    "scene": "",
+    "play": false
+   },
+   "63": {
+    "ent": "vols",
+    "focus": 63,
+    "scene": ""
+   },
+   "64": {
+    "ent": "",
+    "focus": 71,
+    "scene": "",
+    "play": false
+   },
+   "65": {
+    "ent": "",
+    "focus": 71,
+    "scene": "",
+    "play": false
+   },
+   "66": {
+    "ent": "",
+    "focus": 71,
+    "scene": "",
+    "play": false
+   },
+   "67": {
+    "ent": "everything",
+    "focus": 71,
+    "scene": ""
+   },
+   "68": {
+    "ent": "volsContext",
+    "focus": 71,
+    "scene": ""
+   },
+   "69": {
+    "ent": "volsContext",
+    "focus": 71,
+    "scene": "",
+    "play": false
+   },
+   "70": {
+    "ent": "",
+    "focus": 71,
+    "scene": "",
+    "play": false,
+    "card": "worth it：值得——天亮了。"
+   },
+   "71": {
+    "ent": "",
+    "focus": 71,
+    "scene": "",
+    "play": false
+   },
+   "72": {
+    "ent": "usAll",
+    "focus": 84,
+    "scene": ""
+   },
+   "73": {
+    "ent": "meContext",
+    "focus": 84,
+    "scene": "",
+    "play": false
+   },
+   "74": {
+    "ent": "",
+    "focus": 84,
+    "scene": "",
+    "play": false
+   },
+   "75": {
+    "ent": "",
+    "focus": 84,
+    "scene": "",
+    "play": false
+   },
+   "76": {
+    "ent": "",
+    "focus": 84,
+    "scene": "",
+    "play": false
+   },
+   "77": {
+    "ent": "",
+    "focus": 84,
+    "scene": "",
+    "play": false
+   },
+   "78": {
+    "ent": "",
+    "focus": 84,
+    "scene": "",
+    "play": false
+   },
+   "79": {
+    "ent": "usAll",
+    "focus": 84,
+    "scene": ""
+   },
+   "80": {
+    "ent": "",
+    "focus": 84,
+    "scene": "",
+    "play": false
+   },
+   "81": {
+    "ent": "",
+    "focus": 84,
+    "scene": "",
+    "play": false
+   },
+   "82": {
+    "ent": "",
+    "focus": 84,
+    "scene": "",
+    "play": false
+   },
+   "83": {
+    "ent": "",
+    "focus": 84,
+    "scene": "",
+    "play": false
+   },
+   "84": {
+    "ent": "",
+    "focus": 84,
+    "scene": "",
+    "play": false,
+    "card": "can’t do it all alone：光靠我们做不完——所以请你加入。"
+   },
+   "85": {
+    "ent": "",
+    "focus": 91,
+    "scene": "",
+    "play": false
+   },
+   "86": {
+    "ent": "",
+    "focus": 91,
+    "scene": "",
+    "play": false,
+    "card": "you 指台下的听众，也指读这篇演讲的你：他转过来面向我们问。"
+   },
+   "87": {
+    "ent": "usAll",
+    "focus": 91,
+    "scene": "",
+    "play": false
+   },
+   "88": {
+    "ent": "usAll",
+    "focus": 91,
+    "scene": ""
+   },
+   "89": {
+    "ent": "",
+    "focus": 91,
+    "scene": "",
+    "play": false
+   },
+   "90": {
+    "ent": "",
+    "focus": 91,
+    "scene": "",
+    "play": false
+   },
+   "91": {
+    "ent": "meContext",
+    "focus": 91,
+    "scene": ""
+   },
+   "92": {
+    "ent": "together",
+    "focus": 97,
+    "scene": ""
+   },
+   "93": {
+    "ent": "together",
+    "focus": 97,
+    "scene": ""
+   },
+   "94": {
+    "ent": "",
+    "focus": 97,
+    "scene": "",
+    "play": false
+   },
+   "95": {
+    "ent": "together",
+    "focus": 97,
+    "scene": "",
+    "play": false
+   },
+   "96": {
+    "ent": "",
+    "focus": 97,
+    "scene": "",
+    "play": false
+   },
+   "97": {
+    "ent": "everything",
+    "focus": 97,
+    "scene": ""
+   }
+  },
+  "pins": {
+   "me": "I",
+   "vols": "heroes",
+   "food": "food",
+   "bag": "sleep",
+   "saved": "people"
+  },
+  "pick": [
+   "me",
+   "vols",
+   "food",
+   "bag",
+   "saved"
+  ]
+ }
+}

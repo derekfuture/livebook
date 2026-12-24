@@ -1,0 +1,1492 @@
+{
+ "p1": {
+  "p1w0": {
+   "pos": "prep",
+   "role": "在（某一年）",
+   "scene": "",
+   "links": []
+  },
+  "p1w1": {
+   "pos": "num",
+   "role": "2017 年",
+   "scene": "",
+   "links": []
+  },
+  "p1w2": {
+   "pos": "det",
+   "role": "（特指）",
+   "scene": "",
+   "links": []
+  },
+  "p1w3": {
+   "pos": "adj",
+   "role": "新的",
+   "scene": "",
+   "links": []
+  },
+  "p1w4": {
+   "pos": "adj",
+   "role": "480 公里长的",
+   "scene": "",
+   "links": []
+  },
+  "p1w5": {
+   "pos": "noun",
+   "role": "蒙巴萨—内罗毕（铁路两头的两座城市）",
+   "scene": "",
+   "links": []
+  },
+  "p1w7": {
+   "pos": "noun",
+   "role": "铁路",
+   "scene": "",
+   "links": []
+  },
+  "p1w8": {
+   "pos": "verb",
+   "role": "（构成被动语态）",
+   "scene": "",
+   "links": []
+  },
+  "p1w9": {
+   "pos": "verb",
+   "role": "开通；启用",
+   "scene": "",
+   "links": []
+  },
+  "p1w10": {
+   "pos": "prep",
+   "role": "在……以前",
+   "scene": "",
+   "links": []
+  },
+  "p1w11": {
+   "pos": "adv",
+   "role": "那时（指 2017 年）",
+   "scene": "",
+   "links": []
+  },
+  "p1w12": {
+   "pos": "det",
+   "role": "（特指）",
+   "scene": "",
+   "links": []
+  },
+  "p1w13": {
+   "pos": "adj",
+   "role": "唯一的",
+   "scene": "",
+   "links": []
+  },
+  "p1w14": {
+   "pos": "noun",
+   "role": "交通的；运输的",
+   "scene": "",
+   "links": []
+  },
+  "p1w15": {
+   "pos": "noun",
+   "role": "线路；通道",
+   "scene": "",
+   "links": []
+  },
+  "p1w16": {
+   "pos": "prep",
+   "role": "在……之间",
+   "scene": "",
+   "links": []
+  },
+  "p1w17": {
+   "pos": "noun",
+   "role": "蒙巴萨（肯尼亚东南海边的城市，肯尼亚最大的港口）",
+   "scene": "",
+   "links": []
+  },
+  "p1w18": {
+   "pos": "noun",
+   "role": "肯尼亚的",
+   "scene": "",
+   "links": []
+  },
+  "p1w19": {
+   "pos": "adj",
+   "role": "主要的",
+   "scene": "",
+   "links": []
+  },
+  "p1w20": {
+   "pos": "noun",
+   "role": "港口",
+   "scene": "",
+   "links": []
+  },
+  "p1w21": {
+   "pos": "conj",
+   "role": "和",
+   "scene": "",
+   "links": []
+  },
+  "p1w22": {
+   "pos": "noun",
+   "role": "内罗毕（肯尼亚的首都）",
+   "scene": "",
+   "links": []
+  },
+  "p1w23": {
+   "pos": "noun",
+   "role": "肯尼亚的",
+   "scene": "",
+   "links": []
+  },
+  "p1w24": {
+   "pos": "noun",
+   "role": "首都",
+   "scene": "",
+   "links": []
+  },
+  "p1w25": {
+   "pos": "verb",
+   "role": "是",
+   "scene": "",
+   "links": []
+  },
+  "p1w26": {
+   "pos": "adj",
+   "role": "崎岖不平的；坑坑洼洼的",
+   "scene": "",
+   "links": []
+  },
+  "p1w27": {
+   "pos": "noun",
+   "role": "道路",
+   "scene": "",
+   "links": []
+  },
+  "p1w28": {
+   "pos": "conj",
+   "role": "和",
+   "scene": "",
+   "links": []
+  },
+  "p1w29": {
+   "pos": "det",
+   "role": "一条",
+   "scene": "",
+   "links": []
+  },
+  "p1w30": {
+   "pos": "adj",
+   "role": "老的；旧的",
+   "scene": "",
+   "links": []
+  },
+  "p1w31": {
+   "pos": "noun",
+   "role": "铁路的",
+   "scene": "",
+   "links": []
+  },
+  "p1w32": {
+   "pos": "noun",
+   "role": "线路",
+   "scene": "",
+   "links": []
+  },
+  "p1w33": {
+   "pos": "verb",
+   "role": "建成的；完工的",
+   "scene": "",
+   "links": []
+  },
+  "p1w34": {
+   "pos": "prep",
+   "role": "在（某一年）",
+   "scene": "",
+   "links": []
+  },
+  "p1w35": {
+   "pos": "num",
+   "role": "1901 年",
+   "scene": "",
+   "links": []
+  },
+  "p1w36": {
+   "pos": "det",
+   "role": "（特指）",
+   "scene": "",
+   "links": []
+  },
+  "p1w37": {
+   "pos": "adj",
+   "role": "老的；旧的",
+   "scene": "",
+   "links": []
+  },
+  "p1w38": {
+   "pos": "noun",
+   "role": "火车",
+   "scene": "",
+   "links": []
+  },
+  "p1w39": {
+   "pos": "verb",
+   "role": "是",
+   "scene": "",
+   "links": []
+  },
+  "p1w40": {
+   "pos": "adv",
+   "role": "很",
+   "scene": "",
+   "links": []
+  },
+  "p1w41": {
+   "pos": "adj",
+   "role": "慢的",
+   "scene": "",
+   "links": []
+  },
+  "p1w42": {
+   "pos": "pron",
+   "role": "（形式主语，指后面的 to get …）",
+   "scene": "",
+   "links": []
+  },
+  "p1w43": {
+   "pos": "verb",
+   "role": "花费（时间）",
+   "scene": "",
+   "links": []
+  },
+  "p1w44": {
+   "pos": "num",
+   "role": "十",
+   "scene": "",
+   "links": []
+  },
+  "p1w45": {
+   "pos": "noun",
+   "role": "小时",
+   "scene": "",
+   "links": []
+  },
+  "p1w46": {
+   "pos": "part",
+   "role": "（不定式符号）",
+   "scene": "",
+   "links": []
+  },
+  "p1w47": {
+   "pos": "verb",
+   "role": "到达",
+   "scene": "",
+   "links": []
+  },
+  "p1w48": {
+   "pos": "prep",
+   "role": "到",
+   "scene": "",
+   "links": []
+  },
+  "p1w49": {
+   "pos": "noun",
+   "role": "内罗毕（肯尼亚的首都）",
+   "scene": "",
+   "links": []
+  },
+  "p1w50": {
+   "pos": "prep",
+   "role": "从",
+   "scene": "",
+   "links": []
+  },
+  "p1w51": {
+   "pos": "noun",
+   "role": "蒙巴萨（肯尼亚东南海边的城市，肯尼亚最大的港口）",
+   "scene": "",
+   "links": []
+  },
+  "p1w52": {
+   "pos": "prep",
+   "role": "乘（交通工具）",
+   "scene": "",
+   "links": []
+  },
+  "p1w53": {
+   "pos": "noun",
+   "role": "火车",
+   "scene": "",
+   "links": []
+  }
+ },
+ "p2": {
+  "p2w0": {
+   "pos": "adv",
+   "role": "然而；不过",
+   "scene": "",
+   "links": []
+  },
+  "p2w1": {
+   "pos": "det",
+   "role": "（特指）",
+   "scene": "",
+   "links": []
+  },
+  "p2w2": {
+   "pos": "adj",
+   "role": "新的",
+   "scene": "",
+   "links": []
+  },
+  "p2w3": {
+   "pos": "noun",
+   "role": "铁路",
+   "scene": "",
+   "links": []
+  },
+  "p2w4": {
+   "pos": "verb",
+   "role": "修建的",
+   "scene": "",
+   "links": []
+  },
+  "p2w5": {
+   "pos": "prep",
+   "role": "在（……帮助）下",
+   "scene": "",
+   "links": []
+  },
+  "p2w6": {
+   "pos": "noun",
+   "role": "中国的",
+   "scene": "",
+   "links": []
+  },
+  "p2w7": {
+   "pos": "noun",
+   "role": "帮助",
+   "scene": "",
+   "links": []
+  },
+  "p2w8": {
+   "pos": "verb",
+   "role": "（构成现在完成时）",
+   "scene": "",
+   "links": []
+  },
+  "p2w9": {
+   "pos": "adv",
+   "role": "已经",
+   "scene": "",
+   "links": []
+  },
+  "p2w10": {
+   "pos": "verb",
+   "role": "缩短；减少",
+   "scene": "",
+   "links": []
+  },
+  "p2w11": {
+   "pos": "det",
+   "role": "（特指）",
+   "scene": "",
+   "links": []
+  },
+  "p2w12": {
+   "pos": "noun",
+   "role": "旅行的；路上的",
+   "scene": "",
+   "links": []
+  },
+  "p2w13": {
+   "pos": "noun",
+   "role": "时间",
+   "scene": "",
+   "links": []
+  },
+  "p2w14": {
+   "pos": "prep",
+   "role": "在……之间",
+   "scene": "",
+   "links": []
+  },
+  "p2w15": {
+   "pos": "noun",
+   "role": "蒙巴萨（肯尼亚东南海边的城市，肯尼亚最大的港口）",
+   "scene": "",
+   "links": []
+  },
+  "p2w16": {
+   "pos": "conj",
+   "role": "和",
+   "scene": "",
+   "links": []
+  },
+  "p2w17": {
+   "pos": "noun",
+   "role": "内罗毕（肯尼亚的首都）",
+   "scene": "",
+   "links": []
+  },
+  "p2w18": {
+   "pos": "prep",
+   "role": "到（缩短到）",
+   "scene": "",
+   "links": []
+  },
+  "p2w19": {
+   "pos": "adv",
+   "role": "大约",
+   "scene": "",
+   "links": []
+  },
+  "p2w20": {
+   "pos": "num",
+   "role": "五",
+   "scene": "",
+   "links": []
+  },
+  "p2w21": {
+   "pos": "prep",
+   "role": "到（几到几）",
+   "scene": "",
+   "links": []
+  },
+  "p2w22": {
+   "pos": "num",
+   "role": "六",
+   "scene": "",
+   "links": []
+  },
+  "p2w23": {
+   "pos": "noun",
+   "role": "小时",
+   "scene": "",
+   "links": []
+  },
+  "p2w24": {
+   "pos": "prep",
+   "role": "对……来说",
+   "scene": "",
+   "links": []
+  },
+  "p2w25": {
+   "pos": "noun",
+   "role": "乘客；旅客",
+   "scene": "",
+   "links": []
+  },
+  "p2w26": {
+   "pos": "adv",
+   "role": "现在",
+   "scene": "",
+   "links": []
+  },
+  "p2w27": {
+   "pos": "pron",
+   "role": "多于",
+   "scene": "",
+   "links": []
+  },
+  "p2w28": {
+   "pos": "prep",
+   "role": "比",
+   "scene": "",
+   "links": []
+  },
+  "p2w29": {
+   "pos": "num",
+   "role": "二",
+   "scene": "",
+   "links": []
+  },
+  "p2w30": {
+   "pos": "num",
+   "role": "百万",
+   "scene": "",
+   "links": []
+  },
+  "p2w31": {
+   "pos": "noun",
+   "role": "人",
+   "scene": "",
+   "links": []
+  },
+  "p2w32": {
+   "pos": "verb",
+   "role": "使用；乘坐",
+   "scene": "",
+   "links": []
+  },
+  "p2w33": {
+   "pos": "pron",
+   "role": "它（指新铁路）",
+   "scene": "",
+   "links": []
+  },
+  "p2w34": {
+   "pos": "det",
+   "role": "每一",
+   "scene": "",
+   "links": []
+  },
+  "p2w35": {
+   "pos": "noun",
+   "role": "年",
+   "scene": "",
+   "links": []
+  }
+ },
+ "p3": {
+  "p3w0": {
+   "pos": "adj",
+   "role": "当地的；本地的",
+   "scene": "",
+   "links": []
+  },
+  "p3w1": {
+   "pos": "noun",
+   "role": "肯尼亚人",
+   "scene": "",
+   "links": []
+  },
+  "p3w2": {
+   "pos": "verb",
+   "role": "（构成现在完成时）",
+   "scene": "",
+   "links": []
+  },
+  "p3w3": {
+   "pos": "verb",
+   "role": "受益；得到好处",
+   "scene": "",
+   "links": []
+  },
+  "p3w4": {
+   "pos": "det",
+   "role": "（a lot 很多）",
+   "scene": "",
+   "links": []
+  },
+  "p3w5": {
+   "pos": "noun",
+   "role": "很多",
+   "scene": "",
+   "links": []
+  },
+  "p3w6": {
+   "pos": "prep",
+   "role": "从",
+   "scene": "",
+   "links": []
+  },
+  "p3w7": {
+   "pos": "det",
+   "role": "（特指）",
+   "scene": "",
+   "links": []
+  },
+  "p3w8": {
+   "pos": "adj",
+   "role": "新的",
+   "scene": "",
+   "links": []
+  },
+  "p3w9": {
+   "pos": "noun",
+   "role": "铁路",
+   "scene": "",
+   "links": []
+  },
+  "p3w10": {
+   "pos": "det",
+   "role": "一位",
+   "scene": "",
+   "links": []
+  },
+  "p3w11": {
+   "pos": "noun",
+   "role": "政府的",
+   "scene": "",
+   "links": []
+  },
+  "p3w12": {
+   "pos": "noun",
+   "role": "工作人员；职员",
+   "scene": "",
+   "links": []
+  },
+  "p3w13": {
+   "pos": "verb",
+   "role": "说",
+   "scene": "",
+   "links": []
+  },
+  "p3w14": {
+   "pos": "pron",
+   "role": "我是",
+   "scene": "",
+   "links": []
+  },
+  "p3w15": {
+   "pos": "adv",
+   "role": "很",
+   "scene": "",
+   "links": []
+  },
+  "p3w16": {
+   "pos": "adj",
+   "role": "满意的；高兴的",
+   "scene": "",
+   "links": []
+  },
+  "p3w17": {
+   "pos": "prep",
+   "role": "对（……满意）",
+   "scene": "",
+   "links": []
+  },
+  "p3w18": {
+   "pos": "det",
+   "role": "（特指）",
+   "scene": "",
+   "links": []
+  },
+  "p3w19": {
+   "pos": "adj",
+   "role": "新的",
+   "scene": "",
+   "links": []
+  },
+  "p3w20": {
+   "pos": "noun",
+   "role": "铁路",
+   "scene": "",
+   "links": []
+  },
+  "p3w21": {
+   "pos": "verb",
+   "role": "修建的",
+   "scene": "",
+   "links": []
+  },
+  "p3w22": {
+   "pos": "prep",
+   "role": "由；被",
+   "scene": "",
+   "links": []
+  },
+  "p3w23": {
+   "pos": "det",
+   "role": "我们的",
+   "scene": "",
+   "links": []
+  },
+  "p3w24": {
+   "pos": "adj",
+   "role": "中国的",
+   "scene": "",
+   "links": []
+  },
+  "p3w25": {
+   "pos": "noun",
+   "role": "朋友",
+   "scene": "",
+   "links": []
+  },
+  "p3w26": {
+   "pos": "det",
+   "role": "许多",
+   "scene": "",
+   "links": []
+  },
+  "p3w27": {
+   "pos": "noun",
+   "role": "变化",
+   "scene": "",
+   "links": []
+  },
+  "p3w28": {
+   "pos": "verb",
+   "role": "（构成现在完成时）",
+   "scene": "",
+   "links": []
+  },
+  "p3w29": {
+   "pos": "verb",
+   "role": "（take place 发生）",
+   "scene": "",
+   "links": []
+  },
+  "p3w30": {
+   "pos": "noun",
+   "role": "（take place 发生）",
+   "scene": "",
+   "links": []
+  },
+  "p3w31": {
+   "pos": "prep",
+   "role": "在……里",
+   "scene": "",
+   "links": []
+  },
+  "p3w32": {
+   "pos": "det",
+   "role": "（特指）",
+   "scene": "",
+   "links": []
+  },
+  "p3w33": {
+   "pos": "noun",
+   "role": "镇；城镇",
+   "scene": "",
+   "links": []
+  },
+  "p3w34": {
+   "pos": "prep",
+   "role": "在……期间",
+   "scene": "",
+   "links": []
+  },
+  "p3w35": {
+   "pos": "det",
+   "role": "（特指）",
+   "scene": "",
+   "links": []
+  },
+  "p3w36": {
+   "pos": "adj",
+   "role": "最近过去的",
+   "scene": "",
+   "links": []
+  },
+  "p3w37": {
+   "pos": "det",
+   "role": "几个",
+   "scene": "",
+   "links": []
+  },
+  "p3w38": {
+   "pos": "noun",
+   "role": "年",
+   "scene": "",
+   "links": []
+  },
+  "p3w39": {
+   "pos": "conj",
+   "role": "而且",
+   "scene": "",
+   "links": []
+  },
+  "p3w40": {
+   "pos": "det",
+   "role": "（特指）",
+   "scene": "",
+   "links": []
+  },
+  "p3w41": {
+   "pos": "noun",
+   "role": "人",
+   "scene": "",
+   "links": []
+  },
+  "p3w42": {
+   "pos": "pron",
+   "role": "（引导定语从句，指 people）",
+   "scene": "",
+   "links": []
+  },
+  "p3w43": {
+   "pos": "verb",
+   "role": "住；生活",
+   "scene": "",
+   "links": []
+  },
+  "p3w44": {
+   "pos": "adv",
+   "role": "这里（这个镇上）",
+   "scene": "",
+   "links": []
+  },
+  "p3w45": {
+   "pos": "verb",
+   "role": "（构成现在完成时）",
+   "scene": "",
+   "links": []
+  },
+  "p3w46": {
+   "pos": "verb",
+   "role": "变得",
+   "scene": "",
+   "links": []
+  },
+  "p3w47": {
+   "pos": "adj",
+   "role": "富有的",
+   "scene": "",
+   "links": []
+  },
+  "p3w48": {
+   "pos": "det",
+   "role": "一位",
+   "scene": "",
+   "links": []
+  },
+  "p3w49": {
+   "pos": "noun",
+   "role": "商人",
+   "scene": "",
+   "links": []
+  },
+  "p3w50": {
+   "pos": "verb",
+   "role": "说",
+   "scene": "",
+   "links": []
+  },
+  "p3w51": {
+   "pos": "det",
+   "role": "我的",
+   "scene": "",
+   "links": []
+  },
+  "p3w52": {
+   "pos": "noun",
+   "role": "经历；体验",
+   "scene": "",
+   "links": []
+  },
+  "p3w53": {
+   "pos": "prep",
+   "role": "（……的）",
+   "scene": "",
+   "links": []
+  },
+  "p3w54": {
+   "pos": "verb",
+   "role": "使用；乘坐",
+   "scene": "",
+   "links": []
+  },
+  "p3w55": {
+   "pos": "det",
+   "role": "（特指）",
+   "scene": "",
+   "links": []
+  },
+  "p3w56": {
+   "pos": "noun",
+   "role": "火车",
+   "scene": "",
+   "links": []
+  },
+  "p3w57": {
+   "pos": "prep",
+   "role": "自从",
+   "scene": "",
+   "links": []
+  },
+  "p3w58": {
+   "pos": "num",
+   "role": "2017 年",
+   "scene": "",
+   "links": []
+  },
+  "p3w59": {
+   "pos": "verb",
+   "role": "（构成现在完成时）",
+   "scene": "",
+   "links": []
+  },
+  "p3w60": {
+   "pos": "verb",
+   "role": "一直是",
+   "scene": "",
+   "links": []
+  },
+  "p3w61": {
+   "pos": "adj",
+   "role": "好的",
+   "scene": "",
+   "links": []
+  },
+  "p3w62": {
+   "pos": "pron",
+   "role": "它（坐这趟火车这件事）",
+   "scene": "",
+   "links": []
+  },
+  "p3w63": {
+   "pos": "verb",
+   "role": "是",
+   "scene": "",
+   "links": []
+  },
+  "p3w64": {
+   "pos": "adv",
+   "role": "很",
+   "scene": "",
+   "links": []
+  },
+  "p3w65": {
+   "pos": "adj",
+   "role": "方便的",
+   "scene": "",
+   "links": []
+  },
+  "p3w66": {
+   "pos": "conj",
+   "role": "而且",
+   "scene": "",
+   "links": []
+  },
+  "p3w67": {
+   "pos": "verb",
+   "role": "不",
+   "scene": "",
+   "links": []
+  },
+  "p3w68": {
+   "pos": "verb",
+   "role": "花费（钱）",
+   "scene": "",
+   "links": []
+  },
+  "p3w69": {
+   "pos": "det",
+   "role": "许多（不可数）",
+   "scene": "",
+   "links": []
+  },
+  "p3w70": {
+   "pos": "noun",
+   "role": "钱",
+   "scene": "",
+   "links": []
+  },
+  "p3w71": {
+   "pos": "pron",
+   "role": "我（那位商人）",
+   "scene": "",
+   "links": []
+  },
+  "p3w72": {
+   "pos": "verb",
+   "role": "是",
+   "scene": "",
+   "links": []
+  },
+  "p3w73": {
+   "pos": "adj",
+   "role": "能够",
+   "scene": "",
+   "links": []
+  },
+  "p3w74": {
+   "pos": "part",
+   "role": "（不定式符号）",
+   "scene": "",
+   "links": []
+  },
+  "p3w75": {
+   "pos": "verb",
+   "role": "到达",
+   "scene": "",
+   "links": []
+  },
+  "p3w76": {
+   "pos": "prep",
+   "role": "到",
+   "scene": "",
+   "links": []
+  },
+  "p3w77": {
+   "pos": "noun",
+   "role": "地方",
+   "scene": "",
+   "links": []
+  },
+  "p3w78": {
+   "pos": "prep",
+   "role": "（on time 准时）",
+   "scene": "",
+   "links": []
+  },
+  "p3w79": {
+   "pos": "noun",
+   "role": "准时（on time）",
+   "scene": "",
+   "links": []
+  },
+  "p3w80": {
+   "pos": "conj",
+   "role": "并且",
+   "scene": "",
+   "links": []
+  },
+  "p3w81": {
+   "pos": "verb",
+   "role": "做成（生意）",
+   "scene": "",
+   "links": []
+  },
+  "p3w82": {
+   "pos": "noun",
+   "role": "生意的",
+   "scene": "",
+   "links": []
+  },
+  "p3w83": {
+   "pos": "noun",
+   "role": "交易",
+   "scene": "",
+   "links": []
+  },
+  "p3w84": {
+   "pos": "prep",
+   "role": "（with ease 轻而易举地）",
+   "scene": "",
+   "links": []
+  },
+  "p3w85": {
+   "pos": "noun",
+   "role": "容易；不费力",
+   "scene": "",
+   "links": []
+  },
+  "p3w86": {
+   "pos": "det",
+   "role": "（特指）",
+   "scene": "",
+   "links": []
+  },
+  "p3w87": {
+   "pos": "noun",
+   "role": "铁路",
+   "scene": "",
+   "links": []
+  },
+  "p3w88": {
+   "pos": "verb",
+   "role": "（构成现在完成时）",
+   "scene": "",
+   "links": []
+  },
+  "p3w89": {
+   "pos": "adv",
+   "role": "也",
+   "scene": "",
+   "links": []
+  },
+  "p3w90": {
+   "pos": "verb",
+   "role": "使（变得）",
+   "scene": "",
+   "links": []
+  },
+  "p3w91": {
+   "pos": "det",
+   "role": "（特指）",
+   "scene": "",
+   "links": []
+  },
+  "p3w92": {
+   "pos": "noun",
+   "role": "运输",
+   "scene": "",
+   "links": []
+  },
+  "p3w93": {
+   "pos": "prep",
+   "role": "（……的）",
+   "scene": "",
+   "links": []
+  },
+  "p3w94": {
+   "pos": "noun",
+   "role": "食物",
+   "scene": "",
+   "links": []
+  },
+  "p3w95": {
+   "pos": "adj",
+   "role": "更容易的",
+   "scene": "",
+   "links": []
+  },
+  "p3w96": {
+   "pos": "pron",
+   "role": "（形式主语，指后面的 to carry …）",
+   "scene": "",
+   "links": []
+  },
+  "p3w97": {
+   "pos": "verb",
+   "role": "过去常常（used to）",
+   "scene": "",
+   "links": []
+  },
+  "p3w98": {
+   "pos": "verb",
+   "role": "（used to 过去常常）",
+   "scene": "",
+   "links": []
+  },
+  "p3w99": {
+   "pos": "verb",
+   "role": "需要；花费",
+   "scene": "",
+   "links": []
+  },
+  "p3w100": {
+   "pos": "noun",
+   "role": "成百上千（的）",
+   "scene": "",
+   "links": []
+  },
+  "p3w101": {
+   "pos": "prep",
+   "role": "（hundreds of）",
+   "scene": "",
+   "links": []
+  },
+  "p3w102": {
+   "pos": "noun",
+   "role": "卡车",
+   "scene": "",
+   "links": []
+  },
+  "p3w103": {
+   "pos": "part",
+   "role": "（不定式符号）",
+   "scene": "",
+   "links": []
+  },
+  "p3w104": {
+   "pos": "verb",
+   "role": "运送；搬运",
+   "scene": "",
+   "links": []
+  },
+  "p3w105": {
+   "pos": "noun",
+   "role": "食物",
+   "scene": "",
+   "links": []
+  },
+  "p3w106": {
+   "pos": "prep",
+   "role": "在……之间",
+   "scene": "",
+   "links": []
+  },
+  "p3w107": {
+   "pos": "det",
+   "role": "（特指）",
+   "scene": "",
+   "links": []
+  },
+  "p3w108": {
+   "pos": "num",
+   "role": "两（个）",
+   "scene": "",
+   "links": []
+  },
+  "p3w109": {
+   "pos": "noun",
+   "role": "城市",
+   "scene": "",
+   "links": []
+  },
+  "p3w110": {
+   "pos": "conj",
+   "role": "但是",
+   "scene": "",
+   "links": []
+  },
+  "p3w111": {
+   "pos": "adv",
+   "role": "现在",
+   "scene": "",
+   "links": []
+  },
+  "p3w112": {
+   "pos": "pron",
+   "role": "（形式主语，后面省略了 to carry food …）",
+   "scene": "",
+   "links": []
+  },
+  "p3w113": {
+   "pos": "verb",
+   "role": "需要；花费",
+   "scene": "",
+   "links": []
+  },
+  "p3w114": {
+   "pos": "adv",
+   "role": "只；仅仅",
+   "scene": "",
+   "links": []
+  },
+  "p3w115": {
+   "pos": "num",
+   "role": "二",
+   "scene": "",
+   "links": []
+  },
+  "p3w116": {
+   "pos": "conj",
+   "role": "或者",
+   "scene": "",
+   "links": []
+  },
+  "p3w117": {
+   "pos": "num",
+   "role": "三",
+   "scene": "",
+   "links": []
+  },
+  "p3w118": {
+   "pos": "noun",
+   "role": "列车；火车",
+   "scene": "",
+   "links": []
+  },
+  "p3w119": {
+   "pos": "verb",
+   "role": "说",
+   "scene": "",
+   "links": []
+  },
+  "p3w120": {
+   "pos": "det",
+   "role": "一位",
+   "scene": "",
+   "links": []
+  },
+  "p3w121": {
+   "pos": "noun",
+   "role": "超市的",
+   "scene": "",
+   "links": []
+  },
+  "p3w122": {
+   "pos": "noun",
+   "role": "经理",
+   "scene": "",
+   "links": []
+  },
+  "p3w123": {
+   "pos": "prep",
+   "role": "（as a result 结果）",
+   "scene": "",
+   "links": []
+  },
+  "p3w124": {
+   "pos": "det",
+   "role": "（as a result 结果）",
+   "scene": "",
+   "links": []
+  },
+  "p3w125": {
+   "pos": "noun",
+   "role": "结果",
+   "scene": "",
+   "links": []
+  },
+  "p3w126": {
+   "pos": "noun",
+   "role": "人们",
+   "scene": "",
+   "links": []
+  },
+  "p3w127": {
+   "pos": "adv",
+   "role": "现在",
+   "scene": "",
+   "links": []
+  },
+  "p3w128": {
+   "pos": "verb",
+   "role": "有",
+   "scene": "",
+   "links": []
+  },
+  "p3w129": {
+   "pos": "pron",
+   "role": "更多的",
+   "scene": "",
+   "links": []
+  },
+  "p3w130": {
+   "pos": "adj",
+   "role": "新鲜的",
+   "scene": "",
+   "links": []
+  },
+  "p3w131": {
+   "pos": "noun",
+   "role": "食物",
+   "scene": "",
+   "links": []
+  },
+  "p3w132": {
+   "pos": "part",
+   "role": "（不定式符号）",
+   "scene": "",
+   "links": []
+  },
+  "p3w133": {
+   "pos": "verb",
+   "role": "吃",
+   "scene": "",
+   "links": []
+  }
+ },
+ "p4": {
+  "p4w0": {
+   "pos": "conj",
+   "role": "虽然；尽管",
+   "scene": "",
+   "links": []
+  },
+  "p4w1": {
+   "pos": "noun",
+   "role": "中国",
+   "scene": "",
+   "links": []
+  },
+  "p4w2": {
+   "pos": "conj",
+   "role": "和",
+   "scene": "",
+   "links": []
+  },
+  "p4w3": {
+   "pos": "noun",
+   "role": "肯尼亚（东非国家，首都内罗毕）",
+   "scene": "",
+   "links": []
+  },
+  "p4w4": {
+   "pos": "verb",
+   "role": "是",
+   "scene": "",
+   "links": []
+  },
+  "p4w5": {
+   "pos": "adv",
+   "role": "远",
+   "scene": "",
+   "links": []
+  },
+  "p4w6": {
+   "pos": "adv",
+   "role": "在远处",
+   "scene": "",
+   "links": []
+  },
+  "p4w7": {
+   "pos": "prep",
+   "role": "离",
+   "scene": "",
+   "links": []
+  },
+  "p4w8": {
+   "pos": "pron",
+   "role": "互相",
+   "scene": "",
+   "links": []
+  },
+  "p4w9": {
+   "pos": "pron",
+   "role": "彼此",
+   "scene": "",
+   "links": []
+  },
+  "p4w10": {
+   "pos": "det",
+   "role": "（特指）",
+   "scene": "",
+   "links": []
+  },
+  "p4w11": {
+   "pos": "noun",
+   "role": "铁路",
+   "scene": "",
+   "links": []
+  },
+  "p4w12": {
+   "pos": "verb",
+   "role": "表明；说明",
+   "scene": "",
+   "links": []
+  },
+  "p4w13": {
+   "pos": "adv",
+   "role": "怎样；如何",
+   "scene": "",
+   "links": []
+  },
+  "p4w14": {
+   "pos": "adj",
+   "role": "不同的",
+   "scene": "",
+   "links": []
+  },
+  "p4w15": {
+   "pos": "noun",
+   "role": "国家",
+   "scene": "",
+   "links": []
+  },
+  "p4w16": {
+   "pos": "verb",
+   "role": "能；能够",
+   "scene": "",
+   "links": []
+  },
+  "p4w17": {
+   "pos": "verb",
+   "role": "工作；合作",
+   "scene": "",
+   "links": []
+  },
+  "p4w18": {
+   "pos": "adv",
+   "role": "一起",
+   "scene": "",
+   "links": []
+  },
+  "p4w19": {
+   "pos": "part",
+   "role": "（不定式符号）",
+   "scene": "",
+   "links": []
+  },
+  "p4w20": {
+   "pos": "verb",
+   "role": "建设；建造",
+   "scene": "",
+   "links": []
+  },
+  "p4w21": {
+   "pos": "det",
+   "role": "一个",
+   "scene": "",
+   "links": []
+  },
+  "p4w22": {
+   "pos": "adj",
+   "role": "更好的",
+   "scene": "",
+   "links": []
+  },
+  "p4w23": {
+   "pos": "noun",
+   "role": "世界",
+   "scene": "",
+   "links": []
+  }
+ }
+}

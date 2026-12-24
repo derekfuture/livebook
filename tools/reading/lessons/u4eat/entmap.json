@@ -1,0 +1,1295 @@
+{
+ "p1": {
+  "words": {
+   "0": {
+    "ent": "",
+    "focus": 3,
+    "scene": "",
+    "play": false,
+    "card": "Healthy eating 健康饮食：全文要说的事，后面三段一件件演。"
+   },
+   "1": {
+    "ent": "",
+    "focus": 3,
+    "scene": "",
+    "play": false,
+    "card": "Healthy eating 健康饮食：全文要说的事，后面三段一件件演。"
+   },
+   "2": {
+    "ent": "",
+    "focus": 3,
+    "scene": "",
+    "play": false,
+    "card": "系动词和表语：……是重要的。"
+   },
+   "3": {
+    "ent": "",
+    "focus": 3,
+    "scene": "",
+    "play": false,
+    "card": "系动词和表语：……是重要的。"
+   },
+   "4": {
+    "ent": "",
+    "focus": 3,
+    "scene": "",
+    "play": false,
+    "card": "for a healthy body and mind：对健康的身心来说。"
+   },
+   "5": {
+    "ent": "",
+    "focus": 3,
+    "scene": "",
+    "play": false,
+    "card": "for a healthy body and mind：对健康的身心来说。"
+   },
+   "6": {
+    "ent": "boyB",
+    "focus": 7,
+    "scene": ""
+   },
+   "7": {
+    "ent": "boyB",
+    "focus": 7,
+    "scene": ""
+   },
+   "8": {
+    "ent": "",
+    "focus": 9,
+    "scene": "",
+    "play": false,
+    "card": "and 连接 body 和 mind。"
+   },
+   "9": {
+    "ent": "",
+    "focus": 9,
+    "scene": "",
+    "play": false,
+    "card": "mind 头脑、精神：画不出来，看词卡。"
+   },
+   "10": {
+    "ent": "",
+    "focus": 11,
+    "scene": "",
+    "play": false,
+    "card": "both … and …：吃什么、怎么吃两样都重要。"
+   },
+   "11": {
+    "ent": "tray",
+    "focus": 13,
+    "scene": ""
+   },
+   "12": {
+    "ent": "boy",
+    "focus": 13,
+    "scene": ""
+   },
+   "13": {
+    "ent": "boyEat",
+    "focus": 13,
+    "scene": "",
+    "play": 13
+   },
+   "14": {
+    "ent": "",
+    "focus": 17,
+    "scene": "",
+    "play": false,
+    "card": "both … and … 里的 and。"
+   },
+   "15": {
+    "ent": "",
+    "focus": 17,
+    "scene": "",
+    "play": false,
+    "card": "how we eat 怎么吃（什么时候吃、吃多少）：后面几段一件件演。"
+   },
+   "16": {
+    "ent": "boy",
+    "focus": 17,
+    "scene": ""
+   },
+   "17": {
+    "ent": "boyEat",
+    "focus": 17,
+    "scene": "",
+    "play": 13
+   },
+   "18": {
+    "ent": "",
+    "focus": 19,
+    "scene": "",
+    "play": false,
+    "card": "两件事一起作主语，用 are。"
+   },
+   "19": {
+    "ent": "",
+    "focus": 19,
+    "scene": "",
+    "play": false,
+    "card": "两件事一起作主语，用 are。"
+   }
+  },
+  "pins": {
+   "boy": "we"
+  },
+  "pick": [
+   "boy"
+  ]
+ },
+ "p2": {
+  "words": {
+   "0": {
+    "ent": "",
+    "focus": 1,
+    "scene": "",
+    "play": false,
+    "card": "For example 例如：下面举的是第一个坏习惯。"
+   },
+   "1": {
+    "ent": "",
+    "focus": 1,
+    "scene": "",
+    "play": false,
+    "card": "For example 例如：下面举的是第一个坏习惯。"
+   },
+   "2": {
+    "ent": "people",
+    "focus": 3,
+    "scene": ""
+   },
+   "3": {
+    "ent": "people",
+    "focus": 3,
+    "scene": ""
+   },
+   "4": {
+    "ent": "people",
+    "focus": 6,
+    "scene": "",
+    "play": 2
+   },
+   "5": {
+    "ent": "fastfood",
+    "focus": 6,
+    "scene": ""
+   },
+   "6": {
+    "ent": "fastfood",
+    "focus": 6,
+    "scene": ""
+   },
+   "7": {
+    "ent": "cal",
+    "focus": 8,
+    "scene": ""
+   },
+   "8": {
+    "ent": "cal",
+    "focus": 8,
+    "scene": ""
+   },
+   "9": {
+    "ent": "fastfood",
+    "focus": 9,
+    "scene": ""
+   },
+   "10": {
+    "ent": "",
+    "focus": 11,
+    "scene": "",
+    "play": false,
+    "card": "系动词。"
+   },
+   "11": {
+    "ent": "easy",
+    "focus": 11,
+    "scene": ""
+   },
+   "12": {
+    "ent": "",
+    "focus": 13,
+    "scene": "",
+    "play": false,
+    "card": "and 连接 easy 和 delicious。"
+   },
+   "13": {
+    "ent": "boyEat",
+    "focus": 13,
+    "scene": "",
+    "play": 13
+   },
+   "14": {
+    "ent": "",
+    "focus": 14,
+    "scene": "",
+    "play": false,
+    "card": "But 转折：方便好吃，但是……"
+   },
+   "15": {
+    "ent": "fastfood",
+    "focus": 15,
+    "scene": ""
+   },
+   "16": {
+    "ent": "",
+    "focus": 16,
+    "scene": "",
+    "play": false,
+    "card": "often 经常：说多久一次。"
+   },
+   "17": {
+    "ent": "tray",
+    "focus": 17,
+    "scene": "",
+    "play": false,
+    "card": "has 含有：状态，没有动作可以再演。"
+   },
+   "18": {
+    "ent": "heaps",
+    "focus": 23,
+    "scene": ""
+   },
+   "19": {
+    "ent": "heaps",
+    "focus": 23,
+    "scene": ""
+   },
+   "20": {
+    "ent": "salt",
+    "focus": 20,
+    "scene": ""
+   },
+   "21": {
+    "ent": "fat",
+    "focus": 21,
+    "scene": ""
+   },
+   "22": {
+    "ent": "",
+    "focus": 23,
+    "scene": "",
+    "play": false,
+    "card": "and 连接三样东西。"
+   },
+   "23": {
+    "ent": "sugar",
+    "focus": 23,
+    "scene": ""
+   },
+   "24": {
+    "ent": "heaps",
+    "focus": 24,
+    "scene": ""
+   },
+   "25": {
+    "ent": "boy",
+    "focus": 29,
+    "scene": "",
+    "play": 24
+   },
+   "26": {
+    "ent": "boy",
+    "focus": 26,
+    "scene": ""
+   },
+   "27": {
+    "ent": "boy",
+    "focus": 29,
+    "scene": "",
+    "play": 27
+   },
+   "28": {
+    "ent": "boy",
+    "focus": 29,
+    "scene": "",
+    "play": 27
+   },
+   "29": {
+    "ent": "boy",
+    "focus": 29,
+    "scene": ""
+   },
+   "30": {
+    "ent": "",
+    "focus": 32,
+    "scene": "",
+    "play": false,
+    "card": "Eating … too often 太常吃快餐：整个动名词短语作主语。"
+   },
+   "31": {
+    "ent": "pizzaBurgers",
+    "focus": 36,
+    "scene": ""
+   },
+   "32": {
+    "ent": "pizzaBurgers",
+    "focus": 36,
+    "scene": ""
+   },
+   "33": {
+    "ent": "pizzaBurgers",
+    "focus": 36,
+    "scene": "",
+    "play": false,
+    "card": "like 像、比如：后面举例。"
+   },
+   "34": {
+    "ent": "pizzaC",
+    "focus": 34,
+    "scene": ""
+   },
+   "35": {
+    "ent": "",
+    "focus": 36,
+    "scene": "",
+    "play": false,
+    "card": "and 连接 pizza 和 hamburgers。"
+   },
+   "36": {
+    "ent": "burgers",
+    "focus": 36,
+    "scene": ""
+   },
+   "37": {
+    "ent": "cal",
+    "focus": 38,
+    "scene": ""
+   },
+   "38": {
+    "ent": "cal",
+    "focus": 38,
+    "scene": ""
+   },
+   "39": {
+    "ent": "",
+    "focus": 41,
+    "scene": "",
+    "play": false,
+    "card": "may 可能：不是一定。"
+   },
+   "40": {
+    "ent": "",
+    "focus": 42,
+    "scene": "",
+    "play": false,
+    "card": "cause 造成、导致：原因带来结果，没有可画的动作。"
+   },
+   "41": {
+    "ent": "",
+    "focus": 42,
+    "scene": "",
+    "play": false,
+    "card": "heart problems 心脏问题：不画心形图示，看词卡。"
+   },
+   "42": {
+    "ent": "",
+    "focus": 42,
+    "scene": "",
+    "play": false,
+    "card": "heart problems 心脏问题：不画心形图示，看词卡。"
+   },
+   "43": {
+    "ent": "",
+    "focus": 43,
+    "scene": "",
+    "play": false,
+    "card": "later 以后：不是现在。"
+   },
+   "44": {
+    "ent": "",
+    "focus": 46,
+    "scene": "",
+    "play": false,
+    "card": "If 如果：引出条件。"
+   },
+   "45": {
+    "ent": "boy",
+    "focus": 46,
+    "scene": ""
+   },
+   "46": {
+    "ent": "cook",
+    "focus": 46,
+    "scene": "",
+    "play": 44
+   },
+   "47": {
+    "ent": "",
+    "focus": 49,
+    "scene": "",
+    "play": false,
+    "card": "your own 你自己的。"
+   },
+   "48": {
+    "ent": "",
+    "focus": 49,
+    "scene": "",
+    "play": false,
+    "card": "your own 你自己的。"
+   },
+   "49": {
+    "ent": "wok",
+    "focus": 49,
+    "scene": ""
+   },
+   "50": {
+    "ent": "",
+    "focus": 50,
+    "scene": "",
+    "play": false,
+    "card": "instead 代替：不吃快餐，换成自己做饭。"
+   },
+   "51": {
+    "ent": "boy",
+    "focus": 53,
+    "scene": ""
+   },
+   "52": {
+    "ent": "",
+    "focus": 53,
+    "scene": "",
+    "play": false,
+    "card": "can 能。"
+   },
+   "53": {
+    "ent": "dishes",
+    "focus": 56,
+    "scene": "",
+    "play": 51
+   },
+   "54": {
+    "ent": "dishes",
+    "focus": 56,
+    "scene": ""
+   },
+   "55": {
+    "ent": "dishes",
+    "focus": 56,
+    "scene": ""
+   },
+   "56": {
+    "ent": "dishes",
+    "focus": 56,
+    "scene": ""
+   }
+  },
+  "pins": {
+   "boy": "us",
+   "people": "people",
+   "fastfood": "food",
+   "pizzaC": "pizza",
+   "burgers": "hamburgers",
+   "salt": "salt",
+   "fat": "fat",
+   "sugar": "sugar",
+   "dishes": "meals"
+  },
+  "pick": [
+   "salt",
+   "fat",
+   "sugar",
+   "pizzaC",
+   "burgers",
+   "fastfood",
+   "dishes",
+   "boy",
+   "people"
+  ]
+ },
+ "p3": {
+  "words": {
+   "0": {
+    "ent": "",
+    "focus": 2,
+    "scene": "",
+    "play": false,
+    "card": "Eating three meals a day：一日三餐这件事作主语。"
+   },
+   "1": {
+    "ent": "meals3",
+    "focus": 2,
+    "scene": ""
+   },
+   "2": {
+    "ent": "meals3",
+    "focus": 2,
+    "scene": ""
+   },
+   "3": {
+    "ent": "",
+    "focus": 4,
+    "scene": "",
+    "play": false,
+    "card": "a day 每天：一天三顿。"
+   },
+   "4": {
+    "ent": "",
+    "focus": 4,
+    "scene": "",
+    "play": false,
+    "card": "a day 每天：一天三顿。"
+   },
+   "5": {
+    "ent": "",
+    "focus": 6,
+    "scene": "",
+    "play": false,
+    "card": "系动词和表语：……是重要的。"
+   },
+   "6": {
+    "ent": "",
+    "focus": 6,
+    "scene": "",
+    "play": false,
+    "card": "系动词和表语：……是重要的。"
+   },
+   "7": {
+    "ent": "",
+    "focus": 9,
+    "scene": "",
+    "play": false,
+    "card": "But 转折。"
+   },
+   "8": {
+    "ent": "boy",
+    "focus": 9,
+    "scene": ""
+   },
+   "9": {
+    "ent": "boy",
+    "focus": 9,
+    "scene": ""
+   },
+   "10": {
+    "ent": "",
+    "focus": 12,
+    "scene": "",
+    "play": false,
+    "card": "don’t 不：助动词。"
+   },
+   "11": {
+    "ent": "bfast",
+    "focus": 12,
+    "scene": "",
+    "play": false
+   },
+   "12": {
+    "ent": "bfast",
+    "focus": 12,
+    "scene": ""
+   },
+   "13": {
+    "ent": "",
+    "focus": 17,
+    "scene": "",
+    "play": false,
+    "card": "Maybe 也许：说的是可能的原因。"
+   },
+   "14": {
+    "ent": "boy",
+    "focus": 14,
+    "scene": ""
+   },
+   "15": {
+    "ent": "",
+    "focus": 17,
+    "scene": "",
+    "play": false,
+    "card": "don’t 不：助动词。"
+   },
+   "16": {
+    "ent": "boy",
+    "focus": 17,
+    "scene": "",
+    "play": false
+   },
+   "17": {
+    "ent": "boy",
+    "focus": 17,
+    "scene": ""
+   },
+   "18": {
+    "ent": "",
+    "focus": 20,
+    "scene": "",
+    "play": false,
+    "card": "in the morning 在早上。"
+   },
+   "19": {
+    "ent": "",
+    "focus": 20,
+    "scene": "",
+    "play": false,
+    "card": "in the morning 在早上。"
+   },
+   "20": {
+    "ent": "win",
+    "focus": 20,
+    "scene": ""
+   },
+   "21": {
+    "ent": "",
+    "focus": 21,
+    "scene": "",
+    "play": false,
+    "card": "or 或者：另一个可能的原因。"
+   },
+   "22": {
+    "ent": "boy",
+    "focus": 22,
+    "scene": ""
+   },
+   "23": {
+    "ent": "",
+    "focus": 25,
+    "scene": "",
+    "play": false,
+    "card": "系动词。"
+   },
+   "24": {
+    "ent": "",
+    "focus": 25,
+    "scene": "",
+    "play": false,
+    "card": "too … to 太……而不能。"
+   },
+   "25": {
+    "ent": "busy",
+    "focus": 25,
+    "scene": ""
+   },
+   "26": {
+    "ent": "",
+    "focus": 28,
+    "scene": "",
+    "play": false,
+    "card": "不定式符号：too busy to eat。"
+   },
+   "27": {
+    "ent": "bfast",
+    "focus": 28,
+    "scene": "",
+    "play": false
+   },
+   "28": {
+    "ent": "bfast",
+    "focus": 28,
+    "scene": ""
+   },
+   "29": {
+    "ent": "",
+    "focus": 29,
+    "scene": "",
+    "play": false,
+    "card": "But 转折。"
+   },
+   "30": {
+    "ent": "dadFood",
+    "focus": 30,
+    "scene": ""
+   },
+   "31": {
+    "ent": "dadEat",
+    "focus": 33,
+    "scene": "",
+    "play": 29
+   },
+   "32": {
+    "ent": "dad",
+    "focus": 33,
+    "scene": ""
+   },
+   "33": {
+    "ent": "dad",
+    "focus": 33,
+    "scene": ""
+   },
+   "34": {
+    "ent": "",
+    "focus": 38,
+    "scene": "",
+    "play": false,
+    "card": "If 如果：引出条件。"
+   },
+   "35": {
+    "ent": "",
+    "focus": 38,
+    "scene": "",
+    "play": false,
+    "card": "we 泛指大家：没吃早饭的男孩已经跑出门了。"
+   },
+   "36": {
+    "ent": "",
+    "focus": 38,
+    "scene": "",
+    "play": false,
+    "card": "don’t 不：助动词。"
+   },
+   "37": {
+    "ent": "bfast",
+    "focus": 38,
+    "scene": "",
+    "play": false
+   },
+   "38": {
+    "ent": "bfast",
+    "focus": 38,
+    "scene": ""
+   },
+   "39": {
+    "ent": "",
+    "focus": 44,
+    "scene": "",
+    "play": false,
+    "card": "It is easy to … 很容易……：it 是形式主语。"
+   },
+   "40": {
+    "ent": "",
+    "focus": 44,
+    "scene": "",
+    "play": false,
+    "card": "It is easy to … 很容易……：it 是形式主语。"
+   },
+   "41": {
+    "ent": "",
+    "focus": 44,
+    "scene": "",
+    "play": false,
+    "card": "It is easy to … 很容易……：it 是形式主语。"
+   },
+   "42": {
+    "ent": "",
+    "focus": 44,
+    "scene": "",
+    "play": false,
+    "card": "It is easy to … 很容易……：it 是形式主语。"
+   },
+   "43": {
+    "ent": "boy",
+    "focus": 44,
+    "scene": "",
+    "play": 43
+   },
+   "44": {
+    "ent": "boy",
+    "focus": 44,
+    "scene": ""
+   },
+   "45": {
+    "ent": "",
+    "focus": 50,
+    "scene": "",
+    "play": false,
+    "card": "It is also hard to … 也很难……：it 是形式主语。"
+   },
+   "46": {
+    "ent": "",
+    "focus": 50,
+    "scene": "",
+    "play": false,
+    "card": "It is also hard to … 也很难……：it 是形式主语。"
+   },
+   "47": {
+    "ent": "",
+    "focus": 50,
+    "scene": "",
+    "play": false,
+    "card": "It is also hard to … 也很难……：it 是形式主语。"
+   },
+   "48": {
+    "ent": "",
+    "focus": 50,
+    "scene": "",
+    "play": false,
+    "card": "It is also hard to … 也很难……：it 是形式主语。"
+   },
+   "49": {
+    "ent": "",
+    "focus": 50,
+    "scene": "",
+    "play": false,
+    "card": "It is also hard to … 也很难……：it 是形式主语。"
+   },
+   "50": {
+    "ent": "boy",
+    "focus": 50,
+    "scene": "",
+    "play": 50
+   },
+   "51": {
+    "ent": "",
+    "focus": 53,
+    "scene": "",
+    "play": false,
+    "card": "focus on our … 专心于我们的……"
+   },
+   "52": {
+    "ent": "",
+    "focus": 53,
+    "scene": "",
+    "play": false,
+    "card": "focus on our … 专心于我们的……"
+   },
+   "53": {
+    "ent": "book",
+    "focus": 53,
+    "scene": ""
+   },
+   "54": {
+    "ent": "",
+    "focus": 55,
+    "scene": "",
+    "play": false,
+    "card": "or 或者。"
+   },
+   "55": {
+    "ent": "book",
+    "focus": 55,
+    "scene": ""
+   }
+  },
+  "pins": {
+   "boy": "people",
+   "bfast": "breakfast",
+   "meals3": "meals",
+   "dadFood": "food"
+  },
+  "pick": [
+   "bfast",
+   "dadFood",
+   "meals3",
+   "boy"
+  ]
+ },
+ "p4": {
+  "words": {
+   "0": {
+    "ent": "boy",
+    "focus": 1,
+    "scene": ""
+   },
+   "1": {
+    "ent": "boy",
+    "focus": 1,
+    "scene": ""
+   },
+   "2": {
+    "ent": "",
+    "focus": 3,
+    "scene": "",
+    "play": false,
+    "card": "also 也。"
+   },
+   "3": {
+    "ent": "boySweets",
+    "focus": 7,
+    "scene": "",
+    "play": false,
+    "card": "eat 吃：这里说的是平时的习惯，看画面里的甜食。"
+   },
+   "4": {
+    "ent": "",
+    "focus": 7,
+    "scene": "",
+    "play": false,
+    "card": "too many 太多。"
+   },
+   "5": {
+    "ent": "sweetAll",
+    "focus": 7,
+    "scene": ""
+   },
+   "6": {
+    "ent": "sweetAll",
+    "focus": 7,
+    "scene": ""
+   },
+   "7": {
+    "ent": "sweetAll",
+    "focus": 7,
+    "scene": ""
+   },
+   "8": {
+    "ent": "ice",
+    "focus": 9,
+    "scene": ""
+   },
+   "9": {
+    "ent": "ice",
+    "focus": 9,
+    "scene": ""
+   },
+   "10": {
+    "ent": "sweets",
+    "focus": 10,
+    "scene": ""
+   },
+   "11": {
+    "ent": "",
+    "focus": 12,
+    "scene": "",
+    "play": false,
+    "card": "and 连接三样东西。"
+   },
+   "12": {
+    "ent": "choc",
+    "focus": 12,
+    "scene": ""
+   },
+   "13": {
+    "ent": "",
+    "focus": 14,
+    "scene": "",
+    "play": false,
+    "card": "系动词。"
+   },
+   "14": {
+    "ent": "boyIce",
+    "focus": 14,
+    "scene": "",
+    "play": 14
+   },
+   "15": {
+    "ent": "",
+    "focus": 15,
+    "scene": "",
+    "play": false,
+    "card": "but 转折：好吃，但是……"
+   },
+   "16": {
+    "ent": "sweetAll",
+    "focus": 16,
+    "scene": ""
+   },
+   "17": {
+    "ent": "",
+    "focus": 18,
+    "scene": "",
+    "play": false,
+    "card": "usually 通常。"
+   },
+   "18": {
+    "ent": "sweetAll",
+    "focus": 21,
+    "scene": "",
+    "play": false,
+    "card": "have 含有：状态，没有动作可以再演。"
+   },
+   "19": {
+    "ent": "sugar2",
+    "focus": 21,
+    "scene": ""
+   },
+   "20": {
+    "ent": "sugar2",
+    "focus": 21,
+    "scene": ""
+   },
+   "21": {
+    "ent": "sugar2",
+    "focus": 21,
+    "scene": ""
+   },
+   "22": {
+    "ent": "sugar2",
+    "focus": 22,
+    "scene": ""
+   },
+   "23": {
+    "ent": "",
+    "focus": 24,
+    "scene": "",
+    "play": false,
+    "card": "can 会：可能这样。"
+   },
+   "24": {
+    "ent": "boy",
+    "focus": 26,
+    "scene": "",
+    "play": 22
+   },
+   "25": {
+    "ent": "boy",
+    "focus": 26,
+    "scene": ""
+   },
+   "26": {
+    "ent": "boy",
+    "focus": 26,
+    "scene": ""
+   },
+   "27": {
+    "ent": "",
+    "focus": 28,
+    "scene": "",
+    "play": false,
+    "card": "When ……的时候：引出时间状语从句。"
+   },
+   "28": {
+    "ent": "boy",
+    "focus": 28,
+    "scene": ""
+   },
+   "29": {
+    "ent": "boy",
+    "focus": 31,
+    "scene": "",
+    "play": 27
+   },
+   "30": {
+    "ent": "",
+    "focus": 31,
+    "scene": "",
+    "play": false,
+    "card": "a 一份。"
+   },
+   "31": {
+    "ent": "sweetAll",
+    "focus": 31,
+    "scene": ""
+   },
+   "32": {
+    "ent": "",
+    "focus": 34,
+    "scene": "",
+    "play": false,
+    "card": "Why don’t you …? 何不……？提建议。"
+   },
+   "33": {
+    "ent": "",
+    "focus": 34,
+    "scene": "",
+    "play": false,
+    "card": "Why don’t you …? 何不……？提建议。"
+   },
+   "34": {
+    "ent": "boy",
+    "focus": 34,
+    "scene": ""
+   },
+   "35": {
+    "ent": "fruit",
+    "focus": 37,
+    "scene": "",
+    "play": false,
+    "card": "have 吃：建议吃水果，看画面里的那碗水果。"
+   },
+   "36": {
+    "ent": "",
+    "focus": 37,
+    "scene": "",
+    "play": false,
+    "card": "some 一些。"
+   },
+   "37": {
+    "ent": "fruit",
+    "focus": 37,
+    "scene": ""
+   },
+   "38": {
+    "ent": "fruit",
+    "focus": 38,
+    "scene": ""
+   },
+   "39": {
+    "ent": "",
+    "focus": 40,
+    "scene": "",
+    "play": false,
+    "card": "After all 毕竟。"
+   },
+   "40": {
+    "ent": "",
+    "focus": 40,
+    "scene": "",
+    "play": false,
+    "card": "After all 毕竟。"
+   },
+   "41": {
+    "ent": "",
+    "focus": 42,
+    "scene": "",
+    "play": false,
+    "card": "an 一个：apple 以元音音素开头。"
+   },
+   "42": {
+    "ent": "apple",
+    "focus": 42,
+    "scene": ""
+   },
+   "43": {
+    "ent": "",
+    "focus": 44,
+    "scene": "",
+    "play": false,
+    "card": "a day 每天。"
+   },
+   "44": {
+    "ent": "",
+    "focus": 44,
+    "scene": "",
+    "play": false,
+    "card": "a day 每天。"
+   },
+   "45": {
+    "ent": "doctor",
+    "focus": 47,
+    "scene": "",
+    "play": 45
+   },
+   "46": {
+    "ent": "",
+    "focus": 47,
+    "scene": "",
+    "play": false,
+    "card": "the 特指。"
+   },
+   "47": {
+    "ent": "doctor",
+    "focus": 47,
+    "scene": ""
+   },
+   "48": {
+    "ent": "doctor",
+    "focus": 47,
+    "scene": "",
+    "play": 45
+   }
+  },
+  "pins": {
+   "boy": "people",
+   "apple": "apple",
+   "doctor": "doctor",
+   "fruit": "fruit",
+   "ice": "ice cream",
+   "sweets": "sweets",
+   "choc": "chocolate",
+   "sugar2": "sugar"
+  },
+  "pick": [
+   "apple",
+   "sugar2",
+   "ice",
+   "sweets",
+   "choc",
+   "fruit",
+   "doctor",
+   "boy"
+  ]
+ },
+ "p5": {
+  "words": {
+   "0": {
+    "ent": "",
+    "focus": 0,
+    "scene": "",
+    "play": false,
+    "card": "Remember 记住：祈使句。"
+   },
+   "1": {
+    "ent": "boy",
+    "focus": 2,
+    "scene": ""
+   },
+   "2": {
+    "ent": "",
+    "focus": 5,
+    "scene": "",
+    "play": false,
+    "card": "系动词。"
+   },
+   "3": {
+    "ent": "dinner",
+    "focus": 5,
+    "scene": ""
+   },
+   "4": {
+    "ent": "boy",
+    "focus": 5,
+    "scene": ""
+   },
+   "5": {
+    "ent": "family",
+    "focus": 5,
+    "scene": "",
+    "play": 1
+   },
+   "6": {
+    "ent": "",
+    "focus": 7,
+    "scene": "",
+    "play": false,
+    "card": "Healthy 健康的：修饰 eating。"
+   },
+   "7": {
+    "ent": "family",
+    "focus": 7,
+    "scene": "",
+    "play": false,
+    "card": "eating 饮食：看画面里一家人吃饭。"
+   },
+   "8": {
+    "ent": "",
+    "focus": 9,
+    "scene": "",
+    "play": false,
+    "card": "means 意思是：说明健康饮食是什么。"
+   },
+   "9": {
+    "ent": "family",
+    "focus": 11,
+    "scene": "",
+    "play": false,
+    "card": "eating 吃：看画面里一家人吃饭。"
+   },
+   "10": {
+    "ent": "dinner",
+    "focus": 11,
+    "scene": ""
+   },
+   "11": {
+    "ent": "dinner",
+    "focus": 11,
+    "scene": ""
+   },
+   "12": {
+    "ent": "",
+    "focus": 13,
+    "scene": "",
+    "play": false,
+    "card": "and 连接两件事。"
+   },
+   "13": {
+    "ent": "",
+    "focus": 16,
+    "scene": "",
+    "play": false,
+    "card": "having 有：和后面的 good eating habits 一起看。"
+   },
+   "14": {
+    "ent": "family",
+    "focus": 16,
+    "scene": ""
+   },
+   "15": {
+    "ent": "family",
+    "focus": 16,
+    "scene": ""
+   },
+   "16": {
+    "ent": "family",
+    "focus": 16,
+    "scene": ""
+   }
+  },
+  "pins": {
+   "boy": "You",
+   "dinner": "food"
+  },
+  "pick": [
+   "dinner",
+   "boy"
+  ]
+ }
+}

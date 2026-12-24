@@ -1,0 +1,1130 @@
+{
+ "p1": {
+  "w0": {
+   "pos": "pron",
+   "role": "我们在（we are 的缩写）",
+   "scene": "",
+   "links": []
+  },
+  "w1": {
+   "pos": "adv",
+   "role": "在这里",
+   "scene": "",
+   "links": []
+  },
+  "w2": {
+   "pos": "prep",
+   "role": "在",
+   "scene": "",
+   "links": []
+  },
+  "w3": {
+   "pos": "noun",
+   "role": "黄山",
+   "scene": "",
+   "links": []
+  },
+  "w5": {
+   "pos": "det",
+   "role": "（特指）",
+   "scene": "",
+   "links": []
+  },
+  "w6": {
+   "pos": "noun",
+   "role": "云（复数）",
+   "scene": "",
+   "links": []
+  },
+  "w7": {
+   "pos": "verb",
+   "role": "看起来",
+   "scene": "",
+   "links": []
+  },
+  "w8": {
+   "pos": "adj",
+   "role": "令人惊奇的；美极了",
+   "scene": "",
+   "links": []
+  },
+  "w9": {
+   "pos": "pron",
+   "role": "它（指这里：黄山）",
+   "scene": "",
+   "links": []
+  },
+  "w10": {
+   "pos": "verb",
+   "role": "感觉（feel like 感觉像）",
+   "scene": "",
+   "links": []
+  },
+  "w11": {
+   "pos": "prep",
+   "role": "像",
+   "scene": "",
+   "links": []
+  },
+  "w12": {
+   "pos": "det",
+   "role": "一个",
+   "scene": "",
+   "links": []
+  },
+  "w13": {
+   "pos": "adj",
+   "role": "神奇的；有魔力的",
+   "scene": "",
+   "links": []
+  },
+  "w14": {
+   "pos": "noun",
+   "role": "地方",
+   "scene": "",
+   "links": []
+  },
+  "w15": {
+   "pos": "det",
+   "role": "（特指）",
+   "scene": "",
+   "links": []
+  },
+  "w16": {
+   "pos": "noun",
+   "role": "树（复数）",
+   "scene": "",
+   "links": []
+  },
+  "w17": {
+   "pos": "conj",
+   "role": "和",
+   "scene": "",
+   "links": []
+  },
+  "w18": {
+   "pos": "noun",
+   "role": "岩石（复数）",
+   "scene": "",
+   "links": []
+  },
+  "w19": {
+   "pos": "verb",
+   "role": "看起来",
+   "scene": "",
+   "links": []
+  },
+  "w20": {
+   "pos": "prep",
+   "role": "像",
+   "scene": "",
+   "links": []
+  },
+  "w21": {
+   "pos": "det",
+   "role": "一个",
+   "scene": "",
+   "links": []
+  },
+  "w22": {
+   "pos": "noun",
+   "role": "部分",
+   "scene": "",
+   "links": []
+  },
+  "w23": {
+   "pos": "prep",
+   "role": "……的",
+   "scene": "",
+   "links": []
+  },
+  "w24": {
+   "pos": "det",
+   "role": "一个",
+   "scene": "",
+   "links": []
+  },
+  "w25": {
+   "pos": "noun",
+   "role": "画；绘画",
+   "scene": "",
+   "links": []
+  }
+ },
+ "p2": {
+  "w0": {
+   "pos": "pron",
+   "role": "我们在（we are 的缩写）",
+   "scene": "",
+   "links": []
+  },
+  "w1": {
+   "pos": "prep",
+   "role": "在",
+   "scene": "",
+   "links": []
+  },
+  "w2": {
+   "pos": "det",
+   "role": "一个",
+   "scene": "",
+   "links": []
+  },
+  "w3": {
+   "pos": "noun",
+   "role": "休息（rest area 休息区）",
+   "scene": "",
+   "links": []
+  },
+  "w4": {
+   "pos": "noun",
+   "role": "场地；区域（rest area 休息区）",
+   "scene": "",
+   "links": []
+  },
+  "w5": {
+   "pos": "adv",
+   "role": "现在",
+   "scene": "",
+   "links": []
+  },
+  "w6": {
+   "pos": "noun",
+   "role": "爬山（动名词）",
+   "scene": "",
+   "links": []
+  },
+  "w7": {
+   "pos": "verb",
+   "role": "是",
+   "scene": "",
+   "links": []
+  },
+  "w8": {
+   "pos": "adj",
+   "role": "费力的；艰难的",
+   "scene": "",
+   "links": []
+  },
+  "w9": {
+   "pos": "conj",
+   "role": "但是",
+   "scene": "",
+   "links": []
+  },
+  "w10": {
+   "pos": "pron",
+   "role": "我们（we are 的缩写；are 帮着构成进行时）",
+   "scene": "",
+   "links": []
+  },
+  "w11": {
+   "pos": "verb",
+   "role": "取得（make progress 取得进展）",
+   "scene": "",
+   "links": []
+  },
+  "w12": {
+   "pos": "adj",
+   "role": "好的",
+   "scene": "",
+   "links": []
+  },
+  "w13": {
+   "pos": "noun",
+   "role": "进展",
+   "scene": "",
+   "links": []
+  },
+  "w14": {
+   "pos": "conj",
+   "role": "虽然；尽管",
+   "scene": "",
+   "links": []
+  },
+  "w15": {
+   "pos": "det",
+   "role": "（特指）",
+   "scene": "",
+   "links": []
+  },
+  "w16": {
+   "pos": "noun",
+   "role": "天气",
+   "scene": "",
+   "links": []
+  },
+  "w17": {
+   "pos": "verb",
+   "role": "是",
+   "scene": "",
+   "links": []
+  },
+  "w18": {
+   "pos": "adj",
+   "role": "坏的；不好的",
+   "scene": "",
+   "links": []
+  },
+  "w19": {
+   "pos": "det",
+   "role": "许多",
+   "scene": "",
+   "links": []
+  },
+  "w20": {
+   "pos": "noun",
+   "role": "人；人们",
+   "scene": "",
+   "links": []
+  },
+  "w21": {
+   "pos": "adv",
+   "role": "在这里",
+   "scene": "",
+   "links": []
+  },
+  "w22": {
+   "pos": "verb",
+   "role": "是",
+   "scene": "",
+   "links": []
+  },
+  "w23": {
+   "pos": "adv",
+   "role": "仍然；还",
+   "scene": "",
+   "links": []
+  },
+  "w24": {
+   "pos": "prep",
+   "role": "（in high spirits 情绪高涨）",
+   "scene": "",
+   "links": []
+  },
+  "w25": {
+   "pos": "adj",
+   "role": "高的（in high spirits 情绪高涨）",
+   "scene": "",
+   "links": []
+  },
+  "w26": {
+   "pos": "noun",
+   "role": "情绪（in high spirits 情绪高涨）",
+   "scene": "",
+   "links": []
+  },
+  "w27": {
+   "pos": "pron",
+   "role": "我",
+   "scene": "",
+   "links": []
+  },
+  "w28": {
+   "pos": "verb",
+   "role": "不（do not 的缩写）",
+   "scene": "",
+   "links": []
+  },
+  "w29": {
+   "pos": "verb",
+   "role": "认为；觉得",
+   "scene": "",
+   "links": []
+  },
+  "w30": {
+   "pos": "det",
+   "role": "我的",
+   "scene": "",
+   "links": []
+  },
+  "w31": {
+   "pos": "noun",
+   "role": "兄弟（哥哥或弟弟）",
+   "scene": "",
+   "links": []
+  },
+  "w32": {
+   "pos": "noun",
+   "role": "彼得（人名）",
+   "scene": "",
+   "links": []
+  },
+  "w33": {
+   "pos": "verb",
+   "role": "（is 帮着构成进行时）",
+   "scene": "",
+   "links": []
+  },
+  "w34": {
+   "pos": "verb",
+   "role": "享受；喜欢（正在）",
+   "scene": "",
+   "links": []
+  },
+  "w35": {
+   "pos": "det",
+   "role": "（特指）",
+   "scene": "",
+   "links": []
+  },
+  "w36": {
+   "pos": "noun",
+   "role": "经历",
+   "scene": "",
+   "links": []
+  },
+  "w37": {
+   "pos": "adv",
+   "role": "很",
+   "scene": "",
+   "links": []
+  },
+  "w38": {
+   "pos": "adv",
+   "role": "（very much 非常）",
+   "scene": "",
+   "links": []
+  },
+  "w39": {
+   "pos": "conj",
+   "role": "所以",
+   "scene": "",
+   "links": []
+  },
+  "w40": {
+   "pos": "pron",
+   "role": "我（I am 的缩写）",
+   "scene": "",
+   "links": []
+  },
+  "w41": {
+   "pos": "verb",
+   "role": "鼓励（正在）",
+   "scene": "",
+   "links": []
+  },
+  "w42": {
+   "pos": "pron",
+   "role": "他",
+   "scene": "",
+   "links": []
+  }
+ },
+ "p3": {
+  "w0": {
+   "pos": "det",
+   "role": "（特指）",
+   "scene": "",
+   "links": []
+  },
+  "w1": {
+   "pos": "noun",
+   "role": "太阳",
+   "scene": "",
+   "links": []
+  },
+  "w2": {
+   "pos": "verb",
+   "role": "（is 帮着构成进行时）",
+   "scene": "",
+   "links": []
+  },
+  "w3": {
+   "pos": "verb",
+   "role": "照耀（正在）",
+   "scene": "",
+   "links": []
+  },
+  "w4": {
+   "pos": "prep",
+   "role": "穿过",
+   "scene": "",
+   "links": []
+  },
+  "w5": {
+   "pos": "det",
+   "role": "（特指）",
+   "scene": "",
+   "links": []
+  },
+  "w6": {
+   "pos": "noun",
+   "role": "云（复数）",
+   "scene": "",
+   "links": []
+  },
+  "w7": {
+   "pos": "pron",
+   "role": "这是（it is 的缩写）",
+   "scene": "",
+   "links": []
+  },
+  "w8": {
+   "pos": "det",
+   "role": "一个",
+   "scene": "",
+   "links": []
+  },
+  "w9": {
+   "pos": "adj",
+   "role": "美丽的；可爱的",
+   "scene": "",
+   "links": []
+  },
+  "w10": {
+   "pos": "noun",
+   "role": "景象；风景",
+   "scene": "",
+   "links": []
+  },
+  "w11": {
+   "pos": "pron",
+   "role": "我（I am 的缩写）",
+   "scene": "",
+   "links": []
+  },
+  "w12": {
+   "pos": "adv",
+   "role": "这么；非常",
+   "scene": "",
+   "links": []
+  },
+  "w13": {
+   "pos": "adj",
+   "role": "高兴的",
+   "scene": "",
+   "links": []
+  },
+  "w14": {
+   "pos": "pron",
+   "role": "我们在（we are 的缩写）",
+   "scene": "",
+   "links": []
+  },
+  "w15": {
+   "pos": "adv",
+   "role": "在这里",
+   "scene": "",
+   "links": []
+  },
+  "w16": {
+   "pos": "prep",
+   "role": "在",
+   "scene": "",
+   "links": []
+  },
+  "w17": {
+   "pos": "noun",
+   "role": "光明顶（黄山第二高峰）",
+   "scene": "",
+   "links": []
+  }
+ },
+ "p4": {
+  "w0": {
+   "pos": "adv",
+   "role": "今天",
+   "scene": "",
+   "links": []
+  },
+  "w1": {
+   "pos": "pron",
+   "role": "我（I am 的缩写；am 帮着构成进行时）",
+   "scene": "",
+   "links": []
+  },
+  "w2": {
+   "pos": "verb",
+   "role": "游览；参观（正在）",
+   "scene": "",
+   "links": []
+  },
+  "w3": {
+   "pos": "noun",
+   "role": "黄山",
+   "scene": "",
+   "links": []
+  },
+  "w5": {
+   "pos": "prep",
+   "role": "和……一起",
+   "scene": "",
+   "links": []
+  },
+  "w6": {
+   "pos": "det",
+   "role": "我的",
+   "scene": "",
+   "links": []
+  },
+  "w7": {
+   "pos": "noun",
+   "role": "家人；家庭",
+   "scene": "",
+   "links": []
+  },
+  "w8": {
+   "pos": "pron",
+   "role": "我（I am 的缩写；am 帮着构成进行时）",
+   "scene": "",
+   "links": []
+  },
+  "w9": {
+   "pos": "adv",
+   "role": "不",
+   "scene": "",
+   "links": []
+  },
+  "w10": {
+   "pos": "adv",
+   "role": "真正地；确实",
+   "scene": "",
+   "links": []
+  },
+  "w11": {
+   "pos": "verb",
+   "role": "享受；喜欢（正在）",
+   "scene": "",
+   "links": []
+  },
+  "w12": {
+   "pos": "det",
+   "role": "（特指）",
+   "scene": "",
+   "links": []
+  },
+  "w13": {
+   "pos": "noun",
+   "role": "经历",
+   "scene": "",
+   "links": []
+  },
+  "w14": {
+   "pos": "pron",
+   "role": "一切；所有东西",
+   "scene": "",
+   "links": []
+  },
+  "w15": {
+   "pos": "verb",
+   "role": "看起来",
+   "scene": "",
+   "links": []
+  },
+  "w16": {
+   "pos": "adj",
+   "role": "灰色的",
+   "scene": "",
+   "links": []
+  },
+  "w17": {
+   "pos": "conj",
+   "role": "和",
+   "scene": "",
+   "links": []
+  },
+  "w18": {
+   "pos": "pron",
+   "role": "你（泛指：人）",
+   "scene": "",
+   "links": []
+  },
+  "w19": {
+   "pos": "verb",
+   "role": "不能（cannot 的缩写）",
+   "scene": "",
+   "links": []
+  },
+  "w20": {
+   "pos": "verb",
+   "role": "看见",
+   "scene": "",
+   "links": []
+  },
+  "w21": {
+   "pos": "pron",
+   "role": "许多（not much 没多少）",
+   "scene": "",
+   "links": []
+  },
+  "w22": {
+   "pos": "prep",
+   "role": "（because of 因为）",
+   "scene": "",
+   "links": []
+  },
+  "w23": {
+   "pos": "prep",
+   "role": "（because of 因为）",
+   "scene": "",
+   "links": []
+  },
+  "w24": {
+   "pos": "det",
+   "role": "（特指）",
+   "scene": "",
+   "links": []
+  },
+  "w25": {
+   "pos": "adj",
+   "role": "浓的；大的",
+   "scene": "",
+   "links": []
+  },
+  "w26": {
+   "pos": "noun",
+   "role": "雾",
+   "scene": "",
+   "links": []
+  },
+  "w27": {
+   "pos": "det",
+   "role": "（特指）",
+   "scene": "",
+   "links": []
+  },
+  "w28": {
+   "pos": "noun",
+   "role": "地面",
+   "scene": "",
+   "links": []
+  },
+  "w29": {
+   "pos": "verb",
+   "role": "是",
+   "scene": "",
+   "links": []
+  },
+  "w30": {
+   "pos": "adv",
+   "role": "很",
+   "scene": "",
+   "links": []
+  },
+  "w31": {
+   "pos": "adj",
+   "role": "湿的",
+   "scene": "",
+   "links": []
+  },
+  "w32": {
+   "pos": "conj",
+   "role": "所以",
+   "scene": "",
+   "links": []
+  },
+  "w33": {
+   "pos": "pron",
+   "role": "我们",
+   "scene": "",
+   "links": []
+  },
+  "w34": {
+   "pos": "verb",
+   "role": "（have to 不得不）",
+   "scene": "",
+   "links": []
+  },
+  "w35": {
+   "pos": "part",
+   "role": "（have to 不得不）",
+   "scene": "",
+   "links": []
+  },
+  "w36": {
+   "pos": "verb",
+   "role": "爬；攀登",
+   "scene": "",
+   "links": []
+  },
+  "w37": {
+   "pos": "adv",
+   "role": "慢慢地",
+   "scene": "",
+   "links": []
+  }
+ },
+ "p5": {
+  "w0": {
+   "pos": "noun",
+   "role": "爬山（动名词）",
+   "scene": "",
+   "links": []
+  },
+  "w1": {
+   "pos": "verb",
+   "role": "是",
+   "scene": "",
+   "links": []
+  },
+  "w2": {
+   "pos": "adj",
+   "role": "令人疲倦的；累人的",
+   "scene": "",
+   "links": []
+  },
+  "w3": {
+   "pos": "det",
+   "role": "我的",
+   "scene": "",
+   "links": []
+  },
+  "w4": {
+   "pos": "noun",
+   "role": "鞋（复数）",
+   "scene": "",
+   "links": []
+  },
+  "w5": {
+   "pos": "verb",
+   "role": "是",
+   "scene": "",
+   "links": []
+  },
+  "w6": {
+   "pos": "adv",
+   "role": "完全；全都",
+   "scene": "",
+   "links": []
+  },
+  "w7": {
+   "pos": "adj",
+   "role": "湿的",
+   "scene": "",
+   "links": []
+  },
+  "w8": {
+   "pos": "conj",
+   "role": "和",
+   "scene": "",
+   "links": []
+  },
+  "w9": {
+   "pos": "adj",
+   "role": "脏的",
+   "scene": "",
+   "links": []
+  },
+  "w10": {
+   "pos": "adv",
+   "role": "也",
+   "scene": "",
+   "links": []
+  },
+  "w11": {
+   "pos": "pron",
+   "role": "（there are 有）",
+   "scene": "",
+   "links": []
+  },
+  "w12": {
+   "pos": "verb",
+   "role": "（there are 有）",
+   "scene": "",
+   "links": []
+  },
+  "w13": {
+   "pos": "det",
+   "role": "许多",
+   "scene": "",
+   "links": []
+  },
+  "w14": {
+   "pos": "adj",
+   "role": "其他的；别的",
+   "scene": "",
+   "links": []
+  },
+  "w15": {
+   "pos": "noun",
+   "role": "游客（复数）",
+   "scene": "",
+   "links": []
+  },
+  "w16": {
+   "pos": "prep",
+   "role": "在",
+   "scene": "",
+   "links": []
+  },
+  "w17": {
+   "pos": "det",
+   "role": "这个",
+   "scene": "",
+   "links": []
+  },
+  "w18": {
+   "pos": "noun",
+   "role": "休息（rest area 休息区）",
+   "scene": "",
+   "links": []
+  },
+  "w19": {
+   "pos": "noun",
+   "role": "场地；区域（rest area 休息区）",
+   "scene": "",
+   "links": []
+  },
+  "w20": {
+   "pos": "conj",
+   "role": "但是",
+   "scene": "",
+   "links": []
+  },
+  "w21": {
+   "pos": "pron",
+   "role": "他们（那些游客）",
+   "scene": "",
+   "links": []
+  },
+  "w22": {
+   "pos": "verb",
+   "role": "不（do not 的缩写）",
+   "scene": "",
+   "links": []
+  },
+  "w23": {
+   "pos": "verb",
+   "role": "似乎；好像",
+   "scene": "",
+   "links": []
+  },
+  "w24": {
+   "pos": "adj",
+   "role": "累的",
+   "scene": "",
+   "links": []
+  },
+  "w25": {
+   "pos": "prep",
+   "role": "（not … at all 一点也不）",
+   "scene": "",
+   "links": []
+  },
+  "w26": {
+   "pos": "pron",
+   "role": "（not … at all 一点也不）",
+   "scene": "",
+   "links": []
+  },
+  "w27": {
+   "pos": "adv",
+   "role": "反而；相反",
+   "scene": "",
+   "links": []
+  },
+  "w28": {
+   "pos": "pron",
+   "role": "他们（they are 的缩写；are 帮着构成进行时）",
+   "scene": "",
+   "links": []
+  },
+  "w29": {
+   "pos": "verb",
+   "role": "说话；聊天（正在）",
+   "scene": "",
+   "links": []
+  },
+  "w30": {
+   "pos": "conj",
+   "role": "和",
+   "scene": "",
+   "links": []
+  },
+  "w31": {
+   "pos": "verb",
+   "role": "笑（正在）",
+   "scene": "",
+   "links": []
+  },
+  "w32": {
+   "pos": "det",
+   "role": "我的",
+   "scene": "",
+   "links": []
+  },
+  "w33": {
+   "pos": "noun",
+   "role": "姐妹（姐姐或妹妹）",
+   "scene": "",
+   "links": []
+  },
+  "w34": {
+   "pos": "noun",
+   "role": "海伦（人名）",
+   "scene": "",
+   "links": []
+  },
+  "w35": {
+   "pos": "verb",
+   "role": "是",
+   "scene": "",
+   "links": []
+  },
+  "w36": {
+   "pos": "adv",
+   "role": "也",
+   "scene": "",
+   "links": []
+  },
+  "w37": {
+   "pos": "prep",
+   "role": "（in high spirits 情绪高涨）",
+   "scene": "",
+   "links": []
+  },
+  "w38": {
+   "pos": "adj",
+   "role": "高的（in high spirits 情绪高涨）",
+   "scene": "",
+   "links": []
+  },
+  "w39": {
+   "pos": "noun",
+   "role": "情绪（in high spirits 情绪高涨）",
+   "scene": "",
+   "links": []
+  }
+ },
+ "p6": {
+  "w0": {
+   "pos": "pron",
+   "role": "我们在（we are 的缩写）",
+   "scene": "",
+   "links": []
+  },
+  "w1": {
+   "pos": "adv",
+   "role": "在这里",
+   "scene": "",
+   "links": []
+  },
+  "w2": {
+   "pos": "prep",
+   "role": "在",
+   "scene": "",
+   "links": []
+  },
+  "w3": {
+   "pos": "noun",
+   "role": "光明顶（黄山第二高峰）",
+   "scene": "",
+   "links": []
+  },
+  "w5": {
+   "pos": "noun",
+   "role": "黄山",
+   "scene": "",
+   "links": []
+  },
+  "w7": {
+   "pos": "verb",
+   "role": "是",
+   "scene": "",
+   "links": []
+  },
+  "w8": {
+   "pos": "adj",
+   "role": "美丽的",
+   "scene": "",
+   "links": []
+  },
+  "w9": {
+   "pos": "prep",
+   "role": "在……里",
+   "scene": "",
+   "links": []
+  },
+  "w10": {
+   "pos": "det",
+   "role": "（特指）",
+   "scene": "",
+   "links": []
+  },
+  "w11": {
+   "pos": "noun",
+   "role": "阳光",
+   "scene": "",
+   "links": []
+  },
+  "w12": {
+   "pos": "pron",
+   "role": "我（I am 的缩写）",
+   "scene": "",
+   "links": []
+  },
+  "w13": {
+   "pos": "adj",
+   "role": "累的",
+   "scene": "",
+   "links": []
+  },
+  "w14": {
+   "pos": "conj",
+   "role": "和",
+   "scene": "",
+   "links": []
+  },
+  "w15": {
+   "pos": "adj",
+   "role": "饿的",
+   "scene": "",
+   "links": []
+  },
+  "w16": {
+   "pos": "conj",
+   "role": "但是",
+   "scene": "",
+   "links": []
+  },
+  "w17": {
+   "pos": "pron",
+   "role": "（形式主语，真正的主语是 to be at the top）",
+   "scene": "",
+   "links": []
+  },
+  "w18": {
+   "pos": "verb",
+   "role": "感觉",
+   "scene": "",
+   "links": []
+  },
+  "w19": {
+   "pos": "adj",
+   "role": "好的",
+   "scene": "",
+   "links": []
+  },
+  "w20": {
+   "pos": "part",
+   "role": "（不定式符号）",
+   "scene": "",
+   "links": []
+  },
+  "w21": {
+   "pos": "verb",
+   "role": "在；是",
+   "scene": "",
+   "links": []
+  },
+  "w22": {
+   "pos": "prep",
+   "role": "在",
+   "scene": "",
+   "links": []
+  },
+  "w23": {
+   "pos": "det",
+   "role": "（特指）",
+   "scene": "",
+   "links": []
+  },
+  "w24": {
+   "pos": "noun",
+   "role": "顶部；山顶",
+   "scene": "",
+   "links": []
+  }
+ }
+}

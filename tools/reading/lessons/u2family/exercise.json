@@ -1,0 +1,79 @@
+{
+ "ideas": [],
+ "tf": [
+  [
+   "Fred is Jack and Sarah’s son.",
+   true,
+   "p2"
+  ],
+  [
+   "Sam’s father often plays tennis with him.",
+   false,
+   "p2"
+  ],
+  [
+   "Oscar is Lily’s pet dog.",
+   false,
+   "p2"
+  ],
+  [
+   "Lily is Lucy’s cousin.",
+   true,
+   "p3"
+  ],
+  [
+   "Lily thinks she is her grandparents’ favourite grandchild.",
+   false,
+   "p3"
+  ]
+ ],
+ "notes": [
+  "Hi, I’m Lily. Here’s a photo of my family.",
+  "Who’s who in the photo: Dad, Sam, Mum, my grandparents and Oscar",
+  "Three grandchildren and the same thing to all of us"
+ ],
+ "more": [
+  {
+   "type": "match",
+   "no": "1b",
+   "q": "Read the text and label the people in the photo.",
+   "zh": "读课文，给照片里的人贴名字：把名字和课文里 Lily 对他们的叫法配起来。",
+   "pairs": [
+    [
+     "Lily",
+     "the one with the pink hat",
+     "p1"
+    ],
+    [
+     "Fred",
+     "my dad",
+     "p2"
+    ],
+    [
+     "Sam",
+     "my little brother",
+     "p2"
+    ],
+    [
+     "Jane",
+     "my mum",
+     "p2"
+    ],
+    [
+     "Jack and Sarah",
+     "my grandparents",
+     "p2"
+    ],
+    [
+     "Oscar",
+     "a dog",
+     "p2"
+    ]
+   ]
+  }
+ ],
+ "no": {
+  "tf": "1c"
+ },
+ "ex": "课本 1b、1c · 读后练习"
+}

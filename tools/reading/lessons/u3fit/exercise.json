@@ -1,0 +1,82 @@
+{
+ "ideas": [],
+ "tf": [],
+ "notes": [
+  "Xia Tian: skateboarding",
+  "Jenny: an exercise app",
+  "Steve: baseball"
+ ],
+ "more": [
+  {
+   "type": "cloze",
+   "no": "1b",
+   "q": "Read three students’ accounts of their ways to keep fit. Fill in the blanks with use an exercise app, skateboarding, or play baseball.",
+   "zh": "读三个学生讲自己怎么健身，用 use an exercise app、skateboarding、play baseball 填空。",
+   "items": [
+    [
+     "Xia Tian: I like ___ very much.",
+     "skateboarding",
+     "p1"
+    ],
+    [
+     "Jenny: My favourite way of keeping fit is to ___ to work out.",
+     "use an exercise app",
+     "p2"
+    ],
+    [
+     "Steve: I’m in my school’s baseball club, so I ___ quite often.",
+     "play baseball",
+     "p3"
+    ]
+   ]
+  },
+  {
+   "type": "match",
+   "no": "1c",
+   "q": "Read the accounts again and complete the table.",
+   "zh": "再读一遍，完成表格的第一列：每个人多久做一次（How often he / she does it）。",
+   "pairs": [
+    [
+     "Xia Tian",
+     "twice a week",
+     "p1"
+    ],
+    [
+     "Jenny",
+     "every day",
+     "p2"
+    ],
+    [
+     "Steve",
+     "quite often (practises three times a week)",
+     "p3"
+    ]
+   ]
+  },
+  {
+   "type": "match",
+   "no": "1c",
+   "q": "Read the accounts again and complete the table.",
+   "zh": "再读一遍，完成表格的第二列：为什么喜欢（Why he / she likes it）。",
+   "pairs": [
+    [
+     "Xia Tian",
+     "It keeps him fit, and he feels great once he succeeds.",
+     "p1"
+    ],
+    [
+     "Jenny",
+     "The app gives her exercises every day and shows her progress. She has fun with her friends.",
+     "p2"
+    ],
+    [
+     "Steve",
+     "It keeps them fit, helps them play better and builds team spirit.",
+     "p3"
+    ]
+   ]
+  }
+ ],
+ "no": {},
+ "ex": "课本 1b、1c · 读后练习"
+}

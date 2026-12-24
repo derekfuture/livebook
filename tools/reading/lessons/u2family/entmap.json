@@ -1,0 +1,691 @@
+{
+ "p1": {
+  "words": {
+   "0": {
+    "ent": "lily",
+    "focus": 0,
+    "scene": "",
+    "play": false,
+    "card": "Hi 打招呼：Lily 朝我们挥手。"
+   },
+   "1": {
+    "ent": "lilyA",
+    "focus": 2,
+    "scene": ""
+   },
+   "2": {
+    "ent": "lily",
+    "focus": 2,
+    "scene": ""
+   },
+   "3": {
+    "ent": "lily",
+    "focus": 4,
+    "scene": "",
+    "ground": "ireland"
+   },
+   "4": {
+    "ent": "ireland",
+    "focus": 4,
+    "scene": ""
+   },
+   "5": {
+    "ent": "lily",
+    "focus": 5,
+    "scene": ""
+   },
+   "6": {
+    "ent": "lilyLove",
+    "focus": 9,
+    "scene": "",
+    "play": false
+   },
+   "7": {
+    "ent": "family",
+    "focus": 9,
+    "scene": ""
+   },
+   "8": {
+    "ent": "family",
+    "focus": 9,
+    "scene": ""
+   },
+   "9": {
+    "ent": "family",
+    "focus": 9,
+    "scene": ""
+   },
+   "10": {
+    "ent": "photo",
+    "focus": 14,
+    "scene": "",
+    "play": false
+   },
+   "11": {
+    "ent": "frame",
+    "focus": 14,
+    "scene": ""
+   },
+   "12": {
+    "ent": "frame",
+    "focus": 14,
+    "scene": ""
+   },
+   "13": {
+    "ent": "us",
+    "focus": 14,
+    "scene": "",
+    "ground": "frame"
+   },
+   "14": {
+    "ent": "us",
+    "focus": 14,
+    "scene": ""
+   },
+   "15": {
+    "ent": "lily",
+    "focus": 21,
+    "scene": "",
+    "play": false
+   },
+   "16": {
+    "ent": "lily",
+    "focus": 21,
+    "scene": ""
+   },
+   "17": {
+    "ent": "lily",
+    "focus": 21,
+    "scene": ""
+   },
+   "18": {
+    "ent": "hat",
+    "focus": 21,
+    "scene": "",
+    "ground": "lily"
+   },
+   "19": {
+    "ent": "hat",
+    "focus": 21,
+    "scene": ""
+   },
+   "20": {
+    "ent": "hat",
+    "focus": 21,
+    "scene": ""
+   },
+   "21": {
+    "ent": "hat",
+    "focus": 21,
+    "scene": ""
+   }
+  },
+  "pins": {
+   "lily": "Lily",
+   "frame": "photo",
+   "hat": "hat",
+   "ireland": "Ireland"
+  },
+  "pick": [
+   "hat",
+   "lily",
+   "frame",
+   "ireland"
+  ]
+ },
+ "p2": {
+  "words": {
+   "0": {
+    "ent": "dadA",
+    "focus": 4,
+    "scene": ""
+   },
+   "2": {
+    "ent": "dadA",
+    "focus": 4,
+    "scene": ""
+   },
+   "3": {
+    "ent": "dadA",
+    "focus": 4,
+    "scene": ""
+   },
+   "4": {
+    "ent": "dad",
+    "focus": 4,
+    "scene": ""
+   },
+   "1": {
+    "ent": "",
+    "focus": 4,
+    "scene": "",
+    "play": false,
+    "card": "系动词。"
+   },
+   "5": {
+    "ent": "dad",
+    "focus": 7,
+    "scene": ""
+   },
+   "6": {
+    "ent": "dad",
+    "focus": 7,
+    "scene": ""
+   },
+   "7": {
+    "ent": "dad",
+    "focus": 7,
+    "scene": ""
+   },
+   "8": {
+    "ent": "dad",
+    "focus": 8,
+    "scene": ""
+   },
+   "9": {
+    "ent": "rally",
+    "focus": 13,
+    "scene": ""
+   },
+   "10": {
+    "ent": "dadPlay",
+    "focus": 13,
+    "scene": "",
+    "play": 8
+   },
+   "11": {
+    "ent": "tennis",
+    "focus": 13,
+    "scene": ""
+   },
+   "12": {
+    "ent": "lilyT",
+    "focus": 13,
+    "scene": "",
+    "ground": "dad"
+   },
+   "13": {
+    "ent": "lily",
+    "focus": 13,
+    "scene": ""
+   },
+   "14": {
+    "ent": "samA",
+    "focus": 21,
+    "scene": ""
+   },
+   "15": {
+    "ent": "samA",
+    "focus": 21,
+    "scene": ""
+   },
+   "16": {
+    "ent": "samA",
+    "focus": 21,
+    "scene": ""
+   },
+   "17": {
+    "ent": "sam",
+    "focus": 21,
+    "scene": ""
+   },
+   "18": {
+    "ent": "",
+    "focus": 21,
+    "scene": "",
+    "play": false,
+    "card": "is 在：Sam 在爸爸膝上（点 on 看位置）。"
+   },
+   "19": {
+    "ent": "sam",
+    "focus": 21,
+    "scene": "",
+    "ground": "knee"
+   },
+   "20": {
+    "ent": "knee",
+    "focus": 21,
+    "scene": ""
+   },
+   "21": {
+    "ent": "knee",
+    "focus": 21,
+    "scene": ""
+   },
+   "22": {
+    "ent": "sam",
+    "focus": 22,
+    "scene": ""
+   },
+   "23": {
+    "ent": "",
+    "focus": 24,
+    "scene": "",
+    "play": false,
+    "card": "系动词。"
+   },
+   "24": {
+    "ent": "sam",
+    "focus": 24,
+    "scene": ""
+   },
+   "25": {
+    "ent": "",
+    "focus": 25,
+    "scene": "",
+    "play": false,
+    "card": "and 连接两个分句。"
+   },
+   "26": {
+    "ent": "sam",
+    "focus": 26,
+    "scene": ""
+   },
+   "27": {
+    "ent": "samChess",
+    "focus": 29,
+    "scene": ""
+   },
+   "28": {
+    "ent": "samChess",
+    "focus": 29,
+    "scene": "",
+    "play": false
+   },
+   "29": {
+    "ent": "chess",
+    "focus": 29,
+    "scene": ""
+   },
+   "30": {
+    "ent": "mumA",
+    "focus": 34,
+    "scene": ""
+   },
+   "32": {
+    "ent": "mumA",
+    "focus": 34,
+    "scene": ""
+   },
+   "33": {
+    "ent": "mumA",
+    "focus": 34,
+    "scene": ""
+   },
+   "34": {
+    "ent": "mum",
+    "focus": 34,
+    "scene": ""
+   },
+   "31": {
+    "ent": "",
+    "focus": 34,
+    "scene": "",
+    "play": false,
+    "card": "系动词。"
+   },
+   "35": {
+    "ent": "mum",
+    "focus": 36,
+    "scene": ""
+   },
+   "36": {
+    "ent": "mum",
+    "focus": 36,
+    "scene": ""
+   },
+   "37": {
+    "ent": "",
+    "focus": 38,
+    "scene": "",
+    "play": false,
+    "card": "and 连接两个形容词。"
+   },
+   "38": {
+    "ent": "mumKind",
+    "focus": 38,
+    "scene": ""
+   },
+   "39": {
+    "ent": "mum",
+    "focus": 39,
+    "scene": ""
+   },
+   "40": {
+    "ent": "reading",
+    "focus": 45,
+    "scene": ""
+   },
+   "41": {
+    "ent": "reading",
+    "focus": 45,
+    "scene": "",
+    "play": 39
+   },
+   "42": {
+    "ent": "lilyR",
+    "focus": 45,
+    "scene": "",
+    "ground": "mum"
+   },
+   "43": {
+    "ent": "lily",
+    "focus": 45,
+    "scene": ""
+   },
+   "44": {
+    "ent": "night",
+    "focus": 45,
+    "scene": ""
+   },
+   "45": {
+    "ent": "night",
+    "focus": 45,
+    "scene": ""
+   },
+   "46": {
+    "ent": "grandparents",
+    "focus": 49,
+    "scene": ""
+   },
+   "48": {
+    "ent": "grandparents",
+    "focus": 49,
+    "scene": ""
+   },
+   "49": {
+    "ent": "grandparents",
+    "focus": 49,
+    "scene": ""
+   },
+   "47": {
+    "ent": "",
+    "focus": 49,
+    "scene": "",
+    "play": false,
+    "card": "系动词。"
+   },
+   "50": {
+    "ent": "grandpa",
+    "focus": 50,
+    "scene": ""
+   },
+   "51": {
+    "ent": "",
+    "focus": 52,
+    "scene": "",
+    "play": false,
+    "card": "and 连接两个名字。"
+   },
+   "52": {
+    "ent": "grandma",
+    "focus": 52,
+    "scene": ""
+   },
+   "53": {
+    "ent": "grandparents",
+    "focus": 56,
+    "scene": "",
+    "play": false
+   },
+   "54": {
+    "ent": "dad",
+    "focus": 55,
+    "scene": ""
+   },
+   "55": {
+    "ent": "dad",
+    "focus": 56,
+    "scene": ""
+   },
+   "56": {
+    "ent": "parents",
+    "focus": 56,
+    "scene": "",
+    "play": 53
+   },
+   "57": {
+    "ent": "grandparents",
+    "focus": 57,
+    "scene": ""
+   },
+   "58": {
+    "ent": "dogA",
+    "focus": 60,
+    "scene": "",
+    "play": false
+   },
+   "59": {
+    "ent": "dogA",
+    "focus": 60,
+    "scene": ""
+   },
+   "60": {
+    "ent": "dogA",
+    "focus": 60,
+    "scene": ""
+   },
+   "61": {
+    "ent": "dogA",
+    "focus": 64,
+    "scene": ""
+   },
+   "62": {
+    "ent": "dogA",
+    "focus": 64,
+    "scene": ""
+   },
+   "63": {
+    "ent": "",
+    "focus": 64,
+    "scene": "",
+    "play": false,
+    "card": "系动词。"
+   },
+   "64": {
+    "ent": "dog",
+    "focus": 64,
+    "scene": ""
+   }
+  },
+  "pins": {
+   "dad": "Fred",
+   "mum": "Jane",
+   "grandpa": "Jack",
+   "grandma": "Sarah",
+   "sam": "Sam",
+   "dog": "Oscar",
+   "lily": "me",
+   "tennis": "tennis",
+   "chess": "chess"
+  },
+  "pick": [
+   "sam",
+   "dog",
+   "tennis",
+   "chess",
+   "dad",
+   "mum",
+   "grandpa",
+   "grandma",
+   "lily"
+  ]
+ },
+ "p3": {
+  "words": {
+   "0": {
+    "ent": "grandparents",
+    "focus": 1,
+    "scene": ""
+   },
+   "1": {
+    "ent": "grandparents",
+    "focus": 1,
+    "scene": ""
+   },
+   "2": {
+    "ent": "grandkids",
+    "focus": 10,
+    "scene": "",
+    "play": false
+   },
+   "3": {
+    "ent": "grandkids",
+    "focus": 10,
+    "scene": ""
+   },
+   "4": {
+    "ent": "grandkids",
+    "focus": 10,
+    "scene": ""
+   },
+   "5": {
+    "ent": "sam",
+    "focus": 5,
+    "scene": ""
+   },
+   "6": {
+    "ent": "lucyA",
+    "focus": 8,
+    "scene": ""
+   },
+   "7": {
+    "ent": "lucyA",
+    "focus": 8,
+    "scene": ""
+   },
+   "8": {
+    "ent": "lucy",
+    "focus": 8,
+    "scene": ""
+   },
+   "9": {
+    "ent": "",
+    "focus": 10,
+    "scene": "",
+    "play": false,
+    "card": "and 连接最后一个：……和我。"
+   },
+   "10": {
+    "ent": "lily",
+    "focus": 10,
+    "scene": ""
+   },
+   "11": {
+    "ent": "grandparents",
+    "focus": 13,
+    "scene": ""
+   },
+   "12": {
+    "ent": "whisperLily",
+    "focus": 13,
+    "scene": ""
+   },
+   "13": {
+    "ent": "whisperLily",
+    "focus": 13,
+    "scene": "",
+    "play": 11
+   },
+   "14": {
+    "ent": "lily",
+    "focus": 17,
+    "scene": ""
+   },
+   "15": {
+    "ent": "grandparents",
+    "focus": 17,
+    "scene": ""
+   },
+   "16": {
+    "ent": "lily",
+    "focus": 17,
+    "scene": ""
+   },
+   "17": {
+    "ent": "lily",
+    "focus": 17,
+    "scene": ""
+   },
+   "18": {
+    "ent": "",
+    "focus": 18,
+    "scene": "",
+    "play": false,
+    "card": "but 转折：他们这么说，但是……"
+   },
+   "19": {
+    "ent": "lily",
+    "focus": 20,
+    "scene": ""
+   },
+   "20": {
+    "ent": "lily",
+    "focus": 20,
+    "scene": "",
+    "play": false
+   },
+   "21": {
+    "ent": "grandparents",
+    "focus": 22,
+    "scene": ""
+   },
+   "22": {
+    "ent": "whisperAll",
+    "focus": 25,
+    "scene": "",
+    "play": 21
+   },
+   "23": {
+    "ent": "whisperAll",
+    "focus": 25,
+    "scene": ""
+   },
+   "24": {
+    "ent": "whisperAll",
+    "focus": 25,
+    "scene": ""
+   },
+   "25": {
+    "ent": "whisperAll",
+    "focus": 25,
+    "scene": ""
+   },
+   "26": {
+    "ent": "grandkids",
+    "focus": 29,
+    "scene": "",
+    "ground": "grandparents"
+   },
+   "27": {
+    "ent": "grandkids",
+    "focus": 29,
+    "scene": ""
+   },
+   "29": {
+    "ent": "grandkids",
+    "focus": 29,
+    "scene": ""
+   },
+   "28": {
+    "ent": "",
+    "focus": 29,
+    "scene": "",
+    "play": false,
+    "card": "of：all of us 我们所有人。"
+   }
+  },
+  "pins": {
+   "sam": "Sam",
+   "lucy": "Lucy",
+   "grandparents": "grandparents",
+   "lily": "me"
+  },
+  "pick": [
+   "sam",
+   "lucy",
+   "lily",
+   "grandparents"
+  ]
+ }
+}

@@ -1,0 +1,128 @@
+{
+ "ideas": [],
+ "tf": [],
+ "notes": [
+  "Introduction: the new railway, and before then",
+  "The new railway: faster, and used by many people",
+  "Comments from locals",
+  "Conclusion"
+ ],
+ "more": [
+  {
+   "type": "match",
+   "no": "1c",
+   "q": "Match the numbers with the information.",
+   "zh": "把数字和它说的信息配起来。",
+   "pairs": [
+    [
+     "the year the new railway was opened",
+     "2017",
+     "p1"
+    ],
+    [
+     "the year the old railway line was completed",
+     "1901",
+     "p1"
+    ],
+    [
+     "the number of people who use the new train every year",
+     "more than two million",
+     "p2"
+    ],
+    [
+     "the length of the Mombasa–Nairobi railway in kilometres",
+     "480",
+     "p1"
+    ],
+    [
+     "the hours it used to take to reach Nairobi from Mombasa by train",
+     "10",
+     "p1"
+    ],
+    [
+     "the hours it takes to reach Nairobi from Mombasa now by train",
+     "about five to six",
+     "p2"
+    ]
+   ]
+  },
+  {
+   "type": "match",
+   "no": "1d",
+   "q": "Read again and answer the questions.",
+   "zh": "再读一遍，把问题和答案配起来（第 5 问不放）。",
+   "pairs": [
+    [
+     "What type of writing is the text?",
+     "A news report."
+    ],
+    [
+     "What was the problem with the old railway?",
+     "The old trains were very slow. It took 10 hours to get to Nairobi from Mombasa by train.",
+     "p1"
+    ],
+    [
+     "How have local Kenyans benefited from the new railway?",
+     "The town has changed and the people have become rich; the train is very convenient and doesn’t cost much money.",
+     "p3"
+    ],
+    [
+     "Why is it important to make food transport easier?",
+     "As a result, people now have more fresh food to eat.",
+     "p3"
+    ]
+   ]
+  },
+  {
+   "type": "cloze",
+   "no": "1e",
+   "q": "Complete the table with the information from the text.",
+   "zh": "用课文里的信息填表（表格改成选词填空）。",
+   "items": [
+    [
+     "Introduction: The new railway was ___ in 2017.",
+     "opened",
+     "p1"
+    ],
+    [
+     "Old railway: The old trains were very ___.",
+     "slow",
+     "p1"
+    ],
+    [
+     "New railway: The new railway has already cut the travel time between Mombasa and Nairobi to about ___ hours for passengers.",
+     "five to six",
+     "p2"
+    ],
+    [
+     "Government worker: Many changes have taken place in the town over the last few years, and the people who live here have become ___.",
+     "rich",
+     "p3"
+    ],
+    [
+     "Businessman: It is very ___ and doesn’t cost much money.",
+     "convenient",
+     "p3"
+    ],
+    [
+     "Supermarket manager: It used to take hundreds of ___ to carry food between the two cities, but now it takes only two or three trains.",
+     "lorries",
+     "p3"
+    ],
+    [
+     "Conclusion: The railway shows how different countries can work ___ to build a better world.",
+     "together",
+     "p4"
+    ]
+   ],
+   "extra": [
+    "closed",
+    "expensive",
+    "poor",
+    "passengers"
+   ]
+  }
+ ],
+ "no": {},
+ "ex": "课本 1c、1d、1e · 读后练习"
+}

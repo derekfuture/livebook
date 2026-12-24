@@ -1,0 +1,905 @@
+{
+ "p1": {
+  "words": {
+   "0": {
+    "ent": "mike",
+    "focus": 2,
+    "scene": "",
+    "play": false
+   },
+   "1": {
+    "ent": "mike",
+    "focus": 2,
+    "scene": ""
+   },
+   "2": {
+    "ent": "mike",
+    "focus": 2,
+    "scene": ""
+   },
+   "3": {
+    "ent": "mike",
+    "focus": 4,
+    "scene": "",
+    "ground": "canada"
+   },
+   "4": {
+    "ent": "canada",
+    "focus": 4,
+    "scene": ""
+   },
+   "5": {
+    "ent": "mike",
+    "focus": 7,
+    "scene": "",
+    "play": false
+   },
+   "6": {
+    "ent": "mike",
+    "focus": 7,
+    "scene": ""
+   },
+   "7": {
+    "ent": "mike",
+    "focus": 7,
+    "scene": ""
+   },
+   "8": {
+    "ent": "",
+    "focus": 9,
+    "scene": "",
+    "play": false,
+    "card": "this year 今年：说时间，画面里不单独演。"
+   },
+   "9": {
+    "ent": "",
+    "focus": 9,
+    "scene": "",
+    "play": false,
+    "card": "this year 今年：说时间，画面里不单独演。"
+   },
+   "10": {
+    "ent": "mike",
+    "focus": 11,
+    "scene": ""
+   },
+   "11": {
+    "ent": "mRooms",
+    "focus": 21,
+    "scene": ""
+   },
+   "12": {
+    "ent": "mMaths",
+    "focus": 12,
+    "scene": ""
+   },
+   "13": {
+    "ent": "mMusic",
+    "focus": 13,
+    "scene": ""
+   },
+   "14": {
+    "ent": "mFrench",
+    "focus": 14,
+    "scene": ""
+   },
+   "15": {
+    "ent": "mHistory",
+    "focus": 15,
+    "scene": ""
+   },
+   "16": {
+    "ent": "mEnglish",
+    "focus": 16,
+    "scene": ""
+   },
+   "17": {
+    "ent": "mIT",
+    "focus": 17,
+    "scene": ""
+   },
+   "18": {
+    "ent": "mScience",
+    "focus": 18,
+    "scene": ""
+   },
+   "19": {
+    "ent": "mRooms",
+    "focus": 21,
+    "scene": "",
+    "play": false
+   },
+   "20": {
+    "ent": "mGym",
+    "focus": 21,
+    "scene": "",
+    "play": 20
+   },
+   "21": {
+    "ent": "mGym",
+    "focus": 21,
+    "scene": ""
+   },
+   "22": {
+    "ent": "mMusic",
+    "focus": 26,
+    "scene": ""
+   },
+   "23": {
+    "ent": "mMusic",
+    "focus": 26,
+    "scene": ""
+   },
+   "24": {
+    "ent": "mMusic",
+    "focus": 26,
+    "scene": ""
+   },
+   "25": {
+    "ent": "",
+    "focus": 26,
+    "scene": "",
+    "play": false,
+    "card": "系动词 is：连起主语和表语。"
+   },
+   "26": {
+    "ent": "mMusic",
+    "focus": 26,
+    "scene": ""
+   },
+   "27": {
+    "ent": "musicClass",
+    "focus": 31,
+    "scene": ""
+   },
+   "28": {
+    "ent": "musicClass",
+    "focus": 31,
+    "scene": ""
+   },
+   "29": {
+    "ent": "musicClass",
+    "focus": 31,
+    "scene": ""
+   },
+   "30": {
+    "ent": "",
+    "focus": 31,
+    "scene": "",
+    "play": false,
+    "card": "系动词 is：连起主语和表语。"
+   },
+   "31": {
+    "ent": "musicClass",
+    "focus": 31,
+    "scene": ""
+   },
+   "32": {
+    "ent": "",
+    "focus": 39,
+    "scene": "",
+    "play": false,
+    "card": "and 连起两个理由：课好玩，而且学很多新歌。"
+   },
+   "33": {
+    "ent": "us",
+    "focus": 33,
+    "scene": ""
+   },
+   "34": {
+    "ent": "songs",
+    "focus": 39,
+    "scene": ""
+   },
+   "35": {
+    "ent": "",
+    "focus": 39,
+    "scene": "",
+    "play": false,
+    "card": "a lot of 许多：画面里是一首首新歌（谱架上的歌），不单独亮。"
+   },
+   "36": {
+    "ent": "",
+    "focus": 39,
+    "scene": "",
+    "play": false,
+    "card": "a lot of 许多：画面里是一首首新歌（谱架上的歌），不单独亮。"
+   },
+   "37": {
+    "ent": "",
+    "focus": 39,
+    "scene": "",
+    "play": false,
+    "card": "a lot of 许多：画面里是一首首新歌（谱架上的歌），不单独亮。"
+   },
+   "38": {
+    "ent": "songs",
+    "focus": 39,
+    "scene": ""
+   },
+   "39": {
+    "ent": "songs",
+    "focus": 39,
+    "scene": ""
+   },
+   "40": {
+    "ent": "mMusic",
+    "focus": 40,
+    "scene": ""
+   },
+   "41": {
+    "ent": "",
+    "focus": 44,
+    "scene": "",
+    "play": false,
+    "card": "always 总是：说一直都这样。"
+   },
+   "42": {
+    "ent": "mike",
+    "focus": 44,
+    "scene": ""
+   },
+   "43": {
+    "ent": "mike",
+    "focus": 44,
+    "scene": ""
+   },
+   "44": {
+    "ent": "mike",
+    "focus": 44,
+    "scene": ""
+   },
+   "45": {
+    "ent": "teacher",
+    "focus": 47,
+    "scene": ""
+   },
+   "46": {
+    "ent": "mMusic",
+    "focus": 47,
+    "scene": ""
+   },
+   "47": {
+    "ent": "teacher",
+    "focus": 47,
+    "scene": ""
+   },
+   "48": {
+    "ent": "",
+    "focus": 49,
+    "scene": "",
+    "play": false,
+    "card": "系动词 is：连起主语和表语。"
+   },
+   "49": {
+    "ent": "teacher",
+    "focus": 49,
+    "scene": ""
+   },
+   "50": {
+    "ent": "teacher",
+    "focus": 50,
+    "scene": ""
+   },
+   "51": {
+    "ent": "handover",
+    "focus": 58,
+    "scene": ""
+   },
+   "52": {
+    "ent": "us",
+    "focus": 58,
+    "scene": ""
+   },
+   "53": {
+    "ent": "playing",
+    "focus": 58,
+    "scene": ""
+   },
+   "54": {
+    "ent": "instruments",
+    "focus": 58,
+    "scene": ""
+   },
+   "55": {
+    "ent": "instruments",
+    "focus": 58,
+    "scene": ""
+   },
+   "56": {
+    "ent": "instruments",
+    "focus": 58,
+    "scene": ""
+   },
+   "57": {
+    "ent": "instruments",
+    "focus": 58,
+    "scene": ""
+   },
+   "58": {
+    "ent": "instruments",
+    "focus": 58,
+    "scene": ""
+   },
+   "59": {
+    "ent": "mike",
+    "focus": 59,
+    "scene": ""
+   },
+   "60": {
+    "ent": "mike",
+    "focus": 67,
+    "scene": "",
+    "play": false
+   },
+   "61": {
+    "ent": "",
+    "focus": 64,
+    "scene": "",
+    "play": false,
+    "card": "to：不定式符号，后面跟动词原形 be。"
+   },
+   "62": {
+    "ent": "singer",
+    "focus": 67,
+    "scene": "",
+    "play": false
+   },
+   "63": {
+    "ent": "singer",
+    "focus": 67,
+    "scene": ""
+   },
+   "64": {
+    "ent": "singer",
+    "focus": 67,
+    "scene": ""
+   },
+   "65": {
+    "ent": "future1",
+    "focus": 67,
+    "scene": ""
+   },
+   "66": {
+    "ent": "future1",
+    "focus": 67,
+    "scene": ""
+   },
+   "67": {
+    "ent": "future1",
+    "focus": 67,
+    "scene": ""
+   },
+   "68": {
+    "ent": "mikeAsk",
+    "focus": 70,
+    "scene": "",
+    "play": false
+   },
+   "69": {
+    "ent": "mikeAsk",
+    "focus": 70,
+    "scene": "",
+    "play": false
+   },
+   "70": {
+    "ent": "",
+    "focus": 70,
+    "scene": "",
+    "play": false,
+    "card": "you：读帖子的人，就是我们；Mike 面向我们问。"
+   },
+   "71": {
+    "ent": "mikeAsk",
+    "focus": 74,
+    "scene": "",
+    "play": false
+   },
+   "72": {
+    "ent": "",
+    "focus": 74,
+    "scene": "",
+    "play": false,
+    "card": "do：助动词，帮着构成问句。"
+   },
+   "73": {
+    "ent": "",
+    "focus": 74,
+    "scene": "",
+    "play": false,
+    "card": "you：读帖子的人，就是我们；Mike 面向我们问。"
+   },
+   "74": {
+    "ent": "mikeAsk",
+    "focus": 74,
+    "scene": "",
+    "play": false
+   },
+   "75": {
+    "ent": "mikeAsk",
+    "focus": 80,
+    "scene": "",
+    "play": false
+   },
+   "76": {
+    "ent": "",
+    "focus": 80,
+    "scene": "",
+    "play": false,
+    "card": "your favourite class：问的是读帖子的人（我们）的课。"
+   },
+   "77": {
+    "ent": "",
+    "focus": 80,
+    "scene": "",
+    "play": false,
+    "card": "your favourite class：问的是读帖子的人（我们）的课。"
+   },
+   "78": {
+    "ent": "",
+    "focus": 80,
+    "scene": "",
+    "play": false,
+    "card": "your favourite class：问的是读帖子的人（我们）的课。"
+   },
+   "79": {
+    "ent": "",
+    "focus": 80,
+    "scene": "",
+    "play": false,
+    "card": "and why? 问完“是什么”，再问“为什么”。"
+   },
+   "80": {
+    "ent": "",
+    "focus": 80,
+    "scene": "",
+    "play": false,
+    "card": "and why? 问完“是什么”，再问“为什么”。"
+   }
+  },
+  "pins": {
+   "mike": "I",
+   "mMusic": "music",
+   "teacher": "teacher",
+   "canada": "Canada",
+   "instruments": "instruments",
+   "us": "we us",
+   "songs": "songs",
+   "mMaths": "maths",
+   "mFrench": "French",
+   "mHistory": "history",
+   "mEnglish": "English",
+   "mIT": "IT",
+   "mScience": "science",
+   "mGym": "gym"
+  },
+  "pick": [
+   "instruments",
+   "songs",
+   "teacher",
+   "mike",
+   "us",
+   "canada",
+   "mMaths",
+   "mMusic",
+   "mFrench",
+   "mHistory",
+   "mEnglish",
+   "mIT",
+   "mScience",
+   "mGym"
+  ]
+ },
+ "p2": {
+  "words": {
+   "0": {
+    "ent": "binbin",
+    "focus": 2,
+    "scene": "",
+    "play": false
+   },
+   "1": {
+    "ent": "binbin",
+    "focus": 2,
+    "scene": "",
+    "ground": "china"
+   },
+   "2": {
+    "ent": "china",
+    "focus": 2,
+    "scene": ""
+   },
+   "3": {
+    "ent": "",
+    "focus": 4,
+    "scene": "",
+    "play": false,
+    "card": "this term 这学期：说时间，画面里不单独演。"
+   },
+   "4": {
+    "ent": "",
+    "focus": 4,
+    "scene": "",
+    "play": false,
+    "card": "this term 这学期：说时间，画面里不单独演。"
+   },
+   "5": {
+    "ent": "binbin",
+    "focus": 6,
+    "scene": ""
+   },
+   "6": {
+    "ent": "cRooms",
+    "focus": 15,
+    "scene": "",
+    "play": false
+   },
+   "7": {
+    "ent": "cRooms",
+    "focus": 15,
+    "scene": ""
+   },
+   "8": {
+    "ent": "cRooms",
+    "focus": 15,
+    "scene": ""
+   },
+   "9": {
+    "ent": "cChinese",
+    "focus": 9,
+    "scene": ""
+   },
+   "10": {
+    "ent": "cHistory",
+    "focus": 10,
+    "scene": ""
+   },
+   "11": {
+    "ent": "cMaths",
+    "focus": 11,
+    "scene": ""
+   },
+   "12": {
+    "ent": "cEnglish",
+    "focus": 12,
+    "scene": ""
+   },
+   "13": {
+    "ent": "cPE",
+    "focus": 13,
+    "scene": ""
+   },
+   "15": {
+    "ent": "cIT",
+    "focus": 15,
+    "scene": ""
+   },
+   "14": {
+    "ent": "cRooms",
+    "focus": 15,
+    "scene": "",
+    "play": false
+   },
+   "16": {
+    "ent": "binbin",
+    "focus": 17,
+    "scene": ""
+   },
+   "17": {
+    "ent": "cRooms",
+    "focus": 17,
+    "scene": "",
+    "play": false
+   },
+   "18": {
+    "ent": "cRooms",
+    "focus": 17,
+    "scene": ""
+   },
+   "19": {
+    "ent": "cRooms",
+    "focus": 17,
+    "scene": ""
+   },
+   "20": {
+    "ent": "cRooms",
+    "focus": 17,
+    "scene": ""
+   },
+   "21": {
+    "ent": "cMaths",
+    "focus": 25,
+    "scene": ""
+   },
+   "22": {
+    "ent": "cMaths",
+    "focus": 25,
+    "scene": ""
+   },
+   "23": {
+    "ent": "cMaths",
+    "focus": 25,
+    "scene": ""
+   },
+   "24": {
+    "ent": "",
+    "focus": 25,
+    "scene": "",
+    "play": false,
+    "card": "系动词 is：连起主语和表语。"
+   },
+   "25": {
+    "ent": "cMaths",
+    "focus": 25,
+    "scene": ""
+   },
+   "26": {
+    "ent": "binbin",
+    "focus": 26,
+    "scene": ""
+   },
+   "27": {
+    "ent": "cMaths",
+    "focus": 28,
+    "scene": "",
+    "play": false
+   },
+   "28": {
+    "ent": "cMaths",
+    "focus": 28,
+    "scene": ""
+   },
+   "29": {
+    "ent": "numbers",
+    "focus": 33,
+    "scene": ""
+   },
+   "30": {
+    "ent": "binbin",
+    "focus": 33,
+    "scene": ""
+   },
+   "31": {
+    "ent": "binbin",
+    "focus": 33,
+    "scene": ""
+   },
+   "32": {
+    "ent": "binbin",
+    "focus": 33,
+    "scene": "",
+    "ground": "numbers"
+   },
+   "33": {
+    "ent": "numbers",
+    "focus": 33,
+    "scene": ""
+   },
+   "34": {
+    "ent": "we2",
+    "focus": 34,
+    "scene": ""
+   },
+   "35": {
+    "ent": "we2",
+    "focus": 41,
+    "scene": ""
+   },
+   "36": {
+    "ent": "",
+    "focus": 41,
+    "scene": "",
+    "play": false,
+    "card": "how to …：怎样做某事。"
+   },
+   "37": {
+    "ent": "",
+    "focus": 41,
+    "scene": "",
+    "play": false,
+    "card": "how to …：怎样做某事。"
+   },
+   "38": {
+    "ent": "we2",
+    "focus": 41,
+    "scene": "",
+    "play": 38
+   },
+   "39": {
+    "ent": "we2",
+    "focus": 41,
+    "scene": "",
+    "play": 38
+   },
+   "40": {
+    "ent": "board",
+    "focus": 41,
+    "scene": ""
+   },
+   "41": {
+    "ent": "board",
+    "focus": 41,
+    "scene": ""
+   },
+   "42": {
+    "ent": "mathsClass",
+    "focus": 43,
+    "scene": "",
+    "ground": "cMaths"
+   },
+   "43": {
+    "ent": "mathsClass",
+    "focus": 43,
+    "scene": ""
+   },
+   "44": {
+    "ent": "board",
+    "focus": 47,
+    "scene": ""
+   },
+   "45": {
+    "ent": "",
+    "focus": 51,
+    "scene": "",
+    "play": false,
+    "card": "feels：系动词，后面接 like magic（像魔法一样）。"
+   },
+   "46": {
+    "ent": "magic",
+    "focus": 51,
+    "scene": "",
+    "play": false
+   },
+   "47": {
+    "ent": "magic",
+    "focus": 51,
+    "scene": "",
+    "play": 44
+   },
+   "48": {
+    "ent": "",
+    "focus": 51,
+    "scene": "",
+    "play": false,
+    "card": "and 连起两个谓语：feels like magic 和 is really fun。"
+   },
+   "49": {
+    "ent": "",
+    "focus": 51,
+    "scene": "",
+    "play": false,
+    "card": "and 连起两个谓语：feels like magic 和 is really fun。"
+   },
+   "50": {
+    "ent": "mathsClass",
+    "focus": 51,
+    "scene": ""
+   },
+   "51": {
+    "ent": "mathsClass",
+    "focus": 51,
+    "scene": ""
+   },
+   "52": {
+    "ent": "cMaths",
+    "focus": 52,
+    "scene": ""
+   },
+   "53": {
+    "ent": "",
+    "focus": 55,
+    "scene": "",
+    "play": false,
+    "card": "系动词 is：连起主语和表语。"
+   },
+   "54": {
+    "ent": "useful",
+    "focus": 58,
+    "scene": "",
+    "play": 55
+   },
+   "55": {
+    "ent": "useful",
+    "focus": 58,
+    "scene": "",
+    "play": 55
+   },
+   "56": {
+    "ent": "life",
+    "focus": 58,
+    "scene": "",
+    "ground": "useful"
+   },
+   "57": {
+    "ent": "life",
+    "focus": 58,
+    "scene": ""
+   },
+   "58": {
+    "ent": "life",
+    "focus": 58,
+    "scene": ""
+   },
+   "59": {
+    "ent": "",
+    "focus": 61,
+    "scene": "",
+    "play": false,
+    "card": "and 连起两个分句：数学很有用，而且我将来想当科学家。"
+   },
+   "60": {
+    "ent": "binbin",
+    "focus": 60,
+    "scene": ""
+   },
+   "61": {
+    "ent": "binbin",
+    "focus": 68,
+    "scene": "",
+    "play": false
+   },
+   "62": {
+    "ent": "",
+    "focus": 65,
+    "scene": "",
+    "play": false,
+    "card": "to：不定式符号，后面跟动词原形 be。"
+   },
+   "63": {
+    "ent": "scientist",
+    "focus": 68,
+    "scene": "",
+    "play": false
+   },
+   "64": {
+    "ent": "scientist",
+    "focus": 68,
+    "scene": ""
+   },
+   "65": {
+    "ent": "scientist",
+    "focus": 68,
+    "scene": ""
+   },
+   "66": {
+    "ent": "future2",
+    "focus": 68,
+    "scene": ""
+   },
+   "67": {
+    "ent": "future2",
+    "focus": 68,
+    "scene": ""
+   },
+   "68": {
+    "ent": "future2",
+    "focus": 68,
+    "scene": ""
+   }
+  },
+  "pins": {
+   "binbin": "I",
+   "cMaths": "maths",
+   "china": "China",
+   "we2": "We",
+   "numbers": "numbers",
+   "cChinese": "Chinese",
+   "cHistory": "history",
+   "cEnglish": "English",
+   "cPE": "PE",
+   "cIT": "IT"
+  },
+  "pick": [
+   "numbers",
+   "binbin",
+   "we2",
+   "china",
+   "cChinese",
+   "cHistory",
+   "cMaths",
+   "cEnglish",
+   "cPE",
+   "cIT"
+  ]
+ }
+}

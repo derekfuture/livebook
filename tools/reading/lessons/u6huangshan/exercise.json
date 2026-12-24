@@ -1,0 +1,240 @@
+{
+ "ideas": [],
+ "tf": [],
+ "notes": [
+  "Helen · 7:22 · The clouds look amazing.",
+  "Helen · 9:18 · Making good progress at the rest area",
+  "Helen · 10:36 · The sun is shining through the clouds.",
+  "Peter · 6:35 · Everything looks grey in the heavy fog.",
+  "Peter · 9:15 · Tired, with wet and dirty shoes",
+  "Peter · 10:40 · It feels good to be at the top."
+ ],
+ "more": [
+  {
+   "type": "cloze",
+   "no": "1b",
+   "q": "Read the posts by Helen and Peter. Are they visiting the same place? Do they feel the same about it?",
+   "zh": "读 Helen 和 Peter 的帖子：他们去的是同一个地方吗？对它的感受一样吗？",
+   "items": [
+    [
+     "Are they visiting the same place? ___",
+     "Yes, they are.",
+     "p4"
+    ],
+    [
+     "Do they feel the same about it? ___",
+     "No, they don’t.",
+     "p4"
+    ]
+   ],
+   "extra": [
+    "No, they aren’t.",
+    "Yes, they do."
+   ]
+  },
+  {
+   "type": "cloze",
+   "no": "1c",
+   "q": "Complete the table with the information from the text. (Time and place · Helen)",
+   "zh": "用课文里的信息完成表格：时间和地点、Helen 的描述和感受（☺ 高兴 ☹ 不高兴）。",
+   "items": [
+    [
+     "6:35–7:22 · Place: ___",
+     "Mount Huangshan",
+     "p1"
+    ],
+    [
+     "Helen: The mountain feels like ___.",
+     "a magical place",
+     "p1"
+    ],
+    [
+     "Helen: The trees and rocks look like a part of ___.",
+     "a painting",
+     "p1"
+    ],
+    [
+     "Time: ___ · Rest area",
+     "9:15–9:18",
+     "p2"
+    ],
+    [
+     "Helen: Climbing is ___.",
+     "hard",
+     "p2"
+    ],
+    [
+     "Helen: Her family is making ___.",
+     "good progress",
+     "p2"
+    ],
+    [
+     "Helen: She wants to ___ Peter.",
+     "encourage",
+     "p2"
+    ],
+    [
+     "Rest area · Helen’s feeling: ___",
+     "☺",
+     "p2"
+    ],
+    [
+     "10:36–10:40 · Place: ___",
+     "Bright Peak",
+     "p3"
+    ],
+    [
+     "Helen: The sun ___ through the clouds.",
+     "is shining",
+     "p3"
+    ],
+    [
+     "Helen: It is a ___ sight.",
+     "lovely",
+     "p3"
+    ],
+    [
+     "10:36–10:40 · Helen’s feeling: ___",
+     "☺",
+     "p3"
+    ]
+   ],
+   "extra": [
+    "☹"
+   ]
+  },
+  {
+   "type": "cloze",
+   "no": "1c",
+   "q": "Complete the table with the information from the text. (Peter)",
+   "zh": "用课文里的信息完成表格：Peter 的描述和感受（☺ 高兴 ☹ 不高兴）。",
+   "items": [
+    [
+     "Peter: Everything looks ___.",
+     "grey",
+     "p4"
+    ],
+    [
+     "Peter: He can’t ___ because of the heavy fog.",
+     "see much",
+     "p4"
+    ],
+    [
+     "Peter: He can’t see much because of ___.",
+     "the heavy fog",
+     "p4"
+    ],
+    [
+     "Peter: His family has to ___.",
+     "climb slowly",
+     "p4"
+    ],
+    [
+     "Peter: Climbing is ___.",
+     "tiring",
+     "p5"
+    ],
+    [
+     "Peter: His shoes are ___.",
+     "all wet and dirty",
+     "p5"
+    ],
+    [
+     "Peter: The ___ and Helen are all in high spirits.",
+     "tourists",
+     "p5"
+    ],
+    [
+     "Peter: The tourists and Helen are all in ___.",
+     "high spirits",
+     "p5"
+    ],
+    [
+     "Rest area · Peter’s feeling: ___",
+     "☹",
+     "p5"
+    ],
+    [
+     "Peter: The mountain is ___ in the sunlight.",
+     "beautiful",
+     "p6"
+    ],
+    [
+     "Peter: The mountain is beautiful in ___.",
+     "the sunlight",
+     "p6"
+    ],
+    [
+     "Peter: He is ___, but he feels good.",
+     "tired and hungry",
+     "p6"
+    ],
+    [
+     "Peter: He is tired and hungry, but he feels ___.",
+     "good",
+     "p6"
+    ],
+    [
+     "10:36–10:40 · Peter’s feeling: ___",
+     "☺",
+     "p6"
+    ]
+   ],
+   "extra": []
+  },
+  {
+   "type": "match",
+   "no": "1d",
+   "q": "Read the posts again. Complete the questions with the question words in the box.",
+   "zh": "再读一遍：把疑问词拖到问题的空里（Why、Who、How、Where、What）。",
+   "pairs": [
+    [
+     "___ did Helen and Peter see the tourists?",
+     "Where"
+    ],
+    [
+     "___ does Helen think about the trees and rocks?",
+     "What"
+    ],
+    [
+     "___ enjoys the experience more at the start?",
+     "Who"
+    ],
+    [
+     "___ do you think so?",
+     "Why"
+    ],
+    [
+     "___ does Peter feel at the end?",
+     "How"
+    ]
+   ]
+  },
+  {
+   "type": "match",
+   "no": "1d",
+   "q": "Then answer the questions.",
+   "zh": "再把问题和课文里的答案配起来（“Why do you think so?”要自己说理由，不放）。",
+   "pairs": [
+    [
+     "Where did Helen and Peter see the tourists?",
+     "At the rest area."
+    ],
+    [
+     "What does Helen think about the trees and rocks?",
+     "They look like a part of a painting."
+    ],
+    [
+     "Who enjoys the experience more at the start?",
+     "Helen."
+    ],
+    [
+     "How does Peter feel at the end?",
+     "He is tired and hungry, but he feels good."
+    ]
+   ]
+  }
+ ],
+ "no": {},
+ "ex": "课本 1b、1c、1d · 读后练习"
+}

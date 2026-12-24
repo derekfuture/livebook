@@ -1,0 +1,1864 @@
+{
+ "p1": {
+  "words": {
+   "0": {
+    "ent": "",
+    "focus": 3,
+    "scene": "",
+    "play": false,
+    "card": "铃一响他就进来了：when 引导时间状语从句。"
+   },
+   "1": {
+    "ent": "bellContext",
+    "focus": 3,
+    "scene": ""
+   },
+   "2": {
+    "ent": "bell",
+    "focus": 3,
+    "scene": ""
+   },
+   "3": {
+    "ent": "bellContext",
+    "focus": 3,
+    "scene": "",
+    "play": 2
+   },
+   "4": {
+    "ent": "matt",
+    "focus": 5,
+    "scene": ""
+   },
+   "5": {
+    "ent": "mattContext",
+    "focus": 7,
+    "scene": "",
+    "play": 4
+   },
+   "6": {
+    "ent": "classroomContext",
+    "focus": 7,
+    "scene": ""
+   },
+   "7": {
+    "ent": "classroom",
+    "focus": 7,
+    "scene": ""
+   },
+   "8": {
+    "ent": "mattContext",
+    "focus": 11,
+    "scene": "",
+    "play": false
+   },
+   "9": {
+    "ent": "",
+    "focus": 11,
+    "scene": "",
+    "play": false
+   },
+   "10": {
+    "ent": "mattContext",
+    "focus": 11,
+    "scene": ""
+   },
+   "11": {
+    "ent": "mattContext",
+    "focus": 11,
+    "scene": ""
+   },
+   "12": {
+    "ent": "tomContext",
+    "focus": 13,
+    "scene": "",
+    "play": false
+   },
+   "13": {
+    "ent": "matt",
+    "focus": 13,
+    "scene": ""
+   },
+   "14": {
+    "ent": "tomContext",
+    "focus": 18,
+    "scene": ""
+   },
+   "15": {
+    "ent": "tomContext",
+    "focus": 18,
+    "scene": ""
+   },
+   "16": {
+    "ent": "tomContext",
+    "focus": 18,
+    "scene": ""
+   },
+   "17": {
+    "ent": "tom",
+    "focus": 18,
+    "scene": ""
+   },
+   "18": {
+    "ent": "tomContext",
+    "focus": 19,
+    "scene": "",
+    "play": 12
+   },
+   "19": {
+    "ent": "mattContext",
+    "focus": 19,
+    "scene": ""
+   },
+   "20": {
+    "ent": "mattContext",
+    "focus": 28,
+    "scene": ""
+   },
+   "21": {
+    "ent": "",
+    "focus": 28,
+    "scene": "",
+    "play": false
+   },
+   "22": {
+    "ent": "tom",
+    "focus": 28,
+    "scene": ""
+   },
+   "23": {
+    "ent": "",
+    "focus": 28,
+    "scene": "",
+    "play": false
+   },
+   "24": {
+    "ent": "teamContext",
+    "focus": 28,
+    "scene": "",
+    "play": false
+   },
+   "25": {
+    "ent": "",
+    "focus": 28,
+    "scene": "",
+    "play": false
+   },
+   "26": {
+    "ent": "teamContext",
+    "focus": 28,
+    "scene": ""
+   },
+   "27": {
+    "ent": "teamContext",
+    "focus": 28,
+    "scene": ""
+   },
+   "28": {
+    "ent": "team",
+    "focus": 28,
+    "scene": ""
+   },
+   "29": {
+    "ent": "",
+    "focus": 32,
+    "scene": "",
+    "play": false,
+    "card": "Why the long face? 问他为什么拉长着脸——看他的脸。"
+   },
+   "30": {
+    "ent": "",
+    "focus": 32,
+    "scene": "",
+    "play": false,
+    "card": "Why the long face? 问他为什么拉长着脸——看他的脸。"
+   },
+   "31": {
+    "ent": "mattContext",
+    "focus": 32,
+    "scene": ""
+   },
+   "32": {
+    "ent": "mattContext",
+    "focus": 32,
+    "scene": ""
+   },
+   "33": {
+    "ent": "",
+    "focus": 37,
+    "scene": "",
+    "play": false,
+    "card": "Are you still feeling …？现在进行时，问他这会儿还难不难过。"
+   },
+   "34": {
+    "ent": "mattContext",
+    "focus": 37,
+    "scene": ""
+   },
+   "35": {
+    "ent": "",
+    "focus": 37,
+    "scene": "",
+    "play": false,
+    "card": "Are you still feeling …？现在进行时，问他这会儿还难不难过。"
+   },
+   "36": {
+    "ent": "mattContext",
+    "focus": 37,
+    "scene": "",
+    "play": false
+   },
+   "37": {
+    "ent": "mattContext",
+    "focus": 37,
+    "scene": ""
+   },
+   "38": {
+    "ent": "",
+    "focus": 41,
+    "scene": "",
+    "play": false
+   },
+   "39": {
+    "ent": "gboardContext",
+    "focus": 41,
+    "scene": ""
+   },
+   "40": {
+    "ent": "gboardContext",
+    "focus": 41,
+    "scene": ""
+   },
+   "41": {
+    "ent": "gboard",
+    "focus": 41,
+    "scene": ""
+   },
+   "42": {
+    "ent": "tom",
+    "focus": 43,
+    "scene": ""
+   },
+   "43": {
+    "ent": "tomContext",
+    "focus": 43,
+    "scene": "",
+    "play": false
+   },
+   "44": {
+    "ent": "",
+    "focus": 47,
+    "scene": "",
+    "play": false,
+    "card": "Of course I am：当然还难过（省略了 still feeling blue）。"
+   },
+   "45": {
+    "ent": "",
+    "focus": 47,
+    "scene": "",
+    "play": false,
+    "card": "Of course I am：当然还难过（省略了 still feeling blue）。"
+   },
+   "46": {
+    "ent": "mattContext",
+    "focus": 47,
+    "scene": ""
+   },
+   "47": {
+    "ent": "",
+    "focus": 47,
+    "scene": "",
+    "play": false,
+    "card": "Of course I am：当然还难过（省略了 still feeling blue）。"
+   },
+   "48": {
+    "ent": "matt",
+    "focus": 50,
+    "scene": ""
+   },
+   "49": {
+    "ent": "mattContext",
+    "focus": 50,
+    "scene": "",
+    "play": false
+   },
+   "50": {
+    "ent": "mattContext",
+    "focus": 50,
+    "scene": ""
+   },
+   "51": {
+    "ent": "mattContext",
+    "focus": 55,
+    "scene": ""
+   },
+   "52": {
+    "ent": "",
+    "focus": 55,
+    "scene": "",
+    "play": false,
+    "card": "didn’t dare to look at …：不敢看 Tom，他把头扭到了另一边。"
+   },
+   "53": {
+    "ent": "mattContext",
+    "focus": 55,
+    "scene": "",
+    "play": false
+   },
+   "54": {
+    "ent": "",
+    "focus": 57,
+    "scene": "",
+    "play": false,
+    "card": "didn’t dare to look at …：不敢看 Tom，他把头扭到了另一边。"
+   },
+   "55": {
+    "ent": "mattContext",
+    "focus": 57,
+    "scene": "",
+    "play": false
+   },
+   "56": {
+    "ent": "",
+    "focus": 57,
+    "scene": "",
+    "play": false,
+    "card": "didn’t dare to look at …：不敢看 Tom，他把头扭到了另一边。"
+   },
+   "57": {
+    "ent": "tom",
+    "focus": 57,
+    "scene": ""
+   },
+   "58": {
+    "ent": "",
+    "focus": 60,
+    "scene": "",
+    "play": false,
+    "card": "一边说话一边不敢看：as 引导的从句和主句同时发生。"
+   },
+   "59": {
+    "ent": "mattContext",
+    "focus": 60,
+    "scene": ""
+   },
+   "60": {
+    "ent": "mattContext",
+    "focus": 60,
+    "scene": "",
+    "play": false
+   },
+   "61": {
+    "ent": "mattContext",
+    "focus": 63,
+    "scene": ""
+   },
+   "62": {
+    "ent": "",
+    "focus": 63,
+    "scene": "",
+    "play": false
+   },
+   "63": {
+    "ent": "mattContext",
+    "focus": 63,
+    "scene": ""
+   },
+   "64": {
+    "ent": "",
+    "focus": 67,
+    "scene": "",
+    "play": false
+   },
+   "65": {
+    "ent": "mattContext",
+    "focus": 67,
+    "scene": "",
+    "play": 65
+   },
+   "66": {
+    "ent": "mates",
+    "focus": 67,
+    "scene": ""
+   },
+   "67": {
+    "ent": "mattContext",
+    "focus": 67,
+    "scene": ""
+   },
+   "68": {
+    "ent": "",
+    "focus": 73,
+    "scene": "",
+    "play": false
+   },
+   "69": {
+    "ent": "gboardContext",
+    "focus": 73,
+    "scene": ""
+   },
+   "70": {
+    "ent": "gboardContext",
+    "focus": 73,
+    "scene": ""
+   },
+   "71": {
+    "ent": "gboardContext",
+    "focus": 73,
+    "scene": "",
+    "play": false
+   },
+   "72": {
+    "ent": "",
+    "focus": 73,
+    "scene": "",
+    "play": false
+   },
+   "73": {
+    "ent": "gboardContext",
+    "focus": 73,
+    "scene": ""
+   },
+   "74": {
+    "ent": "",
+    "focus": 76,
+    "scene": "",
+    "play": false
+   },
+   "75": {
+    "ent": "",
+    "focus": 76,
+    "scene": "",
+    "play": false
+   },
+   "76": {
+    "ent": "mattContext",
+    "focus": 76,
+    "scene": ""
+   },
+   "77": {
+    "ent": "",
+    "focus": 82,
+    "scene": "",
+    "play": false,
+    "card": "Don’t be too hard on yourself：别太怪自己。"
+   },
+   "78": {
+    "ent": "",
+    "focus": 82,
+    "scene": "",
+    "play": false,
+    "card": "Don’t be too hard on yourself：别太怪自己。"
+   },
+   "79": {
+    "ent": "",
+    "focus": 82,
+    "scene": "",
+    "play": false,
+    "card": "Don’t be too hard on yourself：别太怪自己。"
+   },
+   "80": {
+    "ent": "mattContext",
+    "focus": 82,
+    "scene": ""
+   },
+   "81": {
+    "ent": "",
+    "focus": 82,
+    "scene": "",
+    "play": false,
+    "card": "Don’t be too hard on yourself：别太怪自己。"
+   },
+   "82": {
+    "ent": "mattContext",
+    "focus": 82,
+    "scene": ""
+   },
+   "83": {
+    "ent": "tom",
+    "focus": 84,
+    "scene": ""
+   },
+   "84": {
+    "ent": "tomContext",
+    "focus": 84,
+    "scene": "",
+    "play": false
+   },
+   "85": {
+    "ent": "ghostContext",
+    "focus": 94,
+    "scene": "",
+    "play": false
+   },
+   "86": {
+    "ent": "mattContext",
+    "focus": 89,
+    "scene": ""
+   },
+   "87": {
+    "ent": "gpush",
+    "focus": 89,
+    "scene": "",
+    "play": false
+   },
+   "88": {
+    "ent": "",
+    "focus": 89,
+    "scene": "",
+    "play": false,
+    "card": "it was just an accident：推人那一下只是意外。"
+   },
+   "89": {
+    "ent": "gopp",
+    "focus": 89,
+    "scene": ""
+   },
+   "90": {
+    "ent": "ghostContext",
+    "focus": 94,
+    "scene": ""
+   },
+   "91": {
+    "ent": "",
+    "focus": 94,
+    "scene": "",
+    "play": false,
+    "card": "it was just an accident：推人那一下只是意外。"
+   },
+   "92": {
+    "ent": "",
+    "focus": 94,
+    "scene": "",
+    "play": false,
+    "card": "it was just an accident：推人那一下只是意外。"
+   },
+   "93": {
+    "ent": "",
+    "focus": 94,
+    "scene": "",
+    "play": false,
+    "card": "it was just an accident：推人那一下只是意外。"
+   },
+   "94": {
+    "ent": "ghost",
+    "focus": 94,
+    "scene": ""
+   },
+   "95": {
+    "ent": "matesContext",
+    "focus": 97,
+    "scene": ""
+   },
+   "96": {
+    "ent": "matesContext",
+    "focus": 97,
+    "scene": "",
+    "play": false
+   },
+   "97": {
+    "ent": "",
+    "focus": 97,
+    "scene": "",
+    "play": false,
+    "card": "that 指前面说的“只是意外”这件事。"
+   }
+  },
+  "pins": {
+   "matt": "Matt",
+   "tom": "Tom",
+   "bell": "bell",
+   "gboard": "game",
+   "mates": "everybody",
+   "gopp": "player",
+   "ghost": "accident",
+   "team": "team",
+   "classroom": "classroom"
+  },
+  "pick": [
+   "matt",
+   "tom",
+   "bell",
+   "gboard",
+   "gopp",
+   "ghost",
+   "mates"
+  ]
+ },
+ "p2": {
+  "words": {
+   "0": {
+    "ent": "tom",
+    "focus": 4,
+    "scene": ""
+   },
+   "1": {
+    "ent": "",
+    "focus": 4,
+    "scene": "",
+    "play": false,
+    "card": "Tom was a good friend."
+   },
+   "2": {
+    "ent": "",
+    "focus": 4,
+    "scene": "",
+    "play": false,
+    "card": "Tom was a good friend."
+   },
+   "3": {
+    "ent": "tomContext",
+    "focus": 4,
+    "scene": ""
+   },
+   "4": {
+    "ent": "tomContext",
+    "focus": 4,
+    "scene": ""
+   },
+   "5": {
+    "ent": "",
+    "focus": 7,
+    "scene": "",
+    "play": false,
+    "card": "But：Tom 这么看，裁判不这么看。"
+   },
+   "6": {
+    "ent": "matt",
+    "focus": 7,
+    "scene": ""
+   },
+   "7": {
+    "ent": "mattContext",
+    "focus": 7,
+    "scene": "",
+    "play": false
+   },
+   "8": {
+    "ent": "",
+    "focus": 9,
+    "scene": "",
+    "play": false
+   },
+   "9": {
+    "ent": "ref",
+    "focus": 9,
+    "scene": ""
+   },
+   "10": {
+    "ent": "",
+    "focus": 13,
+    "scene": "",
+    "play": false,
+    "card": "didn’t share Tom’s opinion：裁判不认为只是意外（他判了犯规）。"
+   },
+   "11": {
+    "ent": "refContext",
+    "focus": 13,
+    "scene": "",
+    "play": 10
+   },
+   "12": {
+    "ent": "",
+    "focus": 13,
+    "scene": "",
+    "play": false,
+    "card": "didn’t share Tom’s opinion：裁判不认为只是意外（他判了犯规）。"
+   },
+   "13": {
+    "ent": "",
+    "focus": 13,
+    "scene": "",
+    "play": false,
+    "card": "didn’t share Tom’s opinion：裁判不认为只是意外（他判了犯规）。"
+   },
+   "14": {
+    "ent": "",
+    "focus": 21,
+    "scene": "",
+    "play": false,
+    "card": "When the referee saw …：裁判一看到他推人，就判了罚球。"
+   },
+   "15": {
+    "ent": "",
+    "focus": 17,
+    "scene": "",
+    "play": false,
+    "card": "When the referee saw …：裁判一看到他推人，就判了罚球。"
+   },
+   "16": {
+    "ent": "ref",
+    "focus": 17,
+    "scene": ""
+   },
+   "17": {
+    "ent": "refContext",
+    "focus": 21,
+    "scene": "",
+    "play": false
+   },
+   "18": {
+    "ent": "mattJ",
+    "focus": 21,
+    "scene": ""
+   },
+   "19": {
+    "ent": "mattJContext",
+    "focus": 21,
+    "scene": "",
+    "play": 14
+   },
+   "20": {
+    "ent": "",
+    "focus": 21,
+    "scene": "",
+    "play": false,
+    "card": "When the referee saw …：裁判一看到他推人，就判了罚球。"
+   },
+   "21": {
+    "ent": "opp",
+    "focus": 21,
+    "scene": ""
+   },
+   "22": {
+    "ent": "refContext",
+    "focus": 29,
+    "scene": ""
+   },
+   "23": {
+    "ent": "refSig",
+    "focus": 29,
+    "scene": "",
+    "play": 22
+   },
+   "24": {
+    "ent": "",
+    "focus": 29,
+    "scene": "",
+    "play": false,
+    "card": "the other team：对手。"
+   },
+   "25": {
+    "ent": "",
+    "focus": 29,
+    "scene": "",
+    "play": false,
+    "card": "the other team：对手。"
+   },
+   "26": {
+    "ent": "opps",
+    "focus": 29,
+    "scene": ""
+   },
+   "27": {
+    "ent": "refSig",
+    "focus": 29,
+    "scene": ""
+   },
+   "28": {
+    "ent": "refSig",
+    "focus": 29,
+    "scene": ""
+   },
+   "29": {
+    "ent": "refSig",
+    "focus": 29,
+    "scene": ""
+   },
+   "30": {
+    "ent": "mattJ",
+    "focus": 33,
+    "scene": ""
+   },
+   "31": {
+    "ent": "",
+    "focus": 33,
+    "scene": "",
+    "play": false,
+    "card": "as shocked as anyone else：和别人一样吃惊。"
+   },
+   "32": {
+    "ent": "",
+    "focus": 33,
+    "scene": "",
+    "play": false,
+    "card": "as shocked as anyone else：和别人一样吃惊。"
+   },
+   "33": {
+    "ent": "mattJContext",
+    "focus": 33,
+    "scene": ""
+   },
+   "34": {
+    "ent": "",
+    "focus": 36,
+    "scene": "",
+    "play": false,
+    "card": "as shocked as anyone else：和别人一样吃惊。"
+   },
+   "35": {
+    "ent": "all2",
+    "focus": 36,
+    "scene": "",
+    "viz": "anyone"
+   },
+   "36": {
+    "ent": "all2Context",
+    "focus": 36,
+    "scene": "",
+    "viz": "anyone"
+   },
+   "37": {
+    "ent": "",
+    "focus": 40,
+    "scene": "",
+    "play": false,
+    "card": "when the accident happened：推人那一下的时候。"
+   },
+   "38": {
+    "ent": "",
+    "focus": 40,
+    "scene": "",
+    "play": false,
+    "card": "when the accident happened：推人那一下的时候。"
+   },
+   "39": {
+    "ent": "ghost",
+    "focus": 40,
+    "scene": ""
+   },
+   "40": {
+    "ent": "ghostContext",
+    "focus": 40,
+    "scene": "",
+    "play": false
+   },
+   "41": {
+    "ent": "",
+    "focus": 45,
+    "scene": "",
+    "play": false,
+    "card": "but it was too late：已经晚了——对方站上罚球线，罚球一个个投进。"
+   },
+   "42": {
+    "ent": "",
+    "focus": 45,
+    "scene": "",
+    "play": false,
+    "card": "but it was too late：已经晚了——对方站上罚球线，罚球一个个投进。"
+   },
+   "43": {
+    "ent": "",
+    "focus": 45,
+    "scene": "",
+    "play": false,
+    "card": "but it was too late：已经晚了——对方站上罚球线，罚球一个个投进。"
+   },
+   "44": {
+    "ent": "",
+    "focus": 45,
+    "scene": "",
+    "play": false,
+    "card": "but it was too late：已经晚了——对方站上罚球线，罚球一个个投进。"
+   },
+   "45": {
+    "ent": "ftball",
+    "focus": 45,
+    "scene": "",
+    "play": false,
+    "card": "but it was too late：已经晚了——对方站上罚球线，罚球一个个投进。"
+   },
+   "46": {
+    "ent": "mattJContext",
+    "focus": 50,
+    "scene": ""
+   },
+   "47": {
+    "ent": "",
+    "focus": 50,
+    "scene": "",
+    "play": false,
+    "card": "couldn’t：没法收回来。"
+   },
+   "48": {
+    "ent": "mattJContext",
+    "focus": 50,
+    "scene": "",
+    "play": 48
+   },
+   "49": {
+    "ent": "ghostContext",
+    "focus": 50,
+    "scene": ""
+   },
+   "50": {
+    "ent": "mattJContext",
+    "focus": 50,
+    "scene": "",
+    "play": 48
+   },
+   "51": {
+    "ent": "mattJContext",
+    "focus": 58,
+    "scene": ""
+   },
+   "52": {
+    "ent": "mattJContext",
+    "focus": 58,
+    "scene": "",
+    "play": false
+   },
+   "53": {
+    "ent": "us2",
+    "focus": 58,
+    "scene": ""
+   },
+   "54": {
+    "ent": "",
+    "focus": 58,
+    "scene": "",
+    "play": false,
+    "card": "have to respect his decision：只好尊重裁判的判罚。"
+   },
+   "55": {
+    "ent": "",
+    "focus": 58,
+    "scene": "",
+    "play": false,
+    "card": "have to respect his decision：只好尊重裁判的判罚。"
+   },
+   "56": {
+    "ent": "mattJContext",
+    "focus": 58,
+    "scene": "",
+    "play": 56
+   },
+   "57": {
+    "ent": "",
+    "focus": 58,
+    "scene": "",
+    "play": false,
+    "card": "have to respect his decision：只好尊重裁判的判罚。"
+   },
+   "58": {
+    "ent": "refSig",
+    "focus": 58,
+    "scene": ""
+   },
+   "59": {
+    "ent": "mattJ",
+    "focus": 63,
+    "scene": ""
+   },
+   "60": {
+    "ent": "mattJContext",
+    "focus": 63,
+    "scene": "",
+    "play": false
+   },
+   "61": {
+    "ent": "",
+    "focus": 63,
+    "scene": "",
+    "play": false,
+    "card": "after a while：过了一会儿。"
+   },
+   "62": {
+    "ent": "",
+    "focus": 63,
+    "scene": "",
+    "play": false,
+    "card": "after a while：过了一会儿。"
+   },
+   "63": {
+    "ent": "",
+    "focus": 63,
+    "scene": "",
+    "play": false,
+    "card": "after a while：过了一会儿。"
+   },
+   "64": {
+    "ent": "",
+    "focus": 71,
+    "scene": "",
+    "play": false,
+    "card": "had a good chance to win：记分牌倒回平分的那一刻。"
+   },
+   "65": {
+    "ent": "us2",
+    "focus": 71,
+    "scene": ""
+   },
+   "66": {
+    "ent": "",
+    "focus": 71,
+    "scene": "",
+    "play": false,
+    "card": "had a good chance to win：记分牌倒回平分的那一刻。"
+   },
+   "67": {
+    "ent": "",
+    "focus": 71,
+    "scene": "",
+    "play": false,
+    "card": "had a good chance to win：记分牌倒回平分的那一刻。"
+   },
+   "68": {
+    "ent": "",
+    "focus": 71,
+    "scene": "",
+    "play": false,
+    "card": "had a good chance to win：记分牌倒回平分的那一刻。"
+   },
+   "69": {
+    "ent": "board",
+    "focus": 71,
+    "scene": ""
+   },
+   "70": {
+    "ent": "",
+    "focus": 71,
+    "scene": "",
+    "play": false,
+    "card": "had a good chance to win：记分牌倒回平分的那一刻。"
+   },
+   "71": {
+    "ent": "boardContext",
+    "focus": 71,
+    "scene": "",
+    "play": false
+   },
+   "72": {
+    "ent": "untl",
+    "focus": 76,
+    "scene": "",
+    "play": false
+   },
+   "73": {
+    "ent": "mattJContext",
+    "focus": 76,
+    "scene": ""
+   },
+   "74": {
+    "ent": "ghostContext",
+    "focus": 76,
+    "scene": "",
+    "play": false
+   },
+   "75": {
+    "ent": "",
+    "focus": 76,
+    "scene": "",
+    "play": false
+   },
+   "76": {
+    "ent": "ghostContext",
+    "focus": 76,
+    "scene": ""
+   },
+   "77": {
+    "ent": "",
+    "focus": 81,
+    "scene": "",
+    "play": false,
+    "card": "Why wasn’t I more careful? 他在怪自己。"
+   },
+   "78": {
+    "ent": "",
+    "focus": 81,
+    "scene": "",
+    "play": false,
+    "card": "Why wasn’t I more careful? 他在怪自己。"
+   },
+   "79": {
+    "ent": "mattJContext",
+    "focus": 81,
+    "scene": ""
+   },
+   "80": {
+    "ent": "",
+    "focus": 81,
+    "scene": "",
+    "play": false,
+    "card": "Why wasn’t I more careful? 他在怪自己。"
+   },
+   "81": {
+    "ent": "mattJContext",
+    "focus": 81,
+    "scene": ""
+   }
+  },
+  "pins": {
+   "tom": "Tom",
+   "matt": "Matt",
+   "mattJ": "Matt",
+   "ref": "referee",
+   "opp": "player",
+   "opps": "team",
+   "ghost": "accident",
+   "all2": "anyone",
+   "board": "chance"
+  },
+  "pick": [
+   "tom",
+   "matt",
+   "mattJ",
+   "ref",
+   "opp",
+   "ghost",
+   "all2"
+  ]
+ },
+ "p3": {
+  "words": {
+   "0": {
+    "ent": "tomContext",
+    "focus": 1,
+    "scene": "",
+    "play": false
+   },
+   "1": {
+    "ent": "matt",
+    "focus": 1,
+    "scene": ""
+   },
+   "2": {
+    "ent": "tomContext",
+    "focus": 3,
+    "scene": "",
+    "play": false
+   },
+   "3": {
+    "ent": "tom",
+    "focus": 3,
+    "scene": ""
+   },
+   "4": {
+    "ent": "tomContext",
+    "focus": 10,
+    "scene": "",
+    "play": false
+   },
+   "5": {
+    "ent": "",
+    "focus": 10,
+    "scene": "",
+    "play": false,
+    "card": "try to look on the bright side：往好的方面看。"
+   },
+   "6": {
+    "ent": "mattContext",
+    "focus": 10,
+    "scene": "",
+    "play": 6
+   },
+   "7": {
+    "ent": "windowContext",
+    "focus": 10,
+    "scene": "",
+    "ground": "matt",
+    "play": false
+   },
+   "8": {
+    "ent": "",
+    "focus": 10,
+    "scene": "",
+    "play": false,
+    "card": "try to look on the bright side：往好的方面看。"
+   },
+   "9": {
+    "ent": "windowContext",
+    "focus": 10,
+    "scene": ""
+   },
+   "10": {
+    "ent": "window",
+    "focus": 10,
+    "scene": ""
+   },
+   "11": {
+    "ent": "",
+    "focus": 19,
+    "scene": "",
+    "play": false,
+    "card": "The other team is the best：对手是最强的队。"
+   },
+   "12": {
+    "ent": "gboardContext",
+    "focus": 19,
+    "scene": ""
+   },
+   "13": {
+    "ent": "gboardContext",
+    "focus": 19,
+    "scene": ""
+   },
+   "14": {
+    "ent": "",
+    "focus": 19,
+    "scene": "",
+    "play": false,
+    "card": "The other team is the best：对手是最强的队。"
+   },
+   "15": {
+    "ent": "",
+    "focus": 19,
+    "scene": "",
+    "play": false,
+    "card": "The other team is the best：对手是最强的队。"
+   },
+   "16": {
+    "ent": "gboardContext",
+    "focus": 19,
+    "scene": ""
+   },
+   "17": {
+    "ent": "",
+    "focus": 19,
+    "scene": "",
+    "play": false,
+    "card": "in our area：在我们这个地区。"
+   },
+   "18": {
+    "ent": "",
+    "focus": 19,
+    "scene": "",
+    "play": false,
+    "card": "in our area：在我们这个地区。"
+   },
+   "19": {
+    "ent": "",
+    "focus": 19,
+    "scene": "",
+    "play": false,
+    "card": "in our area：在我们这个地区。"
+   },
+   "20": {
+    "ent": "",
+    "focus": 25,
+    "scene": "",
+    "play": false,
+    "card": "but our scores were really close：可是比分咬得很紧。"
+   },
+   "21": {
+    "ent": "",
+    "focus": 25,
+    "scene": "",
+    "play": false,
+    "card": "but our scores were really close：可是比分咬得很紧。"
+   },
+   "22": {
+    "ent": "gboard",
+    "focus": 25,
+    "scene": ""
+   },
+   "23": {
+    "ent": "",
+    "focus": 25,
+    "scene": "",
+    "play": false,
+    "card": "but our scores were really close：可是比分咬得很紧。"
+   },
+   "24": {
+    "ent": "",
+    "focus": 25,
+    "scene": "",
+    "play": false,
+    "card": "but our scores were really close：可是比分咬得很紧。"
+   },
+   "25": {
+    "ent": "gboardContext",
+    "focus": 25,
+    "scene": ""
+   },
+   "26": {
+    "ent": "tomContext",
+    "focus": 29,
+    "scene": ""
+   },
+   "27": {
+    "ent": "tomContext",
+    "focus": 29,
+    "scene": ""
+   },
+   "28": {
+    "ent": "",
+    "focus": 29,
+    "scene": "",
+    "play": false,
+    "card": "be proud of：为……骄傲。"
+   },
+   "29": {
+    "ent": "team",
+    "focus": 29,
+    "scene": ""
+   },
+   "30": {
+    "ent": "",
+    "focus": 32,
+    "scene": "",
+    "play": false
+   },
+   "31": {
+    "ent": "tomContext",
+    "focus": 32,
+    "scene": ""
+   },
+   "32": {
+    "ent": "tomContext",
+    "focus": 32,
+    "scene": "",
+    "play": false
+   },
+   "33": {
+    "ent": "",
+    "focus": 34,
+    "scene": "",
+    "play": false
+   },
+   "34": {
+    "ent": "coach",
+    "focus": 34,
+    "scene": ""
+   },
+   "35": {
+    "ent": "",
+    "focus": 40,
+    "scene": "",
+    "play": false,
+    "card": "our coach and everyone else in our school"
+   },
+   "36": {
+    "ent": "mates",
+    "focus": 40,
+    "scene": ""
+   },
+   "37": {
+    "ent": "matesContext",
+    "focus": 40,
+    "scene": ""
+   },
+   "38": {
+    "ent": "",
+    "focus": 40,
+    "scene": "",
+    "play": false,
+    "card": "our coach and everyone else in our school"
+   },
+   "39": {
+    "ent": "",
+    "focus": 40,
+    "scene": "",
+    "play": false,
+    "card": "our coach and everyone else in our school"
+   },
+   "40": {
+    "ent": "classroom",
+    "focus": 40,
+    "scene": ""
+   },
+   "41": {
+    "ent": "",
+    "focus": 43,
+    "scene": "",
+    "play": false,
+    "card": "are (proud of us) as well：也为我们骄傲。"
+   },
+   "42": {
+    "ent": "matesContext",
+    "focus": 43,
+    "scene": "",
+    "play": false,
+    "card": "are (proud of us) as well：也为我们骄傲。"
+   },
+   "43": {
+    "ent": "matesContext",
+    "focus": 43,
+    "scene": "",
+    "play": false,
+    "card": "are (proud of us) as well：也为我们骄傲。"
+   },
+   "44": {
+    "ent": "matt",
+    "focus": 48,
+    "scene": ""
+   },
+   "45": {
+    "ent": "mattContext",
+    "focus": 48,
+    "scene": "",
+    "play": false
+   },
+   "46": {
+    "ent": "",
+    "focus": 48,
+    "scene": "",
+    "play": false,
+    "card": "a bit better：好了一点儿。"
+   },
+   "47": {
+    "ent": "",
+    "focus": 48,
+    "scene": "",
+    "play": false,
+    "card": "a bit better：好了一点儿。"
+   },
+   "48": {
+    "ent": "mattContext",
+    "focus": 48,
+    "scene": ""
+   },
+   "49": {
+    "ent": "mattContext",
+    "focus": 50,
+    "scene": "",
+    "play": false
+   },
+   "50": {
+    "ent": "tom",
+    "focus": 50,
+    "scene": ""
+   },
+   "51": {
+    "ent": "mattContext",
+    "focus": 57,
+    "scene": ""
+   },
+   "52": {
+    "ent": "mattContext",
+    "focus": 57,
+    "scene": "",
+    "play": false
+   },
+   "53": {
+    "ent": "",
+    "focus": 57,
+    "scene": "",
+    "play": false,
+    "card": "it’s just hard to lose：输了就是难受。it 指后面的 to lose。"
+   },
+   "54": {
+    "ent": "",
+    "focus": 57,
+    "scene": "",
+    "play": false,
+    "card": "it’s just hard to lose：输了就是难受。it 指后面的 to lose。"
+   },
+   "55": {
+    "ent": "",
+    "focus": 57,
+    "scene": "",
+    "play": false,
+    "card": "it’s just hard to lose：输了就是难受。it 指后面的 to lose。"
+   },
+   "56": {
+    "ent": "",
+    "focus": 57,
+    "scene": "",
+    "play": false,
+    "card": "it’s just hard to lose：输了就是难受。it 指后面的 to lose。"
+   },
+   "57": {
+    "ent": "gboardContext",
+    "focus": 57,
+    "scene": "",
+    "play": false
+   }
+  },
+  "pins": {
+   "matt": "Matt",
+   "tom": "Tom",
+   "gboard": "scores",
+   "window": "side",
+   "coach": "coach",
+   "mates": "everyone",
+   "team": "us",
+   "classroom": "school"
+  },
+  "pick": [
+   "matt",
+   "tom",
+   "gboard",
+   "window",
+   "coach",
+   "mates"
+  ]
+ },
+ "p4": {
+  "words": {
+   "0": {
+    "ent": "tomContext",
+    "focus": 7,
+    "scene": "",
+    "play": false
+   },
+   "1": {
+    "ent": "mattContext",
+    "focus": 7,
+    "scene": ""
+   },
+   "2": {
+    "ent": "",
+    "focus": 7,
+    "scene": "",
+    "play": false,
+    "card": "You can’t win them all：谁也不可能场场都赢。"
+   },
+   "3": {
+    "ent": "",
+    "focus": 7,
+    "scene": "",
+    "play": false,
+    "card": "You can’t win them all：谁也不可能场场都赢。"
+   },
+   "4": {
+    "ent": "",
+    "focus": 7,
+    "scene": "",
+    "play": false,
+    "card": "You can’t win them all：谁也不可能场场都赢。"
+   },
+   "5": {
+    "ent": "",
+    "focus": 7,
+    "scene": "",
+    "play": false,
+    "card": "You can’t win them all：谁也不可能场场都赢。"
+   },
+   "6": {
+    "ent": "tomContext",
+    "focus": 7,
+    "scene": "",
+    "play": false
+   },
+   "7": {
+    "ent": "tom",
+    "focus": 7,
+    "scene": ""
+   },
+   "8": {
+    "ent": "",
+    "focus": 15,
+    "scene": "",
+    "play": false,
+    "card": "It’s more important to …：it 是形式主语，真正的主语是 to learn from your mistakes。"
+   },
+   "9": {
+    "ent": "",
+    "focus": 15,
+    "scene": "",
+    "play": false,
+    "card": "It’s more important to …：it 是形式主语，真正的主语是 to learn from your mistakes。"
+   },
+   "10": {
+    "ent": "",
+    "focus": 15,
+    "scene": "",
+    "play": false,
+    "card": "It’s more important to …：it 是形式主语，真正的主语是 to learn from your mistakes。"
+   },
+   "11": {
+    "ent": "",
+    "focus": 15,
+    "scene": "",
+    "play": false,
+    "card": "It’s more important to …：it 是形式主语，真正的主语是 to learn from your mistakes。"
+   },
+   "12": {
+    "ent": "mattContext",
+    "focus": 15,
+    "scene": "",
+    "play": 12
+   },
+   "13": {
+    "ent": "",
+    "focus": 15,
+    "scene": "",
+    "play": false,
+    "card": "learn from your mistakes：从错误中学。"
+   },
+   "14": {
+    "ent": "",
+    "focus": 15,
+    "scene": "",
+    "play": false,
+    "card": "learn from your mistakes：从错误中学。"
+   },
+   "15": {
+    "ent": "ghost",
+    "focus": 15,
+    "scene": ""
+   },
+   "16": {
+    "ent": "gpush",
+    "focus": 20,
+    "scene": "",
+    "play": false
+   },
+   "17": {
+    "ent": "gpush",
+    "focus": 20,
+    "scene": "",
+    "play": false
+   },
+   "18": {
+    "ent": "mattContext",
+    "focus": 20,
+    "scene": ""
+   },
+   "19": {
+    "ent": "",
+    "focus": 20,
+    "scene": "",
+    "play": false
+   },
+   "20": {
+    "ent": "gpush",
+    "focus": 20,
+    "scene": "",
+    "play": 16
+   },
+   "21": {
+    "ent": "ghostContext",
+    "focus": 20,
+    "scene": ""
+   },
+   "22": {
+    "ent": "",
+    "focus": 23,
+    "scene": "",
+    "play": false,
+    "card": "in future：今后。"
+   },
+   "23": {
+    "ent": "",
+    "focus": 23,
+    "scene": "",
+    "play": false,
+    "card": "in future：今后。"
+   },
+   "24": {
+    "ent": "ringContext",
+    "focus": 30,
+    "scene": ""
+   },
+   "25": {
+    "ent": "ringContext",
+    "focus": 30,
+    "scene": "",
+    "play": false
+   },
+   "26": {
+    "ent": "ringContext",
+    "focus": 30,
+    "scene": "",
+    "play": 24
+   },
+   "27": {
+    "ent": "ringContext",
+    "focus": 30,
+    "scene": ""
+   },
+   "28": {
+    "ent": "",
+    "focus": 30,
+    "scene": "",
+    "play": false,
+    "card": "as a team：作为一个团队。"
+   },
+   "29": {
+    "ent": "",
+    "focus": 30,
+    "scene": "",
+    "play": false,
+    "card": "as a team：作为一个团队。"
+   },
+   "30": {
+    "ent": "ring",
+    "focus": 30,
+    "scene": ""
+   },
+   "31": {
+    "ent": "ringContext",
+    "focus": 37,
+    "scene": "",
+    "play": 31
+   },
+   "32": {
+    "ent": "ringContext",
+    "focus": 37,
+    "scene": ""
+   },
+   "33": {
+    "ent": "ringContext",
+    "focus": 37,
+    "scene": ""
+   },
+   "34": {
+    "ent": "ringContext",
+    "focus": 37,
+    "scene": ""
+   },
+   "35": {
+    "ent": "ringContext",
+    "focus": 37,
+    "scene": ""
+   },
+   "36": {
+    "ent": "ringContext",
+    "focus": 37,
+    "scene": ""
+   },
+   "37": {
+    "ent": "ringContext",
+    "focus": 37,
+    "scene": ""
+   },
+   "38": {
+    "ent": "",
+    "focus": 38,
+    "scene": "",
+    "play": false,
+    "card": "right? 对吧？"
+   },
+   "39": {
+    "ent": "mattContext",
+    "focus": 40,
+    "scene": ""
+   },
+   "40": {
+    "ent": "mattContext",
+    "focus": 40,
+    "scene": ""
+   },
+   "41": {
+    "ent": "ringContext",
+    "focus": 44,
+    "scene": "",
+    "play": false
+   },
+   "42": {
+    "ent": "ringContext",
+    "focus": 44,
+    "scene": ""
+   },
+   "43": {
+    "ent": "ringContext",
+    "focus": 44,
+    "scene": "",
+    "play": 41
+   },
+   "44": {
+    "ent": "ringContext",
+    "focus": 44,
+    "scene": ""
+   },
+   "45": {
+    "ent": "ringContext",
+    "focus": 49,
+    "scene": ""
+   },
+   "46": {
+    "ent": "",
+    "focus": 49,
+    "scene": "",
+    "play": false,
+    "card": "should：照理应该会。"
+   },
+   "47": {
+    "ent": "gboardContext",
+    "focus": 49,
+    "scene": "",
+    "play": false
+   },
+   "48": {
+    "ent": "gboardContext",
+    "focus": 49,
+    "scene": ""
+   },
+   "49": {
+    "ent": "gboard",
+    "focus": 49,
+    "scene": ""
+   },
+   "50": {
+    "ent": "matt",
+    "focus": 51,
+    "scene": ""
+   },
+   "51": {
+    "ent": "mattContext",
+    "focus": 51,
+    "scene": "",
+    "play": false
+   },
+   "52": {
+    "ent": "mattContext",
+    "focus": 60,
+    "scene": ""
+   },
+   "53": {
+    "ent": "",
+    "focus": 60,
+    "scene": "",
+    "play": false,
+    "card": "lucky to have a friend like Tom"
+   },
+   "54": {
+    "ent": "mattContext",
+    "focus": 60,
+    "scene": ""
+   },
+   "55": {
+    "ent": "",
+    "focus": 60,
+    "scene": "",
+    "play": false,
+    "card": "lucky to have a friend like Tom"
+   },
+   "56": {
+    "ent": "",
+    "focus": 60,
+    "scene": "",
+    "play": false,
+    "card": "lucky to have a friend like Tom"
+   },
+   "57": {
+    "ent": "",
+    "focus": 60,
+    "scene": "",
+    "play": false,
+    "card": "lucky to have a friend like Tom"
+   },
+   "58": {
+    "ent": "tomContext",
+    "focus": 60,
+    "scene": ""
+   },
+   "59": {
+    "ent": "",
+    "focus": 60,
+    "scene": "",
+    "play": false,
+    "card": "lucky to have a friend like Tom"
+   },
+   "60": {
+    "ent": "tom",
+    "focus": 60,
+    "scene": ""
+   }
+  },
+  "pins": {
+   "matt": "Matt",
+   "tom": "Tom",
+   "ghost": "mistakes",
+   "ring": "team",
+   "gboard": "time"
+  },
+  "pick": [
+   "matt",
+   "tom",
+   "ghost",
+   "gboard"
+  ]
+ }
+}

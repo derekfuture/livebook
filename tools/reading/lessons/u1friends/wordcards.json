@@ -1,0 +1,2164 @@
+{
+ "p1": {
+  "0": {
+   "w": "Hi,",
+   "pos": "interj",
+   "posL": "Interjection · 感叹词",
+   "ipa": "/haɪ/",
+   "mean": "你好；嗨",
+   "se": "问候语",
+   "lk": [],
+   "ch": "Hi! 你好！（打招呼）"
+  },
+  "1": {
+   "w": "I’m",
+   "pos": "pron",
+   "posL": "Pronoun + be · I am 的缩写（一般现在时）",
+   "ipa": "/aɪm/",
+   "mean": "我是",
+   "se": "主语＋系动词",
+   "lk": [
+    [
+     3,
+     "predicative · 表语",
+     "Pauline Lee",
+     "表语"
+    ]
+   ],
+   "ch": "I’m = I am（主语是 I，be 用 am）"
+  },
+  "2": {
+   "w": "Pauline",
+   "pos": "noun",
+   "posL": "Proper Noun (Name) · 专有名词（人名）",
+   "ipa": "/pɔːˈliːn liː/",
+   "mean": "保利娜·李（人名）",
+   "se": "表语",
+   "lk": [
+    [
+     1,
+     "subject + linking verb · 主语＋系动词"
+    ]
+   ],
+   "ch": "英语人名：名在前，姓在后（Pauline 是名，Lee 是姓）",
+   "grp": [
+    2,
+    3
+   ],
+   "head": "Pauline Lee"
+  },
+  "3": {
+   "w": "Lee,",
+   "pos": "noun",
+   "posL": "Proper Noun (Name) · 专有名词（人名）",
+   "ipa": "/pɔːˈliːn liː/",
+   "mean": "保利娜·李（人名）",
+   "se": "表语",
+   "lk": [
+    [
+     1,
+     "subject + linking verb · 主语＋系动词"
+    ]
+   ],
+   "ch": "英语人名：名在前，姓在后（Pauline 是名，Lee 是姓）",
+   "grp": [
+    2,
+    3
+   ],
+   "head": "Pauline Lee"
+  },
+  "4": {
+   "w": "and",
+   "pos": "conj",
+   "posL": "Coordinating Conjunction · 并列连词",
+   "ipa": "/ənd/",
+   "mean": "而且",
+   "se": "连词",
+   "lk": [
+    [
+     1,
+     "subject + linking verb · 主语＋系动词"
+    ],
+    [
+     5,
+     "subject + linking verb · 主语＋系动词"
+    ]
+   ],
+   "ch": "and 连起两个分句：我是……，而且我……岁"
+  },
+  "5": {
+   "w": "I’m",
+   "pos": "pron",
+   "posL": "Pronoun + be · I am 的缩写（一般现在时）",
+   "ipa": "/aɪm/",
+   "mean": "我是（说年龄）",
+   "se": "主语＋系动词",
+   "lk": [
+    [
+     8,
+     "predicative · 表语",
+     "14 years old",
+     "表语"
+    ]
+   ],
+   "ch": "I’m = I am（主语是 I，be 用 am）"
+  },
+  "6": {
+   "w": "14",
+   "pos": "num",
+   "posL": "Number · 数词",
+   "ipa": "/ˌfɔːˈtiːn/",
+   "mean": "十四",
+   "se": "表语",
+   "lk": [
+    [
+     8,
+     "predicative · 表语",
+     "14 years old",
+     "表语"
+    ],
+    [
+     5,
+     "subject + linking verb · 主语＋系动词"
+    ]
+   ],
+   "ch": "be … years old ……岁（说年龄用 be）"
+  },
+  "7": {
+   "w": "years",
+   "pos": "noun",
+   "posL": "Noun (Plural) · 可数名词复数",
+   "ipa": "/jɪəz/",
+   "mean": "年（复数）",
+   "se": "表语",
+   "lk": [
+    [
+     8,
+     "predicative · 表语",
+     "14 years old",
+     "表语"
+    ],
+    [
+     5,
+     "subject + linking verb · 主语＋系动词"
+    ]
+   ],
+   "ch": "be … years old ……岁（说年龄用 be）",
+   "wb": "year → years（14 年，用复数）"
+  },
+  "8": {
+   "w": "old.",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/əʊld/",
+   "mean": "……岁的",
+   "se": "表语",
+   "lk": [
+    [
+     5,
+     "subject + linking verb · 主语＋系动词"
+    ],
+    [
+     8,
+     "predicative · 表语",
+     "14 years old",
+     "表语"
+    ]
+   ],
+   "ch": "be … years old ……岁（说年龄用 be）"
+  },
+  "9": {
+   "w": "I",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/aɪ/",
+   "mean": "我（Pauline）",
+   "se": "主语",
+   "lk": [
+    [
+     10,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "10": {
+   "w": "live",
+   "pos": "verb",
+   "posL": "Verb (Present Tense) · 动词（一般现在时）",
+   "ipa": "/lɪv/",
+   "mean": "居住；住",
+   "se": "谓语",
+   "lk": [
+    [
+     9,
+     "subject · 主语"
+    ],
+    [
+     12,
+     "place adverbial · 地点状语",
+     "in Singapore",
+     "地点状语"
+    ]
+   ],
+   "ch": "live in + 地方 住在某地"
+  },
+  "11": {
+   "w": "in",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/ɪn/",
+   "mean": "在（某个国家、城市）",
+   "se": "介词",
+   "lk": [
+    [
+     12,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     10,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "live in + 地方 住在某地"
+  },
+  "12": {
+   "w": "Singapore",
+   "pos": "noun",
+   "posL": "Proper Noun (Country) · 专有名词（国名）",
+   "ipa": "/ˌsɪŋəˈpɔː/",
+   "mean": "新加坡",
+   "se": "介词宾语",
+   "lk": [
+    [
+     11,
+     "preposition · 介词"
+    ]
+   ],
+   "ch": "Singapore 新加坡（东南亚的岛国，又叫“狮城”）"
+  },
+  "13": {
+   "w": "with",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/wɪð/",
+   "mean": "和……一起",
+   "se": "介词",
+   "lk": [
+    [
+     16,
+     "object of a preposition · 介词宾语",
+     "my big family",
+     "介词宾语"
+    ],
+    [
+     10,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "live with … 和……住在一起"
+  },
+  "14": {
+   "w": "my",
+   "pos": "det",
+   "posL": "Possessive Determiner · 形容词性物主代词",
+   "ipa": "/maɪ/",
+   "mean": "我的",
+   "se": "限定词",
+   "lk": [
+    [
+     16,
+     "object of a preposition · 介词宾语"
+    ]
+   ],
+   "ch": "I → my（我 → 我的）"
+  },
+  "15": {
+   "w": "big",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/bɪɡ/",
+   "mean": "大的（人多的）",
+   "se": "定语",
+   "lk": [
+    [
+     16,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     14,
+     "determiner · 限定词"
+    ]
+   ],
+   "ch": "a big family 一个大家庭（家里人多）"
+  },
+  "16": {
+   "w": "family.",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/ˈfæməli/",
+   "mean": "家；家人",
+   "se": "介词宾语",
+   "lk": [
+    [
+     13,
+     "preposition · 介词"
+    ],
+    [
+     14,
+     "determiner · 限定词"
+    ],
+    [
+     15,
+     "attribute · 定语"
+    ]
+   ]
+  },
+  "17": {
+   "w": "I",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/aɪ/",
+   "mean": "我（Pauline）",
+   "se": "主语",
+   "lk": [
+    [
+     18,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "18": {
+   "w": "have",
+   "pos": "verb",
+   "posL": "Verb (Present Tense) · 动词（一般现在时）",
+   "ipa": "/hæv/",
+   "mean": "有；养（宠物）",
+   "se": "谓语",
+   "lk": [
+    [
+     17,
+     "subject · 主语"
+    ],
+    [
+     20,
+     "object · 宾语",
+     "a pet",
+     "宾语"
+    ]
+   ],
+   "ch": "have a pet 养宠物"
+  },
+  "19": {
+   "w": "a",
+   "pos": "det",
+   "posL": "Indefinite Article · 不定冠词",
+   "ipa": "/ə/",
+   "mean": "一（只）",
+   "se": "冠词",
+   "lk": [
+    [
+     20,
+     "object · 宾语"
+    ]
+   ]
+  },
+  "20": {
+   "w": "pet.",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/pet/",
+   "mean": "宠物",
+   "se": "宾语",
+   "lk": [
+    [
+     18,
+     "predicate · 谓语"
+    ],
+    [
+     19,
+     "article · 冠词"
+    ]
+   ],
+   "ch": "have a pet 养了一只宠物"
+  },
+  "21": {
+   "w": "It’s",
+   "pos": "pron",
+   "posL": "Pronoun + be · it is 的缩写（一般现在时）",
+   "ipa": "/ɪts/",
+   "mean": "它是",
+   "se": "主语＋系动词",
+   "lk": [
+    [
+     23,
+     "predicative · 表语",
+     "a parrot",
+     "表语"
+    ],
+    [
+     20,
+     "referent · 指代对象",
+     "pet",
+     "指代对象"
+    ]
+   ],
+   "ch": "It’s = It is（主语是 it，be 用 is）"
+  },
+  "22": {
+   "w": "a",
+   "pos": "det",
+   "posL": "Indefinite Article · 不定冠词",
+   "ipa": "/ə/",
+   "mean": "一（只）",
+   "se": "冠词",
+   "lk": [
+    [
+     23,
+     "predicative · 表语"
+    ]
+   ]
+  },
+  "23": {
+   "w": "parrot.",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/ˈpærət/",
+   "mean": "鹦鹉",
+   "se": "表语",
+   "lk": [
+    [
+     21,
+     "subject + linking verb · 主语＋系动词"
+    ],
+    [
+     22,
+     "article · 冠词"
+    ]
+   ],
+   "ch": "a parrot 一只鹦鹉（会学人说话的鸟）"
+  },
+  "24": {
+   "w": "Her",
+   "pos": "det",
+   "posL": "Possessive Determiner · 形容词性物主代词",
+   "ipa": "/hɜː/",
+   "mean": "她的（指鹦鹉 Coco）",
+   "se": "限定词",
+   "lk": [
+    [
+     25,
+     "subject · 主语"
+    ],
+    [
+     23,
+     "referent · 指代对象",
+     "parrot",
+     "指代对象"
+    ]
+   ],
+   "ch": "she → her（她 → 她的）；有名字的宠物常用 she 或 he 来说"
+  },
+  "25": {
+   "w": "name",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/neɪm/",
+   "mean": "名字",
+   "se": "主语",
+   "lk": [
+    [
+     24,
+     "determiner · 限定词"
+    ],
+    [
+     26,
+     "linking verb · 系动词"
+    ],
+    [
+     27,
+     "predicative · 表语"
+    ]
+   ],
+   "ch": "Her name is … 她的名字叫……"
+  },
+  "26": {
+   "w": "is",
+   "pos": "verb",
+   "posL": "Linking Verb (Present Tense) · 系动词 be（一般现在时）",
+   "ipa": "/ɪz/",
+   "mean": "是",
+   "se": "系动词",
+   "lk": [
+    [
+     25,
+     "subject · 主语",
+     "Her name",
+     "主语"
+    ],
+    [
+     27,
+     "predicative · 表语"
+    ]
+   ],
+   "ch": "name 是单数，be 用 is"
+  },
+  "27": {
+   "w": "Coco.",
+   "pos": "noun",
+   "posL": "Proper Noun (Name) · 专有名词（宠物的名字）",
+   "ipa": "/ˈkəʊkəʊ/",
+   "mean": "科科（鹦鹉的名字）",
+   "se": "表语",
+   "lk": [
+    [
+     26,
+     "linking verb · 系动词"
+    ],
+    [
+     25,
+     "subject · 主语",
+     "Her name",
+     "主语"
+    ]
+   ]
+  },
+  "28": {
+   "w": "She",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/ʃiː/",
+   "mean": "她（指 Coco）",
+   "se": "主语",
+   "lk": [
+    [
+     29,
+     "modal verb · 情态动词"
+    ],
+    [
+     27,
+     "referent · 指代对象",
+     "Coco",
+     "指代对象"
+    ]
+   ]
+  },
+  "29": {
+   "w": "can",
+   "pos": "aux",
+   "posL": "Modal Verb · 情态动词",
+   "ipa": "/kən/",
+   "mean": "能；会",
+   "se": "情态动词",
+   "lk": [
+    [
+     28,
+     "subject · 主语"
+    ],
+    [
+     30,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "can + 动词原形：能做某事"
+  },
+  "30": {
+   "w": "speak",
+   "pos": "verb",
+   "posL": "Verb · 动词原形（跟在 can 后面）",
+   "ipa": "/spiːk/",
+   "mean": "说（某种语言）",
+   "se": "谓语",
+   "lk": [
+    [
+     29,
+     "modal verb · 情态动词"
+    ],
+    [
+     32,
+     "object · 宾语",
+     "some Chinese",
+     "宾语"
+    ]
+   ],
+   "ch": "speak + 语言：说某种语言（speak Chinese 说汉语）"
+  },
+  "31": {
+   "w": "some",
+   "pos": "det",
+   "posL": "Quantifier · 数量限定词",
+   "ipa": "/sʌm/",
+   "mean": "一些",
+   "se": "限定词",
+   "lk": [
+    [
+     32,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "some Chinese 一些汉语（会说几句中文）"
+  },
+  "32": {
+   "w": "Chinese!",
+   "pos": "noun",
+   "posL": "Proper Noun (Language) · 专有名词（语言）",
+   "ipa": "/ˌtʃaɪˈniːz/",
+   "mean": "汉语；中文",
+   "se": "宾语",
+   "lk": [
+    [
+     30,
+     "predicate · 谓语"
+    ],
+    [
+     31,
+     "determiner · 限定词"
+    ]
+   ],
+   "ch": "Chinese 首字母大写：汉语；中国的"
+  },
+  "33": {
+   "w": "My",
+   "pos": "det",
+   "posL": "Possessive Determiner · 形容词性物主代词",
+   "ipa": "/maɪ/",
+   "mean": "我的",
+   "se": "限定词",
+   "lk": [
+    [
+     35,
+     "subject · 主语"
+    ]
+   ]
+  },
+  "34": {
+   "w": "favourite",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/ˈfeɪvərɪt/",
+   "mean": "最喜欢的",
+   "se": "定语",
+   "lk": [
+    [
+     35,
+     "subject · 主语"
+    ],
+    [
+     33,
+     "determiner · 限定词"
+    ]
+   ],
+   "ch": "my favourite … is … 我最喜欢的……是……",
+   "wb": "英式拼作 favourite，美式拼作 favorite"
+  },
+  "35": {
+   "w": "sport",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/spɔːt/",
+   "mean": "体育运动",
+   "se": "主语",
+   "lk": [
+    [
+     33,
+     "determiner · 限定词"
+    ],
+    [
+     34,
+     "attribute · 定语"
+    ],
+    [
+     36,
+     "linking verb · 系动词"
+    ],
+    [
+     37,
+     "predicative · 表语"
+    ]
+   ],
+   "ch": "My favourite sport is … 我最喜欢的运动是……"
+  },
+  "36": {
+   "w": "is",
+   "pos": "verb",
+   "posL": "Linking Verb (Present Tense) · 系动词 be（一般现在时）",
+   "ipa": "/ɪz/",
+   "mean": "是",
+   "se": "系动词",
+   "lk": [
+    [
+     35,
+     "subject · 主语",
+     "My favourite sport",
+     "主语"
+    ],
+    [
+     37,
+     "predicative · 表语"
+    ]
+   ],
+   "ch": "sport 是单数，be 用 is"
+  },
+  "37": {
+   "w": "tennis.",
+   "pos": "noun",
+   "posL": "Noun (Uncountable) · 不可数名词",
+   "ipa": "/ˈtenɪs/",
+   "mean": "网球（运动）",
+   "se": "表语",
+   "lk": [
+    [
+     36,
+     "linking verb · 系动词"
+    ],
+    [
+     35,
+     "subject · 主语",
+     "My favourite sport",
+     "主语"
+    ]
+   ],
+   "ch": "play tennis 打网球（球类运动前不加 the）"
+  },
+  "38": {
+   "w": "I",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/aɪ/",
+   "mean": "我（Pauline）",
+   "se": "主语",
+   "lk": [
+    [
+     40,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "39": {
+   "w": "often",
+   "pos": "adv",
+   "posL": "Adverb of Frequency · 频度副词",
+   "ipa": "/ˈɒfn/",
+   "mean": "经常",
+   "se": "状语",
+   "lk": [
+    [
+     40,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "often 放在动词前面：I often play … 我经常打……"
+  },
+  "40": {
+   "w": "play",
+   "pos": "verb",
+   "posL": "Verb (Present Tense) · 动词（一般现在时）",
+   "ipa": "/pleɪ/",
+   "mean": "打（球）",
+   "se": "谓语",
+   "lk": [
+    [
+     38,
+     "subject · 主语"
+    ],
+    [
+     39,
+     "adverbial · 状语"
+    ],
+    [
+     41,
+     "object · 宾语"
+    ],
+    [
+     46,
+     "time adverbial · 时间状语",
+     "after school",
+     "时间状语"
+    ]
+   ],
+   "ch": "play tennis 打网球；经常做的事用一般现在时"
+  },
+  "41": {
+   "w": "it",
+   "pos": "pron",
+   "posL": "Object Pronoun · 宾格代词",
+   "ipa": "/ɪt/",
+   "mean": "它（指网球）",
+   "se": "宾语",
+   "lk": [
+    [
+     40,
+     "predicate · 谓语"
+    ],
+    [
+     37,
+     "referent · 指代对象",
+     "tennis",
+     "指代对象"
+    ]
+   ]
+  },
+  "42": {
+   "w": "with",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/wɪð/",
+   "mean": "和……一起",
+   "se": "介词",
+   "lk": [
+    [
+     44,
+     "object of a preposition · 介词宾语",
+     "my friends",
+     "介词宾语"
+    ],
+    [
+     40,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "play … with sb 和某人一起打……"
+  },
+  "43": {
+   "w": "my",
+   "pos": "det",
+   "posL": "Possessive Determiner · 形容词性物主代词",
+   "ipa": "/maɪ/",
+   "mean": "我的",
+   "se": "限定词",
+   "lk": [
+    [
+     44,
+     "object of a preposition · 介词宾语"
+    ]
+   ]
+  },
+  "44": {
+   "w": "friends",
+   "pos": "noun",
+   "posL": "Noun (Plural) · 可数名词复数",
+   "ipa": "/frendz/",
+   "mean": "朋友（复数）",
+   "se": "介词宾语",
+   "lk": [
+    [
+     42,
+     "preposition · 介词"
+    ],
+    [
+     43,
+     "determiner · 限定词"
+    ]
+   ],
+   "wb": "friend → friends（加 -s）"
+  },
+  "45": {
+   "w": "after",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/ˈɑːftə/",
+   "mean": "在……以后",
+   "se": "介词",
+   "lk": [
+    [
+     46,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     40,
+     "predicate · 谓语"
+    ],
+    [
+     46,
+     "time adverbial · 时间状语",
+     "after school",
+     "时间状语"
+    ]
+   ],
+   "ch": "after school 放学后"
+  },
+  "46": {
+   "w": "school.",
+   "pos": "noun",
+   "posL": "Noun (Uncountable) · 不可数名词",
+   "ipa": "/skuːl/",
+   "mean": "上学；学校",
+   "se": "介词宾语",
+   "lk": [
+    [
+     45,
+     "preposition · 介词"
+    ],
+    [
+     46,
+     "time adverbial · 时间状语",
+     "after school",
+     "时间状语"
+    ]
+   ],
+   "ch": "after school 放学后（school 前不加 the）"
+  },
+  "47": {
+   "w": "Do",
+   "pos": "aux",
+   "posL": "Auxiliary Verb · 助动词（do 帮着构成一般疑问句）",
+   "ipa": "/duː/",
+   "mean": "（帮着提问，本身不译出来）",
+   "se": "助动词",
+   "lk": [
+    [
+     48,
+     "subject · 主语"
+    ],
+    [
+     49,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "Do you …? 一般疑问句：Do you want …? 你想……吗？"
+  },
+  "48": {
+   "w": "you",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/juː/",
+   "mean": "你（读帖子的人）",
+   "se": "主语",
+   "lk": [
+    [
+     47,
+     "auxiliary verb · 助动词"
+    ],
+    [
+     49,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "人物转过来面向读帖子的人（我们）问"
+  },
+  "49": {
+   "w": "want",
+   "pos": "verb",
+   "posL": "Verb · 动词原形（跟在助动词 do 后面）",
+   "ipa": "/wɒnt/",
+   "mean": "想要",
+   "se": "谓语",
+   "lk": [
+    [
+     47,
+     "auxiliary verb · 助动词"
+    ],
+    [
+     48,
+     "subject · 主语"
+    ],
+    [
+     53,
+     "object · 宾语",
+     "to be my friend",
+     "宾语"
+    ]
+   ],
+   "ch": "want to do 想要做某事"
+  },
+  "50": {
+   "w": "to",
+   "pos": "part",
+   "posL": "Infinitive Marker · 不定式符号",
+   "ipa": "/tə/",
+   "mean": "（不定式符号，后面跟动词原形）",
+   "se": "不定式",
+   "lk": [
+    [
+     51,
+     "linking verb · 系动词"
+    ],
+    [
+     53,
+     "object · 宾语",
+     "to be my friend",
+     "宾语"
+    ]
+   ],
+   "ch": "want to be … 想成为……"
+  },
+  "51": {
+   "w": "be",
+   "pos": "verb",
+   "posL": "Linking Verb · 系动词 be 的原形（跟在 to 后面）",
+   "ipa": "/biː/",
+   "mean": "是；成为",
+   "se": "系动词",
+   "lk": [
+    [
+     50,
+     "infinitive · 不定式"
+    ],
+    [
+     53,
+     "predicative · 表语",
+     "my friend",
+     "表语"
+    ]
+   ],
+   "ch": "be my friend 做我的朋友"
+  },
+  "52": {
+   "w": "my",
+   "pos": "det",
+   "posL": "Possessive Determiner · 形容词性物主代词",
+   "ipa": "/maɪ/",
+   "mean": "我的",
+   "se": "限定词",
+   "lk": [
+    [
+     53,
+     "predicative · 表语"
+    ]
+   ]
+  },
+  "53": {
+   "w": "friend?",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/frend/",
+   "mean": "朋友",
+   "se": "表语",
+   "lk": [
+    [
+     51,
+     "linking verb · 系动词"
+    ],
+    [
+     52,
+     "determiner · 限定词"
+    ]
+   ],
+   "ch": "be my friend 做我的朋友"
+  }
+ },
+ "p2": {
+  "0": {
+   "w": "Hi",
+   "pos": "interj",
+   "posL": "Interjection · 感叹词",
+   "ipa": "/haɪ/",
+   "mean": "你好；嗨",
+   "se": "问候语",
+   "lk": [
+    [
+     1,
+     "greeting · 问候语",
+     "Hi there",
+     "问候语"
+    ]
+   ],
+   "ch": "Hi there! 大家好！（向大家打招呼）"
+  },
+  "1": {
+   "w": "there!",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/ðeə/",
+   "mean": "（Hi there! 里不是“那里”的意思）",
+   "se": "问候语",
+   "lk": [
+    [
+     0,
+     "greeting · 问候语",
+     "Hi there",
+     "问候语"
+    ]
+   ],
+   "ch": "Hi there! 大家好！"
+  },
+  "2": {
+   "w": "My",
+   "pos": "det",
+   "posL": "Possessive Determiner · 形容词性物主代词",
+   "ipa": "/maɪ/",
+   "mean": "我的",
+   "se": "限定词",
+   "lk": [
+    [
+     3,
+     "subject · 主语"
+    ]
+   ],
+   "ch": "I → my（我 → 我的）"
+  },
+  "3": {
+   "w": "name",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/neɪm/",
+   "mean": "名字",
+   "se": "主语",
+   "lk": [
+    [
+     2,
+     "determiner · 限定词"
+    ],
+    [
+     4,
+     "linking verb · 系动词"
+    ],
+    [
+     6,
+     "predicative · 表语",
+     "Peter Brown",
+     "表语"
+    ]
+   ],
+   "ch": "My name is … 我的名字叫……（和 I’m … 一个意思）"
+  },
+  "4": {
+   "w": "is",
+   "pos": "verb",
+   "posL": "Linking Verb (Present Tense) · 系动词 be（一般现在时）",
+   "ipa": "/ɪz/",
+   "mean": "是",
+   "se": "系动词",
+   "lk": [
+    [
+     3,
+     "subject · 主语",
+     "My name",
+     "主语"
+    ],
+    [
+     6,
+     "predicative · 表语",
+     "Peter Brown",
+     "表语"
+    ]
+   ],
+   "ch": "name 是单数，be 用 is"
+  },
+  "5": {
+   "w": "Peter",
+   "pos": "noun",
+   "posL": "Proper Noun (Name) · 专有名词（人名）",
+   "ipa": "/ˈpiːtə braʊn/",
+   "mean": "彼得·布朗（人名）",
+   "se": "表语",
+   "lk": [
+    [
+     4,
+     "linking verb · 系动词"
+    ],
+    [
+     3,
+     "subject · 主语",
+     "My name",
+     "主语"
+    ]
+   ],
+   "ch": "英语人名：名在前，姓在后（Peter 是名，Brown 是姓）",
+   "grp": [
+    5,
+    6
+   ],
+   "head": "Peter Brown"
+  },
+  "6": {
+   "w": "Brown.",
+   "pos": "noun",
+   "posL": "Proper Noun (Name) · 专有名词（人名）",
+   "ipa": "/ˈpiːtə braʊn/",
+   "mean": "彼得·布朗（人名）",
+   "se": "表语",
+   "lk": [
+    [
+     4,
+     "linking verb · 系动词"
+    ],
+    [
+     3,
+     "subject · 主语",
+     "My name",
+     "主语"
+    ]
+   ],
+   "ch": "英语人名：名在前，姓在后（Peter 是名，Brown 是姓）",
+   "grp": [
+    5,
+    6
+   ],
+   "head": "Peter Brown"
+  },
+  "7": {
+   "w": "I’m",
+   "pos": "pron",
+   "posL": "Pronoun + be · I am 的缩写（一般现在时）",
+   "ipa": "/aɪm/",
+   "mean": "我是（说年龄）",
+   "se": "主语＋系动词",
+   "lk": [
+    [
+     10,
+     "predicative · 表语",
+     "13 years old",
+     "表语"
+    ]
+   ],
+   "ch": "I’m = I am（主语是 I，be 用 am）"
+  },
+  "8": {
+   "w": "13",
+   "pos": "num",
+   "posL": "Number · 数词",
+   "ipa": "/ˌθɜːˈtiːn/",
+   "mean": "十三",
+   "se": "表语",
+   "lk": [
+    [
+     10,
+     "predicative · 表语",
+     "13 years old",
+     "表语"
+    ],
+    [
+     7,
+     "subject + linking verb · 主语＋系动词"
+    ]
+   ],
+   "ch": "be … years old ……岁（说年龄用 be）"
+  },
+  "9": {
+   "w": "years",
+   "pos": "noun",
+   "posL": "Noun (Plural) · 可数名词复数",
+   "ipa": "/jɪəz/",
+   "mean": "年（复数）",
+   "se": "表语",
+   "lk": [
+    [
+     10,
+     "predicative · 表语",
+     "13 years old",
+     "表语"
+    ],
+    [
+     7,
+     "subject + linking verb · 主语＋系动词"
+    ]
+   ],
+   "ch": "be … years old ……岁（说年龄用 be）",
+   "wb": "year → years（13 年，用复数）"
+  },
+  "10": {
+   "w": "old.",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/əʊld/",
+   "mean": "……岁的",
+   "se": "表语",
+   "lk": [
+    [
+     7,
+     "subject + linking verb · 主语＋系动词"
+    ],
+    [
+     10,
+     "predicative · 表语",
+     "13 years old",
+     "表语"
+    ]
+   ],
+   "ch": "be … years old ……岁（说年龄用 be）"
+  },
+  "11": {
+   "w": "I’m",
+   "pos": "pron",
+   "posL": "Pronoun + be · I am 的缩写（一般现在时）",
+   "ipa": "/aɪm/",
+   "mean": "我是",
+   "se": "主语＋系动词",
+   "lk": [
+    [
+     13,
+     "predicative · 表语",
+     "from London",
+     "表语"
+    ]
+   ],
+   "ch": "I’m from … 我来自……（be from 说从哪里来）"
+  },
+  "12": {
+   "w": "from",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/frɒm/",
+   "mean": "来自",
+   "se": "介词",
+   "lk": [
+    [
+     13,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     11,
+     "subject + linking verb · 主语＋系动词"
+    ],
+    [
+     13,
+     "predicative · 表语",
+     "from London",
+     "表语"
+    ]
+   ],
+   "ch": "be from + 地方：来自某地"
+  },
+  "13": {
+   "w": "London,",
+   "pos": "noun",
+   "posL": "Proper Noun (Place) · 专有名词（地名）",
+   "ipa": "/ˈlʌndən/",
+   "mean": "伦敦（英国首都）",
+   "se": "介词宾语",
+   "lk": [
+    [
+     12,
+     "preposition · 介词"
+    ],
+    [
+     16,
+     "attribute · 定语",
+     "in the UK",
+     "定语"
+    ]
+   ]
+  },
+  "14": {
+   "w": "in",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/ɪn/",
+   "mean": "在……（里）",
+   "se": "介词",
+   "lk": [
+    [
+     16,
+     "object of a preposition · 介词宾语",
+     "the UK",
+     "介词宾语"
+    ],
+    [
+     13,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     16,
+     "attribute · 定语",
+     "in the UK",
+     "定语"
+    ]
+   ],
+   "ch": "in the UK 在英国（补充说明 London 在哪）"
+  },
+  "15": {
+   "w": "the",
+   "pos": "det",
+   "posL": "Definite Article · 定冠词",
+   "ipa": "/ðə/",
+   "mean": "（UK 前要用 the）",
+   "se": "冠词",
+   "lk": [
+    [
+     16,
+     "object of a preposition · 介词宾语"
+    ]
+   ],
+   "ch": "the UK 英国（UK 是 the United Kingdom 的缩写，前面用 the）"
+  },
+  "16": {
+   "w": "UK.",
+   "pos": "noun",
+   "posL": "Proper Noun (Country) · 专有名词（国名）",
+   "ipa": "/ˌjuː ˈkeɪ/",
+   "mean": "英国",
+   "se": "介词宾语",
+   "lk": [
+    [
+     14,
+     "preposition · 介词"
+    ],
+    [
+     15,
+     "article · 冠词"
+    ]
+   ],
+   "wb": "UK = the United Kingdom（联合王国）的首字母缩写"
+  },
+  "17": {
+   "w": "Now,",
+   "pos": "adv",
+   "posL": "Adverb of Time · 时间副词",
+   "ipa": "/naʊ/",
+   "mean": "现在",
+   "se": "时间状语",
+   "lk": [
+    [
+     19,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "Now, I live in … 现在我住在……（来自伦敦，现在住北京）"
+  },
+  "18": {
+   "w": "I",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/aɪ/",
+   "mean": "我（Peter）",
+   "se": "主语",
+   "lk": [
+    [
+     19,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "19": {
+   "w": "live",
+   "pos": "verb",
+   "posL": "Verb (Present Tense) · 动词（一般现在时）",
+   "ipa": "/lɪv/",
+   "mean": "居住；住",
+   "se": "谓语",
+   "lk": [
+    [
+     18,
+     "subject · 主语"
+    ],
+    [
+     21,
+     "place adverbial · 地点状语",
+     "in Beijing",
+     "地点状语"
+    ],
+    [
+     17,
+     "time adverbial · 时间状语"
+    ]
+   ],
+   "ch": "live in + 地方 住在某地"
+  },
+  "20": {
+   "w": "in",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/ɪn/",
+   "mean": "在（某个城市）",
+   "se": "介词",
+   "lk": [
+    [
+     21,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     19,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "live in + 地方 住在某地"
+  },
+  "21": {
+   "w": "Beijing",
+   "pos": "noun",
+   "posL": "Proper Noun (Place) · 专有名词（地名）",
+   "ipa": "/ˌbeɪˈdʒɪŋ/",
+   "mean": "北京",
+   "se": "介词宾语",
+   "lk": [
+    [
+     20,
+     "preposition · 介词"
+    ]
+   ],
+   "ch": "Beijing 北京（中国的首都）"
+  },
+  "22": {
+   "w": "with",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/wɪð/",
+   "mean": "和……一起",
+   "se": "介词",
+   "lk": [
+    [
+     24,
+     "object of a preposition · 介词宾语",
+     "my family",
+     "介词宾语"
+    ],
+    [
+     19,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "live with … 和……住在一起"
+  },
+  "23": {
+   "w": "my",
+   "pos": "det",
+   "posL": "Possessive Determiner · 形容词性物主代词",
+   "ipa": "/maɪ/",
+   "mean": "我的",
+   "se": "限定词",
+   "lk": [
+    [
+     24,
+     "object of a preposition · 介词宾语"
+    ]
+   ]
+  },
+  "24": {
+   "w": "family.",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/ˈfæməli/",
+   "mean": "家；家人",
+   "se": "介词宾语",
+   "lk": [
+    [
+     22,
+     "preposition · 介词"
+    ],
+    [
+     23,
+     "determiner · 限定词"
+    ]
+   ]
+  },
+  "25": {
+   "w": "My",
+   "pos": "det",
+   "posL": "Possessive Determiner · 形容词性物主代词",
+   "ipa": "/maɪ/",
+   "mean": "我的",
+   "se": "限定词",
+   "lk": [
+    [
+     27,
+     "subject · 主语"
+    ]
+   ]
+  },
+  "26": {
+   "w": "favourite",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/ˈfeɪvərɪt/",
+   "mean": "最喜欢的",
+   "se": "定语",
+   "lk": [
+    [
+     27,
+     "subject · 主语"
+    ],
+    [
+     25,
+     "determiner · 限定词"
+    ]
+   ],
+   "ch": "my favourite … is … 我最喜欢的……是……",
+   "wb": "英式拼作 favourite，美式拼作 favorite"
+  },
+  "27": {
+   "w": "food",
+   "pos": "noun",
+   "posL": "Noun (Uncountable) · 不可数名词",
+   "ipa": "/fuːd/",
+   "mean": "食物",
+   "se": "主语",
+   "lk": [
+    [
+     25,
+     "determiner · 限定词"
+    ],
+    [
+     26,
+     "attribute · 定语"
+    ],
+    [
+     28,
+     "linking verb · 系动词"
+    ],
+    [
+     31,
+     "predicative · 表语",
+     "Beijing roast duck",
+     "表语"
+    ]
+   ],
+   "ch": "My favourite food is … 我最喜欢的食物是……"
+  },
+  "28": {
+   "w": "is",
+   "pos": "verb",
+   "posL": "Linking Verb (Present Tense) · 系动词 be（一般现在时）",
+   "ipa": "/ɪz/",
+   "mean": "是",
+   "se": "系动词",
+   "lk": [
+    [
+     27,
+     "subject · 主语",
+     "My favourite food",
+     "主语"
+    ],
+    [
+     31,
+     "predicative · 表语",
+     "Beijing roast duck",
+     "表语"
+    ]
+   ],
+   "ch": "food 是单数，be 用 is"
+  },
+  "29": {
+   "w": "Beijing",
+   "pos": "noun",
+   "posL": "Proper Noun (Dish) · 专有名词（菜名）",
+   "ipa": "/ˌbeɪˈdʒɪŋ rəʊst dʌk/",
+   "mean": "北京烤鸭",
+   "se": "表语",
+   "lk": [
+    [
+     28,
+     "linking verb · 系动词"
+    ],
+    [
+     27,
+     "subject · 主语",
+     "My favourite food",
+     "主语"
+    ]
+   ],
+   "ch": "北京烤鸭：片成薄片，用薄饼卷着、配葱丝和甜面酱吃",
+   "wb": "roast（烤）+ duck（鸭子）→ roast duck 烤鸭",
+   "grp": [
+    29,
+    30,
+    31
+   ],
+   "head": "Beijing roast duck"
+  },
+  "30": {
+   "w": "roast",
+   "pos": "noun",
+   "posL": "Proper Noun (Dish) · 专有名词（菜名）",
+   "ipa": "/ˌbeɪˈdʒɪŋ rəʊst dʌk/",
+   "mean": "北京烤鸭",
+   "se": "表语",
+   "lk": [
+    [
+     28,
+     "linking verb · 系动词"
+    ],
+    [
+     27,
+     "subject · 主语",
+     "My favourite food",
+     "主语"
+    ]
+   ],
+   "ch": "北京烤鸭：片成薄片，用薄饼卷着、配葱丝和甜面酱吃",
+   "wb": "roast（烤）+ duck（鸭子）→ roast duck 烤鸭",
+   "grp": [
+    29,
+    30,
+    31
+   ],
+   "head": "Beijing roast duck"
+  },
+  "31": {
+   "w": "duck,",
+   "pos": "noun",
+   "posL": "Proper Noun (Dish) · 专有名词（菜名）",
+   "ipa": "/ˌbeɪˈdʒɪŋ rəʊst dʌk/",
+   "mean": "北京烤鸭",
+   "se": "表语",
+   "lk": [
+    [
+     28,
+     "linking verb · 系动词"
+    ],
+    [
+     27,
+     "subject · 主语",
+     "My favourite food",
+     "主语"
+    ]
+   ],
+   "ch": "北京烤鸭：片成薄片，用薄饼卷着、配葱丝和甜面酱吃",
+   "wb": "roast（烤）+ duck（鸭子）→ roast duck 烤鸭",
+   "grp": [
+    29,
+    30,
+    31
+   ],
+   "head": "Beijing roast duck"
+  },
+  "32": {
+   "w": "and",
+   "pos": "conj",
+   "posL": "Coordinating Conjunction · 并列连词",
+   "ipa": "/ənd/",
+   "mean": "而且",
+   "se": "连词",
+   "lk": [
+    [
+     28,
+     "linking verb · 系动词"
+    ],
+    [
+     36,
+     "linking verb · 系动词"
+    ]
+   ],
+   "ch": "and 连起两个分句：我最喜欢的食物是……，而且我最喜欢的地方是……"
+  },
+  "33": {
+   "w": "my",
+   "pos": "det",
+   "posL": "Possessive Determiner · 形容词性物主代词",
+   "ipa": "/maɪ/",
+   "mean": "我的",
+   "se": "限定词",
+   "lk": [
+    [
+     35,
+     "subject · 主语"
+    ]
+   ]
+  },
+  "34": {
+   "w": "favourite",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/ˈfeɪvərɪt/",
+   "mean": "最喜欢的",
+   "se": "定语",
+   "lk": [
+    [
+     35,
+     "subject · 主语"
+    ],
+    [
+     33,
+     "determiner · 限定词"
+    ]
+   ],
+   "ch": "my favourite … is … 我最喜欢的……是……",
+   "wb": "英式拼作 favourite，美式拼作 favorite"
+  },
+  "35": {
+   "w": "place",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/pleɪs/",
+   "mean": "地方",
+   "se": "主语",
+   "lk": [
+    [
+     33,
+     "determiner · 限定词"
+    ],
+    [
+     34,
+     "attribute · 定语"
+    ],
+    [
+     36,
+     "linking verb · 系动词"
+    ],
+    [
+     39,
+     "predicative · 表语",
+     "the Great Wall",
+     "表语"
+    ]
+   ],
+   "ch": "my favourite place 我最喜欢的地方"
+  },
+  "36": {
+   "w": "is",
+   "pos": "verb",
+   "posL": "Linking Verb (Present Tense) · 系动词 be（一般现在时）",
+   "ipa": "/ɪz/",
+   "mean": "是",
+   "se": "系动词",
+   "lk": [
+    [
+     35,
+     "subject · 主语",
+     "my favourite place",
+     "主语"
+    ],
+    [
+     39,
+     "predicative · 表语",
+     "the Great Wall",
+     "表语"
+    ]
+   ],
+   "ch": "place 是单数，be 用 is"
+  },
+  "37": {
+   "w": "the",
+   "pos": "noun",
+   "posL": "Proper Noun (Place) · 专有名词（地名）",
+   "ipa": "/ðə ˌɡreɪt ˈwɔːl/",
+   "mean": "长城",
+   "se": "表语",
+   "lk": [
+    [
+     36,
+     "linking verb · 系动词"
+    ],
+    [
+     35,
+     "subject · 主语",
+     "my favourite place",
+     "主语"
+    ]
+   ],
+   "ch": "the Great Wall 长城（北京北面的山上就有，比如八达岭长城）",
+   "grp": [
+    37,
+    38,
+    39
+   ],
+   "head": "the Great Wall"
+  },
+  "38": {
+   "w": "Great",
+   "pos": "noun",
+   "posL": "Proper Noun (Place) · 专有名词（地名）",
+   "ipa": "/ðə ˌɡreɪt ˈwɔːl/",
+   "mean": "长城",
+   "se": "表语",
+   "lk": [
+    [
+     36,
+     "linking verb · 系动词"
+    ],
+    [
+     35,
+     "subject · 主语",
+     "my favourite place",
+     "主语"
+    ]
+   ],
+   "ch": "the Great Wall 长城（北京北面的山上就有，比如八达岭长城）",
+   "grp": [
+    37,
+    38,
+    39
+   ],
+   "head": "the Great Wall"
+  },
+  "39": {
+   "w": "Wall.",
+   "pos": "noun",
+   "posL": "Proper Noun (Place) · 专有名词（地名）",
+   "ipa": "/ðə ˌɡreɪt ˈwɔːl/",
+   "mean": "长城",
+   "se": "表语",
+   "lk": [
+    [
+     36,
+     "linking verb · 系动词"
+    ],
+    [
+     35,
+     "subject · 主语",
+     "my favourite place",
+     "主语"
+    ]
+   ],
+   "ch": "the Great Wall 长城（北京北面的山上就有，比如八达岭长城）",
+   "grp": [
+    37,
+    38,
+    39
+   ],
+   "head": "the Great Wall"
+  },
+  "40": {
+   "w": "I",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/aɪ/",
+   "mean": "我（Peter）",
+   "se": "主语",
+   "lk": [
+    [
+     41,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "41": {
+   "w": "like",
+   "pos": "verb",
+   "posL": "Verb (Present Tense) · 动词（一般现在时）",
+   "ipa": "/laɪk/",
+   "mean": "喜欢",
+   "se": "谓语",
+   "lk": [
+    [
+     40,
+     "subject · 主语"
+    ],
+    [
+     42,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "like + 名词：喜欢……"
+  },
+  "42": {
+   "w": "music,",
+   "pos": "noun",
+   "posL": "Noun (Uncountable) · 不可数名词",
+   "ipa": "/ˈmjuːzɪk/",
+   "mean": "音乐",
+   "se": "宾语",
+   "lk": [
+    [
+     41,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "43": {
+   "w": "and",
+   "pos": "conj",
+   "posL": "Coordinating Conjunction · 并列连词",
+   "ipa": "/ənd/",
+   "mean": "而且",
+   "se": "连词",
+   "lk": [
+    [
+     41,
+     "predicate · 谓语"
+    ],
+    [
+     45,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "and 连起两个分句"
+  },
+  "44": {
+   "w": "I",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/aɪ/",
+   "mean": "我（Peter）",
+   "se": "主语",
+   "lk": [
+    [
+     45,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "45": {
+   "w": "play",
+   "pos": "verb",
+   "posL": "Verb (Present Tense) · 动词（一般现在时）",
+   "ipa": "/pleɪ/",
+   "mean": "弹（乐器）",
+   "se": "谓语",
+   "lk": [
+    [
+     44,
+     "subject · 主语"
+    ],
+    [
+     47,
+     "object · 宾语",
+     "the guitar",
+     "宾语"
+    ]
+   ],
+   "ch": "play the guitar 弹吉他"
+  },
+  "46": {
+   "w": "the",
+   "pos": "det",
+   "posL": "Definite Article · 定冠词",
+   "ipa": "/ðə/",
+   "mean": "（乐器前用 the）",
+   "se": "冠词",
+   "lk": [
+    [
+     47,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "play the guitar / the piano（乐器前加 the）；play tennis（球类前不加）"
+  },
+  "47": {
+   "w": "guitar.",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/ɡɪˈtɑː/",
+   "mean": "吉他",
+   "se": "宾语",
+   "lk": [
+    [
+     45,
+     "predicate · 谓语"
+    ],
+    [
+     46,
+     "article · 冠词"
+    ]
+   ],
+   "ch": "play the guitar 弹吉他"
+  },
+  "48": {
+   "w": "Would",
+   "pos": "aux",
+   "posL": "Modal Verb · 情态动词",
+   "ipa": "/wʊd/",
+   "mean": "想；愿意（礼貌地问）",
+   "se": "情态动词",
+   "lk": [
+    [
+     49,
+     "subject · 主语"
+    ],
+    [
+     50,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "Would you like to …? 你愿意……吗？（比 Do you want to …? 更客气）"
+  },
+  "49": {
+   "w": "you",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/juː/",
+   "mean": "你（读帖子的人）",
+   "se": "主语",
+   "lk": [
+    [
+     48,
+     "modal verb · 情态动词"
+    ],
+    [
+     50,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "人物转过来面向读帖子的人（我们）问"
+  },
+  "50": {
+   "w": "like",
+   "pos": "verb",
+   "posL": "Verb · 动词原形（跟在 would 后面）",
+   "ipa": "/laɪk/",
+   "mean": "（would like to 想要；愿意）",
+   "se": "谓语",
+   "lk": [
+    [
+     48,
+     "modal verb · 情态动词"
+    ],
+    [
+     49,
+     "subject · 主语"
+    ],
+    [
+     54,
+     "object · 宾语",
+     "to be my friend",
+     "宾语"
+    ]
+   ],
+   "ch": "would like to do 想要做某事；愿意做某事"
+  },
+  "51": {
+   "w": "to",
+   "pos": "part",
+   "posL": "Infinitive Marker · 不定式符号",
+   "ipa": "/tə/",
+   "mean": "（不定式符号，后面跟动词原形）",
+   "se": "不定式",
+   "lk": [
+    [
+     52,
+     "linking verb · 系动词"
+    ],
+    [
+     54,
+     "object · 宾语",
+     "to be my friend",
+     "宾语"
+    ]
+   ],
+   "ch": "would like to be … 愿意成为……"
+  },
+  "52": {
+   "w": "be",
+   "pos": "verb",
+   "posL": "Linking Verb · 系动词 be 的原形（跟在 to 后面）",
+   "ipa": "/biː/",
+   "mean": "是；成为",
+   "se": "系动词",
+   "lk": [
+    [
+     51,
+     "infinitive · 不定式"
+    ],
+    [
+     54,
+     "predicative · 表语",
+     "my friend",
+     "表语"
+    ]
+   ],
+   "ch": "be my friend 做我的朋友"
+  },
+  "53": {
+   "w": "my",
+   "pos": "det",
+   "posL": "Possessive Determiner · 形容词性物主代词",
+   "ipa": "/maɪ/",
+   "mean": "我的",
+   "se": "限定词",
+   "lk": [
+    [
+     54,
+     "predicative · 表语"
+    ]
+   ]
+  },
+  "54": {
+   "w": "friend?",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/frend/",
+   "mean": "朋友",
+   "se": "表语",
+   "lk": [
+    [
+     52,
+     "linking verb · 系动词"
+    ],
+    [
+     53,
+     "determiner · 限定词"
+    ]
+   ],
+   "ch": "be my friend 做我的朋友"
+  }
+ }
+}

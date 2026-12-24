@@ -5294,6 +5294,30 @@
     "fig": "Section B 1b",
     "sec": "Unit 7 Happy Birthday!",
     "cap": "Section B 1b · 翻开活页"
+   },
+   "u1friends": {
+    "title": "Making New Friends（两个学生的帖子）",
+    "fig": "Section B 1b",
+    "sec": "Unit 1 You and Me",
+    "cap": "Section B 1b · 翻开活页"
+   },
+   "u2family": {
+    "title": "Lily’s Family Photo（Lily 的全家福）",
+    "fig": "Section B 1b",
+    "sec": "Unit 2 We’re Family!",
+    "cap": "Section B 1b · 翻开活页"
+   },
+   "u5clubs": {
+    "title": "We Want You!（三个社团的招新）",
+    "fig": "Section B 1b",
+    "sec": "Unit 5 Fun Clubs",
+    "cap": "Section B 1b · 翻开活页"
+   },
+   "u4subject": {
+    "title": "My Favourite Subject（两个学生的留言）",
+    "fig": "Section B 1b",
+    "sec": "Unit 4 My Favourite Subject",
+    "cap": "Section B 1b · 翻开活页"
    }
   },
   "spots": [
@@ -5332,6 +5356,54 @@
     ],
     "label": "Section B 1b · 翻开活页",
     "noFigure": true
+   },
+   {
+    "lesson": "u1friends",
+    "page": 32,
+    "bbox": [
+     127,
+     422,
+     210,
+     437
+    ],
+    "label": "Section B 1b · 翻开活页",
+    "noFigure": true
+   },
+   {
+    "lesson": "u2family",
+    "page": 40,
+    "bbox": [
+     81,
+     481,
+     199,
+     497
+    ],
+    "label": "Section B 1b · 翻开活页",
+    "noFigure": true
+   },
+   {
+    "lesson": "u5clubs",
+    "page": 64,
+    "bbox": [
+     196,
+     250,
+     324,
+     293
+    ],
+    "label": "Section B 1b · 翻开活页",
+    "noFigure": true
+   },
+   {
+    "lesson": "u4subject",
+    "page": 56,
+    "bbox": [
+     78,
+     369,
+     441,
+     384
+    ],
+    "label": "Section B 1b · 翻开活页",
+    "noFigure": true
    }
   ]
  },
@@ -5362,6 +5434,30 @@
     "title": "The Ugly Duckling（丑小鸭）",
     "fig": "Section B 1b",
     "sec": "Unit 8 Once upon a Time",
+    "cap": "Section B 1b · 翻开活页"
+   },
+   "u2rules": {
+    "title": "Dear Dr Know（Alice 的信和 Dr Know 的回信）",
+    "fig": "Section B 1b",
+    "sec": "Unit 2 No Rules, No Order",
+    "cap": "Section B 1b · 翻开活页"
+   },
+   "u3fit": {
+    "title": "Keep Fit: Three Ways to Keep Fit（三个学生怎么健身）",
+    "fig": "Section B 1b",
+    "sec": "Unit 3 Keep Fit",
+    "cap": "Section B 1b · 翻开活页"
+   },
+   "u4eat": {
+    "title": "Improve Your Eating Habits（改善饮食习惯）",
+    "fig": "Section B 1b",
+    "sec": "Unit 4 Eat Well",
+    "cap": "Section B 1b · 翻开活页"
+   },
+   "u6huangshan": {
+    "title": "Helen and Peter at Mount Huangshan（黄山上的两条帖子线）",
+    "fig": "Section B 1b",
+    "sec": "Unit 6 Rain or Shine",
     "cap": "Section B 1b · 翻开活页"
    }
   },
@@ -5413,6 +5509,54 @@
     ],
     "label": "Section B 1b · 翻开活页",
     "noFigure": true
+   },
+   {
+    "lesson": "u2rules",
+    "page": 22,
+    "bbox": [
+     77,
+     189,
+     154,
+     202
+    ],
+    "label": "Section B 1b · 翻开活页",
+    "noFigure": true
+   },
+   {
+    "lesson": "u3fit",
+    "page": 30,
+    "bbox": [
+     67,
+     187,
+     113,
+     203
+    ],
+    "label": "Section B 1b · 翻开活页",
+    "noFigure": true
+   },
+   {
+    "lesson": "u4eat",
+    "page": 38,
+    "bbox": [
+     155,
+     263,
+     364,
+     283
+    ],
+    "label": "Section B 1b · 翻开活页",
+    "noFigure": true
+   },
+   {
+    "lesson": "u6huangshan",
+    "page": 54,
+    "bbox": [
+     64,
+     252,
+     235,
+     265
+    ],
+    "label": "Section B 1b · 翻开活页",
+    "noFigure": true
    }
   ]
  },
@@ -5443,6 +5587,30 @@
     "title": "How to Make a Better Conversation（怎样聊得更好）",
     "fig": "Section B 1b",
     "sec": "Unit 8 Let’s Communicate!",
+    "cap": "Section B 1b · 翻开活页"
+   },
+   "u1moscow": {
+    "title": "Vincent’s Diary: Moscow（Vincent 的莫斯科日记）",
+    "fig": "Section B 1b",
+    "sec": "Unit 1 Happy Holiday",
+    "cap": "Section B 1b · 翻开活页"
+   },
+   "u3same": {
+    "title": "Same or Different?（论坛：朋友该相似还是不同）",
+    "fig": "Section B 1b",
+    "sec": "Unit 3 Same or Different?",
+    "cap": "Section B 1b · 翻开活页"
+   },
+   "u6resolve": {
+    "title": "Making Resolutions（新年决心怎样做成）",
+    "fig": "Section B 1b",
+    "sec": "Unit 6 Plan for Yourself",
+    "cap": "Section B 1b · 翻开活页"
+   },
+   "u5pie": {
+    "title": "Food for Thought（奶奶的南瓜派）",
+    "fig": "Section B 1b",
+    "sec": "Unit 5 What a Delicious Meal!",
     "cap": "Section B 1b · 翻开活页"
    }
   },
@@ -5494,6 +5662,54 @@
     ],
     "label": "Section B 1b · 翻开活页",
     "noFigure": true
+   },
+   {
+    "lesson": "u1moscow",
+    "page": 14,
+    "bbox": [
+     60,
+     410,
+     440,
+     432
+    ],
+    "label": "Section B 1b · 翻开活页",
+    "noFigure": true
+   },
+   {
+    "lesson": "u3same",
+    "page": 34,
+    "bbox": [
+     62,
+     236,
+     460,
+     259
+    ],
+    "label": "Section B 1b · 翻开活页",
+    "noFigure": true
+   },
+   {
+    "lesson": "u6resolve",
+    "page": 64,
+    "bbox": [
+     201,
+     257,
+     325,
+     274
+    ],
+    "label": "Section B 1b · 翻开活页",
+    "noFigure": true
+   },
+   {
+    "lesson": "u5pie",
+    "page": 54,
+    "bbox": [
+     190,
+     235,
+     305,
+     253
+    ],
+    "label": "Section B 1b · 翻开活页",
+    "noFigure": true
    }
   ]
  },
@@ -5530,6 +5746,30 @@
     "title": "The Secret Garden（秘密花园）",
     "fig": "Section B 1b",
     "sec": "Unit 7 A Good Read",
+    "cap": "Section B 1b · 翻开活页"
+   },
+   "u1hobby": {
+    "title": "Hobbies That Are Good for You",
+    "fig": "Section B 1b",
+    "sec": "Unit 1 Time to Relax",
+    "cap": "Section B 1b · 翻开活页"
+   },
+   "u3growup": {
+    "title": "You Can’t Win Them All",
+    "fig": "Section B 1b",
+    "sec": "Unit 3 Growing Up",
+    "cap": "Section B 1b · 翻开活页"
+   },
+   "u6culture": {
+    "title": "How’s Life in France?（Nancy 的邮件）",
+    "fig": "Section B 1b",
+    "sec": "Unit 6 Crossing Cultures",
+    "cap": "Section B 1b · 翻开活页"
+   },
+   "u8rescue": {
+    "title": "A Speech about Blue Sky Rescue（蓝天救援队志愿者的演讲）",
+    "fig": "Section B 1b",
+    "sec": "Unit 8 Making a Difference",
     "cap": "Section B 1b · 翻开活页"
    }
   },
@@ -5593,6 +5833,54 @@
     ],
     "label": "Section B 1b · 翻开活页",
     "noFigure": true
+   },
+   {
+    "lesson": "u1hobby",
+    "page": 14,
+    "bbox": [
+     157,
+     318,
+     360,
+     337
+    ],
+    "label": "Section B 1b · 翻开活页",
+    "noFigure": true
+   },
+   {
+    "lesson": "u3growup",
+    "page": 34,
+    "bbox": [
+     184,
+     188,
+     335,
+     207
+    ],
+    "label": "Section B 1b · 翻开活页",
+    "noFigure": true
+   },
+   {
+    "lesson": "u6culture",
+    "page": 64,
+    "bbox": [
+     115,
+     276,
+     228,
+     291
+    ],
+    "label": "Section B 1b · 翻开活页",
+    "noFigure": true
+   },
+   {
+    "lesson": "u8rescue",
+    "page": 84,
+    "bbox": [
+     66,
+     424,
+     453,
+     443
+    ],
+    "label": "Section B 1b · 翻开活页",
+    "noFigure": true
    }
   ]
  },
@@ -5629,6 +5917,24 @@
     "title": "Beijing Olympics（演讲：两届奥运会）",
     "fig": "Section B 1b",
     "sec": "Unit 8 More than a Game",
+    "cap": "Section B 1b · 翻开活页"
+   },
+   "u1railway": {
+    "title": "On the Fast Track（蒙内铁路）",
+    "fig": "Section B 1b",
+    "sec": "Unit 1 The Changing World",
+    "cap": "Section B 1b · 翻开活页"
+   },
+   "u3learner": {
+    "title": "How to Become a Successful Learner",
+    "fig": "Section B 1b",
+    "sec": "Unit 3 Smart Learning",
+    "cap": "Section B 1b · 翻开活页"
+   },
+   "u4memory": {
+    "title": "How to Boost Your Memory",
+    "fig": "Section B 1b",
+    "sec": "Unit 4 Our Memory",
     "cap": "Section B 1b · 翻开活页"
    }
   },
@@ -5689,6 +5995,42 @@
      258,
      312,
      284
+    ],
+    "label": "Section B 1b · 翻开活页",
+    "noFigure": true
+   },
+   {
+    "lesson": "u1railway",
+    "page": 14,
+    "bbox": [
+     68,
+     180,
+     202,
+     205
+    ],
+    "label": "Section B 1b · 翻开活页",
+    "noFigure": true
+   },
+   {
+    "lesson": "u3learner",
+    "page": 34,
+    "bbox": [
+     156,
+     290,
+     367,
+     306
+    ],
+    "label": "Section B 1b · 翻开活页",
+    "noFigure": true
+   },
+   {
+    "lesson": "u4memory",
+    "page": 44,
+    "bbox": [
+     108,
+     146,
+     277,
+     164
     ],
     "label": "Section B 1b · 翻开活页",
     "noFigure": true

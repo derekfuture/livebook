@@ -1,0 +1,1463 @@
+{
+ "p1": {
+  "words": {
+   "0": {
+    "ent": "",
+    "focus": 7,
+    "scene": "",
+    "play": false,
+    "card": "some people / some other people：泛指持不同看法的人，画面不另画人；他们的看法由镜子里的朋友演出来。"
+   },
+   "1": {
+    "ent": "",
+    "focus": 7,
+    "scene": "",
+    "play": false,
+    "card": "some people / some other people：泛指持不同看法的人，画面不另画人；他们的看法由镜子里的朋友演出来。"
+   },
+   "2": {
+    "ent": "",
+    "focus": 7,
+    "scene": "",
+    "play": false
+   },
+   "3": {
+    "ent": "",
+    "focus": 7,
+    "scene": "",
+    "play": false
+   },
+   "4": {
+    "ent": "rAlike",
+    "focus": 7,
+    "scene": ""
+   },
+   "5": {
+    "ent": "",
+    "focus": 7,
+    "scene": "",
+    "play": false
+   },
+   "6": {
+    "ent": "",
+    "focus": 7,
+    "scene": "",
+    "play": false
+   },
+   "7": {
+    "ent": "rAlikeContext",
+    "focus": 7,
+    "scene": ""
+   },
+   "8": {
+    "ent": "",
+    "focus": 17,
+    "scene": "",
+    "play": false
+   },
+   "9": {
+    "ent": "",
+    "focus": 17,
+    "scene": "",
+    "play": false,
+    "card": "some people / some other people：泛指持不同看法的人，画面不另画人；他们的看法由镜子里的朋友演出来。"
+   },
+   "10": {
+    "ent": "",
+    "focus": 17,
+    "scene": "",
+    "play": false,
+    "card": "some people / some other people：泛指持不同看法的人，画面不另画人；他们的看法由镜子里的朋友演出来。"
+   },
+   "11": {
+    "ent": "",
+    "focus": 17,
+    "scene": "",
+    "play": false,
+    "card": "some people / some other people：泛指持不同看法的人，画面不另画人；他们的看法由镜子里的朋友演出来。"
+   },
+   "12": {
+    "ent": "",
+    "focus": 17,
+    "scene": "",
+    "play": false
+   },
+   "13": {
+    "ent": "",
+    "focus": 17,
+    "scene": "",
+    "play": false
+   },
+   "14": {
+    "ent": "rDiff",
+    "focus": 17,
+    "scene": ""
+   },
+   "15": {
+    "ent": "",
+    "focus": 17,
+    "scene": "",
+    "play": false
+   },
+   "16": {
+    "ent": "",
+    "focus": 17,
+    "scene": "",
+    "play": false
+   },
+   "17": {
+    "ent": "rDiffContext",
+    "focus": 17,
+    "scene": ""
+   },
+   "18": {
+    "ent": "",
+    "focus": 21,
+    "scene": "",
+    "play": false,
+    "card": "What do you think?：Tom 转过来问读帖子的人——你。"
+   },
+   "19": {
+    "ent": "",
+    "focus": 21,
+    "scene": "",
+    "play": false,
+    "card": "What do you think?：Tom 转过来问读帖子的人——你。"
+   },
+   "20": {
+    "ent": "",
+    "focus": 21,
+    "scene": "",
+    "play": false,
+    "card": "What do you think?：Tom 转过来问读帖子的人——你。"
+   },
+   "21": {
+    "ent": "",
+    "focus": 21,
+    "scene": "",
+    "play": false,
+    "card": "What do you think?：Tom 转过来问读帖子的人——你。"
+   },
+   "22": {
+    "ent": "",
+    "focus": 27,
+    "scene": "",
+    "play": false
+   },
+   "23": {
+    "ent": "rFriends",
+    "focus": 27,
+    "scene": ""
+   },
+   "24": {
+    "ent": "",
+    "focus": 27,
+    "scene": "",
+    "play": false
+   },
+   "25": {
+    "ent": "rAlikeContext",
+    "focus": 25,
+    "scene": ""
+   },
+   "26": {
+    "ent": "rFriends",
+    "focus": 27,
+    "scene": "",
+    "play": false
+   },
+   "27": {
+    "ent": "rDiffContext",
+    "focus": 27,
+    "scene": ""
+   }
+  },
+  "pins": {
+   "rAlike": "friends",
+   "rDiff": "friends"
+  },
+  "pick": [
+   "rAlike",
+   "rDiff"
+  ]
+ },
+ "p2": {
+  "words": {
+   "0": {
+    "ent": "matt",
+    "focus": 8,
+    "scene": ""
+   },
+   "1": {
+    "ent": "mattContext",
+    "focus": 8,
+    "scene": "",
+    "play": false
+   },
+   "2": {
+    "ent": "stephRContext",
+    "focus": 8,
+    "scene": ""
+   },
+   "3": {
+    "ent": "stephRContext",
+    "focus": 8,
+    "scene": ""
+   },
+   "4": {
+    "ent": "stephR",
+    "focus": 8,
+    "scene": ""
+   },
+   "5": {
+    "ent": "",
+    "focus": 8,
+    "scene": "",
+    "play": false
+   },
+   "6": {
+    "ent": "stephRContext",
+    "focus": 8,
+    "scene": "",
+    "ground": "mirror"
+   },
+   "7": {
+    "ent": "mirrorContext",
+    "focus": 8,
+    "scene": ""
+   },
+   "8": {
+    "ent": "mirror",
+    "focus": 8,
+    "scene": ""
+   },
+   "9": {
+    "ent": "mattContext",
+    "focus": 16,
+    "scene": "",
+    "card": "You：泛指任何人，挂在 Matt 身上。"
+   },
+   "10": {
+    "ent": "",
+    "focus": 16,
+    "scene": "",
+    "play": false
+   },
+   "11": {
+    "ent": "mattContext",
+    "focus": 16,
+    "scene": "",
+    "play": false
+   },
+   "12": {
+    "ent": "mattContext",
+    "focus": 16,
+    "scene": ""
+   },
+   "13": {
+    "ent": "",
+    "focus": 16,
+    "scene": "",
+    "play": false
+   },
+   "14": {
+    "ent": "stephContext",
+    "focus": 16,
+    "scene": "",
+    "play": 13
+   },
+   "15": {
+    "ent": "stephContext",
+    "focus": 16,
+    "scene": ""
+   },
+   "16": {
+    "ent": "stephContext",
+    "focus": 16,
+    "scene": ""
+   },
+   "17": {
+    "ent": "stephContext",
+    "focus": 23,
+    "scene": ""
+   },
+   "18": {
+    "ent": "stephContext",
+    "focus": 23,
+    "scene": ""
+   },
+   "19": {
+    "ent": "steph",
+    "focus": 23,
+    "scene": ""
+   },
+   "20": {
+    "ent": "",
+    "focus": 23,
+    "scene": "",
+    "play": false
+   },
+   "21": {
+    "ent": "stephContext",
+    "focus": 23,
+    "scene": ""
+   },
+   "22": {
+    "ent": "stephContext",
+    "focus": 23,
+    "scene": ""
+   },
+   "23": {
+    "ent": "stephContext",
+    "focus": 23,
+    "scene": ""
+   },
+   "24": {
+    "ent": "pair",
+    "focus": 28,
+    "scene": ""
+   },
+   "25": {
+    "ent": "",
+    "focus": 28,
+    "scene": "",
+    "play": false
+   },
+   "26": {
+    "ent": "pair",
+    "focus": 28,
+    "scene": "",
+    "play": 24
+   },
+   "27": {
+    "ent": "pair",
+    "focus": 28,
+    "scene": "",
+    "play": false
+   },
+   "28": {
+    "ent": "pair",
+    "focus": 28,
+    "scene": ""
+   },
+   "29": {
+    "ent": "",
+    "focus": 35,
+    "scene": "",
+    "play": false
+   },
+   "30": {
+    "ent": "pair",
+    "focus": 35,
+    "scene": ""
+   },
+   "31": {
+    "ent": "pair",
+    "focus": 35,
+    "scene": "",
+    "play": false
+   },
+   "32": {
+    "ent": "rackets",
+    "focus": 35,
+    "scene": ""
+   },
+   "33": {
+    "ent": "rackets",
+    "focus": 35,
+    "scene": ""
+   },
+   "34": {
+    "ent": "",
+    "focus": 35,
+    "scene": "",
+    "play": false
+   },
+   "35": {
+    "ent": "rackets",
+    "focus": 35,
+    "scene": ""
+   },
+   "36": {
+    "ent": "",
+    "focus": 41,
+    "scene": "",
+    "play": false
+   },
+   "37": {
+    "ent": "",
+    "focus": 41,
+    "scene": "",
+    "play": false
+   },
+   "38": {
+    "ent": "pair",
+    "focus": 41,
+    "scene": ""
+   },
+   "39": {
+    "ent": "pair",
+    "focus": 41,
+    "scene": ""
+   },
+   "40": {
+    "ent": "pair",
+    "focus": 41,
+    "scene": "",
+    "play": false
+   },
+   "41": {
+    "ent": "courtContext",
+    "focus": 41,
+    "scene": ""
+   },
+   "42": {
+    "ent": "stephContext",
+    "focus": 48,
+    "scene": ""
+   },
+   "43": {
+    "ent": "stephContext",
+    "focus": 48,
+    "scene": "",
+    "play": 42
+   },
+   "44": {
+    "ent": "court",
+    "focus": 48,
+    "scene": ""
+   },
+   "45": {
+    "ent": "stephContext",
+    "focus": 48,
+    "scene": "",
+    "play": 42
+   },
+   "46": {
+    "ent": "",
+    "focus": 48,
+    "scene": "",
+    "play": false
+   },
+   "47": {
+    "ent": "matt",
+    "focus": 48,
+    "scene": ""
+   },
+   "48": {
+    "ent": "",
+    "focus": 48,
+    "scene": "",
+    "play": false
+   },
+   "49": {
+    "ent": "",
+    "focus": 54,
+    "scene": "",
+    "play": false
+   },
+   "50": {
+    "ent": "stephContext",
+    "focus": 54,
+    "scene": ""
+   },
+   "51": {
+    "ent": "chipsContext",
+    "focus": 54,
+    "scene": ""
+   },
+   "52": {
+    "ent": "board",
+    "focus": 54,
+    "scene": "",
+    "play": 49
+   },
+   "53": {
+    "ent": "chipsContext",
+    "focus": 54,
+    "scene": ""
+   },
+   "54": {
+    "ent": "chips",
+    "focus": 54,
+    "scene": ""
+   },
+   "55": {
+    "ent": "",
+    "focus": 57,
+    "scene": "",
+    "play": false
+   },
+   "56": {
+    "ent": "",
+    "focus": 57,
+    "scene": "",
+    "play": false
+   },
+   "57": {
+    "ent": "chipsContext",
+    "focus": 57,
+    "scene": ""
+   },
+   "58": {
+    "ent": "matt",
+    "focus": 63,
+    "scene": ""
+   },
+   "59": {
+    "ent": "mattContext",
+    "focus": 63,
+    "scene": "",
+    "play": 58
+   },
+   "60": {
+    "ent": "mattContext",
+    "focus": 63,
+    "scene": "",
+    "play": 58
+   },
+   "61": {
+    "ent": "",
+    "focus": 63,
+    "scene": "",
+    "play": false
+   },
+   "62": {
+    "ent": "matt",
+    "focus": 63,
+    "scene": ""
+   },
+   "63": {
+    "ent": "practice",
+    "focus": 63,
+    "scene": "",
+    "play": 61
+   },
+   "64": {
+    "ent": "",
+    "focus": 70,
+    "scene": "",
+    "play": false
+   },
+   "65": {
+    "ent": "",
+    "focus": 70,
+    "scene": "",
+    "play": false
+   },
+   "66": {
+    "ent": "mattContext",
+    "focus": 70,
+    "scene": ""
+   },
+   "67": {
+    "ent": "board",
+    "focus": 70,
+    "scene": "",
+    "play": 64
+   },
+   "68": {
+    "ent": "board",
+    "focus": 70,
+    "scene": "",
+    "play": 64
+   },
+   "69": {
+    "ent": "",
+    "focus": 70,
+    "scene": "",
+    "play": false
+   },
+   "70": {
+    "ent": "court",
+    "focus": 70,
+    "scene": ""
+   }
+  },
+  "pins": {
+   "matt": "I",
+   "steph": "Stephen",
+   "stephR": "friend",
+   "mirror": "mirror",
+   "chips": "matches",
+   "court": "badminton"
+  },
+  "pick": [
+   "steph",
+   "stephR",
+   "matt",
+   "mirror",
+   "chips",
+   "court"
+  ]
+ },
+ "p3": {
+  "words": {
+   "0": {
+    "ent": "steph",
+    "focus": 7,
+    "scene": ""
+   },
+   "1": {
+    "ent": "",
+    "focus": 7,
+    "scene": "",
+    "play": false
+   },
+   "2": {
+    "ent": "matt",
+    "focus": 7,
+    "scene": ""
+   },
+   "3": {
+    "ent": "",
+    "focus": 7,
+    "scene": "",
+    "play": false
+   },
+   "4": {
+    "ent": "pair",
+    "focus": 7,
+    "scene": ""
+   },
+   "5": {
+    "ent": "pair",
+    "focus": 7,
+    "scene": ""
+   },
+   "6": {
+    "ent": "pair",
+    "focus": 7,
+    "scene": ""
+   },
+   "7": {
+    "ent": "pair",
+    "focus": 7,
+    "scene": ""
+   },
+   "8": {
+    "ent": "stephContext",
+    "focus": 13,
+    "scene": ""
+   },
+   "9": {
+    "ent": "",
+    "focus": 13,
+    "scene": "",
+    "play": false
+   },
+   "10": {
+    "ent": "pair",
+    "focus": 13,
+    "scene": ""
+   },
+   "11": {
+    "ent": "pair",
+    "focus": 13,
+    "scene": ""
+   },
+   "12": {
+    "ent": "mattContext",
+    "focus": 13,
+    "scene": "",
+    "ground": "steph"
+   },
+   "13": {
+    "ent": "mattContext",
+    "focus": 13,
+    "scene": ""
+   },
+   "14": {
+    "ent": "",
+    "focus": 18,
+    "scene": "",
+    "play": false
+   },
+   "15": {
+    "ent": "pair",
+    "focus": 18,
+    "scene": ""
+   },
+   "16": {
+    "ent": "",
+    "focus": 18,
+    "scene": "",
+    "play": false
+   },
+   "17": {
+    "ent": "rackets",
+    "focus": 18,
+    "scene": "",
+    "play": false
+   },
+   "18": {
+    "ent": "rackets",
+    "focus": 18,
+    "scene": "",
+    "play": false
+   },
+   "19": {
+    "ent": "pair",
+    "focus": 22,
+    "scene": ""
+   },
+   "20": {
+    "ent": "pair",
+    "focus": 22,
+    "scene": "",
+    "play": false
+   },
+   "21": {
+    "ent": "books",
+    "focus": 22,
+    "scene": ""
+   },
+   "22": {
+    "ent": "pair",
+    "focus": 22,
+    "scene": ""
+   },
+   "23": {
+    "ent": "matt",
+    "focus": 30,
+    "scene": ""
+   },
+   "24": {
+    "ent": "mattContext",
+    "focus": 30,
+    "scene": "",
+    "play": false
+   },
+   "25": {
+    "ent": "histM",
+    "focus": 30,
+    "scene": ""
+   },
+   "26": {
+    "ent": "histContext",
+    "focus": 30,
+    "scene": ""
+   },
+   "27": {
+    "ent": "hist",
+    "focus": 30,
+    "scene": ""
+   },
+   "28": {
+    "ent": "histContext",
+    "focus": 30,
+    "scene": "",
+    "play": false
+   },
+   "29": {
+    "ent": "stephContext",
+    "focus": 30,
+    "scene": ""
+   },
+   "30": {
+    "ent": "",
+    "focus": 30,
+    "scene": "",
+    "play": false
+   },
+   "31": {
+    "ent": "",
+    "focus": 37,
+    "scene": "",
+    "play": false
+   },
+   "32": {
+    "ent": "stephContext",
+    "focus": 37,
+    "scene": ""
+   },
+   "33": {
+    "ent": "stephContext",
+    "focus": 37,
+    "scene": "",
+    "play": false
+   },
+   "34": {
+    "ent": "novelsContext",
+    "focus": 37,
+    "scene": ""
+   },
+   "35": {
+    "ent": "novelsContext",
+    "focus": 37,
+    "scene": ""
+   },
+   "36": {
+    "ent": "novelsContext",
+    "focus": 37,
+    "scene": ""
+   },
+   "37": {
+    "ent": "novels",
+    "focus": 37,
+    "scene": ""
+   },
+   "38": {
+    "ent": "pair",
+    "focus": 45,
+    "scene": ""
+   },
+   "39": {
+    "ent": "",
+    "focus": 45,
+    "scene": "",
+    "play": false
+   },
+   "40": {
+    "ent": "swapBContext",
+    "focus": 45,
+    "scene": "",
+    "play": 38
+   },
+   "41": {
+    "ent": "swapBContext",
+    "focus": 45,
+    "scene": ""
+   },
+   "42": {
+    "ent": "swapB",
+    "focus": 45,
+    "scene": ""
+   },
+   "43": {
+    "ent": "pair",
+    "focus": 45,
+    "scene": "",
+    "ground": "swapB"
+   },
+   "44": {
+    "ent": "pair",
+    "focus": 45,
+    "scene": ""
+   },
+   "45": {
+    "ent": "pair",
+    "focus": 45,
+    "scene": ""
+   }
+  },
+  "pins": {
+   "matt": "I",
+   "steph": "Stephen",
+   "hist": "books",
+   "novels": "novels",
+   "swapB": "books"
+  },
+  "pick": [
+   "swapB",
+   "novels",
+   "hist",
+   "steph",
+   "matt"
+  ]
+ },
+ "p4": {
+  "words": {
+   "0": {
+    "ent": "diana",
+    "focus": 2,
+    "scene": ""
+   },
+   "1": {
+    "ent": "",
+    "focus": 2,
+    "scene": "",
+    "play": false
+   },
+   "2": {
+    "ent": "dianaContext",
+    "focus": 2,
+    "scene": "",
+    "play": 0
+   },
+   "3": {
+    "ent": "",
+    "focus": 11,
+    "scene": "",
+    "play": false
+   },
+   "4": {
+    "ent": "dianaContext",
+    "focus": 11,
+    "scene": ""
+   },
+   "5": {
+    "ent": "friends2",
+    "focus": 8,
+    "scene": ""
+   },
+   "6": {
+    "ent": "friends2Context",
+    "focus": 8,
+    "scene": "",
+    "play": false
+   },
+   "7": {
+    "ent": "",
+    "focus": 8,
+    "scene": "",
+    "play": false
+   },
+   "8": {
+    "ent": "friends2Context",
+    "focus": 8,
+    "scene": ""
+   },
+   "9": {
+    "ent": "dianaContext",
+    "focus": 11,
+    "scene": "",
+    "play": false
+   },
+   "10": {
+    "ent": "dianaContext",
+    "focus": 11,
+    "scene": ""
+   },
+   "11": {
+    "ent": "dianaContext",
+    "focus": 11,
+    "scene": ""
+   },
+   "12": {
+    "ent": "diana",
+    "focus": 24,
+    "scene": "",
+    "card": "I think …：Diana 说出自己的看法，三个人围成一小圈。"
+   },
+   "13": {
+    "ent": "",
+    "focus": 24,
+    "scene": "",
+    "play": false,
+    "card": "I think …：Diana 说出自己的看法，三个人围成一小圈。"
+   },
+   "14": {
+    "ent": "trio",
+    "focus": 24,
+    "scene": ""
+   },
+   "15": {
+    "ent": "",
+    "focus": 19,
+    "scene": "",
+    "play": false
+   },
+   "16": {
+    "ent": "trio",
+    "focus": 19,
+    "scene": "",
+    "play": 14
+   },
+   "17": {
+    "ent": "trio",
+    "focus": 19,
+    "scene": ""
+   },
+   "18": {
+    "ent": "trio",
+    "focus": 19,
+    "scene": ""
+   },
+   "19": {
+    "ent": "trio",
+    "focus": 19,
+    "scene": ""
+   },
+   "20": {
+    "ent": "",
+    "focus": 24,
+    "scene": "",
+    "play": false
+   },
+   "21": {
+    "ent": "trio",
+    "focus": 24,
+    "scene": "",
+    "play": 20
+   },
+   "22": {
+    "ent": "trio",
+    "focus": 24,
+    "scene": "",
+    "ground": "trio"
+   },
+   "23": {
+    "ent": "trio",
+    "focus": 24,
+    "scene": ""
+   },
+   "24": {
+    "ent": "trio",
+    "focus": 24,
+    "scene": ""
+   },
+   "25": {
+    "ent": "",
+    "focus": 31,
+    "scene": "",
+    "play": false
+   },
+   "26": {
+    "ent": "",
+    "focus": 31,
+    "scene": "",
+    "play": false
+   },
+   "27": {
+    "ent": "diana",
+    "focus": 31,
+    "scene": ""
+   },
+   "28": {
+    "ent": "",
+    "focus": 31,
+    "scene": "",
+    "play": false
+   },
+   "29": {
+    "ent": "dianaContext",
+    "focus": 31,
+    "scene": ""
+   },
+   "30": {
+    "ent": "dianaContext",
+    "focus": 31,
+    "scene": ""
+   },
+   "31": {
+    "ent": "dianaContext",
+    "focus": 31,
+    "scene": ""
+   },
+   "32": {
+    "ent": "",
+    "focus": 39,
+    "scene": "",
+    "play": false
+   },
+   "33": {
+    "ent": "leiContext",
+    "focus": 39,
+    "scene": ""
+   },
+   "34": {
+    "ent": "leiContext",
+    "focus": 39,
+    "scene": ""
+   },
+   "35": {
+    "ent": "leiContext",
+    "focus": 39,
+    "scene": ""
+   },
+   "36": {
+    "ent": "lei",
+    "focus": 39,
+    "scene": ""
+   },
+   "37": {
+    "ent": "lei",
+    "focus": 39,
+    "scene": ""
+   },
+   "38": {
+    "ent": "",
+    "focus": 39,
+    "scene": "",
+    "play": false
+   },
+   "39": {
+    "ent": "leiContext",
+    "focus": 39,
+    "scene": ""
+   },
+   "40": {
+    "ent": "leiContext",
+    "focus": 47,
+    "scene": ""
+   },
+   "41": {
+    "ent": "leiContext",
+    "focus": 47,
+    "scene": "",
+    "play": false
+   },
+   "42": {
+    "ent": "laugh",
+    "focus": 47,
+    "scene": ""
+   },
+   "43": {
+    "ent": "laugh",
+    "focus": 47,
+    "scene": ""
+   },
+   "44": {
+    "ent": "laugh",
+    "focus": 47,
+    "scene": ""
+   },
+   "45": {
+    "ent": "",
+    "focus": 47,
+    "scene": "",
+    "play": false
+   },
+   "46": {
+    "ent": "laugh",
+    "focus": 47,
+    "scene": ""
+   },
+   "47": {
+    "ent": "",
+    "focus": 47,
+    "scene": "",
+    "play": false
+   },
+   "48": {
+    "ent": "leiContext",
+    "focus": 50,
+    "scene": "",
+    "ground": "diana"
+   },
+   "49": {
+    "ent": "leiContext",
+    "focus": 50,
+    "scene": "",
+    "ground": "diana"
+   },
+   "50": {
+    "ent": "leiContext",
+    "focus": 50,
+    "scene": ""
+   },
+   "51": {
+    "ent": "diana",
+    "focus": 55,
+    "scene": ""
+   },
+   "52": {
+    "ent": "",
+    "focus": 55,
+    "scene": "",
+    "play": false
+   },
+   "53": {
+    "ent": "dianaContext",
+    "focus": 55,
+    "scene": "",
+    "play": 51
+   },
+   "54": {
+    "ent": "dianaContext",
+    "focus": 55,
+    "scene": "",
+    "play": 51
+   },
+   "55": {
+    "ent": "dianaContext",
+    "focus": 55,
+    "scene": "",
+    "play": 51
+   },
+   "56": {
+    "ent": "",
+    "focus": 64,
+    "scene": "",
+    "play": false
+   },
+   "57": {
+    "ent": "diana",
+    "focus": 64,
+    "scene": ""
+   },
+   "58": {
+    "ent": "",
+    "focus": 64,
+    "scene": "",
+    "play": false
+   },
+   "59": {
+    "ent": "meet",
+    "focus": 64,
+    "scene": "",
+    "play": 59
+   },
+   "60": {
+    "ent": "crowdContext",
+    "focus": 64,
+    "scene": ""
+   },
+   "61": {
+    "ent": "crowd",
+    "focus": 64,
+    "scene": ""
+   },
+   "62": {
+    "ent": "",
+    "focus": 64,
+    "scene": "",
+    "play": false
+   },
+   "63": {
+    "ent": "",
+    "focus": 64,
+    "scene": "",
+    "play": false
+   },
+   "64": {
+    "ent": "meet",
+    "focus": 64,
+    "scene": ""
+   }
+  },
+  "pins": {
+   "diana": "I",
+   "lei": "Yuan Lei",
+   "friends2": "friends",
+   "crowd": "people"
+  },
+  "pick": [
+   "lei",
+   "diana",
+   "friends2",
+   "crowd"
+  ]
+ },
+ "p5": {
+  "words": {
+   "0": {
+    "ent": "diana",
+    "focus": 5,
+    "scene": ""
+   },
+   "1": {
+    "ent": "",
+    "focus": 5,
+    "scene": "",
+    "play": false
+   },
+   "2": {
+    "ent": "yongContext",
+    "focus": 5,
+    "scene": ""
+   },
+   "3": {
+    "ent": "yongContext",
+    "focus": 5,
+    "scene": ""
+   },
+   "4": {
+    "ent": "yongBox",
+    "focus": 5,
+    "scene": "",
+    "viz": "yong"
+   },
+   "5": {
+    "ent": "yongBox",
+    "focus": 5,
+    "scene": "",
+    "viz": "yong"
+   },
+   "6": {
+    "ent": "yongContext",
+    "focus": 13,
+    "scene": ""
+   },
+   "7": {
+    "ent": "",
+    "focus": 13,
+    "scene": "",
+    "play": false
+   },
+   "8": {
+    "ent": "",
+    "focus": 13,
+    "scene": "",
+    "play": false
+   },
+   "9": {
+    "ent": "yongContext",
+    "focus": 13,
+    "scene": ""
+   },
+   "10": {
+    "ent": "",
+    "focus": 13,
+    "scene": "",
+    "play": false
+   },
+   "11": {
+    "ent": "yongContext",
+    "focus": 13,
+    "scene": "",
+    "play": 11
+   },
+   "12": {
+    "ent": "yongContext",
+    "focus": 13,
+    "scene": ""
+   },
+   "13": {
+    "ent": "yongContext",
+    "focus": 13,
+    "scene": ""
+   },
+   "14": {
+    "ent": "",
+    "focus": 22,
+    "scene": "",
+    "play": false,
+    "card": "especially when …：尤其是在他觉得她做错的时候——他就直接指出来。"
+   },
+   "15": {
+    "ent": "",
+    "focus": 22,
+    "scene": "",
+    "play": false,
+    "card": "especially when …：尤其是在他觉得她做错的时候——他就直接指出来。"
+   },
+   "16": {
+    "ent": "yongContext",
+    "focus": 22,
+    "scene": ""
+   },
+   "17": {
+    "ent": "yongContext",
+    "focus": 22,
+    "scene": "",
+    "play": false
+   },
+   "18": {
+    "ent": "diana",
+    "focus": 22,
+    "scene": ""
+   },
+   "19": {
+    "ent": "",
+    "focus": 22,
+    "scene": "",
+    "play": false
+   },
+   "20": {
+    "ent": "wrongContext",
+    "focus": 22,
+    "scene": "",
+    "play": 18
+   },
+   "21": {
+    "ent": "wrongContext",
+    "focus": 22,
+    "scene": ""
+   },
+   "22": {
+    "ent": "wrong",
+    "focus": 22,
+    "scene": ""
+   },
+   "23": {
+    "ent": "diana",
+    "focus": 29,
+    "scene": ""
+   },
+   "24": {
+    "ent": "",
+    "focus": 29,
+    "scene": "",
+    "play": false
+   },
+   "25": {
+    "ent": "dianaContext",
+    "focus": 29,
+    "scene": ""
+   },
+   "26": {
+    "ent": "dianaContext",
+    "focus": 29,
+    "scene": ""
+   },
+   "27": {
+    "ent": "",
+    "focus": 29,
+    "scene": "",
+    "play": false
+   },
+   "28": {
+    "ent": "yongContext",
+    "focus": 29,
+    "scene": ""
+   },
+   "29": {
+    "ent": "",
+    "focus": 29,
+    "scene": "",
+    "play": false
+   },
+   "30": {
+    "ent": "",
+    "focus": 38,
+    "scene": "",
+    "play": false
+   },
+   "31": {
+    "ent": "diana",
+    "focus": 38,
+    "scene": ""
+   },
+   "32": {
+    "ent": "",
+    "focus": 38,
+    "scene": "",
+    "play": false
+   },
+   "33": {
+    "ent": "dianaContext",
+    "focus": 38,
+    "scene": ""
+   },
+   "34": {
+    "ent": "",
+    "focus": 38,
+    "scene": "",
+    "play": false
+   },
+   "35": {
+    "ent": "yongContext",
+    "focus": 38,
+    "scene": "",
+    "play": false
+   },
+   "36": {
+    "ent": "yongContext",
+    "focus": 38,
+    "scene": ""
+   },
+   "37": {
+    "ent": "yongContext",
+    "focus": 38,
+    "scene": ""
+   },
+   "38": {
+    "ent": "yongContext",
+    "focus": 38,
+    "scene": ""
+   }
+  },
+  "pins": {
+   "diana": "I",
+   "yongBox": "Zhang Yong",
+   "wrong": "mistake"
+  },
+  "pick": [
+   "wrong",
+   "yongBox",
+   "diana"
+  ]
+ }
+}

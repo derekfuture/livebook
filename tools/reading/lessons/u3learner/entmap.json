@@ -1,0 +1,2155 @@
+{
+ "p1": {
+  "words": {
+   "0": {
+    "ent": "everyone",
+    "focus": 0,
+    "scene": ""
+   },
+   "1": {
+    "ent": "lampsContext",
+    "focus": 3,
+    "scene": "",
+    "play": false
+   },
+   "2": {
+    "ent": "lampsContext",
+    "focus": 3,
+    "scene": ""
+   },
+   "3": {
+    "ent": "lamps",
+    "focus": 3,
+    "scene": ""
+   },
+   "4": {
+    "ent": "",
+    "focus": 5,
+    "scene": "",
+    "play": false
+   },
+   "5": {
+    "ent": "lampsContext",
+    "focus": 5,
+    "scene": "",
+    "play": false
+   },
+   "6": {
+    "ent": "s1",
+    "focus": 6,
+    "scene": ""
+   },
+   "7": {
+    "ent": "s1",
+    "focus": 11,
+    "scene": "",
+    "play": false
+   },
+   "8": {
+    "ent": "s1",
+    "focus": 11,
+    "scene": "",
+    "play": false
+   },
+   "9": {
+    "ent": "s1",
+    "focus": 11,
+    "scene": "",
+    "play": false
+   },
+   "10": {
+    "ent": "s1",
+    "focus": 11,
+    "scene": "",
+    "play": false
+   },
+   "11": {
+    "ent": "s1",
+    "focus": 11,
+    "scene": "",
+    "play": false
+   },
+   "12": {
+    "ent": "",
+    "focus": 13,
+    "scene": "",
+    "play": false,
+    "card": "will tell：路标亮起来，接着它指的那一段路铺开。"
+   },
+   "13": {
+    "ent": "road",
+    "focus": 21,
+    "scene": "",
+    "play": 13
+   },
+   "14": {
+    "ent": "hero",
+    "focus": 14,
+    "scene": ""
+   },
+   "15": {
+    "ent": "road",
+    "focus": 21,
+    "scene": "",
+    "play": 15
+   },
+   "16": {
+    "ent": "everyone",
+    "focus": 16,
+    "scene": ""
+   },
+   "17": {
+    "ent": "",
+    "focus": 21,
+    "scene": "",
+    "play": false,
+    "card": "anyone can become a successful learner：路标指着的那一段路铺开——这条路就是“成为成功的学习者”的路，谁都可以走。"
+   },
+   "18": {
+    "ent": "",
+    "focus": 21,
+    "scene": "",
+    "play": false,
+    "card": "anyone can become a successful learner：路标指着的那一段路铺开——这条路就是“成为成功的学习者”的路，谁都可以走。"
+   },
+   "19": {
+    "ent": "",
+    "focus": 21,
+    "scene": "",
+    "play": false,
+    "card": "anyone can become a successful learner：路标指着的那一段路铺开——这条路就是“成为成功的学习者”的路，谁都可以走。"
+   },
+   "20": {
+    "ent": "",
+    "focus": 21,
+    "scene": "",
+    "play": false,
+    "card": "anyone can become a successful learner：路标指着的那一段路铺开——这条路就是“成为成功的学习者”的路，谁都可以走。"
+   },
+   "21": {
+    "ent": "",
+    "focus": 21,
+    "scene": "",
+    "play": false,
+    "card": "anyone can become a successful learner：路标指着的那一段路铺开——这条路就是“成为成功的学习者”的路，谁都可以走。"
+   },
+   "22": {
+    "ent": "",
+    "focus": 28,
+    "scene": "",
+    "play": false,
+    "card": "However：和前一句对比——有几个人坐在起点不动了。"
+   },
+   "23": {
+    "ent": "sittersContext",
+    "focus": 27,
+    "scene": ""
+   },
+   "24": {
+    "ent": "sitters",
+    "focus": 27,
+    "scene": ""
+   },
+   "25": {
+    "ent": "",
+    "focus": 27,
+    "scene": "",
+    "play": false
+   },
+   "26": {
+    "ent": "",
+    "focus": 27,
+    "scene": "",
+    "play": false
+   },
+   "27": {
+    "ent": "sitLamps",
+    "focus": 28,
+    "scene": "",
+    "play": 23
+   },
+   "28": {
+    "ent": "",
+    "focus": 28,
+    "scene": "",
+    "play": false,
+    "card": "this：指上一句说的那件事（任何人都能成为成功的学习者）。"
+   },
+   "29": {
+    "ent": "",
+    "focus": 33,
+    "scene": "",
+    "play": false
+   },
+   "30": {
+    "ent": "sittersContext",
+    "focus": 33,
+    "scene": ""
+   },
+   "31": {
+    "ent": "sittersContext",
+    "focus": 33,
+    "scene": "",
+    "play": false
+   },
+   "32": {
+    "ent": "sittersContext",
+    "focus": 33,
+    "scene": ""
+   },
+   "33": {
+    "ent": "sittersContext",
+    "focus": 33,
+    "scene": "",
+    "play": false
+   }
+  },
+  "pins": {
+   "sitters": "students",
+   "lamps": "ability",
+   "hero": "you"
+  },
+  "pick": [
+   "hero",
+   "sitters",
+   "lamps"
+  ]
+ },
+ "p2": {
+  "words": {
+   "0": {
+    "ent": "s2",
+    "focus": 1,
+    "scene": ""
+   },
+   "1": {
+    "ent": "s2",
+    "focus": 2,
+    "scene": "",
+    "play": false
+   },
+   "2": {
+    "ent": "road",
+    "focus": 10,
+    "scene": "",
+    "play": 2
+   },
+   "3": {
+    "ent": "",
+    "focus": 10,
+    "scene": "",
+    "play": false,
+    "card": "the first key …：第一把“钥匙”——下面说的就是成长型思维。"
+   },
+   "4": {
+    "ent": "",
+    "focus": 10,
+    "scene": "",
+    "play": false,
+    "card": "the first key …：第一把“钥匙”——下面说的就是成长型思维。"
+   },
+   "5": {
+    "ent": "",
+    "focus": 10,
+    "scene": "",
+    "play": false,
+    "card": "the first key …：第一把“钥匙”——下面说的就是成长型思维。"
+   },
+   "6": {
+    "ent": "",
+    "focus": 10,
+    "scene": "",
+    "play": false,
+    "card": "the first key …：第一把“钥匙”——下面说的就是成长型思维。"
+   },
+   "7": {
+    "ent": "",
+    "focus": 10,
+    "scene": "",
+    "play": false,
+    "card": "the first key …：第一把“钥匙”——下面说的就是成长型思维。"
+   },
+   "8": {
+    "ent": "",
+    "focus": 10,
+    "scene": "",
+    "play": false,
+    "card": "the first key …：第一把“钥匙”——下面说的就是成长型思维。"
+   },
+   "9": {
+    "ent": "",
+    "focus": 10,
+    "scene": "",
+    "play": false,
+    "card": "the first key …：第一把“钥匙”——下面说的就是成长型思维。"
+   },
+   "10": {
+    "ent": "",
+    "focus": 10,
+    "scene": "",
+    "play": false,
+    "card": "the first key …：第一把“钥匙”——下面说的就是成长型思维。"
+   },
+   "11": {
+    "ent": "",
+    "focus": 16,
+    "scene": "",
+    "play": false,
+    "card": "is to have …：第一把钥匙就是具备成长型思维。"
+   },
+   "12": {
+    "ent": "",
+    "focus": 16,
+    "scene": "",
+    "play": false,
+    "card": "is to have …：第一把钥匙就是具备成长型思维。"
+   },
+   "13": {
+    "ent": "",
+    "focus": 16,
+    "scene": "",
+    "play": false,
+    "card": "is to have …：第一把钥匙就是具备成长型思维。"
+   },
+   "14": {
+    "ent": "lamp",
+    "focus": 16,
+    "scene": "",
+    "play": false
+   },
+   "15": {
+    "ent": "lamp",
+    "focus": 16,
+    "scene": ""
+   },
+   "16": {
+    "ent": "lamp",
+    "focus": 16,
+    "scene": ""
+   },
+   "17": {
+    "ent": "lamp",
+    "focus": 18,
+    "scene": ""
+   },
+   "18": {
+    "ent": "lamp",
+    "focus": 18,
+    "scene": "",
+    "play": false
+   },
+   "19": {
+    "ent": "",
+    "focus": 20,
+    "scene": "",
+    "play": false,
+    "card": "in part：在某种程度上（画面不另演）。"
+   },
+   "20": {
+    "ent": "",
+    "focus": 20,
+    "scene": "",
+    "play": false,
+    "card": "in part：在某种程度上（画面不另演）。"
+   },
+   "21": {
+    "ent": "lamp",
+    "focus": 23,
+    "scene": "",
+    "play": 21
+   },
+   "22": {
+    "ent": "lamp",
+    "focus": 23,
+    "scene": "",
+    "play": false
+   },
+   "23": {
+    "ent": "heroContext",
+    "focus": 23,
+    "scene": ""
+   },
+   "24": {
+    "ent": "lamp",
+    "focus": 26,
+    "scene": "",
+    "play": false
+   },
+   "25": {
+    "ent": "",
+    "focus": 26,
+    "scene": "",
+    "play": false,
+    "card": "It also means：它还意味着——下面三件事依次在坡上发生。"
+   },
+   "26": {
+    "ent": "",
+    "focus": 26,
+    "scene": "",
+    "play": false,
+    "card": "It also means：它还意味着——下面三件事依次在坡上发生。"
+   },
+   "27": {
+    "ent": "flagContext",
+    "focus": 28,
+    "scene": "",
+    "play": 27
+   },
+   "28": {
+    "ent": "flag",
+    "focus": 28,
+    "scene": ""
+   },
+   "29": {
+    "ent": "heroContext",
+    "focus": 30,
+    "scene": "",
+    "play": 29
+   },
+   "30": {
+    "ent": "heroContext",
+    "focus": 30,
+    "scene": "",
+    "play": false
+   },
+   "31": {
+    "ent": "",
+    "focus": 33,
+    "scene": "",
+    "play": false
+   },
+   "32": {
+    "ent": "boulderContext",
+    "focus": 33,
+    "scene": "",
+    "play": 32
+   },
+   "33": {
+    "ent": "boulder",
+    "focus": 33,
+    "scene": ""
+   },
+   "34": {
+    "ent": "heroContext",
+    "focus": 38,
+    "scene": ""
+   },
+   "35": {
+    "ent": "lamp",
+    "focus": 38,
+    "scene": "",
+    "play": false
+   },
+   "36": {
+    "ent": "lamp",
+    "focus": 38,
+    "scene": "",
+    "play": false
+   },
+   "37": {
+    "ent": "lamp",
+    "focus": 38,
+    "scene": "",
+    "play": false
+   },
+   "38": {
+    "ent": "lamp",
+    "focus": 38,
+    "scene": "",
+    "play": false
+   },
+   "39": {
+    "ent": "stoneContext",
+    "focus": 38,
+    "scene": "",
+    "play": 39
+   },
+   "40": {
+    "ent": "stone",
+    "focus": 38,
+    "scene": ""
+   },
+   "41": {
+    "ent": "sstContext",
+    "focus": 44,
+    "scene": "",
+    "play": false
+   },
+   "42": {
+    "ent": "sst",
+    "focus": 44,
+    "scene": ""
+   },
+   "43": {
+    "ent": "sstContext",
+    "focus": 44,
+    "scene": "",
+    "play": false
+   },
+   "44": {
+    "ent": "sstContext",
+    "focus": 44,
+    "scene": "",
+    "play": false
+   },
+   "45": {
+    "ent": "",
+    "focus": 51,
+    "scene": "",
+    "play": false,
+    "card": "as：因为——错误能教我们怎样进步，所以把错误看作学习的机会。"
+   },
+   "46": {
+    "ent": "sstContext",
+    "focus": 51,
+    "scene": ""
+   },
+   "47": {
+    "ent": "heroContext",
+    "focus": 51,
+    "scene": "",
+    "play": 45
+   },
+   "48": {
+    "ent": "heroContext",
+    "focus": 51,
+    "scene": ""
+   },
+   "49": {
+    "ent": "",
+    "focus": 51,
+    "scene": "",
+    "play": false,
+    "card": "how to improve：他站上那一级台阶，更高了。"
+   },
+   "50": {
+    "ent": "",
+    "focus": 51,
+    "scene": "",
+    "play": false,
+    "card": "how to improve：他站上那一级台阶，更高了。"
+   },
+   "51": {
+    "ent": "heroContext",
+    "focus": 51,
+    "scene": "",
+    "play": 45
+   }
+  },
+  "pins": {
+   "flag": "goals",
+   "boulder": "challenges",
+   "stone": "mistakes",
+   "sst": "chances"
+  },
+  "pick": [
+   "flag",
+   "boulder",
+   "stone",
+   "sst"
+  ]
+ },
+ "p3": {
+  "words": {
+   "0": {
+    "ent": "s3",
+    "focus": 2,
+    "scene": ""
+   },
+   "1": {
+    "ent": "",
+    "focus": 2,
+    "scene": "",
+    "play": false,
+    "card": "also：接着上一段说下一条。"
+   },
+   "2": {
+    "ent": "s3",
+    "focus": 3,
+    "scene": "",
+    "play": false
+   },
+   "3": {
+    "ent": "step0",
+    "focus": 8,
+    "scene": "",
+    "play": 3
+   },
+   "4": {
+    "ent": "step0",
+    "focus": 4,
+    "scene": ""
+   },
+   "5": {
+    "ent": "",
+    "focus": 8,
+    "scene": "",
+    "play": false,
+    "card": "is important for learning：练习对学习很重要。"
+   },
+   "6": {
+    "ent": "",
+    "focus": 8,
+    "scene": "",
+    "play": false,
+    "card": "is important for learning：练习对学习很重要。"
+   },
+   "7": {
+    "ent": "",
+    "focus": 8,
+    "scene": "",
+    "play": false,
+    "card": "is important for learning：练习对学习很重要。"
+   },
+   "8": {
+    "ent": "heroContext",
+    "focus": 8,
+    "scene": "",
+    "play": false
+   },
+   "9": {
+    "ent": "",
+    "focus": 12,
+    "scene": "",
+    "play": false,
+    "card": "the …, the …：越……，就越……——每练一次长出一级，他就上高一级。"
+   },
+   "10": {
+    "ent": "steps",
+    "focus": 12,
+    "scene": "",
+    "play": false
+   },
+   "11": {
+    "ent": "heroContext",
+    "focus": 12,
+    "scene": ""
+   },
+   "12": {
+    "ent": "steps",
+    "focus": 12,
+    "scene": "",
+    "play": 9
+   },
+   "13": {
+    "ent": "",
+    "focus": 16,
+    "scene": "",
+    "play": false,
+    "card": "the …, the …：越……，就越……——每练一次长出一级，他就上高一级。"
+   },
+   "14": {
+    "ent": "heroContext",
+    "focus": 16,
+    "scene": "",
+    "play": false
+   },
+   "15": {
+    "ent": "heroContext",
+    "focus": 16,
+    "scene": ""
+   },
+   "16": {
+    "ent": "heroContext",
+    "focus": 16,
+    "scene": "",
+    "play": 13
+   },
+   "17": {
+    "ent": "heroContext",
+    "focus": 18,
+    "scene": ""
+   },
+   "18": {
+    "ent": "heroContext",
+    "focus": 18,
+    "scene": "",
+    "play": false
+   },
+   "19": {
+    "ent": "heroContext",
+    "focus": 18,
+    "scene": "",
+    "play": false
+   },
+   "20": {
+    "ent": "",
+    "focus": 25,
+    "scene": "",
+    "play": false
+   },
+   "21": {
+    "ent": "steep",
+    "focus": 25,
+    "scene": "",
+    "play": 21
+   },
+   "22": {
+    "ent": "steep",
+    "focus": 25,
+    "scene": ""
+   },
+   "23": {
+    "ent": "steep",
+    "focus": 25,
+    "scene": ""
+   },
+   "24": {
+    "ent": "steep",
+    "focus": 25,
+    "scene": ""
+   },
+   "25": {
+    "ent": "steep",
+    "focus": 25,
+    "scene": ""
+   },
+   "26": {
+    "ent": "",
+    "focus": 31,
+    "scene": "",
+    "play": false,
+    "card": "Sometimes it is also important to …：有时候，得到指导也很重要。"
+   },
+   "27": {
+    "ent": "",
+    "focus": 31,
+    "scene": "",
+    "play": false,
+    "card": "Sometimes it is also important to …：有时候，得到指导也很重要。"
+   },
+   "28": {
+    "ent": "",
+    "focus": 31,
+    "scene": "",
+    "play": false,
+    "card": "Sometimes it is also important to …：有时候，得到指导也很重要。"
+   },
+   "29": {
+    "ent": "",
+    "focus": 31,
+    "scene": "",
+    "play": false,
+    "card": "Sometimes it is also important to …：有时候，得到指导也很重要。"
+   },
+   "30": {
+    "ent": "",
+    "focus": 31,
+    "scene": "",
+    "play": false,
+    "card": "Sometimes it is also important to …：有时候，得到指导也很重要。"
+   },
+   "31": {
+    "ent": "",
+    "focus": 31,
+    "scene": "",
+    "play": false,
+    "card": "Sometimes it is also important to …：有时候，得到指导也很重要。"
+   },
+   "32": {
+    "ent": "coachContext",
+    "focus": 39,
+    "scene": "",
+    "play": 36
+   },
+   "33": {
+    "ent": "coachContext",
+    "focus": 39,
+    "scene": ""
+   },
+   "34": {
+    "ent": "",
+    "focus": 39,
+    "scene": "",
+    "play": false,
+    "card": "from a teacher or a coach：来自老师或教练（画面里是一位教练）。"
+   },
+   "35": {
+    "ent": "",
+    "focus": 39,
+    "scene": "",
+    "play": false,
+    "card": "from a teacher or a coach：来自老师或教练（画面里是一位教练）。"
+   },
+   "37": {
+    "ent": "",
+    "focus": 39,
+    "scene": "",
+    "play": false,
+    "card": "from a teacher or a coach：来自老师或教练（画面里是一位教练）。"
+   },
+   "38": {
+    "ent": "",
+    "focus": 39,
+    "scene": "",
+    "play": false,
+    "card": "from a teacher or a coach：来自老师或教练（画面里是一位教练）。"
+   },
+   "36": {
+    "ent": "coachContext",
+    "focus": 39,
+    "scene": ""
+   },
+   "39": {
+    "ent": "coach",
+    "focus": 39,
+    "scene": ""
+   },
+   "40": {
+    "ent": "coachContext",
+    "focus": 42,
+    "scene": ""
+   },
+   "41": {
+    "ent": "",
+    "focus": 42,
+    "scene": "",
+    "play": false,
+    "card": "can：能够。"
+   },
+   "42": {
+    "ent": "coachContext",
+    "focus": 48,
+    "scene": "",
+    "play": 42
+   },
+   "43": {
+    "ent": "heroContext",
+    "focus": 48,
+    "scene": ""
+   },
+   "44": {
+    "ent": "coachContext",
+    "focus": 48,
+    "scene": "",
+    "play": false
+   },
+   "45": {
+    "ent": "coachContext",
+    "focus": 48,
+    "scene": "",
+    "play": false
+   },
+   "46": {
+    "ent": "coachContext",
+    "focus": 48,
+    "scene": "",
+    "play": false
+   },
+   "47": {
+    "ent": "coachContext",
+    "focus": 48,
+    "scene": "",
+    "play": 42
+   },
+   "48": {
+    "ent": "coachContext",
+    "focus": 48,
+    "scene": "",
+    "play": 42
+   },
+   "49": {
+    "ent": "",
+    "focus": 55,
+    "scene": "",
+    "play": false,
+    "card": "and：教练示范以后，又给他反馈和建议。"
+   },
+   "50": {
+    "ent": "heroCoach",
+    "focus": 55,
+    "scene": "",
+    "play": 49
+   },
+   "51": {
+    "ent": "heroContext",
+    "focus": 55,
+    "scene": ""
+   },
+   "52": {
+    "ent": "coachContext",
+    "focus": 55,
+    "scene": "",
+    "play": false
+   },
+   "53": {
+    "ent": "coachContext",
+    "focus": 55,
+    "scene": "",
+    "play": false
+   },
+   "54": {
+    "ent": "coachContext",
+    "focus": 55,
+    "scene": "",
+    "play": false
+   },
+   "55": {
+    "ent": "coachContext",
+    "focus": 55,
+    "scene": "",
+    "play": false
+   }
+  },
+  "pins": {
+   "coach": "coach"
+  },
+  "pick": [
+   "coach"
+  ]
+ },
+ "p4": {
+  "words": {
+   "0": {
+    "ent": "",
+    "focus": 1,
+    "scene": "",
+    "play": false,
+    "card": "In addition：此外——接着前面两段再说一条。"
+   },
+   "1": {
+    "ent": "",
+    "focus": 1,
+    "scene": "",
+    "play": false,
+    "card": "In addition：此外——接着前面两段再说一条。"
+   },
+   "2": {
+    "ent": "s4",
+    "focus": 3,
+    "scene": ""
+   },
+   "3": {
+    "ent": "s4",
+    "focus": 3,
+    "scene": "",
+    "play": false
+   },
+   "4": {
+    "ent": "road",
+    "focus": 9,
+    "scene": "",
+    "play": 4
+   },
+   "5": {
+    "ent": "",
+    "focus": 9,
+    "scene": "",
+    "play": false,
+    "card": "students learn more when …：学生在……的时候学得更多。"
+   },
+   "6": {
+    "ent": "",
+    "focus": 9,
+    "scene": "",
+    "play": false,
+    "card": "students learn more when …：学生在……的时候学得更多。"
+   },
+   "7": {
+    "ent": "",
+    "focus": 9,
+    "scene": "",
+    "play": false,
+    "card": "students learn more when …：学生在……的时候学得更多。"
+   },
+   "8": {
+    "ent": "",
+    "focus": 9,
+    "scene": "",
+    "play": false,
+    "card": "students learn more when …：学生在……的时候学得更多。"
+   },
+   "9": {
+    "ent": "",
+    "focus": 9,
+    "scene": "",
+    "play": false,
+    "card": "students learn more when …：学生在……的时候学得更多。"
+   },
+   "10": {
+    "ent": "group",
+    "focus": 19,
+    "scene": "",
+    "play": 13
+   },
+   "11": {
+    "ent": "group",
+    "focus": 19,
+    "scene": "",
+    "play": 13
+   },
+   "12": {
+    "ent": "group",
+    "focus": 19,
+    "scene": "",
+    "play": 13
+   },
+   "13": {
+    "ent": "peersContext",
+    "focus": 14,
+    "scene": ""
+   },
+   "14": {
+    "ent": "peers",
+    "focus": 14,
+    "scene": ""
+   },
+   "15": {
+    "ent": "peersContext",
+    "focus": 19,
+    "scene": ""
+   },
+   "16": {
+    "ent": "",
+    "focus": 19,
+    "scene": "",
+    "play": false,
+    "card": "are：是。"
+   },
+   "17": {
+    "ent": "peersContext",
+    "focus": 19,
+    "scene": ""
+   },
+   "18": {
+    "ent": "pBooks",
+    "focus": 19,
+    "scene": ""
+   },
+   "19": {
+    "ent": "pBooks",
+    "focus": 19,
+    "scene": ""
+   },
+   "20": {
+    "ent": "",
+    "focus": 23,
+    "scene": "",
+    "play": false,
+    "card": "First：第一个理由。"
+   },
+   "21": {
+    "ent": "",
+    "focus": 23,
+    "scene": "",
+    "play": false,
+    "card": "by being together：通过待在一起。"
+   },
+   "22": {
+    "ent": "",
+    "focus": 23,
+    "scene": "",
+    "play": false,
+    "card": "by being together：通过待在一起。"
+   },
+   "23": {
+    "ent": "group",
+    "focus": 23,
+    "scene": "",
+    "play": 20
+   },
+   "24": {
+    "ent": "group",
+    "focus": 28,
+    "scene": ""
+   },
+   "25": {
+    "ent": "",
+    "focus": 28,
+    "scene": "",
+    "play": false,
+    "card": "can：能够。"
+   },
+   "26": {
+    "ent": "grip",
+    "focus": 28,
+    "scene": "",
+    "play": false
+   },
+   "27": {
+    "ent": "grip",
+    "focus": 28,
+    "scene": "",
+    "play": 24
+   },
+   "28": {
+    "ent": "grip",
+    "focus": 28,
+    "scene": "",
+    "play": false
+   },
+   "29": {
+    "ent": "grip",
+    "focus": 28,
+    "scene": "",
+    "play": false
+   },
+   "30": {
+    "ent": "grip",
+    "focus": 28,
+    "scene": "",
+    "play": false
+   },
+   "31": {
+    "ent": "",
+    "focus": 40,
+    "scene": "",
+    "play": false,
+    "card": "Second：第二个理由。"
+   },
+   "32": {
+    "ent": "group",
+    "focus": 40,
+    "scene": ""
+   },
+   "33": {
+    "ent": "",
+    "focus": 40,
+    "scene": "",
+    "play": false,
+    "card": "are challenged：被激励（被动语态）。"
+   },
+   "34": {
+    "ent": "group",
+    "focus": 40,
+    "scene": "",
+    "play": 31
+   },
+   "35": {
+    "ent": "group",
+    "focus": 40,
+    "scene": "",
+    "play": false
+   },
+   "36": {
+    "ent": "group",
+    "focus": 40,
+    "scene": "",
+    "play": false
+   },
+   "37": {
+    "ent": "group",
+    "focus": 40,
+    "scene": "",
+    "play": false
+   },
+   "38": {
+    "ent": "group",
+    "focus": 40,
+    "scene": "",
+    "play": false
+   },
+   "39": {
+    "ent": "group",
+    "focus": 40,
+    "scene": "",
+    "play": false
+   },
+   "40": {
+    "ent": "group",
+    "focus": 40,
+    "scene": "",
+    "play": false
+   },
+   "41": {
+    "ent": "",
+    "focus": 48,
+    "scene": "",
+    "play": false,
+    "card": "This has been proven to …：这已经被证明能……（这 = 同学之间互相学习、互相激励）。"
+   },
+   "42": {
+    "ent": "",
+    "focus": 48,
+    "scene": "",
+    "play": false,
+    "card": "This has been proven to …：这已经被证明能……（这 = 同学之间互相学习、互相激励）。"
+   },
+   "43": {
+    "ent": "",
+    "focus": 48,
+    "scene": "",
+    "play": false,
+    "card": "This has been proven to …：这已经被证明能……（这 = 同学之间互相学习、互相激励）。"
+   },
+   "44": {
+    "ent": "",
+    "focus": 48,
+    "scene": "",
+    "play": false,
+    "card": "This has been proven to …：这已经被证明能……（这 = 同学之间互相学习、互相激励）。"
+   },
+   "45": {
+    "ent": "",
+    "focus": 48,
+    "scene": "",
+    "play": false,
+    "card": "This has been proven to …：这已经被证明能……（这 = 同学之间互相学习、互相激励）。"
+   },
+   "46": {
+    "ent": "pLamps",
+    "focus": 48,
+    "scene": "",
+    "play": 46
+   },
+   "47": {
+    "ent": "group",
+    "focus": 48,
+    "scene": ""
+   },
+   "48": {
+    "ent": "pLamps",
+    "focus": 48,
+    "scene": ""
+   }
+  },
+  "pins": {
+   "peers": "students"
+  },
+  "pick": [
+   "peers"
+  ]
+ },
+ "p5": {
+  "words": {
+   "0": {
+    "ent": "heroContext",
+    "focus": 1,
+    "scene": ""
+   },
+   "1": {
+    "ent": "hero",
+    "focus": 1,
+    "scene": ""
+   },
+   "2": {
+    "ent": "",
+    "focus": 3,
+    "scene": "",
+    "play": false,
+    "card": "also：又一条。"
+   },
+   "3": {
+    "ent": "mats",
+    "focus": 10,
+    "scene": "",
+    "play": false
+   },
+   "4": {
+    "ent": "mats",
+    "focus": 7,
+    "scene": ""
+   },
+   "5": {
+    "ent": "mats",
+    "focus": 7,
+    "scene": ""
+   },
+   "6": {
+    "ent": "mats",
+    "focus": 7,
+    "scene": ""
+   },
+   "7": {
+    "ent": "mats",
+    "focus": 7,
+    "scene": ""
+   },
+   "8": {
+    "ent": "heroContext",
+    "focus": 10,
+    "scene": ""
+   },
+   "9": {
+    "ent": "mats",
+    "focus": 10,
+    "scene": "",
+    "play": false
+   },
+   "10": {
+    "ent": "mats",
+    "focus": 10,
+    "scene": "",
+    "play": false
+   },
+   "11": {
+    "ent": "",
+    "focus": 14,
+    "scene": "",
+    "play": false,
+    "card": "In the 21st century：在 21 世纪（画面不另演）。"
+   },
+   "12": {
+    "ent": "",
+    "focus": 14,
+    "scene": "",
+    "play": false,
+    "card": "In the 21st century：在 21 世纪（画面不另演）。"
+   },
+   "13": {
+    "ent": "",
+    "focus": 14,
+    "scene": "",
+    "play": false,
+    "card": "In the 21st century：在 21 世纪（画面不另演）。"
+   },
+   "14": {
+    "ent": "",
+    "focus": 14,
+    "scene": "",
+    "play": false,
+    "card": "In the 21st century：在 21 世纪（画面不另演）。"
+   },
+   "15": {
+    "ent": "",
+    "focus": 17,
+    "scene": "",
+    "play": false,
+    "card": "this means：这意味着——下面说的新技术和资源。"
+   },
+   "16": {
+    "ent": "",
+    "focus": 17,
+    "scene": "",
+    "play": false,
+    "card": "this means：这意味着——下面说的新技术和资源。"
+   },
+   "17": {
+    "ent": "techContext",
+    "focus": 19,
+    "scene": "",
+    "play": false
+   },
+   "18": {
+    "ent": "techContext",
+    "focus": 19,
+    "scene": ""
+   },
+   "19": {
+    "ent": "tech",
+    "focus": 19,
+    "scene": ""
+   },
+   "20": {
+    "ent": "",
+    "focus": 21,
+    "scene": "",
+    "play": false,
+    "card": "and：和。"
+   },
+   "21": {
+    "ent": "res",
+    "focus": 21,
+    "scene": ""
+   },
+   "22": {
+    "ent": "",
+    "focus": 24,
+    "scene": "",
+    "play": false,
+    "card": "not just：不仅仅是课本。"
+   },
+   "23": {
+    "ent": "",
+    "focus": 24,
+    "scene": "",
+    "play": false,
+    "card": "not just：不仅仅是课本。"
+   },
+   "24": {
+    "ent": "books",
+    "focus": 24,
+    "scene": ""
+   },
+   "25": {
+    "ent": "",
+    "focus": 34,
+    "scene": "",
+    "play": false,
+    "card": "Since there are …：既然有那么多……"
+   },
+   "26": {
+    "ent": "",
+    "focus": 34,
+    "scene": "",
+    "play": false,
+    "card": "Since there are …：既然有那么多……"
+   },
+   "27": {
+    "ent": "",
+    "focus": 34,
+    "scene": "",
+    "play": false,
+    "card": "Since there are …：既然有那么多……"
+   },
+   "28": {
+    "ent": "screensContext",
+    "focus": 34,
+    "scene": ""
+   },
+   "29": {
+    "ent": "screensContext",
+    "focus": 34,
+    "scene": ""
+   },
+   "30": {
+    "ent": "screensContext",
+    "focus": 34,
+    "scene": ""
+   },
+   "31": {
+    "ent": "screens",
+    "focus": 34,
+    "scene": ""
+   },
+   "32": {
+    "ent": "screensContext",
+    "focus": 34,
+    "scene": "",
+    "play": false
+   },
+   "33": {
+    "ent": "screensContext",
+    "focus": 34,
+    "scene": "",
+    "play": false
+   },
+   "34": {
+    "ent": "screensContext",
+    "focus": 34,
+    "scene": "",
+    "play": false
+   },
+   "35": {
+    "ent": "",
+    "focus": 40,
+    "scene": "",
+    "play": false,
+    "card": "it is important to …：……很重要（it 是形式主语）。"
+   },
+   "36": {
+    "ent": "",
+    "focus": 40,
+    "scene": "",
+    "play": false,
+    "card": "it is important to …：……很重要（it 是形式主语）。"
+   },
+   "37": {
+    "ent": "",
+    "focus": 40,
+    "scene": "",
+    "play": false,
+    "card": "it is important to …：……很重要（it 是形式主语）。"
+   },
+   "38": {
+    "ent": "",
+    "focus": 40,
+    "scene": "",
+    "play": false,
+    "card": "it is important to …：……很重要（it 是形式主语）。"
+   },
+   "39": {
+    "ent": "heroContext",
+    "focus": 40,
+    "scene": "",
+    "play": 39
+   },
+   "40": {
+    "ent": "heroContext",
+    "focus": 40,
+    "scene": "",
+    "play": false
+   },
+   "41": {
+    "ent": "",
+    "focus": 48,
+    "scene": "",
+    "play": false,
+    "card": "and：和。"
+   },
+   "42": {
+    "ent": "bag",
+    "focus": 48,
+    "scene": "",
+    "play": 42
+   },
+   "43": {
+    "ent": "bag",
+    "focus": 48,
+    "scene": "",
+    "play": false
+   },
+   "44": {
+    "ent": "",
+    "focus": 48,
+    "scene": "",
+    "play": false,
+    "card": "what and how：学什么、怎么学——他挑了几样放进背包，其余的留下。"
+   },
+   "45": {
+    "ent": "",
+    "focus": 48,
+    "scene": "",
+    "play": false,
+    "card": "what and how：学什么、怎么学——他挑了几样放进背包，其余的留下。"
+   },
+   "46": {
+    "ent": "",
+    "focus": 48,
+    "scene": "",
+    "play": false,
+    "card": "what and how：学什么、怎么学——他挑了几样放进背包，其余的留下。"
+   },
+   "47": {
+    "ent": "heroContext",
+    "focus": 48,
+    "scene": ""
+   },
+   "48": {
+    "ent": "heroContext",
+    "focus": 48,
+    "scene": "",
+    "play": false
+   },
+   "49": {
+    "ent": "bag",
+    "focus": 51,
+    "scene": "",
+    "play": 49
+   },
+   "50": {
+    "ent": "bag",
+    "focus": 51,
+    "scene": "",
+    "play": false
+   },
+   "51": {
+    "ent": "bag",
+    "focus": 51,
+    "scene": "",
+    "play": false
+   },
+   "52": {
+    "ent": "",
+    "focus": 56,
+    "scene": "",
+    "play": false,
+    "card": "the best tools and resources：背包里装着他挑好的东西。"
+   },
+   "53": {
+    "ent": "",
+    "focus": 56,
+    "scene": "",
+    "play": false,
+    "card": "the best tools and resources：背包里装着他挑好的东西。"
+   },
+   "55": {
+    "ent": "",
+    "focus": 56,
+    "scene": "",
+    "play": false,
+    "card": "the best tools and resources：背包里装着他挑好的东西。"
+   },
+   "54": {
+    "ent": "bag",
+    "focus": 56,
+    "scene": ""
+   },
+   "56": {
+    "ent": "bag",
+    "focus": 56,
+    "scene": ""
+   },
+   "57": {
+    "ent": "",
+    "focus": 61,
+    "scene": "",
+    "play": false,
+    "card": "to learn …：为了学得聪明、高效。"
+   },
+   "58": {
+    "ent": "heroContext",
+    "focus": 61,
+    "scene": "",
+    "play": 57
+   },
+   "59": {
+    "ent": "heroContext",
+    "focus": 61,
+    "scene": "",
+    "play": false
+   },
+   "60": {
+    "ent": "heroContext",
+    "focus": 61,
+    "scene": "",
+    "play": false
+   },
+   "61": {
+    "ent": "heroContext",
+    "focus": 61,
+    "scene": "",
+    "play": false
+   }
+  },
+  "pins": {
+   "books": "textbooks",
+   "tech": "technology",
+   "res": "resources",
+   "screens": "materials",
+   "hero": "learners"
+  },
+  "pick": [
+   "books",
+   "tech",
+   "res",
+   "screens",
+   "hero"
+  ]
+ },
+ "p6": {
+  "words": {
+   "0": {
+    "ent": "",
+    "focus": 9,
+    "scene": "",
+    "play": false,
+    "card": "Finally：最后一条。"
+   },
+   "1": {
+    "ent": "heroContext",
+    "focus": 2,
+    "scene": ""
+   },
+   "2": {
+    "ent": "heroContext",
+    "focus": 2,
+    "scene": ""
+   },
+   "3": {
+    "ent": "",
+    "focus": 9,
+    "scene": "",
+    "play": false,
+    "card": "see learning as part of daily life：把学习看作日常生活的一部分（画面里他接着往前走）。"
+   },
+   "4": {
+    "ent": "",
+    "focus": 9,
+    "scene": "",
+    "play": false,
+    "card": "see learning as part of daily life：把学习看作日常生活的一部分（画面里他接着往前走）。"
+   },
+   "5": {
+    "ent": "",
+    "focus": 9,
+    "scene": "",
+    "play": false,
+    "card": "see learning as part of daily life：把学习看作日常生活的一部分（画面里他接着往前走）。"
+   },
+   "6": {
+    "ent": "",
+    "focus": 9,
+    "scene": "",
+    "play": false,
+    "card": "see learning as part of daily life：把学习看作日常生活的一部分（画面里他接着往前走）。"
+   },
+   "7": {
+    "ent": "",
+    "focus": 9,
+    "scene": "",
+    "play": false,
+    "card": "see learning as part of daily life：把学习看作日常生活的一部分（画面里他接着往前走）。"
+   },
+   "8": {
+    "ent": "",
+    "focus": 9,
+    "scene": "",
+    "play": false,
+    "card": "see learning as part of daily life：把学习看作日常生活的一部分（画面里他接着往前走）。"
+   },
+   "9": {
+    "ent": "",
+    "focus": 9,
+    "scene": "",
+    "play": false,
+    "card": "see learning as part of daily life：把学习看作日常生活的一部分（画面里他接着往前走）。"
+   },
+   "10": {
+    "ent": "",
+    "focus": 22,
+    "scene": "",
+    "play": false,
+    "card": "It is something they will do …：这是他们会一直做的事。"
+   },
+   "11": {
+    "ent": "",
+    "focus": 22,
+    "scene": "",
+    "play": false,
+    "card": "It is something they will do …：这是他们会一直做的事。"
+   },
+   "12": {
+    "ent": "",
+    "focus": 22,
+    "scene": "",
+    "play": false,
+    "card": "It is something they will do …：这是他们会一直做的事。"
+   },
+   "13": {
+    "ent": "",
+    "focus": 22,
+    "scene": "",
+    "play": false,
+    "card": "It is something they will do …：这是他们会一直做的事。"
+   },
+   "14": {
+    "ent": "",
+    "focus": 22,
+    "scene": "",
+    "play": false,
+    "card": "It is something they will do …：这是他们会一直做的事。"
+   },
+   "15": {
+    "ent": "",
+    "focus": 22,
+    "scene": "",
+    "play": false,
+    "card": "It is something they will do …：这是他们会一直做的事。"
+   },
+   "16": {
+    "ent": "",
+    "focus": 22,
+    "scene": "",
+    "play": false,
+    "card": "even after they leave school：甚至离开学校以后（画面不另演，下一句的白发老人就是“老了也在学”）。"
+   },
+   "17": {
+    "ent": "",
+    "focus": 22,
+    "scene": "",
+    "play": false,
+    "card": "even after they leave school：甚至离开学校以后（画面不另演，下一句的白发老人就是“老了也在学”）。"
+   },
+   "18": {
+    "ent": "",
+    "focus": 22,
+    "scene": "",
+    "play": false,
+    "card": "even after they leave school：甚至离开学校以后（画面不另演，下一句的白发老人就是“老了也在学”）。"
+   },
+   "19": {
+    "ent": "",
+    "focus": 22,
+    "scene": "",
+    "play": false,
+    "card": "even after they leave school：甚至离开学校以后（画面不另演，下一句的白发老人就是“老了也在学”）。"
+   },
+   "20": {
+    "ent": "",
+    "focus": 22,
+    "scene": "",
+    "play": false,
+    "card": "even after they leave school：甚至离开学校以后（画面不另演，下一句的白发老人就是“老了也在学”）。"
+   },
+   "21": {
+    "ent": "",
+    "focus": 22,
+    "scene": "",
+    "play": false,
+    "card": "even after they leave school：甚至离开学校以后（画面不另演，下一句的白发老人就是“老了也在学”）。"
+   },
+   "22": {
+    "ent": "",
+    "focus": 22,
+    "scene": "",
+    "play": false,
+    "card": "even after they leave school：甚至离开学校以后（画面不另演，下一句的白发老人就是“老了也在学”）。"
+   },
+   "23": {
+    "ent": "",
+    "focus": 26,
+    "scene": "",
+    "play": false,
+    "card": "when they are old：老了的时候。"
+   },
+   "24": {
+    "ent": "oldContext",
+    "focus": 26,
+    "scene": ""
+   },
+   "25": {
+    "ent": "",
+    "focus": 26,
+    "scene": "",
+    "play": false,
+    "card": "when they are old：老了的时候。"
+   },
+   "26": {
+    "ent": "old",
+    "focus": 26,
+    "scene": ""
+   },
+   "27": {
+    "ent": "",
+    "focus": 33,
+    "scene": "",
+    "play": false,
+    "card": "As：当……的时候。"
+   },
+   "28": {
+    "ent": "hero",
+    "focus": 33,
+    "scene": ""
+   },
+   "29": {
+    "ent": "heroContext",
+    "focus": 33,
+    "scene": "",
+    "play": 29
+   },
+   "30": {
+    "ent": "",
+    "focus": 33,
+    "scene": "",
+    "play": false,
+    "card": "on your learning journey：在学习的路上。"
+   },
+   "31": {
+    "ent": "",
+    "focus": 33,
+    "scene": "",
+    "play": false,
+    "card": "on your learning journey：在学习的路上。"
+   },
+   "32": {
+    "ent": "",
+    "focus": 33,
+    "scene": "",
+    "play": false,
+    "card": "on your learning journey：在学习的路上。"
+   },
+   "33": {
+    "ent": "road",
+    "focus": 33,
+    "scene": ""
+   },
+   "34": {
+    "ent": "hero",
+    "focus": 42,
+    "scene": ""
+   },
+   "35": {
+    "ent": "",
+    "focus": 42,
+    "scene": "",
+    "play": false,
+    "card": "should try to：应该尽量。"
+   },
+   "36": {
+    "ent": "",
+    "focus": 42,
+    "scene": "",
+    "play": false,
+    "card": "should try to：应该尽量。"
+   },
+   "37": {
+    "ent": "",
+    "focus": 42,
+    "scene": "",
+    "play": false,
+    "card": "should try to：应该尽量。"
+   },
+   "38": {
+    "ent": "heroContext",
+    "focus": 42,
+    "scene": "",
+    "play": 38
+   },
+   "39": {
+    "ent": "",
+    "focus": 42,
+    "scene": "",
+    "play": false,
+    "card": "at your own speed：他放慢下来，按自己的步子走。"
+   },
+   "40": {
+    "ent": "",
+    "focus": 42,
+    "scene": "",
+    "play": false,
+    "card": "at your own speed：他放慢下来，按自己的步子走。"
+   },
+   "41": {
+    "ent": "",
+    "focus": 42,
+    "scene": "",
+    "play": false,
+    "card": "at your own speed：他放慢下来，按自己的步子走。"
+   },
+   "42": {
+    "ent": "heroContext",
+    "focus": 42,
+    "scene": "",
+    "play": false
+   },
+   "43": {
+    "ent": "",
+    "focus": 46,
+    "scene": "",
+    "play": false,
+    "card": "and enjoy the trip：看看路边的风景。"
+   },
+   "44": {
+    "ent": "heroContext",
+    "focus": 46,
+    "scene": "",
+    "play": 44
+   },
+   "45": {
+    "ent": "",
+    "focus": 46,
+    "scene": "",
+    "play": false,
+    "card": "and enjoy the trip：看看路边的风景。"
+   },
+   "46": {
+    "ent": "heroContext",
+    "focus": 46,
+    "scene": "",
+    "play": false
+   },
+   "47": {
+    "ent": "",
+    "focus": 49,
+    "scene": "",
+    "play": false,
+    "card": "Never：永远不要。"
+   },
+   "48": {
+    "ent": "lamp",
+    "focus": 49,
+    "scene": "",
+    "play": 47
+   },
+   "49": {
+    "ent": "lamp",
+    "focus": 49,
+    "scene": "",
+    "play": false
+   },
+   "50": {
+    "ent": "",
+    "focus": 57,
+    "scene": "",
+    "play": false,
+    "card": "The road ahead of you may be long：前面的路一直铺下去。"
+   },
+   "51": {
+    "ent": "road",
+    "focus": 57,
+    "scene": ""
+   },
+   "52": {
+    "ent": "road",
+    "focus": 57,
+    "scene": "",
+    "ground": "hero"
+   },
+   "53": {
+    "ent": "",
+    "focus": 57,
+    "scene": "",
+    "play": false,
+    "card": "The road ahead of you may be long：前面的路一直铺下去。"
+   },
+   "54": {
+    "ent": "hero",
+    "focus": 57,
+    "scene": ""
+   },
+   "55": {
+    "ent": "",
+    "focus": 57,
+    "scene": "",
+    "play": false,
+    "card": "The road ahead of you may be long：前面的路一直铺下去。"
+   },
+   "56": {
+    "ent": "",
+    "focus": 57,
+    "scene": "",
+    "play": false,
+    "card": "The road ahead of you may be long：前面的路一直铺下去。"
+   },
+   "57": {
+    "ent": "road",
+    "focus": 57,
+    "scene": ""
+   },
+   "58": {
+    "ent": "",
+    "focus": 64,
+    "scene": "",
+    "play": false,
+    "card": "and may have：还可能有……"
+   },
+   "59": {
+    "ent": "",
+    "focus": 64,
+    "scene": "",
+    "play": false,
+    "card": "and may have：还可能有……"
+   },
+   "60": {
+    "ent": "",
+    "focus": 64,
+    "scene": "",
+    "play": false,
+    "card": "and may have：还可能有……"
+   },
+   "61": {
+    "ent": "mtnContext",
+    "focus": 62,
+    "scene": ""
+   },
+   "62": {
+    "ent": "mtn",
+    "focus": 62,
+    "scene": ""
+   },
+   "63": {
+    "ent": "",
+    "focus": 64,
+    "scene": "",
+    "play": false,
+    "card": "and：和。"
+   },
+   "64": {
+    "ent": "valleys",
+    "focus": 64,
+    "scene": ""
+   },
+   "65": {
+    "ent": "",
+    "focus": 70,
+    "scene": "",
+    "play": false,
+    "card": "but it also has：但它也有……"
+   },
+   "66": {
+    "ent": "road",
+    "focus": 70,
+    "scene": ""
+   },
+   "67": {
+    "ent": "",
+    "focus": 70,
+    "scene": "",
+    "play": false,
+    "card": "but it also has：但它也有……"
+   },
+   "68": {
+    "ent": "",
+    "focus": 70,
+    "scene": "",
+    "play": false,
+    "card": "but it also has：但它也有……"
+   },
+   "69": {
+    "ent": "endContext",
+    "focus": 70,
+    "scene": ""
+   },
+   "70": {
+    "ent": "end",
+    "focus": 70,
+    "scene": ""
+   },
+   "71": {
+    "ent": "hero",
+    "focus": 75,
+    "scene": ""
+   },
+   "72": {
+    "ent": "",
+    "focus": 75,
+    "scene": "",
+    "play": false,
+    "card": "will find：会找到。"
+   },
+   "73": {
+    "ent": "",
+    "focus": 75,
+    "scene": "",
+    "play": false,
+    "card": "will find：会找到。"
+   },
+   "74": {
+    "ent": "heroContext",
+    "focus": 75,
+    "scene": ""
+   },
+   "75": {
+    "ent": "heroContext",
+    "focus": 75,
+    "scene": ""
+   },
+   "76": {
+    "ent": "",
+    "focus": 81,
+    "scene": "",
+    "play": false,
+    "card": "in living a life with learning：过一种有学习相伴的生活。"
+   },
+   "77": {
+    "ent": "",
+    "focus": 81,
+    "scene": "",
+    "play": false,
+    "card": "in living a life with learning：过一种有学习相伴的生活。"
+   },
+   "78": {
+    "ent": "",
+    "focus": 81,
+    "scene": "",
+    "play": false,
+    "card": "in living a life with learning：过一种有学习相伴的生活。"
+   },
+   "79": {
+    "ent": "",
+    "focus": 81,
+    "scene": "",
+    "play": false,
+    "card": "in living a life with learning：过一种有学习相伴的生活。"
+   },
+   "80": {
+    "ent": "",
+    "focus": 81,
+    "scene": "",
+    "play": false,
+    "card": "in living a life with learning：过一种有学习相伴的生活。"
+   },
+   "81": {
+    "ent": "",
+    "focus": 81,
+    "scene": "",
+    "play": false,
+    "card": "in living a life with learning：过一种有学习相伴的生活。"
+   }
+  },
+  "pins": {
+   "hero": "you",
+   "old": "old",
+   "end": "treasure",
+   "mtn": "mountains",
+   "valleys": "valleys"
+  },
+  "pick": [
+   "old",
+   "hero",
+   "end",
+   "mtn"
+  ]
+ }
+}

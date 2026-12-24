@@ -1,0 +1,5787 @@
+{
+ "p1": {
+  "0": {
+   "w": "It’s",
+   "pos": "pron",
+   "posL": "Pronoun + Linking Verb · 代词 + 系动词（it is 的缩写）",
+   "ipa": "/ɪts/",
+   "mean": "（它）是",
+   "se": "形式主语＋系动词",
+   "lk": [
+    [
+     4,
+     "real subject · 真正的主语",
+     "to hear from you",
+     "真正的主语"
+    ],
+    [
+     2,
+     "predicative · 表语"
+    ]
+   ],
+   "ch": "It’s great to do sth 做某事真好",
+   "wb": "it 是形式主语，真正的主语是后面的 to hear from you"
+  },
+  "1": {
+   "w": "so",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/səʊ/",
+   "mean": "这么；非常",
+   "se": "状语",
+   "lk": [
+    [
+     2,
+     "predicative · 表语"
+    ]
+   ],
+   "wb": "so + 形容词：加强语气（这里后面没有 that，不是 so … that）"
+  },
+  "2": {
+   "w": "great",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/ɡreɪt/",
+   "mean": "好极了的",
+   "se": "表语",
+   "lk": [
+    [
+     0,
+     "formal subject · 形式主语"
+    ],
+    [
+     1,
+     "adverbial · 状语"
+    ]
+   ]
+  },
+  "3": {
+   "w": "to",
+   "pos": "part",
+   "posL": "Infinitive Marker · 不定式符号",
+   "ipa": "/tə/",
+   "mean": "（不定式符号）",
+   "se": "不定式",
+   "lk": [
+    [
+     4,
+     "real subject · 真正的主语",
+     "to hear from you",
+     "真正的主语"
+    ]
+   ]
+  },
+  "4": {
+   "w": "hear",
+   "pos": "verb",
+   "posL": "Verb · 动词原形（不定式）",
+   "ipa": "/hɪə/",
+   "mean": "听到；收到（消息）",
+   "se": "真正的主语",
+   "lk": [
+    [
+     3,
+     "infinitive · 不定式"
+    ],
+    [
+     5,
+     "preposition · 介词"
+    ],
+    [
+     6,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     0,
+     "formal subject · 形式主语"
+    ]
+   ],
+   "ch": "hear from sb 收到某人的来信；得到某人的消息"
+  },
+  "5": {
+   "w": "from",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/frəm/",
+   "mean": "从（某人那里）",
+   "se": "介词",
+   "lk": [
+    [
+     6,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     4,
+     "real subject · 真正的主语"
+    ]
+   ],
+   "ch": "hear from sb 收到某人的来信；得到某人的消息"
+  },
+  "6": {
+   "w": "you.",
+   "pos": "pron",
+   "posL": "Object Pronoun · 宾格代词",
+   "ipa": "/juː/",
+   "mean": "你（Diana，收信的人）",
+   "se": "介词宾语",
+   "lk": [
+    [
+     5,
+     "preposition · 介词"
+    ]
+   ]
+  },
+  "7": {
+   "w": "Life",
+   "pos": "noun",
+   "posL": "Noun (Uncountable) · 不可数名词",
+   "ipa": "/laɪf/",
+   "mean": "生活",
+   "se": "主语",
+   "lk": [
+    [
+     9,
+     "attribute · 定语",
+     "in Paris",
+     "定语"
+    ],
+    [
+     10,
+     "linking verb · 系动词"
+    ]
+   ]
+  },
+  "8": {
+   "w": "in",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/ɪn/",
+   "mean": "在",
+   "se": "介词",
+   "lk": [
+    [
+     9,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     7,
+     "subject · 主语"
+    ]
+   ]
+  },
+  "9": {
+   "w": "Paris",
+   "pos": "noun",
+   "posL": "Proper Noun · 专有名词",
+   "ipa": "/ˈpærɪs/",
+   "mean": "巴黎（法国首都）",
+   "se": "介词宾语",
+   "lk": [
+    [
+     8,
+     "preposition · 介词"
+    ],
+    [
+     7,
+     "subject · 主语"
+    ]
+   ],
+   "wb": "Life in Paris：in Paris 修饰 life，在巴黎的生活"
+  },
+  "10": {
+   "w": "is",
+   "pos": "verb",
+   "posL": "Linking Verb (Present Tense) · 系动词（一般现在时）",
+   "ipa": "/ɪz/",
+   "mean": "是",
+   "se": "系动词",
+   "lk": [
+    [
+     7,
+     "subject · 主语"
+    ],
+    [
+     12,
+     "predicative · 表语"
+    ]
+   ]
+  },
+  "11": {
+   "w": "pretty",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/ˈprɪti/",
+   "mean": "相当；挺",
+   "se": "状语",
+   "lk": [
+    [
+     12,
+     "predicative · 表语"
+    ]
+   ],
+   "ch": "pretty good 挺好的",
+   "wb": "pretty 作副词修饰形容词，意思是“相当”，不是“漂亮”"
+  },
+  "12": {
+   "w": "good!",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/ɡʊd/",
+   "mean": "好的",
+   "se": "表语",
+   "lk": [
+    [
+     10,
+     "linking verb · 系动词"
+    ],
+    [
+     11,
+     "adverbial · 状语"
+    ]
+   ]
+  },
+  "13": {
+   "w": "I",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/aɪ/",
+   "mean": "我（Nancy，写信的人）",
+   "se": "主语",
+   "lk": [
+    [
+     14,
+     "linking verb · 系动词"
+    ]
+   ]
+  },
+  "14": {
+   "w": "was",
+   "pos": "verb",
+   "posL": "Linking Verb (Past Tense) · 系动词过去式",
+   "ipa": "/wɒz/",
+   "mean": "是",
+   "se": "系动词",
+   "lk": [
+    [
+     13,
+     "subject · 主语"
+    ],
+    [
+     17,
+     "predicative · 表语"
+    ]
+   ]
+  },
+  "15": {
+   "w": "a",
+   "pos": "det",
+   "posL": "Indefinite Article · 不定冠词",
+   "ipa": "/ə/",
+   "mean": "（a little 有点儿）",
+   "se": "状语",
+   "lk": [
+    [
+     16,
+     "adverbial · 状语",
+     "a little",
+     "状语"
+    ],
+    [
+     17,
+     "predicative · 表语"
+    ]
+   ],
+   "ch": "a little 有点儿；稍微"
+  },
+  "16": {
+   "w": "little",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/ˈlɪtl/",
+   "mean": "（a little 有点儿）",
+   "se": "状语",
+   "lk": [
+    [
+     15,
+     "adverbial · 状语",
+     "a little",
+     "状语"
+    ],
+    [
+     17,
+     "predicative · 表语"
+    ]
+   ],
+   "ch": "a little 有点儿；稍微"
+  },
+  "17": {
+   "w": "lonely",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/ˈləʊnli/",
+   "mean": "孤单的；寂寞的",
+   "se": "表语",
+   "lk": [
+    [
+     14,
+     "linking verb · 系动词"
+    ],
+    [
+     16,
+     "adverbial · 状语",
+     "a little",
+     "状语"
+    ],
+    [
+     19,
+     "time adverbial · 时间状语",
+     "at first",
+     "时间状语"
+    ]
+   ],
+   "wb": "lone（单独的）+ -ly → 形容词 lonely"
+  },
+  "18": {
+   "w": "at",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/ət/",
+   "mean": "（at first 起初）",
+   "se": "介词",
+   "lk": [
+    [
+     19,
+     "time adverbial · 时间状语",
+     "at first",
+     "时间状语"
+    ],
+    [
+     17,
+     "predicative · 表语"
+    ]
+   ],
+   "ch": "at first 起初；起先"
+  },
+  "19": {
+   "w": "first,",
+   "pos": "noun",
+   "posL": "Noun · 名词",
+   "ipa": "/fɜːst/",
+   "mean": "（at first 起初）",
+   "se": "介词宾语",
+   "lk": [
+    [
+     18,
+     "preposition · 介词"
+    ],
+    [
+     17,
+     "predicative · 表语"
+    ]
+   ],
+   "ch": "at first 起初；起先",
+   "wb": "说的是刚到巴黎那一阵；后面的 but 转到现在"
+  },
+  "20": {
+   "w": "but",
+   "pos": "conj",
+   "posL": "Coordinating Conjunction · 并列连词（表转折）",
+   "ipa": "/bət/",
+   "mean": "但是",
+   "se": "连词",
+   "lk": [
+    [
+     17,
+     "predicative · 表语"
+    ],
+    [
+     22,
+     "predicate · 谓语"
+    ]
+   ],
+   "wb": "but 连接前后两个分句：一开始孤单，但现在开始交朋友了"
+  },
+  "21": {
+   "w": "I’m",
+   "pos": "pron",
+   "posL": "Pronoun + Auxiliary Verb · 代词 + 助动词（I am 的缩写）",
+   "ipa": "/aɪm/",
+   "mean": "我（正在）",
+   "se": "主语＋助动词",
+   "lk": [
+    [
+     22,
+     "predicate · 谓语"
+    ]
+   ],
+   "wb": "I’m starting …：现在进行时，说眼下正开始的事"
+  },
+  "22": {
+   "w": "starting",
+   "pos": "verb",
+   "posL": "Verb (-ing Form) · 动词 -ing 形式（现在分词）",
+   "ipa": "/ˈstɑːtɪŋ/",
+   "mean": "开始",
+   "se": "谓语",
+   "lk": [
+    [
+     21,
+     "subject · 主语"
+    ],
+    [
+     24,
+     "object · 宾语",
+     "to make some friends",
+     "宾语"
+    ]
+   ],
+   "ch": "start to do sth 开始做某事"
+  },
+  "23": {
+   "w": "to",
+   "pos": "part",
+   "posL": "Infinitive Marker · 不定式符号",
+   "ipa": "/tə/",
+   "mean": "（不定式符号）",
+   "se": "不定式",
+   "lk": [
+    [
+     24,
+     "object · 宾语",
+     "to make some friends",
+     "宾语"
+    ]
+   ]
+  },
+  "24": {
+   "w": "make",
+   "pos": "verb",
+   "posL": "Verb · 动词原形（不定式）",
+   "ipa": "/meɪk/",
+   "mean": "交（朋友）",
+   "se": "宾语",
+   "lk": [
+    [
+     23,
+     "infinitive · 不定式"
+    ],
+    [
+     26,
+     "object · 宾语"
+    ],
+    [
+     22,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "make friends 交朋友"
+  },
+  "25": {
+   "w": "some",
+   "pos": "det",
+   "posL": "Determiner · 限定词",
+   "ipa": "/səm/",
+   "mean": "一些",
+   "se": "限定词",
+   "lk": [
+    [
+     26,
+     "object · 宾语"
+    ]
+   ]
+  },
+  "26": {
+   "w": "friends.",
+   "pos": "noun",
+   "posL": "Noun (Plural) · 可数名词复数",
+   "ipa": "/frendz/",
+   "mean": "朋友",
+   "se": "宾语",
+   "lk": [
+    [
+     24,
+     "object · 宾语"
+    ],
+    [
+     25,
+     "determiner · 限定词"
+    ]
+   ],
+   "ch": "make friends 交朋友"
+  },
+  "27": {
+   "w": "They",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/ðeɪ/",
+   "mean": "他们（她新交的朋友）",
+   "se": "主语",
+   "lk": [
+    [
+     28,
+     "predicate · 谓语"
+    ],
+    [
+     26,
+     "referent · 指代对象"
+    ]
+   ]
+  },
+  "28": {
+   "w": "helped",
+   "pos": "verb",
+   "posL": "Verb (Past Tense) · 动词过去式",
+   "ipa": "/helpt/",
+   "mean": "帮助",
+   "se": "谓语",
+   "lk": [
+    [
+     27,
+     "subject · 主语"
+    ],
+    [
+     29,
+     "object · 宾语"
+    ],
+    [
+     31,
+     "object complement · 宾语补足语",
+     "to learn more",
+     "宾语补足语"
+    ]
+   ],
+   "ch": "help sb (to) do sth 帮助某人做某事"
+  },
+  "29": {
+   "w": "me",
+   "pos": "pron",
+   "posL": "Object Pronoun · 宾格代词",
+   "ipa": "/miː/",
+   "mean": "我（Nancy）",
+   "se": "宾语",
+   "lk": [
+    [
+     28,
+     "predicate · 谓语"
+    ],
+    [
+     31,
+     "object complement · 宾语补足语",
+     "to learn more",
+     "宾语补足语"
+    ]
+   ]
+  },
+  "30": {
+   "w": "to",
+   "pos": "part",
+   "posL": "Infinitive Marker · 不定式符号",
+   "ipa": "/tə/",
+   "mean": "（不定式符号）",
+   "se": "不定式",
+   "lk": [
+    [
+     31,
+     "object complement · 宾语补足语",
+     "to learn more",
+     "宾语补足语"
+    ]
+   ],
+   "ch": "help sb (to) do sth 帮助某人做某事"
+  },
+  "31": {
+   "w": "learn",
+   "pos": "verb",
+   "posL": "Verb · 动词原形（不定式）",
+   "ipa": "/lɜːn/",
+   "mean": "了解；学到",
+   "se": "宾语补足语",
+   "lk": [
+    [
+     30,
+     "infinitive · 不定式"
+    ],
+    [
+     32,
+     "object · 宾语"
+    ],
+    [
+     35,
+     "object of a preposition · 介词宾语",
+     "the customs here",
+     "介词宾语"
+    ],
+    [
+     29,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "learn about … 了解……"
+  },
+  "32": {
+   "w": "more",
+   "pos": "pron",
+   "posL": "Indefinite Pronoun · 不定代词",
+   "ipa": "/mɔː/",
+   "mean": "更多（的东西）",
+   "se": "宾语",
+   "lk": [
+    [
+     31,
+     "object complement · 宾语补足语"
+    ]
+   ]
+  },
+  "33": {
+   "w": "about",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/əˈbaʊt/",
+   "mean": "关于",
+   "se": "介词",
+   "lk": [
+    [
+     35,
+     "object of a preposition · 介词宾语",
+     "the customs here",
+     "介词宾语"
+    ],
+    [
+     31,
+     "object complement · 宾语补足语"
+    ]
+   ],
+   "ch": "learn about … 了解……"
+  },
+  "34": {
+   "w": "the",
+   "pos": "det",
+   "posL": "Definite Article · 定冠词",
+   "ipa": "/ðə/",
+   "mean": "（特指这里的）",
+   "se": "冠词",
+   "lk": [
+    [
+     35,
+     "object of a preposition · 介词宾语"
+    ]
+   ]
+  },
+  "35": {
+   "w": "customs",
+   "pos": "noun",
+   "posL": "Noun (Plural) · 可数名词复数",
+   "ipa": "/ˈkʌstəmz/",
+   "mean": "习俗；风俗",
+   "se": "介词宾语",
+   "lk": [
+    [
+     33,
+     "preposition · 介词"
+    ],
+    [
+     34,
+     "article · 冠词"
+    ],
+    [
+     36,
+     "attribute · 定语"
+    ]
+   ],
+   "wb": "custom 习俗；复数 customs 说一个地方的种种风俗习惯"
+  },
+  "36": {
+   "w": "here",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/hɪə/",
+   "mean": "这里的（巴黎、法国的）",
+   "se": "定语",
+   "lk": [
+    [
+     35,
+     "object of a preposition · 介词宾语"
+    ]
+   ],
+   "wb": "副词放在名词后面作定语：the customs here 这里的习俗"
+  },
+  "37": {
+   "w": "after",
+   "pos": "conj",
+   "posL": "Subordinating Conjunction · 从属连词",
+   "ipa": "/ˈɑːftə/",
+   "mean": "在……以后",
+   "se": "连词",
+   "lk": [
+    [
+     42,
+     "adverbial clause · 状语从句",
+     "after I had some embarrassing experiences",
+     "状语从句"
+    ],
+    [
+     28,
+     "predicate · 谓语"
+    ]
+   ],
+   "wb": "after 引导时间状语从句：先在聚会上出了几次丑，后来朋友们才帮她了解这里的习俗"
+  },
+  "38": {
+   "w": "I",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/aɪ/",
+   "mean": "我",
+   "se": "主语",
+   "lk": [
+    [
+     39,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "39": {
+   "w": "had",
+   "pos": "verb",
+   "posL": "Verb (Past Tense) · 动词过去式",
+   "ipa": "/hæd/",
+   "mean": "有；经历",
+   "se": "谓语",
+   "lk": [
+    [
+     38,
+     "subject · 主语"
+    ],
+    [
+     42,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "have an experience 有过一次经历",
+   "wb": "have → had"
+  },
+  "40": {
+   "w": "some",
+   "pos": "det",
+   "posL": "Determiner · 限定词",
+   "ipa": "/səm/",
+   "mean": "一些",
+   "se": "限定词",
+   "lk": [
+    [
+     42,
+     "object · 宾语"
+    ]
+   ]
+  },
+  "41": {
+   "w": "embarrassing",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/ɪmˈbærəsɪŋ/",
+   "mean": "让人难堪的；令人尴尬的",
+   "se": "定语",
+   "lk": [
+    [
+     42,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "embarrassing experiences 难堪的经历",
+   "wb": "-ed 形容词说“人觉得怎样”；-ing 形容词说“事情让人怎样”：embarrassing 说经历让人难堪；她自己觉得难为情用 embarrassed（第 3 段）"
+  },
+  "42": {
+   "w": "experiences",
+   "pos": "noun",
+   "posL": "Noun (Plural) · 可数名词复数",
+   "ipa": "/ɪkˈspɪəriənsɪz/",
+   "mean": "经历",
+   "se": "宾语",
+   "lk": [
+    [
+     39,
+     "predicate · 谓语"
+    ],
+    [
+     41,
+     "attribute · 定语"
+    ],
+    [
+     45,
+     "object of a preposition · 介词宾语",
+     "a party",
+     "介词宾语"
+    ]
+   ],
+   "wb": "experience 作“一次经历”讲是可数名词"
+  },
+  "43": {
+   "w": "at",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/ət/",
+   "mean": "在（聚会上）",
+   "se": "介词",
+   "lk": [
+    [
+     45,
+     "object of a preposition · 介词宾语",
+     "a party",
+     "介词宾语"
+    ],
+    [
+     42,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "at a party 在聚会上"
+  },
+  "44": {
+   "w": "a",
+   "pos": "det",
+   "posL": "Indefinite Article · 不定冠词",
+   "ipa": "/ə/",
+   "mean": "一个",
+   "se": "冠词",
+   "lk": [
+    [
+     45,
+     "object of a preposition · 介词宾语"
+    ]
+   ]
+  },
+  "45": {
+   "w": "party",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/ˈpɑːti/",
+   "mean": "聚会",
+   "se": "介词宾语",
+   "lk": [
+    [
+     43,
+     "preposition · 介词"
+    ],
+    [
+     44,
+     "article · 冠词"
+    ],
+    [
+     47,
+     "time adverbial · 时间状语",
+     "last month",
+     "时间状语"
+    ]
+   ]
+  },
+  "46": {
+   "w": "last",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/lɑːst/",
+   "mean": "上一个的",
+   "se": "定语",
+   "lk": [
+    [
+     47,
+     "time adverbial · 时间状语"
+    ]
+   ],
+   "ch": "last month 上个月"
+  },
+  "47": {
+   "w": "month.",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/mʌnθ/",
+   "mean": "月",
+   "se": "时间状语",
+   "lk": [
+    [
+     46,
+     "attribute · 定语"
+    ],
+    [
+     39,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "last month 上个月"
+  },
+  "48": {
+   "w": "I’d",
+   "pos": "pron",
+   "posL": "Pronoun + Modal Verb · 代词 + 情态动词（I would 的缩写）",
+   "ipa": "/aɪd/",
+   "mean": "我想",
+   "se": "主语＋情态动词",
+   "lk": [
+    [
+     49,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "I’d like to do sth 我想做某事（比 I want to 客气）"
+  },
+  "49": {
+   "w": "like",
+   "pos": "verb",
+   "posL": "Verb · 动词原形",
+   "ipa": "/laɪk/",
+   "mean": "想要",
+   "se": "谓语",
+   "lk": [
+    [
+     48,
+     "subject · 主语"
+    ],
+    [
+     51,
+     "object · 宾语",
+     "to share some tips",
+     "宾语"
+    ]
+   ],
+   "ch": "I’d like to do sth 我想做某事（比 I want to 客气）"
+  },
+  "50": {
+   "w": "to",
+   "pos": "part",
+   "posL": "Infinitive Marker · 不定式符号",
+   "ipa": "/tə/",
+   "mean": "（不定式符号）",
+   "se": "不定式",
+   "lk": [
+    [
+     51,
+     "object · 宾语",
+     "to share some tips",
+     "宾语"
+    ]
+   ]
+  },
+  "51": {
+   "w": "share",
+   "pos": "verb",
+   "posL": "Verb · 动词原形（不定式）",
+   "ipa": "/ʃeə/",
+   "mean": "分享",
+   "se": "宾语",
+   "lk": [
+    [
+     50,
+     "infinitive · 不定式"
+    ],
+    [
+     53,
+     "object · 宾语"
+    ],
+    [
+     55,
+     "object of a preposition · 介词宾语",
+     "with you",
+     "状语"
+    ],
+    [
+     49,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "share sth with sb 和某人分享某物"
+  },
+  "52": {
+   "w": "some",
+   "pos": "det",
+   "posL": "Determiner · 限定词",
+   "ipa": "/səm/",
+   "mean": "一些",
+   "se": "限定词",
+   "lk": [
+    [
+     53,
+     "object · 宾语"
+    ]
+   ]
+  },
+  "53": {
+   "w": "tips",
+   "pos": "noun",
+   "posL": "Noun (Plural) · 可数名词复数",
+   "ipa": "/tɪps/",
+   "mean": "建议；小窍门",
+   "se": "宾语",
+   "lk": [
+    [
+     51,
+     "object · 宾语"
+    ],
+    [
+     52,
+     "determiner · 限定词"
+    ]
+   ],
+   "wb": "tip 实用的小建议；下面五段就是她的五条 tips"
+  },
+  "54": {
+   "w": "with",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/wɪð/",
+   "mean": "和",
+   "se": "介词",
+   "lk": [
+    [
+     55,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     51,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "share sth with sb 和某人分享某物"
+  },
+  "55": {
+   "w": "you.",
+   "pos": "pron",
+   "posL": "Object Pronoun · 宾格代词",
+   "ipa": "/juː/",
+   "mean": "你（Diana）",
+   "se": "介词宾语",
+   "lk": [
+    [
+     54,
+     "preposition · 介词"
+    ]
+   ]
+  }
+ },
+ "p2": {
+  "0": {
+   "w": "First,",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/fɜːst/",
+   "mean": "第一；首先",
+   "se": "状语",
+   "lk": [
+    [
+     3,
+     "predicate · 谓语"
+    ]
+   ],
+   "wb": "序数词 first 放在句首，引出第一条建议（这一段的主题句）"
+  },
+  "1": {
+   "w": "you",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/juː/",
+   "mean": "你；（泛指）去参加聚会的人",
+   "se": "主语",
+   "lk": [
+    [
+     2,
+     "modal verb · 情态动词"
+    ],
+    [
+     3,
+     "predicate · 谓语"
+    ]
+   ],
+   "wb": "这里的 you 泛指在法国参加聚会的人"
+  },
+  "2": {
+   "w": "shouldn’t",
+   "pos": "aux",
+   "posL": "Modal Verb · 情态动词（should not 的缩写）",
+   "ipa": "/ˈʃʊdnt/",
+   "mean": "不应该",
+   "se": "情态动词",
+   "lk": [
+    [
+     3,
+     "predicate · 谓语"
+    ]
+   ],
+   "wb": "should not 的缩写；should / shouldn’t 用来提建议"
+  },
+  "3": {
+   "w": "arrive",
+   "pos": "verb",
+   "posL": "Verb · 动词原形",
+   "ipa": "/əˈraɪv/",
+   "mean": "到达",
+   "se": "谓语",
+   "lk": [
+    [
+     1,
+     "subject · 主语"
+    ],
+    [
+     2,
+     "modal verb · 情态动词"
+    ],
+    [
+     4,
+     "adverbial · 状语"
+    ],
+    [
+     7,
+     "place adverbial · 地点状语",
+     "to a party",
+     "地点状语"
+    ]
+   ],
+   "ch": "arrive early 早到"
+  },
+  "4": {
+   "w": "early",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/ˈɜːli/",
+   "mean": "早",
+   "se": "状语",
+   "lk": [
+    [
+     3,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "arrive early 早到"
+  },
+  "5": {
+   "w": "to",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/tə/",
+   "mean": "到",
+   "se": "介词",
+   "lk": [
+    [
+     7,
+     "object of a preposition · 介词宾语",
+     "a party",
+     "介词宾语"
+    ],
+    [
+     3,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "6": {
+   "w": "a",
+   "pos": "det",
+   "posL": "Indefinite Article · 不定冠词",
+   "ipa": "/ə/",
+   "mean": "一个",
+   "se": "冠词",
+   "lk": [
+    [
+     7,
+     "object of a preposition · 介词宾语"
+    ]
+   ]
+  },
+  "7": {
+   "w": "party.",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/ˈpɑːti/",
+   "mean": "聚会",
+   "se": "介词宾语",
+   "lk": [
+    [
+     5,
+     "preposition · 介词"
+    ],
+    [
+     6,
+     "article · 冠词"
+    ]
+   ]
+  },
+  "8": {
+   "w": "It’s",
+   "pos": "pron",
+   "posL": "Pronoun + Linking Verb · 代词 + 系动词（it is 的缩写）",
+   "ipa": "/ɪts/",
+   "mean": "（它）是",
+   "se": "形式主语＋系动词",
+   "lk": [
+    [
+     11,
+     "real subject · 真正的主语",
+     "to be on time",
+     "真正的主语"
+    ],
+    [
+     9,
+     "predicative · 表语"
+    ]
+   ],
+   "ch": "It’s normal to do sth 做某事很正常",
+   "wb": "it 是形式主语，真正的主语是后面的 to be on time or a few minutes late"
+  },
+  "9": {
+   "w": "normal",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/ˈnɔːml/",
+   "mean": "正常的；平常的",
+   "se": "表语",
+   "lk": [
+    [
+     8,
+     "formal subject · 形式主语"
+    ]
+   ]
+  },
+  "10": {
+   "w": "to",
+   "pos": "part",
+   "posL": "Infinitive Marker · 不定式符号",
+   "ipa": "/tə/",
+   "mean": "（不定式符号）",
+   "se": "不定式",
+   "lk": [
+    [
+     11,
+     "real subject · 真正的主语",
+     "to be on time",
+     "真正的主语"
+    ]
+   ]
+  },
+  "11": {
+   "w": "be",
+   "pos": "verb",
+   "posL": "Linking Verb · 系动词原形",
+   "ipa": "/bi/",
+   "mean": "是；处于（某种状态）",
+   "se": "系动词",
+   "lk": [
+    [
+     10,
+     "infinitive · 不定式"
+    ],
+    [
+     13,
+     "predicative · 表语",
+     "on time",
+     "表语"
+    ],
+    [
+     18,
+     "predicative · 表语"
+    ],
+    [
+     8,
+     "formal subject · 形式主语"
+    ]
+   ]
+  },
+  "12": {
+   "w": "on",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/ɒn/",
+   "mean": "（on time 准时）",
+   "se": "介词",
+   "lk": [
+    [
+     13,
+     "predicative · 表语",
+     "on time",
+     "表语"
+    ],
+    [
+     11,
+     "real subject · 真正的主语"
+    ]
+   ],
+   "ch": "on time 准时"
+  },
+  "13": {
+   "w": "time",
+   "pos": "noun",
+   "posL": "Noun (Uncountable) · 不可数名词",
+   "ipa": "/taɪm/",
+   "mean": "（on time 准时）",
+   "se": "介词宾语",
+   "lk": [
+    [
+     12,
+     "preposition · 介词"
+    ],
+    [
+     11,
+     "real subject · 真正的主语"
+    ]
+   ],
+   "ch": "on time 准时"
+  },
+  "14": {
+   "w": "or",
+   "pos": "conj",
+   "posL": "Coordinating Conjunction · 并列连词",
+   "ipa": "/ɔː/",
+   "mean": "或者",
+   "se": "连词",
+   "lk": [
+    [
+     13,
+     "predicative · 表语",
+     "on time",
+     "表语"
+    ],
+    [
+     18,
+     "predicative · 表语"
+    ]
+   ]
+  },
+  "15": {
+   "w": "a",
+   "pos": "det",
+   "posL": "Indefinite Article · 不定冠词",
+   "ipa": "/ə/",
+   "mean": "（a few 几个）",
+   "se": "限定词",
+   "lk": [
+    [
+     17,
+     "adverbial · 状语",
+     "a few minutes",
+     "状语"
+    ]
+   ],
+   "ch": "a few 几个（修饰可数名词复数）"
+  },
+  "16": {
+   "w": "few",
+   "pos": "det",
+   "posL": "Determiner · 限定词",
+   "ipa": "/fjuː/",
+   "mean": "几个",
+   "se": "限定词",
+   "lk": [
+    [
+     17,
+     "adverbial · 状语",
+     "a few minutes",
+     "状语"
+    ]
+   ],
+   "ch": "a few 几个（修饰可数名词复数）"
+  },
+  "17": {
+   "w": "minutes",
+   "pos": "noun",
+   "posL": "Noun (Plural) · 可数名词复数",
+   "ipa": "/ˈmɪnɪts/",
+   "mean": "分钟",
+   "se": "状语",
+   "lk": [
+    [
+     16,
+     "determiner · 限定词"
+    ],
+    [
+     18,
+     "predicative · 表语"
+    ]
+   ],
+   "ch": "a few minutes late 晚几分钟",
+   "wb": "a few minutes 放在 late 前面，说晚了多少"
+  },
+  "18": {
+   "w": "late,",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/leɪt/",
+   "mean": "晚的；迟到的",
+   "se": "表语",
+   "lk": [
+    [
+     11,
+     "real subject · 真正的主语"
+    ],
+    [
+     17,
+     "adverbial · 状语",
+     "a few minutes",
+     "状语"
+    ]
+   ]
+  },
+  "19": {
+   "w": "but",
+   "pos": "conj",
+   "posL": "Coordinating Conjunction · 并列连词（表转折）",
+   "ipa": "/bət/",
+   "mean": "但是",
+   "se": "连词",
+   "lk": [
+    [
+     18,
+     "predicative · 表语"
+    ],
+    [
+     23,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "20": {
+   "w": "arriving",
+   "pos": "verb",
+   "posL": "Gerund · 动名词",
+   "ipa": "/əˈraɪvɪŋ/",
+   "mean": "到达",
+   "se": "主语",
+   "lk": [
+    [
+     21,
+     "subject · 主语",
+     "arriving early",
+     "主语"
+    ],
+    [
+     23,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "arrive early 早到",
+   "wb": "动名词作主语：arriving early（早到这件事）"
+  },
+  "21": {
+   "w": "early",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/ˈɜːli/",
+   "mean": "早",
+   "se": "状语",
+   "lk": [
+    [
+     20,
+     "subject · 主语",
+     "arriving early",
+     "主语"
+    ]
+   ],
+   "ch": "arrive early 早到"
+  },
+  "22": {
+   "w": "can",
+   "pos": "aux",
+   "posL": "Modal Verb · 情态动词",
+   "ipa": "/kən/",
+   "mean": "会；可能",
+   "se": "情态动词",
+   "lk": [
+    [
+     23,
+     "predicate · 谓语"
+    ]
+   ],
+   "wb": "can 在这里表示可能（会造成）"
+  },
+  "23": {
+   "w": "cause",
+   "pos": "verb",
+   "posL": "Verb · 动词原形",
+   "ipa": "/kɔːz/",
+   "mean": "引起；造成",
+   "se": "谓语",
+   "lk": [
+    [
+     20,
+     "subject · 主语",
+     "arriving early",
+     "主语"
+    ],
+    [
+     22,
+     "modal verb · 情态动词"
+    ],
+    [
+     24,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "cause problems 引起麻烦"
+  },
+  "24": {
+   "w": "problems.",
+   "pos": "noun",
+   "posL": "Noun (Plural) · 可数名词复数",
+   "ipa": "/ˈprɒbləmz/",
+   "mean": "问题；麻烦",
+   "se": "宾语",
+   "lk": [
+    [
+     23,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "cause problems 引起麻烦"
+  },
+  "25": {
+   "w": "Once,",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/wʌns/",
+   "mean": "有一次；曾经",
+   "se": "时间状语",
+   "lk": [
+    [
+     27,
+     "predicate · 谓语"
+    ]
+   ],
+   "wb": "once 放在句首：（过去）有一次；下面开始讲她自己的例子"
+  },
+  "26": {
+   "w": "I",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/aɪ/",
+   "mean": "我（Nancy）",
+   "se": "主语",
+   "lk": [
+    [
+     27,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "27": {
+   "w": "arrived",
+   "pos": "verb",
+   "posL": "Verb (Past Tense) · 动词过去式",
+   "ipa": "/əˈraɪvd/",
+   "mean": "到达",
+   "se": "谓语",
+   "lk": [
+    [
+     26,
+     "subject · 主语"
+    ],
+    [
+     29,
+     "adverbial · 状语",
+     "10 minutes",
+     "状语"
+    ],
+    [
+     30,
+     "adverbial · 状语"
+    ],
+    [
+     33,
+     "place adverbial · 地点状语",
+     "to a party",
+     "地点状语"
+    ]
+   ],
+   "ch": "arrive early 早到"
+  },
+  "28": {
+   "w": "10",
+   "pos": "num",
+   "posL": "Numeral · 数词",
+   "ipa": "/ten/",
+   "mean": "十",
+   "se": "定语",
+   "lk": [
+    [
+     29,
+     "adverbial · 状语"
+    ]
+   ]
+  },
+  "29": {
+   "w": "minutes",
+   "pos": "noun",
+   "posL": "Noun (Plural) · 可数名词复数",
+   "ipa": "/ˈmɪnɪts/",
+   "mean": "分钟",
+   "se": "状语",
+   "lk": [
+    [
+     28,
+     "attribute · 定语"
+    ],
+    [
+     30,
+     "adverbial · 状语"
+    ]
+   ],
+   "ch": "10 minutes early 早 10 分钟",
+   "wb": "10 minutes 放在 early 前面，说早了多少"
+  },
+  "30": {
+   "w": "early",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/ˈɜːli/",
+   "mean": "早",
+   "se": "状语",
+   "lk": [
+    [
+     27,
+     "predicate · 谓语"
+    ],
+    [
+     29,
+     "adverbial · 状语",
+     "10 minutes",
+     "状语"
+    ]
+   ]
+  },
+  "31": {
+   "w": "to",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/tə/",
+   "mean": "到",
+   "se": "介词",
+   "lk": [
+    [
+     33,
+     "object of a preposition · 介词宾语",
+     "a party",
+     "介词宾语"
+    ],
+    [
+     27,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "32": {
+   "w": "a",
+   "pos": "det",
+   "posL": "Indefinite Article · 不定冠词",
+   "ipa": "/ə/",
+   "mean": "一个",
+   "se": "冠词",
+   "lk": [
+    [
+     33,
+     "object of a preposition · 介词宾语"
+    ]
+   ]
+  },
+  "33": {
+   "w": "party.",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/ˈpɑːti/",
+   "mean": "聚会",
+   "se": "介词宾语",
+   "lk": [
+    [
+     31,
+     "preposition · 介词"
+    ],
+    [
+     32,
+     "article · 冠词"
+    ]
+   ]
+  },
+  "34": {
+   "w": "Usually",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/ˈjuːʒuəli/",
+   "mean": "通常",
+   "se": "状语",
+   "lk": [
+    [
+     35,
+     "subject · 主语"
+    ]
+   ]
+  },
+  "35": {
+   "w": "that’s",
+   "pos": "pron",
+   "posL": "Pronoun + Linking Verb · 代词 + 系动词（that is 的缩写）",
+   "ipa": "/ðæts/",
+   "mean": "那是",
+   "se": "主语＋系动词",
+   "lk": [
+    [
+     38,
+     "predicative · 表语",
+     "the polite thing",
+     "表语"
+    ]
+   ],
+   "wb": "that 指“提前一点到”这件事"
+  },
+  "36": {
+   "w": "the",
+   "pos": "det",
+   "posL": "Definite Article · 定冠词",
+   "ipa": "/ðə/",
+   "mean": "（特指）",
+   "se": "冠词",
+   "lk": [
+    [
+     38,
+     "predicative · 表语"
+    ]
+   ]
+  },
+  "37": {
+   "w": "polite",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/pəˈlaɪt/",
+   "mean": "有礼貌的",
+   "se": "定语",
+   "lk": [
+    [
+     38,
+     "predicative · 表语"
+    ]
+   ],
+   "ch": "the polite thing to do 有礼貌的做法"
+  },
+  "38": {
+   "w": "thing",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/θɪŋ/",
+   "mean": "事情",
+   "se": "表语",
+   "lk": [
+    [
+     35,
+     "subject · 主语"
+    ],
+    [
+     37,
+     "attribute · 定语"
+    ],
+    [
+     40,
+     "attribute · 定语",
+     "to do",
+     "定语"
+    ]
+   ],
+   "ch": "the polite thing to do 有礼貌的做法"
+  },
+  "39": {
+   "w": "to",
+   "pos": "part",
+   "posL": "Infinitive Marker · 不定式符号",
+   "ipa": "/tə/",
+   "mean": "（不定式符号）",
+   "se": "不定式",
+   "lk": [
+    [
+     40,
+     "attribute · 定语",
+     "to do",
+     "定语"
+    ]
+   ]
+  },
+  "40": {
+   "w": "do,",
+   "pos": "verb",
+   "posL": "Verb · 动词原形（不定式）",
+   "ipa": "/duː/",
+   "mean": "做",
+   "se": "定语",
+   "lk": [
+    [
+     39,
+     "infinitive · 不定式"
+    ],
+    [
+     38,
+     "predicative · 表语"
+    ]
+   ],
+   "wb": "不定式 to do 放在 thing 后面作定语：该做的事"
+  },
+  "41": {
+   "w": "right?",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/raɪt/",
+   "mean": "对吧？（加在句末问对方）",
+   "se": "独立成分",
+   "lk": [],
+   "wb": "句末加 right? 请对方表示同意——她在问 Diana"
+  },
+  "42": {
+   "w": "But",
+   "pos": "conj",
+   "posL": "Coordinating Conjunction · 并列连词（表转折）",
+   "ipa": "/bət/",
+   "mean": "但是",
+   "se": "连词",
+   "lk": [
+    [
+     45,
+     "linking verb · 系动词"
+    ]
+   ]
+  },
+  "43": {
+   "w": "my",
+   "pos": "det",
+   "posL": "Possessive Determiner · 形容词性物主代词",
+   "ipa": "/maɪ/",
+   "mean": "我的",
+   "se": "限定词",
+   "lk": [
+    [
+     44,
+     "subject · 主语"
+    ]
+   ]
+  },
+  "44": {
+   "w": "friend",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/frend/",
+   "mean": "朋友（聚会的主人）",
+   "se": "主语",
+   "lk": [
+    [
+     43,
+     "determiner · 限定词"
+    ],
+    [
+     45,
+     "linking verb · 系动词"
+    ]
+   ]
+  },
+  "45": {
+   "w": "looked",
+   "pos": "verb",
+   "posL": "Linking Verb (Past Tense) · 系动词过去式",
+   "ipa": "/lʊkt/",
+   "mean": "看起来",
+   "se": "系动词",
+   "lk": [
+    [
+     44,
+     "subject · 主语"
+    ],
+    [
+     47,
+     "predicative · 表语"
+    ]
+   ],
+   "wb": "look 作系动词，后面跟形容词：looked surprised 看起来很吃惊"
+  },
+  "46": {
+   "w": "so",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/səʊ/",
+   "mean": "那么；非常",
+   "se": "状语",
+   "lk": [
+    [
+     47,
+     "predicative · 表语"
+    ]
+   ],
+   "wb": "so + 形容词：加强语气（后面没有 that）"
+  },
+  "47": {
+   "w": "surprised",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/səˈpraɪzd/",
+   "mean": "吃惊的；感到意外的",
+   "se": "表语",
+   "lk": [
+    [
+     45,
+     "linking verb · 系动词"
+    ],
+    [
+     46,
+     "adverbial · 状语"
+    ],
+    [
+     49,
+     "reason adverbial · 原因状语",
+     "to see me",
+     "原因状语"
+    ]
+   ],
+   "ch": "be surprised to do sth 做某事感到吃惊",
+   "wb": "-ed 形容词说“人觉得怎样”；-ing 形容词说“事情让人怎样”：surprised 说他自己觉得吃惊；让人吃惊的事用 surprising（第 4 段）"
+  },
+  "48": {
+   "w": "to",
+   "pos": "part",
+   "posL": "Infinitive Marker · 不定式符号",
+   "ipa": "/tə/",
+   "mean": "（不定式符号）",
+   "se": "不定式",
+   "lk": [
+    [
+     49,
+     "reason adverbial · 原因状语",
+     "to see me",
+     "原因状语"
+    ]
+   ]
+  },
+  "49": {
+   "w": "see",
+   "pos": "verb",
+   "posL": "Verb · 动词原形（不定式）",
+   "ipa": "/siː/",
+   "mean": "看见",
+   "se": "原因状语",
+   "lk": [
+    [
+     48,
+     "infinitive · 不定式"
+    ],
+    [
+     50,
+     "object · 宾语"
+    ],
+    [
+     47,
+     "predicative · 表语"
+    ]
+   ],
+   "wb": "to see me 说明他为什么吃惊"
+  },
+  "50": {
+   "w": "me!",
+   "pos": "pron",
+   "posL": "Object Pronoun · 宾格代词",
+   "ipa": "/miː/",
+   "mean": "我",
+   "se": "宾语",
+   "lk": [
+    [
+     49,
+     "reason adverbial · 原因状语"
+    ]
+   ]
+  },
+  "51": {
+   "w": "He",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/hiː/",
+   "mean": "他（我的朋友）",
+   "se": "主语",
+   "lk": [
+    [
+     52,
+     "auxiliary verb · 助动词"
+    ],
+    [
+     54,
+     "predicate · 谓语"
+    ],
+    [
+     44,
+     "referent · 指代对象"
+    ]
+   ]
+  },
+  "52": {
+   "w": "was",
+   "pos": "aux",
+   "posL": "Auxiliary Verb · 助动词 be",
+   "ipa": "/wəz/",
+   "mean": "（助动词，和 getting 一起构成过去进行时）",
+   "se": "助动词",
+   "lk": [
+    [
+     54,
+     "predicate · 谓语"
+    ]
+   ],
+   "wb": "was getting：过去进行时，她到的时候他正在准备"
+  },
+  "53": {
+   "w": "still",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/stɪl/",
+   "mean": "还；仍然",
+   "se": "状语",
+   "lk": [
+    [
+     54,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "54": {
+   "w": "getting",
+   "pos": "verb",
+   "posL": "Verb (-ing Form) · 动词 -ing 形式（现在分词）",
+   "ipa": "/ˈɡetɪŋ/",
+   "mean": "使（处于某种状态）",
+   "se": "谓语",
+   "lk": [
+    [
+     51,
+     "subject · 主语"
+    ],
+    [
+     52,
+     "auxiliary verb · 助动词"
+    ],
+    [
+     55,
+     "object · 宾语"
+    ],
+    [
+     56,
+     "object complement · 宾语补足语"
+    ]
+   ],
+   "ch": "get sth ready 把某物准备好"
+  },
+  "55": {
+   "w": "everything",
+   "pos": "pron",
+   "posL": "Indefinite Pronoun · 不定代词",
+   "ipa": "/ˈevriθɪŋ/",
+   "mean": "所有的东西",
+   "se": "宾语",
+   "lk": [
+    [
+     54,
+     "predicate · 谓语"
+    ],
+    [
+     56,
+     "object complement · 宾语补足语"
+    ]
+   ],
+   "ch": "get sth ready 把某物准备好"
+  },
+  "56": {
+   "w": "ready.",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/ˈredi/",
+   "mean": "准备好的",
+   "se": "宾语补足语",
+   "lk": [
+    [
+     55,
+     "object · 宾语"
+    ],
+    [
+     54,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "get sth ready 把某物准备好"
+  }
+ },
+ "p3": {
+  "0": {
+   "w": "Second,",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/ˈsekənd/",
+   "mean": "第二；其次",
+   "se": "状语",
+   "lk": [
+    [
+     4,
+     "real subject · 真正的主语"
+    ]
+   ],
+   "wb": "序数词 second 放在句首，引出第二条建议（这一段的主题句）"
+  },
+  "1": {
+   "w": "it’s",
+   "pos": "pron",
+   "posL": "Pronoun + Linking Verb · 代词 + 系动词（it is 的缩写）",
+   "ipa": "/ɪts/",
+   "mean": "（它）是",
+   "se": "形式主语＋系动词",
+   "lk": [
+    [
+     4,
+     "real subject · 真正的主语",
+     "to bring a gift",
+     "真正的主语"
+    ],
+    [
+     2,
+     "predicative · 表语"
+    ]
+   ],
+   "ch": "It’s important to do sth 做某事很重要",
+   "wb": "it 是形式主语，真正的主语是后面的 to bring a gift"
+  },
+  "2": {
+   "w": "important",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/ɪmˈpɔːtnt/",
+   "mean": "重要的",
+   "se": "表语",
+   "lk": [
+    [
+     1,
+     "formal subject · 形式主语"
+    ]
+   ]
+  },
+  "3": {
+   "w": "to",
+   "pos": "part",
+   "posL": "Infinitive Marker · 不定式符号",
+   "ipa": "/tə/",
+   "mean": "（不定式符号）",
+   "se": "不定式",
+   "lk": [
+    [
+     4,
+     "real subject · 真正的主语",
+     "to bring a gift",
+     "真正的主语"
+    ]
+   ]
+  },
+  "4": {
+   "w": "bring",
+   "pos": "verb",
+   "posL": "Verb · 动词原形（不定式）",
+   "ipa": "/brɪŋ/",
+   "mean": "带来",
+   "se": "真正的主语",
+   "lk": [
+    [
+     3,
+     "infinitive · 不定式"
+    ],
+    [
+     6,
+     "object · 宾语"
+    ],
+    [
+     1,
+     "formal subject · 形式主语"
+    ]
+   ],
+   "ch": "bring a gift 带礼物"
+  },
+  "5": {
+   "w": "a",
+   "pos": "det",
+   "posL": "Indefinite Article · 不定冠词",
+   "ipa": "/ə/",
+   "mean": "一份",
+   "se": "冠词",
+   "lk": [
+    [
+     6,
+     "object · 宾语"
+    ]
+   ]
+  },
+  "6": {
+   "w": "gift",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/ɡɪft/",
+   "mean": "礼物",
+   "se": "宾语",
+   "lk": [
+    [
+     4,
+     "real subject · 真正的主语"
+    ],
+    [
+     5,
+     "article · 冠词"
+    ]
+   ],
+   "ch": "bring a gift 带礼物"
+  },
+  "7": {
+   "w": "when",
+   "pos": "conj",
+   "posL": "Subordinating Conjunction · 从属连词",
+   "ipa": "/wen/",
+   "mean": "当……的时候",
+   "se": "连词",
+   "lk": [
+    [
+     9,
+     "adverbial clause · 状语从句",
+     "when you visit someone",
+     "状语从句"
+    ]
+   ],
+   "wb": "when 引导时间状语从句：去别人家做客的时候"
+  },
+  "8": {
+   "w": "you",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/juː/",
+   "mean": "你（泛指）",
+   "se": "主语",
+   "lk": [
+    [
+     9,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "9": {
+   "w": "visit",
+   "pos": "verb",
+   "posL": "Verb · 动词原形",
+   "ipa": "/ˈvɪzɪt/",
+   "mean": "拜访；看望",
+   "se": "谓语",
+   "lk": [
+    [
+     8,
+     "subject · 主语"
+    ],
+    [
+     10,
+     "object · 宾语"
+    ],
+    [
+     7,
+     "conjunction · 连词"
+    ]
+   ]
+  },
+  "10": {
+   "w": "someone.",
+   "pos": "pron",
+   "posL": "Indefinite Pronoun · 不定代词",
+   "ipa": "/ˈsʌmwʌn/",
+   "mean": "某人",
+   "se": "宾语",
+   "lk": [
+    [
+     9,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "11": {
+   "w": "When",
+   "pos": "conj",
+   "posL": "Subordinating Conjunction · 从属连词",
+   "ipa": "/wen/",
+   "mean": "当……的时候",
+   "se": "连词",
+   "lk": [
+    [
+     13,
+     "adverbial clause · 状语从句",
+     "When I attended my friend’s party",
+     "状语从句"
+    ],
+    [
+     19,
+     "predicate · 谓语"
+    ]
+   ],
+   "wb": "when 引导时间状语从句：她去朋友的聚会那一次"
+  },
+  "12": {
+   "w": "I",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/aɪ/",
+   "mean": "我（Nancy）",
+   "se": "主语",
+   "lk": [
+    [
+     13,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "13": {
+   "w": "attended",
+   "pos": "verb",
+   "posL": "Verb (Past Tense) · 动词过去式",
+   "ipa": "/əˈtendɪd/",
+   "mean": "参加；出席",
+   "se": "谓语",
+   "lk": [
+    [
+     12,
+     "subject · 主语"
+    ],
+    [
+     16,
+     "object · 宾语",
+     "my friend’s party",
+     "宾语"
+    ]
+   ],
+   "ch": "attend a party 参加聚会"
+  },
+  "14": {
+   "w": "my",
+   "pos": "det",
+   "posL": "Possessive Determiner · 形容词性物主代词",
+   "ipa": "/maɪ/",
+   "mean": "我的",
+   "se": "限定词",
+   "lk": [
+    [
+     15,
+     "attribute · 定语"
+    ]
+   ]
+  },
+  "15": {
+   "w": "friend’s",
+   "pos": "noun",
+   "posL": "Noun (Possessive) · 名词所有格",
+   "ipa": "/frendz/",
+   "mean": "朋友的",
+   "se": "定语",
+   "lk": [
+    [
+     14,
+     "determiner · 限定词"
+    ],
+    [
+     16,
+     "object · 宾语"
+    ]
+   ],
+   "wb": "名词所有格：friend + ’s"
+  },
+  "16": {
+   "w": "party,",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/ˈpɑːti/",
+   "mean": "聚会",
+   "se": "宾语",
+   "lk": [
+    [
+     13,
+     "predicate · 谓语"
+    ],
+    [
+     15,
+     "attribute · 定语"
+    ]
+   ]
+  },
+  "17": {
+   "w": "I",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/aɪ/",
+   "mean": "我",
+   "se": "主语",
+   "lk": [
+    [
+     18,
+     "auxiliary verb · 助动词"
+    ],
+    [
+     19,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "18": {
+   "w": "didn’t",
+   "pos": "aux",
+   "posL": "Auxiliary Verb · 助动词（did not 的缩写）",
+   "ipa": "/ˈdɪdnt/",
+   "mean": "没有（构成否定）",
+   "se": "助动词",
+   "lk": [
+    [
+     19,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "19": {
+   "w": "bring",
+   "pos": "verb",
+   "posL": "Verb · 动词原形",
+   "ipa": "/brɪŋ/",
+   "mean": "带",
+   "se": "谓语",
+   "lk": [
+    [
+     17,
+     "subject · 主语"
+    ],
+    [
+     18,
+     "auxiliary verb · 助动词"
+    ],
+    [
+     20,
+     "object · 宾语"
+    ]
+   ]
+  },
+  "20": {
+   "w": "anything.",
+   "pos": "pron",
+   "posL": "Indefinite Pronoun · 不定代词",
+   "ipa": "/ˈeniθɪŋ/",
+   "mean": "任何东西",
+   "se": "宾语",
+   "lk": [
+    [
+     19,
+     "predicate · 谓语"
+    ]
+   ],
+   "wb": "didn’t bring anything = brought nothing：什么也没带（否定句里用 anything）"
+  },
+  "21": {
+   "w": "It",
+   "pos": "pron",
+   "posL": "Pronoun · 代词",
+   "ipa": "/ɪt/",
+   "mean": "那（天）",
+   "se": "主语",
+   "lk": [
+    [
+     22,
+     "linking verb · 系动词"
+    ]
+   ],
+   "wb": "it 指她去聚会的那一天"
+  },
+  "22": {
+   "w": "wasn’t",
+   "pos": "verb",
+   "posL": "Linking Verb (Past Tense) · 系动词过去式（was not 的缩写）",
+   "ipa": "/ˈwɒznt/",
+   "mean": "不是",
+   "se": "系动词",
+   "lk": [
+    [
+     21,
+     "subject · 主语"
+    ],
+    [
+     24,
+     "predicative · 表语"
+    ]
+   ]
+  },
+  "23": {
+   "w": "his",
+   "pos": "det",
+   "posL": "Possessive Determiner · 形容词性物主代词",
+   "ipa": "/hɪz/",
+   "mean": "他的（主人的）",
+   "se": "限定词",
+   "lk": [
+    [
+     24,
+     "predicative · 表语"
+    ]
+   ]
+  },
+  "24": {
+   "w": "birthday,",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/ˈbɜːθdeɪ/",
+   "mean": "生日",
+   "se": "表语",
+   "lk": [
+    [
+     22,
+     "linking verb · 系动词"
+    ],
+    [
+     23,
+     "determiner · 限定词"
+    ]
+   ],
+   "wb": "不是生日，大家还是带了礼物：在法国去别人家做客就该带"
+  },
+  "25": {
+   "w": "but",
+   "pos": "conj",
+   "posL": "Coordinating Conjunction · 并列连词（表转折）",
+   "ipa": "/bət/",
+   "mean": "但是",
+   "se": "连词",
+   "lk": [
+    [
+     22,
+     "linking verb · 系动词"
+    ],
+    [
+     28,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "26": {
+   "w": "everyone",
+   "pos": "pron",
+   "posL": "Indefinite Pronoun · 不定代词",
+   "ipa": "/ˈevriwʌn/",
+   "mean": "每个人",
+   "se": "主语",
+   "lk": [
+    [
+     27,
+     "attribute · 定语"
+    ],
+    [
+     28,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "everyone else 其他每个人"
+  },
+  "27": {
+   "w": "else",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/els/",
+   "mean": "别的；其他的",
+   "se": "定语",
+   "lk": [
+    [
+     26,
+     "subject · 主语"
+    ]
+   ],
+   "ch": "everyone else 其他每个人",
+   "wb": "else 放在 everyone、someone 这类词后面"
+  },
+  "28": {
+   "w": "brought",
+   "pos": "verb",
+   "posL": "Verb (Past Tense) · 动词过去式",
+   "ipa": "/brɔːt/",
+   "mean": "带来",
+   "se": "谓语",
+   "lk": [
+    [
+     26,
+     "subject · 主语",
+     "everyone else",
+     "主语"
+    ],
+    [
+     29,
+     "object · 宾语"
+    ],
+    [
+     35,
+     "purpose adverbial · 目的状语",
+     "to thank him",
+     "目的状语"
+    ]
+   ],
+   "wb": "bring → brought → brought"
+  },
+  "29": {
+   "w": "gifts",
+   "pos": "noun",
+   "posL": "Noun (Plural) · 可数名词复数",
+   "ipa": "/ɡɪfts/",
+   "mean": "礼物",
+   "se": "宾语",
+   "lk": [
+    [
+     28,
+     "predicate · 谓语"
+    ],
+    [
+     31,
+     "attribute · 定语",
+     "like chocolates or flowers",
+     "定语"
+    ]
+   ]
+  },
+  "30": {
+   "w": "like",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/laɪk/",
+   "mean": "像；比如",
+   "se": "介词",
+   "lk": [
+    [
+     31,
+     "object of a preposition · 介词宾语",
+     "chocolates or flowers",
+     "介词宾语"
+    ],
+    [
+     29,
+     "object · 宾语"
+    ]
+   ],
+   "wb": "like 举例：gifts like chocolates or flowers 巧克力或花这样的礼物"
+  },
+  "31": {
+   "w": "chocolates",
+   "pos": "noun",
+   "posL": "Noun (Plural) · 可数名词复数",
+   "ipa": "/ˈtʃɒkləts/",
+   "mean": "巧克力",
+   "se": "介词宾语",
+   "lk": [
+    [
+     30,
+     "preposition · 介词"
+    ],
+    [
+     32,
+     "conjunction · 连词"
+    ],
+    [
+     33,
+     "object of a preposition · 介词宾语"
+    ]
+   ]
+  },
+  "32": {
+   "w": "or",
+   "pos": "conj",
+   "posL": "Coordinating Conjunction · 并列连词",
+   "ipa": "/ɔː/",
+   "mean": "或者",
+   "se": "连词",
+   "lk": [
+    [
+     31,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     33,
+     "object of a preposition · 介词宾语"
+    ]
+   ]
+  },
+  "33": {
+   "w": "flowers",
+   "pos": "noun",
+   "posL": "Noun (Plural) · 可数名词复数",
+   "ipa": "/ˈflaʊəz/",
+   "mean": "花",
+   "se": "介词宾语",
+   "lk": [
+    [
+     30,
+     "preposition · 介词"
+    ],
+    [
+     32,
+     "conjunction · 连词"
+    ],
+    [
+     31,
+     "object of a preposition · 介词宾语"
+    ]
+   ]
+  },
+  "34": {
+   "w": "to",
+   "pos": "part",
+   "posL": "Infinitive Marker · 不定式符号",
+   "ipa": "/tə/",
+   "mean": "（不定式符号）",
+   "se": "不定式",
+   "lk": [
+    [
+     35,
+     "purpose adverbial · 目的状语",
+     "to thank him",
+     "目的状语"
+    ]
+   ]
+  },
+  "35": {
+   "w": "thank",
+   "pos": "verb",
+   "posL": "Verb · 动词原形（不定式）",
+   "ipa": "/θæŋk/",
+   "mean": "感谢",
+   "se": "目的状语",
+   "lk": [
+    [
+     34,
+     "infinitive · 不定式"
+    ],
+    [
+     36,
+     "object · 宾语"
+    ],
+    [
+     39,
+     "object of a preposition · 介词宾语",
+     "the party",
+     "介词宾语"
+    ],
+    [
+     28,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "thank sb for sth 为某事感谢某人",
+   "wb": "不定式 to thank him 说他们带礼物是为了感谢主人"
+  },
+  "36": {
+   "w": "him",
+   "pos": "pron",
+   "posL": "Object Pronoun · 宾格代词",
+   "ipa": "/hɪm/",
+   "mean": "他（主人）",
+   "se": "宾语",
+   "lk": [
+    [
+     35,
+     "purpose adverbial · 目的状语"
+    ]
+   ]
+  },
+  "37": {
+   "w": "for",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/fə/",
+   "mean": "为了；因为",
+   "se": "介词",
+   "lk": [
+    [
+     39,
+     "object of a preposition · 介词宾语",
+     "the party",
+     "介词宾语"
+    ],
+    [
+     35,
+     "purpose adverbial · 目的状语"
+    ]
+   ],
+   "ch": "thank sb for sth 为某事感谢某人"
+  },
+  "38": {
+   "w": "the",
+   "pos": "det",
+   "posL": "Definite Article · 定冠词",
+   "ipa": "/ðə/",
+   "mean": "（特指这场）",
+   "se": "冠词",
+   "lk": [
+    [
+     39,
+     "object of a preposition · 介词宾语"
+    ]
+   ]
+  },
+  "39": {
+   "w": "party.",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/ˈpɑːti/",
+   "mean": "聚会",
+   "se": "介词宾语",
+   "lk": [
+    [
+     37,
+     "preposition · 介词"
+    ],
+    [
+     38,
+     "article · 冠词"
+    ]
+   ]
+  },
+  "40": {
+   "w": "I",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/aɪ/",
+   "mean": "我",
+   "se": "主语",
+   "lk": [
+    [
+     41,
+     "linking verb · 系动词"
+    ]
+   ]
+  },
+  "41": {
+   "w": "was",
+   "pos": "verb",
+   "posL": "Linking Verb (Past Tense) · 系动词过去式",
+   "ipa": "/wɒz/",
+   "mean": "是",
+   "se": "系动词",
+   "lk": [
+    [
+     40,
+     "subject · 主语"
+    ],
+    [
+     43,
+     "predicative · 表语"
+    ]
+   ]
+  },
+  "42": {
+   "w": "so",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/səʊ/",
+   "mean": "那么；非常",
+   "se": "状语",
+   "lk": [
+    [
+     43,
+     "predicative · 表语"
+    ]
+   ],
+   "wb": "so + 形容词：加强语气（后面没有 that）"
+  },
+  "43": {
+   "w": "embarrassed!",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/ɪmˈbærəst/",
+   "mean": "尴尬的；难为情的",
+   "se": "表语",
+   "lk": [
+    [
+     41,
+     "linking verb · 系动词"
+    ],
+    [
+     42,
+     "adverbial · 状语"
+    ]
+   ],
+   "ch": "be embarrassed 感到尴尬",
+   "wb": "-ed 形容词说“人觉得怎样”；-ing 形容词说“事情让人怎样”：embarrassed 说她自己觉得难为情；让人难堪的事用 embarrassing（第 1 段）"
+  }
+ },
+ "p4": {
+  "0": {
+   "w": "Third,",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/θɜːd/",
+   "mean": "第三",
+   "se": "状语",
+   "lk": [
+    [
+     4,
+     "predicate · 谓语"
+    ]
+   ],
+   "wb": "序数词 third 放在句首，引出第三条建议（这一段的主题句）"
+  },
+  "1": {
+   "w": "you",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/juː/",
+   "mean": "你（泛指）",
+   "se": "主语",
+   "lk": [
+    [
+     2,
+     "modal verb · 情态动词"
+    ],
+    [
+     4,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "2": {
+   "w": "should",
+   "pos": "aux",
+   "posL": "Modal Verb · 情态动词",
+   "ipa": "/ʃʊd/",
+   "mean": "应该",
+   "se": "情态动词",
+   "lk": [
+    [
+     4,
+     "predicate · 谓语"
+    ]
+   ],
+   "wb": "should 用来提建议"
+  },
+  "3": {
+   "w": "always",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/ˈɔːlweɪz/",
+   "mean": "总是",
+   "se": "状语",
+   "lk": [
+    [
+     4,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "4": {
+   "w": "try",
+   "pos": "verb",
+   "posL": "Verb · 动词原形",
+   "ipa": "/traɪ/",
+   "mean": "努力；尽力",
+   "se": "谓语",
+   "lk": [
+    [
+     1,
+     "subject · 主语"
+    ],
+    [
+     2,
+     "modal verb · 情态动词"
+    ],
+    [
+     6,
+     "object · 宾语",
+     "to dress for the occasion",
+     "宾语"
+    ]
+   ],
+   "ch": "try to do sth 尽力做某事"
+  },
+  "5": {
+   "w": "to",
+   "pos": "part",
+   "posL": "Infinitive Marker · 不定式符号",
+   "ipa": "/tə/",
+   "mean": "（不定式符号）",
+   "se": "不定式",
+   "lk": [
+    [
+     6,
+     "object · 宾语",
+     "to dress for the occasion",
+     "宾语"
+    ]
+   ]
+  },
+  "6": {
+   "w": "dress",
+   "pos": "verb",
+   "posL": "Verb · 动词原形（不定式）",
+   "ipa": "/dres/",
+   "mean": "穿衣；打扮",
+   "se": "宾语",
+   "lk": [
+    [
+     5,
+     "infinitive · 不定式"
+    ],
+    [
+     9,
+     "object of a preposition · 介词宾语",
+     "the occasion",
+     "介词宾语"
+    ],
+    [
+     4,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "dress for the occasion 穿得适合场合"
+  },
+  "7": {
+   "w": "for",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/fə/",
+   "mean": "为了；适合",
+   "se": "介词",
+   "lk": [
+    [
+     9,
+     "object of a preposition · 介词宾语",
+     "the occasion",
+     "介词宾语"
+    ],
+    [
+     6,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "dress for the occasion 穿得适合场合"
+  },
+  "8": {
+   "w": "the",
+   "pos": "det",
+   "posL": "Definite Article · 定冠词",
+   "ipa": "/ðə/",
+   "mean": "（特指所去的那个）",
+   "se": "冠词",
+   "lk": [
+    [
+     9,
+     "object of a preposition · 介词宾语"
+    ]
+   ]
+  },
+  "9": {
+   "w": "occasion.",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/əˈkeɪʒn/",
+   "mean": "场合",
+   "se": "介词宾语",
+   "lk": [
+    [
+     7,
+     "preposition · 介词"
+    ],
+    [
+     8,
+     "article · 冠词"
+    ]
+   ],
+   "ch": "dress for the occasion 穿得适合场合"
+  },
+  "10": {
+   "w": "At",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/ət/",
+   "mean": "在",
+   "se": "介词",
+   "lk": [
+    [
+     12,
+     "object of a preposition · 介词宾语",
+     "that party",
+     "介词宾语"
+    ]
+   ],
+   "ch": "at a party 在聚会上"
+  },
+  "11": {
+   "w": "that",
+   "pos": "det",
+   "posL": "Demonstrative Determiner · 指示限定词",
+   "ipa": "/ðæt/",
+   "mean": "那个",
+   "se": "限定词",
+   "lk": [
+    [
+     12,
+     "object of a preposition · 介词宾语"
+    ]
+   ]
+  },
+  "12": {
+   "w": "party",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/ˈpɑːti/",
+   "mean": "聚会",
+   "se": "介词宾语",
+   "lk": [
+    [
+     10,
+     "preposition · 介词"
+    ],
+    [
+     11,
+     "determiner · 限定词"
+    ]
+   ]
+  },
+  "13": {
+   "w": "it",
+   "pos": "pron",
+   "posL": "Pronoun · 代词",
+   "ipa": "/ɪt/",
+   "mean": "（它，形式主语）",
+   "se": "形式主语",
+   "lk": [
+    [
+     17,
+     "real subject · 真正的主语",
+     "to see how nicely everyone was dressed",
+     "真正的主语"
+    ],
+    [
+     15,
+     "predicative · 表语"
+    ]
+   ],
+   "wb": "it 是形式主语，真正的主语是后面的 to see how nicely everyone was dressed"
+  },
+  "14": {
+   "w": "was",
+   "pos": "verb",
+   "posL": "Linking Verb (Past Tense) · 系动词过去式",
+   "ipa": "/wɒz/",
+   "mean": "是",
+   "se": "系动词",
+   "lk": [
+    [
+     13,
+     "formal subject · 形式主语"
+    ],
+    [
+     15,
+     "predicative · 表语"
+    ]
+   ]
+  },
+  "15": {
+   "w": "surprising",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/səˈpraɪzɪŋ/",
+   "mean": "令人吃惊的；出人意料的",
+   "se": "表语",
+   "lk": [
+    [
+     14,
+     "linking verb · 系动词"
+    ],
+    [
+     17,
+     "real subject · 真正的主语",
+     "to see how nicely everyone was dressed",
+     "真正的主语"
+    ]
+   ],
+   "ch": "It’s surprising to do sth 做某事让人吃惊",
+   "wb": "-ed 形容词说“人觉得怎样”；-ing 形容词说“事情让人怎样”：surprising 说“看到大家穿得那么讲究”这件事让人吃惊；人自己觉得吃惊用 surprised（第 2 段）；词汇表黑体词，要会用"
+  },
+  "16": {
+   "w": "to",
+   "pos": "part",
+   "posL": "Infinitive Marker · 不定式符号",
+   "ipa": "/tə/",
+   "mean": "（不定式符号）",
+   "se": "不定式",
+   "lk": [
+    [
+     17,
+     "real subject · 真正的主语",
+     "to see how nicely everyone was dressed",
+     "真正的主语"
+    ]
+   ]
+  },
+  "17": {
+   "w": "see",
+   "pos": "verb",
+   "posL": "Verb · 动词原形（不定式）",
+   "ipa": "/siː/",
+   "mean": "看到",
+   "se": "真正的主语",
+   "lk": [
+    [
+     16,
+     "infinitive · 不定式"
+    ],
+    [
+     22,
+     "object clause · 宾语从句",
+     "how nicely everyone was dressed",
+     "宾语从句"
+    ],
+    [
+     13,
+     "formal subject · 形式主语"
+    ]
+   ]
+  },
+  "18": {
+   "w": "how",
+   "pos": "adv",
+   "posL": "Wh-word · 疑问副词",
+   "ipa": "/haʊ/",
+   "mean": "多么",
+   "se": "状语",
+   "lk": [
+    [
+     19,
+     "manner adverbial · 方式状语"
+    ],
+    [
+     22,
+     "object clause · 宾语从句",
+     "how nicely everyone was dressed",
+     "宾语从句"
+    ]
+   ],
+   "wb": "how 引导宾语从句：看到大家穿得多么漂亮"
+  },
+  "19": {
+   "w": "nicely",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/ˈnaɪsli/",
+   "mean": "漂亮地；好看地",
+   "se": "方式状语",
+   "lk": [
+    [
+     18,
+     "adverbial · 状语"
+    ],
+    [
+     22,
+     "predicative · 表语"
+    ]
+   ],
+   "wb": "nice + -ly → 副词；词汇表黑体词，要会用"
+  },
+  "20": {
+   "w": "everyone",
+   "pos": "pron",
+   "posL": "Indefinite Pronoun · 不定代词",
+   "ipa": "/ˈevriwʌn/",
+   "mean": "每个人",
+   "se": "主语",
+   "lk": [
+    [
+     21,
+     "linking verb · 系动词"
+    ]
+   ],
+   "wb": "everyone 作主语，谓语用单数 was"
+  },
+  "21": {
+   "w": "was",
+   "pos": "verb",
+   "posL": "Linking Verb (Past Tense) · 系动词过去式",
+   "ipa": "/wɒz/",
+   "mean": "是",
+   "se": "系动词",
+   "lk": [
+    [
+     20,
+     "subject · 主语"
+    ],
+    [
+     22,
+     "predicative · 表语"
+    ]
+   ]
+  },
+  "22": {
+   "w": "dressed.",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/drest/",
+   "mean": "穿着……的",
+   "se": "表语",
+   "lk": [
+    [
+     21,
+     "linking verb · 系动词"
+    ],
+    [
+     19,
+     "manner adverbial · 方式状语"
+    ]
+   ],
+   "ch": "be dressed 穿着；打扮"
+  },
+  "23": {
+   "w": "It",
+   "pos": "pron",
+   "posL": "Pronoun · 代词",
+   "ipa": "/ɪt/",
+   "mean": "（指时间）",
+   "se": "主语",
+   "lk": [
+    [
+     24,
+     "linking verb · 系动词"
+    ]
+   ],
+   "wb": "it 指时间、季节：It was summer. 那时是夏天"
+  },
+  "24": {
+   "w": "was",
+   "pos": "verb",
+   "posL": "Linking Verb (Past Tense) · 系动词过去式",
+   "ipa": "/wɒz/",
+   "mean": "是",
+   "se": "系动词",
+   "lk": [
+    [
+     23,
+     "subject · 主语"
+    ],
+    [
+     25,
+     "predicative · 表语"
+    ]
+   ]
+  },
+  "25": {
+   "w": "summer,",
+   "pos": "noun",
+   "posL": "Noun (Uncountable) · 不可数名词",
+   "ipa": "/ˈsʌmə/",
+   "mean": "夏天",
+   "se": "表语",
+   "lk": [
+    [
+     24,
+     "linking verb · 系动词"
+    ]
+   ]
+  },
+  "26": {
+   "w": "so",
+   "pos": "conj",
+   "posL": "Coordinating Conjunction · 并列连词",
+   "ipa": "/səʊ/",
+   "mean": "所以",
+   "se": "连词",
+   "lk": [
+    [
+     25,
+     "predicative · 表语"
+    ],
+    [
+     30,
+     "predicate · 谓语"
+    ]
+   ],
+   "wb": "so 连接两个分句，表示结果：是夏天，所以她穿得很简单（这里的 so 不是 so … that）"
+  },
+  "27": {
+   "w": "I",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/aɪ/",
+   "mean": "我",
+   "se": "主语",
+   "lk": [
+    [
+     28,
+     "auxiliary verb · 助动词"
+    ],
+    [
+     30,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "28": {
+   "w": "was",
+   "pos": "aux",
+   "posL": "Auxiliary Verb · 助动词 be",
+   "ipa": "/wəz/",
+   "mean": "（助动词，和 wearing 一起构成过去进行时）",
+   "se": "助动词",
+   "lk": [
+    [
+     30,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "29": {
+   "w": "just",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/dʒʌst/",
+   "mean": "只是；仅仅",
+   "se": "状语",
+   "lk": [
+    [
+     30,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "30": {
+   "w": "wearing",
+   "pos": "verb",
+   "posL": "Verb (-ing Form) · 动词 -ing 形式（现在分词）",
+   "ipa": "/ˈweərɪŋ/",
+   "mean": "穿着",
+   "se": "谓语",
+   "lk": [
+    [
+     27,
+     "subject · 主语"
+    ],
+    [
+     28,
+     "auxiliary verb · 助动词"
+    ],
+    [
+     33,
+     "object · 宾语",
+     "a simple blouse",
+     "宾语"
+    ],
+    [
+     35,
+     "object · 宾语"
+    ]
+   ],
+   "wb": "wear 说穿着的状态；dress 说打扮、穿衣这件事"
+  },
+  "31": {
+   "w": "a",
+   "pos": "det",
+   "posL": "Indefinite Article · 不定冠词",
+   "ipa": "/ə/",
+   "mean": "一件",
+   "se": "冠词",
+   "lk": [
+    [
+     33,
+     "object · 宾语"
+    ]
+   ]
+  },
+  "32": {
+   "w": "simple",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/ˈsɪmpl/",
+   "mean": "简单的；朴素的",
+   "se": "定语",
+   "lk": [
+    [
+     33,
+     "object · 宾语"
+    ]
+   ]
+  },
+  "33": {
+   "w": "blouse",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/blaʊz/",
+   "mean": "（女式）衬衫",
+   "se": "宾语",
+   "lk": [
+    [
+     30,
+     "predicate · 谓语"
+    ],
+    [
+     32,
+     "attribute · 定语"
+    ],
+    [
+     34,
+     "conjunction · 连词"
+    ],
+    [
+     35,
+     "object · 宾语"
+    ]
+   ],
+   "wb": "词汇表黑体词，要会用"
+  },
+  "34": {
+   "w": "and",
+   "pos": "conj",
+   "posL": "Coordinating Conjunction · 并列连词",
+   "ipa": "/ənd/",
+   "mean": "和",
+   "se": "连词",
+   "lk": [
+    [
+     33,
+     "object · 宾语"
+    ],
+    [
+     35,
+     "object · 宾语"
+    ]
+   ]
+  },
+  "35": {
+   "w": "shorts.",
+   "pos": "noun",
+   "posL": "Noun (Plural) · 可数名词复数",
+   "ipa": "/ʃɔːts/",
+   "mean": "短裤",
+   "se": "宾语",
+   "lk": [
+    [
+     30,
+     "predicate · 谓语"
+    ],
+    [
+     34,
+     "conjunction · 连词"
+    ],
+    [
+     33,
+     "object · 宾语"
+    ]
+   ],
+   "wb": "shorts 总是用复数（两条裤腿），一条短裤是 a pair of shorts"
+  },
+  "36": {
+   "w": "But",
+   "pos": "conj",
+   "posL": "Coordinating Conjunction · 并列连词（表转折）",
+   "ipa": "/bət/",
+   "mean": "但是",
+   "se": "连词",
+   "lk": [
+    [
+     39,
+     "linking verb · 系动词"
+    ]
+   ]
+  },
+  "37": {
+   "w": "everyone",
+   "pos": "pron",
+   "posL": "Indefinite Pronoun · 不定代词",
+   "ipa": "/ˈevriwʌn/",
+   "mean": "每个人",
+   "se": "主语",
+   "lk": [
+    [
+     38,
+     "attribute · 定语"
+    ],
+    [
+     39,
+     "linking verb · 系动词"
+    ]
+   ],
+   "ch": "everyone else 其他每个人"
+  },
+  "38": {
+   "w": "else",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/els/",
+   "mean": "别的；其他的",
+   "se": "定语",
+   "lk": [
+    [
+     37,
+     "subject · 主语"
+    ]
+   ],
+   "ch": "everyone else 其他每个人"
+  },
+  "39": {
+   "w": "was",
+   "pos": "verb",
+   "posL": "Linking Verb (Past Tense) · 系动词过去式",
+   "ipa": "/wɒz/",
+   "mean": "是",
+   "se": "系动词",
+   "lk": [
+    [
+     37,
+     "subject · 主语",
+     "everyone else",
+     "主语"
+    ],
+    [
+     40,
+     "predicative · 表语"
+    ]
+   ]
+  },
+  "40": {
+   "w": "dressed",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/drest/",
+   "mean": "穿着……的",
+   "se": "表语",
+   "lk": [
+    [
+     39,
+     "linking verb · 系动词"
+    ],
+    [
+     42,
+     "adverbial · 状语",
+     "so well",
+     "状语"
+    ]
+   ],
+   "ch": "be dressed 穿着；打扮"
+  },
+  "41": {
+   "w": "so",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/səʊ/",
+   "mean": "如此；那么",
+   "se": "状语",
+   "lk": [
+    [
+     42,
+     "adverbial · 状语",
+     "so well",
+     "状语"
+    ],
+    [
+     43,
+     "conjunction · 连词"
+    ]
+   ],
+   "ch": "so … that … 如此……以至于……",
+   "wb": "so 后面是原因（穿得那么好），that 后面是结果（我觉得自己傻）"
+  },
+  "42": {
+   "w": "well",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/wel/",
+   "mean": "好",
+   "se": "状语",
+   "lk": [
+    [
+     41,
+     "adverbial · 状语"
+    ],
+    [
+     40,
+     "predicative · 表语"
+    ]
+   ],
+   "ch": "so … that … 如此……以至于……"
+  },
+  "43": {
+   "w": "that",
+   "pos": "conj",
+   "posL": "Subordinating Conjunction · 从属连词",
+   "ipa": "/ðət/",
+   "mean": "以至于",
+   "se": "连词",
+   "lk": [
+    [
+     46,
+     "adverbial clause · 状语从句",
+     "that I felt silly",
+     "状语从句"
+    ],
+    [
+     41,
+     "adverbial · 状语"
+    ]
+   ],
+   "ch": "so … that … 如此……以至于……",
+   "wb": "that 引导结果状语从句"
+  },
+  "44": {
+   "w": "I",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/aɪ/",
+   "mean": "我",
+   "se": "主语",
+   "lk": [
+    [
+     45,
+     "linking verb · 系动词"
+    ]
+   ]
+  },
+  "45": {
+   "w": "felt",
+   "pos": "verb",
+   "posL": "Linking Verb (Past Tense) · 系动词过去式",
+   "ipa": "/felt/",
+   "mean": "感觉",
+   "se": "系动词",
+   "lk": [
+    [
+     44,
+     "subject · 主语"
+    ],
+    [
+     46,
+     "predicative · 表语"
+    ]
+   ],
+   "wb": "feel → felt；这里 feel 是系动词，后面跟形容词"
+  },
+  "46": {
+   "w": "silly.",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/ˈsɪli/",
+   "mean": "傻的；愚蠢的",
+   "se": "表语",
+   "lk": [
+    [
+     45,
+     "linking verb · 系动词"
+    ],
+    [
+     43,
+     "conjunction · 连词"
+    ]
+   ]
+  }
+ },
+ "p5": {
+  "0": {
+   "w": "Fourth,",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/fɔːθ/",
+   "mean": "第四",
+   "se": "状语",
+   "lk": [
+    [
+     5,
+     "real subject · 真正的主语"
+    ]
+   ],
+   "wb": "序数词 fourth 放在句首，引出第四条建议（这一段的主题句）"
+  },
+  "1": {
+   "w": "it’s",
+   "pos": "pron",
+   "posL": "Pronoun + Linking Verb · 代词 + 系动词（it is 的缩写）",
+   "ipa": "/ɪts/",
+   "mean": "（它）是",
+   "se": "形式主语＋系动词",
+   "lk": [
+    [
+     5,
+     "real subject · 真正的主语",
+     "not to ask personal questions",
+     "真正的主语"
+    ],
+    [
+     2,
+     "predicative · 表语"
+    ]
+   ],
+   "ch": "It’s best (not) to do sth 最好（不要）做某事",
+   "wb": "it 是形式主语，真正的主语是后面的 not to ask personal questions"
+  },
+  "2": {
+   "w": "best",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/best/",
+   "mean": "最好的",
+   "se": "表语",
+   "lk": [
+    [
+     1,
+     "formal subject · 形式主语"
+    ]
+   ],
+   "ch": "It’s best (not) to do sth 最好（不要）做某事",
+   "wb": "good → better → best"
+  },
+  "3": {
+   "w": "not",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/nɒt/",
+   "mean": "不",
+   "se": "状语",
+   "lk": [
+    [
+     5,
+     "real subject · 真正的主语",
+     "not to ask personal questions",
+     "真正的主语"
+    ]
+   ],
+   "wb": "不定式的否定：not 放在 to 前面（not to ask）"
+  },
+  "4": {
+   "w": "to",
+   "pos": "part",
+   "posL": "Infinitive Marker · 不定式符号",
+   "ipa": "/tə/",
+   "mean": "（不定式符号）",
+   "se": "不定式",
+   "lk": [
+    [
+     5,
+     "real subject · 真正的主语",
+     "not to ask personal questions",
+     "真正的主语"
+    ]
+   ]
+  },
+  "5": {
+   "w": "ask",
+   "pos": "verb",
+   "posL": "Verb · 动词原形（不定式）",
+   "ipa": "/ɑːsk/",
+   "mean": "问",
+   "se": "真正的主语",
+   "lk": [
+    [
+     3,
+     "adverbial · 状语"
+    ],
+    [
+     4,
+     "infinitive · 不定式"
+    ],
+    [
+     7,
+     "object · 宾语",
+     "personal questions",
+     "宾语"
+    ],
+    [
+     1,
+     "formal subject · 形式主语"
+    ]
+   ]
+  },
+  "6": {
+   "w": "personal",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/ˈpɜːsənl/",
+   "mean": "个人的；私人的",
+   "se": "定语",
+   "lk": [
+    [
+     7,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "personal questions 私人问题",
+   "wb": "person（人）+ -al → 形容词"
+  },
+  "7": {
+   "w": "questions",
+   "pos": "noun",
+   "posL": "Noun (Plural) · 可数名词复数",
+   "ipa": "/ˈkwestʃənz/",
+   "mean": "问题",
+   "se": "宾语",
+   "lk": [
+    [
+     5,
+     "real subject · 真正的主语"
+    ],
+    [
+     6,
+     "attribute · 定语"
+    ]
+   ],
+   "ch": "personal questions 私人问题"
+  },
+  "8": {
+   "w": "unless",
+   "pos": "conj",
+   "posL": "Subordinating Conjunction · 从属连词",
+   "ipa": "/ənˈles/",
+   "mean": "除非；如果不",
+   "se": "连词",
+   "lk": [
+    [
+     10,
+     "adverbial clause · 状语从句",
+     "unless you know the person well",
+     "状语从句"
+    ],
+    [
+     5,
+     "real subject · 真正的主语"
+    ]
+   ],
+   "wb": "unless 引导条件状语从句：unless you know the person well = if you don’t know the person well（不熟就别问，熟了才可以）；词汇表黑体词，要会用"
+  },
+  "9": {
+   "w": "you",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/juː/",
+   "mean": "你（泛指）",
+   "se": "主语",
+   "lk": [
+    [
+     10,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "10": {
+   "w": "know",
+   "pos": "verb",
+   "posL": "Verb · 动词原形",
+   "ipa": "/nəʊ/",
+   "mean": "了解；认识",
+   "se": "谓语",
+   "lk": [
+    [
+     9,
+     "subject · 主语"
+    ],
+    [
+     12,
+     "object · 宾语",
+     "the person",
+     "宾语"
+    ],
+    [
+     13,
+     "adverbial · 状语"
+    ],
+    [
+     8,
+     "conjunction · 连词"
+    ]
+   ],
+   "ch": "know sb well 和某人很熟"
+  },
+  "11": {
+   "w": "the",
+   "pos": "det",
+   "posL": "Definite Article · 定冠词",
+   "ipa": "/ðə/",
+   "mean": "（特指你问的那个）",
+   "se": "冠词",
+   "lk": [
+    [
+     12,
+     "object · 宾语"
+    ]
+   ]
+  },
+  "12": {
+   "w": "person",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/ˈpɜːsn/",
+   "mean": "人",
+   "se": "宾语",
+   "lk": [
+    [
+     10,
+     "predicate · 谓语"
+    ],
+    [
+     11,
+     "article · 冠词"
+    ]
+   ],
+   "ch": "know sb well 和某人很熟"
+  },
+  "13": {
+   "w": "well.",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/wel/",
+   "mean": "很好地；（熟）",
+   "se": "状语",
+   "lk": [
+    [
+     10,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "know sb well 和某人很熟"
+  },
+  "14": {
+   "w": "Many",
+   "pos": "det",
+   "posL": "Determiner · 限定词",
+   "ipa": "/ˈmeni/",
+   "mean": "许多",
+   "se": "限定词",
+   "lk": [
+    [
+     16,
+     "subject · 主语"
+    ]
+   ]
+  },
+  "15": {
+   "w": "French",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/frentʃ/",
+   "mean": "法国的",
+   "se": "定语",
+   "lk": [
+    [
+     16,
+     "subject · 主语"
+    ]
+   ]
+  },
+  "16": {
+   "w": "people",
+   "pos": "noun",
+   "posL": "Noun (Plural) · 可数名词复数",
+   "ipa": "/ˈpiːpl/",
+   "mean": "人",
+   "se": "主语",
+   "lk": [
+    [
+     14,
+     "determiner · 限定词"
+    ],
+    [
+     15,
+     "attribute · 定语"
+    ],
+    [
+     17,
+     "linking verb · 系动词"
+    ]
+   ],
+   "wb": "people 本身就是复数，谓语用 are"
+  },
+  "17": {
+   "w": "are",
+   "pos": "verb",
+   "posL": "Linking Verb (Present Tense) · 系动词（一般现在时）",
+   "ipa": "/ɑː/",
+   "mean": "是",
+   "se": "系动词",
+   "lk": [
+    [
+     16,
+     "subject · 主语"
+    ],
+    [
+     19,
+     "predicative · 表语"
+    ]
+   ]
+  },
+  "18": {
+   "w": "quite",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/kwaɪt/",
+   "mean": "相当；很",
+   "se": "状语",
+   "lk": [
+    [
+     19,
+     "predicative · 表语"
+    ]
+   ]
+  },
+  "19": {
+   "w": "private.",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/ˈpraɪvət/",
+   "mean": "不愿谈论私事的；注重隐私的",
+   "se": "表语",
+   "lk": [
+    [
+     17,
+     "linking verb · 系动词"
+    ],
+    [
+     18,
+     "adverbial · 状语"
+    ]
+   ],
+   "wb": "词汇表黑体词，要会用"
+  },
+  "20": {
+   "w": "They",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/ðeɪ/",
+   "mean": "他们（很多法国人）",
+   "se": "主语",
+   "lk": [
+    [
+     21,
+     "auxiliary verb · 助动词"
+    ],
+    [
+     22,
+     "predicate · 谓语"
+    ],
+    [
+     16,
+     "referent · 指代对象"
+    ]
+   ]
+  },
+  "21": {
+   "w": "don’t",
+   "pos": "aux",
+   "posL": "Auxiliary Verb · 助动词（do not 的缩写）",
+   "ipa": "/dəʊnt/",
+   "mean": "不（构成否定）",
+   "se": "助动词",
+   "lk": [
+    [
+     22,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "22": {
+   "w": "like",
+   "pos": "verb",
+   "posL": "Verb · 动词原形",
+   "ipa": "/laɪk/",
+   "mean": "喜欢",
+   "se": "谓语",
+   "lk": [
+    [
+     20,
+     "subject · 主语"
+    ],
+    [
+     21,
+     "auxiliary verb · 助动词"
+    ],
+    [
+     23,
+     "formal object · 形式宾语"
+    ]
+   ],
+   "ch": "don’t like it when … 不喜欢（别人）……"
+  },
+  "23": {
+   "w": "it",
+   "pos": "pron",
+   "posL": "Pronoun · 代词",
+   "ipa": "/ɪt/",
+   "mean": "（指后面 when 说的那种情况）",
+   "se": "形式宾语",
+   "lk": [
+    [
+     22,
+     "predicate · 谓语"
+    ],
+    [
+     26,
+     "adverbial clause · 状语从句",
+     "when others ask them",
+     "状语从句"
+    ]
+   ],
+   "wb": "it 先占住宾语的位置，具体指什么由后面的 when 从句说出来"
+  },
+  "24": {
+   "w": "when",
+   "pos": "conj",
+   "posL": "Subordinating Conjunction · 从属连词",
+   "ipa": "/wen/",
+   "mean": "当……的时候",
+   "se": "连词",
+   "lk": [
+    [
+     26,
+     "adverbial clause · 状语从句",
+     "when others ask them",
+     "状语从句"
+    ]
+   ],
+   "wb": "when 引导的从句，说的就是前面 it 指的那种情况"
+  },
+  "25": {
+   "w": "others",
+   "pos": "pron",
+   "posL": "Indefinite Pronoun · 不定代词",
+   "ipa": "/ˈʌðəz/",
+   "mean": "别人",
+   "se": "主语",
+   "lk": [
+    [
+     26,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "26": {
+   "w": "ask",
+   "pos": "verb",
+   "posL": "Verb · 动词原形",
+   "ipa": "/ɑːsk/",
+   "mean": "问",
+   "se": "谓语",
+   "lk": [
+    [
+     25,
+     "subject · 主语"
+    ],
+    [
+     27,
+     "object · 宾语"
+    ],
+    [
+     30,
+     "object of a preposition · 介词宾语",
+     "their age",
+     "介词宾语"
+    ]
+   ],
+   "ch": "ask sb about sth 问某人关于某事"
+  },
+  "27": {
+   "w": "them",
+   "pos": "pron",
+   "posL": "Object Pronoun · 宾格代词",
+   "ipa": "/ðəm/",
+   "mean": "他们",
+   "se": "宾语",
+   "lk": [
+    [
+     26,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "28": {
+   "w": "about",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/əˈbaʊt/",
+   "mean": "关于",
+   "se": "介词",
+   "lk": [
+    [
+     30,
+     "object of a preposition · 介词宾语",
+     "their age",
+     "介词宾语"
+    ],
+    [
+     26,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "ask sb about sth 问某人关于某事",
+   "wb": "about 后面跟了四样：their age、their family、whether …、how much …"
+  },
+  "29": {
+   "w": "their",
+   "pos": "det",
+   "posL": "Possessive Determiner · 形容词性物主代词",
+   "ipa": "/ðeə/",
+   "mean": "他们的",
+   "se": "限定词",
+   "lk": [
+    [
+     30,
+     "object of a preposition · 介词宾语"
+    ]
+   ]
+  },
+  "30": {
+   "w": "age,",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/eɪdʒ/",
+   "mean": "年龄",
+   "se": "介词宾语",
+   "lk": [
+    [
+     28,
+     "preposition · 介词"
+    ],
+    [
+     29,
+     "determiner · 限定词"
+    ]
+   ]
+  },
+  "31": {
+   "w": "their",
+   "pos": "det",
+   "posL": "Possessive Determiner · 形容词性物主代词",
+   "ipa": "/ðeə/",
+   "mean": "他们的",
+   "se": "限定词",
+   "lk": [
+    [
+     32,
+     "object of a preposition · 介词宾语"
+    ]
+   ]
+  },
+  "32": {
+   "w": "family,",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/ˈfæməli/",
+   "mean": "家庭；家人",
+   "se": "介词宾语",
+   "lk": [
+    [
+     28,
+     "preposition · 介词"
+    ],
+    [
+     31,
+     "determiner · 限定词"
+    ]
+   ]
+  },
+  "33": {
+   "w": "whether",
+   "pos": "conj",
+   "posL": "Subordinating Conjunction · 从属连词",
+   "ipa": "/ˈweðə/",
+   "mean": "是否",
+   "se": "连词",
+   "lk": [
+    [
+     36,
+     "object of a preposition · 介词宾语",
+     "whether they are married",
+     "介词宾语"
+    ],
+    [
+     28,
+     "preposition · 介词"
+    ]
+   ],
+   "wb": "whether 引导从句（是不是……），和 their age 一样作 about 的宾语；词汇表黑体词，要会用"
+  },
+  "34": {
+   "w": "they",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/ðeɪ/",
+   "mean": "他们",
+   "se": "主语",
+   "lk": [
+    [
+     35,
+     "linking verb · 系动词"
+    ]
+   ]
+  },
+  "35": {
+   "w": "are",
+   "pos": "verb",
+   "posL": "Linking Verb (Present Tense) · 系动词（一般现在时）",
+   "ipa": "/ɑː/",
+   "mean": "是",
+   "se": "系动词",
+   "lk": [
+    [
+     34,
+     "subject · 主语"
+    ],
+    [
+     36,
+     "predicative · 表语"
+    ]
+   ]
+  },
+  "36": {
+   "w": "married,",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/ˈmærid/",
+   "mean": "已婚的",
+   "se": "表语",
+   "lk": [
+    [
+     35,
+     "linking verb · 系动词"
+    ],
+    [
+     33,
+     "conjunction · 连词"
+    ]
+   ],
+   "ch": "be married 已婚",
+   "wb": "词汇表黑体词，要会用"
+  },
+  "37": {
+   "w": "or",
+   "pos": "conj",
+   "posL": "Coordinating Conjunction · 并列连词",
+   "ipa": "/ɔː/",
+   "mean": "或者",
+   "se": "连词",
+   "lk": [
+    [
+     36,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     42,
+     "object of a preposition · 介词宾语",
+     "how much money they make",
+     "介词宾语"
+    ]
+   ]
+  },
+  "38": {
+   "w": "how",
+   "pos": "adv",
+   "posL": "Wh-word · 疑问副词",
+   "ipa": "/haʊ/",
+   "mean": "多少",
+   "se": "状语",
+   "lk": [
+    [
+     39,
+     "adverbial · 状语"
+    ],
+    [
+     42,
+     "object of a preposition · 介词宾语",
+     "how much money they make",
+     "介词宾语"
+    ]
+   ],
+   "ch": "how much money 多少钱"
+  },
+  "39": {
+   "w": "much",
+   "pos": "det",
+   "posL": "Determiner · 限定词",
+   "ipa": "/mʌtʃ/",
+   "mean": "多",
+   "se": "限定词",
+   "lk": [
+    [
+     40,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "how much money 多少钱",
+   "wb": "much 修饰不可数名词 money"
+  },
+  "40": {
+   "w": "money",
+   "pos": "noun",
+   "posL": "Noun (Uncountable) · 不可数名词",
+   "ipa": "/ˈmʌni/",
+   "mean": "钱",
+   "se": "宾语",
+   "lk": [
+    [
+     39,
+     "determiner · 限定词"
+    ],
+    [
+     42,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "how much money 多少钱",
+   "wb": "how much money 提到从句开头，是 make 的宾语"
+  },
+  "41": {
+   "w": "they",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/ðeɪ/",
+   "mean": "他们",
+   "se": "主语",
+   "lk": [
+    [
+     42,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "42": {
+   "w": "make.",
+   "pos": "verb",
+   "posL": "Verb · 动词原形",
+   "ipa": "/meɪk/",
+   "mean": "挣（钱）",
+   "se": "谓语",
+   "lk": [
+    [
+     41,
+     "subject · 主语"
+    ],
+    [
+     40,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "make money 挣钱"
+  },
+  "43": {
+   "w": "Food",
+   "pos": "noun",
+   "posL": "Noun (Uncountable) · 不可数名词",
+   "ipa": "/fuːd/",
+   "mean": "食物；吃的",
+   "se": "主语",
+   "lk": [
+    [
+     44,
+     "conjunction · 连词"
+    ],
+    [
+     45,
+     "subject · 主语"
+    ],
+    [
+     47,
+     "linking verb · 系动词"
+    ]
+   ]
+  },
+  "44": {
+   "w": "and",
+   "pos": "conj",
+   "posL": "Coordinating Conjunction · 并列连词",
+   "ipa": "/ənd/",
+   "mean": "和",
+   "se": "连词",
+   "lk": [
+    [
+     43,
+     "subject · 主语"
+    ],
+    [
+     45,
+     "subject · 主语"
+    ]
+   ]
+  },
+  "45": {
+   "w": "culture,",
+   "pos": "noun",
+   "posL": "Noun (Uncountable) · 不可数名词",
+   "ipa": "/ˈkʌltʃə/",
+   "mean": "文化",
+   "se": "主语",
+   "lk": [
+    [
+     43,
+     "subject · 主语"
+    ],
+    [
+     47,
+     "linking verb · 系动词"
+    ]
+   ],
+   "wb": "这里说的是艺术、历史这类话题"
+  },
+  "46": {
+   "w": "however,",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/haʊˈevə/",
+   "mean": "然而；不过",
+   "se": "状语",
+   "lk": [
+    [
+     47,
+     "linking verb · 系动词"
+    ]
+   ],
+   "wb": "however 插在句中，用逗号隔开：和前面说的不能问的事形成对比"
+  },
+  "47": {
+   "w": "are",
+   "pos": "verb",
+   "posL": "Linking Verb (Present Tense) · 系动词（一般现在时）",
+   "ipa": "/ɑː/",
+   "mean": "是",
+   "se": "系动词",
+   "lk": [
+    [
+     43,
+     "subject · 主语",
+     "Food and culture",
+     "主语"
+    ],
+    [
+     50,
+     "predicative · 表语"
+    ]
+   ],
+   "wb": "主语是两样（food and culture），所以用 are"
+  },
+  "48": {
+   "w": "safe",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/seɪf/",
+   "mean": "安全的；稳妥的",
+   "se": "定语",
+   "lk": [
+    [
+     50,
+     "predicative · 表语"
+    ]
+   ],
+   "ch": "conversation topics 谈话的话题"
+  },
+  "49": {
+   "w": "conversation",
+   "pos": "noun",
+   "posL": "Noun · 名词（作定语）",
+   "ipa": "/ˌkɒnvəˈseɪʃn/",
+   "mean": "谈话（作定语）",
+   "se": "定语",
+   "lk": [
+    [
+     50,
+     "predicative · 表语"
+    ]
+   ],
+   "ch": "conversation topics 谈话的话题"
+  },
+  "50": {
+   "w": "topics.",
+   "pos": "noun",
+   "posL": "Noun (Plural) · 可数名词复数",
+   "ipa": "/ˈtɒpɪks/",
+   "mean": "话题",
+   "se": "表语",
+   "lk": [
+    [
+     47,
+     "linking verb · 系动词"
+    ],
+    [
+     48,
+     "attribute · 定语"
+    ],
+    [
+     49,
+     "attribute · 定语"
+    ]
+   ],
+   "ch": "conversation topics 谈话的话题"
+  }
+ },
+ "p6": {
+  "0": {
+   "w": "Last",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/lɑːst/",
+   "mean": "最后",
+   "se": "状语",
+   "lk": [
+    [
+     0,
+     "adverbial · 状语",
+     "Last but not least",
+     "状语"
+    ]
+   ],
+   "ch": "Last but not least 最后但同样重要的是",
+   "wb": "列举的最后一条：放在最后，但并不是最不重要的"
+  },
+  "1": {
+   "w": "but",
+   "pos": "conj",
+   "posL": "Coordinating Conjunction · 并列连词（表转折）",
+   "ipa": "/bət/",
+   "mean": "但是",
+   "se": "连词",
+   "lk": [
+    [
+     0,
+     "adverbial · 状语",
+     "Last but not least",
+     "状语"
+    ]
+   ],
+   "ch": "Last but not least 最后但同样重要的是"
+  },
+  "2": {
+   "w": "not",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/nɒt/",
+   "mean": "并不",
+   "se": "状语",
+   "lk": [
+    [
+     0,
+     "adverbial · 状语",
+     "Last but not least",
+     "状语"
+    ]
+   ],
+   "ch": "Last but not least 最后但同样重要的是"
+  },
+  "3": {
+   "w": "least,",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/liːst/",
+   "mean": "最不（重要）",
+   "se": "状语",
+   "lk": [
+    [
+     0,
+     "adverbial · 状语",
+     "Last but not least",
+     "状语"
+    ]
+   ],
+   "ch": "Last but not least 最后但同样重要的是",
+   "wb": "little → less → least；not least 并非最不重要"
+  },
+  "4": {
+   "w": "make",
+   "pos": "verb",
+   "posL": "Verb · 动词原形（祈使句）",
+   "ipa": "/meɪk/",
+   "mean": "使；（make sure 确保）",
+   "se": "谓语",
+   "lk": [
+    [
+     5,
+     "predicate · 谓语",
+     "make sure",
+     "谓语"
+    ],
+    [
+     8,
+     "object clause · 宾语从句",
+     "you use French",
+     "宾语从句"
+    ]
+   ],
+   "ch": "make sure … 确保……；一定要……",
+   "wb": "祈使句：省略了主语 you"
+  },
+  "5": {
+   "w": "sure",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/ʃʊə/",
+   "mean": "确信的；（make sure 确保）",
+   "se": "谓语",
+   "lk": [
+    [
+     4,
+     "predicate · 谓语",
+     "make sure",
+     "谓语"
+    ],
+    [
+     8,
+     "object clause · 宾语从句",
+     "you use French",
+     "宾语从句"
+    ]
+   ],
+   "ch": "make sure … 确保……；一定要……",
+   "wb": "make sure 合起来作谓语，后面是宾语从句（省略了 that）"
+  },
+  "6": {
+   "w": "you",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/juː/",
+   "mean": "你（Diana）",
+   "se": "主语",
+   "lk": [
+    [
+     7,
+     "predicate · 谓语"
+    ],
+    [
+     8,
+     "object clause · 宾语从句",
+     "you use French",
+     "宾语从句"
+    ]
+   ]
+  },
+  "7": {
+   "w": "use",
+   "pos": "verb",
+   "posL": "Verb · 动词原形",
+   "ipa": "/juːz/",
+   "mean": "使用；说（某种语言）",
+   "se": "谓语",
+   "lk": [
+    [
+     6,
+     "subject · 主语"
+    ],
+    [
+     8,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "use French 说法语"
+  },
+  "8": {
+   "w": "French",
+   "pos": "noun",
+   "posL": "Proper Noun · 专有名词",
+   "ipa": "/frentʃ/",
+   "mean": "法语",
+   "se": "宾语",
+   "lk": [
+    [
+     7,
+     "predicate · 谓语"
+    ]
+   ],
+   "wb": "French 作名词是“法语”，作形容词是“法国的”"
+  },
+  "9": {
+   "w": "whenever",
+   "pos": "conj",
+   "posL": "Subordinating Conjunction · 从属连词",
+   "ipa": "/wenˈevə/",
+   "mean": "无论什么时候；只要",
+   "se": "连词",
+   "lk": [
+    [
+     11,
+     "adverbial clause · 状语从句",
+     "whenever you can",
+     "状语从句"
+    ],
+    [
+     7,
+     "predicate · 谓语"
+    ]
+   ],
+   "wb": "when + ever：只要能说就说"
+  },
+  "10": {
+   "w": "you",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/juː/",
+   "mean": "你",
+   "se": "主语",
+   "lk": [
+    [
+     11,
+     "modal verb · 情态动词"
+    ]
+   ]
+  },
+  "11": {
+   "w": "can.",
+   "pos": "aux",
+   "posL": "Modal Verb · 情态动词",
+   "ipa": "/kæn/",
+   "mean": "能",
+   "se": "情态动词",
+   "lk": [
+    [
+     10,
+     "subject · 主语"
+    ]
+   ],
+   "wb": "can 后面省略了 use French"
+  },
+  "12": {
+   "w": "Lots",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/lɒts/",
+   "mean": "许多",
+   "se": "定语",
+   "lk": [
+    [
+     14,
+     "subject · 主语",
+     "Lots of people",
+     "主语"
+    ]
+   ],
+   "ch": "lots of 许多"
+  },
+  "13": {
+   "w": "of",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/əv/",
+   "mean": "（lots of 许多）",
+   "se": "定语",
+   "lk": [
+    [
+     14,
+     "subject · 主语",
+     "Lots of people",
+     "主语"
+    ]
+   ],
+   "ch": "lots of 许多"
+  },
+  "14": {
+   "w": "people",
+   "pos": "noun",
+   "posL": "Noun (Plural) · 可数名词复数",
+   "ipa": "/ˈpiːpl/",
+   "mean": "人",
+   "se": "主语",
+   "lk": [
+    [
+     12,
+     "attribute · 定语",
+     "Lots of",
+     "定语"
+    ],
+    [
+     15,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "15": {
+   "w": "speak",
+   "pos": "verb",
+   "posL": "Verb · 动词原形",
+   "ipa": "/spiːk/",
+   "mean": "说（某种语言）",
+   "se": "谓语",
+   "lk": [
+    [
+     14,
+     "subject · 主语"
+    ],
+    [
+     16,
+     "object · 宾语"
+    ],
+    [
+     17,
+     "place adverbial · 地点状语"
+    ]
+   ],
+   "ch": "speak English 说英语"
+  },
+  "16": {
+   "w": "English",
+   "pos": "noun",
+   "posL": "Proper Noun · 专有名词",
+   "ipa": "/ˈɪŋɡlɪʃ/",
+   "mean": "英语",
+   "se": "宾语",
+   "lk": [
+    [
+     15,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "17": {
+   "w": "here,",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/hɪə/",
+   "mean": "在这里（法国）",
+   "se": "地点状语",
+   "lk": [
+    [
+     15,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "18": {
+   "w": "but",
+   "pos": "conj",
+   "posL": "Coordinating Conjunction · 并列连词（表转折）",
+   "ipa": "/bət/",
+   "mean": "但是",
+   "se": "连词",
+   "lk": [
+    [
+     15,
+     "predicate · 谓语"
+    ],
+    [
+     21,
+     "predicate · 谓语"
+    ]
+   ],
+   "wb": "but 连接两个分句：说英语也行，但说法语能更亲近"
+  },
+  "19": {
+   "w": "you",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/juː/",
+   "mean": "你",
+   "se": "主语",
+   "lk": [
+    [
+     20,
+     "modal verb · 情态动词"
+    ],
+    [
+     21,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "20": {
+   "w": "can",
+   "pos": "aux",
+   "posL": "Modal Verb · 情态动词",
+   "ipa": "/kən/",
+   "mean": "能；可以",
+   "se": "情态动词",
+   "lk": [
+    [
+     21,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "21": {
+   "w": "develop",
+   "pos": "verb",
+   "posL": "Verb · 动词原形",
+   "ipa": "/dɪˈveləp/",
+   "mean": "建立；发展",
+   "se": "谓语",
+   "lk": [
+    [
+     19,
+     "subject · 主语"
+    ],
+    [
+     20,
+     "modal verb · 情态动词"
+    ],
+    [
+     23,
+     "object · 宾语",
+     "closer relationships",
+     "宾语"
+    ]
+   ],
+   "ch": "develop a relationship with sb 和某人建立关系"
+  },
+  "22": {
+   "w": "closer",
+   "pos": "adj",
+   "posL": "Adjective (Comparative) · 形容词比较级",
+   "ipa": "/ˈkləʊsə/",
+   "mean": "更亲密的",
+   "se": "定语",
+   "lk": [
+    [
+     23,
+     "object · 宾语"
+    ]
+   ],
+   "wb": "close（亲密的）→ closer（比较级）：比只说英语时更近"
+  },
+  "23": {
+   "w": "relationships",
+   "pos": "noun",
+   "posL": "Noun (Plural) · 可数名词复数",
+   "ipa": "/rɪˈleɪʃnʃɪps/",
+   "mean": "关系",
+   "se": "宾语",
+   "lk": [
+    [
+     21,
+     "predicate · 谓语"
+    ],
+    [
+     22,
+     "attribute · 定语"
+    ],
+    [
+     25,
+     "attribute · 定语",
+     "with them",
+     "定语"
+    ]
+   ],
+   "ch": "develop a relationship with sb 和某人建立关系",
+   "wb": "relation（关系）+ -ship → relationship"
+  },
+  "24": {
+   "w": "with",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/wɪð/",
+   "mean": "和",
+   "se": "介词",
+   "lk": [
+    [
+     25,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     23,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "develop a relationship with sb 和某人建立关系"
+  },
+  "25": {
+   "w": "them",
+   "pos": "pron",
+   "posL": "Object Pronoun · 宾格代词",
+   "ipa": "/ðəm/",
+   "mean": "他们（这里的人）",
+   "se": "介词宾语",
+   "lk": [
+    [
+     24,
+     "preposition · 介词"
+    ],
+    [
+     14,
+     "referent · 指代对象"
+    ]
+   ]
+  },
+  "26": {
+   "w": "if",
+   "pos": "conj",
+   "posL": "Subordinating Conjunction · 从属连词",
+   "ipa": "/ɪf/",
+   "mean": "如果",
+   "se": "连词",
+   "lk": [
+    [
+     28,
+     "adverbial clause · 状语从句",
+     "if you use French",
+     "状语从句"
+    ],
+    [
+     21,
+     "predicate · 谓语"
+    ]
+   ],
+   "wb": "if 引导条件状语从句：放在主句后面也可以"
+  },
+  "27": {
+   "w": "you",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/juː/",
+   "mean": "你",
+   "se": "主语",
+   "lk": [
+    [
+     28,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "28": {
+   "w": "use",
+   "pos": "verb",
+   "posL": "Verb · 动词原形",
+   "ipa": "/juːz/",
+   "mean": "使用；说",
+   "se": "谓语",
+   "lk": [
+    [
+     27,
+     "subject · 主语"
+    ],
+    [
+     29,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "use French 说法语"
+  },
+  "29": {
+   "w": "French.",
+   "pos": "noun",
+   "posL": "Proper Noun · 专有名词",
+   "ipa": "/frentʃ/",
+   "mean": "法语",
+   "se": "宾语",
+   "lk": [
+    [
+     28,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "30": {
+   "w": "It’s",
+   "pos": "pron",
+   "posL": "Pronoun + Linking Verb · 代词 + 系动词（it is 的缩写）",
+   "ipa": "/ɪts/",
+   "mean": "它是",
+   "se": "主语＋系动词",
+   "lk": [
+    [
+     32,
+     "predicative · 表语"
+    ]
+   ],
+   "wb": "it 指“说法语”这件事"
+  },
+  "31": {
+   "w": "very",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/ˈveri/",
+   "mean": "非常",
+   "se": "状语",
+   "lk": [
+    [
+     32,
+     "predicative · 表语"
+    ]
+   ]
+  },
+  "32": {
+   "w": "important",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/ɪmˈpɔːtnt/",
+   "mean": "重要的",
+   "se": "表语",
+   "lk": [
+    [
+     30,
+     "subject · 主语"
+    ],
+    [
+     31,
+     "adverbial · 状语"
+    ],
+    [
+     35,
+     "object of a preposition · 介词宾语",
+     "their culture",
+     "介词宾语"
+    ]
+   ]
+  },
+  "33": {
+   "w": "in",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/ɪn/",
+   "mean": "在……里",
+   "se": "介词",
+   "lk": [
+    [
+     35,
+     "object of a preposition · 介词宾语",
+     "their culture",
+     "介词宾语"
+    ],
+    [
+     32,
+     "predicative · 表语"
+    ]
+   ]
+  },
+  "34": {
+   "w": "their",
+   "pos": "det",
+   "posL": "Possessive Determiner · 形容词性物主代词",
+   "ipa": "/ðeə/",
+   "mean": "他们的（法国人的）",
+   "se": "限定词",
+   "lk": [
+    [
+     35,
+     "object of a preposition · 介词宾语"
+    ]
+   ]
+  },
+  "35": {
+   "w": "culture.",
+   "pos": "noun",
+   "posL": "Noun (Uncountable) · 不可数名词",
+   "ipa": "/ˈkʌltʃə/",
+   "mean": "文化",
+   "se": "介词宾语",
+   "lk": [
+    [
+     33,
+     "preposition · 介词"
+    ],
+    [
+     34,
+     "determiner · 限定词"
+    ]
+   ]
+  },
+  "36": {
+   "w": "I",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/aɪ/",
+   "mean": "我（Nancy）",
+   "se": "主语",
+   "lk": [
+    [
+     37,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "37": {
+   "w": "found",
+   "pos": "verb",
+   "posL": "Verb (Past Tense) · 动词过去式",
+   "ipa": "/faʊnd/",
+   "mean": "发现",
+   "se": "谓语",
+   "lk": [
+    [
+     36,
+     "subject · 主语"
+    ],
+    [
+     38,
+     "conjunction · 连词"
+    ]
+   ],
+   "wb": "find → found；后面 that 引导宾语从句，说她发现了什么"
+  },
+  "38": {
+   "w": "that",
+   "pos": "conj",
+   "posL": "Subordinating Conjunction · 从属连词",
+   "ipa": "/ðət/",
+   "mean": "（引导宾语从句）",
+   "se": "连词",
+   "lk": [
+    [
+     37,
+     "predicate · 谓语"
+    ],
+    [
+     43,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "39": {
+   "w": "even",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/ˈiːvn/",
+   "mean": "甚至；即使",
+   "se": "状语",
+   "lk": [
+    [
+     42,
+     "subject · 主语"
+    ]
+   ],
+   "wb": "even 强调：哪怕只是一句简单的 merci"
+  },
+  "40": {
+   "w": "a",
+   "pos": "det",
+   "posL": "Indefinite Article · 不定冠词",
+   "ipa": "/ə/",
+   "mean": "一句",
+   "se": "冠词",
+   "lk": [
+    [
+     42,
+     "subject · 主语"
+    ]
+   ]
+  },
+  "41": {
+   "w": "simple",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/ˈsɪmpl/",
+   "mean": "简单的",
+   "se": "定语",
+   "lk": [
+    [
+     42,
+     "subject · 主语"
+    ]
+   ]
+  },
+  "42": {
+   "w": "“merci”",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/meəˈsiː/",
+   "mean": "（法语）谢谢",
+   "se": "主语",
+   "lk": [
+    [
+     40,
+     "article · 冠词"
+    ],
+    [
+     41,
+     "attribute · 定语"
+    ],
+    [
+     43,
+     "predicate · 谓语"
+    ]
+   ],
+   "wb": "法语词，引号说明是原话；这里当名词用：a simple “merci” 一句简单的“谢谢”",
+   "head": "merci"
+  },
+  "43": {
+   "w": "goes",
+   "pos": "verb",
+   "posL": "Verb (Present Tense, Third Person Singular) · 动词第三人称单数（一般现在时）",
+   "ipa": "/ɡəʊz/",
+   "mean": "走（go a long way 很管用）",
+   "se": "谓语",
+   "lk": [
+    [
+     42,
+     "subject · 主语"
+    ],
+    [
+     46,
+     "adverbial · 状语",
+     "a long way",
+     "状语"
+    ]
+   ],
+   "ch": "go a long way 很管用；帮助很大",
+   "wb": "字面是“走很远的路”：一句谢谢能起很大的作用"
+  },
+  "44": {
+   "w": "a",
+   "pos": "det",
+   "posL": "Indefinite Article · 不定冠词",
+   "ipa": "/ə/",
+   "mean": "（go a long way）",
+   "se": "冠词",
+   "lk": [
+    [
+     46,
+     "adverbial · 状语",
+     "a long way",
+     "状语"
+    ]
+   ],
+   "ch": "go a long way 很管用；帮助很大"
+  },
+  "45": {
+   "w": "long",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/lɒŋ/",
+   "mean": "长的",
+   "se": "定语",
+   "lk": [
+    [
+     46,
+     "adverbial · 状语",
+     "a long way",
+     "状语"
+    ]
+   ],
+   "ch": "go a long way 很管用；帮助很大"
+  },
+  "46": {
+   "w": "way!",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/weɪ/",
+   "mean": "路",
+   "se": "状语",
+   "lk": [
+    [
+     45,
+     "attribute · 定语"
+    ],
+    [
+     43,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "go a long way 很管用；帮助很大"
+  },
+  "47": {
+   "w": "You’ll",
+   "pos": "pron",
+   "posL": "Pronoun + Auxiliary Verb · 代词 + 助动词（you will 的缩写）",
+   "ipa": "/juːl/",
+   "mean": "你将",
+   "se": "主语＋助动词",
+   "lk": [
+    [
+     48,
+     "predicate · 谓语"
+    ]
+   ],
+   "wb": "will 表示将来：等你来了就会明白"
+  },
+  "48": {
+   "w": "see",
+   "pos": "verb",
+   "posL": "Verb · 动词原形",
+   "ipa": "/siː/",
+   "mean": "明白；理解",
+   "se": "谓语",
+   "lk": [
+    [
+     47,
+     "subject · 主语"
+    ],
+    [
+     51,
+     "object clause · 宾语从句",
+     "what I mean",
+     "宾语从句"
+    ]
+   ],
+   "wb": "see 在这里是“明白”"
+  },
+  "49": {
+   "w": "what",
+   "pos": "pron",
+   "posL": "Wh-word · 疑问代词（引导宾语从句）",
+   "ipa": "/wɒt/",
+   "mean": "……的东西（我说的话）",
+   "se": "宾语",
+   "lk": [
+    [
+     51,
+     "object clause · 宾语从句",
+     "what I mean",
+     "宾语从句"
+    ],
+    [
+     48,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "what I mean 我的意思",
+   "wb": "what 引导宾语从句，同时在从句里作 mean 的宾语"
+  },
+  "50": {
+   "w": "I",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/aɪ/",
+   "mean": "我",
+   "se": "主语",
+   "lk": [
+    [
+     51,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "51": {
+   "w": "mean",
+   "pos": "verb",
+   "posL": "Verb · 动词原形",
+   "ipa": "/miːn/",
+   "mean": "意思是；指",
+   "se": "谓语",
+   "lk": [
+    [
+     50,
+     "subject · 主语"
+    ],
+    [
+     49,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "what I mean 我的意思"
+  },
+  "52": {
+   "w": "as",
+   "pos": "conj",
+   "posL": "Subordinating Conjunction · 从属连词",
+   "ipa": "/əz/",
+   "mean": "（as soon as 一……就……）",
+   "se": "连词",
+   "lk": [
+    [
+     54,
+     "conjunction · 连词",
+     "as soon as",
+     "连词"
+    ],
+    [
+     56,
+     "adverbial clause · 状语从句",
+     "as soon as you get here",
+     "状语从句"
+    ]
+   ],
+   "ch": "as soon as 一……就……",
+   "wb": "as soon as 引导时间状语从句：一到这里，马上就会明白"
+  },
+  "53": {
+   "w": "soon",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/suːn/",
+   "mean": "（as soon as 一……就……）",
+   "se": "连词",
+   "lk": [
+    [
+     54,
+     "conjunction · 连词",
+     "as soon as",
+     "连词"
+    ],
+    [
+     56,
+     "adverbial clause · 状语从句",
+     "as soon as you get here",
+     "状语从句"
+    ]
+   ],
+   "ch": "as soon as 一……就……"
+  },
+  "54": {
+   "w": "as",
+   "pos": "conj",
+   "posL": "Subordinating Conjunction · 从属连词",
+   "ipa": "/əz/",
+   "mean": "（as soon as 一……就……）",
+   "se": "连词",
+   "lk": [
+    [
+     54,
+     "conjunction · 连词",
+     "as soon as",
+     "连词"
+    ],
+    [
+     56,
+     "adverbial clause · 状语从句",
+     "as soon as you get here",
+     "状语从句"
+    ]
+   ],
+   "ch": "as soon as 一……就……"
+  },
+  "55": {
+   "w": "you",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/juː/",
+   "mean": "你（Diana）",
+   "se": "主语",
+   "lk": [
+    [
+     56,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "56": {
+   "w": "get",
+   "pos": "verb",
+   "posL": "Verb · 动词原形",
+   "ipa": "/ɡet/",
+   "mean": "到达",
+   "se": "谓语",
+   "lk": [
+    [
+     55,
+     "subject · 主语"
+    ],
+    [
+     57,
+     "place adverbial · 地点状语"
+    ]
+   ],
+   "ch": "get here 到这里",
+   "wb": "as soon as 引导的从句用一般现在时（get）表示将来"
+  },
+  "57": {
+   "w": "here!",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/hɪə/",
+   "mean": "这里（巴黎）",
+   "se": "地点状语",
+   "lk": [
+    [
+     56,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "get here 到这里"
+  },
+  "58": {
+   "w": "Au",
+   "pos": "interj",
+   "posL": "French Phrase · 法语短语",
+   "ipa": "/ˌəʊ rəˈvwɑː/",
+   "mean": "再见（法语）",
+   "se": "问候语",
+   "lk": [],
+   "wb": "法语的“再见”；她用法语收尾，正好是这一段说的 use French",
+   "grp": [
+    58,
+    59
+   ],
+   "head": "Au revoir"
+  },
+  "59": {
+   "w": "revoir!",
+   "pos": "interj",
+   "posL": "French Phrase · 法语短语",
+   "ipa": "/ˌəʊ rəˈvwɑː/",
+   "mean": "再见（法语）",
+   "se": "问候语",
+   "lk": [],
+   "wb": "法语的“再见”；她用法语收尾，正好是这一段说的 use French",
+   "grp": [
+    58,
+    59
+   ],
+   "head": "Au revoir"
+  }
+ }
+}

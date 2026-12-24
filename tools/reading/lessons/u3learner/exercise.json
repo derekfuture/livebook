@@ -1,0 +1,165 @@
+{
+ "ideas": [
+  [
+   "p1",
+   "Everyone has the ability to learn."
+  ],
+  [
+   "p2",
+   "Have a growth mindset towards learning."
+  ],
+  [
+   "p3",
+   "Practice makes perfect."
+  ],
+  [
+   "p4",
+   "Learn from other students."
+  ],
+  [
+   "p5",
+   "Use learning materials wisely."
+  ],
+  [
+   "p6",
+   "Make learning a lifetime habit."
+  ]
+ ],
+ "tf": [],
+ "more": [
+  {
+   "type": "match",
+   "no": "1c",
+   "q": "Read again and answer the questions.",
+   "zh": "再读一遍，给每个问题选出课文里的答案。",
+   "pairs": [
+    [
+     "What do many students not realize about learning?",
+     "Anyone can become a successful learner.",
+     "p1"
+    ],
+    [
+     "Why are mistakes good for learning?",
+     "They are chances for learning, as they teach us how to improve.",
+     "p2"
+    ],
+    [
+     "Why do we need a teacher or a coach?",
+     "They can show us the right way to practise and give us important feedback and advice.",
+     "p3"
+    ],
+    [
+     "What is important to encourage learner growth?",
+     "Hanging out with other students who are serious about study.",
+     "p4"
+    ],
+    [
+     "Why do we need to think carefully about what and how we study?",
+     "There are so many learning materials on the internet.",
+     "p5"
+    ]
+   ]
+  },
+  {
+   "type": "cloze",
+   "no": "1d",
+   "q": "Find clues from the text to complete the mind map.",
+   "zh": "从课文里找线索，把思维导图填完整（改成选词填空）。",
+   "items": [
+    [
+     "have a ___",
+     "growth mindset",
+     "p2"
+    ],
+    [
+     "set ___, take action, and meet challenges",
+     "goals",
+     "p2"
+    ],
+    [
+     "set goals, take ___, and meet challenges",
+     "action",
+     "p2"
+    ],
+    [
+     "set goals, take action, and meet ___",
+     "challenges",
+     "p2"
+    ],
+    [
+     "see mistakes as ___",
+     "chances for learning",
+     "p2"
+    ],
+    [
+     "the more ___",
+     "we practise, the better we learn",
+     "p3"
+    ],
+    [
+     "practise ___ things",
+     "new and difficult",
+     "p3"
+    ],
+    [
+     "get ___",
+     "guidance from a teacher or a coach",
+     "p3"
+    ],
+    [
+     "study with ___",
+     "other students",
+     "p4"
+    ],
+    [
+     "learn from ___",
+     "each other",
+     "p4"
+    ],
+    [
+     "challenged to ___",
+     "do better by each other",
+     "p4"
+    ],
+    [
+     "use the ___",
+     "best learning materials",
+     "p5"
+    ],
+    [
+     "think carefully and ___",
+     "choose wisely what and how you study",
+     "p5"
+    ],
+    [
+     "see learning as ___",
+     "part of daily life",
+     "p6"
+    ],
+    [
+     "walk at ___",
+     "your own speed",
+     "p6"
+    ],
+    [
+     "enjoy ___",
+     "the trip",
+     "p6"
+    ],
+    [
+     "never ___",
+     "lose heart",
+     "p6"
+    ]
+   ],
+   "extra": [
+    "valleys",
+    "mountains"
+   ]
+  }
+ ],
+ "no": {
+  "ideas": "1b"
+ },
+ "ex": "课本 1b、1c、1d · 读后练习"
+}

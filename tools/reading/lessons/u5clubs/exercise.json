@@ -1,0 +1,108 @@
+{
+ "ideas": [],
+ "tf": [],
+ "notes": [
+  "Cooking Club · Learn to cook Chinese food in Room 303",
+  "Book Club · More than reading: act, talk and make friends",
+  "Nature Club · Hike, watch birds and discover wildlife"
+ ],
+ "more": [
+  {
+   "type": "match",
+   "no": "1b",
+   "q": "Read the ads. Choose a suitable club for each student in 1a and tell your reasons.",
+   "zh": "读三则广告，给 1a 里的三个学生各选一个合适的社团（理由可以和同学说一说）。",
+   "pairs": [
+    [
+     "Alice: I’m good at telling stories. I often act out stories with my brother at home.",
+     "Book Club",
+     "p2"
+    ],
+    [
+     "Lin Hui: I’m interested in nature. I love hiking, and I can read maps.",
+     "Nature Club",
+     "p3"
+    ],
+    [
+     "Jack: I can’t cook, but I love great food. I want to cook for my family.",
+     "Cooking Club",
+     "p1"
+    ]
+   ]
+  },
+  {
+   "type": "cloze",
+   "no": "1c",
+   "q": "Read again and complete the table below.",
+   "zh": "再读一遍，填表（Club / What to do / Where to meet / go / When to meet / Who to write to）。",
+   "items": [
+    [
+     "Cooking Club · What to do: learn to ___ Chinese food",
+     "cook",
+     "p1"
+    ],
+    [
+     "Cooking Club · Where to meet: ___",
+     "Room 303",
+     "p1"
+    ],
+    [
+     "Cooking Club · When to meet: ___ on Wednesdays",
+     "4:30 p.m.",
+     "p1"
+    ],
+    [
+     "Cooking Club · Who to write to: ___",
+     "Ma Xiaohui",
+     "p1"
+    ],
+    [
+     "Book Club · What to do: act out stories, ___ about books and make new friends",
+     "talk",
+     "p2"
+    ],
+    [
+     "Book Club · Where to meet: the ___",
+     "library",
+     "p2"
+    ],
+    [
+     "Book Club · When to meet: on ___ after school",
+     "Tuesdays",
+     "p2"
+    ],
+    [
+     "Book Club · Who to write to: ___",
+     "Bill",
+     "p2"
+    ],
+    [
+     "Nature Club · What to do: go hiking, watch ___, take photos, collect plants and insects",
+     "birds",
+     "p3"
+    ],
+    [
+     "Nature Club · Where to go: ___ parks",
+     "nature",
+     "p3"
+    ],
+    [
+     "Nature Club · When to meet: every ___ afternoon",
+     "Sunday",
+     "p3"
+    ],
+    [
+     "Nature Club · Who to write to: ___",
+     "Jenny",
+     "p3"
+    ]
+   ],
+   "extra": [
+    "photos",
+    "reading"
+   ]
+  }
+ ],
+ "no": {},
+ "ex": "课本 1b、1c · 读后练习"
+}

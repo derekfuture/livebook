@@ -1,0 +1,6181 @@
+{
+ "p1": {
+  "0": {
+   "w": "Ladies",
+   "pos": "noun",
+   "posL": "Noun (Plural) · 可数名词复数",
+   "ipa": "/ˈleɪdiz/",
+   "mean": "女士们",
+   "se": "呼语",
+   "lk": [
+    [
+     2,
+     "vocative · 呼语",
+     "Ladies and gentlemen",
+     "呼语"
+    ]
+   ],
+   "ch": "Ladies and gentlemen 女士们、先生们（演讲开头称呼听众）",
+   "wb": "lady 的复数（y → ies）；词汇表黑体词，要会用"
+  },
+  "1": {
+   "w": "and",
+   "pos": "conj",
+   "posL": "Coordinating Conjunction · 并列连词",
+   "ipa": "/ənd/",
+   "mean": "和",
+   "se": "连词",
+   "lk": [
+    [
+     0,
+     "vocative · 呼语"
+    ],
+    [
+     2,
+     "vocative · 呼语"
+    ]
+   ],
+   "ch": "Ladies and gentlemen 女士们、先生们"
+  },
+  "2": {
+   "w": "gentlemen,",
+   "pos": "noun",
+   "posL": "Noun (Plural) · 可数名词复数",
+   "ipa": "/ˈdʒentlmən/",
+   "mean": "先生们",
+   "se": "呼语",
+   "lk": [
+    [
+     0,
+     "vocative · 呼语",
+     "Ladies and gentlemen",
+     "呼语"
+    ]
+   ],
+   "ch": "Ladies and gentlemen 女士们、先生们",
+   "wb": "gentleman 的复数（-man → -men）；词汇表黑体词，要会用"
+  },
+  "3": {
+   "w": "thank",
+   "pos": "verb",
+   "posL": "Verb · 动词原形",
+   "ipa": "/θæŋk/",
+   "mean": "感谢",
+   "se": "谓语",
+   "lk": [
+    [
+     4,
+     "object · 宾语"
+    ],
+    [
+     6,
+     "object of a preposition · 介词宾语",
+     "inviting me",
+     "介词宾语"
+    ]
+   ],
+   "ch": "thank sb for doing sth 因做某事而感谢某人",
+   "wb": "演讲里省略了主语 I：(I) thank you …"
+  },
+  "4": {
+   "w": "you",
+   "pos": "pron",
+   "posL": "Object Pronoun · 宾格代词",
+   "ipa": "/juː/",
+   "mean": "你们（台下的听众）",
+   "se": "宾语",
+   "lk": [
+    [
+     3,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "5": {
+   "w": "for",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/fɔː/",
+   "mean": "因为",
+   "se": "介词",
+   "lk": [
+    [
+     6,
+     "object of a preposition · 介词宾语",
+     "inviting me",
+     "介词宾语"
+    ],
+    [
+     3,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "thank sb for doing sth 因做某事而感谢某人"
+  },
+  "6": {
+   "w": "inviting",
+   "pos": "verb",
+   "posL": "Gerund · 动名词",
+   "ipa": "/ɪnˈvaɪtɪŋ/",
+   "mean": "邀请",
+   "se": "介词宾语",
+   "lk": [
+    [
+     5,
+     "preposition · 介词"
+    ],
+    [
+     7,
+     "object · 宾语"
+    ],
+    [
+     9,
+     "object complement · 宾语补足语",
+     "to speak",
+     "宾语补足语"
+    ]
+   ],
+   "ch": "invite sb to do sth 邀请某人做某事",
+   "wb": "介词 for 后面用动词 -ing 形式"
+  },
+  "7": {
+   "w": "me",
+   "pos": "pron",
+   "posL": "Object Pronoun · 宾格代词",
+   "ipa": "/miː/",
+   "mean": "我",
+   "se": "宾语",
+   "lk": [
+    [
+     6,
+     "object of a preposition · 介词宾语"
+    ]
+   ]
+  },
+  "8": {
+   "w": "to",
+   "pos": "part",
+   "posL": "Infinitive Marker · 不定式符号",
+   "ipa": "/tə/",
+   "mean": "（不定式符号）",
+   "se": "不定式",
+   "lk": [
+    [
+     9,
+     "object complement · 宾语补足语",
+     "to speak",
+     "宾语补足语"
+    ]
+   ]
+  },
+  "9": {
+   "w": "speak",
+   "pos": "verb",
+   "posL": "Verb · 动词原形（不定式）",
+   "ipa": "/spiːk/",
+   "mean": "讲话；演讲",
+   "se": "宾语补足语",
+   "lk": [
+    [
+     8,
+     "infinitive · 不定式"
+    ],
+    [
+     11,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     15,
+     "object of a preposition · 介词宾语",
+     "Blue Sky Rescue",
+     "介词宾语"
+    ],
+    [
+     7,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "speak to sb about sth 就某事对某人讲话"
+  },
+  "10": {
+   "w": "to",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/tə/",
+   "mean": "对",
+   "se": "介词",
+   "lk": [
+    [
+     11,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     9,
+     "object complement · 宾语补足语"
+    ]
+   ],
+   "ch": "speak to sb 对某人讲话"
+  },
+  "11": {
+   "w": "you",
+   "pos": "pron",
+   "posL": "Object Pronoun · 宾格代词",
+   "ipa": "/juː/",
+   "mean": "你们",
+   "se": "介词宾语",
+   "lk": [
+    [
+     10,
+     "preposition · 介词"
+    ]
+   ]
+  },
+  "12": {
+   "w": "about",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/əˈbaʊt/",
+   "mean": "关于",
+   "se": "介词",
+   "lk": [
+    [
+     15,
+     "object of a preposition · 介词宾语",
+     "Blue Sky Rescue",
+     "介词宾语"
+    ],
+    [
+     9,
+     "object complement · 宾语补足语"
+    ]
+   ],
+   "ch": "speak about sth 讲关于某事"
+  },
+  "13": {
+   "w": "Blue",
+   "pos": "noun",
+   "posL": "Proper Noun · 专有名词",
+   "ipa": "/bluː skaɪ ˈreskjuː/",
+   "mean": "蓝天救援队（中国的民间公益救援组织，队员都是志愿者）",
+   "se": "介词宾语",
+   "lk": [
+    [
+     12,
+     "preposition · 介词"
+    ]
+   ],
+   "wb": "专有名词，三个词首字母都大写；书后词汇表专有名词（印刷 76 页）",
+   "grp": [
+    13,
+    14,
+    15
+   ],
+   "head": "Blue Sky Rescue"
+  },
+  "14": {
+   "w": "Sky",
+   "pos": "noun",
+   "posL": "Proper Noun · 专有名词",
+   "ipa": "/bluː skaɪ ˈreskjuː/",
+   "mean": "蓝天救援队（中国的民间公益救援组织，队员都是志愿者）",
+   "se": "介词宾语",
+   "lk": [
+    [
+     12,
+     "preposition · 介词"
+    ]
+   ],
+   "wb": "专有名词，三个词首字母都大写；书后词汇表专有名词（印刷 76 页）",
+   "grp": [
+    13,
+    14,
+    15
+   ],
+   "head": "Blue Sky Rescue"
+  },
+  "15": {
+   "w": "Rescue",
+   "pos": "noun",
+   "posL": "Proper Noun · 专有名词",
+   "ipa": "/bluː skaɪ ˈreskjuː/",
+   "mean": "蓝天救援队（中国的民间公益救援组织，队员都是志愿者）",
+   "se": "介词宾语",
+   "lk": [
+    [
+     12,
+     "preposition · 介词"
+    ]
+   ],
+   "wb": "专有名词，三个词首字母都大写；书后词汇表专有名词（印刷 76 页）",
+   "grp": [
+    13,
+    14,
+    15
+   ],
+   "head": "Blue Sky Rescue"
+  },
+  "16": {
+   "w": "today.",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/təˈdeɪ/",
+   "mean": "今天",
+   "se": "时间状语",
+   "lk": [
+    [
+     9,
+     "object complement · 宾语补足语"
+    ]
+   ]
+  },
+  "17": {
+   "w": "Let",
+   "pos": "verb",
+   "posL": "Verb · 动词原形（祈使句）",
+   "ipa": "/let/",
+   "mean": "让",
+   "se": "谓语",
+   "lk": [
+    [
+     18,
+     "object · 宾语"
+    ],
+    [
+     19,
+     "object complement · 宾语补足语"
+    ]
+   ],
+   "ch": "let sb do sth 让某人做某事",
+   "wb": "Let me … 祈使句：让我……（说话人自己要做的事）"
+  },
+  "18": {
+   "w": "me",
+   "pos": "pron",
+   "posL": "Object Pronoun · 宾格代词",
+   "ipa": "/miː/",
+   "mean": "我",
+   "se": "宾语",
+   "lk": [
+    [
+     17,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "19": {
+   "w": "begin",
+   "pos": "verb",
+   "posL": "Verb · 动词原形（不带 to 的不定式）",
+   "ipa": "/bɪˈɡɪn/",
+   "mean": "开始",
+   "se": "宾语补足语",
+   "lk": [
+    [
+     17,
+     "predicate · 谓语"
+    ],
+    [
+     23,
+     "object of a preposition · 介词宾语",
+     "my own story",
+     "介词宾语"
+    ]
+   ],
+   "ch": "begin with … 从……开始",
+   "wb": "let 后面跟不带 to 的不定式"
+  },
+  "20": {
+   "w": "with",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/wɪð/",
+   "mean": "从；以",
+   "se": "介词",
+   "lk": [
+    [
+     23,
+     "object of a preposition · 介词宾语",
+     "my own story",
+     "介词宾语"
+    ],
+    [
+     19,
+     "object complement · 宾语补足语"
+    ]
+   ],
+   "ch": "begin with … 从……开始"
+  },
+  "21": {
+   "w": "my",
+   "pos": "det",
+   "posL": "Possessive Determiner · 形容词性物主代词",
+   "ipa": "/maɪ/",
+   "mean": "我的",
+   "se": "限定词",
+   "lk": [
+    [
+     23,
+     "object of a preposition · 介词宾语"
+    ]
+   ]
+  },
+  "22": {
+   "w": "own",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/əʊn/",
+   "mean": "自己的",
+   "se": "定语",
+   "lk": [
+    [
+     23,
+     "object of a preposition · 介词宾语"
+    ]
+   ],
+   "ch": "my own … 我自己的……"
+  },
+  "23": {
+   "w": "story.",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/ˈstɔːri/",
+   "mean": "故事；经历",
+   "se": "介词宾语",
+   "lk": [
+    [
+     20,
+     "preposition · 介词"
+    ],
+    [
+     22,
+     "attribute · 定语"
+    ]
+   ],
+   "wb": "演讲用自己的故事开头，就是策略框里说的“钩子”（hook）"
+  }
+ },
+ "p2": {
+  "0": {
+   "w": "Back",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/bæk/",
+   "mean": "回到（过去）",
+   "se": "时间状语",
+   "lk": [
+    [
+     2,
+     "time adverbial · 时间状语",
+     "Back in 2008",
+     "时间状语"
+    ],
+    [
+     5,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "back in + 年份 回到……年（讲过去的事）"
+  },
+  "1": {
+   "w": "in",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/ɪn/",
+   "mean": "在",
+   "se": "介词",
+   "lk": [
+    [
+     2,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     0,
+     "time adverbial · 时间状语"
+    ]
+   ],
+   "ch": "back in + 年份 回到……年（讲过去的事）"
+  },
+  "2": {
+   "w": "2008,",
+   "pos": "num",
+   "posL": "Numeral · 数词",
+   "ipa": "/tuː ˈθaʊznd ənd eɪt/",
+   "mean": "2008 年",
+   "se": "介词宾语",
+   "lk": [
+    [
+     1,
+     "preposition · 介词"
+    ]
+   ],
+   "wb": "年份读作 two thousand and eight"
+  },
+  "3": {
+   "w": "I",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/aɪ/",
+   "mean": "我（演讲人）",
+   "se": "主语",
+   "lk": [
+    [
+     4,
+     "auxiliary verb · 助动词"
+    ],
+    [
+     5,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "4": {
+   "w": "was",
+   "pos": "aux",
+   "posL": "Auxiliary Verb · 助动词 be",
+   "ipa": "/wəz/",
+   "mean": "正在（构成过去进行时）",
+   "se": "助动词",
+   "lk": [
+    [
+     5,
+     "predicate · 谓语",
+     "was hiking",
+     "谓语"
+    ]
+   ]
+  },
+  "5": {
+   "w": "hiking",
+   "pos": "verb",
+   "posL": "Verb (-ing Form) · 动词 -ing 形式（现在分词）",
+   "ipa": "/ˈhaɪkɪŋ/",
+   "mean": "徒步；远足",
+   "se": "谓语",
+   "lk": [
+    [
+     3,
+     "subject · 主语"
+    ],
+    [
+     4,
+     "auxiliary verb · 助动词"
+    ],
+    [
+     8,
+     "place adverbial · 地点状语",
+     "in the mountains",
+     "地点状语"
+    ],
+    [
+     11,
+     "adverbial · 状语",
+     "with some friends",
+     "状语"
+    ],
+    [
+     12,
+     "conjunction · 连词"
+    ]
+   ],
+   "wb": "was hiking 过去进行时：那时正在徒步，被 when 后面突然发生的事打断"
+  },
+  "6": {
+   "w": "in",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/ɪn/",
+   "mean": "在……里",
+   "se": "介词",
+   "lk": [
+    [
+     8,
+     "object of a preposition · 介词宾语",
+     "the mountains",
+     "介词宾语"
+    ]
+   ],
+   "ch": "in the mountains 在山里"
+  },
+  "7": {
+   "w": "the",
+   "pos": "det",
+   "posL": "Definite Article · 定冠词",
+   "ipa": "/ðə/",
+   "mean": "（特指）",
+   "se": "冠词",
+   "lk": [
+    [
+     8,
+     "object of a preposition · 介词宾语"
+    ]
+   ]
+  },
+  "8": {
+   "w": "mountains",
+   "pos": "noun",
+   "posL": "Noun (Plural) · 可数名词复数",
+   "ipa": "/ˈmaʊntənz/",
+   "mean": "山；山区",
+   "se": "介词宾语",
+   "lk": [
+    [
+     6,
+     "preposition · 介词"
+    ],
+    [
+     7,
+     "article · 冠词"
+    ]
+   ],
+   "ch": "in the mountains 在山里"
+  },
+  "9": {
+   "w": "with",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/wɪð/",
+   "mean": "和……一起",
+   "se": "介词",
+   "lk": [
+    [
+     11,
+     "object of a preposition · 介词宾语",
+     "some friends",
+     "介词宾语"
+    ],
+    [
+     5,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "10": {
+   "w": "some",
+   "pos": "det",
+   "posL": "Determiner · 限定词",
+   "ipa": "/sʌm/",
+   "mean": "几个；一些",
+   "se": "限定词",
+   "lk": [
+    [
+     11,
+     "object of a preposition · 介词宾语"
+    ]
+   ]
+  },
+  "11": {
+   "w": "friends",
+   "pos": "noun",
+   "posL": "Noun (Plural) · 可数名词复数",
+   "ipa": "/frendz/",
+   "mean": "朋友",
+   "se": "介词宾语",
+   "lk": [
+    [
+     9,
+     "preposition · 介词"
+    ],
+    [
+     10,
+     "determiner · 限定词"
+    ]
+   ]
+  },
+  "12": {
+   "w": "when",
+   "pos": "conj",
+   "posL": "Subordinating Conjunction · 从属连词",
+   "ipa": "/wen/",
+   "mean": "就在这时；当……时",
+   "se": "连词",
+   "lk": [
+    [
+     16,
+     "adverbial clause · 状语从句",
+     "when one of them fell",
+     "状语从句"
+    ],
+    [
+     5,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "was doing … when … 正在做某事，这时（突然）……",
+   "wb": "when 引导时间状语从句：正徒步着，突然有人摔倒了"
+  },
+  "13": {
+   "w": "one",
+   "pos": "pron",
+   "posL": "Indefinite Pronoun · 不定代词",
+   "ipa": "/wʌn/",
+   "mean": "一个（人）",
+   "se": "主语",
+   "lk": [
+    [
+     14,
+     "preposition · 介词"
+    ],
+    [
+     15,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     16,
+     "predicate · 谓语"
+    ],
+    [
+     18,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "one of … ……中的一个"
+  },
+  "14": {
+   "w": "of",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/əv/",
+   "mean": "……中的",
+   "se": "介词",
+   "lk": [
+    [
+     15,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     13,
+     "subject · 主语"
+    ]
+   ],
+   "ch": "one of … ……中的一个"
+  },
+  "15": {
+   "w": "them",
+   "pos": "pron",
+   "posL": "Object Pronoun · 宾格代词",
+   "ipa": "/ðəm/",
+   "mean": "他们（那几个朋友）",
+   "se": "介词宾语",
+   "lk": [
+    [
+     14,
+     "preposition · 介词"
+    ],
+    [
+     11,
+     "referent · 指代对象"
+    ]
+   ]
+  },
+  "16": {
+   "w": "fell",
+   "pos": "verb",
+   "posL": "Verb (Past Tense) · 动词过去式",
+   "ipa": "/fel/",
+   "mean": "摔倒；跌倒",
+   "se": "谓语",
+   "lk": [
+    [
+     13,
+     "subject · 主语"
+    ],
+    [
+     12,
+     "conjunction · 连词"
+    ]
+   ],
+   "wb": "fall → fell → fallen（不规则动词）"
+  },
+  "17": {
+   "w": "and",
+   "pos": "conj",
+   "posL": "Coordinating Conjunction · 并列连词",
+   "ipa": "/ənd/",
+   "mean": "而且",
+   "se": "连词",
+   "lk": [
+    [
+     16,
+     "predicate · 谓语"
+    ],
+    [
+     18,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "18": {
+   "w": "got",
+   "pos": "verb",
+   "posL": "Verb (Past Tense) · 动词过去式",
+   "ipa": "/ɡɒt/",
+   "mean": "受到（伤）",
+   "se": "谓语",
+   "lk": [
+    [
+     13,
+     "subject · 主语"
+    ],
+    [
+     22,
+     "object · 宾语",
+     "a bad head injury",
+     "宾语"
+    ]
+   ],
+   "ch": "get an injury 受伤",
+   "wb": "get → got → got"
+  },
+  "19": {
+   "w": "a",
+   "pos": "det",
+   "posL": "Indefinite Article · 不定冠词",
+   "ipa": "/ə/",
+   "mean": "一处",
+   "se": "冠词",
+   "lk": [
+    [
+     22,
+     "object · 宾语"
+    ]
+   ]
+  },
+  "20": {
+   "w": "bad",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/bæd/",
+   "mean": "严重的",
+   "se": "定语",
+   "lk": [
+    [
+     22,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "a bad injury 重伤"
+  },
+  "21": {
+   "w": "head",
+   "pos": "noun",
+   "posL": "Noun · 名词（作定语）",
+   "ipa": "/hed/",
+   "mean": "头部的",
+   "se": "定语",
+   "lk": [
+    [
+     22,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "a head injury 头部受伤"
+  },
+  "22": {
+   "w": "injury.",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/ˈɪndʒəri/",
+   "mean": "伤；损伤",
+   "se": "宾语",
+   "lk": [
+    [
+     18,
+     "predicate · 谓语"
+    ],
+    [
+     20,
+     "attribute · 定语"
+    ],
+    [
+     21,
+     "attribute · 定语"
+    ]
+   ],
+   "wb": "书后词汇表（印刷 14 页）；动词 injure 使受伤"
+  },
+  "23": {
+   "w": "We",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/wiː/",
+   "mean": "我们",
+   "se": "主语",
+   "lk": [
+    [
+     24,
+     "modal verb · 情态动词",
+     "had to",
+     "情态动词"
+    ],
+    [
+     26,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "24": {
+   "w": "had",
+   "pos": "aux",
+   "posL": "Modal Verb Phrase · 情态动词短语 had to（不得不；have to 的过去式）",
+   "ipa": "/hæd/",
+   "mean": "不得不（had to）",
+   "se": "情态动词",
+   "lk": [
+    [
+     25,
+     "modal verb · 情态动词",
+     "had to",
+     "情态动词"
+    ],
+    [
+     26,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "have to do sth 不得不做某事（had to 是过去式）"
+  },
+  "25": {
+   "w": "to",
+   "pos": "aux",
+   "posL": "Part of have to · have to 的一部分",
+   "ipa": "/tə/",
+   "mean": "（had to 不得不）",
+   "se": "情态动词",
+   "lk": [
+    [
+     24,
+     "modal verb · 情态动词",
+     "had to",
+     "情态动词"
+    ],
+    [
+     26,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "have to do sth 不得不做某事"
+  },
+  "26": {
+   "w": "find",
+   "pos": "verb",
+   "posL": "Verb · 动词原形",
+   "ipa": "/faɪnd/",
+   "mean": "找到",
+   "se": "谓语",
+   "lk": [
+    [
+     23,
+     "subject · 主语"
+    ],
+    [
+     24,
+     "modal verb · 情态动词",
+     "had to",
+     "情态动词"
+    ],
+    [
+     27,
+     "object · 宾语"
+    ],
+    [
+     28,
+     "manner adverbial · 方式状语"
+    ]
+   ],
+   "ch": "find help 找到帮助；找人来救"
+  },
+  "27": {
+   "w": "help",
+   "pos": "noun",
+   "posL": "Noun (Uncountable) · 不可数名词",
+   "ipa": "/help/",
+   "mean": "帮助；救援",
+   "se": "宾语",
+   "lk": [
+    [
+     26,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "find help 找到帮助；找人来救"
+  },
+  "28": {
+   "w": "quickly,",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/ˈkwɪkli/",
+   "mean": "快；迅速地",
+   "se": "方式状语",
+   "lk": [
+    [
+     26,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "29": {
+   "w": "so",
+   "pos": "conj",
+   "posL": "Coordinating Conjunction · 并列连词",
+   "ipa": "/səʊ/",
+   "mean": "所以",
+   "se": "连词",
+   "lk": [
+    [
+     31,
+     "predicate · 谓语"
+    ]
+   ],
+   "wb": "so 连接两个分句：前面是原因（得赶快找人帮忙），后面是结果（打了急救电话）"
+  },
+  "30": {
+   "w": "we",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/wiː/",
+   "mean": "我们",
+   "se": "主语",
+   "lk": [
+    [
+     31,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "31": {
+   "w": "called",
+   "pos": "verb",
+   "posL": "Verb (Past Tense) · 动词过去式",
+   "ipa": "/kɔːld/",
+   "mean": "打（电话）",
+   "se": "谓语",
+   "lk": [
+    [
+     30,
+     "subject · 主语"
+    ],
+    [
+     34,
+     "object · 宾语",
+     "an emergency number",
+     "宾语"
+    ]
+   ],
+   "ch": "call a number 拨打一个号码"
+  },
+  "32": {
+   "w": "an",
+   "pos": "det",
+   "posL": "Indefinite Article · 不定冠词",
+   "ipa": "/ən/",
+   "mean": "一个",
+   "se": "冠词",
+   "lk": [
+    [
+     34,
+     "object · 宾语"
+    ]
+   ]
+  },
+  "33": {
+   "w": "emergency",
+   "pos": "noun",
+   "posL": "Noun · 名词（作定语）",
+   "ipa": "/ɪˈmɜːdʒənsi/",
+   "mean": "紧急情况（作定语：急救的）",
+   "se": "定语",
+   "lk": [
+    [
+     34,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "an emergency number 急救电话号码"
+  },
+  "34": {
+   "w": "number.",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/ˈnʌmbə/",
+   "mean": "号码",
+   "se": "宾语",
+   "lk": [
+    [
+     31,
+     "predicate · 谓语"
+    ],
+    [
+     33,
+     "attribute · 定语"
+    ]
+   ],
+   "ch": "an emergency number 急救电话号码"
+  },
+  "35": {
+   "w": "It",
+   "pos": "pron",
+   "posL": "Pronoun · 代词",
+   "ipa": "/ɪt/",
+   "mean": "（指天色，不用译出）",
+   "se": "主语",
+   "lk": [
+    [
+     36,
+     "linking verb · 系动词"
+    ],
+    [
+     38,
+     "predicative · 表语"
+    ]
+   ],
+   "wb": "it 指天气、时间、天色"
+  },
+  "36": {
+   "w": "was",
+   "pos": "verb",
+   "posL": "Linking Verb (Past Tense) · 系动词过去式",
+   "ipa": "/wɒz/",
+   "mean": "是",
+   "se": "系动词",
+   "lk": [
+    [
+     35,
+     "subject · 主语"
+    ],
+    [
+     38,
+     "predicative · 表语"
+    ]
+   ]
+  },
+  "37": {
+   "w": "already",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/ɔːlˈredi/",
+   "mean": "已经",
+   "se": "状语",
+   "lk": [
+    [
+     38,
+     "predicative · 表语"
+    ]
+   ]
+  },
+  "38": {
+   "w": "dark,",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/dɑːk/",
+   "mean": "黑的；暗的",
+   "se": "表语",
+   "lk": [
+    [
+     36,
+     "linking verb · 系动词"
+    ]
+   ]
+  },
+  "39": {
+   "w": "and",
+   "pos": "conj",
+   "posL": "Coordinating Conjunction · 并列连词",
+   "ipa": "/ənd/",
+   "mean": "而且",
+   "se": "连词",
+   "lk": [
+    [
+     38,
+     "predicative · 表语"
+    ],
+    [
+     43,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "40": {
+   "w": "we",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/wiː/",
+   "mean": "我们",
+   "se": "主语",
+   "lk": [
+    [
+     41,
+     "modal verb · 情态动词"
+    ],
+    [
+     43,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "41": {
+   "w": "couldn’t",
+   "pos": "aux",
+   "posL": "Modal Verb · 情态动词（could not 的缩写）",
+   "ipa": "/ˈkʊdnt/",
+   "mean": "不能",
+   "se": "情态动词",
+   "lk": [
+    [
+     43,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "42": {
+   "w": "even",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/ˈiːvn/",
+   "mean": "甚至；连……都",
+   "se": "状语",
+   "lk": [
+    [
+     43,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "43": {
+   "w": "see",
+   "pos": "verb",
+   "posL": "Verb · 动词原形",
+   "ipa": "/siː/",
+   "mean": "看清；看出",
+   "se": "谓语",
+   "lk": [
+    [
+     40,
+     "subject · 主语"
+    ],
+    [
+     41,
+     "modal verb · 情态动词"
+    ],
+    [
+     46,
+     "object clause · 宾语从句",
+     "where we were",
+     "宾语从句"
+    ]
+   ],
+   "wb": "see 后面跟宾语从句 where we were：看不出我们在哪儿"
+  },
+  "44": {
+   "w": "where",
+   "pos": "adv",
+   "posL": "Wh-word · 疑问副词",
+   "ipa": "/weə/",
+   "mean": "在哪里（引导宾语从句）",
+   "se": "表语",
+   "lk": [
+    [
+     46,
+     "object clause · 宾语从句",
+     "where we were",
+     "宾语从句"
+    ]
+   ],
+   "wb": "宾语从句用陈述语序：where we were，不说 where were we"
+  },
+  "45": {
+   "w": "we",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/wiː/",
+   "mean": "我们",
+   "se": "主语",
+   "lk": [
+    [
+     46,
+     "linking verb · 系动词"
+    ]
+   ]
+  },
+  "46": {
+   "w": "were.",
+   "pos": "verb",
+   "posL": "Linking Verb (Past Tense) · 系动词过去式",
+   "ipa": "/wɜː/",
+   "mean": "在（是）",
+   "se": "系动词",
+   "lk": [
+    [
+     45,
+     "subject · 主语"
+    ],
+    [
+     44,
+     "predicative · 表语"
+    ]
+   ]
+  },
+  "47": {
+   "w": "After",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/ˈɑːftə/",
+   "mean": "在……之后",
+   "se": "介词",
+   "lk": [
+    [
+     49,
+     "time adverbial · 时间状语",
+     "After some time",
+     "时间状语"
+    ],
+    [
+     51,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "after some time 过了一段时间"
+  },
+  "48": {
+   "w": "some",
+   "pos": "det",
+   "posL": "Determiner · 限定词",
+   "ipa": "/sʌm/",
+   "mean": "一些；一段",
+   "se": "限定词",
+   "lk": [
+    [
+     49,
+     "object of a preposition · 介词宾语"
+    ]
+   ],
+   "ch": "after some time 过了一段时间"
+  },
+  "49": {
+   "w": "time,",
+   "pos": "noun",
+   "posL": "Noun (Uncountable) · 不可数名词",
+   "ipa": "/taɪm/",
+   "mean": "时间",
+   "se": "介词宾语",
+   "lk": [
+    [
+     47,
+     "preposition · 介词"
+    ],
+    [
+     48,
+     "determiner · 限定词"
+    ]
+   ],
+   "ch": "after some time 过了一段时间"
+  },
+  "50": {
+   "w": "we",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/wiː/",
+   "mean": "我们",
+   "se": "主语",
+   "lk": [
+    [
+     51,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "51": {
+   "w": "heard",
+   "pos": "verb",
+   "posL": "Verb (Past Tense) · 动词过去式",
+   "ipa": "/hɜːd/",
+   "mean": "听见",
+   "se": "谓语",
+   "lk": [
+    [
+     50,
+     "subject · 主语"
+    ],
+    [
+     52,
+     "object · 宾语"
+    ],
+    [
+     53,
+     "object complement · 宾语补足语"
+    ],
+    [
+     56,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "hear sb / sth doing 听见……正在做",
+   "wb": "hear → heard → heard"
+  },
+  "52": {
+   "w": "dogs",
+   "pos": "noun",
+   "posL": "Noun (Plural) · 可数名词复数",
+   "ipa": "/dɒɡz/",
+   "mean": "狗",
+   "se": "宾语",
+   "lk": [
+    [
+     51,
+     "predicate · 谓语"
+    ],
+    [
+     53,
+     "object complement · 宾语补足语"
+    ]
+   ]
+  },
+  "53": {
+   "w": "barking",
+   "pos": "verb",
+   "posL": "Verb (-ing Form) · 动词 -ing 形式（现在分词）",
+   "ipa": "/ˈbɑːkɪŋ/",
+   "mean": "（狗）叫；吠",
+   "se": "宾语补足语",
+   "lk": [
+    [
+     52,
+     "object · 宾语"
+    ],
+    [
+     51,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "hear dogs barking 听见狗在叫",
+   "wb": "bark 书后词汇表（印刷 76 页）；动词 -ing 形式说明“正在叫”"
+  },
+  "54": {
+   "w": "and",
+   "pos": "conj",
+   "posL": "Coordinating Conjunction · 并列连词",
+   "ipa": "/ənd/",
+   "mean": "和",
+   "se": "连词",
+   "lk": [
+    [
+     52,
+     "object · 宾语"
+    ],
+    [
+     56,
+     "object · 宾语"
+    ]
+   ]
+  },
+  "55": {
+   "w": "the",
+   "pos": "det",
+   "posL": "Definite Article · 定冠词",
+   "ipa": "/ðə/",
+   "mean": "（特指）",
+   "se": "冠词",
+   "lk": [
+    [
+     56,
+     "object · 宾语"
+    ]
+   ]
+  },
+  "56": {
+   "w": "voices",
+   "pos": "noun",
+   "posL": "Noun (Plural) · 可数名词复数",
+   "ipa": "/ˈvɔɪsɪz/",
+   "mean": "说话声；人声",
+   "se": "宾语",
+   "lk": [
+    [
+     51,
+     "predicate · 谓语"
+    ],
+    [
+     57,
+     "preposition · 介词"
+    ],
+    [
+     62,
+     "object of a preposition · 介词宾语",
+     "the Blue Sky Rescue team",
+     "介词宾语"
+    ]
+   ],
+   "ch": "the voices of … ……的说话声"
+  },
+  "57": {
+   "w": "of",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/əv/",
+   "mean": "……的",
+   "se": "介词",
+   "lk": [
+    [
+     62,
+     "object of a preposition · 介词宾语",
+     "the Blue Sky Rescue team",
+     "介词宾语"
+    ],
+    [
+     56,
+     "object · 宾语"
+    ]
+   ]
+  },
+  "58": {
+   "w": "the",
+   "pos": "det",
+   "posL": "Definite Article · 定冠词",
+   "ipa": "/ðə/",
+   "mean": "（特指）",
+   "se": "冠词",
+   "lk": [
+    [
+     62,
+     "object of a preposition · 介词宾语"
+    ]
+   ]
+  },
+  "59": {
+   "w": "Blue",
+   "pos": "noun",
+   "posL": "Proper Noun · 专有名词",
+   "ipa": "/bluː skaɪ ˈreskjuː/",
+   "mean": "蓝天救援队（中国的民间公益救援组织，队员都是志愿者）",
+   "se": "定语",
+   "lk": [
+    [
+     62,
+     "object of a preposition · 介词宾语"
+    ]
+   ],
+   "wb": "专有名词，三个词首字母都大写；书后词汇表专有名词（印刷 76 页）",
+   "grp": [
+    59,
+    60,
+    61
+   ],
+   "head": "Blue Sky Rescue"
+  },
+  "60": {
+   "w": "Sky",
+   "pos": "noun",
+   "posL": "Proper Noun · 专有名词",
+   "ipa": "/bluː skaɪ ˈreskjuː/",
+   "mean": "蓝天救援队（中国的民间公益救援组织，队员都是志愿者）",
+   "se": "定语",
+   "lk": [
+    [
+     62,
+     "object of a preposition · 介词宾语"
+    ]
+   ],
+   "wb": "专有名词，三个词首字母都大写；书后词汇表专有名词（印刷 76 页）",
+   "grp": [
+    59,
+    60,
+    61
+   ],
+   "head": "Blue Sky Rescue"
+  },
+  "61": {
+   "w": "Rescue",
+   "pos": "noun",
+   "posL": "Proper Noun · 专有名词",
+   "ipa": "/bluː skaɪ ˈreskjuː/",
+   "mean": "蓝天救援队（中国的民间公益救援组织，队员都是志愿者）",
+   "se": "定语",
+   "lk": [
+    [
+     62,
+     "object of a preposition · 介词宾语"
+    ]
+   ],
+   "wb": "专有名词，三个词首字母都大写；书后词汇表专有名词（印刷 76 页）",
+   "grp": [
+    59,
+    60,
+    61
+   ],
+   "head": "Blue Sky Rescue"
+  },
+  "62": {
+   "w": "team.",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/tiːm/",
+   "mean": "队",
+   "se": "介词宾语",
+   "lk": [
+    [
+     57,
+     "preposition · 介词"
+    ],
+    [
+     59,
+     "attribute · 定语",
+     "Blue Sky Rescue",
+     "定语"
+    ]
+   ],
+   "ch": "the Blue Sky Rescue team 蓝天救援队的队员们"
+  },
+  "63": {
+   "w": "I",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/aɪ/",
+   "mean": "我",
+   "se": "主语",
+   "lk": [
+    [
+     65,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "64": {
+   "w": "nearly",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/ˈnɪəli/",
+   "mean": "几乎；差一点",
+   "se": "状语",
+   "lk": [
+    [
+     65,
+     "predicate · 谓语"
+    ]
+   ],
+   "wb": "nearly started crying：差点哭出来（还没哭）；词汇表黑体词，要会用"
+  },
+  "65": {
+   "w": "started",
+   "pos": "verb",
+   "posL": "Verb (Past Tense) · 动词过去式",
+   "ipa": "/ˈstɑːtɪd/",
+   "mean": "开始",
+   "se": "谓语",
+   "lk": [
+    [
+     63,
+     "subject · 主语"
+    ],
+    [
+     64,
+     "adverbial · 状语"
+    ],
+    [
+     66,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "start doing sth 开始做某事"
+  },
+  "66": {
+   "w": "crying.",
+   "pos": "verb",
+   "posL": "Gerund · 动名词",
+   "ipa": "/ˈkraɪɪŋ/",
+   "mean": "哭",
+   "se": "宾语",
+   "lk": [
+    [
+     65,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "start crying 哭起来"
+  },
+  "67": {
+   "w": "We",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/wiː/",
+   "mean": "我们",
+   "se": "主语",
+   "lk": [
+    [
+     68,
+     "linking verb · 系动词"
+    ]
+   ]
+  },
+  "68": {
+   "w": "were",
+   "pos": "verb",
+   "posL": "Linking Verb (Past Tense) · 系动词过去式",
+   "ipa": "/wɜː/",
+   "mean": "是",
+   "se": "系动词",
+   "lk": [
+    [
+     67,
+     "subject · 主语"
+    ],
+    [
+     70,
+     "predicative · 表语"
+    ]
+   ]
+  },
+  "69": {
+   "w": "so",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/səʊ/",
+   "mean": "那么；多么",
+   "se": "状语",
+   "lk": [
+    [
+     70,
+     "predicative · 表语"
+    ]
+   ],
+   "ch": "be thankful that … 感激……；so 在这里是“那么、多么”"
+  },
+  "70": {
+   "w": "thankful",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/ˈθæŋkfl/",
+   "mean": "感激的",
+   "se": "表语",
+   "lk": [
+    [
+     68,
+     "linking verb · 系动词"
+    ],
+    [
+     69,
+     "adverbial · 状语"
+    ],
+    [
+     73,
+     "object clause · 宾语从句",
+     "that they found us",
+     "宾语从句"
+    ]
+   ],
+   "ch": "be thankful that … 感激……；so 在这里是“那么、多么”",
+   "wb": "that 从句说的是感激什么（他们找到了我们），不是 so … that 的结果；词汇表黑体词，要会用"
+  },
+  "71": {
+   "w": "that",
+   "pos": "conj",
+   "posL": "Subordinating Conjunction · 从属连词",
+   "ipa": "/ðət/",
+   "mean": "（引导从句，不译）",
+   "se": "连词",
+   "lk": [
+    [
+     73,
+     "object clause · 宾语从句",
+     "that they found us",
+     "宾语从句"
+    ],
+    [
+     70,
+     "predicative · 表语"
+    ]
+   ],
+   "ch": "be thankful that … 感激……；so 在这里是“那么、多么”",
+   "wb": "形容词 thankful 后面跟 that 从句，说明感激的内容；这种从句一般归作宾语从句"
+  },
+  "72": {
+   "w": "they",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/ðeɪ/",
+   "mean": "他们（蓝天救援队的队员）",
+   "se": "主语",
+   "lk": [
+    [
+     73,
+     "predicate · 谓语"
+    ],
+    [
+     62,
+     "referent · 指代对象"
+    ]
+   ]
+  },
+  "73": {
+   "w": "found",
+   "pos": "verb",
+   "posL": "Verb (Past Tense) · 动词过去式",
+   "ipa": "/faʊnd/",
+   "mean": "找到",
+   "se": "谓语",
+   "lk": [
+    [
+     72,
+     "subject · 主语"
+    ],
+    [
+     74,
+     "object · 宾语"
+    ]
+   ],
+   "wb": "find → found → found"
+  },
+  "74": {
+   "w": "us!",
+   "pos": "pron",
+   "posL": "Object Pronoun · 宾格代词",
+   "ipa": "/ʌs/",
+   "mean": "我们",
+   "se": "宾语",
+   "lk": [
+    [
+     73,
+     "predicate · 谓语"
+    ]
+   ]
+  }
+ },
+ "p3": {
+  "0": {
+   "w": "I’ve",
+   "pos": "pron",
+   "posL": "Pronoun + Auxiliary Verb · 代词 + 助动词（I have 的缩写）",
+   "ipa": "/aɪv/",
+   "mean": "我已经（I have）",
+   "se": "主语＋助动词",
+   "lk": [
+    [
+     2,
+     "predicate · 谓语",
+     "I’ve never forgotten",
+     "谓语"
+    ]
+   ],
+   "wb": "现在完成时 have / has + 过去分词：过去做过、到现在都还算数"
+  },
+  "1": {
+   "w": "never",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/ˈnevə/",
+   "mean": "从来没有",
+   "se": "状语",
+   "lk": [
+    [
+     2,
+     "predicate · 谓语"
+    ]
+   ],
+   "wb": "have never done 从来没做过（到现在为止）"
+  },
+  "2": {
+   "w": "forgotten",
+   "pos": "verb",
+   "posL": "Verb (Past Participle) · 动词过去分词",
+   "ipa": "/fəˈɡɒtn/",
+   "mean": "忘记",
+   "se": "谓语",
+   "lk": [
+    [
+     0,
+     "subject · 主语"
+    ],
+    [
+     1,
+     "adverbial · 状语"
+    ],
+    [
+     4,
+     "object · 宾语",
+     "that day",
+     "宾语"
+    ]
+   ],
+   "wb": "forget → forgot → forgotten；have never forgotten：从那天到现在一直没忘"
+  },
+  "3": {
+   "w": "that",
+   "pos": "det",
+   "posL": "Demonstrative Determiner · 指示限定词",
+   "ipa": "/ðæt/",
+   "mean": "那（一）",
+   "se": "限定词",
+   "lk": [
+    [
+     4,
+     "object · 宾语"
+    ]
+   ]
+  },
+  "4": {
+   "w": "day.",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/deɪ/",
+   "mean": "天",
+   "se": "宾语",
+   "lk": [
+    [
+     2,
+     "predicate · 谓语"
+    ],
+    [
+     3,
+     "determiner · 限定词"
+    ]
+   ],
+   "wb": "that day 指上一段 2008 年被救的那一天"
+  },
+  "5": {
+   "w": "Since",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/sɪns/",
+   "mean": "自从",
+   "se": "介词",
+   "lk": [
+    [
+     6,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     8,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "since then 从那以后（since + 过去的时间点，常和现在完成时连用）"
+  },
+  "6": {
+   "w": "then,",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/ðen/",
+   "mean": "那时",
+   "se": "介词宾语",
+   "lk": [
+    [
+     5,
+     "preposition · 介词"
+    ]
+   ],
+   "ch": "since then 从那以后（since + 过去的时间点，常和现在完成时连用）",
+   "wb": "介词 since 后面跟副词 then：从那时起"
+  },
+  "7": {
+   "w": "I’ve",
+   "pos": "pron",
+   "posL": "Pronoun + Auxiliary Verb · 代词 + 助动词（I have 的缩写）",
+   "ipa": "/aɪv/",
+   "mean": "我已经（I have）",
+   "se": "主语＋助动词",
+   "lk": [
+    [
+     8,
+     "predicate · 谓语"
+    ]
+   ],
+   "wb": "现在完成时 have / has + 过去分词：过去做过、到现在都还算数"
+  },
+  "8": {
+   "w": "wanted",
+   "pos": "verb",
+   "posL": "Verb (Past Participle) · 动词过去分词",
+   "ipa": "/ˈwɒntɪd/",
+   "mean": "想要",
+   "se": "谓语",
+   "lk": [
+    [
+     7,
+     "subject · 主语"
+    ],
+    [
+     10,
+     "object · 宾语",
+     "to help others",
+     "宾语"
+    ],
+    [
+     6,
+     "time adverbial · 时间状语",
+     "Since then",
+     "时间状语"
+    ]
+   ],
+   "ch": "want to do sth 想要做某事",
+   "wb": "现在完成时：从那天起一直想，到现在还想"
+  },
+  "9": {
+   "w": "to",
+   "pos": "part",
+   "posL": "Infinitive Marker · 不定式符号",
+   "ipa": "/tə/",
+   "mean": "（不定式符号）",
+   "se": "不定式",
+   "lk": [
+    [
+     10,
+     "object · 宾语",
+     "to help",
+     "宾语"
+    ]
+   ]
+  },
+  "10": {
+   "w": "help",
+   "pos": "verb",
+   "posL": "Verb · 动词原形（不定式）",
+   "ipa": "/help/",
+   "mean": "帮助",
+   "se": "宾语",
+   "lk": [
+    [
+     9,
+     "infinitive · 不定式"
+    ],
+    [
+     11,
+     "object · 宾语"
+    ],
+    [
+     8,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "11": {
+   "w": "others",
+   "pos": "pron",
+   "posL": "Indefinite Pronoun · 不定代词",
+   "ipa": "/ˈʌðəz/",
+   "mean": "别人；其他人",
+   "se": "宾语",
+   "lk": [
+    [
+     10,
+     "object · 宾语"
+    ]
+   ]
+  },
+  "12": {
+   "w": "too.",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/tuː/",
+   "mean": "也",
+   "se": "状语",
+   "lk": [
+    [
+     8,
+     "predicate · 谓语"
+    ]
+   ],
+   "wb": "too：他被别人帮过，现在他也想帮别人"
+  },
+  "13": {
+   "w": "I",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/aɪ/",
+   "mean": "我",
+   "se": "主语",
+   "lk": [
+    [
+     14,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "14": {
+   "w": "signed",
+   "pos": "verb",
+   "posL": "Verb (Past Tense) · 动词过去式",
+   "ipa": "/saɪnd/",
+   "mean": "报名（sign up）",
+   "se": "谓语",
+   "lk": [
+    [
+     13,
+     "subject · 主语"
+    ],
+    [
+     15,
+     "particle · 小品词"
+    ],
+    [
+     19,
+     "object of a preposition · 介词宾语",
+     "Blue Sky Rescue",
+     "介词宾语"
+    ],
+    [
+     21,
+     "time adverbial · 时间状语",
+     "in 2009",
+     "时间状语"
+    ]
+   ],
+   "ch": "sign up with … 报名参加（某个组织）",
+   "wb": "sign up 书后词汇表（印刷 76 页）；一般过去时：2009 年报名那一下，已经过去了"
+  },
+  "15": {
+   "w": "up",
+   "pos": "part",
+   "posL": "Particle · 小品词",
+   "ipa": "/ʌp/",
+   "mean": "（sign up 报名）",
+   "se": "小品词",
+   "lk": [
+    [
+     14,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "sign up with … 报名参加（某个组织）"
+  },
+  "16": {
+   "w": "with",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/wɪð/",
+   "mean": "和；加入",
+   "se": "介词",
+   "lk": [
+    [
+     19,
+     "object of a preposition · 介词宾语",
+     "Blue Sky Rescue",
+     "介词宾语"
+    ],
+    [
+     14,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "sign up with … 报名参加（某个组织）"
+  },
+  "17": {
+   "w": "Blue",
+   "pos": "noun",
+   "posL": "Proper Noun · 专有名词",
+   "ipa": "/bluː skaɪ ˈreskjuː/",
+   "mean": "蓝天救援队（中国的民间公益救援组织，队员都是志愿者）",
+   "se": "介词宾语",
+   "lk": [
+    [
+     16,
+     "preposition · 介词"
+    ]
+   ],
+   "wb": "专有名词，三个词首字母都大写；书后词汇表专有名词（印刷 76 页）",
+   "grp": [
+    17,
+    18,
+    19
+   ],
+   "head": "Blue Sky Rescue"
+  },
+  "18": {
+   "w": "Sky",
+   "pos": "noun",
+   "posL": "Proper Noun · 专有名词",
+   "ipa": "/bluː skaɪ ˈreskjuː/",
+   "mean": "蓝天救援队（中国的民间公益救援组织，队员都是志愿者）",
+   "se": "介词宾语",
+   "lk": [
+    [
+     16,
+     "preposition · 介词"
+    ]
+   ],
+   "wb": "专有名词，三个词首字母都大写；书后词汇表专有名词（印刷 76 页）",
+   "grp": [
+    17,
+    18,
+    19
+   ],
+   "head": "Blue Sky Rescue"
+  },
+  "19": {
+   "w": "Rescue",
+   "pos": "noun",
+   "posL": "Proper Noun · 专有名词",
+   "ipa": "/bluː skaɪ ˈreskjuː/",
+   "mean": "蓝天救援队（中国的民间公益救援组织，队员都是志愿者）",
+   "se": "介词宾语",
+   "lk": [
+    [
+     16,
+     "preposition · 介词"
+    ]
+   ],
+   "wb": "专有名词，三个词首字母都大写；书后词汇表专有名词（印刷 76 页）",
+   "grp": [
+    17,
+    18,
+    19
+   ],
+   "head": "Blue Sky Rescue"
+  },
+  "20": {
+   "w": "in",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/ɪn/",
+   "mean": "在",
+   "se": "介词",
+   "lk": [
+    [
+     21,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     14,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "21": {
+   "w": "2009,",
+   "pos": "num",
+   "posL": "Numeral · 数词",
+   "ipa": "/tuː ˈθaʊznd ənd naɪn/",
+   "mean": "2009 年",
+   "se": "介词宾语",
+   "lk": [
+    [
+     20,
+     "preposition · 介词"
+    ]
+   ],
+   "wb": "年份读作 two thousand and nine；有过去的具体时间，所以用一般过去时 signed"
+  },
+  "22": {
+   "w": "and",
+   "pos": "conj",
+   "posL": "Coordinating Conjunction · 并列连词",
+   "ipa": "/ənd/",
+   "mean": "而且",
+   "se": "连词",
+   "lk": [
+    [
+     14,
+     "predicate · 谓语"
+    ],
+    [
+     24,
+     "linking verb · 系动词"
+    ]
+   ]
+  },
+  "23": {
+   "w": "I’ve",
+   "pos": "pron",
+   "posL": "Pronoun + Auxiliary Verb · 代词 + 助动词（I have 的缩写）",
+   "ipa": "/aɪv/",
+   "mean": "我已经（I have）",
+   "se": "主语＋助动词",
+   "lk": [
+    [
+     24,
+     "linking verb · 系动词"
+    ]
+   ],
+   "wb": "现在完成时 have / has + 过去分词：过去做过、到现在都还算数"
+  },
+  "24": {
+   "w": "been",
+   "pos": "verb",
+   "posL": "Verb (Past Participle) · 动词过去分词",
+   "ipa": "/biːn/",
+   "mean": "是（be 的过去分词）",
+   "se": "系动词",
+   "lk": [
+    [
+     23,
+     "subject · 主语"
+    ],
+    [
+     26,
+     "predicative · 表语"
+    ],
+    [
+     28,
+     "time adverbial · 时间状语",
+     "ever since",
+     "时间状语"
+    ]
+   ],
+   "ch": "ever since 从那以后一直（放在句末）",
+   "wb": "have been a volunteer：从 2009 年起到现在一直是志愿者"
+  },
+  "25": {
+   "w": "a",
+   "pos": "det",
+   "posL": "Indefinite Article · 不定冠词",
+   "ipa": "/ə/",
+   "mean": "一名",
+   "se": "冠词",
+   "lk": [
+    [
+     26,
+     "predicative · 表语"
+    ]
+   ]
+  },
+  "26": {
+   "w": "volunteer",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/ˌvɒlənˈtɪə/",
+   "mean": "志愿者",
+   "se": "表语",
+   "lk": [
+    [
+     24,
+     "linking verb · 系动词"
+    ],
+    [
+     25,
+     "article · 冠词"
+    ]
+   ],
+   "wb": "词汇表黑体词，要会用"
+  },
+  "27": {
+   "w": "ever",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/ˈevə/",
+   "mean": "一直",
+   "se": "时间状语",
+   "lk": [
+    [
+     28,
+     "time adverbial · 时间状语",
+     "ever since",
+     "时间状语"
+    ],
+    [
+     24,
+     "linking verb · 系动词"
+    ]
+   ],
+   "ch": "ever since 从那以后一直（放在句末）",
+   "wb": "ever since 书后词汇表（印刷 76 页）"
+  },
+  "28": {
+   "w": "since.",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/sɪns/",
+   "mean": "从那以后",
+   "se": "时间状语",
+   "lk": [
+    [
+     27,
+     "time adverbial · 时间状语",
+     "ever since",
+     "时间状语"
+    ],
+    [
+     24,
+     "linking verb · 系动词"
+    ]
+   ],
+   "ch": "ever since 从那以后一直（放在句末）",
+   "wb": "since 放在句末作副词＝从那时起到现在；常和现在完成时连用"
+  },
+  "29": {
+   "w": "We’ve",
+   "pos": "pron",
+   "posL": "Pronoun + Auxiliary Verb · 代词 + 助动词（we have 的缩写）",
+   "ipa": "/wiːv/",
+   "mean": "我们已经（we have）",
+   "se": "主语＋助动词",
+   "lk": [
+    [
+     30,
+     "predicate · 谓语"
+    ]
+   ],
+   "wb": "现在完成时 have / has + 过去分词：过去做过、到现在都还算数"
+  },
+  "30": {
+   "w": "been",
+   "pos": "verb",
+   "posL": "Verb (Past Participle) · 动词过去分词",
+   "ipa": "/biːn/",
+   "mean": "去过（been to）",
+   "se": "谓语",
+   "lk": [
+    [
+     29,
+     "subject · 主语"
+    ],
+    [
+     31,
+     "preposition · 介词"
+    ],
+    [
+     32,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     37,
+     "purpose adverbial · 目的状语",
+     "to teach",
+     "目的状语"
+    ]
+   ],
+   "ch": "have been to … 去过某地（已经回来了）",
+   "wb": "have been to … 去过（人已经回来）；have gone to … 去了（人还没回来）"
+  },
+  "31": {
+   "w": "to",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/tə/",
+   "mean": "到",
+   "se": "介词",
+   "lk": [
+    [
+     32,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     35,
+     "object of a preposition · 介词宾语"
+    ]
+   ],
+   "ch": "have been to … 去过某地（已经回来了）"
+  },
+  "32": {
+   "w": "schools",
+   "pos": "noun",
+   "posL": "Noun (Plural) · 可数名词复数",
+   "ipa": "/skuːlz/",
+   "mean": "学校",
+   "se": "介词宾语",
+   "lk": [
+    [
+     31,
+     "preposition · 介词"
+    ]
+   ]
+  },
+  "33": {
+   "w": "and",
+   "pos": "conj",
+   "posL": "Coordinating Conjunction · 并列连词",
+   "ipa": "/ənd/",
+   "mean": "和",
+   "se": "连词",
+   "lk": [
+    [
+     32,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     35,
+     "object of a preposition · 介词宾语"
+    ]
+   ]
+  },
+  "34": {
+   "w": "other",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/ˈʌðə/",
+   "mean": "其他的",
+   "se": "定语",
+   "lk": [
+    [
+     35,
+     "object of a preposition · 介词宾语"
+    ]
+   ]
+  },
+  "35": {
+   "w": "communities",
+   "pos": "noun",
+   "posL": "Noun (Plural) · 可数名词复数",
+   "ipa": "/kəˈmjuːnətiz/",
+   "mean": "社区",
+   "se": "介词宾语",
+   "lk": [
+    [
+     31,
+     "preposition · 介词"
+    ],
+    [
+     34,
+     "attribute · 定语"
+    ]
+   ],
+   "wb": "community 的复数（y → ies）"
+  },
+  "36": {
+   "w": "to",
+   "pos": "part",
+   "posL": "Infinitive Marker · 不定式符号",
+   "ipa": "/tə/",
+   "mean": "（不定式符号）",
+   "se": "不定式",
+   "lk": [
+    [
+     37,
+     "purpose adverbial · 目的状语",
+     "to teach",
+     "目的状语"
+    ]
+   ]
+  },
+  "37": {
+   "w": "teach",
+   "pos": "verb",
+   "posL": "Verb · 动词原形（不定式）",
+   "ipa": "/tiːtʃ/",
+   "mean": "教",
+   "se": "目的状语",
+   "lk": [
+    [
+     36,
+     "infinitive · 不定式"
+    ],
+    [
+     38,
+     "indirect object · 间接宾语"
+    ],
+    [
+     40,
+     "indirect object · 间接宾语"
+    ],
+    [
+     44,
+     "direct object · 直接宾语",
+     "how to stay safe",
+     "直接宾语"
+    ]
+   ],
+   "ch": "teach sb how to do sth 教某人怎样做某事",
+   "wb": "to teach …：去学校和社区是为了教人"
+  },
+  "38": {
+   "w": "children",
+   "pos": "noun",
+   "posL": "Noun (Plural) · 可数名词复数",
+   "ipa": "/ˈtʃɪldrən/",
+   "mean": "孩子们",
+   "se": "间接宾语",
+   "lk": [
+    [
+     37,
+     "purpose adverbial · 目的状语"
+    ]
+   ],
+   "wb": "child 的复数（不规则）"
+  },
+  "39": {
+   "w": "and",
+   "pos": "conj",
+   "posL": "Coordinating Conjunction · 并列连词",
+   "ipa": "/ənd/",
+   "mean": "和",
+   "se": "连词",
+   "lk": [
+    [
+     38,
+     "indirect object · 间接宾语"
+    ],
+    [
+     40,
+     "indirect object · 间接宾语"
+    ]
+   ]
+  },
+  "40": {
+   "w": "adults",
+   "pos": "noun",
+   "posL": "Noun (Plural) · 可数名词复数",
+   "ipa": "/ˈædʌlts/",
+   "mean": "成年人",
+   "se": "间接宾语",
+   "lk": [
+    [
+     37,
+     "purpose adverbial · 目的状语"
+    ]
+   ],
+   "wb": "adult 的复数；词汇表黑体词，要会用"
+  },
+  "41": {
+   "w": "how",
+   "pos": "adv",
+   "posL": "Wh-word · 疑问副词",
+   "ipa": "/haʊ/",
+   "mean": "怎样",
+   "se": "直接宾语",
+   "lk": [
+    [
+     44,
+     "direct object · 直接宾语",
+     "how to stay safe",
+     "直接宾语"
+    ],
+    [
+     37,
+     "purpose adverbial · 目的状语"
+    ]
+   ],
+   "ch": "teach sb how to do sth 教某人怎样做某事",
+   "wb": "how to do sth 怎样做某事，整组作 teach 的直接宾语"
+  },
+  "42": {
+   "w": "to",
+   "pos": "part",
+   "posL": "Infinitive Marker · 不定式符号",
+   "ipa": "/tə/",
+   "mean": "（不定式符号）",
+   "se": "直接宾语",
+   "lk": [
+    [
+     44,
+     "direct object · 直接宾语",
+     "how to stay safe",
+     "直接宾语"
+    ]
+   ],
+   "ch": "teach sb how to do sth 教某人怎样做某事"
+  },
+  "43": {
+   "w": "stay",
+   "pos": "verb",
+   "posL": "Linking Verb · 系动词原形",
+   "ipa": "/steɪ/",
+   "mean": "保持",
+   "se": "直接宾语",
+   "lk": [
+    [
+     44,
+     "predicative · 表语"
+    ],
+    [
+     41,
+     "direct object · 直接宾语"
+    ]
+   ],
+   "ch": "stay safe 保持安全；注意安全",
+   "wb": "stay 在这里是系动词，后面跟形容词 safe"
+  },
+  "44": {
+   "w": "safe",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/seɪf/",
+   "mean": "安全的",
+   "se": "表语",
+   "lk": [
+    [
+     43,
+     "direct object · 直接宾语"
+    ]
+   ],
+   "ch": "stay safe 保持安全；注意安全"
+  },
+  "45": {
+   "w": "and",
+   "pos": "conj",
+   "posL": "Coordinating Conjunction · 并列连词",
+   "ipa": "/ənd/",
+   "mean": "和",
+   "se": "连词",
+   "lk": [
+    [
+     43,
+     "direct object · 直接宾语"
+    ],
+    [
+     46,
+     "direct object · 直接宾语"
+    ]
+   ]
+  },
+  "46": {
+   "w": "prepare",
+   "pos": "verb",
+   "posL": "Verb · 动词原形（不带 to 的不定式）",
+   "ipa": "/prɪˈpeə/",
+   "mean": "准备",
+   "se": "直接宾语",
+   "lk": [
+    [
+     47,
+     "preposition · 介词"
+    ],
+    [
+     49,
+     "object of a preposition · 介词宾语",
+     "the worst",
+     "介词宾语"
+    ],
+    [
+     41,
+     "direct object · 直接宾语"
+    ]
+   ],
+   "ch": "prepare for the worst 做最坏的打算；为最坏的情况做准备",
+   "wb": "和 stay 并列，前面省略了 how to"
+  },
+  "47": {
+   "w": "for",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/fɔː/",
+   "mean": "为",
+   "se": "介词",
+   "lk": [
+    [
+     49,
+     "object of a preposition · 介词宾语",
+     "the worst",
+     "介词宾语"
+    ],
+    [
+     46,
+     "direct object · 直接宾语"
+    ]
+   ],
+   "ch": "prepare for the worst 做最坏的打算；为最坏的情况做准备"
+  },
+  "48": {
+   "w": "the",
+   "pos": "det",
+   "posL": "Definite Article · 定冠词",
+   "ipa": "/ðə/",
+   "mean": "（the worst 最坏的情况）",
+   "se": "冠词",
+   "lk": [
+    [
+     49,
+     "object of a preposition · 介词宾语"
+    ]
+   ],
+   "ch": "prepare for the worst 做最坏的打算；为最坏的情况做准备"
+  },
+  "49": {
+   "w": "worst.",
+   "pos": "adj",
+   "posL": "Adjective (Superlative) · 形容词最高级",
+   "ipa": "/wɜːst/",
+   "mean": "最坏的情况",
+   "se": "介词宾语",
+   "lk": [
+    [
+     47,
+     "preposition · 介词"
+    ],
+    [
+     48,
+     "article · 冠词"
+    ]
+   ],
+   "ch": "prepare for the worst 做最坏的打算；为最坏的情况做准备",
+   "wb": "bad 的最高级；the + 形容词 表示一类情况；词汇表黑体词，要会用"
+  },
+  "50": {
+   "w": "We’ve",
+   "pos": "pron",
+   "posL": "Pronoun + Auxiliary Verb · 代词 + 助动词（we have 的缩写）",
+   "ipa": "/wiːv/",
+   "mean": "我们已经（we have）",
+   "se": "主语＋助动词",
+   "lk": [
+    [
+     52,
+     "predicate · 谓语"
+    ]
+   ],
+   "wb": "现在完成时 have / has + 过去分词：过去做过、到现在都还算数"
+  },
+  "51": {
+   "w": "also",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/ˈɔːlsəʊ/",
+   "mean": "也",
+   "se": "状语",
+   "lk": [
+    [
+     52,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "52": {
+   "w": "rescued",
+   "pos": "verb",
+   "posL": "Verb (Past Participle) · 动词过去分词",
+   "ipa": "/ˈreskjuːd/",
+   "mean": "营救；救出",
+   "se": "谓语",
+   "lk": [
+    [
+     50,
+     "subject · 主语"
+    ],
+    [
+     51,
+     "adverbial · 状语"
+    ],
+    [
+     53,
+     "object · 宾语"
+    ],
+    [
+     55,
+     "time adverbial · 时间状语",
+     "during emergencies",
+     "时间状语"
+    ]
+   ],
+   "wb": "rescue 的过去分词；现在完成时：救过人，到现在都算这些经历"
+  },
+  "53": {
+   "w": "people",
+   "pos": "noun",
+   "posL": "Noun (Plural) · 可数名词复数",
+   "ipa": "/ˈpiːpl/",
+   "mean": "人们",
+   "se": "宾语",
+   "lk": [
+    [
+     52,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "54": {
+   "w": "during",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/ˈdjʊərɪŋ/",
+   "mean": "在……期间",
+   "se": "介词",
+   "lk": [
+    [
+     55,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     52,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "55": {
+   "w": "emergencies.",
+   "pos": "noun",
+   "posL": "Noun (Plural) · 可数名词复数",
+   "ipa": "/ɪˈmɜːdʒənsiz/",
+   "mean": "紧急情况",
+   "se": "介词宾语",
+   "lk": [
+    [
+     54,
+     "preposition · 介词"
+    ]
+   ],
+   "wb": "emergency 的复数（y → ies）"
+  },
+  "56": {
+   "w": "We’ve",
+   "pos": "pron",
+   "posL": "Pronoun + Auxiliary Verb · 代词 + 助动词（we have 的缩写）",
+   "ipa": "/wiːv/",
+   "mean": "我们已经（we have）",
+   "se": "主语＋助动词",
+   "lk": [
+    [
+     57,
+     "predicate · 谓语"
+    ],
+    [
+     61,
+     "predicate · 谓语"
+    ]
+   ],
+   "wb": "现在完成时 have / has + 过去分词：过去做过、到现在都还算数"
+  },
+  "57": {
+   "w": "provided",
+   "pos": "verb",
+   "posL": "Verb (Past Participle) · 动词过去分词",
+   "ipa": "/prəˈvaɪdɪd/",
+   "mean": "提供",
+   "se": "谓语",
+   "lk": [
+    [
+     56,
+     "subject · 主语"
+    ],
+    [
+     59,
+     "object · 宾语",
+     "medical aid",
+     "宾语"
+    ]
+   ],
+   "wb": "provide sth 提供某物；词汇表黑体词，要会用"
+  },
+  "58": {
+   "w": "medical",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/ˈmedɪkl/",
+   "mean": "医疗的",
+   "se": "定语",
+   "lk": [
+    [
+     59,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "medical aid 医疗救助"
+  },
+  "59": {
+   "w": "aid",
+   "pos": "noun",
+   "posL": "Noun (Uncountable) · 不可数名词",
+   "ipa": "/eɪd/",
+   "mean": "帮助；援助",
+   "se": "宾语",
+   "lk": [
+    [
+     57,
+     "predicate · 谓语"
+    ],
+    [
+     58,
+     "attribute · 定语"
+    ]
+   ],
+   "ch": "medical aid 医疗救助",
+   "wb": "词汇表黑体词，要会用"
+  },
+  "60": {
+   "w": "and",
+   "pos": "conj",
+   "posL": "Coordinating Conjunction · 并列连词",
+   "ipa": "/ənd/",
+   "mean": "和",
+   "se": "连词",
+   "lk": [
+    [
+     57,
+     "predicate · 谓语"
+    ],
+    [
+     61,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "61": {
+   "w": "searched",
+   "pos": "verb",
+   "posL": "Verb (Past Participle) · 动词过去分词",
+   "ipa": "/sɜːtʃt/",
+   "mean": "搜寻；寻找",
+   "se": "谓语",
+   "lk": [
+    [
+     56,
+     "subject · 主语"
+    ],
+    [
+     62,
+     "preposition · 介词"
+    ],
+    [
+     64,
+     "object of a preposition · 介词宾语",
+     "missing people",
+     "介词宾语"
+    ],
+    [
+     67,
+     "time adverbial · 时间状语",
+     "after natural disasters",
+     "时间状语"
+    ]
+   ],
+   "ch": "search for … 寻找……",
+   "wb": "和 provided 共用前面的 We’ve：(have) searched"
+  },
+  "62": {
+   "w": "for",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/fɔː/",
+   "mean": "（search for 寻找）",
+   "se": "介词",
+   "lk": [
+    [
+     64,
+     "object of a preposition · 介词宾语",
+     "missing people",
+     "介词宾语"
+    ],
+    [
+     61,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "search for … 寻找……"
+  },
+  "63": {
+   "w": "missing",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/ˈmɪsɪŋ/",
+   "mean": "失踪的",
+   "se": "定语",
+   "lk": [
+    [
+     64,
+     "object of a preposition · 介词宾语"
+    ]
+   ],
+   "ch": "missing people 失踪的人",
+   "wb": "词汇表黑体词，要会用"
+  },
+  "64": {
+   "w": "people",
+   "pos": "noun",
+   "posL": "Noun (Plural) · 可数名词复数",
+   "ipa": "/ˈpiːpl/",
+   "mean": "人",
+   "se": "介词宾语",
+   "lk": [
+    [
+     62,
+     "preposition · 介词"
+    ],
+    [
+     63,
+     "attribute · 定语"
+    ]
+   ]
+  },
+  "65": {
+   "w": "after",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/ˈɑːftə/",
+   "mean": "在……之后",
+   "se": "介词",
+   "lk": [
+    [
+     67,
+     "object of a preposition · 介词宾语",
+     "natural disasters",
+     "介词宾语"
+    ],
+    [
+     61,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "66": {
+   "w": "natural",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/ˈnætʃrəl/",
+   "mean": "自然的",
+   "se": "定语",
+   "lk": [
+    [
+     67,
+     "object of a preposition · 介词宾语"
+    ]
+   ],
+   "ch": "natural disaster 自然灾害",
+   "wb": "词汇表黑体词，要会用"
+  },
+  "67": {
+   "w": "disasters,",
+   "pos": "noun",
+   "posL": "Noun (Plural) · 可数名词复数",
+   "ipa": "/dɪˈzɑːstəz/",
+   "mean": "灾难；灾害",
+   "se": "介词宾语",
+   "lk": [
+    [
+     65,
+     "preposition · 介词"
+    ],
+    [
+     66,
+     "attribute · 定语"
+    ]
+   ],
+   "ch": "natural disaster 自然灾害"
+  },
+  "68": {
+   "w": "like",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/laɪk/",
+   "mean": "比如",
+   "se": "介词",
+   "lk": [
+    [
+     71,
+     "object of a preposition · 介词宾语",
+     "the 2013 earthquake",
+     "介词宾语"
+    ],
+    [
+     76,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     67,
+     "object of a preposition · 介词宾语"
+    ]
+   ],
+   "wb": "like 举例子：后面说的是哪些自然灾害"
+  },
+  "69": {
+   "w": "the",
+   "pos": "det",
+   "posL": "Definite Article · 定冠词",
+   "ipa": "/ðə/",
+   "mean": "（特指）",
+   "se": "冠词",
+   "lk": [
+    [
+     71,
+     "object of a preposition · 介词宾语"
+    ]
+   ]
+  },
+  "70": {
+   "w": "2013",
+   "pos": "num",
+   "posL": "Numeral · 数词",
+   "ipa": "/ˌtwenti ˈθɜːtiːn/",
+   "mean": "2013 年的",
+   "se": "定语",
+   "lk": [
+    [
+     71,
+     "object of a preposition · 介词宾语"
+    ]
+   ],
+   "wb": "年份读作 twenty thirteen；2013 年 4 月 20 日四川雅安芦山地震"
+  },
+  "71": {
+   "w": "earthquake",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/ˈɜːθkweɪk/",
+   "mean": "地震",
+   "se": "介词宾语",
+   "lk": [
+    [
+     68,
+     "preposition · 介词"
+    ],
+    [
+     70,
+     "attribute · 定语"
+    ],
+    [
+     73,
+     "attribute · 定语",
+     "in Ya’an",
+     "定语"
+    ]
+   ],
+   "wb": "earth（大地）+ quake（震动）；词汇表黑体词，要会用"
+  },
+  "72": {
+   "w": "in",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/ɪn/",
+   "mean": "在",
+   "se": "介词",
+   "lk": [
+    [
+     73,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     71,
+     "object of a preposition · 介词宾语"
+    ]
+   ]
+  },
+  "73": {
+   "w": "Ya’an",
+   "pos": "noun",
+   "posL": "Proper Noun · 专有名词",
+   "ipa": "Yǎ’ān（拼音）",
+   "mean": "雅安（四川省的一个市）",
+   "se": "介词宾语",
+   "lk": [
+    [
+     72,
+     "preposition · 介词"
+    ]
+   ],
+   "wb": "中国地名用拼音；隔音符号 ’ 把 Ya 和 an 分开，读两个音节"
+  },
+  "74": {
+   "w": "and",
+   "pos": "conj",
+   "posL": "Coordinating Conjunction · 并列连词",
+   "ipa": "/ənd/",
+   "mean": "和",
+   "se": "连词",
+   "lk": [
+    [
+     71,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     76,
+     "object of a preposition · 介词宾语"
+    ]
+   ]
+  },
+  "75": {
+   "w": "the",
+   "pos": "det",
+   "posL": "Definite Article · 定冠词",
+   "ipa": "/ðə/",
+   "mean": "（特指）",
+   "se": "冠词",
+   "lk": [
+    [
+     76,
+     "object of a preposition · 介词宾语"
+    ]
+   ]
+  },
+  "76": {
+   "w": "typhoon",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/taɪˈfuːn/",
+   "mean": "台风",
+   "se": "介词宾语",
+   "lk": [
+    [
+     68,
+     "preposition · 介词"
+    ],
+    [
+     79,
+     "attribute · 定语",
+     "in the Philippines",
+     "定语"
+    ]
+   ],
+   "wb": "书后词汇表（印刷 42 页）；2013 年 11 月超强台风“海燕”袭击菲律宾"
+  },
+  "77": {
+   "w": "in",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/ɪn/",
+   "mean": "在",
+   "se": "介词",
+   "lk": [
+    [
+     79,
+     "object of a preposition · 介词宾语",
+     "the Philippines",
+     "介词宾语"
+    ],
+    [
+     76,
+     "object of a preposition · 介词宾语"
+    ]
+   ]
+  },
+  "78": {
+   "w": "the",
+   "pos": "det",
+   "posL": "Definite Article · 定冠词",
+   "ipa": "/ðə/",
+   "mean": "（国名前的定冠词）",
+   "se": "冠词",
+   "lk": [
+    [
+     79,
+     "object of a preposition · 介词宾语"
+    ]
+   ],
+   "wb": "the Philippines：由许多岛屿组成的国家，名字是复数，前面加 the"
+  },
+  "79": {
+   "w": "Philippines",
+   "pos": "noun",
+   "posL": "Proper Noun · 专有名词",
+   "ipa": "/ˈfɪlɪpiːnz/",
+   "mean": "菲律宾",
+   "se": "介词宾语",
+   "lk": [
+    [
+     77,
+     "preposition · 介词"
+    ],
+    [
+     78,
+     "article · 冠词"
+    ]
+   ],
+   "wb": "书后词汇表专有名词（印刷 76 页）"
+  },
+  "80": {
+   "w": "in",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/ɪn/",
+   "mean": "在",
+   "se": "介词",
+   "lk": [
+    [
+     83,
+     "time adverbial · 时间状语",
+     "in the same year",
+     "时间状语"
+    ],
+    [
+     76,
+     "object of a preposition · 介词宾语"
+    ]
+   ],
+   "ch": "in the same year 在同一年"
+  },
+  "81": {
+   "w": "the",
+   "pos": "det",
+   "posL": "Definite Article · 定冠词",
+   "ipa": "/ðə/",
+   "mean": "（the same 同一个）",
+   "se": "冠词",
+   "lk": [
+    [
+     83,
+     "object of a preposition · 介词宾语"
+    ]
+   ],
+   "ch": "the same … 同一个……"
+  },
+  "82": {
+   "w": "same",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/seɪm/",
+   "mean": "同一的；相同的",
+   "se": "定语",
+   "lk": [
+    [
+     83,
+     "object of a preposition · 介词宾语"
+    ]
+   ],
+   "ch": "in the same year 在同一年"
+  },
+  "83": {
+   "w": "year.",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/jɪə/",
+   "mean": "年",
+   "se": "介词宾语",
+   "lk": [
+    [
+     80,
+     "preposition · 介词"
+    ],
+    [
+     82,
+     "attribute · 定语"
+    ]
+   ],
+   "wb": "the same year 指 2013 年"
+  },
+  "84": {
+   "w": "In",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/ɪn/",
+   "mean": "在",
+   "se": "介词",
+   "lk": [
+    [
+     85,
+     "time adverbial · 时间状语",
+     "In 2023",
+     "时间状语"
+    ],
+    [
+     88,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "85": {
+   "w": "2023,",
+   "pos": "num",
+   "posL": "Numeral · 数词",
+   "ipa": "/ˌtwenti ˌtwenti ˈθriː/",
+   "mean": "2023 年",
+   "se": "介词宾语",
+   "lk": [
+    [
+     84,
+     "preposition · 介词"
+    ]
+   ],
+   "wb": "年份读作 twenty twenty-three；2023 年 2 月土耳其大地震"
+  },
+  "86": {
+   "w": "we",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/wiː/",
+   "mean": "我们",
+   "se": "主语",
+   "lk": [
+    [
+     88,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "87": {
+   "w": "even",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/ˈiːvn/",
+   "mean": "甚至",
+   "se": "状语",
+   "lk": [
+    [
+     88,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "88": {
+   "w": "helped",
+   "pos": "verb",
+   "posL": "Verb (Past Tense) · 动词过去式",
+   "ipa": "/helpt/",
+   "mean": "帮助；帮忙",
+   "se": "谓语",
+   "lk": [
+    [
+     86,
+     "subject · 主语"
+    ],
+    [
+     87,
+     "adverbial · 状语"
+    ],
+    [
+     90,
+     "place adverbial · 地点状语",
+     "in places",
+     "地点状语"
+    ]
+   ],
+   "wb": "一般过去时：句首有具体的过去时间 In 2023，就不用现在完成时"
+  },
+  "89": {
+   "w": "in",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/ɪn/",
+   "mean": "在",
+   "se": "介词",
+   "lk": [
+    [
+     90,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     88,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "90": {
+   "w": "places",
+   "pos": "noun",
+   "posL": "Noun (Plural) · 可数名词复数",
+   "ipa": "/ˈpleɪsɪz/",
+   "mean": "地方",
+   "se": "介词宾语",
+   "lk": [
+    [
+     89,
+     "preposition · 介词"
+    ],
+    [
+     95,
+     "attribute · 定语",
+     "as far away as Türkiye",
+     "定语"
+    ]
+   ]
+  },
+  "91": {
+   "w": "as",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/əz/",
+   "mean": "同样地（as … as）",
+   "se": "定语",
+   "lk": [
+    [
+     95,
+     "attribute · 定语",
+     "as far away as Türkiye",
+     "定语"
+    ],
+    [
+     90,
+     "object of a preposition · 介词宾语"
+    ]
+   ],
+   "ch": "as far away as … 远到……；远至……",
+   "wb": "as far away as Türkiye 整组修饰 places：远到土耳其那样的地方"
+  },
+  "92": {
+   "w": "far",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/fɑː/",
+   "mean": "远",
+   "se": "定语",
+   "lk": [
+    [
+     95,
+     "attribute · 定语",
+     "as far away as Türkiye",
+     "定语"
+    ]
+   ],
+   "ch": "as far away as … 远到……；远至……"
+  },
+  "93": {
+   "w": "away",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/əˈweɪ/",
+   "mean": "离开；在远处",
+   "se": "定语",
+   "lk": [
+    [
+     95,
+     "attribute · 定语",
+     "as far away as Türkiye",
+     "定语"
+    ]
+   ],
+   "ch": "as far away as … 远到……；远至……",
+   "wb": "far away 遥远"
+  },
+  "94": {
+   "w": "as",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/əz/",
+   "mean": "和……一样",
+   "se": "介词",
+   "lk": [
+    [
+     95,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     91,
+     "attribute · 定语"
+    ]
+   ],
+   "ch": "as far away as … 远到……；远至……"
+  },
+  "95": {
+   "w": "Türkiye!",
+   "pos": "noun",
+   "posL": "Proper Noun · 专有名词",
+   "ipa": "/ˈtʊəkijə/",
+   "mean": "土耳其",
+   "se": "介词宾语",
+   "lk": [
+    [
+     94,
+     "preposition · 介词"
+    ]
+   ],
+   "wb": "国名，书后词汇表专有名词（印刷 55 页）"
+  }
+ },
+ "p4": {
+  "0": {
+   "w": "Working",
+   "pos": "verb",
+   "posL": "Gerund · 动名词",
+   "ipa": "/ˈwɜːkɪŋ/",
+   "mean": "做；当（工作）",
+   "se": "主语",
+   "lk": [
+    [
+     3,
+     "subject · 主语",
+     "Working as a volunteer",
+     "主语"
+    ],
+    [
+     5,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "work as … 做……（工作）",
+   "wb": "动名词短语作主语，谓语用单数 has"
+  },
+  "1": {
+   "w": "as",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/əz/",
+   "mean": "作为",
+   "se": "介词",
+   "lk": [
+    [
+     3,
+     "object of a preposition · 介词宾语",
+     "a volunteer",
+     "介词宾语"
+    ],
+    [
+     0,
+     "subject · 主语"
+    ]
+   ],
+   "ch": "work as … 做……（工作）"
+  },
+  "2": {
+   "w": "a",
+   "pos": "det",
+   "posL": "Indefinite Article · 不定冠词",
+   "ipa": "/ə/",
+   "mean": "一名",
+   "se": "冠词",
+   "lk": [
+    [
+     3,
+     "object of a preposition · 介词宾语"
+    ]
+   ]
+  },
+  "3": {
+   "w": "volunteer",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/ˌvɒlənˈtɪə/",
+   "mean": "志愿者",
+   "se": "介词宾语",
+   "lk": [
+    [
+     1,
+     "preposition · 介词"
+    ],
+    [
+     2,
+     "article · 冠词"
+    ]
+   ],
+   "wb": "词汇表黑体词，要会用"
+  },
+  "4": {
+   "w": "has",
+   "pos": "aux",
+   "posL": "Auxiliary Verb · 助动词 has（构成现在完成时）",
+   "ipa": "/hæz/",
+   "mean": "（构成现在完成时）",
+   "se": "助动词",
+   "lk": [
+    [
+     5,
+     "predicate · 谓语",
+     "has taught",
+     "谓语"
+    ]
+   ],
+   "wb": "现在完成时 have / has + 过去分词：过去做过、到现在都还算数"
+  },
+  "5": {
+   "w": "taught",
+   "pos": "verb",
+   "posL": "Verb (Past Participle) · 动词过去分词",
+   "ipa": "/tɔːt/",
+   "mean": "教",
+   "se": "谓语",
+   "lk": [
+    [
+     3,
+     "subject · 主语",
+     "Working as a volunteer",
+     "主语"
+    ],
+    [
+     4,
+     "auxiliary verb · 助动词"
+    ],
+    [
+     6,
+     "indirect object · 间接宾语"
+    ],
+    [
+     10,
+     "direct object · 直接宾语",
+     "many practical life-saving skills",
+     "直接宾语"
+    ]
+   ],
+   "ch": "teach sb sth 教某人某物",
+   "wb": "teach → taught → taught"
+  },
+  "6": {
+   "w": "me",
+   "pos": "pron",
+   "posL": "Object Pronoun · 宾格代词",
+   "ipa": "/miː/",
+   "mean": "我",
+   "se": "间接宾语",
+   "lk": [
+    [
+     5,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "7": {
+   "w": "many",
+   "pos": "det",
+   "posL": "Determiner · 限定词",
+   "ipa": "/ˈmeni/",
+   "mean": "许多",
+   "se": "定语",
+   "lk": [
+    [
+     10,
+     "direct object · 直接宾语"
+    ]
+   ]
+  },
+  "8": {
+   "w": "practical",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/ˈpræktɪkl/",
+   "mean": "实用的",
+   "se": "定语",
+   "lk": [
+    [
+     10,
+     "direct object · 直接宾语"
+    ]
+   ],
+   "wb": "词汇表黑体词，要会用"
+  },
+  "9": {
+   "w": "life-saving",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/ˈlaɪfˌseɪvɪŋ/",
+   "mean": "救命的",
+   "se": "定语",
+   "lk": [
+    [
+     10,
+     "direct object · 直接宾语"
+    ]
+   ],
+   "ch": "life-saving skills 救命的本领",
+   "wb": "life（生命）+ saving（挽救）；书后词汇表（印刷 77 页）"
+  },
+  "10": {
+   "w": "skills.",
+   "pos": "noun",
+   "posL": "Noun (Plural) · 可数名词复数",
+   "ipa": "/skɪlz/",
+   "mean": "技能；本领",
+   "se": "直接宾语",
+   "lk": [
+    [
+     5,
+     "predicate · 谓语"
+    ],
+    [
+     7,
+     "attribute · 定语"
+    ],
+    [
+     8,
+     "attribute · 定语"
+    ],
+    [
+     9,
+     "attribute · 定语"
+    ]
+   ]
+  },
+  "11": {
+   "w": "It",
+   "pos": "pron",
+   "posL": "Pronoun · 代词",
+   "ipa": "/ɪt/",
+   "mean": "它（做志愿者这件事）",
+   "se": "主语",
+   "lk": [
+    [
+     14,
+     "predicate · 谓语"
+    ],
+    [
+     3,
+     "referent · 指代对象",
+     "Working as a volunteer",
+     "指代对象"
+    ]
+   ]
+  },
+  "12": {
+   "w": "has",
+   "pos": "aux",
+   "posL": "Auxiliary Verb · 助动词 has（构成现在完成时）",
+   "ipa": "/hæz/",
+   "mean": "（构成现在完成时）",
+   "se": "助动词",
+   "lk": [
+    [
+     14,
+     "predicate · 谓语",
+     "has also helped",
+     "谓语"
+    ]
+   ],
+   "wb": "现在完成时 have / has + 过去分词：过去做过、到现在都还算数"
+  },
+  "13": {
+   "w": "also",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/ˈɔːlsəʊ/",
+   "mean": "也",
+   "se": "状语",
+   "lk": [
+    [
+     14,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "14": {
+   "w": "helped",
+   "pos": "verb",
+   "posL": "Verb (Past Participle) · 动词过去分词",
+   "ipa": "/helpt/",
+   "mean": "帮助",
+   "se": "谓语",
+   "lk": [
+    [
+     11,
+     "subject · 主语"
+    ],
+    [
+     12,
+     "auxiliary verb · 助动词"
+    ],
+    [
+     15,
+     "object · 宾语"
+    ],
+    [
+     16,
+     "object complement · 宾语补足语"
+    ]
+   ],
+   "ch": "help sb do sth 帮助某人做某事"
+  },
+  "15": {
+   "w": "me",
+   "pos": "pron",
+   "posL": "Object Pronoun · 宾格代词",
+   "ipa": "/miː/",
+   "mean": "我",
+   "se": "宾语",
+   "lk": [
+    [
+     14,
+     "predicate · 谓语"
+    ],
+    [
+     16,
+     "object complement · 宾语补足语"
+    ]
+   ]
+  },
+  "16": {
+   "w": "understand",
+   "pos": "verb",
+   "posL": "Verb · 动词原形（不带 to 的不定式）",
+   "ipa": "/ˌʌndəˈstænd/",
+   "mean": "理解；明白",
+   "se": "宾语补足语",
+   "lk": [
+    [
+     15,
+     "object · 宾语"
+    ],
+    [
+     18,
+     "object · 宾语",
+     "the power",
+     "宾语"
+    ]
+   ],
+   "ch": "help sb do sth 帮助某人做某事",
+   "wb": "help 后面的动词可以不带 to"
+  },
+  "17": {
+   "w": "the",
+   "pos": "det",
+   "posL": "Definite Article · 定冠词",
+   "ipa": "/ðə/",
+   "mean": "（特指）",
+   "se": "冠词",
+   "lk": [
+    [
+     18,
+     "object · 宾语"
+    ]
+   ]
+  },
+  "18": {
+   "w": "power",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/ˈpaʊə/",
+   "mean": "力量",
+   "se": "宾语",
+   "lk": [
+    [
+     16,
+     "object complement · 宾语补足语"
+    ],
+    [
+     20,
+     "attribute · 定语",
+     "of teamwork",
+     "定语"
+    ]
+   ],
+   "ch": "the power of … ……的力量",
+   "wb": "词汇表黑体词，要会用"
+  },
+  "19": {
+   "w": "of",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/əv/",
+   "mean": "……的",
+   "se": "介词",
+   "lk": [
+    [
+     20,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     18,
+     "object · 宾语"
+    ]
+   ]
+  },
+  "20": {
+   "w": "teamwork",
+   "pos": "noun",
+   "posL": "Noun (Uncountable) · 不可数名词",
+   "ipa": "/ˈtiːmwɜːk/",
+   "mean": "团队合作",
+   "se": "介词宾语",
+   "lk": [
+    [
+     19,
+     "preposition · 介词"
+    ]
+   ],
+   "wb": "team（团队）+ work（工作）；词汇表黑体词，要会用"
+  },
+  "21": {
+   "w": "because",
+   "pos": "conj",
+   "posL": "Subordinating Conjunction · 从属连词",
+   "ipa": "/bɪˈkɒz/",
+   "mean": "因为",
+   "se": "连词",
+   "lk": [
+    [
+     24,
+     "reason adverbial · 原因状语",
+     "because it’s the key",
+     "原因状语"
+    ],
+    [
+     14,
+     "predicate · 谓语"
+    ]
+   ],
+   "wb": "because 引导原因状语从句：为什么团队合作有力量——它是救援成功的关键"
+  },
+  "22": {
+   "w": "it’s",
+   "pos": "pron",
+   "posL": "Pronoun + Linking Verb · 代词 + 系动词（it is 的缩写）",
+   "ipa": "/ɪts/",
+   "mean": "它（团队合作）是",
+   "se": "主语＋系动词",
+   "lk": [
+    [
+     24,
+     "predicative · 表语"
+    ],
+    [
+     20,
+     "referent · 指代对象"
+    ]
+   ]
+  },
+  "23": {
+   "w": "the",
+   "pos": "det",
+   "posL": "Definite Article · 定冠词",
+   "ipa": "/ðə/",
+   "mean": "（特指）",
+   "se": "冠词",
+   "lk": [
+    [
+     24,
+     "predicative · 表语"
+    ]
+   ]
+  },
+  "24": {
+   "w": "key",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/kiː/",
+   "mean": "关键",
+   "se": "表语",
+   "lk": [
+    [
+     22,
+     "subject · 主语"
+    ],
+    [
+     27,
+     "attribute · 定语",
+     "to successful rescues",
+     "定语"
+    ]
+   ],
+   "ch": "the key to … ……的关键（to 是介词）"
+  },
+  "25": {
+   "w": "to",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/tə/",
+   "mean": "对于……的（the key to）",
+   "se": "介词",
+   "lk": [
+    [
+     27,
+     "object of a preposition · 介词宾语",
+     "successful rescues",
+     "介词宾语"
+    ],
+    [
+     24,
+     "predicative · 表语"
+    ]
+   ],
+   "ch": "the key to … ……的关键（to 是介词）"
+  },
+  "26": {
+   "w": "successful",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/səkˈsesfl/",
+   "mean": "成功的",
+   "se": "定语",
+   "lk": [
+    [
+     27,
+     "object of a preposition · 介词宾语"
+    ]
+   ],
+   "wb": "success（成功）+ -ful；词汇表黑体词，要会用"
+  },
+  "27": {
+   "w": "rescues.",
+   "pos": "noun",
+   "posL": "Noun (Plural) · 可数名词复数",
+   "ipa": "/ˈreskjuːz/",
+   "mean": "救援",
+   "se": "介词宾语",
+   "lk": [
+    [
+     25,
+     "preposition · 介词"
+    ],
+    [
+     26,
+     "attribute · 定语"
+    ]
+   ],
+   "wb": "rescue 作名词：一次次救援"
+  },
+  "28": {
+   "w": "Most",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/məʊst/",
+   "mean": "最；最重要的是（most of all）",
+   "se": "状语",
+   "lk": [
+    [
+     30,
+     "adverbial · 状语",
+     "Most of all",
+     "状语"
+    ]
+   ],
+   "ch": "most of all 最重要的是（书后词汇表，印刷 77 页）"
+  },
+  "29": {
+   "w": "of",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/əv/",
+   "mean": "（most of all）",
+   "se": "状语",
+   "lk": [
+    [
+     30,
+     "adverbial · 状语",
+     "Most of all",
+     "状语"
+    ]
+   ],
+   "ch": "most of all 最重要的是（书后词汇表，印刷 77 页）"
+  },
+  "30": {
+   "w": "all,",
+   "pos": "pron",
+   "posL": "Indefinite Pronoun · 不定代词",
+   "ipa": "/ɔːl/",
+   "mean": "一切（most of all）",
+   "se": "状语",
+   "lk": [
+    [
+     28,
+     "adverbial · 状语",
+     "Most of all",
+     "状语"
+    ]
+   ],
+   "ch": "most of all 最重要的是（书后词汇表，印刷 77 页）"
+  },
+  "31": {
+   "w": "being",
+   "pos": "verb",
+   "posL": "Gerund · 动名词",
+   "ipa": "/ˈbiːɪŋ/",
+   "mean": "当；做（be 的动名词）",
+   "se": "主语",
+   "lk": [
+    [
+     33,
+     "subject · 主语",
+     "being a volunteer",
+     "主语"
+    ],
+    [
+     35,
+     "predicate · 谓语"
+    ]
+   ],
+   "wb": "being a volunteer 动名词短语作主语：当一名志愿者（这件事）"
+  },
+  "32": {
+   "w": "a",
+   "pos": "det",
+   "posL": "Indefinite Article · 不定冠词",
+   "ipa": "/ə/",
+   "mean": "一名",
+   "se": "冠词",
+   "lk": [
+    [
+     33,
+     "predicative · 表语"
+    ]
+   ]
+  },
+  "33": {
+   "w": "volunteer",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/ˌvɒlənˈtɪə/",
+   "mean": "志愿者",
+   "se": "表语",
+   "lk": [
+    [
+     31,
+     "subject · 主语"
+    ],
+    [
+     32,
+     "article · 冠词"
+    ]
+   ],
+   "wb": "词汇表黑体词，要会用"
+  },
+  "34": {
+   "w": "has",
+   "pos": "aux",
+   "posL": "Auxiliary Verb · 助动词 has（构成现在完成时）",
+   "ipa": "/hæz/",
+   "mean": "（构成现在完成时）",
+   "se": "助动词",
+   "lk": [
+    [
+     35,
+     "predicate · 谓语",
+     "has taught",
+     "谓语"
+    ]
+   ],
+   "wb": "现在完成时 have / has + 过去分词：过去做过、到现在都还算数"
+  },
+  "35": {
+   "w": "taught",
+   "pos": "verb",
+   "posL": "Verb (Past Participle) · 动词过去分词",
+   "ipa": "/tɔːt/",
+   "mean": "教",
+   "se": "谓语",
+   "lk": [
+    [
+     33,
+     "subject · 主语",
+     "being a volunteer",
+     "主语"
+    ],
+    [
+     34,
+     "auxiliary verb · 助动词"
+    ],
+    [
+     36,
+     "indirect object · 间接宾语"
+    ],
+    [
+     38,
+     "direct object · 直接宾语",
+     "the value",
+     "直接宾语"
+    ]
+   ],
+   "ch": "teach sb sth 教某人某物"
+  },
+  "36": {
+   "w": "me",
+   "pos": "pron",
+   "posL": "Object Pronoun · 宾格代词",
+   "ipa": "/miː/",
+   "mean": "我",
+   "se": "间接宾语",
+   "lk": [
+    [
+     35,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "37": {
+   "w": "the",
+   "pos": "det",
+   "posL": "Definite Article · 定冠词",
+   "ipa": "/ðə/",
+   "mean": "（特指）",
+   "se": "冠词",
+   "lk": [
+    [
+     38,
+     "direct object · 直接宾语"
+    ]
+   ]
+  },
+  "38": {
+   "w": "value",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/ˈvæljuː/",
+   "mean": "价值；重要性",
+   "se": "直接宾语",
+   "lk": [
+    [
+     35,
+     "predicate · 谓语"
+    ],
+    [
+     41,
+     "attribute · 定语",
+     "of every life",
+     "定语"
+    ]
+   ],
+   "ch": "the value of … ……的价值",
+   "wb": "词汇表黑体词，要会用"
+  },
+  "39": {
+   "w": "of",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/əv/",
+   "mean": "……的",
+   "se": "介词",
+   "lk": [
+    [
+     41,
+     "object of a preposition · 介词宾语",
+     "every life",
+     "介词宾语"
+    ],
+    [
+     38,
+     "direct object · 直接宾语"
+    ]
+   ]
+  },
+  "40": {
+   "w": "every",
+   "pos": "det",
+   "posL": "Determiner · 限定词",
+   "ipa": "/ˈevri/",
+   "mean": "每一个",
+   "se": "限定词",
+   "lk": [
+    [
+     41,
+     "object of a preposition · 介词宾语"
+    ]
+   ],
+   "wb": "every 后面跟单数名词：每一个生命都一样"
+  },
+  "41": {
+   "w": "life.",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/laɪf/",
+   "mean": "生命",
+   "se": "介词宾语",
+   "lk": [
+    [
+     39,
+     "preposition · 介词"
+    ],
+    [
+     40,
+     "determiner · 限定词"
+    ]
+   ],
+   "wb": "复数是 lives"
+  }
+ },
+ "p5": {
+  "0": {
+   "w": "The",
+   "pos": "det",
+   "posL": "Definite Article · 定冠词",
+   "ipa": "/ðə/",
+   "mean": "（特指）",
+   "se": "冠词",
+   "lk": [
+    [
+     1,
+     "subject · 主语"
+    ]
+   ]
+  },
+  "1": {
+   "w": "work",
+   "pos": "noun",
+   "posL": "Noun (Uncountable) · 不可数名词",
+   "ipa": "/wɜːk/",
+   "mean": "工作",
+   "se": "主语",
+   "lk": [
+    [
+     2,
+     "linking verb · 系动词"
+    ],
+    [
+     0,
+     "article · 冠词"
+    ]
+   ],
+   "wb": "the work 指救援队的工作"
+  },
+  "2": {
+   "w": "is",
+   "pos": "verb",
+   "posL": "Linking Verb (Present Tense) · 系动词（一般现在时）",
+   "ipa": "/ɪz/",
+   "mean": "是",
+   "se": "系动词",
+   "lk": [
+    [
+     1,
+     "subject · 主语"
+    ],
+    [
+     3,
+     "predicative · 表语"
+    ]
+   ]
+  },
+  "3": {
+   "w": "difficult.",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/ˈdɪfɪkəlt/",
+   "mean": "困难的；辛苦的",
+   "se": "表语",
+   "lk": [
+    [
+     2,
+     "linking verb · 系动词"
+    ]
+   ]
+  },
+  "4": {
+   "w": "It’s",
+   "pos": "pron",
+   "posL": "Pronoun + Linking Verb · 代词 + 系动词（it is 的缩写）",
+   "ipa": "/ɪts/",
+   "mean": "它（这份工作）是",
+   "se": "主语＋系动词",
+   "lk": [
+    [
+     5,
+     "predicative · 表语"
+    ],
+    [
+     1,
+     "referent · 指代对象"
+    ]
+   ]
+  },
+  "5": {
+   "w": "voluntary,",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/ˈvɒləntri/",
+   "mean": "自愿的；无偿的",
+   "se": "表语",
+   "lk": [
+    [
+     4,
+     "subject · 主语"
+    ]
+   ],
+   "wb": "volunteer 的形容词：自愿做、不拿报酬；词汇表黑体词，要会用"
+  },
+  "6": {
+   "w": "so",
+   "pos": "conj",
+   "posL": "Coordinating Conjunction · 并列连词",
+   "ipa": "/səʊ/",
+   "mean": "所以",
+   "se": "连词",
+   "lk": [
+    [
+     5,
+     "predicative · 表语"
+    ],
+    [
+     9,
+     "predicate · 谓语"
+    ]
+   ],
+   "wb": "so 连接前因后果：是自愿的，所以没有报酬"
+  },
+  "7": {
+   "w": "we",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/wiː/",
+   "mean": "我们",
+   "se": "主语",
+   "lk": [
+    [
+     8,
+     "auxiliary verb · 助动词"
+    ],
+    [
+     9,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "8": {
+   "w": "aren’t",
+   "pos": "aux",
+   "posL": "Auxiliary Verb · 助动词 be（are not 的缩写）",
+   "ipa": "/ɑːnt/",
+   "mean": "不（被）",
+   "se": "助动词",
+   "lk": [
+    [
+     9,
+     "predicate · 谓语",
+     "aren’t paid",
+     "谓语"
+    ]
+   ]
+  },
+  "9": {
+   "w": "paid.",
+   "pos": "verb",
+   "posL": "Verb (Past Participle) · 动词过去分词",
+   "ipa": "/peɪd/",
+   "mean": "付给报酬",
+   "se": "谓语",
+   "lk": [
+    [
+     7,
+     "subject · 主语"
+    ],
+    [
+     8,
+     "auxiliary verb · 助动词"
+    ]
+   ],
+   "ch": "be paid 被付钱；拿报酬",
+   "wb": "pay → paid → paid；aren’t paid 一般现在时的被动语态"
+  },
+  "10": {
+   "w": "We",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/wiː/",
+   "mean": "我们",
+   "se": "主语",
+   "lk": [
+    [
+     12,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "11": {
+   "w": "often",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/ˈɒfn/",
+   "mean": "经常",
+   "se": "状语",
+   "lk": [
+    [
+     12,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "12": {
+   "w": "go",
+   "pos": "verb",
+   "posL": "Verb (Present Tense) · 动词（一般现在时）",
+   "ipa": "/ɡəʊ/",
+   "mean": "（go without 没有……也只好将就）",
+   "se": "谓语",
+   "lk": [
+    [
+     10,
+     "subject · 主语"
+    ],
+    [
+     11,
+     "adverbial · 状语"
+    ],
+    [
+     13,
+     "preposition · 介词"
+    ],
+    [
+     14,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     16,
+     "object of a preposition · 介词宾语"
+    ]
+   ],
+   "ch": "go without … 没有……也只好将就；忍受缺少……"
+  },
+  "13": {
+   "w": "without",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/wɪˈðaʊt/",
+   "mean": "没有",
+   "se": "介词",
+   "lk": [
+    [
+     14,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     16,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     12,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "go without … 没有……也只好将就；忍受缺少……"
+  },
+  "14": {
+   "w": "food",
+   "pos": "noun",
+   "posL": "Noun (Uncountable) · 不可数名词",
+   "ipa": "/fuːd/",
+   "mean": "食物",
+   "se": "介词宾语",
+   "lk": [
+    [
+     13,
+     "preposition · 介词"
+    ]
+   ],
+   "ch": "go without … 没有……也只好将就；忍受缺少……"
+  },
+  "15": {
+   "w": "or",
+   "pos": "conj",
+   "posL": "Coordinating Conjunction · 并列连词",
+   "ipa": "/ɔː/",
+   "mean": "或者",
+   "se": "连词",
+   "lk": [
+    [
+     14,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     16,
+     "object of a preposition · 介词宾语"
+    ]
+   ],
+   "wb": "否定意思里用 or：吃的、睡的都顾不上"
+  },
+  "16": {
+   "w": "sleep.",
+   "pos": "noun",
+   "posL": "Noun (Uncountable) · 不可数名词",
+   "ipa": "/sliːp/",
+   "mean": "睡眠",
+   "se": "介词宾语",
+   "lk": [
+    [
+     13,
+     "preposition · 介词"
+    ]
+   ],
+   "ch": "go without … 没有……也只好将就；忍受缺少……"
+  },
+  "17": {
+   "w": "But",
+   "pos": "conj",
+   "posL": "Coordinating Conjunction · 并列连词（表转折）",
+   "ipa": "/bʌt/",
+   "mean": "但是",
+   "se": "连词",
+   "lk": [
+    [
+     23,
+     "linking verb · 系动词"
+    ]
+   ]
+  },
+  "18": {
+   "w": "our",
+   "pos": "det",
+   "posL": "Possessive Determiner · 形容词性物主代词",
+   "ipa": "/ˈaʊə/",
+   "mean": "我们的",
+   "se": "限定词",
+   "lk": [
+    [
+     20,
+     "subject · 主语"
+    ]
+   ]
+  },
+  "19": {
+   "w": "primary",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/ˈpraɪməri/",
+   "mean": "首要的；主要的",
+   "se": "定语",
+   "lk": [
+    [
+     20,
+     "subject · 主语"
+    ]
+   ],
+   "ch": "primary goal 首要目标",
+   "wb": "词汇表黑体词，要会用"
+  },
+  "20": {
+   "w": "goal",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/ɡəʊl/",
+   "mean": "目标",
+   "se": "主语",
+   "lk": [
+    [
+     18,
+     "determiner · 限定词"
+    ],
+    [
+     19,
+     "attribute · 定语"
+    ],
+    [
+     23,
+     "linking verb · 系动词"
+    ]
+   ]
+  },
+  "21": {
+   "w": "has",
+   "pos": "aux",
+   "posL": "Auxiliary Verb · 助动词 has（构成现在完成时）",
+   "ipa": "/hæz/",
+   "mean": "（构成现在完成时）",
+   "se": "助动词",
+   "lk": [
+    [
+     23,
+     "linking verb · 系动词"
+    ]
+   ],
+   "wb": "现在完成时 have / has + 过去分词：过去做过、到现在都还算数"
+  },
+  "22": {
+   "w": "always",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/ˈɔːlweɪz/",
+   "mean": "一直；总是",
+   "se": "状语",
+   "lk": [
+    [
+     23,
+     "linking verb · 系动词"
+    ]
+   ],
+   "wb": "has always been：从加入那天起到现在一直是"
+  },
+  "23": {
+   "w": "been",
+   "pos": "verb",
+   "posL": "Verb (Past Participle) · 动词过去分词",
+   "ipa": "/biːn/",
+   "mean": "是（be 的过去分词）",
+   "se": "系动词",
+   "lk": [
+    [
+     20,
+     "subject · 主语"
+    ],
+    [
+     21,
+     "auxiliary verb · 助动词"
+    ],
+    [
+     25,
+     "predicative · 表语",
+     "to save",
+     "表语"
+    ]
+   ]
+  },
+  "24": {
+   "w": "to",
+   "pos": "part",
+   "posL": "Infinitive Marker · 不定式符号",
+   "ipa": "/tə/",
+   "mean": "（不定式符号）",
+   "se": "不定式",
+   "lk": [
+    [
+     25,
+     "predicative · 表语",
+     "to save",
+     "表语"
+    ]
+   ]
+  },
+  "25": {
+   "w": "save",
+   "pos": "verb",
+   "posL": "Verb · 动词原形（不定式）",
+   "ipa": "/seɪv/",
+   "mean": "救",
+   "se": "表语",
+   "lk": [
+    [
+     24,
+     "infinitive · 不定式"
+    ],
+    [
+     28,
+     "object · 宾语",
+     "as many people",
+     "宾语"
+    ],
+    [
+     23,
+     "linking verb · 系动词"
+    ]
+   ],
+   "wb": "to save … 不定式作表语，说明目标是什么"
+  },
+  "26": {
+   "w": "as",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/əz/",
+   "mean": "同样地（as … as）",
+   "se": "状语",
+   "lk": [
+    [
+     28,
+     "object · 宾语"
+    ],
+    [
+     29,
+     "conjunction · 连词"
+    ]
+   ],
+   "ch": "as many … as we can 尽我们所能，越多越好"
+  },
+  "27": {
+   "w": "many",
+   "pos": "det",
+   "posL": "Determiner · 限定词",
+   "ipa": "/ˈmeni/",
+   "mean": "许多",
+   "se": "定语",
+   "lk": [
+    [
+     28,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "as many … as we can 尽我们所能，越多越好"
+  },
+  "28": {
+   "w": "people",
+   "pos": "noun",
+   "posL": "Noun (Plural) · 可数名词复数",
+   "ipa": "/ˈpiːpl/",
+   "mean": "人",
+   "se": "宾语",
+   "lk": [
+    [
+     25,
+     "predicative · 表语"
+    ],
+    [
+     27,
+     "attribute · 定语"
+    ]
+   ],
+   "ch": "as many … as we can 尽我们所能，越多越好"
+  },
+  "29": {
+   "w": "as",
+   "pos": "conj",
+   "posL": "Subordinating Conjunction · 从属连词",
+   "ipa": "/əz/",
+   "mean": "和……一样",
+   "se": "连词",
+   "lk": [
+    [
+     31,
+     "adverbial clause · 状语从句",
+     "as we can",
+     "状语从句"
+    ],
+    [
+     26,
+     "attribute · 定语"
+    ]
+   ],
+   "ch": "as many … as we can 尽我们所能，越多越好",
+   "wb": "as we can 后面省略了 save：能救多少就救多少"
+  },
+  "30": {
+   "w": "we",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/wiː/",
+   "mean": "我们",
+   "se": "主语",
+   "lk": [
+    [
+     31,
+     "modal verb · 情态动词"
+    ]
+   ]
+  },
+  "31": {
+   "w": "can.",
+   "pos": "aux",
+   "posL": "Modal Verb · 情态动词",
+   "ipa": "/kæn/",
+   "mean": "能",
+   "se": "情态动词",
+   "lk": [
+    [
+     30,
+     "subject · 主语"
+    ]
+   ],
+   "ch": "as many … as we can 尽我们所能，越多越好"
+  },
+  "32": {
+   "w": "I’m",
+   "pos": "pron",
+   "posL": "Pronoun + Linking Verb · 代词 + 系动词（I am 的缩写）",
+   "ipa": "/aɪm/",
+   "mean": "我是",
+   "se": "主语＋系动词",
+   "lk": [
+    [
+     36,
+     "predicative · 表语",
+     "an ordinary person",
+     "表语"
+    ]
+   ]
+  },
+  "33": {
+   "w": "just",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/dʒʌst/",
+   "mean": "只是",
+   "se": "状语",
+   "lk": [
+    [
+     36,
+     "predicative · 表语"
+    ]
+   ]
+  },
+  "34": {
+   "w": "an",
+   "pos": "det",
+   "posL": "Indefinite Article · 不定冠词",
+   "ipa": "/ən/",
+   "mean": "一个",
+   "se": "冠词",
+   "lk": [
+    [
+     36,
+     "predicative · 表语"
+    ]
+   ]
+  },
+  "35": {
+   "w": "ordinary",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/ˈɔːdnri/",
+   "mean": "普通的；平凡的",
+   "se": "定语",
+   "lk": [
+    [
+     36,
+     "predicative · 表语"
+    ]
+   ],
+   "wb": "书后词汇表（印刷 77 页）；ordinary 以元音开头，前面用 an"
+  },
+  "36": {
+   "w": "person,",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/ˈpɜːsn/",
+   "mean": "人",
+   "se": "表语",
+   "lk": [
+    [
+     32,
+     "subject · 主语"
+    ],
+    [
+     35,
+     "attribute · 定语"
+    ]
+   ]
+  },
+  "37": {
+   "w": "but",
+   "pos": "conj",
+   "posL": "Coordinating Conjunction · 并列连词（表转折）",
+   "ipa": "/bʌt/",
+   "mean": "但是",
+   "se": "连词",
+   "lk": [
+    [
+     36,
+     "predicative · 表语"
+    ],
+    [
+     39,
+     "predicate · 谓语"
+    ]
+   ],
+   "wb": "but 转折：只是个普通人，但会冲进危险"
+  },
+  "38": {
+   "w": "I’ll",
+   "pos": "pron",
+   "posL": "Pronoun + Auxiliary Verb · 代词 + 助动词（I will 的缩写）",
+   "ipa": "/aɪl/",
+   "mean": "我会（I will）",
+   "se": "主语＋助动词",
+   "lk": [
+    [
+     39,
+     "predicate · 谓语"
+    ]
+   ],
+   "wb": "will 表示意愿：愿意、会这么做"
+  },
+  "39": {
+   "w": "rush",
+   "pos": "verb",
+   "posL": "Verb · 动词原形",
+   "ipa": "/rʌʃ/",
+   "mean": "冲；奔",
+   "se": "谓语",
+   "lk": [
+    [
+     38,
+     "subject · 主语"
+    ],
+    [
+     41,
+     "place adverbial · 地点状语",
+     "into danger",
+     "地点状语"
+    ]
+   ],
+   "ch": "rush into danger 冲进危险里"
+  },
+  "40": {
+   "w": "into",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/ˈɪntə/",
+   "mean": "进入",
+   "se": "介词",
+   "lk": [
+    [
+     41,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     39,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "rush into danger 冲进危险里"
+  },
+  "41": {
+   "w": "danger,",
+   "pos": "noun",
+   "posL": "Noun (Uncountable) · 不可数名词",
+   "ipa": "/ˈdeɪndʒə/",
+   "mean": "危险",
+   "se": "介词宾语",
+   "lk": [
+    [
+     40,
+     "preposition · 介词"
+    ]
+   ],
+   "ch": "rush into danger 冲进危险里"
+  },
+  "42": {
+   "w": "just",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/dʒʌst/",
+   "mean": "正（像）",
+   "se": "状语",
+   "lk": [
+    [
+     43,
+     "preposition · 介词"
+    ]
+   ]
+  },
+  "43": {
+   "w": "like",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/laɪk/",
+   "mean": "像",
+   "se": "介词",
+   "lk": [
+    [
+     44,
+     "object of a preposition · 介词宾语",
+     "everyone else",
+     "介词宾语"
+    ],
+    [
+     39,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "just like … 就像……一样"
+  },
+  "44": {
+   "w": "everyone",
+   "pos": "pron",
+   "posL": "Indefinite Pronoun · 不定代词",
+   "ipa": "/ˈevriwʌn/",
+   "mean": "每个人",
+   "se": "介词宾语",
+   "lk": [
+    [
+     43,
+     "preposition · 介词"
+    ],
+    [
+     45,
+     "attribute · 定语"
+    ],
+    [
+     49,
+     "attribute · 定语",
+     "in Blue Sky Rescue",
+     "定语"
+    ]
+   ],
+   "ch": "everyone else 其他每个人"
+  },
+  "45": {
+   "w": "else",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/els/",
+   "mean": "其他的；别的",
+   "se": "定语",
+   "lk": [
+    [
+     44,
+     "object of a preposition · 介词宾语"
+    ]
+   ],
+   "ch": "everyone else 其他每个人",
+   "wb": "else 放在不定代词后面"
+  },
+  "46": {
+   "w": "in",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/ɪn/",
+   "mean": "在……里",
+   "se": "介词",
+   "lk": [
+    [
+     49,
+     "object of a preposition · 介词宾语",
+     "Blue Sky Rescue",
+     "介词宾语"
+    ],
+    [
+     44,
+     "object of a preposition · 介词宾语"
+    ]
+   ]
+  },
+  "47": {
+   "w": "Blue",
+   "pos": "noun",
+   "posL": "Proper Noun · 专有名词",
+   "ipa": "/bluː skaɪ ˈreskjuː/",
+   "mean": "蓝天救援队（中国的民间公益救援组织，队员都是志愿者）",
+   "se": "介词宾语",
+   "lk": [
+    [
+     46,
+     "preposition · 介词"
+    ]
+   ],
+   "wb": "专有名词，三个词首字母都大写；书后词汇表专有名词（印刷 76 页）",
+   "grp": [
+    47,
+    48,
+    49
+   ],
+   "head": "Blue Sky Rescue"
+  },
+  "48": {
+   "w": "Sky",
+   "pos": "noun",
+   "posL": "Proper Noun · 专有名词",
+   "ipa": "/bluː skaɪ ˈreskjuː/",
+   "mean": "蓝天救援队（中国的民间公益救援组织，队员都是志愿者）",
+   "se": "介词宾语",
+   "lk": [
+    [
+     46,
+     "preposition · 介词"
+    ]
+   ],
+   "wb": "专有名词，三个词首字母都大写；书后词汇表专有名词（印刷 76 页）",
+   "grp": [
+    47,
+    48,
+    49
+   ],
+   "head": "Blue Sky Rescue"
+  },
+  "49": {
+   "w": "Rescue.",
+   "pos": "noun",
+   "posL": "Proper Noun · 专有名词",
+   "ipa": "/bluː skaɪ ˈreskjuː/",
+   "mean": "蓝天救援队（中国的民间公益救援组织，队员都是志愿者）",
+   "se": "介词宾语",
+   "lk": [
+    [
+     46,
+     "preposition · 介词"
+    ]
+   ],
+   "wb": "专有名词，三个词首字母都大写；书后词汇表专有名词（印刷 76 页）",
+   "grp": [
+    47,
+    48,
+    49
+   ],
+   "head": "Blue Sky Rescue"
+  },
+  "50": {
+   "w": "To",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/tə/",
+   "mean": "对……来说",
+   "se": "介词",
+   "lk": [
+    [
+     52,
+     "object of a preposition · 介词宾语",
+     "the people",
+     "介词宾语"
+    ],
+    [
+     58,
+     "object of a preposition · 介词宾语",
+     "their loved ones",
+     "介词宾语"
+    ]
+   ],
+   "ch": "to sb 对某人来说"
+  },
+  "51": {
+   "w": "the",
+   "pos": "det",
+   "posL": "Definite Article · 定冠词",
+   "ipa": "/ðə/",
+   "mean": "（特指）",
+   "se": "冠词",
+   "lk": [
+    [
+     52,
+     "object of a preposition · 介词宾语"
+    ]
+   ]
+  },
+  "52": {
+   "w": "people",
+   "pos": "noun",
+   "posL": "Noun (Plural) · 可数名词复数",
+   "ipa": "/ˈpiːpl/",
+   "mean": "人们",
+   "se": "介词宾语",
+   "lk": [
+    [
+     50,
+     "preposition · 介词"
+    ],
+    [
+     54,
+     "attribute · 定语",
+     "we’ve saved",
+     "定语从句"
+    ]
+   ]
+  },
+  "53": {
+   "w": "we’ve",
+   "pos": "pron",
+   "posL": "Pronoun + Auxiliary Verb · 代词 + 助动词（we have 的缩写）",
+   "ipa": "/wiːv/",
+   "mean": "我们已经（we have）",
+   "se": "主语＋助动词",
+   "lk": [
+    [
+     54,
+     "attribute · 定语",
+     "we’ve saved",
+     "定语从句"
+    ],
+    [
+     52,
+     "object of a preposition · 介词宾语"
+    ]
+   ],
+   "wb": "we’ve saved 是定语从句，修饰 the people，省略了关系代词 that / who"
+  },
+  "54": {
+   "w": "saved",
+   "pos": "verb",
+   "posL": "Verb (Past Participle) · 动词过去分词",
+   "ipa": "/seɪvd/",
+   "mean": "救",
+   "se": "谓语",
+   "lk": [
+    [
+     53,
+     "subject · 主语"
+    ],
+    [
+     52,
+     "object of a preposition · 介词宾语"
+    ]
+   ],
+   "wb": "现在完成时：救过的人，到现在都算"
+  },
+  "55": {
+   "w": "and",
+   "pos": "conj",
+   "posL": "Coordinating Conjunction · 并列连词",
+   "ipa": "/ənd/",
+   "mean": "和",
+   "se": "连词",
+   "lk": [
+    [
+     52,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     58,
+     "object of a preposition · 介词宾语"
+    ]
+   ]
+  },
+  "56": {
+   "w": "their",
+   "pos": "det",
+   "posL": "Possessive Determiner · 形容词性物主代词",
+   "ipa": "/ðeə/",
+   "mean": "他们的",
+   "se": "限定词",
+   "lk": [
+    [
+     58,
+     "object of a preposition · 介词宾语"
+    ]
+   ]
+  },
+  "57": {
+   "w": "loved",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/lʌvd/",
+   "mean": "心爱的",
+   "se": "定语",
+   "lk": [
+    [
+     58,
+     "object of a preposition · 介词宾语"
+    ]
+   ],
+   "ch": "loved ones 心爱的人；亲人"
+  },
+  "58": {
+   "w": "ones,",
+   "pos": "noun",
+   "posL": "Noun (Plural) · 可数名词复数",
+   "ipa": "/wʌnz/",
+   "mean": "人（loved ones 亲人）",
+   "se": "介词宾语",
+   "lk": [
+    [
+     50,
+     "preposition · 介词"
+    ],
+    [
+     56,
+     "determiner · 限定词"
+    ],
+    [
+     57,
+     "attribute · 定语"
+    ]
+   ],
+   "ch": "loved ones 心爱的人；亲人",
+   "wb": "one 代替前面说过的“人”，复数 ones"
+  },
+  "59": {
+   "w": "I",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/aɪ/",
+   "mean": "我",
+   "se": "主语",
+   "lk": [
+    [
+     60,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "60": {
+   "w": "know",
+   "pos": "verb",
+   "posL": "Verb (Present Tense) · 动词（一般现在时）",
+   "ipa": "/nəʊ/",
+   "mean": "知道",
+   "se": "谓语",
+   "lk": [
+    [
+     59,
+     "subject · 主语"
+    ],
+    [
+     63,
+     "object clause · 宾语从句",
+     "we’re their heroes",
+     "宾语从句"
+    ]
+   ],
+   "wb": "know 后面跟宾语从句，省略了 that"
+  },
+  "61": {
+   "w": "we’re",
+   "pos": "pron",
+   "posL": "Pronoun + Linking Verb · 代词 + 系动词（we are 的缩写）",
+   "ipa": "/wɪə/",
+   "mean": "我们是",
+   "se": "主语＋系动词",
+   "lk": [
+    [
+     63,
+     "predicative · 表语"
+    ],
+    [
+     60,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "62": {
+   "w": "their",
+   "pos": "det",
+   "posL": "Possessive Determiner · 形容词性物主代词",
+   "ipa": "/ðeə/",
+   "mean": "他们的",
+   "se": "限定词",
+   "lk": [
+    [
+     63,
+     "predicative · 表语"
+    ]
+   ]
+  },
+  "63": {
+   "w": "heroes.",
+   "pos": "noun",
+   "posL": "Noun (Plural) · 可数名词复数",
+   "ipa": "/ˈhɪərəʊz/",
+   "mean": "英雄",
+   "se": "表语",
+   "lk": [
+    [
+     61,
+     "subject · 主语"
+    ],
+    [
+     62,
+     "determiner · 限定词"
+    ]
+   ],
+   "wb": "hero 的复数加 -es；词汇表黑体词，要会用"
+  },
+  "64": {
+   "w": "And",
+   "pos": "conj",
+   "posL": "Coordinating Conjunction · 并列连词",
+   "ipa": "/ənd/",
+   "mean": "而且",
+   "se": "连词",
+   "lk": [
+    [
+     66,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "65": {
+   "w": "that",
+   "pos": "pron",
+   "posL": "Demonstrative Pronoun · 指示代词",
+   "ipa": "/ðæt/",
+   "mean": "那（指上面说的：我们是他们的英雄）",
+   "se": "主语",
+   "lk": [
+    [
+     66,
+     "predicate · 谓语"
+    ],
+    [
+     63,
+     "referent · 指代对象"
+    ]
+   ]
+  },
+  "66": {
+   "w": "makes",
+   "pos": "verb",
+   "posL": "Verb (Present Tense, Third Person Singular) · 动词第三人称单数（一般现在时）",
+   "ipa": "/meɪks/",
+   "mean": "使",
+   "se": "谓语",
+   "lk": [
+    [
+     65,
+     "subject · 主语"
+    ],
+    [
+     67,
+     "object · 宾语"
+    ],
+    [
+     70,
+     "object complement · 宾语补足语",
+     "worth it",
+     "宾语补足语"
+    ]
+   ],
+   "ch": "make sth worth it 让……变得值得",
+   "wb": "make + 宾语 + 宾语补足语：使……变得……"
+  },
+  "67": {
+   "w": "everything",
+   "pos": "pron",
+   "posL": "Indefinite Pronoun · 不定代词",
+   "ipa": "/ˈevriθɪŋ/",
+   "mean": "一切；所有的事",
+   "se": "宾语",
+   "lk": [
+    [
+     66,
+     "predicate · 谓语"
+    ],
+    [
+     69,
+     "attribute · 定语",
+     "we do",
+     "定语从句"
+    ]
+   ]
+  },
+  "68": {
+   "w": "we",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/wiː/",
+   "mean": "我们",
+   "se": "主语",
+   "lk": [
+    [
+     69,
+     "predicate · 谓语"
+    ]
+   ],
+   "wb": "we do 是定语从句，修饰 everything（省略了 that）"
+  },
+  "69": {
+   "w": "do",
+   "pos": "verb",
+   "posL": "Verb (Present Tense) · 动词（一般现在时）",
+   "ipa": "/duː/",
+   "mean": "做",
+   "se": "谓语",
+   "lk": [
+    [
+     68,
+     "subject · 主语"
+    ],
+    [
+     67,
+     "object · 宾语"
+    ]
+   ]
+  },
+  "70": {
+   "w": "worth",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/wɜːθ/",
+   "mean": "值得",
+   "se": "宾语补足语",
+   "lk": [
+    [
+     71,
+     "object · 宾语"
+    ],
+    [
+     67,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "make sth worth it 让……变得值得",
+   "wb": "worth it 值得；词汇表黑体词，要会用"
+  },
+  "71": {
+   "w": "it.",
+   "pos": "pron",
+   "posL": "Pronoun · 代词",
+   "ipa": "/ɪt/",
+   "mean": "它（付出的辛苦）",
+   "se": "宾语",
+   "lk": [
+    [
+     70,
+     "object complement · 宾语补足语"
+    ]
+   ],
+   "ch": "make sth worth it 让……变得值得"
+  },
+  "72": {
+   "w": "We",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/wiː/",
+   "mean": "我们",
+   "se": "主语",
+   "lk": [
+    [
+     73,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "73": {
+   "w": "want",
+   "pos": "verb",
+   "posL": "Verb (Present Tense) · 动词（一般现在时）",
+   "ipa": "/wɒnt/",
+   "mean": "想要",
+   "se": "谓语",
+   "lk": [
+    [
+     72,
+     "subject · 主语"
+    ],
+    [
+     75,
+     "object · 宾语",
+     "to do",
+     "宾语"
+    ]
+   ],
+   "ch": "want to do sth 想做某事"
+  },
+  "74": {
+   "w": "to",
+   "pos": "part",
+   "posL": "Infinitive Marker · 不定式符号",
+   "ipa": "/tə/",
+   "mean": "（不定式符号）",
+   "se": "不定式",
+   "lk": [
+    [
+     75,
+     "object · 宾语",
+     "to do",
+     "宾语"
+    ]
+   ]
+  },
+  "75": {
+   "w": "do",
+   "pos": "verb",
+   "posL": "Verb · 动词原形（不定式）",
+   "ipa": "/duː/",
+   "mean": "做",
+   "se": "宾语",
+   "lk": [
+    [
+     74,
+     "infinitive · 不定式"
+    ],
+    [
+     77,
+     "object · 宾语"
+    ],
+    [
+     73,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "76": {
+   "w": "even",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/ˈiːvn/",
+   "mean": "更（加强比较）",
+   "se": "状语",
+   "lk": [
+    [
+     77,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "even more 更多"
+  },
+  "77": {
+   "w": "more,",
+   "pos": "pron",
+   "posL": "Indefinite Pronoun · 不定代词",
+   "ipa": "/mɔː/",
+   "mean": "更多（的事）",
+   "se": "宾语",
+   "lk": [
+    [
+     75,
+     "object · 宾语"
+    ],
+    [
+     76,
+     "adverbial · 状语"
+    ]
+   ],
+   "ch": "even more 更多",
+   "wb": "many / much 的比较级"
+  },
+  "78": {
+   "w": "but",
+   "pos": "conj",
+   "posL": "Coordinating Conjunction · 并列连词（表转折）",
+   "ipa": "/bʌt/",
+   "mean": "但是",
+   "se": "连词",
+   "lk": [
+    [
+     81,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "79": {
+   "w": "we",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/wiː/",
+   "mean": "我们",
+   "se": "主语",
+   "lk": [
+    [
+     80,
+     "modal verb · 情态动词"
+    ],
+    [
+     81,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "80": {
+   "w": "can’t",
+   "pos": "aux",
+   "posL": "Modal Verb · 情态动词（cannot 的缩写）",
+   "ipa": "/kɑːnt/",
+   "mean": "不能",
+   "se": "情态动词",
+   "lk": [
+    [
+     81,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "81": {
+   "w": "do",
+   "pos": "verb",
+   "posL": "Verb · 动词原形",
+   "ipa": "/duː/",
+   "mean": "做",
+   "se": "谓语",
+   "lk": [
+    [
+     79,
+     "subject · 主语"
+    ],
+    [
+     80,
+     "modal verb · 情态动词"
+    ],
+    [
+     82,
+     "object · 宾语"
+    ],
+    [
+     84,
+     "adverbial · 状语"
+    ]
+   ]
+  },
+  "82": {
+   "w": "it",
+   "pos": "pron",
+   "posL": "Pronoun · 代词",
+   "ipa": "/ɪt/",
+   "mean": "它（这些事）",
+   "se": "宾语",
+   "lk": [
+    [
+     81,
+     "predicate · 谓语"
+    ],
+    [
+     83,
+     "appositive · 同位语"
+    ]
+   ]
+  },
+  "83": {
+   "w": "all",
+   "pos": "pron",
+   "posL": "Indefinite Pronoun · 不定代词",
+   "ipa": "/ɔːl/",
+   "mean": "全部",
+   "se": "同位语",
+   "lk": [
+    [
+     82,
+     "object · 宾语"
+    ]
+   ],
+   "wb": "it all：all 跟在 it 后面，指“这些事的全部”"
+  },
+  "84": {
+   "w": "alone.",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/əˈləʊn/",
+   "mean": "独自；单独",
+   "se": "状语",
+   "lk": [
+    [
+     81,
+     "predicate · 谓语"
+    ]
+   ],
+   "wb": "do it all alone：全靠自己做完"
+  },
+  "85": {
+   "w": "Will",
+   "pos": "aux",
+   "posL": "Modal Verb · 情态动词",
+   "ipa": "/wɪl/",
+   "mean": "愿意……吗（Will you …?）",
+   "se": "情态动词",
+   "lk": [
+    [
+     87,
+     "predicate · 谓语"
+    ],
+    [
+     86,
+     "subject · 主语"
+    ]
+   ],
+   "wb": "Will you …? 用来邀请、请求：你愿意……吗"
+  },
+  "86": {
+   "w": "you",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/juː/",
+   "mean": "你（们）（台下的听众，也是读这篇演讲的你）",
+   "se": "主语",
+   "lk": [
+    [
+     85,
+     "modal verb · 情态动词"
+    ],
+    [
+     87,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "87": {
+   "w": "join",
+   "pos": "verb",
+   "posL": "Verb · 动词原形",
+   "ipa": "/dʒɔɪn/",
+   "mean": "加入",
+   "se": "谓语",
+   "lk": [
+    [
+     86,
+     "subject · 主语"
+    ],
+    [
+     88,
+     "object · 宾语"
+    ],
+    [
+     91,
+     "object of a preposition · 介词宾语",
+     "a volunteer",
+     "介词宾语"
+    ]
+   ],
+   "ch": "join sb 加入某人的行列",
+   "wb": "这一句就是号召行动（call to action）：邀请听众一起来"
+  },
+  "88": {
+   "w": "us",
+   "pos": "pron",
+   "posL": "Object Pronoun · 宾格代词",
+   "ipa": "/ʌs/",
+   "mean": "我们（蓝天救援队）",
+   "se": "宾语",
+   "lk": [
+    [
+     87,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "89": {
+   "w": "as",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/əz/",
+   "mean": "作为",
+   "se": "介词",
+   "lk": [
+    [
+     91,
+     "object of a preposition · 介词宾语",
+     "a volunteer",
+     "介词宾语"
+    ],
+    [
+     87,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "as a volunteer 作为一名志愿者"
+  },
+  "90": {
+   "w": "a",
+   "pos": "det",
+   "posL": "Indefinite Article · 不定冠词",
+   "ipa": "/ə/",
+   "mean": "一名",
+   "se": "冠词",
+   "lk": [
+    [
+     91,
+     "object of a preposition · 介词宾语"
+    ]
+   ]
+  },
+  "91": {
+   "w": "volunteer?",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/ˌvɒlənˈtɪə/",
+   "mean": "志愿者",
+   "se": "介词宾语",
+   "lk": [
+    [
+     89,
+     "preposition · 介词"
+    ],
+    [
+     90,
+     "article · 冠词"
+    ]
+   ],
+   "ch": "as a volunteer 作为一名志愿者",
+   "wb": "词汇表黑体词，要会用"
+  },
+  "92": {
+   "w": "Together",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/təˈɡeðə/",
+   "mean": "一起",
+   "se": "状语",
+   "lk": [
+    [
+     95,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "93": {
+   "w": "we",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/wiː/",
+   "mean": "我们",
+   "se": "主语",
+   "lk": [
+    [
+     94,
+     "modal verb · 情态动词"
+    ],
+    [
+     95,
+     "predicate · 谓语"
+    ]
+   ],
+   "wb": "这里的 we 包括了台下答应加入的人"
+  },
+  "94": {
+   "w": "can",
+   "pos": "aux",
+   "posL": "Modal Verb · 情态动词",
+   "ipa": "/kæn/",
+   "mean": "能",
+   "se": "情态动词",
+   "lk": [
+    [
+     95,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "95": {
+   "w": "make",
+   "pos": "verb",
+   "posL": "Verb · 动词原形",
+   "ipa": "/meɪk/",
+   "mean": "产生；造成",
+   "se": "谓语",
+   "lk": [
+    [
+     93,
+     "subject · 主语"
+    ],
+    [
+     94,
+     "modal verb · 情态动词"
+    ],
+    [
+     97,
+     "object · 宾语",
+     "a difference",
+     "宾语"
+    ]
+   ],
+   "ch": "make a difference 有作用；有影响（让事情变得不一样）",
+   "wb": "make a difference 书后词汇表（印刷 71 页），也是单元标题"
+  },
+  "96": {
+   "w": "a",
+   "pos": "det",
+   "posL": "Indefinite Article · 不定冠词",
+   "ipa": "/ə/",
+   "mean": "（make a difference）",
+   "se": "冠词",
+   "lk": [
+    [
+     97,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "make a difference 有作用；有影响（让事情变得不一样）"
+  },
+  "97": {
+   "w": "difference!",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/ˈdɪfrəns/",
+   "mean": "差别；影响",
+   "se": "宾语",
+   "lk": [
+    [
+     95,
+     "predicate · 谓语"
+    ],
+    [
+     96,
+     "article · 冠词"
+    ]
+   ],
+   "ch": "make a difference 有作用；有影响（让事情变得不一样）"
+  }
+ }
+}

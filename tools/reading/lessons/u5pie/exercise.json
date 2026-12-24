@@ -1,0 +1,142 @@
+{
+ "ideas": [],
+ "tf": [],
+ "notes": [
+  "Cooking is love made visible — memories at the table",
+  "Grandmother’s pumpkin pie — autumn and the smell of cinnamon",
+  "Her first pumpkin pie — the hostess taught her, and she taught me",
+  "Pumpkin Pie Recipe — First, Then, Next, After that, Finally",
+  "Cook with love — food from other cultures, friends from around the world"
+ ],
+ "more": [
+  {
+   "type": "cloze",
+   "no": "1b",
+   "q": "Read the text and tick the best main idea.",
+   "zh": "读课文，选出最好的主旨。",
+   "items": [
+    [
+     "The best main idea: ___",
+     "Through food and cooking we create memories and show love to others.",
+     "p1"
+    ]
+   ],
+   "extra": [
+    "It is fun to learn how to make food from other cultures.",
+    "I have wonderful memories of my grandmother’s kitchen."
+   ]
+  },
+  {
+   "type": "cloze",
+   "no": "1c",
+   "q": "Read again and answer the questions.",
+   "zh": "再读一遍，选出问题的答案（第 5 题开放，不放）。",
+   "items": [
+    [
+     "1. Why does the writer love cooking? → Because it is a great way to ___.",
+     "share love with others",
+     "p1"
+    ],
+    [
+     "2. What was so special about the grandmother’s kitchen? → It was the perfect place to ___ and enjoy a taste of the changing seasons.",
+     "warm up",
+     "p2"
+    ],
+    [
+     "3. Where did the grandmother learn to make pumpkin pie? → In the US, from the ___ of her host family.",
+     "hostess",
+     "p3"
+    ],
+    [
+     "4. When did the grandmother usually make the pie? → In ___.",
+     "autumn",
+     "p2"
+    ]
+   ],
+   "extra": [
+    "make new friends",
+    "cool down",
+    "winter",
+    "college"
+   ]
+  },
+  {
+   "type": "match",
+   "no": "1d",
+   "q": "Read the recipe and put the pictures in the correct order.",
+   "zh": "课本上是给五张做南瓜派的图排顺序；这里把每一步配上表顺序的词。",
+   "pairs": [
+    [
+     "First",
+     "mix the eggs",
+     "p4"
+    ],
+    [
+     "Then",
+     "add the sugar, cinnamon, salt, pumpkin, and cream",
+     "p4"
+    ],
+    [
+     "Next",
+     "pour the mixture into the pie crust",
+     "p4"
+    ],
+    [
+     "After that",
+     "place the pie in the oven and cook for 40 to 50 minutes",
+     "p4"
+    ],
+    [
+     "Finally",
+     "let the pie cool for at least an hour before serving",
+     "p4"
+    ]
+   ]
+  },
+  {
+   "type": "cloze",
+   "no": "1e",
+   "q": "Complete the summary of the text.",
+   "zh": "完成课文的摘要。",
+   "items": [
+    [
+     "I love to cook because it is a good way to share love with others. Food ___ people",
+     "connects",
+     "p1"
+    ],
+    [
+     "and creates ___.",
+     "memories",
+     "p1"
+    ],
+    [
+     "For example, I remember my grandmother and her pumpkin pie whenever I ___ cinnamon.",
+     "smell",
+     "p2"
+    ],
+    [
+     "My grandmother first learnt how to make it from her ___ family, and after that, she made it every year. She also taught me how to make it.",
+     "host",
+     "p3"
+    ],
+    [
+     "My grandmother made food from other ___",
+     "cultures",
+     "p5"
+    ],
+    [
+     "and made ___ with people from around the world.",
+     "friends",
+     "p5"
+    ],
+    [
+     "Thanks to her, I also like to try new food and new ___ from different places.",
+     "recipes",
+     "p5"
+    ]
+   ]
+  }
+ ],
+ "no": {},
+ "ex": "课本 1b、1c、1d、1e · 读后练习"
+}

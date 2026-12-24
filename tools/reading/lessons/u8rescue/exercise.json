@@ -1,0 +1,89 @@
+{
+ "ideas": [
+  [
+   "p1",
+   "The speaker greets the audience and thanks them."
+  ],
+  [
+   "p2",
+   "The speaker tells a story about how he got to know Blue Sky Rescue."
+  ],
+  [
+   "p3",
+   "The speaker talks about the work the Blue Sky Rescue volunteers have done."
+  ],
+  [
+   "p4",
+   "The speaker shares what he has learnt from his volunteer experience."
+  ],
+  [
+   "p5",
+   "The speaker invites the audience to volunteer with Blue Sky Rescue."
+  ]
+ ],
+ "tf": [],
+ "notes": [
+  "Greeting and thanks",
+  "The hook: my own story",
+  "What we’ve done since 2009",
+  "What I’ve learnt",
+  "The hard work, and a call to action"
+ ],
+ "more": [
+  {
+   "type": "cloze",
+   "no": "1b",
+   "q": "Read the speech by a Blue Sky Rescue volunteer. What kind of hook does the speaker use? Which paragraph includes a call to action?",
+   "zh": "读演讲：演讲人用的是哪种“钩子”？哪一段在号召行动？",
+   "items": [
+    [
+     "The hook: the speaker tells ___.",
+     "a story",
+     "p2"
+    ],
+    [
+     "The call to action is in ___.",
+     "Paragraph 5",
+     "p5"
+    ]
+   ],
+   "extra": [
+    "an interesting fact",
+    "a question",
+    "Paragraph 1"
+   ]
+  },
+  {
+   "type": "match",
+   "no": "1d",
+   "q": "Read again and answer the questions.",
+   "zh": "再读一遍，把问题和课文里的答案配起来（第 5 问开放，不放）。",
+   "pairs": [
+    [
+     "When did the speaker join Blue Sky Rescue? Why did he join the organization?",
+     "He signed up in 2009. Since Blue Sky Rescue found him in 2008, he has wanted to help others too.",
+     "p3"
+    ],
+    [
+     "What has he learnt from his volunteer experience?",
+     "Many practical life-saving skills, the power of teamwork and the value of every life.",
+     "p4"
+    ],
+    [
+     "What are some difficulties the Blue Sky Rescue volunteers face?",
+     "They aren’t paid, and they often go without food or sleep.",
+     "p5"
+    ],
+    [
+     "Why is the speaker willing to put his life in danger?",
+     "Their primary goal has always been to save as many people as they can.",
+     "p5"
+    ]
+   ]
+  }
+ ],
+ "no": {
+  "ideas": "1c"
+ },
+ "ex": "课本 1b、1c、1d · 读后练习"
+}

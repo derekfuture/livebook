@@ -1,0 +1,1294 @@
+{
+ "p1": {
+  "words": {
+   "0": {
+    "ent": "alice",
+    "focus": 0,
+    "scene": "",
+    "play": false
+   },
+   "1": {
+    "ent": "",
+    "focus": 8,
+    "scene": "",
+    "play": false,
+    "card": "there are 有……：说的是“有很多规矩”，下一句起一条条演。"
+   },
+   "2": {
+    "ent": "",
+    "focus": 8,
+    "scene": "",
+    "play": false,
+    "card": "there are 有……：说的是“有很多规矩”，下一句起一条条演。"
+   },
+   "3": {
+    "ent": "rules",
+    "focus": 8,
+    "scene": ""
+   },
+   "4": {
+    "ent": "rules",
+    "focus": 8,
+    "scene": ""
+   },
+   "5": {
+    "ent": "rules",
+    "focus": 8,
+    "scene": ""
+   },
+   "6": {
+    "ent": "",
+    "focus": 8,
+    "scene": "",
+    "play": false,
+    "card": "in my life 在我的生活里：画面里就是她这一天。"
+   },
+   "7": {
+    "ent": "alice",
+    "focus": 8,
+    "scene": ""
+   },
+   "8": {
+    "ent": "",
+    "focus": 8,
+    "scene": "",
+    "play": false,
+    "card": "in my life 在我的生活里：画面里就是她这一天。"
+   },
+   "9": {
+    "ent": "",
+    "focus": 10,
+    "scene": "",
+    "play": false,
+    "card": "every 每个：每天早上都这样。"
+   },
+   "10": {
+    "ent": "morning",
+    "focus": 10,
+    "scene": ""
+   },
+   "11": {
+    "ent": "alice",
+    "focus": 16,
+    "scene": ""
+   },
+   "12": {
+    "ent": "bed",
+    "focus": 16,
+    "scene": "",
+    "ground": "breakfast",
+    "play": false
+   },
+   "13": {
+    "ent": "bed",
+    "focus": 16,
+    "scene": "",
+    "ground": "breakfast",
+    "play": false
+   },
+   "14": {
+    "ent": "bed",
+    "focus": 16,
+    "scene": "",
+    "play": 14
+   },
+   "15": {
+    "ent": "bed",
+    "focus": 16,
+    "scene": ""
+   },
+   "16": {
+    "ent": "bed",
+    "focus": 16,
+    "scene": ""
+   },
+   "17": {
+    "ent": "bed",
+    "focus": 18,
+    "scene": "",
+    "ground": "breakfast"
+   },
+   "18": {
+    "ent": "breakfast",
+    "focus": 18,
+    "scene": ""
+   },
+   "19": {
+    "ent": "alice",
+    "focus": 24,
+    "scene": ""
+   },
+   "20": {
+    "ent": "alice",
+    "focus": 24,
+    "scene": "",
+    "play": false
+   },
+   "21": {
+    "ent": "alice",
+    "focus": 24,
+    "scene": "",
+    "play": false
+   },
+   "22": {
+    "ent": "alice",
+    "focus": 24,
+    "scene": "",
+    "play": 22
+   },
+   "23": {
+    "ent": "alice",
+    "focus": 24,
+    "scene": "",
+    "ground": "gate"
+   },
+   "24": {
+    "ent": "gate",
+    "focus": 24,
+    "scene": ""
+   },
+   "25": {
+    "ent": "late",
+    "focus": 31,
+    "scene": ""
+   },
+   "26": {
+    "ent": "alice",
+    "focus": 31,
+    "scene": ""
+   },
+   "27": {
+    "ent": "gate",
+    "focus": 31,
+    "scene": "",
+    "play": false
+   },
+   "28": {
+    "ent": "",
+    "focus": 31,
+    "scene": "",
+    "play": false,
+    "card": "be late for 迟到：画面里是钟走到点、门正在关。"
+   },
+   "29": {
+    "ent": "clock",
+    "focus": 31,
+    "scene": ""
+   },
+   "30": {
+    "ent": "",
+    "focus": 31,
+    "scene": "",
+    "play": false,
+    "card": "be late for 迟到：画面里是钟走到点、门正在关。"
+   },
+   "31": {
+    "ent": "gate",
+    "focus": 31,
+    "scene": ""
+   },
+   "32": {
+    "ent": "",
+    "focus": 35,
+    "scene": "",
+    "play": false,
+    "card": "when 引出时间状语从句：在学校的时候。"
+   },
+   "33": {
+    "ent": "alice",
+    "focus": 35,
+    "scene": ""
+   },
+   "34": {
+    "ent": "alice",
+    "focus": 35,
+    "scene": "",
+    "ground": "school"
+   },
+   "35": {
+    "ent": "school",
+    "focus": 35,
+    "scene": ""
+   },
+   "36": {
+    "ent": "alice",
+    "focus": 42,
+    "scene": ""
+   },
+   "37": {
+    "ent": "locker",
+    "focus": 42,
+    "scene": "",
+    "play": false
+   },
+   "38": {
+    "ent": "phone",
+    "focus": 40,
+    "scene": "",
+    "play": 36
+   },
+   "39": {
+    "ent": "phone",
+    "focus": 40,
+    "scene": ""
+   },
+   "40": {
+    "ent": "phone",
+    "focus": 40,
+    "scene": ""
+   },
+   "41": {
+    "ent": "",
+    "focus": 42,
+    "scene": "",
+    "play": false,
+    "card": "in class 在课上。"
+   },
+   "42": {
+    "ent": "class",
+    "focus": 42,
+    "scene": ""
+   },
+   "43": {
+    "ent": "",
+    "focus": 43,
+    "scene": "",
+    "play": false,
+    "card": "either 用在否定句末，表示“也”：上学不能迟到，上课也不许用手机。"
+   },
+   "44": {
+    "ent": "",
+    "focus": 50,
+    "scene": "",
+    "play": false,
+    "card": "and 把又一条规矩接上。"
+   },
+   "45": {
+    "ent": "alice",
+    "focus": 50,
+    "scene": ""
+   },
+   "46": {
+    "ent": "uniform",
+    "focus": 50,
+    "scene": "",
+    "play": false
+   },
+   "47": {
+    "ent": "uniform",
+    "focus": 50,
+    "scene": "",
+    "play": false
+   },
+   "48": {
+    "ent": "uniform",
+    "focus": 50,
+    "scene": "",
+    "play": 44
+   },
+   "49": {
+    "ent": "uniform",
+    "focus": 50,
+    "scene": ""
+   },
+   "50": {
+    "ent": "uniform",
+    "focus": 50,
+    "scene": ""
+   }
+  },
+  "pins": {
+   "bed": "bed",
+   "breakfast": "breakfast",
+   "rules": "rules",
+   "phone": "phone",
+   "gate": "school",
+   "class": "class",
+   "alice": "I"
+  },
+  "pick": [
+   "phone",
+   "breakfast",
+   "bed",
+   "rules",
+   "gate",
+   "alice",
+   "class"
+  ]
+ },
+ "p2": {
+  "words": {
+   "0": {
+    "ent": "",
+    "focus": 1,
+    "scene": "",
+    "play": false,
+    "card": "after school 放学后：画面换回家里。"
+   },
+   "1": {
+    "ent": "",
+    "focus": 1,
+    "scene": "",
+    "play": false,
+    "card": "after school 放学后：画面换回家里。"
+   },
+   "2": {
+    "ent": "",
+    "focus": 6,
+    "scene": "",
+    "play": false,
+    "card": "there are 有……"
+   },
+   "3": {
+    "ent": "",
+    "focus": 6,
+    "scene": "",
+    "play": false,
+    "card": "there are 有……"
+   },
+   "4": {
+    "ent": "rules",
+    "focus": 6,
+    "scene": ""
+   },
+   "5": {
+    "ent": "rules",
+    "focus": 6,
+    "scene": ""
+   },
+   "6": {
+    "ent": "rules",
+    "focus": 6,
+    "scene": ""
+   },
+   "7": {
+    "ent": "alice",
+    "focus": 13,
+    "scene": ""
+   },
+   "8": {
+    "ent": "homework",
+    "focus": 13,
+    "scene": "",
+    "play": false
+   },
+   "9": {
+    "ent": "homework",
+    "focus": 13,
+    "scene": "",
+    "play": false
+   },
+   "10": {
+    "ent": "homework",
+    "focus": 13,
+    "scene": "",
+    "play": 7
+   },
+   "11": {
+    "ent": "homework",
+    "focus": 13,
+    "scene": ""
+   },
+   "12": {
+    "ent": "homework",
+    "focus": 13,
+    "scene": ""
+   },
+   "13": {
+    "ent": "homework",
+    "focus": 13,
+    "scene": ""
+   },
+   "14": {
+    "ent": "alice",
+    "focus": 23,
+    "scene": ""
+   },
+   "15": {
+    "ent": "basketball",
+    "focus": 23,
+    "scene": "",
+    "play": false
+   },
+   "16": {
+    "ent": "basketball",
+    "focus": 23,
+    "scene": "",
+    "ground": "piano"
+   },
+   "17": {
+    "ent": "basketball",
+    "focus": 23,
+    "scene": "",
+    "play": false
+   },
+   "18": {
+    "ent": "basketball",
+    "focus": 18,
+    "scene": ""
+   },
+   "19": {
+    "ent": "basketball",
+    "focus": 23,
+    "scene": "",
+    "ground": "piano"
+   },
+   "20": {
+    "ent": "alice",
+    "focus": 23,
+    "scene": ""
+   },
+   "21": {
+    "ent": "piano",
+    "focus": 23,
+    "scene": "",
+    "play": 19
+   },
+   "22": {
+    "ent": "piano",
+    "focus": 23,
+    "scene": ""
+   },
+   "23": {
+    "ent": "piano",
+    "focus": 23,
+    "scene": ""
+   },
+   "24": {
+    "ent": "alice",
+    "focus": 32,
+    "scene": ""
+   },
+   "25": {
+    "ent": "frontDoor",
+    "focus": 32,
+    "scene": "",
+    "play": false
+   },
+   "26": {
+    "ent": "friends",
+    "focus": 32,
+    "scene": "",
+    "play": false
+   },
+   "27": {
+    "ent": "friends",
+    "focus": 32,
+    "scene": "",
+    "play": false
+   },
+   "28": {
+    "ent": "friends",
+    "focus": 32,
+    "scene": "",
+    "ground": "alice"
+   },
+   "29": {
+    "ent": "friends",
+    "focus": 30,
+    "scene": ""
+   },
+   "30": {
+    "ent": "friends",
+    "focus": 30,
+    "scene": ""
+   },
+   "31": {
+    "ent": "weekdays",
+    "focus": 32,
+    "scene": ""
+   },
+   "32": {
+    "ent": "weekdays",
+    "focus": 32,
+    "scene": ""
+   },
+   "33": {
+    "ent": "alice",
+    "focus": 38,
+    "scene": ""
+   },
+   "34": {
+    "ent": "alice",
+    "focus": 38,
+    "scene": "",
+    "play": false
+   },
+   "35": {
+    "ent": "rules",
+    "focus": 38,
+    "scene": ""
+   },
+   "36": {
+    "ent": "rules",
+    "focus": 38,
+    "scene": ""
+   },
+   "37": {
+    "ent": "",
+    "focus": 38,
+    "scene": "",
+    "play": false,
+    "card": "系动词，连接主语和表语。"
+   },
+   "38": {
+    "ent": "rules",
+    "focus": 38,
+    "scene": ""
+   },
+   "39": {
+    "ent": "",
+    "focus": 42,
+    "scene": "",
+    "play": false,
+    "card": "but 转折：前面承认规矩重要，后面说太糟了。"
+   },
+   "40": {
+    "ent": "stack",
+    "focus": 42,
+    "scene": ""
+   },
+   "41": {
+    "ent": "",
+    "focus": 42,
+    "scene": "",
+    "play": false,
+    "card": "系动词，连接主语和表语。"
+   },
+   "42": {
+    "ent": "stack",
+    "focus": 42,
+    "scene": ""
+   },
+   "43": {
+    "ent": "",
+    "focus": 46,
+    "scene": "",
+    "play": false,
+    "card": "What can I do? 她抬起头问我们。"
+   },
+   "44": {
+    "ent": "",
+    "focus": 46,
+    "scene": "",
+    "play": false,
+    "card": "What can I do? 她抬起头问我们。"
+   },
+   "45": {
+    "ent": "alice",
+    "focus": 46,
+    "scene": ""
+   },
+   "46": {
+    "ent": "alice",
+    "focus": 46,
+    "scene": "",
+    "play": false
+   }
+  },
+  "pins": {
+   "homework": "homework",
+   "basketball": "basketball",
+   "piano": "piano",
+   "friends": "friends",
+   "weekdays": "weekdays",
+   "rules": "rules",
+   "alice": "I"
+  },
+  "pick": [
+   "basketball",
+   "homework",
+   "weekdays",
+   "piano",
+   "rules",
+   "friends",
+   "alice"
+  ]
+ },
+ "p3": {
+  "words": {
+   "0": {
+    "ent": "",
+    "focus": 0,
+    "scene": "",
+    "play": false,
+    "card": "Yes 是 Dr Know 回应 Alice：是的，规矩是很多。"
+   },
+   "1": {
+    "ent": "",
+    "focus": 6,
+    "scene": "",
+    "play": false,
+    "card": "there are 有……"
+   },
+   "2": {
+    "ent": "",
+    "focus": 6,
+    "scene": "",
+    "play": false,
+    "card": "there are 有……"
+   },
+   "3": {
+    "ent": "rules",
+    "focus": 6,
+    "scene": ""
+   },
+   "4": {
+    "ent": "rules",
+    "focus": 6,
+    "scene": ""
+   },
+   "5": {
+    "ent": "",
+    "focus": 6,
+    "scene": "",
+    "play": false,
+    "card": "in life 在生活中。"
+   },
+   "6": {
+    "ent": "",
+    "focus": 6,
+    "scene": "",
+    "play": false,
+    "card": "in life 在生活中。"
+   },
+   "7": {
+    "ent": "",
+    "focus": 10,
+    "scene": "",
+    "play": false,
+    "card": "But 转折：规矩多，但是能帮你。"
+   },
+   "8": {
+    "ent": "rules",
+    "focus": 10,
+    "scene": ""
+   },
+   "9": {
+    "ent": "",
+    "focus": 12,
+    "scene": "",
+    "play": false,
+    "card": "can 能。"
+   },
+   "10": {
+    "ent": "stack",
+    "focus": 12,
+    "scene": "",
+    "play": 7
+   },
+   "11": {
+    "ent": "alice",
+    "focus": 16,
+    "scene": ""
+   },
+   "12": {
+    "ent": "",
+    "focus": 16,
+    "scene": "",
+    "play": false,
+    "card": "不定式符号，和 become 一起作宾语补足语。"
+   },
+   "13": {
+    "ent": "alice",
+    "focus": 16,
+    "scene": "",
+    "play": 13
+   },
+   "14": {
+    "ent": "alice",
+    "focus": 16,
+    "scene": ""
+   },
+   "15": {
+    "ent": "alice",
+    "focus": 16,
+    "scene": ""
+   },
+   "16": {
+    "ent": "alice",
+    "focus": 16,
+    "scene": ""
+   }
+  },
+  "pins": {
+   "rules": "rules",
+   "alice": "you"
+  },
+  "pick": [
+   "rules",
+   "alice"
+  ]
+ },
+ "p4": {
+  "words": {
+   "0": {
+    "ent": "alice",
+    "focus": 5,
+    "scene": ""
+   },
+   "1": {
+    "ent": "door",
+    "focus": 5,
+    "scene": "",
+    "play": false
+   },
+   "2": {
+    "ent": "",
+    "focus": 5,
+    "scene": "",
+    "play": false,
+    "card": "系动词，连接主语和表语。"
+   },
+   "3": {
+    "ent": "alice",
+    "focus": 5,
+    "scene": "",
+    "ground": "door"
+   },
+   "4": {
+    "ent": "",
+    "focus": 5,
+    "scene": "",
+    "play": false,
+    "card": "be late for class 上课迟到。"
+   },
+   "5": {
+    "ent": "class",
+    "focus": 5,
+    "scene": ""
+   },
+   "6": {
+    "ent": "",
+    "focus": 13,
+    "scene": "",
+    "play": false,
+    "card": "That 指前一句“不迟到”。"
+   },
+   "7": {
+    "ent": "class",
+    "focus": 13,
+    "scene": "",
+    "play": false
+   },
+   "8": {
+    "ent": "class",
+    "focus": 13,
+    "scene": ""
+   },
+   "9": {
+    "ent": "class",
+    "focus": 13,
+    "scene": ""
+   },
+   "10": {
+    "ent": "classOnly",
+    "focus": 13,
+    "scene": ""
+   },
+   "11": {
+    "ent": "classOnly",
+    "focus": 13,
+    "scene": ""
+   },
+   "12": {
+    "ent": "",
+    "focus": 13,
+    "scene": "",
+    "play": false,
+    "card": "and 连接 class 和 teacher。"
+   },
+   "13": {
+    "ent": "teacher",
+    "focus": 13,
+    "scene": ""
+   },
+   "14": {
+    "ent": "alice",
+    "focus": 20,
+    "scene": ""
+   },
+   "15": {
+    "ent": "locker",
+    "focus": 20,
+    "scene": "",
+    "play": false
+   },
+   "16": {
+    "ent": "phone",
+    "focus": 20,
+    "scene": "",
+    "play": false
+   },
+   "17": {
+    "ent": "phone",
+    "focus": 20,
+    "scene": ""
+   },
+   "18": {
+    "ent": "phone",
+    "focus": 20,
+    "scene": ""
+   },
+   "19": {
+    "ent": "",
+    "focus": 20,
+    "scene": "",
+    "play": false,
+    "card": "in class 在课上。"
+   },
+   "20": {
+    "ent": "class",
+    "focus": 20,
+    "scene": ""
+   },
+   "21": {
+    "ent": "focusWhy",
+    "focus": 27,
+    "scene": ""
+   },
+   "22": {
+    "ent": "alice",
+    "focus": 27,
+    "scene": ""
+   },
+   "23": {
+    "ent": "",
+    "focus": 27,
+    "scene": "",
+    "play": false,
+    "card": "need to 需要：后面接 focus on learning。"
+   },
+   "24": {
+    "ent": "",
+    "focus": 27,
+    "scene": "",
+    "play": false,
+    "card": "need to 需要：后面接 focus on learning。"
+   },
+   "25": {
+    "ent": "board",
+    "focus": 27,
+    "scene": "",
+    "play": 21
+   },
+   "26": {
+    "ent": "board",
+    "focus": 27,
+    "scene": ""
+   },
+   "27": {
+    "ent": "board",
+    "focus": 27,
+    "scene": ""
+   },
+   "28": {
+    "ent": "alice",
+    "focus": 33,
+    "scene": ""
+   },
+   "29": {
+    "ent": "uniform",
+    "focus": 33,
+    "scene": "",
+    "play": false
+   },
+   "30": {
+    "ent": "uniform",
+    "focus": 33,
+    "scene": "",
+    "play": false
+   },
+   "31": {
+    "ent": "uniform",
+    "focus": 33,
+    "scene": "",
+    "play": false
+   },
+   "32": {
+    "ent": "uniforms",
+    "focus": 33,
+    "scene": ""
+   },
+   "33": {
+    "ent": "uniforms",
+    "focus": 33,
+    "scene": ""
+   },
+   "34": {
+    "ent": "uniforms",
+    "focus": 38,
+    "scene": ""
+   },
+   "35": {
+    "ent": "uniforms",
+    "focus": 38,
+    "scene": ""
+   },
+   "36": {
+    "ent": "uniforms",
+    "focus": 38,
+    "scene": "",
+    "play": 34
+   },
+   "37": {
+    "ent": "",
+    "focus": 38,
+    "scene": "",
+    "play": false,
+    "card": "school spirit 学校精神：school 作定语。"
+   },
+   "38": {
+    "ent": "uniforms",
+    "focus": 38,
+    "scene": ""
+   }
+  },
+  "pins": {
+   "teacher": "teacher",
+   "phone": "phone",
+   "class": "class",
+   "alice": "You"
+  },
+  "pick": [
+   "phone",
+   "teacher",
+   "alice",
+   "class"
+  ]
+ },
+ "p5": {
+  "words": {
+   "0": {
+    "ent": "alice",
+    "focus": 9,
+    "scene": ""
+   },
+   "1": {
+    "ent": "canThings",
+    "focus": 9,
+    "scene": "",
+    "play": false
+   },
+   "2": {
+    "ent": "",
+    "focus": 9,
+    "scene": "",
+    "play": false,
+    "card": "also 也。"
+   },
+   "3": {
+    "ent": "alice",
+    "focus": 9,
+    "scene": "",
+    "play": 0
+   },
+   "4": {
+    "ent": "",
+    "focus": 9,
+    "scene": "",
+    "play": false,
+    "card": "think about the things 想一想那些事。"
+   },
+   "5": {
+    "ent": "",
+    "focus": 9,
+    "scene": "",
+    "play": false,
+    "card": "think about the things 想一想那些事。"
+   },
+   "6": {
+    "ent": "canThings",
+    "focus": 9,
+    "scene": ""
+   },
+   "7": {
+    "ent": "alice",
+    "focus": 9,
+    "scene": ""
+   },
+   "8": {
+    "ent": "canThings",
+    "focus": 9,
+    "scene": "",
+    "play": false
+   },
+   "9": {
+    "ent": "canThings",
+    "focus": 9,
+    "scene": "",
+    "play": false
+   },
+   "10": {
+    "ent": "alice",
+    "focus": 16,
+    "scene": ""
+   },
+   "11": {
+    "ent": "phone",
+    "focus": 16,
+    "scene": "",
+    "play": false
+   },
+   "12": {
+    "ent": "phone",
+    "focus": 16,
+    "scene": "",
+    "play": 10
+   },
+   "13": {
+    "ent": "phone",
+    "focus": 16,
+    "scene": ""
+   },
+   "14": {
+    "ent": "phone",
+    "focus": 16,
+    "scene": ""
+   },
+   "15": {
+    "ent": "alice",
+    "focus": 16,
+    "scene": "",
+    "ground": "home"
+   },
+   "16": {
+    "ent": "home",
+    "focus": 16,
+    "scene": ""
+   },
+   "17": {
+    "ent": "alice",
+    "focus": 24,
+    "scene": ""
+   },
+   "18": {
+    "ent": "sofa",
+    "focus": 24,
+    "scene": "",
+    "play": false
+   },
+   "19": {
+    "ent": "sofa",
+    "focus": 24,
+    "scene": "",
+    "play": 17
+   },
+   "20": {
+    "ent": "sofa",
+    "focus": 24,
+    "scene": "",
+    "ground": "homework"
+   },
+   "21": {
+    "ent": "alice",
+    "focus": 24,
+    "scene": ""
+   },
+   "22": {
+    "ent": "homework",
+    "focus": 24,
+    "scene": "",
+    "play": 17
+   },
+   "23": {
+    "ent": "homework",
+    "focus": 24,
+    "scene": ""
+   },
+   "24": {
+    "ent": "homework",
+    "focus": 24,
+    "scene": ""
+   },
+   "25": {
+    "ent": "",
+    "focus": 33,
+    "scene": "",
+    "play": false,
+    "card": "and 再接上一件能做的事。"
+   },
+   "26": {
+    "ent": "alice",
+    "focus": 33,
+    "scene": ""
+   },
+   "27": {
+    "ent": "park",
+    "focus": 33,
+    "scene": "",
+    "play": false
+   },
+   "28": {
+    "ent": "friends",
+    "focus": 33,
+    "scene": "",
+    "play": 25
+   },
+   "29": {
+    "ent": "friends",
+    "focus": 33,
+    "scene": "",
+    "play": 25
+   },
+   "30": {
+    "ent": "friends",
+    "focus": 33,
+    "scene": "",
+    "ground": "alice"
+   },
+   "31": {
+    "ent": "friends",
+    "focus": 33,
+    "scene": ""
+   },
+   "32": {
+    "ent": "",
+    "focus": 33,
+    "scene": "",
+    "play": false,
+    "card": "at weekends 在周末：画面里日历翻到周六、周日。"
+   },
+   "33": {
+    "ent": "weekends",
+    "focus": 33,
+    "scene": ""
+   }
+  },
+  "pins": {
+   "phone": "phone",
+   "homework": "homework",
+   "friends": "friends",
+   "home": "home",
+   "alice": "You"
+  },
+  "pick": [
+   "phone",
+   "homework",
+   "friends",
+   "alice",
+   "home"
+  ]
+ },
+ "p6": {
+  "words": {
+   "0": {
+    "ent": "",
+    "focus": 3,
+    "scene": "",
+    "play": false,
+    "card": "Dr Know 对 Alice 说：我知道这不容易。"
+   },
+   "1": {
+    "ent": "",
+    "focus": 3,
+    "scene": "",
+    "play": false,
+    "card": "Dr Know 对 Alice 说：我知道这不容易。"
+   },
+   "2": {
+    "ent": "",
+    "focus": 3,
+    "scene": "",
+    "play": false,
+    "card": "Dr Know 对 Alice 说：我知道这不容易。"
+   },
+   "3": {
+    "ent": "",
+    "focus": 3,
+    "scene": "",
+    "play": false,
+    "card": "Dr Know 对 Alice 说：我知道这不容易。"
+   },
+   "4": {
+    "ent": "",
+    "focus": 3,
+    "scene": "",
+    "play": false,
+    "card": "but 转折。"
+   },
+   "5": {
+    "ent": "tools",
+    "focus": 5,
+    "scene": ""
+   },
+   "6": {
+    "ent": "",
+    "focus": 12,
+    "scene": "",
+    "play": false,
+    "card": "can help to 能帮着……"
+   },
+   "7": {
+    "ent": "",
+    "focus": 12,
+    "scene": "",
+    "play": false,
+    "card": "can help to 能帮着……"
+   },
+   "8": {
+    "ent": "",
+    "focus": 12,
+    "scene": "",
+    "play": false,
+    "card": "can help to 能帮着……"
+   },
+   "9": {
+    "ent": "world",
+    "focus": 12,
+    "scene": "",
+    "play": 9
+   },
+   "10": {
+    "ent": "world",
+    "focus": 12,
+    "scene": ""
+   },
+   "11": {
+    "ent": "world",
+    "focus": 12,
+    "scene": ""
+   },
+   "12": {
+    "ent": "world",
+    "focus": 12,
+    "scene": ""
+   },
+   "13": {
+    "ent": "",
+    "focus": 13,
+    "scene": "",
+    "play": false,
+    "card": "Remember 祈使句：记住。"
+   },
+   "14": {
+    "ent": "compass",
+    "focus": 15,
+    "scene": ""
+   },
+   "15": {
+    "ent": "tools",
+    "focus": 15,
+    "scene": "",
+    "play": 14
+   },
+   "16": {
+    "ent": "square",
+    "focus": 17,
+    "scene": ""
+   },
+   "17": {
+    "ent": "order",
+    "focus": 17,
+    "scene": "",
+    "play": 14
+   }
+  },
+  "pins": {
+   "world": "world"
+  },
+  "pick": [
+   "world"
+  ]
+ }
+}

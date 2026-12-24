@@ -1,0 +1,939 @@
+{
+ "p1": {
+  "words": {
+   "0": {
+    "ent": "",
+    "focus": 4,
+    "scene": "",
+    "play": false,
+    "card": "Do：助动词，帮着把句子变成问句。"
+   },
+   "1": {
+    "ent": "",
+    "focus": 4,
+    "scene": "",
+    "play": false,
+    "card": "you：读广告的人，就是我们；Ma Xiaohui 转过来面向我们问。"
+   },
+   "2": {
+    "ent": "",
+    "focus": 4,
+    "scene": "",
+    "play": false,
+    "card": "love 喜爱：状态，没有可演的过程。"
+   },
+   "3": {
+    "ent": "",
+    "focus": 4,
+    "scene": "",
+    "play": false,
+    "card": "Chinese food：这时只看到蒸笼、炒锅冒着热气；一道道菜在后面读到菜名时才摆上来。"
+   },
+   "4": {
+    "ent": "",
+    "focus": 4,
+    "scene": "",
+    "play": false,
+    "card": "Chinese food：这时只看到蒸笼、炒锅冒着热气；一道道菜在后面读到菜名时才摆上来。"
+   },
+   "5": {
+    "ent": "",
+    "focus": 7,
+    "scene": "",
+    "play": false,
+    "card": "Can：情态动词，问你会不会。"
+   },
+   "6": {
+    "ent": "",
+    "focus": 7,
+    "scene": "",
+    "play": false,
+    "card": "you：读广告的人，就是我们；Ma Xiaohui 转过来面向我们问。"
+   },
+   "7": {
+    "ent": "cooks",
+    "focus": 7,
+    "scene": "",
+    "play": false
+   },
+   "8": {
+    "ent": "club1",
+    "focus": 11,
+    "scene": "",
+    "play": 8
+   },
+   "9": {
+    "ent": "club1",
+    "focus": 11,
+    "scene": ""
+   },
+   "10": {
+    "ent": "club1",
+    "focus": 11,
+    "scene": ""
+   },
+   "11": {
+    "ent": "club1",
+    "focus": 11,
+    "scene": ""
+   },
+   "12": {
+    "ent": "club1",
+    "focus": 13,
+    "scene": "",
+    "play": false
+   },
+   "13": {
+    "ent": "cooks",
+    "focus": 15,
+    "scene": "",
+    "play": 12
+   },
+   "14": {
+    "ent": "",
+    "focus": 15,
+    "scene": "",
+    "play": false,
+    "card": "to：不定式符号。"
+   },
+   "15": {
+    "ent": "cooks",
+    "focus": 15,
+    "scene": "",
+    "play": 13
+   },
+   "16": {
+    "ent": "",
+    "focus": 19,
+    "scene": "",
+    "play": false,
+    "card": "your favourite Chinese food：菜名在下一句，读到哪道摆哪道。"
+   },
+   "17": {
+    "ent": "",
+    "focus": 19,
+    "scene": "",
+    "play": false,
+    "card": "your favourite Chinese food：菜名在下一句，读到哪道摆哪道。"
+   },
+   "18": {
+    "ent": "",
+    "focus": 19,
+    "scene": "",
+    "play": false,
+    "card": "your favourite Chinese food：菜名在下一句，读到哪道摆哪道。"
+   },
+   "19": {
+    "ent": "",
+    "focus": 19,
+    "scene": "",
+    "play": false,
+    "card": "your favourite Chinese food：菜名在下一句，读到哪道摆哪道。"
+   },
+   "20": {
+    "ent": "mapo",
+    "focus": 21,
+    "scene": ""
+   },
+   "21": {
+    "ent": "mapo",
+    "focus": 21,
+    "scene": ""
+   },
+   "22": {
+    "ent": "noodles",
+    "focus": 23,
+    "scene": ""
+   },
+   "23": {
+    "ent": "noodles",
+    "focus": 23,
+    "scene": ""
+   },
+   "24": {
+    "ent": "jiaozi",
+    "focus": 24,
+    "scene": ""
+   },
+   "25": {
+    "ent": "baozi",
+    "focus": 25,
+    "scene": ""
+   },
+   "26": {
+    "ent": "",
+    "focus": 28,
+    "scene": "",
+    "play": false,
+    "card": "You name it! 里的 you：泛指读的人。"
+   },
+   "27": {
+    "ent": "more",
+    "focus": 28,
+    "scene": "",
+    "play": 26
+   },
+   "28": {
+    "ent": "more",
+    "focus": 28,
+    "scene": ""
+   },
+   "29": {
+    "ent": "cookKid",
+    "focus": 29,
+    "scene": ""
+   },
+   "30": {
+    "ent": "",
+    "focus": 32,
+    "scene": "",
+    "play": false,
+    "card": "can：情态动词，后面跟原形 cook。"
+   },
+   "31": {
+    "ent": "home",
+    "focus": 31,
+    "scene": "",
+    "play": false
+   },
+   "32": {
+    "ent": "carry",
+    "focus": 35,
+    "scene": "",
+    "play": 29
+   },
+   "33": {
+    "ent": "carry",
+    "focus": 35,
+    "scene": "",
+    "ground": "family"
+   },
+   "34": {
+    "ent": "family",
+    "focus": 35,
+    "scene": ""
+   },
+   "35": {
+    "ent": "family",
+    "focus": 35,
+    "scene": ""
+   },
+   "36": {
+    "ent": "maxh",
+    "focus": 37,
+    "scene": "",
+    "play": 36
+   },
+   "37": {
+    "ent": "club1",
+    "focus": 37,
+    "scene": ""
+   },
+   "38": {
+    "ent": "room",
+    "focus": 40,
+    "scene": "",
+    "ground": "maxh"
+   },
+   "39": {
+    "ent": "room",
+    "focus": 40,
+    "scene": ""
+   },
+   "40": {
+    "ent": "room",
+    "focus": 40,
+    "scene": ""
+   },
+   "41": {
+    "ent": "clock",
+    "focus": 43,
+    "scene": ""
+   },
+   "42": {
+    "ent": "clock",
+    "focus": 43,
+    "scene": ""
+   },
+   "43": {
+    "ent": "clock",
+    "focus": 43,
+    "scene": ""
+   },
+   "44": {
+    "ent": "wed",
+    "focus": 45,
+    "scene": ""
+   },
+   "45": {
+    "ent": "wed",
+    "focus": 45,
+    "scene": ""
+   },
+   "46": {
+    "ent": "maxh",
+    "focus": 48,
+    "scene": "",
+    "play": false
+   },
+   "47": {
+    "ent": "maxh",
+    "focus": 48,
+    "scene": ""
+   },
+   "48": {
+    "ent": "maxh",
+    "focus": 48,
+    "scene": ""
+   },
+   "49": {
+    "ent": "",
+    "focus": 50,
+    "scene": "",
+    "play": false,
+    "card": "at：发邮件到这个地址（地址照真人念法读）。"
+   },
+   "51": {
+    "ent": "",
+    "focus": 53,
+    "scene": "",
+    "play": false,
+    "card": "for more information：想了解更多就写邮件。"
+   },
+   "52": {
+    "ent": "",
+    "focus": 53,
+    "scene": "",
+    "play": false,
+    "card": "for more information：想了解更多就写邮件。"
+   },
+   "53": {
+    "ent": "",
+    "focus": 53,
+    "scene": "",
+    "play": false,
+    "card": "for more information：想了解更多就写邮件。"
+   }
+  },
+  "pins": {
+   "maxh": "Ma Xiaohui",
+   "family": "family",
+   "mapo": "Mapo tofu",
+   "noodles": "beef noodles",
+   "jiaozi": "jiaozi",
+   "baozi": "baozi",
+   "room": "Room 303",
+   "clock": "4:30 p.m.",
+   "wed": "Wednesdays"
+  },
+  "pick": [
+   "maxh",
+   "family",
+   "mapo",
+   "noodles",
+   "jiaozi",
+   "baozi",
+   "room",
+   "clock",
+   "wed"
+  ]
+ },
+ "p2": {
+  "words": {
+   "0": {
+    "ent": "",
+    "focus": 3,
+    "scene": "",
+    "play": false,
+    "card": "Do：助动词，帮着把句子变成问句。"
+   },
+   "1": {
+    "ent": "",
+    "focus": 3,
+    "scene": "",
+    "play": false,
+    "card": "you：读广告的人，就是我们；Bill 转过来面向我们问。"
+   },
+   "2": {
+    "ent": "reader",
+    "focus": 3,
+    "scene": "",
+    "play": false
+   },
+   "3": {
+    "ent": "reader",
+    "focus": 3,
+    "scene": ""
+   },
+   "4": {
+    "ent": "club2",
+    "focus": 7,
+    "scene": "",
+    "play": 4
+   },
+   "5": {
+    "ent": "club2",
+    "focus": 7,
+    "scene": ""
+   },
+   "6": {
+    "ent": "club2",
+    "focus": 7,
+    "scene": ""
+   },
+   "7": {
+    "ent": "club2",
+    "focus": 7,
+    "scene": ""
+   },
+   "8": {
+    "ent": "club2",
+    "focus": 11,
+    "scene": "",
+    "play": false
+   },
+   "9": {
+    "ent": "",
+    "focus": 11,
+    "scene": "",
+    "play": false,
+    "card": "more than：不只是；后面一句说读书社还做什么。"
+   },
+   "10": {
+    "ent": "",
+    "focus": 11,
+    "scene": "",
+    "play": false,
+    "card": "more than：不只是；后面一句说读书社还做什么。"
+   },
+   "11": {
+    "ent": "reader",
+    "focus": 11,
+    "scene": ""
+   },
+   "12": {
+    "ent": "club2",
+    "focus": 12,
+    "scene": ""
+   },
+   "13": {
+    "ent": "actors",
+    "focus": 15,
+    "scene": "",
+    "play": 12
+   },
+   "14": {
+    "ent": "actors",
+    "focus": 15,
+    "scene": "",
+    "play": 12
+   },
+   "15": {
+    "ent": "actors",
+    "focus": 15,
+    "scene": ""
+   },
+   "16": {
+    "ent": "talkers",
+    "focus": 18,
+    "scene": "",
+    "play": 16
+   },
+   "17": {
+    "ent": "talkers",
+    "focus": 18,
+    "scene": "",
+    "ground": "books"
+   },
+   "18": {
+    "ent": "books",
+    "focus": 18,
+    "scene": ""
+   },
+   "19": {
+    "ent": "",
+    "focus": 20,
+    "scene": "",
+    "play": false,
+    "card": "and 连起三件事。"
+   },
+   "20": {
+    "ent": "shake",
+    "focus": 22,
+    "scene": "",
+    "play": 20
+   },
+   "21": {
+    "ent": "newbie",
+    "focus": 22,
+    "scene": ""
+   },
+   "22": {
+    "ent": "newbie",
+    "focus": 22,
+    "scene": ""
+   },
+   "23": {
+    "ent": "bigbook",
+    "focus": 23,
+    "scene": ""
+   },
+   "24": {
+    "ent": "",
+    "focus": 25,
+    "scene": "",
+    "play": false,
+    "card": "can：情态动词，后面两个动作都用原形。"
+   },
+   "25": {
+    "ent": "bigbook",
+    "focus": 25,
+    "scene": "",
+    "play": 25
+   },
+   "26": {
+    "ent": "story",
+    "focus": 27,
+    "scene": ""
+   },
+   "27": {
+    "ent": "story",
+    "focus": 27,
+    "scene": ""
+   },
+   "28": {
+    "ent": "",
+    "focus": 29,
+    "scene": "",
+    "play": false,
+    "card": "and 连起 can 后面的两个动作。"
+   },
+   "29": {
+    "ent": "thinker",
+    "focus": 31,
+    "scene": "",
+    "play": 29
+   },
+   "30": {
+    "ent": "thinker",
+    "focus": 31,
+    "scene": ""
+   },
+   "31": {
+    "ent": "thinker",
+    "focus": 31,
+    "scene": ""
+   },
+   "32": {
+    "ent": "bill",
+    "focus": 35,
+    "scene": "",
+    "play": 32
+   },
+   "33": {
+    "ent": "bill",
+    "focus": 35,
+    "scene": "",
+    "ground": "library"
+   },
+   "34": {
+    "ent": "library",
+    "focus": 35,
+    "scene": ""
+   },
+   "35": {
+    "ent": "library",
+    "focus": 35,
+    "scene": ""
+   },
+   "36": {
+    "ent": "tue",
+    "focus": 37,
+    "scene": ""
+   },
+   "37": {
+    "ent": "tue",
+    "focus": 37,
+    "scene": ""
+   },
+   "38": {
+    "ent": "bags",
+    "focus": 39,
+    "scene": ""
+   },
+   "39": {
+    "ent": "bags",
+    "focus": 39,
+    "scene": ""
+   },
+   "40": {
+    "ent": "",
+    "focus": 41,
+    "scene": "",
+    "play": false,
+    "card": "and 连起两个动作。"
+   },
+   "41": {
+    "ent": "queen",
+    "focus": 45,
+    "scene": "",
+    "play": 41
+   },
+   "42": {
+    "ent": "queen",
+    "focus": 45,
+    "scene": "",
+    "play": 41
+   },
+   "43": {
+    "ent": "queen",
+    "focus": 45,
+    "scene": "",
+    "play": 41
+   },
+   "44": {
+    "ent": "queen",
+    "focus": 45,
+    "scene": "",
+    "play": 41
+   },
+   "45": {
+    "ent": "hugbook",
+    "focus": 45,
+    "scene": ""
+   },
+   "46": {
+    "ent": "bill",
+    "focus": 47,
+    "scene": "",
+    "play": false
+   },
+   "47": {
+    "ent": "bill",
+    "focus": 47,
+    "scene": ""
+   },
+   "48": {
+    "ent": "",
+    "focus": 49,
+    "scene": "",
+    "play": false,
+    "card": "at：发邮件到这个地址（地址照真人念法读）。"
+   },
+   "50": {
+    "ent": "",
+    "focus": 52,
+    "scene": "",
+    "play": false,
+    "card": "for more information：想了解更多就写邮件。"
+   },
+   "51": {
+    "ent": "",
+    "focus": 52,
+    "scene": "",
+    "play": false,
+    "card": "for more information：想了解更多就写邮件。"
+   },
+   "52": {
+    "ent": "",
+    "focus": 52,
+    "scene": "",
+    "play": false,
+    "card": "for more information：想了解更多就写邮件。"
+   }
+  },
+  "pins": {
+   "bill": "Bill",
+   "newbie": "friends",
+   "hugbook": "books",
+   "bigbook": "Books",
+   "library": "library",
+   "tue": "Tuesdays",
+   "books": "books"
+  },
+  "pick": [
+   "bill",
+   "bigbook",
+   "newbie",
+   "tue",
+   "hugbook",
+   "books"
+  ]
+ },
+ "p3": {
+  "words": {
+   "0": {
+    "ent": "",
+    "focus": 3,
+    "scene": "",
+    "play": false,
+    "card": "Do：助动词，帮着把句子变成问句。"
+   },
+   "1": {
+    "ent": "",
+    "focus": 3,
+    "scene": "",
+    "play": false,
+    "card": "you：读广告的人，就是我们；Jenny 转过来面向我们问。"
+   },
+   "2": {
+    "ent": "",
+    "focus": 3,
+    "scene": "",
+    "play": false,
+    "card": "love 喜爱：状态，没有可演的过程。"
+   },
+   "3": {
+    "ent": "nature",
+    "focus": 3,
+    "scene": ""
+   },
+   "4": {
+    "ent": "",
+    "focus": 6,
+    "scene": "",
+    "play": false,
+    "card": "Can：情态动词，问你会不会。"
+   },
+   "5": {
+    "ent": "",
+    "focus": 6,
+    "scene": "",
+    "play": false,
+    "card": "you：读广告的人，就是我们；Jenny 转过来面向我们问。"
+   },
+   "6": {
+    "ent": "photog",
+    "focus": 8,
+    "scene": "",
+    "play": 4
+   },
+   "7": {
+    "ent": "photo",
+    "focus": 8,
+    "scene": ""
+   },
+   "8": {
+    "ent": "photo",
+    "focus": 8,
+    "scene": ""
+   },
+   "9": {
+    "ent": "jenny",
+    "focus": 10,
+    "scene": "",
+    "play": 9
+   },
+   "10": {
+    "ent": "hikers",
+    "focus": 10,
+    "scene": "",
+    "play": 9
+   },
+   "11": {
+    "ent": "hikers",
+    "focus": 12,
+    "scene": ""
+   },
+   "12": {
+    "ent": "hikers",
+    "focus": 12,
+    "scene": ""
+   },
+   "13": {
+    "ent": "sun",
+    "focus": 15,
+    "scene": ""
+   },
+   "14": {
+    "ent": "sun",
+    "focus": 15,
+    "scene": ""
+   },
+   "15": {
+    "ent": "",
+    "focus": 15,
+    "scene": "",
+    "play": false,
+    "card": "afternoon 下午：光变暖、偏金，画面里没有单独指它的东西。"
+   },
+   "16": {
+    "ent": "club3",
+    "focus": 16,
+    "scene": ""
+   },
+   "17": {
+    "ent": "watcher",
+    "focus": 18,
+    "scene": "",
+    "play": 17
+   },
+   "18": {
+    "ent": "birds",
+    "focus": 18,
+    "scene": ""
+   },
+   "19": {
+    "ent": "photog",
+    "focus": 20,
+    "scene": "",
+    "play": 19
+   },
+   "20": {
+    "ent": "camera",
+    "focus": 20,
+    "scene": ""
+   },
+   "21": {
+    "ent": "",
+    "focus": 22,
+    "scene": "",
+    "play": false,
+    "card": "and 连起并列的部分。"
+   },
+   "22": {
+    "ent": "plants",
+    "focus": 23,
+    "scene": "",
+    "play": 22
+   },
+   "23": {
+    "ent": "plants",
+    "focus": 23,
+    "scene": ""
+   },
+   "24": {
+    "ent": "",
+    "focus": 25,
+    "scene": "",
+    "play": false,
+    "card": "and 连起并列的部分。"
+   },
+   "25": {
+    "ent": "insects",
+    "focus": 25,
+    "scene": ""
+   },
+   "26": {
+    "ent": "club3",
+    "focus": 26,
+    "scene": ""
+   },
+   "27": {
+    "ent": "",
+    "focus": 28,
+    "scene": "",
+    "play": false,
+    "card": "also 也：还做另一件事。"
+   },
+   "28": {
+    "ent": "parks",
+    "focus": 30,
+    "scene": "",
+    "play": false
+   },
+   "29": {
+    "ent": "parks",
+    "focus": 30,
+    "scene": ""
+   },
+   "30": {
+    "ent": "parks",
+    "focus": 30,
+    "scene": ""
+   },
+   "31": {
+    "ent": "watcher",
+    "focus": 32,
+    "scene": "",
+    "play": 31
+   },
+   "32": {
+    "ent": "wildlife",
+    "focus": 32,
+    "scene": ""
+   },
+   "33": {
+    "ent": "wildlife",
+    "focus": 36,
+    "scene": "",
+    "ground": "nose"
+   },
+   "34": {
+    "ent": "wildlife",
+    "focus": 36,
+    "scene": "",
+    "ground": "nose"
+   },
+   "35": {
+    "ent": "nose",
+    "focus": 36,
+    "scene": ""
+   },
+   "36": {
+    "ent": "nose",
+    "focus": 36,
+    "scene": ""
+   },
+   "37": {
+    "ent": "jenny",
+    "focus": 38,
+    "scene": "",
+    "play": false
+   },
+   "38": {
+    "ent": "jenny",
+    "focus": 38,
+    "scene": ""
+   },
+   "39": {
+    "ent": "",
+    "focus": 40,
+    "scene": "",
+    "play": false,
+    "card": "at：发邮件到这个地址（地址照真人念法读）。"
+   },
+   "41": {
+    "ent": "",
+    "focus": 43,
+    "scene": "",
+    "play": false,
+    "card": "for more information：想了解更多就写邮件。"
+   },
+   "42": {
+    "ent": "",
+    "focus": 43,
+    "scene": "",
+    "play": false,
+    "card": "for more information：想了解更多就写邮件。"
+   },
+   "43": {
+    "ent": "",
+    "focus": 43,
+    "scene": "",
+    "play": false,
+    "card": "for more information：想了解更多就写邮件。"
+   }
+  },
+  "pins": {
+   "jenny": "Jenny",
+   "photo": "photos",
+   "plants": "plants",
+   "insects": "insects",
+   "birds": "birds",
+   "sun": "Sunday",
+   "parks": "nature parks",
+   "wildlife": "wildlife"
+  },
+  "pick": [
+   "jenny",
+   "photo",
+   "birds",
+   "plants",
+   "insects",
+   "parks",
+   "wildlife",
+   "sun"
+  ]
+ }
+}

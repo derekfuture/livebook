@@ -1,0 +1,3984 @@
+{
+ "p1": {
+  "0": {
+   "w": "Help!",
+   "pos": "interj",
+   "posL": "Interjection · 感叹词",
+   "ipa": "/help/",
+   "mean": "救命；帮帮我",
+   "se": "感叹语",
+   "lk": [],
+   "ch": "Help! 求助时喊出来的话（单独成句）"
+  },
+  "1": {
+   "w": "There",
+   "pos": "adv",
+   "posL": "There be · 引导词（there be 句型）",
+   "ipa": "/ðeə/",
+   "mean": "（there be：有）",
+   "se": "引导词",
+   "lk": [
+    [
+     2,
+     "predicate · 谓语"
+    ],
+    [
+     5,
+     "subject · 主语",
+     "too many rules",
+     "主语"
+    ]
+   ],
+   "ch": "there are + 复数名词：有……"
+  },
+  "2": {
+   "w": "are",
+   "pos": "verb",
+   "posL": "Be Verb · be 动词（一般现在时）",
+   "ipa": "/ɑː/",
+   "mean": "有（there are）",
+   "se": "谓语",
+   "lk": [
+    [
+     1,
+     "introductory word · 引导词"
+    ],
+    [
+     5,
+     "subject · 主语",
+     "too many rules",
+     "主语"
+    ]
+   ],
+   "ch": "there are + 复数名词：有……"
+  },
+  "3": {
+   "w": "too",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/tuː/",
+   "mean": "太",
+   "se": "状语",
+   "lk": [
+    [
+     4,
+     "determiner · 限定词"
+    ]
+   ],
+   "ch": "too many + 可数名词复数：太多的……"
+  },
+  "4": {
+   "w": "many",
+   "pos": "det",
+   "posL": "Quantifier · 数量限定词",
+   "ipa": "/ˈmeni/",
+   "mean": "许多",
+   "se": "限定词",
+   "lk": [
+    [
+     3,
+     "adverbial · 状语"
+    ],
+    [
+     5,
+     "subject · 主语"
+    ]
+   ],
+   "ch": "too many + 可数名词复数：太多的……"
+  },
+  "5": {
+   "w": "rules",
+   "pos": "noun",
+   "posL": "Noun (Plural) · 可数名词复数",
+   "ipa": "/ruːlz/",
+   "mean": "规则；规矩（复数）",
+   "se": "主语",
+   "lk": [
+    [
+     2,
+     "predicate · 谓语"
+    ],
+    [
+     4,
+     "determiner · 限定词"
+    ],
+    [
+     8,
+     "adverbial · 状语",
+     "in my life",
+     "状语"
+    ]
+   ],
+   "wb": "rule → rules（名词复数：加 -s）"
+  },
+  "6": {
+   "w": "in",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/ɪn/",
+   "mean": "在……里",
+   "se": "介词",
+   "lk": [
+    [
+     8,
+     "object of a preposition · 介词宾语",
+     "my life",
+     "介词宾语"
+    ],
+    [
+     5,
+     "subject · 主语"
+    ]
+   ]
+  },
+  "7": {
+   "w": "my",
+   "pos": "det",
+   "posL": "Possessive Determiner · 形容词性物主代词",
+   "ipa": "/maɪ/",
+   "mean": "我的（Alice 的）",
+   "se": "限定词",
+   "lk": [
+    [
+     8,
+     "object of a preposition · 介词宾语"
+    ]
+   ]
+  },
+  "8": {
+   "w": "life!",
+   "pos": "noun",
+   "posL": "Noun (Uncountable) · 不可数名词",
+   "ipa": "/laɪf/",
+   "mean": "生活",
+   "se": "介词宾语",
+   "lk": [
+    [
+     6,
+     "preposition · 介词"
+    ],
+    [
+     7,
+     "determiner · 限定词"
+    ]
+   ],
+   "ch": "in my life 在我的生活里"
+  },
+  "9": {
+   "w": "Every",
+   "pos": "det",
+   "posL": "Quantifier · 数量限定词",
+   "ipa": "/ˈevri/",
+   "mean": "每个",
+   "se": "限定词",
+   "lk": [
+    [
+     10,
+     "time adverbial · 时间状语"
+    ]
+   ],
+   "ch": "every morning 每天早上（前面不加 in）"
+  },
+  "10": {
+   "w": "morning,",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/ˈmɔːnɪŋ/",
+   "mean": "早晨；上午",
+   "se": "时间状语",
+   "lk": [
+    [
+     9,
+     "determiner · 限定词"
+    ],
+    [
+     9,
+     "time adverbial · 时间状语",
+     "Every morning",
+     "时间状语"
+    ],
+    [
+     14,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "every morning 每天早上"
+  },
+  "11": {
+   "w": "I",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/aɪ/",
+   "mean": "我（Alice）",
+   "se": "主语",
+   "lk": [
+    [
+     12,
+     "modal verb · 情态动词",
+     "have to",
+     "情态动词"
+    ],
+    [
+     14,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "12": {
+   "w": "have",
+   "pos": "aux",
+   "posL": "Modal Verb Phrase · 情态动词短语 have to（必须做：不得不）",
+   "ipa": "/hæv/",
+   "mean": "必须；不得不",
+   "se": "情态动词",
+   "lk": [
+    [
+     11,
+     "subject · 主语"
+    ],
+    [
+     12,
+     "modal verb · 情态动词",
+     "have to",
+     "情态动词"
+    ],
+    [
+     14,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "have to + 动词原形：必须做（不做不行，别的事得等它）"
+  },
+  "13": {
+   "w": "to",
+   "pos": "aux",
+   "posL": "Part of have to · have to 的一部分",
+   "ipa": "/tə/",
+   "mean": "（have to：必须）",
+   "se": "情态动词",
+   "lk": [
+    [
+     12,
+     "modal verb · 情态动词",
+     "have to",
+     "情态动词"
+    ],
+    [
+     14,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "have to + 动词原形：必须做（不做不行，别的事得等它）"
+  },
+  "14": {
+   "w": "make",
+   "pos": "verb",
+   "posL": "Verb · 动词原形（跟在情态动词后面）",
+   "ipa": "/meɪk/",
+   "mean": "整理；铺（床）",
+   "se": "谓语",
+   "lk": [
+    [
+     12,
+     "modal verb · 情态动词",
+     "have to",
+     "情态动词"
+    ],
+    [
+     16,
+     "object · 宾语",
+     "my bed",
+     "宾语"
+    ],
+    [
+     18,
+     "time adverbial · 时间状语",
+     "before breakfast",
+     "时间状语"
+    ]
+   ],
+   "ch": "make one’s bed 铺床；整理床铺"
+  },
+  "15": {
+   "w": "my",
+   "pos": "det",
+   "posL": "Possessive Determiner · 形容词性物主代词",
+   "ipa": "/maɪ/",
+   "mean": "我的",
+   "se": "限定词",
+   "lk": [
+    [
+     16,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "make my bed 铺我的床"
+  },
+  "16": {
+   "w": "bed",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/bed/",
+   "mean": "床",
+   "se": "宾语",
+   "lk": [
+    [
+     14,
+     "predicate · 谓语"
+    ],
+    [
+     15,
+     "determiner · 限定词"
+    ]
+   ],
+   "ch": "make my bed 铺床"
+  },
+  "17": {
+   "w": "before",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/bɪˈfɔː/",
+   "mean": "在……之前",
+   "se": "介词",
+   "lk": [
+    [
+     18,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     14,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "before breakfast 早饭前（先铺床，再吃早饭）"
+  },
+  "18": {
+   "w": "breakfast.",
+   "pos": "noun",
+   "posL": "Noun (Uncountable) · 不可数名词",
+   "ipa": "/ˈbrekfəst/",
+   "mean": "早饭",
+   "se": "介词宾语",
+   "lk": [
+    [
+     17,
+     "preposition · 介词"
+    ]
+   ],
+   "wb": "break（打破）+ fast（禁食）→ 打破一夜的空腹：早饭；三餐前不加冠词"
+  },
+  "19": {
+   "w": "I",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/aɪ/",
+   "mean": "我（Alice）",
+   "se": "主语",
+   "lk": [
+    [
+     20,
+     "modal verb · 情态动词",
+     "have to",
+     "情态动词"
+    ],
+    [
+     22,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "20": {
+   "w": "have",
+   "pos": "aux",
+   "posL": "Modal Verb Phrase · 情态动词短语 have to（必须做：不得不）",
+   "ipa": "/hæv/",
+   "mean": "必须；不得不",
+   "se": "情态动词",
+   "lk": [
+    [
+     19,
+     "subject · 主语"
+    ],
+    [
+     20,
+     "modal verb · 情态动词",
+     "have to",
+     "情态动词"
+    ],
+    [
+     22,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "have to + 动词原形：必须做（不做不行，别的事得等它）"
+  },
+  "21": {
+   "w": "to",
+   "pos": "aux",
+   "posL": "Part of have to · have to 的一部分",
+   "ipa": "/tə/",
+   "mean": "（have to：必须）",
+   "se": "情态动词",
+   "lk": [
+    [
+     20,
+     "modal verb · 情态动词",
+     "have to",
+     "情态动词"
+    ],
+    [
+     22,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "have to + 动词原形：必须做（不做不行，别的事得等它）"
+  },
+  "22": {
+   "w": "hurry",
+   "pos": "verb",
+   "posL": "Verb · 动词原形（跟在情态动词后面）",
+   "ipa": "/ˈhʌri/",
+   "mean": "赶紧去；匆忙",
+   "se": "谓语",
+   "lk": [
+    [
+     20,
+     "modal verb · 情态动词",
+     "have to",
+     "情态动词"
+    ],
+    [
+     24,
+     "place adverbial · 地点状语",
+     "to school",
+     "地点状语"
+    ],
+    [
+     31,
+     "reason adverbial · 原因状语",
+     "because I can’t be late for school",
+     "原因状语"
+    ]
+   ],
+   "ch": "hurry to + 地点：赶去某地"
+  },
+  "23": {
+   "w": "to",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/tə/",
+   "mean": "到；去",
+   "se": "介词",
+   "lk": [
+    [
+     24,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     22,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "hurry to school 赶去上学"
+  },
+  "24": {
+   "w": "school",
+   "pos": "noun",
+   "posL": "Noun (Uncountable) · 不可数名词",
+   "ipa": "/skuːl/",
+   "mean": "学校",
+   "se": "介词宾语",
+   "lk": [
+    [
+     23,
+     "preposition · 介词"
+    ]
+   ],
+   "ch": "to school 去上学（不加 the）"
+  },
+  "25": {
+   "w": "because",
+   "pos": "conj",
+   "posL": "Subordinating Conjunction · 从属连词（引出原因状语从句）",
+   "ipa": "/bɪˈkɒz/",
+   "mean": "因为",
+   "se": "连词",
+   "lk": [
+    [
+     22,
+     "predicate · 谓语"
+    ],
+    [
+     31,
+     "reason adverbial · 原因状语",
+     "because I can’t be late for school",
+     "原因状语"
+    ]
+   ],
+   "ch": "because 引出原因，回答 Why"
+  },
+  "26": {
+   "w": "I",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/aɪ/",
+   "mean": "我（Alice）",
+   "se": "主语",
+   "lk": [
+    [
+     27,
+     "modal verb · 情态动词"
+    ],
+    [
+     28,
+     "linking verb · 系动词"
+    ]
+   ]
+  },
+  "27": {
+   "w": "can’t",
+   "pos": "aux",
+   "posL": "Modal Verb · 情态动词（不能做：不可以）",
+   "ipa": "/kɑːnt/",
+   "mean": "不能（不被允许）",
+   "se": "情态动词",
+   "lk": [
+    [
+     26,
+     "subject · 主语"
+    ],
+    [
+     28,
+     "linking verb · 系动词"
+    ]
+   ],
+   "ch": "can’t + 动词原形：不能做（不被允许）",
+   "wb": "can’t = can not（cannot）"
+  },
+  "28": {
+   "w": "be",
+   "pos": "verb",
+   "posL": "Linking Verb · 系动词原形（跟在情态动词后面）",
+   "ipa": "/bi/",
+   "mean": "是（be late：迟到）",
+   "se": "系动词",
+   "lk": [
+    [
+     27,
+     "modal verb · 情态动词"
+    ],
+    [
+     29,
+     "predicative · 表语"
+    ]
+   ],
+   "ch": "be late for … 做……迟到"
+  },
+  "29": {
+   "w": "late",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/leɪt/",
+   "mean": "迟到的；晚的",
+   "se": "表语",
+   "lk": [
+    [
+     28,
+     "linking verb · 系动词"
+    ],
+    [
+     31,
+     "adverbial · 状语",
+     "for school",
+     "状语"
+    ]
+   ],
+   "ch": "be late for school 上学迟到"
+  },
+  "30": {
+   "w": "for",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/fə/",
+   "mean": "（be late for：做……迟到）",
+   "se": "介词",
+   "lk": [
+    [
+     31,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     29,
+     "predicative · 表语"
+    ]
+   ],
+   "ch": "be late for school 上学迟到"
+  },
+  "31": {
+   "w": "school.",
+   "pos": "noun",
+   "posL": "Noun (Uncountable) · 不可数名词",
+   "ipa": "/skuːl/",
+   "mean": "上学",
+   "se": "介词宾语",
+   "lk": [
+    [
+     30,
+     "preposition · 介词"
+    ]
+   ],
+   "ch": "be late for school 上学迟到"
+  },
+  "32": {
+   "w": "When",
+   "pos": "conj",
+   "posL": "Subordinating Conjunction · 从属连词（引出时间状语从句）",
+   "ipa": "/wen/",
+   "mean": "当……的时候",
+   "se": "连词",
+   "lk": [
+    [
+     35,
+     "time adverbial · 时间状语",
+     "When I’m at school",
+     "时间状语"
+    ],
+    [
+     38,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "when 引出时间状语从句：在学校的时候"
+  },
+  "33": {
+   "w": "I’m",
+   "pos": "pron",
+   "posL": "Pronoun + be · I am 的缩写",
+   "ipa": "/aɪm/",
+   "mean": "我在（I am）",
+   "se": "主语＋系动词",
+   "lk": [
+    [
+     35,
+     "place adverbial · 地点状语",
+     "at school",
+     "地点状语"
+    ]
+   ],
+   "ch": "I’m = I am"
+  },
+  "34": {
+   "w": "at",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/ət/",
+   "mean": "在",
+   "se": "介词",
+   "lk": [
+    [
+     35,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     33,
+     "subject + linking verb · 主语＋系动词"
+    ]
+   ],
+   "ch": "at school 在学校"
+  },
+  "35": {
+   "w": "school,",
+   "pos": "noun",
+   "posL": "Noun (Uncountable) · 不可数名词",
+   "ipa": "/skuːl/",
+   "mean": "学校",
+   "se": "介词宾语",
+   "lk": [
+    [
+     34,
+     "preposition · 介词"
+    ]
+   ],
+   "ch": "at school 在学校（不加 the）"
+  },
+  "36": {
+   "w": "I",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/aɪ/",
+   "mean": "我（Alice）",
+   "se": "主语",
+   "lk": [
+    [
+     37,
+     "modal verb · 情态动词"
+    ],
+    [
+     38,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "37": {
+   "w": "mustn’t",
+   "pos": "aux",
+   "posL": "Modal Verb · 情态动词（不许做：禁止）",
+   "ipa": "/ˈmʌsnt/",
+   "mean": "禁止；一定不要",
+   "se": "情态动词",
+   "lk": [
+    [
+     36,
+     "subject · 主语"
+    ],
+    [
+     38,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "mustn’t + 动词原形：禁止做（比 can’t 语气更强）",
+   "wb": "mustn’t = must not，第一个 t 不发音"
+  },
+  "38": {
+   "w": "use",
+   "pos": "verb",
+   "posL": "Verb · 动词原形（跟在情态动词后面）",
+   "ipa": "/juːz/",
+   "mean": "使用",
+   "se": "谓语",
+   "lk": [
+    [
+     37,
+     "modal verb · 情态动词"
+    ],
+    [
+     40,
+     "object · 宾语",
+     "my phone",
+     "宾语"
+    ],
+    [
+     42,
+     "adverbial · 状语",
+     "in class",
+     "状语"
+    ]
+   ]
+  },
+  "39": {
+   "w": "my",
+   "pos": "det",
+   "posL": "Possessive Determiner · 形容词性物主代词",
+   "ipa": "/maɪ/",
+   "mean": "我的",
+   "se": "限定词",
+   "lk": [
+    [
+     40,
+     "object · 宾语"
+    ]
+   ]
+  },
+  "40": {
+   "w": "phone",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/fəʊn/",
+   "mean": "手机",
+   "se": "宾语",
+   "lk": [
+    [
+     38,
+     "predicate · 谓语"
+    ],
+    [
+     39,
+     "determiner · 限定词"
+    ]
+   ],
+   "wb": "phone = mobile phone 手机"
+  },
+  "41": {
+   "w": "in",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/ɪn/",
+   "mean": "在（课上）",
+   "se": "介词",
+   "lk": [
+    [
+     42,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     38,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "in class 在课上；上课时"
+  },
+  "42": {
+   "w": "class",
+   "pos": "noun",
+   "posL": "Noun (Uncountable) · 不可数名词",
+   "ipa": "/klɑːs/",
+   "mean": "课；上课",
+   "se": "介词宾语",
+   "lk": [
+    [
+     41,
+     "preposition · 介词"
+    ]
+   ],
+   "ch": "in class 在课上（不加冠词）"
+  },
+  "43": {
+   "w": "either.",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/ˈaɪðə/",
+   "mean": "也（用在否定句末）",
+   "se": "状语",
+   "lk": [
+    [
+     37,
+     "modal verb · 情态动词"
+    ],
+    [
+     27,
+     "modal verb · 情态动词"
+    ]
+   ],
+   "ch": "否定句里的“也”用 either，放在句末：前面不能迟到，上课也不许用手机",
+   "wb": "肯定句里的“也”用 too"
+  },
+  "44": {
+   "w": "And",
+   "pos": "conj",
+   "posL": "Coordinating Conjunction · 并列连词",
+   "ipa": "/ənd/",
+   "mean": "而且",
+   "se": "连词",
+   "lk": [
+    [
+     48,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "45": {
+   "w": "I",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/aɪ/",
+   "mean": "我（Alice）",
+   "se": "主语",
+   "lk": [
+    [
+     46,
+     "modal verb · 情态动词",
+     "have to",
+     "情态动词"
+    ],
+    [
+     48,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "46": {
+   "w": "have",
+   "pos": "aux",
+   "posL": "Modal Verb Phrase · 情态动词短语 have to（必须做：不得不）",
+   "ipa": "/hæv/",
+   "mean": "必须；不得不",
+   "se": "情态动词",
+   "lk": [
+    [
+     45,
+     "subject · 主语"
+    ],
+    [
+     46,
+     "modal verb · 情态动词",
+     "have to",
+     "情态动词"
+    ],
+    [
+     48,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "have to + 动词原形：必须做（不做不行，别的事得等它）"
+  },
+  "47": {
+   "w": "to",
+   "pos": "aux",
+   "posL": "Part of have to · have to 的一部分",
+   "ipa": "/tə/",
+   "mean": "（have to：必须）",
+   "se": "情态动词",
+   "lk": [
+    [
+     46,
+     "modal verb · 情态动词",
+     "have to",
+     "情态动词"
+    ],
+    [
+     48,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "have to + 动词原形：必须做（不做不行，别的事得等它）"
+  },
+  "48": {
+   "w": "wear",
+   "pos": "verb",
+   "posL": "Verb · 动词原形（跟在情态动词后面）",
+   "ipa": "/weə/",
+   "mean": "穿",
+   "se": "谓语",
+   "lk": [
+    [
+     46,
+     "modal verb · 情态动词",
+     "have to",
+     "情态动词"
+    ],
+    [
+     50,
+     "object · 宾语",
+     "the uniform",
+     "宾语"
+    ]
+   ],
+   "ch": "wear the uniform 穿校服"
+  },
+  "49": {
+   "w": "the",
+   "pos": "det",
+   "posL": "Definite Article · 定冠词",
+   "ipa": "/ðə/",
+   "mean": "（特指学校规定的那一套）",
+   "se": "冠词",
+   "lk": [
+    [
+     50,
+     "object · 宾语"
+    ]
+   ]
+  },
+  "50": {
+   "w": "uniform.",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/ˈjuːnɪfɔːm/",
+   "mean": "校服",
+   "se": "宾语",
+   "lk": [
+    [
+     48,
+     "predicate · 谓语"
+    ],
+    [
+     49,
+     "article · 冠词"
+    ]
+   ],
+   "ch": "wear the uniform 穿校服",
+   "wb": "uni-（一）+ form（样子）→ 大家一个样子"
+  }
+ },
+ "p2": {
+  "0": {
+   "w": "After",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/ˈɑːftə/",
+   "mean": "在……以后",
+   "se": "介词",
+   "lk": [
+    [
+     1,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     0,
+     "time adverbial · 时间状语",
+     "After school",
+     "时间状语"
+    ]
+   ],
+   "ch": "after school 放学后"
+  },
+  "1": {
+   "w": "school,",
+   "pos": "noun",
+   "posL": "Noun (Uncountable) · 不可数名词",
+   "ipa": "/skuːl/",
+   "mean": "学校；上学（after school：放学后）",
+   "se": "介词宾语",
+   "lk": [
+    [
+     0,
+     "preposition · 介词"
+    ]
+   ],
+   "ch": "after school 放学后"
+  },
+  "2": {
+   "w": "there",
+   "pos": "adv",
+   "posL": "There be · 引导词（there be 句型）",
+   "ipa": "/ðeə/",
+   "mean": "（there be：有）",
+   "se": "引导词",
+   "lk": [
+    [
+     3,
+     "predicate · 谓语"
+    ],
+    [
+     6,
+     "subject · 主语",
+     "even more rules",
+     "主语"
+    ]
+   ],
+   "ch": "there are + 复数名词：有……"
+  },
+  "3": {
+   "w": "are",
+   "pos": "verb",
+   "posL": "Be Verb · be 动词（一般现在时）",
+   "ipa": "/ɑː/",
+   "mean": "有（there are）",
+   "se": "谓语",
+   "lk": [
+    [
+     2,
+     "introductory word · 引导词"
+    ],
+    [
+     6,
+     "subject · 主语",
+     "even more rules",
+     "主语"
+    ]
+   ]
+  },
+  "4": {
+   "w": "even",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/ˈiːvn/",
+   "mean": "更；还要",
+   "se": "状语",
+   "lk": [
+    [
+     5,
+     "determiner · 限定词"
+    ]
+   ],
+   "ch": "even more 更多"
+  },
+  "5": {
+   "w": "more",
+   "pos": "det",
+   "posL": "Quantifier · 数量限定词",
+   "ipa": "/mɔː/",
+   "mean": "更多的",
+   "se": "限定词",
+   "lk": [
+    [
+     4,
+     "adverbial · 状语"
+    ],
+    [
+     6,
+     "subject · 主语"
+    ]
+   ],
+   "ch": "even more rules 更多的规矩",
+   "wb": "many → more（比较级）"
+  },
+  "6": {
+   "w": "rules!",
+   "pos": "noun",
+   "posL": "Noun (Plural) · 可数名词复数",
+   "ipa": "/ruːlz/",
+   "mean": "规矩（复数）",
+   "se": "主语",
+   "lk": [
+    [
+     3,
+     "predicate · 谓语"
+    ],
+    [
+     5,
+     "determiner · 限定词"
+    ]
+   ]
+  },
+  "7": {
+   "w": "I",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/aɪ/",
+   "mean": "我（Alice）",
+   "se": "主语",
+   "lk": [
+    [
+     8,
+     "modal verb · 情态动词",
+     "have to",
+     "情态动词"
+    ],
+    [
+     10,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "8": {
+   "w": "have",
+   "pos": "aux",
+   "posL": "Modal Verb Phrase · 情态动词短语 have to（必须做：不得不）",
+   "ipa": "/hæv/",
+   "mean": "必须；不得不",
+   "se": "情态动词",
+   "lk": [
+    [
+     7,
+     "subject · 主语"
+    ],
+    [
+     8,
+     "modal verb · 情态动词",
+     "have to",
+     "情态动词"
+    ],
+    [
+     10,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "have to + 动词原形：必须做（不做不行，别的事得等它）"
+  },
+  "9": {
+   "w": "to",
+   "pos": "aux",
+   "posL": "Part of have to · have to 的一部分",
+   "ipa": "/tə/",
+   "mean": "（have to：必须）",
+   "se": "情态动词",
+   "lk": [
+    [
+     8,
+     "modal verb · 情态动词",
+     "have to",
+     "情态动词"
+    ],
+    [
+     10,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "have to + 动词原形：必须做（不做不行，别的事得等它）"
+  },
+  "10": {
+   "w": "finish",
+   "pos": "verb",
+   "posL": "Verb · 动词原形（跟在情态动词后面）",
+   "ipa": "/ˈfɪnɪʃ/",
+   "mean": "完成；做完",
+   "se": "谓语",
+   "lk": [
+    [
+     8,
+     "modal verb · 情态动词",
+     "have to",
+     "情态动词"
+    ],
+    [
+     12,
+     "object · 宾语",
+     "my homework",
+     "宾语"
+    ],
+    [
+     13,
+     "adverbial · 状语"
+    ]
+   ],
+   "ch": "finish my homework 做完作业"
+  },
+  "11": {
+   "w": "my",
+   "pos": "det",
+   "posL": "Possessive Determiner · 形容词性物主代词",
+   "ipa": "/maɪ/",
+   "mean": "我的",
+   "se": "限定词",
+   "lk": [
+    [
+     12,
+     "object · 宾语"
+    ]
+   ]
+  },
+  "12": {
+   "w": "homework",
+   "pos": "noun",
+   "posL": "Noun (Uncountable) · 不可数名词",
+   "ipa": "/ˈhəʊmwɜːk/",
+   "mean": "家庭作业",
+   "se": "宾语",
+   "lk": [
+    [
+     10,
+     "predicate · 谓语"
+    ],
+    [
+     11,
+     "determiner · 限定词"
+    ]
+   ],
+   "ch": "finish (my) homework 做完作业",
+   "wb": "home（家）+ work（功课）→ homework，不可数，不加 -s"
+  },
+  "13": {
+   "w": "first.",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/fɜːst/",
+   "mean": "先；首先",
+   "se": "状语",
+   "lk": [
+    [
+     10,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "first 放在句末：先做完这件事（再做别的）"
+  },
+  "14": {
+   "w": "I",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/aɪ/",
+   "mean": "我（Alice）",
+   "se": "主语",
+   "lk": [
+    [
+     15,
+     "modal verb · 情态动词"
+    ],
+    [
+     17,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "15": {
+   "w": "can",
+   "pos": "aux",
+   "posL": "Modal Verb · 情态动词（能做：可以）",
+   "ipa": "/kæn/",
+   "mean": "能；可以",
+   "se": "情态动词",
+   "lk": [
+    [
+     14,
+     "subject · 主语"
+    ],
+    [
+     17,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "can + 动词原形：能做；可以做"
+  },
+  "16": {
+   "w": "only",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/ˈəʊnli/",
+   "mean": "只；只有",
+   "se": "状语",
+   "lk": [
+    [
+     17,
+     "predicate · 谓语"
+    ],
+    [
+     23,
+     "time adverbial · 时间状语",
+     "after I practise the piano",
+     "时间状语"
+    ]
+   ],
+   "ch": "only … after …：只有在……之后才……"
+  },
+  "17": {
+   "w": "play",
+   "pos": "verb",
+   "posL": "Verb · 动词原形（跟在情态动词后面）",
+   "ipa": "/pleɪ/",
+   "mean": "打（球）",
+   "se": "谓语",
+   "lk": [
+    [
+     15,
+     "modal verb · 情态动词"
+    ],
+    [
+     18,
+     "object · 宾语"
+    ],
+    [
+     23,
+     "time adverbial · 时间状语",
+     "after I practise the piano",
+     "时间状语"
+    ]
+   ],
+   "ch": "play basketball 打篮球（球类前不加 the）"
+  },
+  "18": {
+   "w": "basketball",
+   "pos": "noun",
+   "posL": "Noun (Uncountable) · 不可数名词",
+   "ipa": "/ˈbɑːskɪtbɔːl/",
+   "mean": "篮球",
+   "se": "宾语",
+   "lk": [
+    [
+     17,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "play basketball 打篮球",
+   "wb": "basket（篮子）+ ball（球）→ basketball"
+  },
+  "19": {
+   "w": "after",
+   "pos": "conj",
+   "posL": "Subordinating Conjunction · 从属连词（引出时间状语从句）",
+   "ipa": "/ˈɑːftə/",
+   "mean": "在……之后",
+   "se": "连词",
+   "lk": [
+    [
+     17,
+     "predicate · 谓语"
+    ],
+    [
+     23,
+     "time adverbial · 时间状语",
+     "after I practise the piano",
+     "时间状语"
+    ]
+   ],
+   "ch": "after 引出时间状语从句：先练琴，才能打篮球"
+  },
+  "20": {
+   "w": "I",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/aɪ/",
+   "mean": "我（Alice）",
+   "se": "主语",
+   "lk": [
+    [
+     21,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "21": {
+   "w": "practise",
+   "pos": "verb",
+   "posL": "Verb (Present Tense) · 动词（一般现在时）",
+   "ipa": "/ˈpræktɪs/",
+   "mean": "练习",
+   "se": "谓语",
+   "lk": [
+    [
+     20,
+     "subject · 主语"
+    ],
+    [
+     23,
+     "object · 宾语",
+     "the piano",
+     "宾语"
+    ]
+   ],
+   "ch": "practise the piano 练钢琴",
+   "wb": "practise 是英式拼写（动词）；美式写作 practice"
+  },
+  "22": {
+   "w": "the",
+   "pos": "det",
+   "posL": "Definite Article · 定冠词",
+   "ipa": "/ðə/",
+   "mean": "（乐器前用 the）",
+   "se": "冠词",
+   "lk": [
+    [
+     23,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "practise / play the piano 练 / 弹钢琴（乐器前加 the）"
+  },
+  "23": {
+   "w": "piano.",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/piˈænəʊ/",
+   "mean": "钢琴",
+   "se": "宾语",
+   "lk": [
+    [
+     21,
+     "predicate · 谓语"
+    ],
+    [
+     22,
+     "article · 冠词"
+    ]
+   ],
+   "ch": "practise the piano 练钢琴"
+  },
+  "24": {
+   "w": "I",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/aɪ/",
+   "mean": "我（Alice）",
+   "se": "主语",
+   "lk": [
+    [
+     25,
+     "modal verb · 情态动词"
+    ],
+    [
+     26,
+     "predicate · 谓语",
+     "hang out",
+     "谓语"
+    ]
+   ]
+  },
+  "25": {
+   "w": "can’t",
+   "pos": "aux",
+   "posL": "Modal Verb · 情态动词（不能做：不可以）",
+   "ipa": "/kɑːnt/",
+   "mean": "不能（不被允许）",
+   "se": "情态动词",
+   "lk": [
+    [
+     24,
+     "subject · 主语"
+    ],
+    [
+     26,
+     "predicate · 谓语",
+     "hang out",
+     "谓语"
+    ]
+   ],
+   "ch": "can’t + 动词原形：不能做（不被允许）",
+   "wb": "can’t = can not（cannot）"
+  },
+  "26": {
+   "w": "hang",
+   "pos": "verb",
+   "posL": "Verb · 动词原形（跟在情态动词后面）",
+   "ipa": "/hæŋ/",
+   "mean": "（hang out：出去玩）",
+   "se": "谓语",
+   "lk": [
+    [
+     27,
+     "particle · 小品词"
+    ],
+    [
+     25,
+     "modal verb · 情态动词"
+    ],
+    [
+     30,
+     "adverbial · 状语",
+     "with my friends",
+     "状语"
+    ]
+   ],
+   "ch": "hang out (with sb) 和（某人）出去玩；闲逛"
+  },
+  "27": {
+   "w": "out",
+   "pos": "adv",
+   "posL": "Particle · 小品词",
+   "ipa": "/aʊt/",
+   "mean": "（hang out 里的 out：出去）",
+   "se": "小品词",
+   "lk": [
+    [
+     26,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "hang out (with sb) 和（某人）出去玩；闲逛"
+  },
+  "28": {
+   "w": "with",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/wɪð/",
+   "mean": "和……一起",
+   "se": "介词",
+   "lk": [
+    [
+     30,
+     "object of a preposition · 介词宾语",
+     "my friends",
+     "介词宾语"
+    ],
+    [
+     26,
+     "predicate · 谓语",
+     "hang out",
+     "谓语"
+    ]
+   ],
+   "ch": "hang out (with sb) 和（某人）出去玩；闲逛"
+  },
+  "29": {
+   "w": "my",
+   "pos": "det",
+   "posL": "Possessive Determiner · 形容词性物主代词",
+   "ipa": "/maɪ/",
+   "mean": "我的",
+   "se": "限定词",
+   "lk": [
+    [
+     30,
+     "object of a preposition · 介词宾语"
+    ]
+   ]
+  },
+  "30": {
+   "w": "friends",
+   "pos": "noun",
+   "posL": "Noun (Plural) · 可数名词复数",
+   "ipa": "/frendz/",
+   "mean": "朋友（复数）",
+   "se": "介词宾语",
+   "lk": [
+    [
+     28,
+     "preposition · 介词"
+    ],
+    [
+     29,
+     "determiner · 限定词"
+    ]
+   ],
+   "wb": "friend → friends（名词复数：加 -s）"
+  },
+  "31": {
+   "w": "on",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/ɒn/",
+   "mean": "在（某几天）",
+   "se": "介词",
+   "lk": [
+    [
+     32,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     26,
+     "predicate · 谓语",
+     "hang out",
+     "谓语"
+    ]
+   ],
+   "ch": "on weekdays 在工作日（具体的日子前用 on）"
+  },
+  "32": {
+   "w": "weekdays.",
+   "pos": "noun",
+   "posL": "Noun (Plural) · 可数名词复数",
+   "ipa": "/ˈwiːkdeɪz/",
+   "mean": "工作日（复数：周一到周五）",
+   "se": "介词宾语",
+   "lk": [
+    [
+     31,
+     "preposition · 介词"
+    ]
+   ],
+   "ch": "on weekdays 在工作日",
+   "wb": "week（周）+ day（天）→ weekday"
+  },
+  "33": {
+   "w": "I",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/aɪ/",
+   "mean": "我（Alice）",
+   "se": "主语",
+   "lk": [
+    [
+     34,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "34": {
+   "w": "know",
+   "pos": "verb",
+   "posL": "Verb (Present Tense) · 动词（一般现在时）",
+   "ipa": "/nəʊ/",
+   "mean": "知道",
+   "se": "谓语",
+   "lk": [
+    [
+     33,
+     "subject · 主语"
+    ],
+    [
+     38,
+     "object clause · 宾语从句",
+     "some rules are important",
+     "宾语从句"
+    ]
+   ],
+   "ch": "I know (that) …：我知道……（that 省略了）"
+  },
+  "35": {
+   "w": "some",
+   "pos": "det",
+   "posL": "Quantifier · 数量限定词",
+   "ipa": "/sʌm/",
+   "mean": "一些；有些",
+   "se": "限定词",
+   "lk": [
+    [
+     36,
+     "subject · 主语"
+    ]
+   ]
+  },
+  "36": {
+   "w": "rules",
+   "pos": "noun",
+   "posL": "Noun (Plural) · 可数名词复数",
+   "ipa": "/ruːlz/",
+   "mean": "规矩（复数）",
+   "se": "主语",
+   "lk": [
+    [
+     35,
+     "determiner · 限定词"
+    ],
+    [
+     37,
+     "linking verb · 系动词"
+    ],
+    [
+     38,
+     "predicative · 表语"
+    ]
+   ],
+   "ch": "整个 some rules are important 是 know 的宾语从句"
+  },
+  "37": {
+   "w": "are",
+   "pos": "verb",
+   "posL": "Linking Verb (Present Tense) · 系动词（一般现在时）",
+   "ipa": "/ɑː/",
+   "mean": "是",
+   "se": "系动词",
+   "lk": [
+    [
+     36,
+     "subject · 主语"
+    ],
+    [
+     38,
+     "predicative · 表语"
+    ]
+   ]
+  },
+  "38": {
+   "w": "important,",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/ɪmˈpɔːtnt/",
+   "mean": "重要的",
+   "se": "表语",
+   "lk": [
+    [
+     37,
+     "linking verb · 系动词"
+    ]
+   ],
+   "wb": "important → importance（名词：重要性）"
+  },
+  "39": {
+   "w": "but",
+   "pos": "conj",
+   "posL": "Coordinating Conjunction · 并列连词（表转折）",
+   "ipa": "/bət/",
+   "mean": "但是",
+   "se": "连词",
+   "lk": [
+    [
+     34,
+     "predicate · 谓语"
+    ],
+    [
+     42,
+     "predicative · 表语"
+    ]
+   ],
+   "ch": "but 表示转折：前面承认规矩重要，后面说“可这太糟了”"
+  },
+  "40": {
+   "w": "this",
+   "pos": "pron",
+   "posL": "Demonstrative Pronoun · 指示代词",
+   "ipa": "/ðɪs/",
+   "mean": "这（这么多规矩）",
+   "se": "主语",
+   "lk": [
+    [
+     41,
+     "linking verb · 系动词"
+    ],
+    [
+     42,
+     "predicative · 表语"
+    ],
+    [
+     6,
+     "referent · 指代对象",
+     "rules",
+     "指代对象"
+    ]
+   ]
+  },
+  "41": {
+   "w": "is",
+   "pos": "verb",
+   "posL": "Linking Verb (Present Tense) · 系动词（一般现在时）",
+   "ipa": "/ɪz/",
+   "mean": "是",
+   "se": "系动词",
+   "lk": [
+    [
+     40,
+     "subject · 主语"
+    ],
+    [
+     42,
+     "predicative · 表语"
+    ]
+   ]
+  },
+  "42": {
+   "w": "awful!",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/ˈɔːfl/",
+   "mean": "糟糕的；讨厌的",
+   "se": "表语",
+   "lk": [
+    [
+     41,
+     "linking verb · 系动词"
+    ],
+    [
+     40,
+     "subject · 主语"
+    ]
+   ],
+   "ch": "this is awful! 这太糟了！"
+  },
+  "43": {
+   "w": "What",
+   "pos": "pron",
+   "posL": "Question Word · 疑问代词",
+   "ipa": "/wɒt/",
+   "mean": "什么",
+   "se": "宾语",
+   "lk": [
+    [
+     46,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "What can I do? 我能做什么？（我该怎么办？）"
+  },
+  "44": {
+   "w": "can",
+   "pos": "aux",
+   "posL": "Modal Verb · 情态动词（能做：可以）",
+   "ipa": "/kæn/",
+   "mean": "能",
+   "se": "情态动词",
+   "lk": [
+    [
+     45,
+     "subject · 主语"
+    ],
+    [
+     46,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "疑问句：情态动词 can 放到主语前面"
+  },
+  "45": {
+   "w": "I",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/aɪ/",
+   "mean": "我（Alice）",
+   "se": "主语",
+   "lk": [
+    [
+     44,
+     "modal verb · 情态动词"
+    ],
+    [
+     46,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "46": {
+   "w": "do?",
+   "pos": "verb",
+   "posL": "Verb · 动词原形（跟在情态动词后面）",
+   "ipa": "/duː/",
+   "mean": "做",
+   "se": "谓语",
+   "lk": [
+    [
+     44,
+     "modal verb · 情态动词"
+    ],
+    [
+     43,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "What can I do? 我能怎么办？"
+  }
+ },
+ "p3": {
+  "0": {
+   "w": "Yes,",
+   "pos": "adv",
+   "posL": "Adverb · 副词（回答：是的）",
+   "ipa": "/jes/",
+   "mean": "是的（规矩是很多）",
+   "se": "独立成分",
+   "lk": [],
+   "ch": "Yes 回应 Alice 的话：是的"
+  },
+  "1": {
+   "w": "there",
+   "pos": "adv",
+   "posL": "There be · 引导词（there be 句型）",
+   "ipa": "/ðeə/",
+   "mean": "（there be：有）",
+   "se": "引导词",
+   "lk": [
+    [
+     2,
+     "predicate · 谓语"
+    ],
+    [
+     4,
+     "subject · 主语",
+     "many rules",
+     "主语"
+    ]
+   ],
+   "ch": "there are + 复数名词：有……"
+  },
+  "2": {
+   "w": "are",
+   "pos": "verb",
+   "posL": "Be Verb · be 动词（一般现在时）",
+   "ipa": "/ɑː/",
+   "mean": "有（there are）",
+   "se": "谓语",
+   "lk": [
+    [
+     1,
+     "introductory word · 引导词"
+    ],
+    [
+     4,
+     "subject · 主语",
+     "many rules",
+     "主语"
+    ]
+   ]
+  },
+  "3": {
+   "w": "many",
+   "pos": "det",
+   "posL": "Quantifier · 数量限定词",
+   "ipa": "/ˈmeni/",
+   "mean": "许多",
+   "se": "限定词",
+   "lk": [
+    [
+     4,
+     "subject · 主语"
+    ]
+   ],
+   "ch": "many + 可数名词复数"
+  },
+  "4": {
+   "w": "rules",
+   "pos": "noun",
+   "posL": "Noun (Plural) · 可数名词复数",
+   "ipa": "/ruːlz/",
+   "mean": "规矩（复数）",
+   "se": "主语",
+   "lk": [
+    [
+     2,
+     "predicate · 谓语"
+    ],
+    [
+     3,
+     "determiner · 限定词"
+    ],
+    [
+     6,
+     "adverbial · 状语",
+     "in life",
+     "状语"
+    ]
+   ]
+  },
+  "5": {
+   "w": "in",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/ɪn/",
+   "mean": "在……里",
+   "se": "介词",
+   "lk": [
+    [
+     6,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     4,
+     "subject · 主语"
+    ]
+   ],
+   "ch": "in life 在生活中"
+  },
+  "6": {
+   "w": "life!",
+   "pos": "noun",
+   "posL": "Noun (Uncountable) · 不可数名词",
+   "ipa": "/laɪf/",
+   "mean": "生活",
+   "se": "介词宾语",
+   "lk": [
+    [
+     5,
+     "preposition · 介词"
+    ]
+   ],
+   "ch": "in life 在生活中"
+  },
+  "7": {
+   "w": "But",
+   "pos": "conj",
+   "posL": "Coordinating Conjunction · 并列连词（表转折）",
+   "ipa": "/bət/",
+   "mean": "但是",
+   "se": "连词",
+   "lk": [
+    [
+     10,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "But 转折：规矩是多，但是……"
+  },
+  "8": {
+   "w": "they",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/ðeɪ/",
+   "mean": "它们（这些规矩）",
+   "se": "主语",
+   "lk": [
+    [
+     9,
+     "modal verb · 情态动词"
+    ],
+    [
+     10,
+     "predicate · 谓语"
+    ],
+    [
+     4,
+     "referent · 指代对象",
+     "rules",
+     "指代对象"
+    ]
+   ]
+  },
+  "9": {
+   "w": "can",
+   "pos": "aux",
+   "posL": "Modal Verb · 情态动词（能做：可以）",
+   "ipa": "/kæn/",
+   "mean": "能",
+   "se": "情态动词",
+   "lk": [
+    [
+     8,
+     "subject · 主语"
+    ],
+    [
+     10,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "can + 动词原形：能做；可以做"
+  },
+  "10": {
+   "w": "help",
+   "pos": "verb",
+   "posL": "Verb · 动词原形（跟在情态动词后面）",
+   "ipa": "/help/",
+   "mean": "帮助",
+   "se": "谓语",
+   "lk": [
+    [
+     9,
+     "modal verb · 情态动词"
+    ],
+    [
+     11,
+     "object · 宾语"
+    ],
+    [
+     16,
+     "object complement · 宾语补足语",
+     "to become a better person",
+     "宾语补足语"
+    ]
+   ],
+   "ch": "help sb (to) do sth 帮助某人做某事"
+  },
+  "11": {
+   "w": "you",
+   "pos": "pron",
+   "posL": "Object Pronoun · 宾格代词",
+   "ipa": "/juː/",
+   "mean": "你（Alice）",
+   "se": "宾语",
+   "lk": [
+    [
+     10,
+     "predicate · 谓语"
+    ],
+    [
+     16,
+     "object complement · 宾语补足语",
+     "to become a better person",
+     "宾语补足语"
+    ]
+   ]
+  },
+  "12": {
+   "w": "to",
+   "pos": "part",
+   "posL": "Infinitive Marker · 不定式符号",
+   "ipa": "/tə/",
+   "mean": "（不定式符号）",
+   "se": "不定式",
+   "lk": [
+    [
+     16,
+     "object complement · 宾语补足语",
+     "to become a better person",
+     "宾语补足语"
+    ],
+    [
+     13,
+     "object complement · 宾语补足语"
+    ]
+   ],
+   "ch": "help sb to do sth 帮助某人做某事（to 可以省略）"
+  },
+  "13": {
+   "w": "become",
+   "pos": "verb",
+   "posL": "Linking Verb · 系动词原形（不定式）",
+   "ipa": "/bɪˈkʌm/",
+   "mean": "成为；变成",
+   "se": "宾语补足语",
+   "lk": [
+    [
+     12,
+     "infinitive · 不定式"
+    ],
+    [
+     10,
+     "predicate · 谓语"
+    ],
+    [
+     16,
+     "predicative · 表语",
+     "a better person",
+     "表语"
+    ]
+   ],
+   "ch": "become + 名词 / 形容词：成为……；变得……",
+   "wb": "become → became（过去式）"
+  },
+  "14": {
+   "w": "a",
+   "pos": "det",
+   "posL": "Indefinite Article · 不定冠词",
+   "ipa": "/ə/",
+   "mean": "一个",
+   "se": "冠词",
+   "lk": [
+    [
+     16,
+     "predicative · 表语"
+    ]
+   ]
+  },
+  "15": {
+   "w": "better",
+   "pos": "adj",
+   "posL": "Adjective (Comparative) · 形容词比较级",
+   "ipa": "/ˈbetə/",
+   "mean": "更好的",
+   "se": "定语",
+   "lk": [
+    [
+     16,
+     "predicative · 表语"
+    ],
+    [
+     14,
+     "article · 冠词"
+    ]
+   ],
+   "ch": "a better person 一个更好的人",
+   "wb": "good → better（比较级）"
+  },
+  "16": {
+   "w": "person.",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/ˈpɜːsn/",
+   "mean": "人",
+   "se": "表语",
+   "lk": [
+    [
+     13,
+     "object complement · 宾语补足语"
+    ],
+    [
+     15,
+     "attribute · 定语"
+    ]
+   ],
+   "ch": "become a better person 成为更好的人"
+  }
+ },
+ "p4": {
+  "0": {
+   "w": "You",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/juː/",
+   "mean": "你（Alice）",
+   "se": "主语",
+   "lk": [
+    [
+     1,
+     "modal verb · 情态动词"
+    ],
+    [
+     2,
+     "linking verb · 系动词"
+    ]
+   ]
+  },
+  "1": {
+   "w": "mustn’t",
+   "pos": "aux",
+   "posL": "Modal Verb · 情态动词（不许做：禁止）",
+   "ipa": "/ˈmʌsnt/",
+   "mean": "禁止；一定不要",
+   "se": "情态动词",
+   "lk": [
+    [
+     0,
+     "subject · 主语"
+    ],
+    [
+     2,
+     "linking verb · 系动词"
+    ]
+   ],
+   "ch": "mustn’t + 动词原形：禁止做（比 can’t 语气更强）",
+   "wb": "mustn’t = must not，第一个 t 不发音"
+  },
+  "2": {
+   "w": "be",
+   "pos": "verb",
+   "posL": "Linking Verb · 系动词原形（跟在情态动词后面）",
+   "ipa": "/bi/",
+   "mean": "是（be late：迟到）",
+   "se": "系动词",
+   "lk": [
+    [
+     1,
+     "modal verb · 情态动词"
+    ],
+    [
+     3,
+     "predicative · 表语"
+    ]
+   ],
+   "ch": "be late for … 做……迟到"
+  },
+  "3": {
+   "w": "late",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/leɪt/",
+   "mean": "迟到的",
+   "se": "表语",
+   "lk": [
+    [
+     2,
+     "linking verb · 系动词"
+    ],
+    [
+     5,
+     "adverbial · 状语",
+     "for class",
+     "状语"
+    ]
+   ],
+   "ch": "be late for class 上课迟到"
+  },
+  "4": {
+   "w": "for",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/fə/",
+   "mean": "（be late for：做……迟到）",
+   "se": "介词",
+   "lk": [
+    [
+     5,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     3,
+     "predicative · 表语"
+    ]
+   ],
+   "ch": "be late for class 上课迟到"
+  },
+  "5": {
+   "w": "class.",
+   "pos": "noun",
+   "posL": "Noun (Uncountable) · 不可数名词",
+   "ipa": "/klɑːs/",
+   "mean": "上课；课",
+   "se": "介词宾语",
+   "lk": [
+    [
+     4,
+     "preposition · 介词"
+    ]
+   ],
+   "ch": "be late for class 上课迟到（class 前不加冠词）"
+  },
+  "6": {
+   "w": "That",
+   "pos": "pron",
+   "posL": "Demonstrative Pronoun · 指示代词",
+   "ipa": "/ðæt/",
+   "mean": "那（指不迟到这件事）",
+   "se": "主语",
+   "lk": [
+    [
+     7,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "That 指前面那句：不迟到"
+  },
+  "7": {
+   "w": "shows",
+   "pos": "verb",
+   "posL": "Verb (Present Tense, Third Person Singular) · 动词第三人称单数（一般现在时）",
+   "ipa": "/ʃəʊz/",
+   "mean": "表明；显示",
+   "se": "谓语",
+   "lk": [
+    [
+     6,
+     "subject · 主语"
+    ],
+    [
+     8,
+     "object · 宾语"
+    ],
+    [
+     13,
+     "attribute · 定语",
+     "for your class and teacher",
+     "定语"
+    ]
+   ],
+   "ch": "show respect for … 表示对……的尊重",
+   "wb": "第三人称单数：show → shows"
+  },
+  "8": {
+   "w": "respect",
+   "pos": "noun",
+   "posL": "Noun (Uncountable) · 不可数名词",
+   "ipa": "/rɪˈspekt/",
+   "mean": "尊重",
+   "se": "宾语",
+   "lk": [
+    [
+     7,
+     "predicate · 谓语"
+    ],
+    [
+     13,
+     "attribute · 定语",
+     "for your class and teacher",
+     "定语"
+    ]
+   ],
+   "ch": "respect for … 对……的尊重"
+  },
+  "9": {
+   "w": "for",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/fə/",
+   "mean": "对……",
+   "se": "介词",
+   "lk": [
+    [
+     13,
+     "object of a preposition · 介词宾语",
+     "your class and teacher",
+     "介词宾语"
+    ],
+    [
+     8,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "respect for sb 对某人的尊重"
+  },
+  "10": {
+   "w": "your",
+   "pos": "det",
+   "posL": "Possessive Determiner · 形容词性物主代词",
+   "ipa": "/jɔː/",
+   "mean": "你的",
+   "se": "限定词",
+   "lk": [
+    [
+     11,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     13,
+     "object of a preposition · 介词宾语"
+    ]
+   ]
+  },
+  "11": {
+   "w": "class",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/klɑːs/",
+   "mean": "班级；全班同学",
+   "se": "介词宾语",
+   "lk": [
+    [
+     9,
+     "preposition · 介词"
+    ],
+    [
+     10,
+     "determiner · 限定词"
+    ]
+   ],
+   "ch": "这里的 class 指全班同学（和上一句“上课”的 class 不一样）"
+  },
+  "12": {
+   "w": "and",
+   "pos": "conj",
+   "posL": "Coordinating Conjunction · 并列连词",
+   "ipa": "/ənd/",
+   "mean": "和",
+   "se": "连词",
+   "lk": [
+    [
+     11,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     13,
+     "object of a preposition · 介词宾语"
+    ]
+   ]
+  },
+  "13": {
+   "w": "teacher.",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/ˈtiːtʃə/",
+   "mean": "老师",
+   "se": "介词宾语",
+   "lk": [
+    [
+     9,
+     "preposition · 介词"
+    ],
+    [
+     10,
+     "determiner · 限定词"
+    ]
+   ],
+   "wb": "teach（教）+ -er（……的人）→ teacher"
+  },
+  "14": {
+   "w": "You",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/juː/",
+   "mean": "你（Alice）",
+   "se": "主语",
+   "lk": [
+    [
+     15,
+     "modal verb · 情态动词"
+    ],
+    [
+     16,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "15": {
+   "w": "can’t",
+   "pos": "aux",
+   "posL": "Modal Verb · 情态动词（不能做：不可以）",
+   "ipa": "/kɑːnt/",
+   "mean": "不能（不被允许）",
+   "se": "情态动词",
+   "lk": [
+    [
+     14,
+     "subject · 主语"
+    ],
+    [
+     16,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "can’t + 动词原形：不能做（不被允许）",
+   "wb": "can’t = can not（cannot）"
+  },
+  "16": {
+   "w": "use",
+   "pos": "verb",
+   "posL": "Verb · 动词原形（跟在情态动词后面）",
+   "ipa": "/juːz/",
+   "mean": "使用",
+   "se": "谓语",
+   "lk": [
+    [
+     15,
+     "modal verb · 情态动词"
+    ],
+    [
+     18,
+     "object · 宾语",
+     "your phone",
+     "宾语"
+    ],
+    [
+     20,
+     "adverbial · 状语",
+     "in class",
+     "状语"
+    ],
+    [
+     27,
+     "reason adverbial · 原因状语",
+     "because you need to focus on learning",
+     "原因状语"
+    ]
+   ]
+  },
+  "17": {
+   "w": "your",
+   "pos": "det",
+   "posL": "Possessive Determiner · 形容词性物主代词",
+   "ipa": "/jɔː/",
+   "mean": "你的",
+   "se": "限定词",
+   "lk": [
+    [
+     18,
+     "object · 宾语"
+    ]
+   ]
+  },
+  "18": {
+   "w": "phone",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/fəʊn/",
+   "mean": "手机",
+   "se": "宾语",
+   "lk": [
+    [
+     16,
+     "predicate · 谓语"
+    ],
+    [
+     17,
+     "determiner · 限定词"
+    ]
+   ]
+  },
+  "19": {
+   "w": "in",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/ɪn/",
+   "mean": "在（课上）",
+   "se": "介词",
+   "lk": [
+    [
+     20,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     16,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "in class 在课上"
+  },
+  "20": {
+   "w": "class",
+   "pos": "noun",
+   "posL": "Noun (Uncountable) · 不可数名词",
+   "ipa": "/klɑːs/",
+   "mean": "课；上课",
+   "se": "介词宾语",
+   "lk": [
+    [
+     19,
+     "preposition · 介词"
+    ]
+   ],
+   "ch": "in class 在课上"
+  },
+  "21": {
+   "w": "because",
+   "pos": "conj",
+   "posL": "Subordinating Conjunction · 从属连词（引出原因状语从句）",
+   "ipa": "/bɪˈkɒz/",
+   "mean": "因为",
+   "se": "连词",
+   "lk": [
+    [
+     16,
+     "predicate · 谓语"
+    ],
+    [
+     27,
+     "reason adverbial · 原因状语",
+     "because you need to focus on learning",
+     "原因状语"
+    ]
+   ],
+   "ch": "because 引出原因，回答 Why"
+  },
+  "22": {
+   "w": "you",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/juː/",
+   "mean": "你（Alice）",
+   "se": "主语",
+   "lk": [
+    [
+     23,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "23": {
+   "w": "need",
+   "pos": "verb",
+   "posL": "Verb (Present Tense) · 动词（一般现在时）",
+   "ipa": "/niːd/",
+   "mean": "需要",
+   "se": "谓语",
+   "lk": [
+    [
+     22,
+     "subject · 主语"
+    ],
+    [
+     25,
+     "object · 宾语",
+     "to focus",
+     "宾语"
+    ]
+   ],
+   "ch": "need to do 需要做某事"
+  },
+  "24": {
+   "w": "to",
+   "pos": "part",
+   "posL": "Infinitive Marker · 不定式符号",
+   "ipa": "/tə/",
+   "mean": "（不定式符号）",
+   "se": "不定式",
+   "lk": [
+    [
+     25,
+     "object · 宾语",
+     "to focus",
+     "宾语"
+    ],
+    [
+     23,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "need to do 需要做某事"
+  },
+  "25": {
+   "w": "focus",
+   "pos": "verb",
+   "posL": "Verb · 动词原形（不定式）",
+   "ipa": "/ˈfəʊkəs/",
+   "mean": "集中（注意力）；专心",
+   "se": "宾语",
+   "lk": [
+    [
+     24,
+     "infinitive · 不定式"
+    ],
+    [
+     23,
+     "predicate · 谓语"
+    ],
+    [
+     27,
+     "adverbial · 状语",
+     "on learning",
+     "状语"
+    ]
+   ],
+   "ch": "focus on … 把注意力集中在……上",
+   "wb": "名词也是 focus（焦点）"
+  },
+  "26": {
+   "w": "on",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/ɒn/",
+   "mean": "（focus on：集中在……上）",
+   "se": "介词",
+   "lk": [
+    [
+     27,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     25,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "focus on learning 专心学习"
+  },
+  "27": {
+   "w": "learning.",
+   "pos": "noun",
+   "posL": "Noun (Uncountable) · 不可数名词",
+   "ipa": "/ˈlɜːnɪŋ/",
+   "mean": "学习",
+   "se": "介词宾语",
+   "lk": [
+    [
+     26,
+     "preposition · 介词"
+    ]
+   ],
+   "ch": "focus on learning 专心学习",
+   "wb": "learn → learning（学习这件事）"
+  },
+  "28": {
+   "w": "You",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/juː/",
+   "mean": "你（Alice）",
+   "se": "主语",
+   "lk": [
+    [
+     29,
+     "modal verb · 情态动词",
+     "have to",
+     "情态动词"
+    ],
+    [
+     31,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "29": {
+   "w": "have",
+   "pos": "aux",
+   "posL": "Modal Verb Phrase · 情态动词短语 have to（必须做：不得不）",
+   "ipa": "/hæv/",
+   "mean": "必须；不得不",
+   "se": "情态动词",
+   "lk": [
+    [
+     28,
+     "subject · 主语"
+    ],
+    [
+     29,
+     "modal verb · 情态动词",
+     "have to",
+     "情态动词"
+    ],
+    [
+     31,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "have to + 动词原形：必须做（不做不行，别的事得等它）"
+  },
+  "30": {
+   "w": "to",
+   "pos": "aux",
+   "posL": "Part of have to · have to 的一部分",
+   "ipa": "/tə/",
+   "mean": "（have to：必须）",
+   "se": "情态动词",
+   "lk": [
+    [
+     29,
+     "modal verb · 情态动词",
+     "have to",
+     "情态动词"
+    ],
+    [
+     31,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "have to + 动词原形：必须做（不做不行，别的事得等它）"
+  },
+  "31": {
+   "w": "wear",
+   "pos": "verb",
+   "posL": "Verb · 动词原形（跟在情态动词后面）",
+   "ipa": "/weə/",
+   "mean": "穿",
+   "se": "谓语",
+   "lk": [
+    [
+     29,
+     "modal verb · 情态动词",
+     "have to",
+     "情态动词"
+    ],
+    [
+     33,
+     "object · 宾语",
+     "a uniform",
+     "宾语"
+    ],
+    [
+     38,
+     "reason adverbial · 原因状语",
+     "because it builds school spirit",
+     "原因状语"
+    ]
+   ],
+   "ch": "wear a uniform 穿校服"
+  },
+  "32": {
+   "w": "a",
+   "pos": "det",
+   "posL": "Indefinite Article · 不定冠词",
+   "ipa": "/ə/",
+   "mean": "一（套）",
+   "se": "冠词",
+   "lk": [
+    [
+     33,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "a uniform：uniform 以辅音 /j/ 开头，用 a 不用 an"
+  },
+  "33": {
+   "w": "uniform",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/ˈjuːnɪfɔːm/",
+   "mean": "校服",
+   "se": "宾语",
+   "lk": [
+    [
+     31,
+     "predicate · 谓语"
+    ],
+    [
+     32,
+     "article · 冠词"
+    ]
+   ],
+   "ch": "wear a uniform 穿校服",
+   "wb": "uni-（一）+ form（样子）→ 大家一个样子"
+  },
+  "34": {
+   "w": "because",
+   "pos": "conj",
+   "posL": "Subordinating Conjunction · 从属连词（引出原因状语从句）",
+   "ipa": "/bɪˈkɒz/",
+   "mean": "因为",
+   "se": "连词",
+   "lk": [
+    [
+     31,
+     "predicate · 谓语"
+    ],
+    [
+     38,
+     "reason adverbial · 原因状语",
+     "because it builds school spirit",
+     "原因状语"
+    ]
+   ],
+   "ch": "because 引出原因，回答 Why"
+  },
+  "35": {
+   "w": "it",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/ɪt/",
+   "mean": "它（校服）",
+   "se": "主语",
+   "lk": [
+    [
+     36,
+     "predicate · 谓语"
+    ],
+    [
+     33,
+     "referent · 指代对象",
+     "uniform",
+     "指代对象"
+    ]
+   ]
+  },
+  "36": {
+   "w": "builds",
+   "pos": "verb",
+   "posL": "Verb (Present Tense, Third Person Singular) · 动词第三人称单数（一般现在时）",
+   "ipa": "/bɪldz/",
+   "mean": "建立；培养",
+   "se": "谓语",
+   "lk": [
+    [
+     35,
+     "subject · 主语"
+    ],
+    [
+     38,
+     "object · 宾语",
+     "school spirit",
+     "宾语"
+    ]
+   ],
+   "ch": "build school spirit 培养学校精神",
+   "wb": "第三人称单数：build → builds"
+  },
+  "37": {
+   "w": "school",
+   "pos": "noun",
+   "posL": "Noun as Modifier · 名词作定语",
+   "ipa": "/skuːl/",
+   "mean": "学校的",
+   "se": "定语",
+   "lk": [
+    [
+     38,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "school spirit 学校精神（大家都是这所学校的一员）"
+  },
+  "38": {
+   "w": "spirit.",
+   "pos": "noun",
+   "posL": "Noun (Uncountable) · 不可数名词",
+   "ipa": "/ˈspɪrɪt/",
+   "mean": "精神",
+   "se": "宾语",
+   "lk": [
+    [
+     36,
+     "predicate · 谓语"
+    ],
+    [
+     37,
+     "attribute · 定语"
+    ]
+   ],
+   "ch": "school spirit 学校精神"
+  }
+ },
+ "p5": {
+  "0": {
+   "w": "You",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/juː/",
+   "mean": "你（Alice）",
+   "se": "主语",
+   "lk": [
+    [
+     1,
+     "modal verb · 情态动词"
+    ],
+    [
+     3,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "1": {
+   "w": "can",
+   "pos": "aux",
+   "posL": "Modal Verb · 情态动词（能做：可以）",
+   "ipa": "/kæn/",
+   "mean": "可以；能",
+   "se": "情态动词",
+   "lk": [
+    [
+     0,
+     "subject · 主语"
+    ],
+    [
+     3,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "can + 动词原形：能做；可以做"
+  },
+  "2": {
+   "w": "also",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/ˈɔːlsəʊ/",
+   "mean": "也",
+   "se": "状语",
+   "lk": [
+    [
+     3,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "also 放在情态动词后、实义动词前"
+  },
+  "3": {
+   "w": "think",
+   "pos": "verb",
+   "posL": "Verb · 动词原形（跟在情态动词后面）",
+   "ipa": "/θɪŋk/",
+   "mean": "想（think about：想一想）",
+   "se": "谓语",
+   "lk": [
+    [
+     1,
+     "modal verb · 情态动词"
+    ],
+    [
+     6,
+     "adverbial · 状语",
+     "about the things",
+     "状语"
+    ]
+   ],
+   "ch": "think about … 想一想……；考虑……"
+  },
+  "4": {
+   "w": "about",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/əˈbaʊt/",
+   "mean": "关于",
+   "se": "介词",
+   "lk": [
+    [
+     6,
+     "object of a preposition · 介词宾语",
+     "the things",
+     "介词宾语"
+    ],
+    [
+     3,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "think about … 想一想……"
+  },
+  "5": {
+   "w": "the",
+   "pos": "det",
+   "posL": "Definite Article · 定冠词",
+   "ipa": "/ðə/",
+   "mean": "（特指：后面说的你能做的那些）",
+   "se": "冠词",
+   "lk": [
+    [
+     6,
+     "object of a preposition · 介词宾语"
+    ]
+   ]
+  },
+  "6": {
+   "w": "things",
+   "pos": "noun",
+   "posL": "Noun (Plural) · 可数名词复数",
+   "ipa": "/θɪŋz/",
+   "mean": "事情（复数）",
+   "se": "介词宾语",
+   "lk": [
+    [
+     4,
+     "preposition · 介词"
+    ],
+    [
+     5,
+     "article · 冠词"
+    ],
+    [
+     9,
+     "relative clause · 定语从句",
+     "you can do",
+     "定语从句"
+    ]
+   ],
+   "ch": "the things (that) you can do 你能做的事（that 省略了）"
+  },
+  "7": {
+   "w": "you",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/juː/",
+   "mean": "你（Alice）",
+   "se": "主语",
+   "lk": [
+    [
+     8,
+     "modal verb · 情态动词"
+    ],
+    [
+     9,
+     "predicate · 谓语"
+    ],
+    [
+     9,
+     "relative clause · 定语从句",
+     "you can do",
+     "定语从句"
+    ]
+   ],
+   "ch": "you can do 修饰 things：哪些事？你能做的事"
+  },
+  "8": {
+   "w": "can",
+   "pos": "aux",
+   "posL": "Modal Verb · 情态动词（能做：可以）",
+   "ipa": "/kæn/",
+   "mean": "能；可以",
+   "se": "情态动词",
+   "lk": [
+    [
+     7,
+     "subject · 主语"
+    ],
+    [
+     9,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "can + 动词原形：能做；可以做"
+  },
+  "9": {
+   "w": "do!",
+   "pos": "verb",
+   "posL": "Verb · 动词原形（跟在情态动词后面）",
+   "ipa": "/duː/",
+   "mean": "做",
+   "se": "谓语",
+   "lk": [
+    [
+     8,
+     "modal verb · 情态动词"
+    ],
+    [
+     6,
+     "antecedent · 先行词",
+     "things",
+     "先行词"
+    ]
+   ],
+   "ch": "the things you can do 你能做的事"
+  },
+  "10": {
+   "w": "You",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/juː/",
+   "mean": "你（Alice）",
+   "se": "主语",
+   "lk": [
+    [
+     11,
+     "modal verb · 情态动词"
+    ],
+    [
+     12,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "11": {
+   "w": "can",
+   "pos": "aux",
+   "posL": "Modal Verb · 情态动词（能做：可以）",
+   "ipa": "/kæn/",
+   "mean": "可以；能",
+   "se": "情态动词",
+   "lk": [
+    [
+     10,
+     "subject · 主语"
+    ],
+    [
+     12,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "can + 动词原形：能做；可以做"
+  },
+  "12": {
+   "w": "use",
+   "pos": "verb",
+   "posL": "Verb · 动词原形（跟在情态动词后面）",
+   "ipa": "/juːz/",
+   "mean": "使用",
+   "se": "谓语",
+   "lk": [
+    [
+     11,
+     "modal verb · 情态动词"
+    ],
+    [
+     14,
+     "object · 宾语",
+     "your phone",
+     "宾语"
+    ],
+    [
+     16,
+     "place adverbial · 地点状语",
+     "at home",
+     "地点状语"
+    ]
+   ]
+  },
+  "13": {
+   "w": "your",
+   "pos": "det",
+   "posL": "Possessive Determiner · 形容词性物主代词",
+   "ipa": "/jɔː/",
+   "mean": "你的",
+   "se": "限定词",
+   "lk": [
+    [
+     14,
+     "object · 宾语"
+    ]
+   ]
+  },
+  "14": {
+   "w": "phone",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/fəʊn/",
+   "mean": "手机",
+   "se": "宾语",
+   "lk": [
+    [
+     12,
+     "predicate · 谓语"
+    ],
+    [
+     13,
+     "determiner · 限定词"
+    ]
+   ]
+  },
+  "15": {
+   "w": "at",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/ət/",
+   "mean": "在",
+   "se": "介词",
+   "lk": [
+    [
+     16,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     12,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "at home 在家"
+  },
+  "16": {
+   "w": "home.",
+   "pos": "noun",
+   "posL": "Noun (Uncountable) · 不可数名词",
+   "ipa": "/həʊm/",
+   "mean": "家",
+   "se": "介词宾语",
+   "lk": [
+    [
+     15,
+     "preposition · 介词"
+    ]
+   ],
+   "ch": "at home 在家（home 前不加冠词）"
+  },
+  "17": {
+   "w": "You",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/juː/",
+   "mean": "你（Alice）",
+   "se": "主语",
+   "lk": [
+    [
+     18,
+     "modal verb · 情态动词"
+    ],
+    [
+     19,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "18": {
+   "w": "can",
+   "pos": "aux",
+   "posL": "Modal Verb · 情态动词（能做：可以）",
+   "ipa": "/kæn/",
+   "mean": "可以；能",
+   "se": "情态动词",
+   "lk": [
+    [
+     17,
+     "subject · 主语"
+    ],
+    [
+     19,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "can + 动词原形：能做；可以做"
+  },
+  "19": {
+   "w": "relax",
+   "pos": "verb",
+   "posL": "Verb · 动词原形（跟在情态动词后面）",
+   "ipa": "/rɪˈlæks/",
+   "mean": "放松；休息",
+   "se": "谓语",
+   "lk": [
+    [
+     18,
+     "modal verb · 情态动词"
+    ],
+    [
+     24,
+     "time adverbial · 时间状语",
+     "after you finish your homework",
+     "时间状语"
+    ]
+   ],
+   "ch": "relax after … 在……之后放松"
+  },
+  "20": {
+   "w": "after",
+   "pos": "conj",
+   "posL": "Subordinating Conjunction · 从属连词（引出时间状语从句）",
+   "ipa": "/ˈɑːftə/",
+   "mean": "在……之后",
+   "se": "连词",
+   "lk": [
+    [
+     19,
+     "predicate · 谓语"
+    ],
+    [
+     24,
+     "time adverbial · 时间状语",
+     "after you finish your homework",
+     "时间状语"
+    ]
+   ],
+   "ch": "after 引出时间状语从句：先写完作业，再放松"
+  },
+  "21": {
+   "w": "you",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/juː/",
+   "mean": "你（Alice）",
+   "se": "主语",
+   "lk": [
+    [
+     22,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "22": {
+   "w": "finish",
+   "pos": "verb",
+   "posL": "Verb (Present Tense) · 动词（一般现在时）",
+   "ipa": "/ˈfɪnɪʃ/",
+   "mean": "完成；做完",
+   "se": "谓语",
+   "lk": [
+    [
+     21,
+     "subject · 主语"
+    ],
+    [
+     24,
+     "object · 宾语",
+     "your homework",
+     "宾语"
+    ]
+   ],
+   "ch": "finish your homework 做完作业"
+  },
+  "23": {
+   "w": "your",
+   "pos": "det",
+   "posL": "Possessive Determiner · 形容词性物主代词",
+   "ipa": "/jɔː/",
+   "mean": "你的",
+   "se": "限定词",
+   "lk": [
+    [
+     24,
+     "object · 宾语"
+    ]
+   ]
+  },
+  "24": {
+   "w": "homework.",
+   "pos": "noun",
+   "posL": "Noun (Uncountable) · 不可数名词",
+   "ipa": "/ˈhəʊmwɜːk/",
+   "mean": "家庭作业",
+   "se": "宾语",
+   "lk": [
+    [
+     22,
+     "predicate · 谓语"
+    ],
+    [
+     23,
+     "determiner · 限定词"
+    ]
+   ]
+  },
+  "25": {
+   "w": "And",
+   "pos": "conj",
+   "posL": "Coordinating Conjunction · 并列连词",
+   "ipa": "/ənd/",
+   "mean": "而且",
+   "se": "连词",
+   "lk": [
+    [
+     28,
+     "predicate · 谓语",
+     "hang out",
+     "谓语"
+    ]
+   ]
+  },
+  "26": {
+   "w": "you",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/juː/",
+   "mean": "你（Alice）",
+   "se": "主语",
+   "lk": [
+    [
+     27,
+     "modal verb · 情态动词"
+    ],
+    [
+     28,
+     "predicate · 谓语",
+     "hang out",
+     "谓语"
+    ]
+   ]
+  },
+  "27": {
+   "w": "can",
+   "pos": "aux",
+   "posL": "Modal Verb · 情态动词（能做：可以）",
+   "ipa": "/kæn/",
+   "mean": "可以；能",
+   "se": "情态动词",
+   "lk": [
+    [
+     26,
+     "subject · 主语"
+    ],
+    [
+     28,
+     "predicate · 谓语",
+     "hang out",
+     "谓语"
+    ]
+   ],
+   "ch": "can + 动词原形：能做；可以做"
+  },
+  "28": {
+   "w": "hang",
+   "pos": "verb",
+   "posL": "Verb · 动词原形（跟在情态动词后面）",
+   "ipa": "/hæŋ/",
+   "mean": "（hang out：出去玩）",
+   "se": "谓语",
+   "lk": [
+    [
+     29,
+     "particle · 小品词"
+    ],
+    [
+     27,
+     "modal verb · 情态动词"
+    ],
+    [
+     31,
+     "adverbial · 状语",
+     "with friends",
+     "状语"
+    ],
+    [
+     33,
+     "time adverbial · 时间状语",
+     "at weekends",
+     "时间状语"
+    ]
+   ],
+   "ch": "hang out (with sb) 和（某人）出去玩；闲逛"
+  },
+  "29": {
+   "w": "out",
+   "pos": "adv",
+   "posL": "Particle · 小品词",
+   "ipa": "/aʊt/",
+   "mean": "（hang out 里的 out：出去）",
+   "se": "小品词",
+   "lk": [
+    [
+     28,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "hang out (with sb) 和（某人）出去玩；闲逛"
+  },
+  "30": {
+   "w": "with",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/wɪð/",
+   "mean": "和……一起",
+   "se": "介词",
+   "lk": [
+    [
+     31,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     28,
+     "predicate · 谓语",
+     "hang out",
+     "谓语"
+    ]
+   ],
+   "ch": "hang out (with sb) 和（某人）出去玩；闲逛"
+  },
+  "31": {
+   "w": "friends",
+   "pos": "noun",
+   "posL": "Noun (Plural) · 可数名词复数",
+   "ipa": "/frendz/",
+   "mean": "朋友（复数）",
+   "se": "介词宾语",
+   "lk": [
+    [
+     30,
+     "preposition · 介词"
+    ]
+   ]
+  },
+  "32": {
+   "w": "at",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/ət/",
+   "mean": "在（周末）",
+   "se": "介词",
+   "lk": [
+    [
+     33,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     28,
+     "predicate · 谓语",
+     "hang out",
+     "谓语"
+    ]
+   ],
+   "ch": "at weekends 在周末（英式；美式说 on weekends）"
+  },
+  "33": {
+   "w": "weekends!",
+   "pos": "noun",
+   "posL": "Noun (Plural) · 可数名词复数",
+   "ipa": "/ˌwiːkˈendz/",
+   "mean": "周末（复数）",
+   "se": "介词宾语",
+   "lk": [
+    [
+     32,
+     "preposition · 介词"
+    ]
+   ],
+   "ch": "at weekends 在周末",
+   "wb": "week（周）+ end（末尾）→ weekend（周六和周日）"
+  }
+ },
+ "p6": {
+  "0": {
+   "w": "I",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/aɪ/",
+   "mean": "我（Dr Know）",
+   "se": "主语",
+   "lk": [
+    [
+     1,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "1": {
+   "w": "know",
+   "pos": "verb",
+   "posL": "Verb (Present Tense) · 动词（一般现在时）",
+   "ipa": "/nəʊ/",
+   "mean": "知道",
+   "se": "谓语",
+   "lk": [
+    [
+     0,
+     "subject · 主语"
+    ],
+    [
+     3,
+     "object clause · 宾语从句",
+     "it’s hard",
+     "宾语从句"
+    ]
+   ],
+   "ch": "I know (that) …：我知道……"
+  },
+  "2": {
+   "w": "it’s",
+   "pos": "pron",
+   "posL": "Pronoun + be · it is 的缩写",
+   "ipa": "/ɪts/",
+   "mean": "它是（it is）",
+   "se": "主语＋系动词",
+   "lk": [
+    [
+     3,
+     "predicative · 表语"
+    ]
+   ],
+   "ch": "it’s = it is；it 指守这么多规矩这件事"
+  },
+  "3": {
+   "w": "hard,",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/hɑːd/",
+   "mean": "难的；不容易的",
+   "se": "表语",
+   "lk": [
+    [
+     2,
+     "subject + linking verb · 主语＋系动词"
+    ]
+   ],
+   "ch": "it’s hard 这不容易"
+  },
+  "4": {
+   "w": "but",
+   "pos": "conj",
+   "posL": "Coordinating Conjunction · 并列连词（表转折）",
+   "ipa": "/bət/",
+   "mean": "但是",
+   "se": "连词",
+   "lk": [
+    [
+     1,
+     "predicate · 谓语"
+    ],
+    [
+     7,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "but 表示转折"
+  },
+  "5": {
+   "w": "rules",
+   "pos": "noun",
+   "posL": "Noun (Plural) · 可数名词复数",
+   "ipa": "/ruːlz/",
+   "mean": "规矩（复数）",
+   "se": "主语",
+   "lk": [
+    [
+     6,
+     "modal verb · 情态动词"
+    ],
+    [
+     7,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "6": {
+   "w": "can",
+   "pos": "aux",
+   "posL": "Modal Verb · 情态动词（能做：可以）",
+   "ipa": "/kæn/",
+   "mean": "能",
+   "se": "情态动词",
+   "lk": [
+    [
+     5,
+     "subject · 主语"
+    ],
+    [
+     7,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "can + 动词原形：能做；可以做"
+  },
+  "7": {
+   "w": "help",
+   "pos": "verb",
+   "posL": "Verb · 动词原形（跟在情态动词后面）",
+   "ipa": "/help/",
+   "mean": "帮助",
+   "se": "谓语",
+   "lk": [
+    [
+     6,
+     "modal verb · 情态动词"
+    ],
+    [
+     9,
+     "object · 宾语",
+     "to make",
+     "宾语"
+    ]
+   ],
+   "ch": "help (to) do sth 帮助做某事"
+  },
+  "8": {
+   "w": "to",
+   "pos": "part",
+   "posL": "Infinitive Marker · 不定式符号",
+   "ipa": "/tə/",
+   "mean": "（不定式符号）",
+   "se": "不定式",
+   "lk": [
+    [
+     9,
+     "object · 宾语",
+     "to make",
+     "宾语"
+    ],
+    [
+     7,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "help to do sth 帮助做某事（to 可以省略）"
+  },
+  "9": {
+   "w": "make",
+   "pos": "verb",
+   "posL": "Verb · 动词原形（不定式）",
+   "ipa": "/meɪk/",
+   "mean": "使；让（变得……）",
+   "se": "宾语",
+   "lk": [
+    [
+     8,
+     "infinitive · 不定式"
+    ],
+    [
+     11,
+     "object · 宾语",
+     "the world",
+     "宾语"
+    ],
+    [
+     12,
+     "object complement · 宾语补足语"
+    ]
+   ],
+   "ch": "make + 宾语 + 形容词：使……变得……"
+  },
+  "10": {
+   "w": "the",
+   "pos": "det",
+   "posL": "Definite Article · 定冠词",
+   "ipa": "/ðə/",
+   "mean": "（the world：世界，前面用 the）",
+   "se": "冠词",
+   "lk": [
+    [
+     11,
+     "object · 宾语"
+    ]
+   ]
+  },
+  "11": {
+   "w": "world",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/wɜːld/",
+   "mean": "世界",
+   "se": "宾语",
+   "lk": [
+    [
+     9,
+     "object · 宾语"
+    ],
+    [
+     10,
+     "article · 冠词"
+    ],
+    [
+     12,
+     "object complement · 宾语补足语"
+    ]
+   ],
+   "ch": "make the world better 让世界变得更好"
+  },
+  "12": {
+   "w": "better.",
+   "pos": "adj",
+   "posL": "Adjective (Comparative) · 形容词比较级",
+   "ipa": "/ˈbetə/",
+   "mean": "更好的",
+   "se": "宾语补足语",
+   "lk": [
+    [
+     11,
+     "object · 宾语"
+    ],
+    [
+     9,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "make the world better 让世界变得更好",
+   "wb": "good → better（比较级）"
+  },
+  "13": {
+   "w": "Remember:",
+   "pos": "verb",
+   "posL": "Verb · 动词原形（祈使句）",
+   "ipa": "/rɪˈmembə/",
+   "mean": "记住",
+   "se": "谓语",
+   "lk": [
+    [
+     15,
+     "object · 宾语",
+     "No rules no order",
+     "宾语"
+    ]
+   ],
+   "ch": "祈使句：动词原形开头，叫对方记住；冒号后面是要记住的话"
+  },
+  "14": {
+   "w": "No",
+   "pos": "det",
+   "posL": "Determiner · 限定词（no：没有）",
+   "ipa": "/nəʊ/",
+   "mean": "没有",
+   "se": "限定词",
+   "lk": [
+    [
+     15,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "No rules, no order! 没有规矩，不成方圆（直译：没有规则，就没有秩序）"
+  },
+  "15": {
+   "w": "rules,",
+   "pos": "noun",
+   "posL": "Noun (Plural) · 可数名词复数",
+   "ipa": "/ruːlz/",
+   "mean": "规矩（复数）",
+   "se": "宾语",
+   "lk": [
+    [
+     14,
+     "determiner · 限定词"
+    ],
+    [
+     13,
+     "predicate · 谓语"
+    ],
+    [
+     15,
+     "object · 宾语",
+     "No rules no order",
+     "宾语"
+    ]
+   ],
+   "ch": "No rules, no order! 没有规矩，不成方圆"
+  },
+  "16": {
+   "w": "no",
+   "pos": "det",
+   "posL": "Determiner · 限定词（no：没有）",
+   "ipa": "/nəʊ/",
+   "mean": "没有",
+   "se": "限定词",
+   "lk": [
+    [
+     17,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "No rules, no order! 没有规矩，不成方圆"
+  },
+  "17": {
+   "w": "order!",
+   "pos": "noun",
+   "posL": "Noun (Uncountable) · 不可数名词",
+   "ipa": "/ˈɔːdə/",
+   "mean": "秩序",
+   "se": "宾语",
+   "lk": [
+    [
+     16,
+     "determiner · 限定词"
+    ],
+    [
+     13,
+     "predicate · 谓语"
+    ],
+    [
+     15,
+     "object · 宾语",
+     "No rules no order",
+     "宾语"
+    ]
+   ],
+   "ch": "No rules, no order! 没有规矩，不成方圆",
+   "wb": "order 还有“顺序；命令”的意思，这里是“秩序”"
+  }
+ }
+}

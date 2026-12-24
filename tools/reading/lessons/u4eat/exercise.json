@@ -1,0 +1,98 @@
+{
+ "ideas": [],
+ "tf": [],
+ "notes": [
+  "Healthy eating: what we eat and how we eat",
+  "Poor eating habit 1: fast food",
+  "Poor eating habit 2: no breakfast",
+  "Poor eating habit 3: too many sweet things",
+  "You are what you eat"
+ ],
+ "more": [
+  {
+   "type": "cloze",
+   "no": "1b",
+   "q": "Read the article from a clinic’s newsletter. How many poor eating habits are mentioned?",
+   "zh": "读诊所通讯里的这篇文章：文章提到了几个不好的饮食习惯？",
+   "items": [
+    [
+     "___ poor eating habits are mentioned.",
+     "Three",
+     "p4"
+    ]
+   ],
+   "extra": [
+    "Two",
+    "Four"
+   ]
+  },
+  {
+   "type": "cloze",
+   "no": "1c",
+   "q": "Complete the table with the information from the article.",
+   "zh": "用文章里的信息完成表格（Poor eating habit 坏习惯 / Result 结果 / Reason for the result 原因 / Idea / Advice 建议）。",
+   "items": [
+    [
+     "have fast food too often → Result: ___",
+     "put on weight; heart problems later",
+     "p2"
+    ],
+    [
+     "have fast food too often → Reason for the result: ___",
+     "lots of salt, fat, and sugar",
+     "p2"
+    ],
+    [
+     "have fast food too often → Idea / Advice: ___",
+     "cook your own meals",
+     "p2"
+    ],
+    [
+     "Poor eating habit: ___ → feel sleepy; hard to focus",
+     "don’t have breakfast",
+     "p3"
+    ],
+    [
+     "need food for energy → Idea / Advice: ___",
+     "eat three meals a day",
+     "p3"
+    ],
+    [
+     "Poor eating habit: ___ → have fruit for snacks",
+     "eat too many sweet things",
+     "p4"
+    ],
+    [
+     "eat too many sweet things → Result: ___",
+     "tooth problems",
+     "p4"
+    ],
+    [
+     "eat too many sweet things → Reason for the result: ___",
+     "lots of sugar",
+     "p4"
+    ]
+   ]
+  },
+  {
+   "type": "cloze",
+   "no": "1d",
+   "q": "Read the article again and answer the questions.",
+   "zh": "再读一遍，回答问题（第 3、4 问是解释题和开放题，不放）。",
+   "items": [
+    [
+     "What foods have lots of salt and fat? → ___, like pizza and hamburgers.",
+     "Fast food",
+     "p2"
+    ],
+    [
+     "What foods have lots of sugar? → ___, sweets, and chocolate.",
+     "Ice cream",
+     "p4"
+    ]
+   ]
+  }
+ ],
+ "no": {},
+ "ex": "课本 1b、1c、1d · 读后练习"
+}

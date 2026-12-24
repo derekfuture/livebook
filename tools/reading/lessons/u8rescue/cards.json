@@ -1,0 +1,1974 @@
+{
+ "p1": {
+  "p1w0": {
+   "pos": "noun",
+   "role": "女士们",
+   "scene": "",
+   "links": []
+  },
+  "p1w1": {
+   "pos": "conj",
+   "role": "和",
+   "scene": "",
+   "links": []
+  },
+  "p1w2": {
+   "pos": "noun",
+   "role": "先生们",
+   "scene": "",
+   "links": []
+  },
+  "p1w3": {
+   "pos": "verb",
+   "role": "感谢",
+   "scene": "",
+   "links": []
+  },
+  "p1w4": {
+   "pos": "pron",
+   "role": "你们（台下的听众）",
+   "scene": "",
+   "links": []
+  },
+  "p1w5": {
+   "pos": "prep",
+   "role": "因为",
+   "scene": "",
+   "links": []
+  },
+  "p1w6": {
+   "pos": "verb",
+   "role": "邀请",
+   "scene": "",
+   "links": []
+  },
+  "p1w7": {
+   "pos": "pron",
+   "role": "我",
+   "scene": "",
+   "links": []
+  },
+  "p1w8": {
+   "pos": "part",
+   "role": "（不定式符号）",
+   "scene": "",
+   "links": []
+  },
+  "p1w9": {
+   "pos": "verb",
+   "role": "讲话；演讲",
+   "scene": "",
+   "links": []
+  },
+  "p1w10": {
+   "pos": "prep",
+   "role": "对",
+   "scene": "",
+   "links": []
+  },
+  "p1w11": {
+   "pos": "pron",
+   "role": "你们",
+   "scene": "",
+   "links": []
+  },
+  "p1w12": {
+   "pos": "prep",
+   "role": "关于",
+   "scene": "",
+   "links": []
+  },
+  "p1w13": {
+   "pos": "noun",
+   "role": "蓝天救援队（中国的民间公益救援组织，队员都是志愿者）",
+   "scene": "",
+   "links": []
+  },
+  "p1w16": {
+   "pos": "adv",
+   "role": "今天",
+   "scene": "",
+   "links": []
+  },
+  "p1w17": {
+   "pos": "verb",
+   "role": "让",
+   "scene": "",
+   "links": []
+  },
+  "p1w18": {
+   "pos": "pron",
+   "role": "我",
+   "scene": "",
+   "links": []
+  },
+  "p1w19": {
+   "pos": "verb",
+   "role": "开始",
+   "scene": "",
+   "links": []
+  },
+  "p1w20": {
+   "pos": "prep",
+   "role": "从；以",
+   "scene": "",
+   "links": []
+  },
+  "p1w21": {
+   "pos": "det",
+   "role": "我的",
+   "scene": "",
+   "links": []
+  },
+  "p1w22": {
+   "pos": "adj",
+   "role": "自己的",
+   "scene": "",
+   "links": []
+  },
+  "p1w23": {
+   "pos": "noun",
+   "role": "故事；经历",
+   "scene": "",
+   "links": []
+  }
+ },
+ "p2": {
+  "p2w0": {
+   "pos": "adv",
+   "role": "回到（过去）",
+   "scene": "",
+   "links": []
+  },
+  "p2w1": {
+   "pos": "prep",
+   "role": "在",
+   "scene": "",
+   "links": []
+  },
+  "p2w2": {
+   "pos": "num",
+   "role": "2008 年",
+   "scene": "",
+   "links": []
+  },
+  "p2w3": {
+   "pos": "pron",
+   "role": "我（演讲人）",
+   "scene": "",
+   "links": []
+  },
+  "p2w4": {
+   "pos": "verb",
+   "role": "正在（构成过去进行时）",
+   "scene": "",
+   "links": []
+  },
+  "p2w5": {
+   "pos": "verb",
+   "role": "徒步；远足",
+   "scene": "",
+   "links": []
+  },
+  "p2w6": {
+   "pos": "prep",
+   "role": "在……里",
+   "scene": "",
+   "links": []
+  },
+  "p2w7": {
+   "pos": "det",
+   "role": "（特指）",
+   "scene": "",
+   "links": []
+  },
+  "p2w8": {
+   "pos": "noun",
+   "role": "山；山区",
+   "scene": "",
+   "links": []
+  },
+  "p2w9": {
+   "pos": "prep",
+   "role": "和……一起",
+   "scene": "",
+   "links": []
+  },
+  "p2w10": {
+   "pos": "det",
+   "role": "几个；一些",
+   "scene": "",
+   "links": []
+  },
+  "p2w11": {
+   "pos": "noun",
+   "role": "朋友",
+   "scene": "",
+   "links": []
+  },
+  "p2w12": {
+   "pos": "conj",
+   "role": "就在这时；当……时",
+   "scene": "",
+   "links": []
+  },
+  "p2w13": {
+   "pos": "pron",
+   "role": "一个（人）",
+   "scene": "",
+   "links": []
+  },
+  "p2w14": {
+   "pos": "prep",
+   "role": "……中的",
+   "scene": "",
+   "links": []
+  },
+  "p2w15": {
+   "pos": "pron",
+   "role": "他们（那几个朋友）",
+   "scene": "",
+   "links": []
+  },
+  "p2w16": {
+   "pos": "verb",
+   "role": "摔倒；跌倒",
+   "scene": "",
+   "links": []
+  },
+  "p2w17": {
+   "pos": "conj",
+   "role": "而且",
+   "scene": "",
+   "links": []
+  },
+  "p2w18": {
+   "pos": "verb",
+   "role": "受到（伤）",
+   "scene": "",
+   "links": []
+  },
+  "p2w19": {
+   "pos": "det",
+   "role": "一处",
+   "scene": "",
+   "links": []
+  },
+  "p2w20": {
+   "pos": "adj",
+   "role": "严重的",
+   "scene": "",
+   "links": []
+  },
+  "p2w21": {
+   "pos": "noun",
+   "role": "头部的",
+   "scene": "",
+   "links": []
+  },
+  "p2w22": {
+   "pos": "noun",
+   "role": "伤；损伤",
+   "scene": "",
+   "links": []
+  },
+  "p2w23": {
+   "pos": "pron",
+   "role": "我们",
+   "scene": "",
+   "links": []
+  },
+  "p2w24": {
+   "pos": "verb",
+   "role": "不得不（had to）",
+   "scene": "",
+   "links": []
+  },
+  "p2w25": {
+   "pos": "verb",
+   "role": "（had to 不得不）",
+   "scene": "",
+   "links": []
+  },
+  "p2w26": {
+   "pos": "verb",
+   "role": "找到",
+   "scene": "",
+   "links": []
+  },
+  "p2w27": {
+   "pos": "noun",
+   "role": "帮助；救援",
+   "scene": "",
+   "links": []
+  },
+  "p2w28": {
+   "pos": "adv",
+   "role": "快；迅速地",
+   "scene": "",
+   "links": []
+  },
+  "p2w29": {
+   "pos": "conj",
+   "role": "所以",
+   "scene": "",
+   "links": []
+  },
+  "p2w30": {
+   "pos": "pron",
+   "role": "我们",
+   "scene": "",
+   "links": []
+  },
+  "p2w31": {
+   "pos": "verb",
+   "role": "打（电话）",
+   "scene": "",
+   "links": []
+  },
+  "p2w32": {
+   "pos": "det",
+   "role": "一个",
+   "scene": "",
+   "links": []
+  },
+  "p2w33": {
+   "pos": "noun",
+   "role": "紧急情况（作定语：急救的）",
+   "scene": "",
+   "links": []
+  },
+  "p2w34": {
+   "pos": "noun",
+   "role": "号码",
+   "scene": "",
+   "links": []
+  },
+  "p2w35": {
+   "pos": "pron",
+   "role": "（指天色，不用译出）",
+   "scene": "",
+   "links": []
+  },
+  "p2w36": {
+   "pos": "verb",
+   "role": "是",
+   "scene": "",
+   "links": []
+  },
+  "p2w37": {
+   "pos": "adv",
+   "role": "已经",
+   "scene": "",
+   "links": []
+  },
+  "p2w38": {
+   "pos": "adj",
+   "role": "黑的；暗的",
+   "scene": "",
+   "links": []
+  },
+  "p2w39": {
+   "pos": "conj",
+   "role": "而且",
+   "scene": "",
+   "links": []
+  },
+  "p2w40": {
+   "pos": "pron",
+   "role": "我们",
+   "scene": "",
+   "links": []
+  },
+  "p2w41": {
+   "pos": "verb",
+   "role": "不能",
+   "scene": "",
+   "links": []
+  },
+  "p2w42": {
+   "pos": "adv",
+   "role": "甚至；连……都",
+   "scene": "",
+   "links": []
+  },
+  "p2w43": {
+   "pos": "verb",
+   "role": "看清；看出",
+   "scene": "",
+   "links": []
+  },
+  "p2w44": {
+   "pos": "adv",
+   "role": "在哪里（引导宾语从句）",
+   "scene": "",
+   "links": []
+  },
+  "p2w45": {
+   "pos": "pron",
+   "role": "我们",
+   "scene": "",
+   "links": []
+  },
+  "p2w46": {
+   "pos": "verb",
+   "role": "在（是）",
+   "scene": "",
+   "links": []
+  },
+  "p2w47": {
+   "pos": "prep",
+   "role": "在……之后",
+   "scene": "",
+   "links": []
+  },
+  "p2w48": {
+   "pos": "det",
+   "role": "一些；一段",
+   "scene": "",
+   "links": []
+  },
+  "p2w49": {
+   "pos": "noun",
+   "role": "时间",
+   "scene": "",
+   "links": []
+  },
+  "p2w50": {
+   "pos": "pron",
+   "role": "我们",
+   "scene": "",
+   "links": []
+  },
+  "p2w51": {
+   "pos": "verb",
+   "role": "听见",
+   "scene": "",
+   "links": []
+  },
+  "p2w52": {
+   "pos": "noun",
+   "role": "狗",
+   "scene": "",
+   "links": []
+  },
+  "p2w53": {
+   "pos": "verb",
+   "role": "（狗）叫；吠",
+   "scene": "",
+   "links": []
+  },
+  "p2w54": {
+   "pos": "conj",
+   "role": "和",
+   "scene": "",
+   "links": []
+  },
+  "p2w55": {
+   "pos": "det",
+   "role": "（特指）",
+   "scene": "",
+   "links": []
+  },
+  "p2w56": {
+   "pos": "noun",
+   "role": "说话声；人声",
+   "scene": "",
+   "links": []
+  },
+  "p2w57": {
+   "pos": "prep",
+   "role": "……的",
+   "scene": "",
+   "links": []
+  },
+  "p2w58": {
+   "pos": "det",
+   "role": "（特指）",
+   "scene": "",
+   "links": []
+  },
+  "p2w59": {
+   "pos": "noun",
+   "role": "蓝天救援队（中国的民间公益救援组织，队员都是志愿者）",
+   "scene": "",
+   "links": []
+  },
+  "p2w62": {
+   "pos": "noun",
+   "role": "队",
+   "scene": "",
+   "links": []
+  },
+  "p2w63": {
+   "pos": "pron",
+   "role": "我",
+   "scene": "",
+   "links": []
+  },
+  "p2w64": {
+   "pos": "adv",
+   "role": "几乎；差一点",
+   "scene": "",
+   "links": []
+  },
+  "p2w65": {
+   "pos": "verb",
+   "role": "开始",
+   "scene": "",
+   "links": []
+  },
+  "p2w66": {
+   "pos": "verb",
+   "role": "哭",
+   "scene": "",
+   "links": []
+  },
+  "p2w67": {
+   "pos": "pron",
+   "role": "我们",
+   "scene": "",
+   "links": []
+  },
+  "p2w68": {
+   "pos": "verb",
+   "role": "是",
+   "scene": "",
+   "links": []
+  },
+  "p2w69": {
+   "pos": "adv",
+   "role": "那么；多么",
+   "scene": "",
+   "links": []
+  },
+  "p2w70": {
+   "pos": "adj",
+   "role": "感激的",
+   "scene": "",
+   "links": []
+  },
+  "p2w71": {
+   "pos": "conj",
+   "role": "（引导从句，不译）",
+   "scene": "",
+   "links": []
+  },
+  "p2w72": {
+   "pos": "pron",
+   "role": "他们（蓝天救援队的队员）",
+   "scene": "",
+   "links": []
+  },
+  "p2w73": {
+   "pos": "verb",
+   "role": "找到",
+   "scene": "",
+   "links": []
+  },
+  "p2w74": {
+   "pos": "pron",
+   "role": "我们",
+   "scene": "",
+   "links": []
+  }
+ },
+ "p3": {
+  "p3w0": {
+   "pos": "pron",
+   "role": "我已经（I have）",
+   "scene": "",
+   "links": []
+  },
+  "p3w1": {
+   "pos": "adv",
+   "role": "从来没有",
+   "scene": "",
+   "links": []
+  },
+  "p3w2": {
+   "pos": "verb",
+   "role": "忘记",
+   "scene": "",
+   "links": []
+  },
+  "p3w3": {
+   "pos": "det",
+   "role": "那（一）",
+   "scene": "",
+   "links": []
+  },
+  "p3w4": {
+   "pos": "noun",
+   "role": "天",
+   "scene": "",
+   "links": []
+  },
+  "p3w5": {
+   "pos": "prep",
+   "role": "自从",
+   "scene": "",
+   "links": []
+  },
+  "p3w6": {
+   "pos": "adv",
+   "role": "那时",
+   "scene": "",
+   "links": []
+  },
+  "p3w7": {
+   "pos": "pron",
+   "role": "我已经（I have）",
+   "scene": "",
+   "links": []
+  },
+  "p3w8": {
+   "pos": "verb",
+   "role": "想要",
+   "scene": "",
+   "links": []
+  },
+  "p3w9": {
+   "pos": "part",
+   "role": "（不定式符号）",
+   "scene": "",
+   "links": []
+  },
+  "p3w10": {
+   "pos": "verb",
+   "role": "帮助",
+   "scene": "",
+   "links": []
+  },
+  "p3w11": {
+   "pos": "pron",
+   "role": "别人；其他人",
+   "scene": "",
+   "links": []
+  },
+  "p3w12": {
+   "pos": "adv",
+   "role": "也",
+   "scene": "",
+   "links": []
+  },
+  "p3w13": {
+   "pos": "pron",
+   "role": "我",
+   "scene": "",
+   "links": []
+  },
+  "p3w14": {
+   "pos": "verb",
+   "role": "报名（sign up）",
+   "scene": "",
+   "links": []
+  },
+  "p3w15": {
+   "pos": "part",
+   "role": "（sign up 报名）",
+   "scene": "",
+   "links": []
+  },
+  "p3w16": {
+   "pos": "prep",
+   "role": "和；加入",
+   "scene": "",
+   "links": []
+  },
+  "p3w17": {
+   "pos": "noun",
+   "role": "蓝天救援队（中国的民间公益救援组织，队员都是志愿者）",
+   "scene": "",
+   "links": []
+  },
+  "p3w20": {
+   "pos": "prep",
+   "role": "在",
+   "scene": "",
+   "links": []
+  },
+  "p3w21": {
+   "pos": "num",
+   "role": "2009 年",
+   "scene": "",
+   "links": []
+  },
+  "p3w22": {
+   "pos": "conj",
+   "role": "而且",
+   "scene": "",
+   "links": []
+  },
+  "p3w23": {
+   "pos": "pron",
+   "role": "我已经（I have）",
+   "scene": "",
+   "links": []
+  },
+  "p3w24": {
+   "pos": "verb",
+   "role": "是（be 的过去分词）",
+   "scene": "",
+   "links": []
+  },
+  "p3w25": {
+   "pos": "det",
+   "role": "一名",
+   "scene": "",
+   "links": []
+  },
+  "p3w26": {
+   "pos": "noun",
+   "role": "志愿者",
+   "scene": "",
+   "links": []
+  },
+  "p3w27": {
+   "pos": "adv",
+   "role": "一直",
+   "scene": "",
+   "links": []
+  },
+  "p3w28": {
+   "pos": "adv",
+   "role": "从那以后",
+   "scene": "",
+   "links": []
+  },
+  "p3w29": {
+   "pos": "pron",
+   "role": "我们已经（we have）",
+   "scene": "",
+   "links": []
+  },
+  "p3w30": {
+   "pos": "verb",
+   "role": "去过（been to）",
+   "scene": "",
+   "links": []
+  },
+  "p3w31": {
+   "pos": "prep",
+   "role": "到",
+   "scene": "",
+   "links": []
+  },
+  "p3w32": {
+   "pos": "noun",
+   "role": "学校",
+   "scene": "",
+   "links": []
+  },
+  "p3w33": {
+   "pos": "conj",
+   "role": "和",
+   "scene": "",
+   "links": []
+  },
+  "p3w34": {
+   "pos": "adj",
+   "role": "其他的",
+   "scene": "",
+   "links": []
+  },
+  "p3w35": {
+   "pos": "noun",
+   "role": "社区",
+   "scene": "",
+   "links": []
+  },
+  "p3w36": {
+   "pos": "part",
+   "role": "（不定式符号）",
+   "scene": "",
+   "links": []
+  },
+  "p3w37": {
+   "pos": "verb",
+   "role": "教",
+   "scene": "",
+   "links": []
+  },
+  "p3w38": {
+   "pos": "noun",
+   "role": "孩子们",
+   "scene": "",
+   "links": []
+  },
+  "p3w39": {
+   "pos": "conj",
+   "role": "和",
+   "scene": "",
+   "links": []
+  },
+  "p3w40": {
+   "pos": "noun",
+   "role": "成年人",
+   "scene": "",
+   "links": []
+  },
+  "p3w41": {
+   "pos": "adv",
+   "role": "怎样",
+   "scene": "",
+   "links": []
+  },
+  "p3w42": {
+   "pos": "part",
+   "role": "（不定式符号）",
+   "scene": "",
+   "links": []
+  },
+  "p3w43": {
+   "pos": "verb",
+   "role": "保持",
+   "scene": "",
+   "links": []
+  },
+  "p3w44": {
+   "pos": "adj",
+   "role": "安全的",
+   "scene": "",
+   "links": []
+  },
+  "p3w45": {
+   "pos": "conj",
+   "role": "和",
+   "scene": "",
+   "links": []
+  },
+  "p3w46": {
+   "pos": "verb",
+   "role": "准备",
+   "scene": "",
+   "links": []
+  },
+  "p3w47": {
+   "pos": "prep",
+   "role": "为",
+   "scene": "",
+   "links": []
+  },
+  "p3w48": {
+   "pos": "det",
+   "role": "（the worst 最坏的情况）",
+   "scene": "",
+   "links": []
+  },
+  "p3w49": {
+   "pos": "adj",
+   "role": "最坏的情况",
+   "scene": "",
+   "links": []
+  },
+  "p3w50": {
+   "pos": "pron",
+   "role": "我们已经（we have）",
+   "scene": "",
+   "links": []
+  },
+  "p3w51": {
+   "pos": "adv",
+   "role": "也",
+   "scene": "",
+   "links": []
+  },
+  "p3w52": {
+   "pos": "verb",
+   "role": "营救；救出",
+   "scene": "",
+   "links": []
+  },
+  "p3w53": {
+   "pos": "noun",
+   "role": "人们",
+   "scene": "",
+   "links": []
+  },
+  "p3w54": {
+   "pos": "prep",
+   "role": "在……期间",
+   "scene": "",
+   "links": []
+  },
+  "p3w55": {
+   "pos": "noun",
+   "role": "紧急情况",
+   "scene": "",
+   "links": []
+  },
+  "p3w56": {
+   "pos": "pron",
+   "role": "我们已经（we have）",
+   "scene": "",
+   "links": []
+  },
+  "p3w57": {
+   "pos": "verb",
+   "role": "提供",
+   "scene": "",
+   "links": []
+  },
+  "p3w58": {
+   "pos": "adj",
+   "role": "医疗的",
+   "scene": "",
+   "links": []
+  },
+  "p3w59": {
+   "pos": "noun",
+   "role": "帮助；援助",
+   "scene": "",
+   "links": []
+  },
+  "p3w60": {
+   "pos": "conj",
+   "role": "和",
+   "scene": "",
+   "links": []
+  },
+  "p3w61": {
+   "pos": "verb",
+   "role": "搜寻；寻找",
+   "scene": "",
+   "links": []
+  },
+  "p3w62": {
+   "pos": "prep",
+   "role": "（search for 寻找）",
+   "scene": "",
+   "links": []
+  },
+  "p3w63": {
+   "pos": "adj",
+   "role": "失踪的",
+   "scene": "",
+   "links": []
+  },
+  "p3w64": {
+   "pos": "noun",
+   "role": "人",
+   "scene": "",
+   "links": []
+  },
+  "p3w65": {
+   "pos": "prep",
+   "role": "在……之后",
+   "scene": "",
+   "links": []
+  },
+  "p3w66": {
+   "pos": "adj",
+   "role": "自然的",
+   "scene": "",
+   "links": []
+  },
+  "p3w67": {
+   "pos": "noun",
+   "role": "灾难；灾害",
+   "scene": "",
+   "links": []
+  },
+  "p3w68": {
+   "pos": "prep",
+   "role": "比如",
+   "scene": "",
+   "links": []
+  },
+  "p3w69": {
+   "pos": "det",
+   "role": "（特指）",
+   "scene": "",
+   "links": []
+  },
+  "p3w70": {
+   "pos": "num",
+   "role": "2013 年的",
+   "scene": "",
+   "links": []
+  },
+  "p3w71": {
+   "pos": "noun",
+   "role": "地震",
+   "scene": "",
+   "links": []
+  },
+  "p3w72": {
+   "pos": "prep",
+   "role": "在",
+   "scene": "",
+   "links": []
+  },
+  "p3w73": {
+   "pos": "noun",
+   "role": "雅安（四川省的一个市）",
+   "scene": "",
+   "links": []
+  },
+  "p3w74": {
+   "pos": "conj",
+   "role": "和",
+   "scene": "",
+   "links": []
+  },
+  "p3w75": {
+   "pos": "det",
+   "role": "（特指）",
+   "scene": "",
+   "links": []
+  },
+  "p3w76": {
+   "pos": "noun",
+   "role": "台风",
+   "scene": "",
+   "links": []
+  },
+  "p3w77": {
+   "pos": "prep",
+   "role": "在",
+   "scene": "",
+   "links": []
+  },
+  "p3w78": {
+   "pos": "det",
+   "role": "（国名前的定冠词）",
+   "scene": "",
+   "links": []
+  },
+  "p3w79": {
+   "pos": "noun",
+   "role": "菲律宾",
+   "scene": "",
+   "links": []
+  },
+  "p3w80": {
+   "pos": "prep",
+   "role": "在",
+   "scene": "",
+   "links": []
+  },
+  "p3w81": {
+   "pos": "det",
+   "role": "（the same 同一个）",
+   "scene": "",
+   "links": []
+  },
+  "p3w82": {
+   "pos": "adj",
+   "role": "同一的；相同的",
+   "scene": "",
+   "links": []
+  },
+  "p3w83": {
+   "pos": "noun",
+   "role": "年",
+   "scene": "",
+   "links": []
+  },
+  "p3w84": {
+   "pos": "prep",
+   "role": "在",
+   "scene": "",
+   "links": []
+  },
+  "p3w85": {
+   "pos": "num",
+   "role": "2023 年",
+   "scene": "",
+   "links": []
+  },
+  "p3w86": {
+   "pos": "pron",
+   "role": "我们",
+   "scene": "",
+   "links": []
+  },
+  "p3w87": {
+   "pos": "adv",
+   "role": "甚至",
+   "scene": "",
+   "links": []
+  },
+  "p3w88": {
+   "pos": "verb",
+   "role": "帮助；帮忙",
+   "scene": "",
+   "links": []
+  },
+  "p3w89": {
+   "pos": "prep",
+   "role": "在",
+   "scene": "",
+   "links": []
+  },
+  "p3w90": {
+   "pos": "noun",
+   "role": "地方",
+   "scene": "",
+   "links": []
+  },
+  "p3w91": {
+   "pos": "adv",
+   "role": "同样地（as … as）",
+   "scene": "",
+   "links": []
+  },
+  "p3w92": {
+   "pos": "adv",
+   "role": "远",
+   "scene": "",
+   "links": []
+  },
+  "p3w93": {
+   "pos": "adv",
+   "role": "离开；在远处",
+   "scene": "",
+   "links": []
+  },
+  "p3w94": {
+   "pos": "prep",
+   "role": "和……一样",
+   "scene": "",
+   "links": []
+  },
+  "p3w95": {
+   "pos": "noun",
+   "role": "土耳其",
+   "scene": "",
+   "links": []
+  }
+ },
+ "p4": {
+  "p4w0": {
+   "pos": "verb",
+   "role": "做；当（工作）",
+   "scene": "",
+   "links": []
+  },
+  "p4w1": {
+   "pos": "prep",
+   "role": "作为",
+   "scene": "",
+   "links": []
+  },
+  "p4w2": {
+   "pos": "det",
+   "role": "一名",
+   "scene": "",
+   "links": []
+  },
+  "p4w3": {
+   "pos": "noun",
+   "role": "志愿者",
+   "scene": "",
+   "links": []
+  },
+  "p4w4": {
+   "pos": "verb",
+   "role": "（构成现在完成时）",
+   "scene": "",
+   "links": []
+  },
+  "p4w5": {
+   "pos": "verb",
+   "role": "教",
+   "scene": "",
+   "links": []
+  },
+  "p4w6": {
+   "pos": "pron",
+   "role": "我",
+   "scene": "",
+   "links": []
+  },
+  "p4w7": {
+   "pos": "det",
+   "role": "许多",
+   "scene": "",
+   "links": []
+  },
+  "p4w8": {
+   "pos": "adj",
+   "role": "实用的",
+   "scene": "",
+   "links": []
+  },
+  "p4w9": {
+   "pos": "adj",
+   "role": "救命的",
+   "scene": "",
+   "links": []
+  },
+  "p4w10": {
+   "pos": "noun",
+   "role": "技能；本领",
+   "scene": "",
+   "links": []
+  },
+  "p4w11": {
+   "pos": "pron",
+   "role": "它（做志愿者这件事）",
+   "scene": "",
+   "links": []
+  },
+  "p4w12": {
+   "pos": "verb",
+   "role": "（构成现在完成时）",
+   "scene": "",
+   "links": []
+  },
+  "p4w13": {
+   "pos": "adv",
+   "role": "也",
+   "scene": "",
+   "links": []
+  },
+  "p4w14": {
+   "pos": "verb",
+   "role": "帮助",
+   "scene": "",
+   "links": []
+  },
+  "p4w15": {
+   "pos": "pron",
+   "role": "我",
+   "scene": "",
+   "links": []
+  },
+  "p4w16": {
+   "pos": "verb",
+   "role": "理解；明白",
+   "scene": "",
+   "links": []
+  },
+  "p4w17": {
+   "pos": "det",
+   "role": "（特指）",
+   "scene": "",
+   "links": []
+  },
+  "p4w18": {
+   "pos": "noun",
+   "role": "力量",
+   "scene": "",
+   "links": []
+  },
+  "p4w19": {
+   "pos": "prep",
+   "role": "……的",
+   "scene": "",
+   "links": []
+  },
+  "p4w20": {
+   "pos": "noun",
+   "role": "团队合作",
+   "scene": "",
+   "links": []
+  },
+  "p4w21": {
+   "pos": "conj",
+   "role": "因为",
+   "scene": "",
+   "links": []
+  },
+  "p4w22": {
+   "pos": "pron",
+   "role": "它（团队合作）是",
+   "scene": "",
+   "links": []
+  },
+  "p4w23": {
+   "pos": "det",
+   "role": "（特指）",
+   "scene": "",
+   "links": []
+  },
+  "p4w24": {
+   "pos": "noun",
+   "role": "关键",
+   "scene": "",
+   "links": []
+  },
+  "p4w25": {
+   "pos": "prep",
+   "role": "对于……的（the key to）",
+   "scene": "",
+   "links": []
+  },
+  "p4w26": {
+   "pos": "adj",
+   "role": "成功的",
+   "scene": "",
+   "links": []
+  },
+  "p4w27": {
+   "pos": "noun",
+   "role": "救援",
+   "scene": "",
+   "links": []
+  },
+  "p4w28": {
+   "pos": "adv",
+   "role": "最；最重要的是（most of all）",
+   "scene": "",
+   "links": []
+  },
+  "p4w29": {
+   "pos": "prep",
+   "role": "（most of all）",
+   "scene": "",
+   "links": []
+  },
+  "p4w30": {
+   "pos": "pron",
+   "role": "一切（most of all）",
+   "scene": "",
+   "links": []
+  },
+  "p4w31": {
+   "pos": "verb",
+   "role": "当；做（be 的动名词）",
+   "scene": "",
+   "links": []
+  },
+  "p4w32": {
+   "pos": "det",
+   "role": "一名",
+   "scene": "",
+   "links": []
+  },
+  "p4w33": {
+   "pos": "noun",
+   "role": "志愿者",
+   "scene": "",
+   "links": []
+  },
+  "p4w34": {
+   "pos": "verb",
+   "role": "（构成现在完成时）",
+   "scene": "",
+   "links": []
+  },
+  "p4w35": {
+   "pos": "verb",
+   "role": "教",
+   "scene": "",
+   "links": []
+  },
+  "p4w36": {
+   "pos": "pron",
+   "role": "我",
+   "scene": "",
+   "links": []
+  },
+  "p4w37": {
+   "pos": "det",
+   "role": "（特指）",
+   "scene": "",
+   "links": []
+  },
+  "p4w38": {
+   "pos": "noun",
+   "role": "价值；重要性",
+   "scene": "",
+   "links": []
+  },
+  "p4w39": {
+   "pos": "prep",
+   "role": "……的",
+   "scene": "",
+   "links": []
+  },
+  "p4w40": {
+   "pos": "det",
+   "role": "每一个",
+   "scene": "",
+   "links": []
+  },
+  "p4w41": {
+   "pos": "noun",
+   "role": "生命",
+   "scene": "",
+   "links": []
+  }
+ },
+ "p5": {
+  "p5w0": {
+   "pos": "det",
+   "role": "（特指）",
+   "scene": "",
+   "links": []
+  },
+  "p5w1": {
+   "pos": "noun",
+   "role": "工作",
+   "scene": "",
+   "links": []
+  },
+  "p5w2": {
+   "pos": "verb",
+   "role": "是",
+   "scene": "",
+   "links": []
+  },
+  "p5w3": {
+   "pos": "adj",
+   "role": "困难的；辛苦的",
+   "scene": "",
+   "links": []
+  },
+  "p5w4": {
+   "pos": "pron",
+   "role": "它（这份工作）是",
+   "scene": "",
+   "links": []
+  },
+  "p5w5": {
+   "pos": "adj",
+   "role": "自愿的；无偿的",
+   "scene": "",
+   "links": []
+  },
+  "p5w6": {
+   "pos": "conj",
+   "role": "所以",
+   "scene": "",
+   "links": []
+  },
+  "p5w7": {
+   "pos": "pron",
+   "role": "我们",
+   "scene": "",
+   "links": []
+  },
+  "p5w8": {
+   "pos": "verb",
+   "role": "不（被）",
+   "scene": "",
+   "links": []
+  },
+  "p5w9": {
+   "pos": "verb",
+   "role": "付给报酬",
+   "scene": "",
+   "links": []
+  },
+  "p5w10": {
+   "pos": "pron",
+   "role": "我们",
+   "scene": "",
+   "links": []
+  },
+  "p5w11": {
+   "pos": "adv",
+   "role": "经常",
+   "scene": "",
+   "links": []
+  },
+  "p5w12": {
+   "pos": "verb",
+   "role": "（go without 没有……也只好将就）",
+   "scene": "",
+   "links": []
+  },
+  "p5w13": {
+   "pos": "prep",
+   "role": "没有",
+   "scene": "",
+   "links": []
+  },
+  "p5w14": {
+   "pos": "noun",
+   "role": "食物",
+   "scene": "",
+   "links": []
+  },
+  "p5w15": {
+   "pos": "conj",
+   "role": "或者",
+   "scene": "",
+   "links": []
+  },
+  "p5w16": {
+   "pos": "noun",
+   "role": "睡眠",
+   "scene": "",
+   "links": []
+  },
+  "p5w17": {
+   "pos": "conj",
+   "role": "但是",
+   "scene": "",
+   "links": []
+  },
+  "p5w18": {
+   "pos": "det",
+   "role": "我们的",
+   "scene": "",
+   "links": []
+  },
+  "p5w19": {
+   "pos": "adj",
+   "role": "首要的；主要的",
+   "scene": "",
+   "links": []
+  },
+  "p5w20": {
+   "pos": "noun",
+   "role": "目标",
+   "scene": "",
+   "links": []
+  },
+  "p5w21": {
+   "pos": "verb",
+   "role": "（构成现在完成时）",
+   "scene": "",
+   "links": []
+  },
+  "p5w22": {
+   "pos": "adv",
+   "role": "一直；总是",
+   "scene": "",
+   "links": []
+  },
+  "p5w23": {
+   "pos": "verb",
+   "role": "是（be 的过去分词）",
+   "scene": "",
+   "links": []
+  },
+  "p5w24": {
+   "pos": "part",
+   "role": "（不定式符号）",
+   "scene": "",
+   "links": []
+  },
+  "p5w25": {
+   "pos": "verb",
+   "role": "救",
+   "scene": "",
+   "links": []
+  },
+  "p5w26": {
+   "pos": "adv",
+   "role": "同样地（as … as）",
+   "scene": "",
+   "links": []
+  },
+  "p5w27": {
+   "pos": "det",
+   "role": "许多",
+   "scene": "",
+   "links": []
+  },
+  "p5w28": {
+   "pos": "noun",
+   "role": "人",
+   "scene": "",
+   "links": []
+  },
+  "p5w29": {
+   "pos": "conj",
+   "role": "和……一样",
+   "scene": "",
+   "links": []
+  },
+  "p5w30": {
+   "pos": "pron",
+   "role": "我们",
+   "scene": "",
+   "links": []
+  },
+  "p5w31": {
+   "pos": "verb",
+   "role": "能",
+   "scene": "",
+   "links": []
+  },
+  "p5w32": {
+   "pos": "pron",
+   "role": "我是",
+   "scene": "",
+   "links": []
+  },
+  "p5w33": {
+   "pos": "adv",
+   "role": "只是",
+   "scene": "",
+   "links": []
+  },
+  "p5w34": {
+   "pos": "det",
+   "role": "一个",
+   "scene": "",
+   "links": []
+  },
+  "p5w35": {
+   "pos": "adj",
+   "role": "普通的；平凡的",
+   "scene": "",
+   "links": []
+  },
+  "p5w36": {
+   "pos": "noun",
+   "role": "人",
+   "scene": "",
+   "links": []
+  },
+  "p5w37": {
+   "pos": "conj",
+   "role": "但是",
+   "scene": "",
+   "links": []
+  },
+  "p5w38": {
+   "pos": "pron",
+   "role": "我会（I will）",
+   "scene": "",
+   "links": []
+  },
+  "p5w39": {
+   "pos": "verb",
+   "role": "冲；奔",
+   "scene": "",
+   "links": []
+  },
+  "p5w40": {
+   "pos": "prep",
+   "role": "进入",
+   "scene": "",
+   "links": []
+  },
+  "p5w41": {
+   "pos": "noun",
+   "role": "危险",
+   "scene": "",
+   "links": []
+  },
+  "p5w42": {
+   "pos": "adv",
+   "role": "正（像）",
+   "scene": "",
+   "links": []
+  },
+  "p5w43": {
+   "pos": "prep",
+   "role": "像",
+   "scene": "",
+   "links": []
+  },
+  "p5w44": {
+   "pos": "pron",
+   "role": "每个人",
+   "scene": "",
+   "links": []
+  },
+  "p5w45": {
+   "pos": "adv",
+   "role": "其他的；别的",
+   "scene": "",
+   "links": []
+  },
+  "p5w46": {
+   "pos": "prep",
+   "role": "在……里",
+   "scene": "",
+   "links": []
+  },
+  "p5w47": {
+   "pos": "noun",
+   "role": "蓝天救援队（中国的民间公益救援组织，队员都是志愿者）",
+   "scene": "",
+   "links": []
+  },
+  "p5w50": {
+   "pos": "prep",
+   "role": "对……来说",
+   "scene": "",
+   "links": []
+  },
+  "p5w51": {
+   "pos": "det",
+   "role": "（特指）",
+   "scene": "",
+   "links": []
+  },
+  "p5w52": {
+   "pos": "noun",
+   "role": "人们",
+   "scene": "",
+   "links": []
+  },
+  "p5w53": {
+   "pos": "pron",
+   "role": "我们已经（we have）",
+   "scene": "",
+   "links": []
+  },
+  "p5w54": {
+   "pos": "verb",
+   "role": "救",
+   "scene": "",
+   "links": []
+  },
+  "p5w55": {
+   "pos": "conj",
+   "role": "和",
+   "scene": "",
+   "links": []
+  },
+  "p5w56": {
+   "pos": "det",
+   "role": "他们的",
+   "scene": "",
+   "links": []
+  },
+  "p5w57": {
+   "pos": "adj",
+   "role": "心爱的",
+   "scene": "",
+   "links": []
+  },
+  "p5w58": {
+   "pos": "noun",
+   "role": "人（loved ones 亲人）",
+   "scene": "",
+   "links": []
+  },
+  "p5w59": {
+   "pos": "pron",
+   "role": "我",
+   "scene": "",
+   "links": []
+  },
+  "p5w60": {
+   "pos": "verb",
+   "role": "知道",
+   "scene": "",
+   "links": []
+  },
+  "p5w61": {
+   "pos": "pron",
+   "role": "我们是",
+   "scene": "",
+   "links": []
+  },
+  "p5w62": {
+   "pos": "det",
+   "role": "他们的",
+   "scene": "",
+   "links": []
+  },
+  "p5w63": {
+   "pos": "noun",
+   "role": "英雄",
+   "scene": "",
+   "links": []
+  },
+  "p5w64": {
+   "pos": "conj",
+   "role": "而且",
+   "scene": "",
+   "links": []
+  },
+  "p5w65": {
+   "pos": "pron",
+   "role": "那（指上面说的：我们是他们的英雄）",
+   "scene": "",
+   "links": []
+  },
+  "p5w66": {
+   "pos": "verb",
+   "role": "使",
+   "scene": "",
+   "links": []
+  },
+  "p5w67": {
+   "pos": "pron",
+   "role": "一切；所有的事",
+   "scene": "",
+   "links": []
+  },
+  "p5w68": {
+   "pos": "pron",
+   "role": "我们",
+   "scene": "",
+   "links": []
+  },
+  "p5w69": {
+   "pos": "verb",
+   "role": "做",
+   "scene": "",
+   "links": []
+  },
+  "p5w70": {
+   "pos": "adj",
+   "role": "值得",
+   "scene": "",
+   "links": []
+  },
+  "p5w71": {
+   "pos": "pron",
+   "role": "它（付出的辛苦）",
+   "scene": "",
+   "links": []
+  },
+  "p5w72": {
+   "pos": "pron",
+   "role": "我们",
+   "scene": "",
+   "links": []
+  },
+  "p5w73": {
+   "pos": "verb",
+   "role": "想要",
+   "scene": "",
+   "links": []
+  },
+  "p5w74": {
+   "pos": "part",
+   "role": "（不定式符号）",
+   "scene": "",
+   "links": []
+  },
+  "p5w75": {
+   "pos": "verb",
+   "role": "做",
+   "scene": "",
+   "links": []
+  },
+  "p5w76": {
+   "pos": "adv",
+   "role": "更（加强比较）",
+   "scene": "",
+   "links": []
+  },
+  "p5w77": {
+   "pos": "pron",
+   "role": "更多（的事）",
+   "scene": "",
+   "links": []
+  },
+  "p5w78": {
+   "pos": "conj",
+   "role": "但是",
+   "scene": "",
+   "links": []
+  },
+  "p5w79": {
+   "pos": "pron",
+   "role": "我们",
+   "scene": "",
+   "links": []
+  },
+  "p5w80": {
+   "pos": "verb",
+   "role": "不能",
+   "scene": "",
+   "links": []
+  },
+  "p5w81": {
+   "pos": "verb",
+   "role": "做",
+   "scene": "",
+   "links": []
+  },
+  "p5w82": {
+   "pos": "pron",
+   "role": "它（这些事）",
+   "scene": "",
+   "links": []
+  },
+  "p5w83": {
+   "pos": "pron",
+   "role": "全部",
+   "scene": "",
+   "links": []
+  },
+  "p5w84": {
+   "pos": "adv",
+   "role": "独自；单独",
+   "scene": "",
+   "links": []
+  },
+  "p5w85": {
+   "pos": "verb",
+   "role": "愿意……吗（Will you …?）",
+   "scene": "",
+   "links": []
+  },
+  "p5w86": {
+   "pos": "pron",
+   "role": "你（们）（台下的听众，也是读这篇演讲的你）",
+   "scene": "",
+   "links": []
+  },
+  "p5w87": {
+   "pos": "verb",
+   "role": "加入",
+   "scene": "",
+   "links": []
+  },
+  "p5w88": {
+   "pos": "pron",
+   "role": "我们（蓝天救援队）",
+   "scene": "",
+   "links": []
+  },
+  "p5w89": {
+   "pos": "prep",
+   "role": "作为",
+   "scene": "",
+   "links": []
+  },
+  "p5w90": {
+   "pos": "det",
+   "role": "一名",
+   "scene": "",
+   "links": []
+  },
+  "p5w91": {
+   "pos": "noun",
+   "role": "志愿者",
+   "scene": "",
+   "links": []
+  },
+  "p5w92": {
+   "pos": "adv",
+   "role": "一起",
+   "scene": "",
+   "links": []
+  },
+  "p5w93": {
+   "pos": "pron",
+   "role": "我们",
+   "scene": "",
+   "links": []
+  },
+  "p5w94": {
+   "pos": "verb",
+   "role": "能",
+   "scene": "",
+   "links": []
+  },
+  "p5w95": {
+   "pos": "verb",
+   "role": "产生；造成",
+   "scene": "",
+   "links": []
+  },
+  "p5w96": {
+   "pos": "det",
+   "role": "（make a difference）",
+   "scene": "",
+   "links": []
+  },
+  "p5w97": {
+   "pos": "noun",
+   "role": "差别；影响",
+   "scene": "",
+   "links": []
+  }
+ }
+}

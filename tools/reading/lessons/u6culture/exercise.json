@@ -1,0 +1,117 @@
+{
+ "ideas": [],
+ "tf": [],
+ "notes": [
+  "Life in Paris: Nancy shares some tips",
+  "Arrival time: don’t arrive early",
+  "Gifts: bring a gift",
+  "How to dress: dress for the occasion",
+  "Conversation topics: no personal questions",
+  "Getting along with others: use French"
+ ],
+ "more": [
+  {
+   "type": "cloze",
+   "no": "1b",
+   "q": "Read Nancy’s email about party manners in France. Underline the topic sentences.",
+   "zh": "每段的主题句是哪一句？把它放进这一段的空里（有几句不是主题句）。",
+   "items": [
+    [
+     "Paragraph 2: ___",
+     "First, you shouldn’t arrive early to a party.",
+     "p2"
+    ],
+    [
+     "Paragraph 3: ___",
+     "Second, it’s important to bring a gift when you visit someone.",
+     "p3"
+    ],
+    [
+     "Paragraph 4: ___",
+     "Third, you should always try to dress for the occasion.",
+     "p4"
+    ],
+    [
+     "Paragraph 5: ___",
+     "Fourth, it’s best not to ask personal questions unless you know the person well.",
+     "p5"
+    ],
+    [
+     "Paragraph 6: ___",
+     "Last but not least, make sure you use French whenever you can.",
+     "p6"
+    ]
+   ],
+   "extra": [
+    "Once, I arrived 10 minutes early to a party.",
+    "I was so embarrassed!",
+    "It was summer, so I was just wearing a simple blouse and shorts.",
+    "Many French people are quite private.",
+    "I found that even a simple “merci” goes a long way!"
+   ]
+  },
+  {
+   "type": "match",
+   "no": "1c",
+   "q": "Read the email again and answer the questions.",
+   "zh": "再读一遍，把问题和课文里的答案配起来（第 5 问开放，不放）。",
+   "pairs": [
+    [
+     "How did Nancy feel at the beginning of her stay in France?",
+     "She was a little lonely.",
+     "p1"
+    ],
+    [
+     "What were the three mistakes that Nancy made at the party?",
+     "She arrived 10 minutes early, she didn’t bring anything, and she was just wearing a simple blouse and shorts.",
+     "p2"
+    ],
+    [
+     "What should you not ask about when talking to someone in France?",
+     "Their age, their family, whether they are married, or how much money they make.",
+     "p5"
+    ],
+    [
+     "Why does Nancy ask Diana to speak in French whenever possible?",
+     "You can develop closer relationships with people if you use French. It’s very important in their culture.",
+     "p6"
+    ]
+   ]
+  },
+  {
+   "type": "match",
+   "no": "1d",
+   "q": "Read again and complete the mind map with the tips from the email.",
+   "zh": "思维导图：Attending French parties 的五个主题，各配上邮件里的建议。",
+   "pairs": [
+    [
+     "Arrival time",
+     "Don’t arrive early. Be on time or a few minutes late.",
+     "p2"
+    ],
+    [
+     "Gifts",
+     "Bring a gift when you visit someone, like chocolates or flowers.",
+     "p3"
+    ],
+    [
+     "How to dress",
+     "Dress for the occasion.",
+     "p4"
+    ],
+    [
+     "Conversation topics",
+     "Don’t ask personal questions unless you know the person well. Food and culture are safe topics.",
+     "p5"
+    ],
+    [
+     "Getting along with others",
+     "Use French whenever you can.",
+     "p6"
+    ]
+   ]
+  }
+ ],
+ "no": {},
+ "ex": "课本 1b、1c、1d · 读后练习"
+}

@@ -1,0 +1,136 @@
+{
+ "ideas": [],
+ "tf": [],
+ "notes": [
+  "Mike · Canada · My favourite subject is music",
+  "Binbin · China · My favourite subject is maths"
+ ],
+ "more": [
+  {
+   "type": "cloze",
+   "no": "1b",
+   "q": "Read the message board about the students’ favourite subjects. Underline all the school subjects each student has.",
+   "zh": "每门科目写在谁的帖子里？选 Mike、Binbin 或 both（两个人都有）。gym 和 PE 都是体育课，按帖子里写的词来选。",
+   "items": [
+    [
+     "maths: ___",
+     "both",
+     "p1"
+    ],
+    [
+     "music: ___",
+     "Mike",
+     "p1"
+    ],
+    [
+     "French: ___",
+     "Mike",
+     "p1"
+    ],
+    [
+     "history: ___",
+     "both",
+     "p1"
+    ],
+    [
+     "English: ___",
+     "both",
+     "p1"
+    ],
+    [
+     "IT: ___",
+     "both",
+     "p1"
+    ],
+    [
+     "science: ___",
+     "Mike",
+     "p1"
+    ],
+    [
+     "gym: ___",
+     "Mike",
+     "p1"
+    ],
+    [
+     "Chinese: ___",
+     "Binbin",
+     "p2"
+    ],
+    [
+     "PE: ___",
+     "Binbin",
+     "p2"
+    ]
+   ]
+  },
+  {
+   "type": "cloze",
+   "no": "1c",
+   "q": "Read again and complete the table.",
+   "zh": "再读一遍，完成表格（Name 名字 / Favourite subject 最喜欢的科目 / Reason 理由）。",
+   "items": [
+    [
+     "Mike Davis · Favourite subject: ___",
+     "music",
+     "p1"
+    ],
+    [
+     "Mike Davis · Reason: The class is ___.",
+     "fun",
+     "p1"
+    ],
+    [
+     "Mike Davis · Reason: They learn a lot of new ___.",
+     "songs",
+     "p1"
+    ],
+    [
+     "Wu Binbin · Favourite subject: ___",
+     "maths",
+     "p2"
+    ],
+    [
+     "Wu Binbin · Reason: He is good with ___.",
+     "numbers",
+     "p2"
+    ]
+   ],
+   "extra": [
+    "history",
+    "French",
+    "instruments"
+   ]
+  },
+  {
+   "type": "cloze",
+   "no": "1d",
+   "q": "Read again and answer the questions.",
+   "zh": "再读一遍，选出问题的答案（第 4 题开放，不放）。",
+   "items": [
+    [
+     "1. What subjects do Mike and Binbin both have? → They both have ___.",
+     "maths, history, English, IT and PE (gym)",
+     "p2"
+    ],
+    [
+     "2. How does Mike feel about music? → Music always makes him ___.",
+     "happy",
+     "p1"
+    ],
+    [
+     "3. What does Binbin learn in his maths class? → He learns how to ___ maths problems.",
+     "work out",
+     "p2"
+    ]
+   ],
+   "extra": [
+    "music, French and science",
+    "busy",
+    "write down"
+   ]
+  }
+ ],
+ "no": {},
+ "ex": "课本 1b、1c、1d · 读后练习"
+}

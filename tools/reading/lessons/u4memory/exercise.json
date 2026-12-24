@@ -1,0 +1,126 @@
+{
+ "ideas": [],
+ "tf": [],
+ "more": [
+  {
+   "type": "match",
+   "no": "1b",
+   "q": "Read the text and answer the questions.",
+   "zh": "读课文，给每个问题选出课文里的答案。",
+   "pairs": [
+    [
+     "What is the real question about improving one’s memory?",
+     "How do you make sure what you learn enters your long-term memory?",
+     "p2"
+    ],
+    [
+     "What is the right way to take notes?",
+     "Write down key points.",
+     "p3"
+    ],
+    [
+     "Why is taking a break necessary for your brain?",
+     "You should not wear out your brain.",
+     "p4"
+    ],
+    [
+     "How can you use your senses to help you remember better?",
+     "Create images, view information in your mind like a film, and listen to recorded information.",
+     "p5"
+    ],
+    [
+     "Why is staying healthy important for a good memory?",
+     "Sleep, healthy food and drink, and exercise all boost your memory.",
+     "p6"
+    ]
+   ]
+  },
+  {
+   "type": "cloze",
+   "no": "1c",
+   "q": "What kind of memory is needed for these tasks? Write S for short-term memory or L for long-term memory.",
+   "zh": "这些事要用哪种记忆？短时记忆填 S，长时记忆填 L。",
+   "items": [
+    [
+     "You need to remember what you are going to say in a speech next week. ___",
+     "L"
+    ],
+    [
+     "You need to remember a new friend’s name. ___",
+     "L"
+    ],
+    [
+     "You need to remember an address until you find a piece of paper to write it down. ___",
+     "S"
+    ],
+    [
+     "You need to remember the password to your online bank account. ___",
+     "L"
+    ]
+   ]
+  },
+  {
+   "type": "cloze",
+   "no": "1d",
+   "q": "Read again and complete the mind map.",
+   "zh": "再读一遍，把思维导图填完整（改成选词填空）。",
+   "items": [
+    [
+     "Pay attention: try taking notes by writing down ___.",
+     "key points",
+     "p3"
+    ],
+    [
+     "Use it or lose it: ___ what you learn.",
+     "review",
+     "p4"
+    ],
+    [
+     "Use it or lose it: study for 40 minutes, and then take a ___.",
+     "break",
+     "p4"
+    ],
+    [
+     "Use it or lose it: discuss it with others or ___ others.",
+     "teach",
+     "p4"
+    ],
+    [
+     "Use senses: create images by using tables, graphs, and ___.",
+     "mind maps",
+     "p5"
+    ],
+    [
+     "Use senses: view it in your mind like a ___.",
+     "film",
+     "p5"
+    ],
+    [
+     "Use senses: listen to ___ information.",
+     "recorded",
+     "p5"
+    ],
+    [
+     "Stay healthy: sleep well, eat well, and ___.",
+     "exercise",
+     "p6"
+    ]
+   ],
+   "extra": [
+    "details",
+    "passage"
+   ]
+  }
+ ],
+ "no": {},
+ "notes": [
+  "Understand how memory works.",
+  "Short-term memory and long-term memory",
+  "Pay attention",
+  "Use it or lose it",
+  "Use senses",
+  "Stay healthy",
+  "Try different methods."
+ ],
+ "ex": "课本 1b、1c、1d · 读后练习"
+}

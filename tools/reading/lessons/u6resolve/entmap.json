@@ -1,0 +1,1485 @@
+{
+ "p1": {
+  "words": {
+   "0": {
+    "ent": "",
+    "focus": 6,
+    "scene": "",
+    "play": false
+   },
+   "1": {
+    "ent": "",
+    "focus": 6,
+    "scene": "",
+    "play": false
+   },
+   "2": {
+    "ent": "",
+    "focus": 6,
+    "scene": "",
+    "play": false
+   },
+   "3": {
+    "ent": "",
+    "focus": 6,
+    "scene": "",
+    "play": false
+   },
+   "4": {
+    "ent": "nbContext",
+    "focus": 6,
+    "scene": ""
+   },
+   "5": {
+    "ent": "nb",
+    "focus": 6,
+    "scene": ""
+   },
+   "6": {
+    "ent": "",
+    "focus": 6,
+    "scene": "",
+    "play": false
+   },
+   "7": {
+    "ent": "nbContext",
+    "focus": 16,
+    "scene": ""
+   },
+   "8": {
+    "ent": "nb",
+    "focus": 16,
+    "scene": ""
+   },
+   "9": {
+    "ent": "",
+    "focus": 16,
+    "scene": "",
+    "play": false
+   },
+   "10": {
+    "ent": "heroContext",
+    "focus": 13,
+    "scene": ""
+   },
+   "11": {
+    "ent": "heroContext",
+    "focus": 13,
+    "scene": ""
+   },
+   "12": {
+    "ent": "",
+    "focus": 16,
+    "scene": "",
+    "play": false
+   },
+   "13": {
+    "ent": "heroContext",
+    "focus": 14,
+    "scene": ""
+   },
+   "14": {
+    "ent": "nbContext",
+    "focus": 16,
+    "scene": "",
+    "play": 11
+   },
+   "15": {
+    "ent": "",
+    "focus": 16,
+    "scene": "",
+    "play": false
+   },
+   "16": {
+    "ent": "heroContext",
+    "focus": 16,
+    "scene": ""
+   },
+   "17": {
+    "ent": "hero",
+    "focus": 19,
+    "scene": ""
+   },
+   "18": {
+    "ent": "nbContext",
+    "focus": 19,
+    "scene": "",
+    "play": 17
+   },
+   "19": {
+    "ent": "nbContext",
+    "focus": 19,
+    "scene": ""
+   },
+   "20": {
+    "ent": "",
+    "focus": 23,
+    "scene": "",
+    "play": false
+   },
+   "21": {
+    "ent": "heroContext",
+    "focus": 23,
+    "scene": "",
+    "play": 21
+   },
+   "22": {
+    "ent": "heroContext",
+    "focus": 23,
+    "scene": ""
+   },
+   "23": {
+    "ent": "",
+    "focus": 23,
+    "scene": "",
+    "play": false
+   },
+   "24": {
+    "ent": "",
+    "focus": 32,
+    "scene": "",
+    "play": false
+   },
+   "25": {
+    "ent": "",
+    "focus": 32,
+    "scene": "",
+    "play": false
+   },
+   "26": {
+    "ent": "",
+    "focus": 32,
+    "scene": "",
+    "play": false
+   },
+   "27": {
+    "ent": "",
+    "focus": 32,
+    "scene": "",
+    "play": false
+   },
+   "28": {
+    "ent": "",
+    "focus": 32,
+    "scene": "",
+    "play": false
+   },
+   "29": {
+    "ent": "",
+    "focus": 32,
+    "scene": "",
+    "play": false
+   },
+   "30": {
+    "ent": "cal",
+    "focus": 32,
+    "scene": ""
+   },
+   "31": {
+    "ent": "cal",
+    "focus": 32,
+    "scene": ""
+   },
+   "32": {
+    "ent": "nb",
+    "focus": 32,
+    "scene": ""
+   },
+   "33": {
+    "ent": "",
+    "focus": 47,
+    "scene": "",
+    "play": false
+   },
+   "34": {
+    "ent": "",
+    "focus": 47,
+    "scene": "",
+    "play": false
+   },
+   "35": {
+    "ent": "",
+    "focus": 39,
+    "scene": "",
+    "play": false
+   },
+   "36": {
+    "ent": "cal",
+    "focus": 39,
+    "scene": ""
+   },
+   "37": {
+    "ent": "",
+    "focus": 39,
+    "scene": "",
+    "play": false
+   },
+   "38": {
+    "ent": "",
+    "focus": 39,
+    "scene": "",
+    "play": false
+   },
+   "39": {
+    "ent": "cal",
+    "focus": 39,
+    "scene": ""
+   },
+   "40": {
+    "ent": "",
+    "focus": 44,
+    "scene": "",
+    "play": false
+   },
+   "41": {
+    "ent": "",
+    "focus": 44,
+    "scene": "",
+    "play": false
+   },
+   "42": {
+    "ent": "",
+    "focus": 44,
+    "scene": "",
+    "play": false
+   },
+   "43": {
+    "ent": "cal",
+    "focus": 44,
+    "scene": ""
+   },
+   "44": {
+    "ent": "cal",
+    "focus": 44,
+    "scene": ""
+   },
+   "45": {
+    "ent": "",
+    "focus": 47,
+    "scene": "",
+    "play": false
+   },
+   "46": {
+    "ent": "nbContext",
+    "focus": 47,
+    "scene": "",
+    "play": 45
+   },
+   "47": {
+    "ent": "nbContext",
+    "focus": 47,
+    "scene": ""
+   }
+  },
+  "pins": {
+   "hero": "people",
+   "nb": "resolution"
+  },
+  "pick": [
+   "hero",
+   "nb"
+  ]
+ },
+ "p2": {
+  "words": {
+   "0": {
+    "ent": "nb",
+    "focus": 4,
+    "scene": ""
+   },
+   "1": {
+    "ent": "",
+    "focus": 4,
+    "scene": "",
+    "play": false
+   },
+   "2": {
+    "ent": "",
+    "focus": 4,
+    "scene": "",
+    "play": false
+   },
+   "3": {
+    "ent": "",
+    "focus": 4,
+    "scene": "",
+    "play": false
+   },
+   "4": {
+    "ent": "",
+    "focus": 4,
+    "scene": "",
+    "play": false
+   },
+   "5": {
+    "ent": "",
+    "focus": 9,
+    "scene": "",
+    "play": false
+   },
+   "6": {
+    "ent": "",
+    "focus": 9,
+    "scene": "",
+    "play": false
+   },
+   "7": {
+    "ent": "",
+    "focus": 9,
+    "scene": "",
+    "play": false
+   },
+   "8": {
+    "ent": "",
+    "focus": 9,
+    "scene": "",
+    "play": false
+   },
+   "9": {
+    "ent": "",
+    "focus": 9,
+    "scene": "",
+    "play": false
+   },
+   "10": {
+    "ent": "",
+    "focus": 22,
+    "scene": "",
+    "play": false
+   },
+   "11": {
+    "ent": "",
+    "focus": 22,
+    "scene": "",
+    "play": false
+   },
+   "12": {
+    "ent": "",
+    "focus": 13,
+    "scene": "",
+    "play": false
+   },
+   "13": {
+    "ent": "heroContext",
+    "focus": 13,
+    "scene": ""
+   },
+   "14": {
+    "ent": "",
+    "focus": 22,
+    "scene": "",
+    "play": false
+   },
+   "15": {
+    "ent": "cHealth",
+    "focus": 22,
+    "scene": "",
+    "play": 15
+   },
+   "16": {
+    "ent": "",
+    "focus": 18,
+    "scene": "",
+    "play": false
+   },
+   "17": {
+    "ent": "shoes",
+    "focus": 18,
+    "scene": "",
+    "play": 17
+   },
+   "18": {
+    "ent": "shoes",
+    "focus": 18,
+    "scene": "",
+    "play": false
+   },
+   "19": {
+    "ent": "",
+    "focus": 22,
+    "scene": "",
+    "play": false
+   },
+   "20": {
+    "ent": "fruit",
+    "focus": 22,
+    "scene": "",
+    "play": 20
+   },
+   "21": {
+    "ent": "fruit",
+    "focus": 22,
+    "scene": "",
+    "play": false
+   },
+   "22": {
+    "ent": "fruit",
+    "focus": 22,
+    "scene": "",
+    "play": false
+   },
+   "23": {
+    "ent": "",
+    "focus": 31,
+    "scene": "",
+    "play": false
+   },
+   "24": {
+    "ent": "cards",
+    "focus": 31,
+    "scene": ""
+   },
+   "25": {
+    "ent": "",
+    "focus": 31,
+    "scene": "",
+    "play": false
+   },
+   "26": {
+    "ent": "",
+    "focus": 31,
+    "scene": "",
+    "play": false
+   },
+   "27": {
+    "ent": "",
+    "focus": 31,
+    "scene": "",
+    "play": false
+   },
+   "28": {
+    "ent": "",
+    "focus": 31,
+    "scene": "",
+    "play": false
+   },
+   "29": {
+    "ent": "",
+    "focus": 31,
+    "scene": "",
+    "play": false
+   },
+   "30": {
+    "ent": "",
+    "focus": 31,
+    "scene": "",
+    "play": false
+   },
+   "31": {
+    "ent": "",
+    "focus": 31,
+    "scene": "",
+    "play": false
+   },
+   "32": {
+    "ent": "heroContext",
+    "focus": 34,
+    "scene": ""
+   },
+   "33": {
+    "ent": "",
+    "focus": 34,
+    "scene": "",
+    "play": false
+   },
+   "34": {
+    "ent": "",
+    "focus": 34,
+    "scene": "",
+    "play": false
+   },
+   "35": {
+    "ent": "heroContext",
+    "focus": 38,
+    "scene": ""
+   },
+   "36": {
+    "ent": "board",
+    "focus": 38,
+    "scene": "",
+    "play": false
+   },
+   "37": {
+    "ent": "board",
+    "focus": 38,
+    "scene": "",
+    "play": false
+   },
+   "38": {
+    "ent": "board",
+    "focus": 38,
+    "scene": "",
+    "play": false
+   },
+   "39": {
+    "ent": "hobby",
+    "focus": 46,
+    "scene": "",
+    "play": 39
+   },
+   "40": {
+    "ent": "hobby",
+    "focus": 46,
+    "scene": "",
+    "play": false
+   },
+   "41": {
+    "ent": "",
+    "focus": 46,
+    "scene": "",
+    "play": false
+   },
+   "42": {
+    "ent": "hobby",
+    "focus": 46,
+    "scene": ""
+   },
+   "43": {
+    "ent": "",
+    "focus": 46,
+    "scene": "",
+    "play": false
+   },
+   "44": {
+    "ent": "easel",
+    "focus": 44,
+    "scene": "",
+    "play": 44
+   },
+   "45": {
+    "ent": "",
+    "focus": 46,
+    "scene": "",
+    "play": false
+   },
+   "46": {
+    "ent": "camera",
+    "focus": 46,
+    "scene": ""
+   },
+   "47": {
+    "ent": "",
+    "focus": 53,
+    "scene": "",
+    "play": false
+   },
+   "48": {
+    "ent": "",
+    "focus": 53,
+    "scene": "",
+    "play": false
+   },
+   "49": {
+    "ent": "cards",
+    "focus": 53,
+    "scene": ""
+   },
+   "50": {
+    "ent": "",
+    "focus": 53,
+    "scene": "",
+    "play": false
+   },
+   "51": {
+    "ent": "",
+    "focus": 53,
+    "scene": "",
+    "play": false
+   },
+   "52": {
+    "ent": "",
+    "focus": 53,
+    "scene": "",
+    "play": false
+   },
+   "53": {
+    "ent": "",
+    "focus": 53,
+    "scene": "",
+    "play": false
+   },
+   "54": {
+    "ent": "heroContext",
+    "focus": 58,
+    "scene": ""
+   },
+   "55": {
+    "ent": "",
+    "focus": 58,
+    "scene": "",
+    "play": false
+   },
+   "56": {
+    "ent": "heroContext",
+    "focus": 58,
+    "scene": "",
+    "play": 56
+   },
+   "57": {
+    "ent": "",
+    "focus": 58,
+    "scene": "",
+    "play": false
+   },
+   "58": {
+    "ent": "heroContext",
+    "focus": 58,
+    "scene": ""
+   },
+   "59": {
+    "ent": "",
+    "focus": 60,
+    "scene": "",
+    "play": false
+   },
+   "60": {
+    "ent": "books3",
+    "focus": 60,
+    "scene": ""
+   },
+   "61": {
+    "ent": "",
+    "focus": 72,
+    "scene": "",
+    "play": false
+   },
+   "62": {
+    "ent": "",
+    "focus": 72,
+    "scene": "",
+    "play": false
+   },
+   "63": {
+    "ent": "",
+    "focus": 64,
+    "scene": "",
+    "play": false
+   },
+   "64": {
+    "ent": "hero",
+    "focus": 64,
+    "scene": ""
+   },
+   "65": {
+    "ent": "",
+    "focus": 68,
+    "scene": "",
+    "play": false
+   },
+   "66": {
+    "ent": "cPlan",
+    "focus": 68,
+    "scene": "",
+    "play": 66
+   },
+   "67": {
+    "ent": "",
+    "focus": 72,
+    "scene": "",
+    "play": false
+   },
+   "68": {
+    "ent": "sheetContext",
+    "focus": 72,
+    "scene": "",
+    "play": 68
+   },
+   "69": {
+    "ent": "",
+    "focus": 72,
+    "scene": "",
+    "play": false
+   },
+   "70": {
+    "ent": "",
+    "focus": 72,
+    "scene": "",
+    "play": false
+   },
+   "71": {
+    "ent": "",
+    "focus": 72,
+    "scene": "",
+    "play": false
+   },
+   "72": {
+    "ent": "sheet",
+    "focus": 72,
+    "scene": ""
+   }
+  },
+  "pins": {
+   "hero": "student",
+   "easel": "painting",
+   "camera": "photography",
+   "sheet": "plan",
+   "cards": "resolutions"
+  },
+  "pick": [
+   "hero",
+   "easel",
+   "camera",
+   "sheet",
+   "cards"
+  ]
+ },
+ "p3": {
+  "words": {
+   "0": {
+    "ent": "",
+    "focus": 3,
+    "scene": "",
+    "play": false
+   },
+   "1": {
+    "ent": "",
+    "focus": 3,
+    "scene": "",
+    "play": false
+   },
+   "2": {
+    "ent": "",
+    "focus": 3,
+    "scene": "",
+    "play": false
+   },
+   "3": {
+    "ent": "things",
+    "focus": 3,
+    "scene": ""
+   },
+   "4": {
+    "ent": "",
+    "focus": 10,
+    "scene": "",
+    "play": false
+   },
+   "5": {
+    "ent": "cards",
+    "focus": 10,
+    "scene": ""
+   },
+   "6": {
+    "ent": "",
+    "focus": 10,
+    "scene": "",
+    "play": false
+   },
+   "7": {
+    "ent": "",
+    "focus": 10,
+    "scene": "",
+    "play": false
+   },
+   "8": {
+    "ent": "",
+    "focus": 10,
+    "scene": "",
+    "play": false
+   },
+   "9": {
+    "ent": "",
+    "focus": 10,
+    "scene": "",
+    "play": false
+   },
+   "10": {
+    "ent": "",
+    "focus": 10,
+    "scene": "",
+    "play": false
+   },
+   "11": {
+    "ent": "hero",
+    "focus": 15,
+    "scene": ""
+   },
+   "12": {
+    "ent": "things",
+    "focus": 15,
+    "scene": "",
+    "play": false
+   },
+   "13": {
+    "ent": "things",
+    "focus": 15,
+    "scene": "",
+    "play": false
+   },
+   "14": {
+    "ent": "things",
+    "focus": 15,
+    "scene": "",
+    "play": 11
+   },
+   "15": {
+    "ent": "things",
+    "focus": 15,
+    "scene": ""
+   },
+   "16": {
+    "ent": "",
+    "focus": 22,
+    "scene": "",
+    "play": false
+   },
+   "17": {
+    "ent": "",
+    "focus": 22,
+    "scene": "",
+    "play": false
+   },
+   "18": {
+    "ent": "",
+    "focus": 22,
+    "scene": "",
+    "play": false
+   },
+   "19": {
+    "ent": "",
+    "focus": 22,
+    "scene": "",
+    "play": false
+   },
+   "20": {
+    "ent": "",
+    "focus": 22,
+    "scene": "",
+    "play": false
+   },
+   "21": {
+    "ent": "",
+    "focus": 22,
+    "scene": "",
+    "play": false
+   },
+   "22": {
+    "ent": "things",
+    "focus": 22,
+    "scene": ""
+   },
+   "23": {
+    "ent": "",
+    "focus": 31,
+    "scene": "",
+    "play": false
+   },
+   "24": {
+    "ent": "",
+    "focus": 31,
+    "scene": "",
+    "play": false
+   },
+   "25": {
+    "ent": "tower",
+    "focus": 31,
+    "scene": ""
+   },
+   "26": {
+    "ent": "",
+    "focus": 31,
+    "scene": "",
+    "play": false
+   },
+   "27": {
+    "ent": "",
+    "focus": 31,
+    "scene": "",
+    "play": false
+   },
+   "28": {
+    "ent": "tower",
+    "focus": 31,
+    "scene": "",
+    "play": false
+   },
+   "29": {
+    "ent": "tower",
+    "focus": 31,
+    "scene": "",
+    "play": false
+   },
+   "30": {
+    "ent": "",
+    "focus": 31,
+    "scene": "",
+    "play": false
+   },
+   "31": {
+    "ent": "heroContext",
+    "focus": 31,
+    "scene": "",
+    "play": false
+   },
+   "32": {
+    "ent": "",
+    "focus": 38,
+    "scene": "",
+    "play": false
+   },
+   "33": {
+    "ent": "",
+    "focus": 38,
+    "scene": "",
+    "play": false
+   },
+   "34": {
+    "ent": "hero",
+    "focus": 38,
+    "scene": ""
+   },
+   "35": {
+    "ent": "",
+    "focus": 38,
+    "scene": "",
+    "play": false
+   },
+   "36": {
+    "ent": "cardsContext",
+    "focus": 38,
+    "scene": "",
+    "play": 33
+   },
+   "37": {
+    "ent": "",
+    "focus": 38,
+    "scene": "",
+    "play": false
+   },
+   "38": {
+    "ent": "cardsContext",
+    "focus": 38,
+    "scene": ""
+   }
+  },
+  "pins": {
+   "hero": "people",
+   "cards": "resolutions"
+  },
+  "pick": [
+   "hero",
+   "cards"
+  ]
+ },
+ "p4": {
+  "words": {
+   "0": {
+    "ent": "",
+    "focus": 4,
+    "scene": "",
+    "play": false
+   },
+   "1": {
+    "ent": "things",
+    "focus": 4,
+    "scene": "",
+    "play": 0
+   },
+   "2": {
+    "ent": "",
+    "focus": 4,
+    "scene": "",
+    "play": false
+   },
+   "3": {
+    "ent": "cards",
+    "focus": 4,
+    "scene": ""
+   },
+   "4": {
+    "ent": "things",
+    "focus": 4,
+    "scene": "",
+    "play": false
+   },
+   "5": {
+    "ent": "hero",
+    "focus": 10,
+    "scene": ""
+   },
+   "6": {
+    "ent": "",
+    "focus": 10,
+    "scene": "",
+    "play": false
+   },
+   "7": {
+    "ent": "",
+    "focus": 10,
+    "scene": "",
+    "play": false
+   },
+   "8": {
+    "ent": "heroContext",
+    "focus": 10,
+    "scene": "",
+    "play": 7
+   },
+   "9": {
+    "ent": "cardsContext",
+    "focus": 10,
+    "scene": ""
+   },
+   "10": {
+    "ent": "heroContext",
+    "focus": 10,
+    "scene": "",
+    "play": false
+   },
+   "11": {
+    "ent": "",
+    "focus": 19,
+    "scene": "",
+    "play": false
+   },
+   "12": {
+    "ent": "heroContext",
+    "focus": 19,
+    "scene": "",
+    "play": 12
+   },
+   "13": {
+    "ent": "heroContext",
+    "focus": 19,
+    "scene": "",
+    "play": 12
+   },
+   "14": {
+    "ent": "",
+    "focus": 19,
+    "scene": "",
+    "play": false
+   },
+   "15": {
+    "ent": "towerContext",
+    "focus": 19,
+    "scene": ""
+   },
+   "16": {
+    "ent": "",
+    "focus": 19,
+    "scene": "",
+    "play": false
+   },
+   "17": {
+    "ent": "towerContext",
+    "focus": 19,
+    "scene": "",
+    "play": false
+   },
+   "18": {
+    "ent": "",
+    "focus": 19,
+    "scene": "",
+    "play": false
+   },
+   "19": {
+    "ent": "heroContext",
+    "focus": 19,
+    "scene": "",
+    "play": false
+   },
+   "20": {
+    "ent": "",
+    "focus": 32,
+    "scene": "",
+    "play": false
+   },
+   "21": {
+    "ent": "towerContext",
+    "focus": 32,
+    "scene": "",
+    "play": 20
+   },
+   "22": {
+    "ent": "",
+    "focus": 32,
+    "scene": "",
+    "play": false
+   },
+   "23": {
+    "ent": "tower",
+    "focus": 32,
+    "scene": ""
+   },
+   "24": {
+    "ent": "",
+    "focus": 32,
+    "scene": "",
+    "play": false
+   },
+   "25": {
+    "ent": "",
+    "focus": 32,
+    "scene": "",
+    "play": false
+   },
+   "26": {
+    "ent": "towerContext",
+    "focus": 32,
+    "scene": "",
+    "play": false
+   },
+   "27": {
+    "ent": "towerContext",
+    "focus": 32,
+    "scene": "",
+    "play": false
+   },
+   "28": {
+    "ent": "towerContext",
+    "focus": 32,
+    "scene": "",
+    "play": false
+   },
+   "29": {
+    "ent": "towerContext",
+    "focus": 32,
+    "scene": "",
+    "play": false
+   },
+   "30": {
+    "ent": "towerContext",
+    "focus": 32,
+    "scene": "",
+    "play": false
+   },
+   "31": {
+    "ent": "",
+    "focus": 32,
+    "scene": "",
+    "play": false
+   },
+   "32": {
+    "ent": "hero",
+    "focus": 32,
+    "scene": ""
+   },
+   "33": {
+    "ent": "",
+    "focus": 36,
+    "scene": "",
+    "play": false
+   },
+   "34": {
+    "ent": "",
+    "focus": 36,
+    "scene": "",
+    "play": false
+   },
+   "35": {
+    "ent": "weeksContext",
+    "focus": 36,
+    "scene": "",
+    "play": 33
+   },
+   "36": {
+    "ent": "weeks",
+    "focus": 36,
+    "scene": ""
+   },
+   "37": {
+    "ent": "",
+    "focus": 42,
+    "scene": "",
+    "play": false
+   },
+   "38": {
+    "ent": "",
+    "focus": 42,
+    "scene": "",
+    "play": false
+   },
+   "39": {
+    "ent": "hero",
+    "focus": 42,
+    "scene": ""
+   },
+   "40": {
+    "ent": "week1",
+    "focus": 42,
+    "scene": "",
+    "play": 40
+   },
+   "41": {
+    "ent": "",
+    "focus": 42,
+    "scene": "",
+    "play": false
+   },
+   "42": {
+    "ent": "towerContext",
+    "focus": 42,
+    "scene": ""
+   },
+   "43": {
+    "ent": "",
+    "focus": 51,
+    "scene": "",
+    "play": false
+   },
+   "44": {
+    "ent": "",
+    "focus": 51,
+    "scene": "",
+    "play": false
+   },
+   "45": {
+    "ent": "hero",
+    "focus": 51,
+    "scene": ""
+   },
+   "46": {
+    "ent": "",
+    "focus": 51,
+    "scene": "",
+    "play": false
+   },
+   "47": {
+    "ent": "",
+    "focus": 51,
+    "scene": "",
+    "play": false
+   },
+   "48": {
+    "ent": "",
+    "focus": 51,
+    "scene": "",
+    "play": false
+   },
+   "49": {
+    "ent": "cardsContext",
+    "focus": 51,
+    "scene": "",
+    "play": false
+   },
+   "50": {
+    "ent": "",
+    "focus": 51,
+    "scene": "",
+    "play": false
+   },
+   "51": {
+    "ent": "cards",
+    "focus": 51,
+    "scene": ""
+   },
+   "52": {
+    "ent": "nbContext",
+    "focus": 53,
+    "scene": "",
+    "play": 52
+   },
+   "53": {
+    "ent": "list",
+    "focus": 54,
+    "scene": ""
+   },
+   "54": {
+    "ent": "list",
+    "focus": 54,
+    "scene": ""
+   },
+   "55": {
+    "ent": "",
+    "focus": 61,
+    "scene": "",
+    "play": false
+   },
+   "56": {
+    "ent": "talk",
+    "focus": 61,
+    "scene": "",
+    "play": 56
+   },
+   "57": {
+    "ent": "",
+    "focus": 61,
+    "scene": "",
+    "play": false
+   },
+   "58": {
+    "ent": "",
+    "focus": 61,
+    "scene": "",
+    "play": false
+   },
+   "59": {
+    "ent": "",
+    "focus": 61,
+    "scene": "",
+    "play": false
+   },
+   "60": {
+    "ent": "",
+    "focus": 61,
+    "scene": "",
+    "play": false
+   },
+   "61": {
+    "ent": "mom",
+    "focus": 61,
+    "scene": ""
+   },
+   "62": {
+    "ent": "",
+    "focus": 63,
+    "scene": "",
+    "play": false
+   },
+   "63": {
+    "ent": "friends",
+    "focus": 63,
+    "scene": ""
+   },
+   "64": {
+    "ent": "momContext",
+    "focus": 67,
+    "scene": "",
+    "play": 64
+   },
+   "65": {
+    "ent": "famFriends",
+    "focus": 67,
+    "scene": ""
+   },
+   "66": {
+    "ent": "",
+    "focus": 67,
+    "scene": "",
+    "play": false
+   },
+   "67": {
+    "ent": "bubbles",
+    "focus": 67,
+    "scene": "",
+    "play": 64
+   },
+   "68": {
+    "ent": "hero",
+    "focus": 68,
+    "scene": ""
+   },
+   "69": {
+    "ent": "",
+    "focus": 71,
+    "scene": "",
+    "play": false
+   },
+   "70": {
+    "ent": "",
+    "focus": 71,
+    "scene": "",
+    "play": false
+   },
+   "71": {
+    "ent": "cal",
+    "focus": 71,
+    "scene": ""
+   },
+   "72": {
+    "ent": "",
+    "focus": 79,
+    "scene": "",
+    "play": false
+   },
+   "73": {
+    "ent": "",
+    "focus": 79,
+    "scene": "",
+    "play": false
+   },
+   "74": {
+    "ent": "nb",
+    "focus": 79,
+    "scene": ""
+   },
+   "75": {
+    "ent": "nbContext",
+    "focus": 79,
+    "scene": "",
+    "play": false
+   },
+   "77": {
+    "ent": "nbContext",
+    "focus": 79,
+    "scene": "",
+    "play": false
+   },
+   "78": {
+    "ent": "nbContext",
+    "focus": 79,
+    "scene": "",
+    "play": false
+   },
+   "76": {
+    "ent": "",
+    "focus": 79,
+    "scene": "",
+    "play": false
+   },
+   "79": {
+    "ent": "nbContext",
+    "focus": 79,
+    "scene": "",
+    "play": 72
+   },
+   "80": {
+    "ent": "",
+    "focus": 86,
+    "scene": "",
+    "play": false
+   },
+   "81": {
+    "ent": "strip",
+    "focus": 86,
+    "scene": "",
+    "play": false
+   },
+   "83": {
+    "ent": "strip",
+    "focus": 86,
+    "scene": "",
+    "play": false
+   },
+   "84": {
+    "ent": "strip",
+    "focus": 86,
+    "scene": "",
+    "play": false
+   },
+   "82": {
+    "ent": "",
+    "focus": 86,
+    "scene": "",
+    "play": false
+   },
+   "85": {
+    "ent": "strip",
+    "focus": 86,
+    "scene": "",
+    "play": false
+   },
+   "86": {
+    "ent": "nbContext",
+    "focus": 86,
+    "scene": ""
+   }
+  },
+  "pins": {
+   "hero": "you",
+   "mom": "family",
+   "tower": "goal",
+   "weeks": "mini-goals",
+   "cards": "resolutions",
+   "nb": "resolutions"
+  },
+  "pick": [
+   "hero",
+   "mom",
+   "tower",
+   "weeks",
+   "cards"
+  ]
+ }
+}

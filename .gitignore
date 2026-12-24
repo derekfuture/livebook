@@ -108,3 +108,6 @@ public/group/
 .wrangler/
 __pycache__/
 *.pyc
+
+# 本地草稿
+.local/

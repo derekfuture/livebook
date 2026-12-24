@@ -1,0 +1,2945 @@
+{
+ "p1": {
+  "0": {
+   "w": "I’m",
+   "pos": "pron",
+   "posL": "Pronoun + be · I am 的缩写（一般现在时）",
+   "ipa": "/aɪm/",
+   "mean": "我是",
+   "se": "主语＋系动词",
+   "lk": [
+    [
+     2,
+     "predicative · 表语",
+     "a student",
+     "表语"
+    ]
+   ],
+   "ch": "I’m = I am（主语是 I，be 用 am）"
+  },
+  "1": {
+   "w": "a",
+   "pos": "det",
+   "posL": "Indefinite Article · 不定冠词",
+   "ipa": "/ə/",
+   "mean": "一（名）",
+   "se": "冠词",
+   "lk": [
+    [
+     2,
+     "predicative · 表语"
+    ]
+   ]
+  },
+  "2": {
+   "w": "student",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/ˈstjuːdnt/",
+   "mean": "学生",
+   "se": "表语",
+   "lk": [
+    [
+     0,
+     "subject + linking verb · 主语＋系动词"
+    ],
+    [
+     1,
+     "article · 冠词"
+    ],
+    [
+     4,
+     "attribute · 定语",
+     "in Canada",
+     "定语"
+    ]
+   ],
+   "ch": "a student in Canada 一名在加拿大上学的学生"
+  },
+  "3": {
+   "w": "in",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/ɪn/",
+   "mean": "在（某个国家）",
+   "se": "介词",
+   "lk": [
+    [
+     4,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     2,
+     "predicative · 表语"
+    ],
+    [
+     4,
+     "attribute · 定语",
+     "in Canada",
+     "定语"
+    ]
+   ],
+   "ch": "in + 国家、城市：在……"
+  },
+  "4": {
+   "w": "Canada.",
+   "pos": "noun",
+   "posL": "Proper Noun (Country) · 专有名词（国名）",
+   "ipa": "/ˈkænədə/",
+   "mean": "加拿大",
+   "se": "介词宾语",
+   "lk": [
+    [
+     3,
+     "preposition · 介词"
+    ]
+   ],
+   "ch": "Canada 加拿大（北美洲的国家，英语和法语都是官方语言）"
+  },
+  "5": {
+   "w": "I’m",
+   "pos": "pron",
+   "posL": "Pronoun + be · I am 的缩写（一般现在时）",
+   "ipa": "/aɪm/",
+   "mean": "我（现在）是",
+   "se": "主语＋系动词",
+   "lk": [
+    [
+     7,
+     "predicative · 表语",
+     "very busy",
+     "表语"
+    ]
+   ],
+   "ch": "I’m = I am（主语是 I，be 用 am）"
+  },
+  "6": {
+   "w": "very",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/ˈveri/",
+   "mean": "很；非常",
+   "se": "状语",
+   "lk": [
+    [
+     7,
+     "predicative · 表语"
+    ]
+   ],
+   "ch": "very + 形容词：very busy 很忙"
+  },
+  "7": {
+   "w": "busy",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/ˈbɪzi/",
+   "mean": "忙的",
+   "se": "表语",
+   "lk": [
+    [
+     5,
+     "subject + linking verb · 主语＋系动词"
+    ],
+    [
+     6,
+     "adverbial · 状语"
+    ]
+   ],
+   "ch": "be busy 忙"
+  },
+  "8": {
+   "w": "this",
+   "pos": "det",
+   "posL": "Demonstrative · 指示限定词",
+   "ipa": "/ðɪs/",
+   "mean": "这；今",
+   "se": "限定词",
+   "lk": [
+    [
+     9,
+     "time adverbial · 时间状语",
+     "this year",
+     "时间状语"
+    ]
+   ],
+   "ch": "this year 今年（前面不加 in）"
+  },
+  "9": {
+   "w": "year.",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/jɪə/",
+   "mean": "年",
+   "se": "时间状语",
+   "lk": [
+    [
+     8,
+     "determiner · 限定词"
+    ],
+    [
+     9,
+     "time adverbial · 时间状语",
+     "this year",
+     "时间状语"
+    ]
+   ],
+   "ch": "this year 今年（前面不加 in）"
+  },
+  "10": {
+   "w": "I",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/aɪ/",
+   "mean": "我（Mike）",
+   "se": "主语",
+   "lk": [
+    [
+     11,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "11": {
+   "w": "study",
+   "pos": "verb",
+   "posL": "Verb (Present Tense) · 动词（一般现在时）",
+   "ipa": "/ˈstʌdi/",
+   "mean": "学习",
+   "se": "谓语",
+   "lk": [
+    [
+     10,
+     "subject · 主语"
+    ],
+    [
+     18,
+     "object · 宾语",
+     "maths music French history English IT science",
+     "宾语"
+    ],
+    [
+     20,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "study + 科目：学……"
+  },
+  "12": {
+   "w": "maths,",
+   "pos": "noun",
+   "posL": "Noun · 名词（科目名称）",
+   "ipa": "/mæθs/",
+   "mean": "数学",
+   "se": "宾语",
+   "lk": [
+    [
+     11,
+     "predicate · 谓语"
+    ],
+    [
+     18,
+     "object · 宾语",
+     "maths music French history English IT science",
+     "宾语"
+    ]
+   ],
+   "ch": "maths 数学（英式说法，美式说 math）；科目名称前面不加 a、the"
+  },
+  "13": {
+   "w": "music,",
+   "pos": "noun",
+   "posL": "Noun · 名词（科目名称）",
+   "ipa": "/ˈmjuːzɪk/",
+   "mean": "音乐",
+   "se": "宾语",
+   "lk": [
+    [
+     11,
+     "predicate · 谓语"
+    ],
+    [
+     18,
+     "object · 宾语",
+     "maths music French history English IT science",
+     "宾语"
+    ]
+   ],
+   "ch": "科目名称前面不加 a、the"
+  },
+  "14": {
+   "w": "French,",
+   "pos": "noun",
+   "posL": "Proper Noun · 专有名词（这里是科目名称）",
+   "ipa": "/frentʃ/",
+   "mean": "法语",
+   "se": "宾语",
+   "lk": [
+    [
+     11,
+     "predicate · 谓语"
+    ],
+    [
+     18,
+     "object · 宾语",
+     "maths music French history English IT science",
+     "宾语"
+    ]
+   ],
+   "ch": "French 法语（首字母大写）；加拿大英语、法语都是官方语言，学校普遍学法语"
+  },
+  "15": {
+   "w": "history,",
+   "pos": "noun",
+   "posL": "Noun · 名词（科目名称）",
+   "ipa": "/ˈhɪstri/",
+   "mean": "历史",
+   "se": "宾语",
+   "lk": [
+    [
+     11,
+     "predicate · 谓语"
+    ],
+    [
+     18,
+     "object · 宾语",
+     "maths music French history English IT science",
+     "宾语"
+    ]
+   ],
+   "ch": "科目名称前面不加 a、the"
+  },
+  "16": {
+   "w": "English,",
+   "pos": "noun",
+   "posL": "Proper Noun · 专有名词（这里是科目名称）",
+   "ipa": "/ˈɪŋɡlɪʃ/",
+   "mean": "英语",
+   "se": "宾语",
+   "lk": [
+    [
+     11,
+     "predicate · 谓语"
+    ],
+    [
+     18,
+     "object · 宾语",
+     "maths music French history English IT science",
+     "宾语"
+    ]
+   ],
+   "ch": "English 英语（语言名称首字母大写）"
+  },
+  "17": {
+   "w": "IT,",
+   "pos": "noun",
+   "posL": "Noun · 名词（科目名称）",
+   "ipa": "/ˌaɪ ˈtiː/",
+   "mean": "信息技术",
+   "se": "宾语",
+   "lk": [
+    [
+     11,
+     "predicate · 谓语"
+    ],
+    [
+     18,
+     "object · 宾语",
+     "maths music French history English IT science",
+     "宾语"
+    ]
+   ],
+   "ch": "IT = information technology 信息技术（字母一个个读：I-T）"
+  },
+  "18": {
+   "w": "science,",
+   "pos": "noun",
+   "posL": "Noun · 名词（科目名称）",
+   "ipa": "/ˈsaɪəns/",
+   "mean": "科学",
+   "se": "宾语",
+   "lk": [
+    [
+     11,
+     "predicate · 谓语"
+    ],
+    [
+     18,
+     "object · 宾语",
+     "maths music French history English IT science",
+     "宾语"
+    ]
+   ],
+   "ch": "科目名称前面不加 a、the"
+  },
+  "19": {
+   "w": "and",
+   "pos": "conj",
+   "posL": "Coordinating Conjunction · 并列连词",
+   "ipa": "/ənd/",
+   "mean": "而且（还）",
+   "se": "连词",
+   "lk": [
+    [
+     11,
+     "predicate · 谓语"
+    ],
+    [
+     20,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "and 把两件事连起来：study … and have gym；一串东西，and 放在最后一项前面"
+  },
+  "20": {
+   "w": "have",
+   "pos": "verb",
+   "posL": "Verb (Present Tense) · 动词（一般现在时）",
+   "ipa": "/hæv/",
+   "mean": "上（课）",
+   "se": "谓语",
+   "lk": [
+    [
+     10,
+     "subject · 主语"
+    ],
+    [
+     19,
+     "conjunction · 连词"
+    ],
+    [
+     21,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "have + 课：上……课（have gym 上体育课）"
+  },
+  "21": {
+   "w": "gym.",
+   "pos": "noun",
+   "posL": "Noun · 名词（科目名称）",
+   "ipa": "/dʒɪm/",
+   "mean": "体育课",
+   "se": "宾语",
+   "lk": [
+    [
+     20,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "gym 体育课（= PE）；也指体育馆"
+  },
+  "22": {
+   "w": "My",
+   "pos": "det",
+   "posL": "Possessive Determiner · 形容词性物主代词",
+   "ipa": "/maɪ/",
+   "mean": "我的",
+   "se": "限定词",
+   "lk": [
+    [
+     24,
+     "subject · 主语"
+    ]
+   ]
+  },
+  "23": {
+   "w": "favourite",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/ˈfeɪvərɪt/",
+   "mean": "最喜欢的",
+   "se": "定语",
+   "lk": [
+    [
+     24,
+     "subject · 主语"
+    ],
+    [
+     22,
+     "determiner · 限定词"
+    ]
+   ],
+   "ch": "favourite subject 最喜欢的科目",
+   "wb": "英式拼作 favourite，美式拼作 favorite"
+  },
+  "24": {
+   "w": "subject",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/ˈsʌbdʒɪkt/",
+   "mean": "科目",
+   "se": "主语",
+   "lk": [
+    [
+     22,
+     "determiner · 限定词"
+    ],
+    [
+     23,
+     "attribute · 定语"
+    ],
+    [
+     25,
+     "linking verb · 系动词"
+    ],
+    [
+     26,
+     "predicative · 表语"
+    ]
+   ],
+   "ch": "My favourite subject is … 我最喜欢的科目是……"
+  },
+  "25": {
+   "w": "is",
+   "pos": "verb",
+   "posL": "Linking Verb (Present Tense) · 系动词（一般现在时）",
+   "ipa": "/ɪz/",
+   "mean": "是",
+   "se": "系动词",
+   "lk": [
+    [
+     24,
+     "subject · 主语",
+     "My favourite subject",
+     "主语"
+    ],
+    [
+     26,
+     "predicative · 表语"
+    ]
+   ],
+   "ch": "subject 是单数，be 用 is"
+  },
+  "26": {
+   "w": "music",
+   "pos": "noun",
+   "posL": "Noun · 名词（科目名称）",
+   "ipa": "/ˈmjuːzɪk/",
+   "mean": "音乐",
+   "se": "表语",
+   "lk": [
+    [
+     25,
+     "linking verb · 系动词"
+    ],
+    [
+     24,
+     "subject · 主语",
+     "My favourite subject",
+     "主语"
+    ]
+   ]
+  },
+  "27": {
+   "w": "because",
+   "pos": "conj",
+   "posL": "Subordinating Conjunction · 从属连词",
+   "ipa": "/bɪˈkɒz/",
+   "mean": "因为",
+   "se": "连词",
+   "lk": [
+    [
+     31,
+     "adverbial clause · 状语从句",
+     "because the class is fun",
+     "状语从句"
+    ],
+    [
+     26,
+     "predicative · 表语"
+    ]
+   ],
+   "ch": "because + 理由：因为……（回答 Why?）"
+  },
+  "28": {
+   "w": "the",
+   "pos": "det",
+   "posL": "Definite Article · 定冠词",
+   "ipa": "/ðə/",
+   "mean": "（指音乐课）",
+   "se": "冠词",
+   "lk": [
+    [
+     29,
+     "subject · 主语"
+    ]
+   ],
+   "ch": "the class：前面说到的那门课，就是音乐课"
+  },
+  "29": {
+   "w": "class",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/klɑːs/",
+   "mean": "课",
+   "se": "主语",
+   "lk": [
+    [
+     28,
+     "article · 冠词"
+    ],
+    [
+     30,
+     "linking verb · 系动词"
+    ],
+    [
+     31,
+     "predicative · 表语"
+    ],
+    [
+     31,
+     "adverbial clause · 状语从句",
+     "because the class is fun",
+     "状语从句"
+    ]
+   ],
+   "ch": "the class 这门课（音乐课）"
+  },
+  "30": {
+   "w": "is",
+   "pos": "verb",
+   "posL": "Linking Verb (Present Tense) · 系动词（一般现在时）",
+   "ipa": "/ɪz/",
+   "mean": "是",
+   "se": "系动词",
+   "lk": [
+    [
+     29,
+     "subject · 主语",
+     "the class",
+     "主语"
+    ],
+    [
+     31,
+     "predicative · 表语"
+    ]
+   ]
+  },
+  "31": {
+   "w": "fun",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/fʌn/",
+   "mean": "有趣的",
+   "se": "表语",
+   "lk": [
+    [
+     30,
+     "linking verb · 系动词"
+    ],
+    [
+     29,
+     "subject · 主语",
+     "the class",
+     "主语"
+    ],
+    [
+     31,
+     "adverbial clause · 状语从句",
+     "because the class is fun",
+     "状语从句"
+    ]
+   ],
+   "ch": "be fun 很有趣"
+  },
+  "32": {
+   "w": "and",
+   "pos": "conj",
+   "posL": "Coordinating Conjunction · 并列连词",
+   "ipa": "/ənd/",
+   "mean": "而且",
+   "se": "连词",
+   "lk": [
+    [
+     31,
+     "predicative · 表语"
+    ],
+    [
+     34,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "and 连起两个理由：the class is fun 和 we learn a lot of new songs"
+  },
+  "33": {
+   "w": "we",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/wiː/",
+   "mean": "我们（Mike 和同学们）",
+   "se": "主语",
+   "lk": [
+    [
+     34,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "34": {
+   "w": "learn",
+   "pos": "verb",
+   "posL": "Verb (Present Tense) · 动词（一般现在时）",
+   "ipa": "/lɜːn/",
+   "mean": "学",
+   "se": "谓语",
+   "lk": [
+    [
+     33,
+     "subject · 主语"
+    ],
+    [
+     39,
+     "object · 宾语",
+     "a lot of new songs",
+     "宾语"
+    ]
+   ],
+   "ch": "learn songs 学歌"
+  },
+  "35": {
+   "w": "a",
+   "pos": "det",
+   "posL": "Indefinite Article · 不定冠词",
+   "ipa": "/ə/",
+   "mean": "（a lot of 许多）",
+   "se": "定语",
+   "lk": [
+    [
+     37,
+     "attribute · 定语",
+     "a lot of",
+     "定语"
+    ],
+    [
+     39,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "a lot of 许多（后面跟可数名词复数或不可数名词）"
+  },
+  "36": {
+   "w": "lot",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/lɒt/",
+   "mean": "（a lot of 许多）",
+   "se": "定语",
+   "lk": [
+    [
+     37,
+     "attribute · 定语",
+     "a lot of",
+     "定语"
+    ],
+    [
+     39,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "a lot of 许多（后面跟可数名词复数或不可数名词）"
+  },
+  "37": {
+   "w": "of",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/əv/",
+   "mean": "（a lot of 许多）",
+   "se": "定语",
+   "lk": [
+    [
+     37,
+     "attribute · 定语",
+     "a lot of",
+     "定语"
+    ],
+    [
+     39,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "a lot of 许多（后面跟可数名词复数或不可数名词）"
+  },
+  "38": {
+   "w": "new",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/njuː/",
+   "mean": "新的",
+   "se": "定语",
+   "lk": [
+    [
+     39,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "new songs 新歌"
+  },
+  "39": {
+   "w": "songs.",
+   "pos": "noun",
+   "posL": "Noun (Plural) · 可数名词复数",
+   "ipa": "/sɒŋz/",
+   "mean": "歌曲（复数）",
+   "se": "宾语",
+   "lk": [
+    [
+     34,
+     "predicate · 谓语"
+    ],
+    [
+     37,
+     "attribute · 定语",
+     "a lot of",
+     "定语"
+    ],
+    [
+     38,
+     "attribute · 定语"
+    ]
+   ],
+   "wb": "song → songs（加 -s）"
+  },
+  "40": {
+   "w": "Music",
+   "pos": "noun",
+   "posL": "Noun · 名词（科目名称）",
+   "ipa": "/ˈmjuːzɪk/",
+   "mean": "音乐",
+   "se": "主语",
+   "lk": [
+    [
+     42,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "41": {
+   "w": "always",
+   "pos": "adv",
+   "posL": "Adverb of Frequency · 频度副词",
+   "ipa": "/ˈɔːlweɪz/",
+   "mean": "总是",
+   "se": "状语",
+   "lk": [
+    [
+     42,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "always 放在实义动词前面：always makes"
+  },
+  "42": {
+   "w": "makes",
+   "pos": "verb",
+   "posL": "Verb (Present Tense) · 动词（一般现在时）",
+   "ipa": "/meɪks/",
+   "mean": "使；让",
+   "se": "谓语",
+   "lk": [
+    [
+     40,
+     "subject · 主语"
+    ],
+    [
+     43,
+     "object · 宾语"
+    ],
+    [
+     44,
+     "object complement · 宾语补足语"
+    ]
+   ],
+   "ch": "make sb happy 使某人快乐（主语 Music 是第三人称单数，make 加 -s）"
+  },
+  "43": {
+   "w": "me",
+   "pos": "pron",
+   "posL": "Object Pronoun · 宾格代词",
+   "ipa": "/miː/",
+   "mean": "我（Mike）",
+   "se": "宾语",
+   "lk": [
+    [
+     42,
+     "predicate · 谓语"
+    ],
+    [
+     44,
+     "object complement · 宾语补足语"
+    ]
+   ],
+   "ch": "I → me（宾格）"
+  },
+  "44": {
+   "w": "happy.",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/ˈhæpi/",
+   "mean": "快乐的",
+   "se": "宾语补足语",
+   "lk": [
+    [
+     42,
+     "predicate · 谓语"
+    ],
+    [
+     43,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "make sb happy 使某人快乐"
+  },
+  "45": {
+   "w": "My",
+   "pos": "det",
+   "posL": "Possessive Determiner · 形容词性物主代词",
+   "ipa": "/maɪ/",
+   "mean": "我的",
+   "se": "限定词",
+   "lk": [
+    [
+     47,
+     "subject · 主语"
+    ]
+   ]
+  },
+  "46": {
+   "w": "music",
+   "pos": "noun",
+   "posL": "Noun · 名词（科目名称）",
+   "ipa": "/ˈmjuːzɪk/",
+   "mean": "音乐（课的）",
+   "se": "定语",
+   "lk": [
+    [
+     47,
+     "subject · 主语"
+    ]
+   ],
+   "ch": "music teacher 音乐老师（名词放在前面，说是哪一科的老师）"
+  },
+  "47": {
+   "w": "teacher",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/ˈtiːtʃə/",
+   "mean": "老师",
+   "se": "主语",
+   "lk": [
+    [
+     45,
+     "determiner · 限定词"
+    ],
+    [
+     46,
+     "attribute · 定语"
+    ],
+    [
+     48,
+     "linking verb · 系动词"
+    ],
+    [
+     49,
+     "predicative · 表语"
+    ]
+   ]
+  },
+  "48": {
+   "w": "is",
+   "pos": "verb",
+   "posL": "Linking Verb (Present Tense) · 系动词（一般现在时）",
+   "ipa": "/ɪz/",
+   "mean": "是",
+   "se": "系动词",
+   "lk": [
+    [
+     47,
+     "subject · 主语",
+     "My music teacher",
+     "主语"
+    ],
+    [
+     49,
+     "predicative · 表语"
+    ]
+   ]
+  },
+  "49": {
+   "w": "excellent.",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/ˈeksələnt/",
+   "mean": "极好的；优秀的",
+   "se": "表语",
+   "lk": [
+    [
+     48,
+     "linking verb · 系动词"
+    ],
+    [
+     47,
+     "subject · 主语",
+     "My music teacher",
+     "主语"
+    ]
+   ],
+   "ch": "excellent 非常好（比 good 程度高）"
+  },
+  "50": {
+   "w": "He",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/hiː/",
+   "mean": "他（音乐老师）",
+   "se": "主语",
+   "lk": [
+    [
+     51,
+     "predicate · 谓语"
+    ],
+    [
+     47,
+     "referent · 指代对象",
+     "teacher",
+     "指代对象"
+    ]
+   ]
+  },
+  "51": {
+   "w": "lets",
+   "pos": "verb",
+   "posL": "Verb (Present Tense) · 动词（一般现在时）",
+   "ipa": "/lets/",
+   "mean": "让",
+   "se": "谓语",
+   "lk": [
+    [
+     50,
+     "subject · 主语"
+    ],
+    [
+     52,
+     "object · 宾语"
+    ],
+    [
+     58,
+     "object complement · 宾语补足语",
+     "play all kinds of interesting instruments",
+     "宾语补足语"
+    ]
+   ],
+   "ch": "let sb do sth 让某人做某事（do 用原形，不加 to）"
+  },
+  "52": {
+   "w": "us",
+   "pos": "pron",
+   "posL": "Object Pronoun · 宾格代词",
+   "ipa": "/ʌs/",
+   "mean": "我们（Mike 和同学们）",
+   "se": "宾语",
+   "lk": [
+    [
+     51,
+     "predicate · 谓语"
+    ],
+    [
+     53,
+     "object complement · 宾语补足语"
+    ]
+   ],
+   "ch": "we → us（宾格）"
+  },
+  "53": {
+   "w": "play",
+   "pos": "verb",
+   "posL": "Verb · 动词原形（let sb do 里不带 to）",
+   "ipa": "/pleɪ/",
+   "mean": "演奏",
+   "se": "宾语补足语",
+   "lk": [
+    [
+     51,
+     "predicate · 谓语"
+    ],
+    [
+     52,
+     "object · 宾语"
+    ],
+    [
+     58,
+     "object · 宾语",
+     "all kinds of interesting instruments",
+     "宾语"
+    ]
+   ],
+   "ch": "play + 乐器：演奏……"
+  },
+  "54": {
+   "w": "all",
+   "pos": "det",
+   "posL": "Quantifier · 数量限定词",
+   "ipa": "/ɔːl/",
+   "mean": "所有的",
+   "se": "定语",
+   "lk": [
+    [
+     56,
+     "attribute · 定语",
+     "all kinds of",
+     "定语"
+    ],
+    [
+     58,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "all kinds of 各种各样的"
+  },
+  "55": {
+   "w": "kinds",
+   "pos": "noun",
+   "posL": "Noun (Plural) · 可数名词复数",
+   "ipa": "/kaɪndz/",
+   "mean": "种类（复数）",
+   "se": "定语",
+   "lk": [
+    [
+     56,
+     "attribute · 定语",
+     "all kinds of",
+     "定语"
+    ],
+    [
+     58,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "all kinds of 各种各样的",
+   "wb": "kind → kinds（加 -s）"
+  },
+  "56": {
+   "w": "of",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/əv/",
+   "mean": "（all kinds of 各种各样的）",
+   "se": "定语",
+   "lk": [
+    [
+     56,
+     "attribute · 定语",
+     "all kinds of",
+     "定语"
+    ],
+    [
+     58,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "all kinds of 各种各样的"
+  },
+  "57": {
+   "w": "interesting",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/ˈɪntrəstɪŋ/",
+   "mean": "有趣的",
+   "se": "定语",
+   "lk": [
+    [
+     58,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "interesting instruments 有趣的乐器"
+  },
+  "58": {
+   "w": "instruments.",
+   "pos": "noun",
+   "posL": "Noun (Plural) · 可数名词复数",
+   "ipa": "/ˈɪnstrəmənts/",
+   "mean": "乐器（复数）",
+   "se": "宾语",
+   "lk": [
+    [
+     53,
+     "object complement · 宾语补足语"
+    ],
+    [
+     56,
+     "attribute · 定语",
+     "all kinds of",
+     "定语"
+    ],
+    [
+     57,
+     "attribute · 定语"
+    ]
+   ],
+   "ch": "play instruments 演奏乐器",
+   "wb": "instrument → instruments（加 -s）"
+  },
+  "59": {
+   "w": "I",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/aɪ/",
+   "mean": "我（Mike）",
+   "se": "主语",
+   "lk": [
+    [
+     60,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "60": {
+   "w": "want",
+   "pos": "verb",
+   "posL": "Verb (Present Tense) · 动词（一般现在时）",
+   "ipa": "/wɒnt/",
+   "mean": "想要",
+   "se": "谓语",
+   "lk": [
+    [
+     59,
+     "subject · 主语"
+    ],
+    [
+     64,
+     "object · 宾语",
+     "to be a singer",
+     "宾语"
+    ]
+   ],
+   "ch": "want to do 想要做某事"
+  },
+  "61": {
+   "w": "to",
+   "pos": "part",
+   "posL": "Infinitive Marker · 不定式符号",
+   "ipa": "/tə/",
+   "mean": "（不定式符号，后面跟动词原形）",
+   "se": "不定式",
+   "lk": [
+    [
+     62,
+     "linking verb · 系动词"
+    ],
+    [
+     64,
+     "object · 宾语",
+     "to be a singer",
+     "宾语"
+    ]
+   ],
+   "ch": "want to be … 想成为……"
+  },
+  "62": {
+   "w": "be",
+   "pos": "verb",
+   "posL": "Linking Verb · 系动词 be 的原形（跟在 to 后面）",
+   "ipa": "/biː/",
+   "mean": "成为；当",
+   "se": "系动词",
+   "lk": [
+    [
+     61,
+     "infinitive · 不定式"
+    ],
+    [
+     64,
+     "predicative · 表语",
+     "a singer",
+     "表语"
+    ]
+   ],
+   "ch": "be a singer 当歌手"
+  },
+  "63": {
+   "w": "a",
+   "pos": "det",
+   "posL": "Indefinite Article · 不定冠词",
+   "ipa": "/ə/",
+   "mean": "一（名）",
+   "se": "冠词",
+   "lk": [
+    [
+     64,
+     "predicative · 表语"
+    ]
+   ]
+  },
+  "64": {
+   "w": "singer",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/ˈsɪŋə/",
+   "mean": "歌手",
+   "se": "表语",
+   "lk": [
+    [
+     62,
+     "linking verb · 系动词"
+    ],
+    [
+     63,
+     "article · 冠词"
+    ]
+   ],
+   "ch": "be a singer 当歌手",
+   "wb": "sing（唱）+ -er（……的人）→ singer 歌手"
+  },
+  "65": {
+   "w": "in",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/ɪn/",
+   "mean": "在（将来）",
+   "se": "介词",
+   "lk": [
+    [
+     67,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     67,
+     "time adverbial · 时间状语",
+     "in the future",
+     "时间状语"
+    ]
+   ],
+   "ch": "in the future 在将来"
+  },
+  "66": {
+   "w": "the",
+   "pos": "det",
+   "posL": "Definite Article · 定冠词",
+   "ipa": "/ðə/",
+   "mean": "（the future 将来）",
+   "se": "冠词",
+   "lk": [
+    [
+     67,
+     "object of a preposition · 介词宾语"
+    ]
+   ],
+   "ch": "in the future 在将来"
+  },
+  "67": {
+   "w": "future.",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/ˈfjuːtʃə/",
+   "mean": "将来",
+   "se": "介词宾语",
+   "lk": [
+    [
+     65,
+     "preposition · 介词"
+    ],
+    [
+     66,
+     "article · 冠词"
+    ],
+    [
+     67,
+     "time adverbial · 时间状语",
+     "in the future",
+     "时间状语"
+    ]
+   ],
+   "ch": "in the future 在将来"
+  },
+  "68": {
+   "w": "How",
+   "pos": "adv",
+   "posL": "Question Word · 疑问副词",
+   "ipa": "/haʊ/",
+   "mean": "（How about …? ……怎么样？）",
+   "se": "状语",
+   "lk": [
+    [
+     69,
+     "preposition · 介词"
+    ],
+    [
+     70,
+     "object of a preposition · 介词宾语"
+    ]
+   ],
+   "ch": "How about you? 你呢？（把同样的问题反过来问对方）"
+  },
+  "69": {
+   "w": "about",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/əˈbaʊt/",
+   "mean": "（How about …? ……怎么样？）",
+   "se": "介词",
+   "lk": [
+    [
+     70,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     68,
+     "adverbial · 状语"
+    ]
+   ],
+   "ch": "How about + 人或事？……怎么样？"
+  },
+  "70": {
+   "w": "you?",
+   "pos": "pron",
+   "posL": "Object Pronoun · 宾格代词",
+   "ipa": "/juː/",
+   "mean": "你（读帖子的人）",
+   "se": "介词宾语",
+   "lk": [
+    [
+     69,
+     "preposition · 介词"
+    ]
+   ],
+   "ch": "you：读帖子的人，就是我们；Mike 面向我们问"
+  },
+  "71": {
+   "w": "What",
+   "pos": "pron",
+   "posL": "Question Word · 疑问代词",
+   "ipa": "/wɒt/",
+   "mean": "什么",
+   "se": "宾语",
+   "lk": [
+    [
+     74,
+     "predicate · 谓语"
+    ],
+    [
+     72,
+     "auxiliary verb · 助动词"
+    ]
+   ],
+   "ch": "What do you …? 你……什么？（what 放在句首）"
+  },
+  "72": {
+   "w": "do",
+   "pos": "aux",
+   "posL": "Auxiliary Verb · 助动词（do 帮着构成特殊疑问句）",
+   "ipa": "/duː/",
+   "mean": "（帮着提问，本身不译出来）",
+   "se": "助动词",
+   "lk": [
+    [
+     73,
+     "subject · 主语"
+    ],
+    [
+     74,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "What do you study? 特殊疑问句：疑问词 + do + 主语 + 动词原形"
+  },
+  "73": {
+   "w": "you",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/juː/",
+   "mean": "你（读帖子的人）",
+   "se": "主语",
+   "lk": [
+    [
+     72,
+     "auxiliary verb · 助动词"
+    ],
+    [
+     74,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "you：读帖子的人，就是我们；Mike 面向我们问"
+  },
+  "74": {
+   "w": "study?",
+   "pos": "verb",
+   "posL": "Verb · 动词原形（跟在助动词 do 后面）",
+   "ipa": "/ˈstʌdi/",
+   "mean": "学习",
+   "se": "谓语",
+   "lk": [
+    [
+     72,
+     "auxiliary verb · 助动词"
+    ],
+    [
+     73,
+     "subject · 主语"
+    ],
+    [
+     71,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "What do you study? 你学什么（课）？"
+  },
+  "75": {
+   "w": "What’s",
+   "pos": "pron",
+   "posL": "Question Word + be · what is 的缩写",
+   "ipa": "/wɒts/",
+   "mean": "什么是",
+   "se": "表语＋系动词",
+   "lk": [
+    [
+     78,
+     "subject · 主语",
+     "your favourite class",
+     "主语"
+    ]
+   ],
+   "ch": "What’s = What is"
+  },
+  "76": {
+   "w": "your",
+   "pos": "det",
+   "posL": "Possessive Determiner · 形容词性物主代词",
+   "ipa": "/jɔː/",
+   "mean": "你的",
+   "se": "限定词",
+   "lk": [
+    [
+     78,
+     "subject · 主语"
+    ]
+   ],
+   "ch": "you → your（你 → 你的）"
+  },
+  "77": {
+   "w": "favourite",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/ˈfeɪvərɪt/",
+   "mean": "最喜欢的",
+   "se": "定语",
+   "lk": [
+    [
+     78,
+     "subject · 主语"
+    ],
+    [
+     76,
+     "determiner · 限定词"
+    ]
+   ],
+   "ch": "favourite class 最喜欢的课",
+   "wb": "英式拼作 favourite，美式拼作 favorite"
+  },
+  "78": {
+   "w": "class",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/klɑːs/",
+   "mean": "课",
+   "se": "主语",
+   "lk": [
+    [
+     76,
+     "determiner · 限定词"
+    ],
+    [
+     77,
+     "attribute · 定语"
+    ],
+    [
+     75,
+     "predicative + linking verb · 表语＋系动词"
+    ]
+   ],
+   "ch": "your favourite class 你最喜欢的课（问的是读帖子的人）"
+  },
+  "79": {
+   "w": "and",
+   "pos": "conj",
+   "posL": "Coordinating Conjunction · 并列连词",
+   "ipa": "/ənd/",
+   "mean": "还有",
+   "se": "连词",
+   "lk": [
+    [
+     75,
+     "predicative + linking verb · 表语＋系动词"
+    ],
+    [
+     80,
+     "reason adverbial · 原因状语"
+    ]
+   ],
+   "ch": "and why? 还有为什么？（问完是什么，再问为什么）"
+  },
+  "80": {
+   "w": "why?",
+   "pos": "adv",
+   "posL": "Question Word · 疑问副词",
+   "ipa": "/waɪ/",
+   "mean": "为什么",
+   "se": "原因状语",
+   "lk": [
+    [
+     79,
+     "conjunction · 连词"
+    ]
+   ],
+   "ch": "Why? 为什么？回答用 because …"
+  }
+ },
+ "p2": {
+  "0": {
+   "w": "I’m",
+   "pos": "pron",
+   "posL": "Pronoun + be · I am 的缩写（一般现在时）",
+   "ipa": "/aɪm/",
+   "mean": "我是",
+   "se": "主语＋系动词",
+   "lk": [
+    [
+     2,
+     "predicative · 表语",
+     "from China",
+     "表语"
+    ]
+   ],
+   "ch": "I’m from … 我来自……（be from 说从哪里来）"
+  },
+  "1": {
+   "w": "from",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/frɒm/",
+   "mean": "来自",
+   "se": "介词",
+   "lk": [
+    [
+     2,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     0,
+     "subject + linking verb · 主语＋系动词"
+    ],
+    [
+     2,
+     "predicative · 表语",
+     "from China",
+     "表语"
+    ]
+   ],
+   "ch": "be from + 地方：来自某地"
+  },
+  "2": {
+   "w": "China.",
+   "pos": "noun",
+   "posL": "Proper Noun (Country) · 专有名词（国名）",
+   "ipa": "/ˈtʃaɪnə/",
+   "mean": "中国",
+   "se": "介词宾语",
+   "lk": [
+    [
+     1,
+     "preposition · 介词"
+    ]
+   ]
+  },
+  "3": {
+   "w": "This",
+   "pos": "det",
+   "posL": "Demonstrative · 指示限定词",
+   "ipa": "/ðɪs/",
+   "mean": "这；本",
+   "se": "限定词",
+   "lk": [
+    [
+     4,
+     "time adverbial · 时间状语",
+     "This term",
+     "时间状语"
+    ]
+   ],
+   "ch": "this term 这学期（前面不加 in）"
+  },
+  "4": {
+   "w": "term,",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/tɜːm/",
+   "mean": "学期",
+   "se": "时间状语",
+   "lk": [
+    [
+     3,
+     "determiner · 限定词"
+    ],
+    [
+     4,
+     "time adverbial · 时间状语",
+     "This term",
+     "时间状语"
+    ]
+   ],
+   "ch": "this term 这学期（前面不加 in）"
+  },
+  "5": {
+   "w": "I",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/aɪ/",
+   "mean": "我（Binbin）",
+   "se": "主语",
+   "lk": [
+    [
+     6,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "6": {
+   "w": "have",
+   "pos": "verb",
+   "posL": "Verb (Present Tense) · 动词（一般现在时）",
+   "ipa": "/hæv/",
+   "mean": "有（课）",
+   "se": "谓语",
+   "lk": [
+    [
+     5,
+     "subject · 主语"
+    ],
+    [
+     7,
+     "object · 宾语"
+    ],
+    [
+     4,
+     "time adverbial · 时间状语",
+     "This term",
+     "时间状语"
+    ]
+   ],
+   "ch": "have + 科目：（这学期）有……课"
+  },
+  "7": {
+   "w": "subjects",
+   "pos": "noun",
+   "posL": "Noun (Plural) · 可数名词复数",
+   "ipa": "/ˈsʌbdʒɪkts/",
+   "mean": "科目（复数）",
+   "se": "宾语",
+   "lk": [
+    [
+     6,
+     "predicate · 谓语"
+    ],
+    [
+     15,
+     "attribute · 定语",
+     "like Chinese history maths English PE and IT",
+     "定语"
+    ]
+   ],
+   "ch": "subjects like … 像……这样的科目",
+   "wb": "subject → subjects（加 -s）"
+  },
+  "8": {
+   "w": "like",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/laɪk/",
+   "mean": "像；比如",
+   "se": "介词",
+   "lk": [
+    [
+     15,
+     "object of a preposition · 介词宾语",
+     "Chinese history maths English PE and IT",
+     "介词宾语"
+    ],
+    [
+     7,
+     "object · 宾语"
+    ],
+    [
+     15,
+     "attribute · 定语",
+     "like Chinese history maths English PE and IT",
+     "定语"
+    ]
+   ],
+   "ch": "like + 例子：像……；比如……（这里 like 不是“喜欢”）"
+  },
+  "9": {
+   "w": "Chinese,",
+   "pos": "noun",
+   "posL": "Proper Noun · 专有名词（这里是科目名称）",
+   "ipa": "/ˌtʃaɪˈniːz/",
+   "mean": "语文",
+   "se": "介词宾语",
+   "lk": [
+    [
+     8,
+     "preposition · 介词"
+    ],
+    [
+     15,
+     "object of a preposition · 介词宾语",
+     "Chinese history maths English PE and IT",
+     "介词宾语"
+    ]
+   ],
+   "ch": "Chinese 在这里是科目名称：语文；也指汉语、中国的"
+  },
+  "10": {
+   "w": "history,",
+   "pos": "noun",
+   "posL": "Noun · 名词（科目名称）",
+   "ipa": "/ˈhɪstri/",
+   "mean": "历史",
+   "se": "介词宾语",
+   "lk": [
+    [
+     8,
+     "preposition · 介词"
+    ],
+    [
+     15,
+     "object of a preposition · 介词宾语",
+     "Chinese history maths English PE and IT",
+     "介词宾语"
+    ]
+   ],
+   "ch": "科目名称前面不加 a、the"
+  },
+  "11": {
+   "w": "maths,",
+   "pos": "noun",
+   "posL": "Noun · 名词（科目名称）",
+   "ipa": "/mæθs/",
+   "mean": "数学",
+   "se": "介词宾语",
+   "lk": [
+    [
+     8,
+     "preposition · 介词"
+    ],
+    [
+     15,
+     "object of a preposition · 介词宾语",
+     "Chinese history maths English PE and IT",
+     "介词宾语"
+    ]
+   ],
+   "ch": "科目名称前面不加 a、the"
+  },
+  "13": {
+   "w": "PE,",
+   "pos": "noun",
+   "posL": "Noun · 名词（科目名称）",
+   "ipa": "/ˌpiː ˈiː/",
+   "mean": "体育",
+   "se": "介词宾语",
+   "lk": [
+    [
+     8,
+     "preposition · 介词"
+    ],
+    [
+     15,
+     "object of a preposition · 介词宾语",
+     "Chinese history maths English PE and IT",
+     "介词宾语"
+    ]
+   ],
+   "ch": "PE = physical education 体育（字母一个个读：P-E）；Mike 说的 gym 也是体育课"
+  },
+  "15": {
+   "w": "IT.",
+   "pos": "noun",
+   "posL": "Noun · 名词（科目名称）",
+   "ipa": "/ˌaɪ ˈtiː/",
+   "mean": "信息技术",
+   "se": "介词宾语",
+   "lk": [
+    [
+     8,
+     "preposition · 介词"
+    ],
+    [
+     15,
+     "object of a preposition · 介词宾语",
+     "Chinese history maths English PE and IT",
+     "介词宾语"
+    ]
+   ],
+   "ch": "IT = information technology 信息技术"
+  },
+  "12": {
+   "w": "English,",
+   "pos": "noun",
+   "posL": "Proper Noun · 专有名词（这里是科目名称）",
+   "ipa": "/ˈɪŋɡlɪʃ/",
+   "mean": "英语",
+   "se": "介词宾语",
+   "lk": [
+    [
+     8,
+     "preposition · 介词"
+    ],
+    [
+     15,
+     "object of a preposition · 介词宾语",
+     "Chinese history maths English PE and IT",
+     "介词宾语"
+    ]
+   ],
+   "ch": "English 英语（语言名称首字母大写）"
+  },
+  "14": {
+   "w": "and",
+   "pos": "conj",
+   "posL": "Coordinating Conjunction · 并列连词",
+   "ipa": "/ənd/",
+   "mean": "和",
+   "se": "连词",
+   "lk": [
+    [
+     13,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     15,
+     "object of a preposition · 介词宾语"
+    ]
+   ],
+   "ch": "一串东西：A, B, … and C（and 放在最后一项前面）"
+  },
+  "16": {
+   "w": "I",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/aɪ/",
+   "mean": "我（Binbin）",
+   "se": "主语",
+   "lk": [
+    [
+     17,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "17": {
+   "w": "like",
+   "pos": "verb",
+   "posL": "Verb (Present Tense) · 动词（一般现在时）",
+   "ipa": "/laɪk/",
+   "mean": "喜欢",
+   "se": "谓语",
+   "lk": [
+    [
+     16,
+     "subject · 主语"
+    ],
+    [
+     20,
+     "object · 宾语",
+     "all the subjects",
+     "宾语"
+    ]
+   ],
+   "ch": "like + 名词：喜欢……"
+  },
+  "18": {
+   "w": "all",
+   "pos": "det",
+   "posL": "Quantifier · 数量限定词",
+   "ipa": "/ɔːl/",
+   "mean": "所有的",
+   "se": "限定词",
+   "lk": [
+    [
+     20,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "all the + 复数名词：所有的……（all 放在 the 前面）"
+  },
+  "19": {
+   "w": "the",
+   "pos": "det",
+   "posL": "Definite Article · 定冠词",
+   "ipa": "/ðə/",
+   "mean": "（定冠词）",
+   "se": "冠词",
+   "lk": [
+    [
+     20,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "all the subjects 指他前面说的那六门课"
+  },
+  "20": {
+   "w": "subjects,",
+   "pos": "noun",
+   "posL": "Noun (Plural) · 可数名词复数",
+   "ipa": "/ˈsʌbdʒɪkts/",
+   "mean": "科目（复数）",
+   "se": "宾语",
+   "lk": [
+    [
+     17,
+     "predicate · 谓语"
+    ],
+    [
+     18,
+     "determiner · 限定词"
+    ],
+    [
+     19,
+     "article · 冠词"
+    ]
+   ]
+  },
+  "21": {
+   "w": "but",
+   "pos": "conj",
+   "posL": "Coordinating Conjunction · 并列连词",
+   "ipa": "/bət/",
+   "mean": "但是",
+   "se": "连词",
+   "lk": [
+    [
+     17,
+     "predicate · 谓语"
+    ],
+    [
+     24,
+     "linking verb · 系动词"
+    ]
+   ],
+   "ch": "but 表示转折：前面说都喜欢，后面一转，最喜欢的只有一门"
+  },
+  "22": {
+   "w": "my",
+   "pos": "det",
+   "posL": "Possessive Determiner · 形容词性物主代词",
+   "ipa": "/maɪ/",
+   "mean": "我的",
+   "se": "限定词",
+   "lk": [
+    [
+     23,
+     "subject · 主语"
+    ]
+   ]
+  },
+  "23": {
+   "w": "favourite",
+   "pos": "noun",
+   "posL": "Noun · 名词（最喜欢的人或东西）",
+   "ipa": "/ˈfeɪvərɪt/",
+   "mean": "最喜欢的（科目）",
+   "se": "主语",
+   "lk": [
+    [
+     22,
+     "determiner · 限定词"
+    ],
+    [
+     24,
+     "linking verb · 系动词"
+    ],
+    [
+     25,
+     "predicative · 表语"
+    ]
+   ],
+   "ch": "my favourite = my favourite subject（favourite 在这里当名词用，指最喜欢的那一个）",
+   "wb": "英式拼作 favourite，美式拼作 favorite"
+  },
+  "24": {
+   "w": "is",
+   "pos": "verb",
+   "posL": "Linking Verb (Present Tense) · 系动词（一般现在时）",
+   "ipa": "/ɪz/",
+   "mean": "是",
+   "se": "系动词",
+   "lk": [
+    [
+     23,
+     "subject · 主语",
+     "my favourite",
+     "主语"
+    ],
+    [
+     25,
+     "predicative · 表语"
+    ]
+   ]
+  },
+  "25": {
+   "w": "maths.",
+   "pos": "noun",
+   "posL": "Noun · 名词（科目名称）",
+   "ipa": "/mæθs/",
+   "mean": "数学",
+   "se": "表语",
+   "lk": [
+    [
+     24,
+     "linking verb · 系动词"
+    ],
+    [
+     23,
+     "subject · 主语",
+     "my favourite",
+     "主语"
+    ]
+   ]
+  },
+  "26": {
+   "w": "I",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/aɪ/",
+   "mean": "我（Binbin）",
+   "se": "主语",
+   "lk": [
+    [
+     27,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "27": {
+   "w": "like",
+   "pos": "verb",
+   "posL": "Verb (Present Tense) · 动词（一般现在时）",
+   "ipa": "/laɪk/",
+   "mean": "喜欢",
+   "se": "谓语",
+   "lk": [
+    [
+     26,
+     "subject · 主语"
+    ],
+    [
+     28,
+     "object · 宾语"
+    ]
+   ]
+  },
+  "28": {
+   "w": "it",
+   "pos": "pron",
+   "posL": "Object Pronoun · 宾格代词",
+   "ipa": "/ɪt/",
+   "mean": "它（指数学）",
+   "se": "宾语",
+   "lk": [
+    [
+     27,
+     "predicate · 谓语"
+    ],
+    [
+     25,
+     "referent · 指代对象",
+     "maths",
+     "指代对象"
+    ]
+   ]
+  },
+  "29": {
+   "w": "because",
+   "pos": "conj",
+   "posL": "Subordinating Conjunction · 从属连词",
+   "ipa": "/bɪˈkɒz/",
+   "mean": "因为",
+   "se": "连词",
+   "lk": [
+    [
+     33,
+     "adverbial clause · 状语从句",
+     "because I’m good with numbers",
+     "状语从句"
+    ],
+    [
+     27,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "because + 理由：因为……（回答 Why?）"
+  },
+  "30": {
+   "w": "I’m",
+   "pos": "pron",
+   "posL": "Pronoun + be · I am 的缩写（一般现在时）",
+   "ipa": "/aɪm/",
+   "mean": "我是",
+   "se": "主语＋系动词",
+   "lk": [
+    [
+     31,
+     "predicative · 表语"
+    ],
+    [
+     33,
+     "adverbial clause · 状语从句",
+     "because I’m good with numbers",
+     "状语从句"
+    ]
+   ],
+   "ch": "I’m = I am（主语是 I，be 用 am）"
+  },
+  "31": {
+   "w": "good",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/ɡʊd/",
+   "mean": "擅长的",
+   "se": "表语",
+   "lk": [
+    [
+     30,
+     "subject + linking verb · 主语＋系动词"
+    ],
+    [
+     32,
+     "preposition · 介词"
+    ],
+    [
+     33,
+     "adverbial clause · 状语从句",
+     "because I’m good with numbers",
+     "状语从句"
+    ]
+   ],
+   "ch": "be good with … 擅长和……打交道（be good with numbers 对数字在行）"
+  },
+  "32": {
+   "w": "with",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/wɪð/",
+   "mean": "（be good with 擅长……）",
+   "se": "介词",
+   "lk": [
+    [
+     33,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     31,
+     "predicative · 表语"
+    ]
+   ],
+   "ch": "be good with numbers 对数字在行"
+  },
+  "33": {
+   "w": "numbers.",
+   "pos": "noun",
+   "posL": "Noun (Plural) · 可数名词复数",
+   "ipa": "/ˈnʌmbəz/",
+   "mean": "数字（复数）",
+   "se": "介词宾语",
+   "lk": [
+    [
+     32,
+     "preposition · 介词"
+    ]
+   ],
+   "wb": "number → numbers（加 -s）"
+  },
+  "34": {
+   "w": "We",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/wiː/",
+   "mean": "我们（Binbin 和同学们）",
+   "se": "主语",
+   "lk": [
+    [
+     35,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "35": {
+   "w": "learn",
+   "pos": "verb",
+   "posL": "Verb (Present Tense) · 动词（一般现在时）",
+   "ipa": "/lɜːn/",
+   "mean": "学",
+   "se": "谓语",
+   "lk": [
+    [
+     34,
+     "subject · 主语"
+    ],
+    [
+     41,
+     "object · 宾语",
+     "how to work out maths problems",
+     "宾语"
+    ]
+   ],
+   "ch": "learn how to do sth 学怎样做某事"
+  },
+  "36": {
+   "w": "how",
+   "pos": "adv",
+   "posL": "Question Word · 疑问副词",
+   "ipa": "/haʊ/",
+   "mean": "怎样",
+   "se": "宾语",
+   "lk": [
+    [
+     41,
+     "object · 宾语",
+     "how to work out maths problems",
+     "宾语"
+    ],
+    [
+     35,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "how to do sth 怎样做某事"
+  },
+  "37": {
+   "w": "to",
+   "pos": "part",
+   "posL": "Infinitive Marker · 不定式符号",
+   "ipa": "/tə/",
+   "mean": "（不定式符号，后面跟动词原形）",
+   "se": "宾语",
+   "lk": [
+    [
+     38,
+     "infinitive · 不定式"
+    ],
+    [
+     41,
+     "object · 宾语",
+     "how to work out maths problems",
+     "宾语"
+    ]
+   ],
+   "ch": "how to do sth 怎样做某事"
+  },
+  "38": {
+   "w": "work",
+   "pos": "verb",
+   "posL": "Verb · 动词原形（跟在 to 后面）",
+   "ipa": "/wɜːk/",
+   "mean": "（work out 算出）",
+   "se": "宾语",
+   "lk": [
+    [
+     39,
+     "particle · 小品词"
+    ],
+    [
+     41,
+     "object · 宾语",
+     "how to work out maths problems",
+     "宾语"
+    ]
+   ],
+   "ch": "work out 算出；解出（work out maths problems 解数学题）"
+  },
+  "39": {
+   "w": "out",
+   "pos": "part",
+   "posL": "Particle · 小品词（work out 里的 out）",
+   "ipa": "/aʊt/",
+   "mean": "（work out 算出）",
+   "se": "宾语",
+   "lk": [
+    [
+     38,
+     "infinitive · 不定式"
+    ],
+    [
+     41,
+     "object · 宾语",
+     "how to work out maths problems",
+     "宾语"
+    ]
+   ],
+   "ch": "work out 算出；解出"
+  },
+  "40": {
+   "w": "maths",
+   "pos": "noun",
+   "posL": "Noun · 名词（科目名称）",
+   "ipa": "/mæθs/",
+   "mean": "数学（的）",
+   "se": "宾语",
+   "lk": [
+    [
+     41,
+     "object · 宾语",
+     "how to work out maths problems",
+     "宾语"
+    ]
+   ],
+   "ch": "maths problems 数学题（maths 放在前面说是哪一科的题）"
+  },
+  "41": {
+   "w": "problems",
+   "pos": "noun",
+   "posL": "Noun (Plural) · 可数名词复数",
+   "ipa": "/ˈprɒbləmz/",
+   "mean": "题；问题（复数）",
+   "se": "宾语",
+   "lk": [
+    [
+     38,
+     "infinitive · 不定式"
+    ],
+    [
+     41,
+     "object · 宾语",
+     "how to work out maths problems",
+     "宾语"
+    ]
+   ],
+   "ch": "work out maths problems 解数学题",
+   "wb": "problem → problems（加 -s）"
+  },
+  "42": {
+   "w": "in",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/ɪn/",
+   "mean": "在……（上）",
+   "se": "介词",
+   "lk": [
+    [
+     43,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     43,
+     "adverbial · 状语",
+     "in class",
+     "状语"
+    ]
+   ],
+   "ch": "in class 在课上"
+  },
+  "43": {
+   "w": "class.",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/klɑːs/",
+   "mean": "课；上课",
+   "se": "介词宾语",
+   "lk": [
+    [
+     42,
+     "preposition · 介词"
+    ],
+    [
+     43,
+     "adverbial · 状语",
+     "in class",
+     "状语"
+    ]
+   ],
+   "ch": "in class 在课上（class 前不加 the）"
+  },
+  "44": {
+   "w": "It",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/ɪt/",
+   "mean": "它（指在课上解数学题）",
+   "se": "主语",
+   "lk": [
+    [
+     45,
+     "linking verb · 系动词"
+    ],
+    [
+     41,
+     "referent · 指代对象",
+     "how to work out maths problems",
+     "指代对象"
+    ]
+   ]
+  },
+  "45": {
+   "w": "feels",
+   "pos": "verb",
+   "posL": "Linking Verb (Present Tense) · 系动词（一般现在时）",
+   "ipa": "/fiːlz/",
+   "mean": "感觉（像）",
+   "se": "系动词",
+   "lk": [
+    [
+     44,
+     "subject · 主语"
+    ],
+    [
+     47,
+     "predicative · 表语",
+     "like magic",
+     "表语"
+    ]
+   ],
+   "ch": "feel like + 名词：感觉像……（主语 It 是第三人称单数，feel 加 -s）"
+  },
+  "46": {
+   "w": "like",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/laɪk/",
+   "mean": "像",
+   "se": "介词",
+   "lk": [
+    [
+     47,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     47,
+     "predicative · 表语",
+     "like magic",
+     "表语"
+    ],
+    [
+     45,
+     "linking verb · 系动词"
+    ]
+   ],
+   "ch": "feel like magic 感觉像魔法一样（like 是介词：像）"
+  },
+  "47": {
+   "w": "magic",
+   "pos": "noun",
+   "posL": "Noun (Uncountable) · 不可数名词",
+   "ipa": "/ˈmædʒɪk/",
+   "mean": "魔法；魔术",
+   "se": "介词宾语",
+   "lk": [
+    [
+     46,
+     "preposition · 介词"
+    ],
+    [
+     47,
+     "predicative · 表语",
+     "like magic",
+     "表语"
+    ]
+   ],
+   "ch": "feel like magic 像变魔术一样"
+  },
+  "48": {
+   "w": "and",
+   "pos": "conj",
+   "posL": "Coordinating Conjunction · 并列连词",
+   "ipa": "/ənd/",
+   "mean": "而且",
+   "se": "连词",
+   "lk": [
+    [
+     45,
+     "linking verb · 系动词"
+    ],
+    [
+     49,
+     "linking verb · 系动词"
+    ]
+   ],
+   "ch": "and 连起两个谓语：feels like magic 和 is really fun（主语都是 It）"
+  },
+  "49": {
+   "w": "is",
+   "pos": "verb",
+   "posL": "Linking Verb (Present Tense) · 系动词（一般现在时）",
+   "ipa": "/ɪz/",
+   "mean": "是",
+   "se": "系动词",
+   "lk": [
+    [
+     44,
+     "subject · 主语"
+    ],
+    [
+     51,
+     "predicative · 表语"
+    ]
+   ]
+  },
+  "50": {
+   "w": "really",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/ˈriːəli/",
+   "mean": "真正地；确实",
+   "se": "状语",
+   "lk": [
+    [
+     51,
+     "predicative · 表语"
+    ]
+   ],
+   "ch": "really fun 真的很有趣"
+  },
+  "51": {
+   "w": "fun.",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/fʌn/",
+   "mean": "有趣的",
+   "se": "表语",
+   "lk": [
+    [
+     49,
+     "linking verb · 系动词"
+    ],
+    [
+     50,
+     "adverbial · 状语"
+    ]
+   ],
+   "ch": "be fun 很有趣"
+  },
+  "52": {
+   "w": "Maths",
+   "pos": "noun",
+   "posL": "Noun · 名词（科目名称）",
+   "ipa": "/mæθs/",
+   "mean": "数学",
+   "se": "主语",
+   "lk": [
+    [
+     53,
+     "linking verb · 系动词"
+    ],
+    [
+     55,
+     "predicative · 表语"
+    ]
+   ]
+  },
+  "53": {
+   "w": "is",
+   "pos": "verb",
+   "posL": "Linking Verb (Present Tense) · 系动词（一般现在时）",
+   "ipa": "/ɪz/",
+   "mean": "是",
+   "se": "系动词",
+   "lk": [
+    [
+     52,
+     "subject · 主语"
+    ],
+    [
+     55,
+     "predicative · 表语"
+    ]
+   ]
+  },
+  "54": {
+   "w": "very",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/ˈveri/",
+   "mean": "很；非常",
+   "se": "状语",
+   "lk": [
+    [
+     55,
+     "predicative · 表语"
+    ]
+   ]
+  },
+  "55": {
+   "w": "useful",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/ˈjuːsfl/",
+   "mean": "有用的",
+   "se": "表语",
+   "lk": [
+    [
+     53,
+     "linking verb · 系动词"
+    ],
+    [
+     54,
+     "adverbial · 状语"
+    ],
+    [
+     58,
+     "adverbial · 状语",
+     "in our life",
+     "状语"
+    ]
+   ],
+   "ch": "be useful in our life 在生活中很有用",
+   "wb": "use（用）+ -ful（有……的）→ useful 有用的"
+  },
+  "56": {
+   "w": "in",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/ɪn/",
+   "mean": "在……里",
+   "se": "介词",
+   "lk": [
+    [
+     58,
+     "object of a preposition · 介词宾语",
+     "our life",
+     "介词宾语"
+    ],
+    [
+     58,
+     "adverbial · 状语",
+     "in our life",
+     "状语"
+    ]
+   ],
+   "ch": "in our life 在我们的生活中"
+  },
+  "57": {
+   "w": "our",
+   "pos": "det",
+   "posL": "Possessive Determiner · 形容词性物主代词",
+   "ipa": "/ˈaʊə/",
+   "mean": "我们的",
+   "se": "限定词",
+   "lk": [
+    [
+     58,
+     "object of a preposition · 介词宾语"
+    ]
+   ],
+   "ch": "we → our（我们 → 我们的）"
+  },
+  "58": {
+   "w": "life,",
+   "pos": "noun",
+   "posL": "Noun (Uncountable) · 不可数名词",
+   "ipa": "/laɪf/",
+   "mean": "生活",
+   "se": "介词宾语",
+   "lk": [
+    [
+     56,
+     "preposition · 介词"
+    ],
+    [
+     57,
+     "determiner · 限定词"
+    ]
+   ],
+   "ch": "in our life 在我们的生活中"
+  },
+  "59": {
+   "w": "and",
+   "pos": "conj",
+   "posL": "Coordinating Conjunction · 并列连词",
+   "ipa": "/ənd/",
+   "mean": "而且",
+   "se": "连词",
+   "lk": [
+    [
+     53,
+     "linking verb · 系动词"
+    ],
+    [
+     61,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "and 连起两个分句：数学很有用，而且我将来想当科学家"
+  },
+  "60": {
+   "w": "I",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/aɪ/",
+   "mean": "我（Binbin）",
+   "se": "主语",
+   "lk": [
+    [
+     61,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "61": {
+   "w": "want",
+   "pos": "verb",
+   "posL": "Verb (Present Tense) · 动词（一般现在时）",
+   "ipa": "/wɒnt/",
+   "mean": "想要",
+   "se": "谓语",
+   "lk": [
+    [
+     60,
+     "subject · 主语"
+    ],
+    [
+     65,
+     "object · 宾语",
+     "to be a scientist",
+     "宾语"
+    ]
+   ],
+   "ch": "want to do 想要做某事"
+  },
+  "62": {
+   "w": "to",
+   "pos": "part",
+   "posL": "Infinitive Marker · 不定式符号",
+   "ipa": "/tə/",
+   "mean": "（不定式符号，后面跟动词原形）",
+   "se": "不定式",
+   "lk": [
+    [
+     63,
+     "linking verb · 系动词"
+    ],
+    [
+     65,
+     "object · 宾语",
+     "to be a scientist",
+     "宾语"
+    ]
+   ],
+   "ch": "want to be … 想成为……"
+  },
+  "63": {
+   "w": "be",
+   "pos": "verb",
+   "posL": "Linking Verb · 系动词 be 的原形（跟在 to 后面）",
+   "ipa": "/biː/",
+   "mean": "成为；当",
+   "se": "系动词",
+   "lk": [
+    [
+     62,
+     "infinitive · 不定式"
+    ],
+    [
+     65,
+     "predicative · 表语",
+     "a scientist",
+     "表语"
+    ]
+   ],
+   "ch": "be a scientist 当科学家"
+  },
+  "64": {
+   "w": "a",
+   "pos": "det",
+   "posL": "Indefinite Article · 不定冠词",
+   "ipa": "/ə/",
+   "mean": "一（名）",
+   "se": "冠词",
+   "lk": [
+    [
+     65,
+     "predicative · 表语"
+    ]
+   ]
+  },
+  "65": {
+   "w": "scientist",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/ˈsaɪəntɪst/",
+   "mean": "科学家",
+   "se": "表语",
+   "lk": [
+    [
+     63,
+     "linking verb · 系动词"
+    ],
+    [
+     64,
+     "article · 冠词"
+    ]
+   ],
+   "ch": "be a scientist 当科学家",
+   "wb": "science（科学）+ -ist（从事……的人）→ scientist 科学家"
+  },
+  "66": {
+   "w": "in",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/ɪn/",
+   "mean": "在（将来）",
+   "se": "介词",
+   "lk": [
+    [
+     68,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     68,
+     "time adverbial · 时间状语",
+     "in the future",
+     "时间状语"
+    ]
+   ],
+   "ch": "in the future 在将来"
+  },
+  "67": {
+   "w": "the",
+   "pos": "det",
+   "posL": "Definite Article · 定冠词",
+   "ipa": "/ðə/",
+   "mean": "（the future 将来）",
+   "se": "冠词",
+   "lk": [
+    [
+     68,
+     "object of a preposition · 介词宾语"
+    ]
+   ],
+   "ch": "in the future 在将来"
+  },
+  "68": {
+   "w": "future.",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/ˈfjuːtʃə/",
+   "mean": "将来",
+   "se": "介词宾语",
+   "lk": [
+    [
+     66,
+     "preposition · 介词"
+    ],
+    [
+     67,
+     "article · 冠词"
+    ],
+    [
+     68,
+     "time adverbial · 时间状语",
+     "in the future",
+     "时间状语"
+    ]
+   ],
+   "ch": "in the future 在将来"
+  }
+ }
+}

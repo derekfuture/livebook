@@ -1,0 +1,134 @@
+{
+ "ideas": [],
+ "tf": [],
+ "notes": [
+  "Hobbies help us",
+  "Luca makes apps",
+  "Maya collects postcards"
+ ],
+ "more": [
+  {
+   "type": "cloze",
+   "no": "1b",
+   "q": "Read the text. Underline the two students’ opinions.",
+   "zh": "课文里的句子是事实（fact）还是看法（opinion）？找 think、believe 这类词。",
+   "items": [
+    [
+     "He started programming when he was ten. → ___",
+     "fact",
+     "p2"
+    ],
+    [
+     "He thinks that apps can be a great way to help people. → ___",
+     "opinion",
+     "p2"
+    ],
+    [
+     "His latest app allows people around the world to find study partners for learning Italian. → ___",
+     "fact",
+     "p2"
+    ],
+    [
+     "“It gives me such a sense of achievement to see people using the app.” → ___",
+     "opinion",
+     "p2"
+    ],
+    [
+     "“I believe I’m helping people around the world to learn Italian!” → ___",
+     "opinion",
+     "p2"
+    ],
+    [
+     "“I think they’re a good way to learn about different places.” → ___",
+     "opinion",
+     "p3"
+    ],
+    [
+     "Maya’s first postcard shows the Mogao Caves in Dunhuang. → ___",
+     "fact",
+     "p3"
+    ],
+    [
+     "Now there are over one hundred postcards from thirty-two countries on Maya’s walls. → ___",
+     "fact",
+     "p3"
+    ]
+   ],
+   "extra": []
+  },
+  {
+   "type": "match",
+   "no": "1c",
+   "q": "Read the text again and complete the mind map.",
+   "zh": "把两个人的爱好、开始的时间、喜欢的原因配起来。",
+   "pairs": [
+    [
+     "Luca · What his hobby is",
+     "making mobile phone apps",
+     "p2"
+    ],
+    [
+     "Luca · When he started it",
+     "when he was ten",
+     "p2"
+    ],
+    [
+     "Luca · Why he likes it",
+     "It gives him a sense of achievement to see people using his app.",
+     "p2"
+    ],
+    [
+     "Maya · What her hobby is",
+     "collecting postcards",
+     "p3"
+    ],
+    [
+     "Maya · When she started it",
+     "when she was five",
+     "p3"
+    ],
+    [
+     "Maya · Why she likes it",
+     "She thinks postcards are a good way to learn about different places.",
+     "p3"
+    ]
+   ]
+  },
+  {
+   "type": "cloze",
+   "no": "1d",
+   "q": "Read again and complete the sentences with different purposes.",
+   "zh": "用课文里表示目的的说法补全句子。",
+   "items": [
+    [
+     "Some people listen to music to ___.",
+     "calm down",
+     "p1"
+    ],
+    [
+     "Others play tennis to ___.",
+     "keep fit",
+     "p1"
+    ],
+    [
+     "Sometimes people paint pictures to ___.",
+     "remember a beautiful landscape or object, or reduce stress",
+     "p1"
+    ],
+    [
+     "Luca developed his latest app to ___.",
+     "allow people around the world to find study partners for learning Italian",
+     "p2"
+    ],
+    [
+     "Maya collects postcards to ___.",
+     "learn about different places",
+     "p3"
+    ]
+   ],
+   "extra": []
+  }
+ ],
+ "no": {},
+ "ex": "课本 1b、1c、1d · 读后练习"
+}

@@ -1,0 +1,1852 @@
+{
+ "p1": {
+  "words": {
+   "0": {
+    "ent": "",
+    "focus": 5,
+    "scene": "",
+    "play": false
+   },
+   "1": {
+    "ent": "bagW",
+    "focus": 5,
+    "scene": ""
+   },
+   "2": {
+    "ent": "",
+    "focus": 5,
+    "scene": "",
+    "play": false
+   },
+   "3": {
+    "ent": "bagS",
+    "focus": 5,
+    "scene": ""
+   },
+   "4": {
+    "ent": "",
+    "focus": 5,
+    "scene": "",
+    "play": false
+   },
+   "5": {
+    "ent": "bags",
+    "focus": 5,
+    "scene": ""
+   },
+   "6": {
+    "ent": "",
+    "focus": 13,
+    "scene": "",
+    "play": false,
+    "card": "what do you do to pass the time：to pass the time 说做这些事的目的。"
+   },
+   "7": {
+    "ent": "",
+    "focus": 13,
+    "scene": "",
+    "play": false,
+    "card": "what do you do to pass the time：to pass the time 说做这些事的目的。"
+   },
+   "8": {
+    "ent": "",
+    "focus": 13,
+    "scene": "",
+    "play": false,
+    "card": "作者在问读者，画面里不另挂人。"
+   },
+   "9": {
+    "ent": "",
+    "focus": 13,
+    "scene": "",
+    "play": false,
+    "card": "what do you do to pass the time：to pass the time 说做这些事的目的。"
+   },
+   "10": {
+    "ent": "",
+    "focus": 13,
+    "scene": "",
+    "play": false,
+    "card": "what do you do to pass the time：to pass the time 说做这些事的目的。"
+   },
+   "11": {
+    "ent": "clockContext",
+    "focus": 13,
+    "scene": "",
+    "play": 11
+   },
+   "12": {
+    "ent": "clockContext",
+    "focus": 13,
+    "scene": ""
+   },
+   "13": {
+    "ent": "clock",
+    "focus": 13,
+    "scene": ""
+   },
+   "14": {
+    "ent": "",
+    "focus": 20,
+    "scene": "",
+    "play": false
+   },
+   "15": {
+    "ent": "",
+    "focus": 20,
+    "scene": "",
+    "play": false,
+    "card": "作者在问读者，画面里不另挂人。"
+   },
+   "16": {
+    "ent": "things",
+    "focus": 20,
+    "scene": "",
+    "play": false
+   },
+   "17": {
+    "ent": "clock",
+    "focus": 20,
+    "scene": ""
+   },
+   "18": {
+    "ent": "things",
+    "focus": 20,
+    "scene": "",
+    "play": false
+   },
+   "19": {
+    "ent": "things",
+    "focus": 20,
+    "scene": ""
+   },
+   "20": {
+    "ent": "things",
+    "focus": 20,
+    "scene": ""
+   },
+   "21": {
+    "ent": "mom",
+    "focus": 25,
+    "scene": "",
+    "play": 21
+   },
+   "22": {
+    "ent": "",
+    "focus": 25,
+    "scene": "",
+    "play": false
+   },
+   "23": {
+    "ent": "teen",
+    "focus": 25,
+    "scene": "",
+    "play": 23
+   },
+   "24": {
+    "ent": "playerContext",
+    "focus": 25,
+    "scene": "",
+    "play": false
+   },
+   "25": {
+    "ent": "player",
+    "focus": 25,
+    "scene": ""
+   },
+   "26": {
+    "ent": "",
+    "focus": 31,
+    "scene": "",
+    "play": false
+   },
+   "27": {
+    "ent": "room2",
+    "focus": 31,
+    "scene": "",
+    "play": 27
+   },
+   "28": {
+    "ent": "room2",
+    "focus": 31,
+    "scene": ""
+   },
+   "29": {
+    "ent": "room2",
+    "focus": 31,
+    "scene": "",
+    "play": false
+   },
+   "30": {
+    "ent": "room2",
+    "focus": 31,
+    "scene": "",
+    "play": 30
+   },
+   "31": {
+    "ent": "room2",
+    "focus": 31,
+    "scene": "",
+    "play": false
+   },
+   "32": {
+    "ent": "room2",
+    "focus": 35,
+    "scene": "",
+    "ground": "bags",
+    "play": false
+   },
+   "33": {
+    "ent": "",
+    "focus": 35,
+    "scene": "",
+    "play": false,
+    "card": "a busy day：门口放下的公文包和书包就是忙了一天。"
+   },
+   "34": {
+    "ent": "",
+    "focus": 35,
+    "scene": "",
+    "play": false,
+    "card": "a busy day：门口放下的公文包和书包就是忙了一天。"
+   },
+   "35": {
+    "ent": "",
+    "focus": 35,
+    "scene": "",
+    "play": false,
+    "card": "a busy day：门口放下的公文包和书包就是忙了一天。"
+   },
+   "36": {
+    "ent": "yard2",
+    "focus": 37,
+    "scene": ""
+   },
+   "37": {
+    "ent": "yard2",
+    "focus": 37,
+    "scene": ""
+   },
+   "38": {
+    "ent": "",
+    "focus": 44,
+    "scene": "",
+    "play": false,
+    "card": "such as 后面举出两样运动的爱好。"
+   },
+   "39": {
+    "ent": "",
+    "focus": 44,
+    "scene": "",
+    "play": false,
+    "card": "such as 后面举出两样运动的爱好。"
+   },
+   "40": {
+    "ent": "tennisContext",
+    "focus": 41,
+    "scene": "",
+    "play": 40
+   },
+   "41": {
+    "ent": "tennis",
+    "focus": 41,
+    "scene": ""
+   },
+   "42": {
+    "ent": "",
+    "focus": 44,
+    "scene": "",
+    "play": false
+   },
+   "43": {
+    "ent": "yogaContext",
+    "focus": 44,
+    "scene": "",
+    "play": 43
+   },
+   "44": {
+    "ent": "yoga",
+    "focus": 44,
+    "scene": ""
+   },
+   "45": {
+    "ent": "",
+    "focus": 50,
+    "scene": "",
+    "play": false
+   },
+   "46": {
+    "ent": "yard2",
+    "focus": 50,
+    "scene": "",
+    "play": 46
+   },
+   "47": {
+    "ent": "yard2",
+    "focus": 50,
+    "scene": ""
+   },
+   "48": {
+    "ent": "yard2",
+    "focus": 50,
+    "scene": "",
+    "play": false
+   },
+   "49": {
+    "ent": "yard2",
+    "focus": 50,
+    "scene": "",
+    "play": 49
+   },
+   "50": {
+    "ent": "yard2",
+    "focus": 50,
+    "scene": ""
+   },
+   "51": {
+    "ent": "",
+    "focus": 55,
+    "scene": "",
+    "play": false,
+    "card": "And some hobbies are creative：画画的人出场。"
+   },
+   "52": {
+    "ent": "",
+    "focus": 55,
+    "scene": "",
+    "play": false,
+    "card": "And some hobbies are creative：画画的人出场。"
+   },
+   "53": {
+    "ent": "painter",
+    "focus": 55,
+    "scene": ""
+   },
+   "54": {
+    "ent": "",
+    "focus": 55,
+    "scene": "",
+    "play": false,
+    "card": "And some hobbies are creative：画画的人出场。"
+   },
+   "55": {
+    "ent": "painter",
+    "focus": 55,
+    "scene": ""
+   },
+   "56": {
+    "ent": "painter",
+    "focus": 57,
+    "scene": "",
+    "ground": "yard2"
+   },
+   "57": {
+    "ent": "painter",
+    "focus": 57,
+    "scene": "",
+    "ground": "yard2"
+   },
+   "58": {
+    "ent": "painter",
+    "focus": 58,
+    "scene": ""
+   },
+   "59": {
+    "ent": "",
+    "focus": 61,
+    "scene": "",
+    "play": false
+   },
+   "60": {
+    "ent": "painter",
+    "focus": 61,
+    "scene": "",
+    "play": 60
+   },
+   "61": {
+    "ent": "canvas",
+    "focus": 61,
+    "scene": ""
+   },
+   "62": {
+    "ent": "canvasContext",
+    "focus": 66,
+    "scene": "",
+    "play": false
+   },
+   "63": {
+    "ent": "canvasContext",
+    "focus": 66,
+    "scene": "",
+    "play": 62,
+    "ground": "land"
+   },
+   "64": {
+    "ent": "",
+    "focus": 66,
+    "scene": "",
+    "play": false
+   },
+   "65": {
+    "ent": "landContext",
+    "focus": 66,
+    "scene": ""
+   },
+   "66": {
+    "ent": "land",
+    "focus": 66,
+    "scene": ""
+   },
+   "67": {
+    "ent": "",
+    "focus": 68,
+    "scene": "",
+    "play": false
+   },
+   "68": {
+    "ent": "vase",
+    "focus": 68,
+    "scene": ""
+   },
+   "69": {
+    "ent": "",
+    "focus": 71,
+    "scene": "",
+    "play": false,
+    "card": "两个目的用 or 连起来，共用前面的 to。"
+   },
+   "70": {
+    "ent": "painter",
+    "focus": 71,
+    "scene": "",
+    "play": 70
+   },
+   "71": {
+    "ent": "painter",
+    "focus": 71,
+    "scene": ""
+   }
+  },
+  "pins": {
+   "player": "music",
+   "tennis": "tennis",
+   "yoga": "yoga",
+   "canvas": "pictures",
+   "land": "landscape",
+   "vase": "object",
+   "clock": "time",
+   "bagW": "work",
+   "bagS": "school"
+  },
+  "pick": [
+   "player",
+   "tennis",
+   "yoga",
+   "canvas",
+   "vase",
+   "clock",
+   "bagW",
+   "bagS"
+  ]
+ },
+ "p2": {
+  "words": {
+   "0": {
+    "ent": "luca",
+    "focus": 1,
+    "scene": ""
+   },
+   "1": {
+    "ent": "luca",
+    "focus": 1,
+    "scene": ""
+   },
+   "2": {
+    "ent": "lucaContext",
+    "focus": 5,
+    "scene": "",
+    "play": false
+   },
+   "3": {
+    "ent": "",
+    "focus": 5,
+    "scene": "",
+    "play": false,
+    "card": "like to be creative：喜欢做有创造性的事。"
+   },
+   "4": {
+    "ent": "",
+    "focus": 5,
+    "scene": "",
+    "play": false,
+    "card": "like to be creative：喜欢做有创造性的事。"
+   },
+   "5": {
+    "ent": "lucaContext",
+    "focus": 5,
+    "scene": ""
+   },
+   "6": {
+    "ent": "",
+    "focus": 9,
+    "scene": "",
+    "play": false,
+    "card": "in his free time：他空闲的时候。"
+   },
+   "7": {
+    "ent": "",
+    "focus": 9,
+    "scene": "",
+    "play": false,
+    "card": "in his free time：他空闲的时候。"
+   },
+   "8": {
+    "ent": "",
+    "focus": 9,
+    "scene": "",
+    "play": false,
+    "card": "in his free time：他空闲的时候。"
+   },
+   "9": {
+    "ent": "",
+    "focus": 9,
+    "scene": "",
+    "play": false,
+    "card": "in his free time：他空闲的时候。"
+   },
+   "10": {
+    "ent": "",
+    "focus": 17,
+    "scene": "",
+    "play": false
+   },
+   "11": {
+    "ent": "lucaContext",
+    "focus": 17,
+    "scene": ""
+   },
+   "12": {
+    "ent": "",
+    "focus": 17,
+    "scene": "",
+    "play": false
+   },
+   "13": {
+    "ent": "paintsContext",
+    "focus": 14,
+    "scene": "",
+    "play": false
+   },
+   "14": {
+    "ent": "paints",
+    "focus": 14,
+    "scene": ""
+   },
+   "15": {
+    "ent": "",
+    "focus": 17,
+    "scene": "",
+    "play": false
+   },
+   "16": {
+    "ent": "storiesContext",
+    "focus": 17,
+    "scene": "",
+    "play": false
+   },
+   "17": {
+    "ent": "stories",
+    "focus": 17,
+    "scene": ""
+   },
+   "18": {
+    "ent": "appContext",
+    "focus": 18,
+    "scene": "",
+    "ground": "paints"
+   },
+   "19": {
+    "ent": "lucaContext",
+    "focus": 21,
+    "scene": "",
+    "play": false
+   },
+   "20": {
+    "ent": "lucaContext",
+    "focus": 21,
+    "scene": ""
+   },
+   "21": {
+    "ent": "lucaContext",
+    "focus": 21,
+    "scene": ""
+   },
+   "22": {
+    "ent": "lucaContext",
+    "focus": 24,
+    "scene": "",
+    "play": false
+   },
+   "23": {
+    "ent": "",
+    "focus": 29,
+    "scene": "",
+    "play": false,
+    "card": "finds it fun to …：it 指后面的 to make mobile phone apps。"
+   },
+   "24": {
+    "ent": "lucaContext",
+    "focus": 24,
+    "scene": ""
+   },
+   "25": {
+    "ent": "",
+    "focus": 29,
+    "scene": "",
+    "play": false
+   },
+   "26": {
+    "ent": "appContext",
+    "focus": 29,
+    "scene": "",
+    "play": 26
+   },
+   "27": {
+    "ent": "appContext",
+    "focus": 29,
+    "scene": ""
+   },
+   "28": {
+    "ent": "appContext",
+    "focus": 29,
+    "scene": ""
+   },
+   "29": {
+    "ent": "appContext",
+    "focus": 29,
+    "scene": ""
+   },
+   "30": {
+    "ent": "lucaContext",
+    "focus": 31,
+    "scene": ""
+   },
+   "31": {
+    "ent": "lucaContext",
+    "focus": 31,
+    "scene": "",
+    "play": false
+   },
+   "32": {
+    "ent": "",
+    "focus": 38,
+    "scene": "",
+    "play": false
+   },
+   "33": {
+    "ent": "appContext",
+    "focus": 33,
+    "scene": ""
+   },
+   "34": {
+    "ent": "",
+    "focus": 38,
+    "scene": "",
+    "play": false
+   },
+   "35": {
+    "ent": "",
+    "focus": 38,
+    "scene": "",
+    "play": false
+   },
+   "36": {
+    "ent": "",
+    "focus": 38,
+    "scene": "",
+    "play": false
+   },
+   "37": {
+    "ent": "appContext",
+    "focus": 38,
+    "scene": ""
+   },
+   "38": {
+    "ent": "appContext",
+    "focus": 38,
+    "scene": ""
+   },
+   "39": {
+    "ent": "",
+    "focus": 41,
+    "scene": "",
+    "play": false,
+    "card": "a great way to help people 是 Luca 心里的看法（thinks），帮到的人在后面两句才出现。"
+   },
+   "40": {
+    "ent": "",
+    "focus": 41,
+    "scene": "",
+    "play": false,
+    "card": "a great way to help people 是 Luca 心里的看法（thinks），帮到的人在后面两句才出现。"
+   },
+   "41": {
+    "ent": "",
+    "focus": 41,
+    "scene": "",
+    "play": false,
+    "card": "a great way to help people 是 Luca 心里的看法（thinks），帮到的人在后面两句才出现。"
+   },
+   "42": {
+    "ent": "lkid",
+    "focus": 44,
+    "scene": ""
+   },
+   "43": {
+    "ent": "lkid",
+    "focus": 44,
+    "scene": "",
+    "play": 43
+   },
+   "44": {
+    "ent": "lkid",
+    "focus": 44,
+    "scene": "",
+    "play": 43
+   },
+   "45": {
+    "ent": "",
+    "focus": 48,
+    "scene": "",
+    "play": false
+   },
+   "46": {
+    "ent": "lkid",
+    "focus": 48,
+    "scene": ""
+   },
+   "47": {
+    "ent": "",
+    "focus": 48,
+    "scene": "",
+    "play": false
+   },
+   "48": {
+    "ent": "lkid",
+    "focus": 48,
+    "scene": ""
+   },
+   "49": {
+    "ent": "pc",
+    "focus": 54,
+    "scene": "",
+    "ground": "popbook",
+    "play": false
+   },
+   "50": {
+    "ent": "lkid",
+    "focus": 51,
+    "scene": ""
+   },
+   "51": {
+    "ent": "lkid",
+    "focus": 54,
+    "scene": "",
+    "play": 51
+   },
+   "52": {
+    "ent": "popbook",
+    "focus": 54,
+    "scene": "",
+    "play": false
+   },
+   "53": {
+    "ent": "bizContext",
+    "focus": 54,
+    "scene": ""
+   },
+   "54": {
+    "ent": "biz",
+    "focus": 54,
+    "scene": ""
+   },
+   "55": {
+    "ent": "bizContext",
+    "focus": 59,
+    "scene": "",
+    "play": false
+   },
+   "56": {
+    "ent": "bizContext",
+    "focus": 59,
+    "scene": "",
+    "play": 56
+   },
+   "57": {
+    "ent": "bizContext",
+    "focus": 59,
+    "scene": "",
+    "play": false
+   },
+   "58": {
+    "ent": "bizContext",
+    "focus": 59,
+    "scene": "",
+    "play": false
+   },
+   "59": {
+    "ent": "bizContext",
+    "focus": 59,
+    "scene": ""
+   },
+   "60": {
+    "ent": "appContext",
+    "focus": 62,
+    "scene": "",
+    "play": false
+   },
+   "61": {
+    "ent": "appContext",
+    "focus": 62,
+    "scene": ""
+   },
+   "62": {
+    "ent": "app",
+    "focus": 62,
+    "scene": ""
+   },
+   "63": {
+    "ent": "studentsContext",
+    "focus": 71,
+    "scene": "",
+    "play": 63
+   },
+   "64": {
+    "ent": "students",
+    "focus": 67,
+    "scene": ""
+   },
+   "65": {
+    "ent": "worldContext",
+    "focus": 67,
+    "scene": "",
+    "ground": "luca"
+   },
+   "66": {
+    "ent": "",
+    "focus": 67,
+    "scene": "",
+    "play": false
+   },
+   "67": {
+    "ent": "world",
+    "focus": 67,
+    "scene": ""
+   },
+   "68": {
+    "ent": "",
+    "focus": 71,
+    "scene": "",
+    "play": false
+   },
+   "69": {
+    "ent": "studentsContext",
+    "focus": 71,
+    "scene": "",
+    "play": 68
+   },
+   "70": {
+    "ent": "studentsContext",
+    "focus": 71,
+    "scene": ""
+   },
+   "71": {
+    "ent": "studentsContext",
+    "focus": 71,
+    "scene": ""
+   },
+   "72": {
+    "ent": "",
+    "focus": 74,
+    "scene": "",
+    "play": false
+   },
+   "73": {
+    "ent": "screensContext",
+    "focus": 74,
+    "scene": "",
+    "play": false
+   },
+   "74": {
+    "ent": "screens",
+    "focus": 74,
+    "scene": ""
+   },
+   "75": {
+    "ent": "studentsContext",
+    "focus": 78,
+    "scene": ""
+   },
+   "76": {
+    "ent": "",
+    "focus": 78,
+    "scene": "",
+    "play": false
+   },
+   "77": {
+    "ent": "studentsContext",
+    "focus": 78,
+    "scene": "",
+    "play": 77
+   },
+   "78": {
+    "ent": "screens",
+    "focus": 78,
+    "scene": ""
+   },
+   "79": {
+    "ent": "",
+    "focus": 81,
+    "scene": "",
+    "play": false
+   },
+   "80": {
+    "ent": "studentsContext",
+    "focus": 81,
+    "scene": "",
+    "play": 80
+   },
+   "81": {
+    "ent": "studentsContext",
+    "focus": 81,
+    "scene": ""
+   },
+   "82": {
+    "ent": "",
+    "focus": 85,
+    "scene": "",
+    "play": false
+   },
+   "83": {
+    "ent": "",
+    "focus": 85,
+    "scene": "",
+    "play": false
+   },
+   "84": {
+    "ent": "studentsContext",
+    "focus": 85,
+    "scene": ""
+   },
+   "85": {
+    "ent": "studentsContext",
+    "focus": 85,
+    "scene": ""
+   },
+   "86": {
+    "ent": "",
+    "focus": 99,
+    "scene": "",
+    "play": false,
+    "card": "It 是形式主语，指后面的 to see people using the app。"
+   },
+   "87": {
+    "ent": "lucaContext",
+    "focus": 93,
+    "scene": "",
+    "play": false
+   },
+   "88": {
+    "ent": "lucaContext",
+    "focus": 93,
+    "scene": ""
+   },
+   "89": {
+    "ent": "",
+    "focus": 93,
+    "scene": "",
+    "play": false,
+    "card": "such a sense of achievement：这样强烈的成就感。"
+   },
+   "90": {
+    "ent": "",
+    "focus": 93,
+    "scene": "",
+    "play": false,
+    "card": "such a sense of achievement：这样强烈的成就感。"
+   },
+   "91": {
+    "ent": "lucaContext",
+    "focus": 93,
+    "scene": ""
+   },
+   "92": {
+    "ent": "",
+    "focus": 93,
+    "scene": "",
+    "play": false,
+    "card": "such a sense of achievement：这样强烈的成就感。"
+   },
+   "93": {
+    "ent": "lucaContext",
+    "focus": 93,
+    "scene": ""
+   },
+   "94": {
+    "ent": "",
+    "focus": 99,
+    "scene": "",
+    "play": false
+   },
+   "95": {
+    "ent": "lucaContext",
+    "focus": 99,
+    "scene": "",
+    "ground": "students",
+    "play": false
+   },
+   "96": {
+    "ent": "students",
+    "focus": 99,
+    "scene": ""
+   },
+   "97": {
+    "ent": "studentsContext",
+    "focus": 99,
+    "scene": "",
+    "play": false
+   },
+   "98": {
+    "ent": "",
+    "focus": 99,
+    "scene": "",
+    "play": false
+   },
+   "99": {
+    "ent": "screensContext",
+    "focus": 99,
+    "scene": ""
+   },
+   "100": {
+    "ent": "lucaContext",
+    "focus": 101,
+    "scene": "",
+    "play": false
+   },
+   "101": {
+    "ent": "lucaContext",
+    "focus": 101,
+    "scene": ""
+   },
+   "102": {
+    "ent": "lucaContext",
+    "focus": 103,
+    "scene": ""
+   },
+   "103": {
+    "ent": "lucaContext",
+    "focus": 104,
+    "scene": "",
+    "play": false
+   },
+   "104": {
+    "ent": "lucaContext",
+    "focus": 104,
+    "scene": "",
+    "play": false
+   },
+   "105": {
+    "ent": "studentsContext",
+    "focus": 112,
+    "scene": "",
+    "play": 105
+   },
+   "106": {
+    "ent": "students",
+    "focus": 109,
+    "scene": ""
+   },
+   "107": {
+    "ent": "worldContext",
+    "focus": 109,
+    "scene": "",
+    "ground": "luca"
+   },
+   "108": {
+    "ent": "",
+    "focus": 109,
+    "scene": "",
+    "play": false
+   },
+   "109": {
+    "ent": "world",
+    "focus": 109,
+    "scene": ""
+   },
+   "110": {
+    "ent": "",
+    "focus": 112,
+    "scene": "",
+    "play": false
+   },
+   "111": {
+    "ent": "screensContext",
+    "focus": 112,
+    "scene": "",
+    "play": false
+   },
+   "112": {
+    "ent": "screens",
+    "focus": 112,
+    "scene": ""
+   }
+  },
+  "pins": {
+   "luca": "Luca Bruno",
+   "app": "app",
+   "students": "people",
+   "biz": "businessmen",
+   "paints": "art",
+   "stories": "stories",
+   "world": "world",
+   "screens": "Italian"
+  },
+  "pick": [
+   "luca",
+   "app",
+   "students",
+   "biz",
+   "paints",
+   "stories",
+   "screens"
+  ]
+ },
+ "p3": {
+  "words": {
+   "0": {
+    "ent": "",
+    "focus": 6,
+    "scene": "",
+    "play": false,
+    "card": "泛泛地说有些人：不爱做东西。"
+   },
+   "1": {
+    "ent": "",
+    "focus": 6,
+    "scene": "",
+    "play": false,
+    "card": "泛泛地说有些人：不爱做东西。"
+   },
+   "2": {
+    "ent": "",
+    "focus": 6,
+    "scene": "",
+    "play": false,
+    "card": "泛泛地说有些人：不爱做东西。"
+   },
+   "3": {
+    "ent": "",
+    "focus": 6,
+    "scene": "",
+    "play": false,
+    "card": "泛泛地说有些人：不爱做东西。"
+   },
+   "4": {
+    "ent": "",
+    "focus": 6,
+    "scene": "",
+    "play": false,
+    "card": "泛泛地说有些人：不爱做东西。"
+   },
+   "5": {
+    "ent": "",
+    "focus": 6,
+    "scene": "",
+    "play": false,
+    "card": "泛泛地说有些人：不爱做东西。"
+   },
+   "6": {
+    "ent": "",
+    "focus": 6,
+    "scene": "",
+    "play": false,
+    "card": "泛泛地说有些人：不爱做东西。"
+   },
+   "7": {
+    "ent": "",
+    "focus": 11,
+    "scene": "",
+    "play": false,
+    "card": "他们更爱收集东西。"
+   },
+   "8": {
+    "ent": "",
+    "focus": 11,
+    "scene": "",
+    "play": false,
+    "card": "他们更爱收集东西。"
+   },
+   "9": {
+    "ent": "",
+    "focus": 11,
+    "scene": "",
+    "play": false,
+    "card": "他们更爱收集东西。"
+   },
+   "10": {
+    "ent": "",
+    "focus": 11,
+    "scene": "",
+    "play": false,
+    "card": "收集东西：架上收着的硬币、邮票、明信片。them 指前面的 things。"
+   },
+   "11": {
+    "ent": "",
+    "focus": 11,
+    "scene": "",
+    "card": "收集东西：架上收着的硬币、邮票、明信片。them 指前面的 things。"
+   },
+   "12": {
+    "ent": "",
+    "focus": 13,
+    "scene": "",
+    "play": false,
+    "card": "In India：Maya 住在印度，台上是她的卧室。"
+   },
+   "13": {
+    "ent": "",
+    "focus": 13,
+    "scene": "",
+    "play": false,
+    "card": "In India：Maya 住在印度，台上是她的卧室。"
+   },
+   "14": {
+    "ent": "maya",
+    "focus": 15,
+    "scene": ""
+   },
+   "15": {
+    "ent": "maya",
+    "focus": 15,
+    "scene": ""
+   },
+   "16": {
+    "ent": "",
+    "focus": 20,
+    "scene": "",
+    "play": false
+   },
+   "17": {
+    "ent": "mayaContext",
+    "focus": 20,
+    "scene": "",
+    "play": false
+   },
+   "18": {
+    "ent": "coins",
+    "focus": 18,
+    "scene": ""
+   },
+   "19": {
+    "ent": "",
+    "focus": 20,
+    "scene": "",
+    "play": false
+   },
+   "20": {
+    "ent": "stamps",
+    "focus": 20,
+    "scene": ""
+   },
+   "21": {
+    "ent": "cardsContext",
+    "focus": 21,
+    "scene": "",
+    "ground": "coins"
+   },
+   "22": {
+    "ent": "mayaContext",
+    "focus": 24,
+    "scene": "",
+    "play": false
+   },
+   "23": {
+    "ent": "mayaContext",
+    "focus": 24,
+    "scene": ""
+   },
+   "24": {
+    "ent": "mayaContext",
+    "focus": 24,
+    "scene": ""
+   },
+   "25": {
+    "ent": "mayaContext",
+    "focus": 26,
+    "scene": "",
+    "play": 25
+   },
+   "26": {
+    "ent": "cards",
+    "focus": 26,
+    "scene": ""
+   },
+   "27": {
+    "ent": "mayaContext",
+    "focus": 28,
+    "scene": ""
+   },
+   "28": {
+    "ent": "mayaContext",
+    "focus": 28,
+    "scene": "",
+    "play": false
+   },
+   "29": {
+    "ent": "",
+    "focus": 31,
+    "scene": "",
+    "play": false,
+    "card": "别人的看法：明信片过时了（她手里的明信片褪成旧色）。"
+   },
+   "30": {
+    "ent": "",
+    "focus": 31,
+    "scene": "",
+    "play": false,
+    "card": "别人的看法：明信片过时了（她手里的明信片褪成旧色）。"
+   },
+   "31": {
+    "ent": "",
+    "focus": 31,
+    "scene": "",
+    "play": false,
+    "card": "别人的看法：明信片过时了（她手里的明信片褪成旧色）。"
+   },
+   "32": {
+    "ent": "cards",
+    "focus": 35,
+    "scene": ""
+   },
+   "33": {
+    "ent": "",
+    "focus": 35,
+    "scene": "",
+    "play": false
+   },
+   "34": {
+    "ent": "cardsContext",
+    "focus": 35,
+    "scene": "",
+    "play": false
+   },
+   "35": {
+    "ent": "cardsContext",
+    "focus": 35,
+    "scene": ""
+   },
+   "36": {
+    "ent": "mayaContext",
+    "focus": 38,
+    "scene": "",
+    "play": false
+   },
+   "37": {
+    "ent": "mayaContext",
+    "focus": 38,
+    "scene": ""
+   },
+   "38": {
+    "ent": "mayaContext",
+    "focus": 38,
+    "scene": "",
+    "play": false
+   },
+   "39": {
+    "ent": "cardsContext",
+    "focus": 42,
+    "scene": ""
+   },
+   "40": {
+    "ent": "",
+    "focus": 42,
+    "scene": "",
+    "play": false
+   },
+   "41": {
+    "ent": "cardsContext",
+    "focus": 42,
+    "scene": ""
+   },
+   "42": {
+    "ent": "cardsContext",
+    "focus": 42,
+    "scene": ""
+   },
+   "43": {
+    "ent": "",
+    "focus": 47,
+    "scene": "",
+    "play": false
+   },
+   "44": {
+    "ent": "mayaContext",
+    "focus": 47,
+    "scene": "",
+    "play": false
+   },
+   "45": {
+    "ent": "",
+    "focus": 47,
+    "scene": "",
+    "play": false
+   },
+   "46": {
+    "ent": "cardsContext",
+    "focus": 47,
+    "scene": ""
+   },
+   "47": {
+    "ent": "cardsContext",
+    "focus": 47,
+    "scene": ""
+   },
+   "48": {
+    "ent": "mayaContext",
+    "focus": 49,
+    "scene": ""
+   },
+   "49": {
+    "ent": "mayaContext",
+    "focus": 49,
+    "scene": "",
+    "play": false
+   },
+   "50": {
+    "ent": "mayaContext",
+    "focus": 51,
+    "scene": ""
+   },
+   "51": {
+    "ent": "mayaContext",
+    "focus": 51,
+    "scene": "",
+    "play": false
+   },
+   "52": {
+    "ent": "",
+    "focus": 53,
+    "scene": "",
+    "play": false,
+    "card": "it 是形式主语，指后面的 to see …。"
+   },
+   "53": {
+    "ent": "mayaContext",
+    "focus": 53,
+    "scene": ""
+   },
+   "54": {
+    "ent": "",
+    "focus": 58,
+    "scene": "",
+    "play": false
+   },
+   "55": {
+    "ent": "mayaContext",
+    "focus": 58,
+    "scene": "",
+    "ground": "disp",
+    "play": false
+   },
+   "56": {
+    "ent": "",
+    "focus": 58,
+    "scene": "",
+    "play": false
+   },
+   "57": {
+    "ent": "bldContext",
+    "focus": 58,
+    "scene": ""
+   },
+   "58": {
+    "ent": "bld",
+    "focus": 58,
+    "scene": ""
+   },
+   "59": {
+    "ent": "",
+    "focus": 60,
+    "scene": "",
+    "play": false
+   },
+   "60": {
+    "ent": "lands",
+    "focus": 60,
+    "scene": ""
+   },
+   "61": {
+    "ent": "",
+    "focus": 63,
+    "scene": "",
+    "play": false
+   },
+   "62": {
+    "ent": "disp",
+    "focus": 63,
+    "scene": ""
+   },
+   "63": {
+    "ent": "disp",
+    "focus": 63,
+    "scene": ""
+   },
+   "64": {
+    "ent": "dhContext",
+    "focus": 64,
+    "scene": "",
+    "play": false
+   },
+   "65": {
+    "ent": "dhContext",
+    "focus": 64,
+    "scene": ""
+   },
+   "66": {
+    "ent": "dh",
+    "focus": 64,
+    "scene": ""
+   },
+   "67": {
+    "ent": "mogaoContext",
+    "focus": 70,
+    "scene": "",
+    "play": 67
+   },
+   "68": {
+    "ent": "",
+    "focus": 70,
+    "scene": "",
+    "play": false
+   },
+   "69": {
+    "ent": "mogao",
+    "focus": 70,
+    "scene": ""
+   },
+   "70": {
+    "ent": "mogao",
+    "focus": 70,
+    "scene": ""
+   },
+   "71": {
+    "ent": "",
+    "focus": 72,
+    "scene": "",
+    "play": false
+   },
+   "72": {
+    "ent": "mogaoContext",
+    "focus": 72,
+    "scene": ""
+   },
+   "73": {
+    "ent": "dadContext",
+    "focus": 74,
+    "scene": "",
+    "play": false
+   },
+   "74": {
+    "ent": "dad",
+    "focus": 74,
+    "scene": ""
+   },
+   "75": {
+    "ent": "dadContext",
+    "focus": 78,
+    "scene": "",
+    "play": 75
+   },
+   "76": {
+    "ent": "dhContext",
+    "focus": 78,
+    "scene": ""
+   },
+   "77": {
+    "ent": "mkid",
+    "focus": 78,
+    "scene": "",
+    "ground": "dad",
+    "play": false
+   },
+   "78": {
+    "ent": "mkid",
+    "focus": 78,
+    "scene": ""
+   },
+   "79": {
+    "ent": "",
+    "focus": 82,
+    "scene": "",
+    "play": false
+   },
+   "80": {
+    "ent": "mkid",
+    "focus": 82,
+    "scene": ""
+   },
+   "81": {
+    "ent": "",
+    "focus": 82,
+    "scene": "",
+    "play": false
+   },
+   "82": {
+    "ent": "mkid",
+    "focus": 82,
+    "scene": ""
+   },
+   "83": {
+    "ent": "",
+    "focus": 88,
+    "scene": "",
+    "play": false
+   },
+   "84": {
+    "ent": "mkid",
+    "focus": 88,
+    "scene": ""
+   },
+   "85": {
+    "ent": "mkid",
+    "focus": 88,
+    "scene": "",
+    "play": false
+   },
+   "86": {
+    "ent": "dhContext",
+    "focus": 88,
+    "scene": ""
+   },
+   "87": {
+    "ent": "mkid",
+    "focus": 88,
+    "scene": "",
+    "play": false
+   },
+   "88": {
+    "ent": "mkid",
+    "focus": 88,
+    "scene": "",
+    "play": false
+   },
+   "89": {
+    "ent": "",
+    "focus": 97,
+    "scene": "",
+    "play": false
+   },
+   "90": {
+    "ent": "mkid",
+    "focus": 97,
+    "scene": ""
+   },
+   "91": {
+    "ent": "mkid",
+    "focus": 97,
+    "scene": "",
+    "play": 91
+   },
+   "92": {
+    "ent": "dhContext",
+    "focus": 97,
+    "scene": ""
+   },
+   "93": {
+    "ent": "dhContext",
+    "focus": 97,
+    "scene": "",
+    "play": false
+   },
+   "94": {
+    "ent": "dhContext",
+    "focus": 97,
+    "scene": "",
+    "ground": "wall",
+    "play": false
+   },
+   "95": {
+    "ent": "",
+    "focus": 97,
+    "scene": "",
+    "play": false
+   },
+   "96": {
+    "ent": "wallContext",
+    "focus": 97,
+    "scene": ""
+   },
+   "97": {
+    "ent": "wall",
+    "focus": 97,
+    "scene": ""
+   },
+   "98": {
+    "ent": "mayaContext",
+    "focus": 100,
+    "scene": "",
+    "play": false
+   },
+   "99": {
+    "ent": "",
+    "focus": 104,
+    "scene": "",
+    "play": false
+   },
+   "100": {
+    "ent": "",
+    "focus": 104,
+    "scene": "",
+    "play": false
+   },
+   "101": {
+    "ent": "wallCardsContext",
+    "focus": 104,
+    "scene": ""
+   },
+   "102": {
+    "ent": "wallCardsContext",
+    "focus": 104,
+    "scene": ""
+   },
+   "103": {
+    "ent": "wallCardsContext",
+    "focus": 104,
+    "scene": ""
+   },
+   "104": {
+    "ent": "wallCards",
+    "focus": 104,
+    "scene": ""
+   },
+   "105": {
+    "ent": "",
+    "focus": 107,
+    "scene": "",
+    "play": false
+   },
+   "106": {
+    "ent": "wallCardsContext",
+    "focus": 107,
+    "scene": ""
+   },
+   "107": {
+    "ent": "wallCardsContext",
+    "focus": 107,
+    "scene": ""
+   },
+   "108": {
+    "ent": "wallCardsContext",
+    "focus": 110,
+    "scene": "",
+    "ground": "wall",
+    "play": false
+   },
+   "109": {
+    "ent": "mayaContext",
+    "focus": 110,
+    "scene": "",
+    "play": false
+   },
+   "110": {
+    "ent": "wallContext",
+    "focus": 110,
+    "scene": ""
+   },
+   "111": {
+    "ent": "mayaContext",
+    "focus": 112,
+    "scene": ""
+   },
+   "112": {
+    "ent": "mayaContext",
+    "focus": 117,
+    "scene": "",
+    "play": 112
+   },
+   "113": {
+    "ent": "",
+    "focus": 117,
+    "scene": "",
+    "play": false
+   },
+   "114": {
+    "ent": "wallCardsContext",
+    "focus": 117,
+    "scene": "",
+    "play": false
+   },
+   "115": {
+    "ent": "",
+    "focus": 117,
+    "scene": "",
+    "play": false
+   },
+   "116": {
+    "ent": "wallCardsContext",
+    "focus": 117,
+    "scene": ""
+   },
+   "117": {
+    "ent": "wallCardsContext",
+    "focus": 117,
+    "scene": ""
+   },
+   "118": {
+    "ent": "",
+    "focus": 120,
+    "scene": "",
+    "play": false,
+    "card": "in the future：将来。"
+   },
+   "119": {
+    "ent": "",
+    "focus": 120,
+    "scene": "",
+    "play": false,
+    "card": "in the future：将来。"
+   },
+   "120": {
+    "ent": "",
+    "focus": 120,
+    "scene": "",
+    "play": false,
+    "card": "in the future：将来。"
+   }
+  },
+  "pins": {
+   "dh": "postcard",
+   "mogao": "Mogao Caves",
+   "wallCards": "postcards",
+   "dad": "dad",
+   "maya": "Maya Badal",
+   "cards": "postcards",
+   "coins": "coins",
+   "stamps": "stamps",
+   "bld": "buildings",
+   "lands": "landscapes",
+   "wall": "wall"
+  },
+  "pick": [
+   "maya",
+   "dh",
+   "mogao",
+   "wallCards",
+   "cards",
+   "coins",
+   "dad",
+   "bld",
+   "lands"
+  ]
+ }
+}

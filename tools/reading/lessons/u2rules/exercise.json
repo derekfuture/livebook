@@ -1,0 +1,137 @@
+{
+ "ideas": [],
+ "tf": [],
+ "notes": [
+  "Alice’s rules in the morning and at school",
+  "More rules after school",
+  "Rules can help you",
+  "Why the school rules are important",
+  "The things you can do",
+  "No rules, no order"
+ ],
+ "more": [
+  {
+   "type": "match",
+   "no": "1b",
+   "q": "Read Alice’s letter to Dr Know and Dr Know’s reply. Then answer the questions.",
+   "zh": "读两封信，给每个问题配上课文里的答案。",
+   "pairs": [
+    [
+     "Why is Alice unhappy?",
+     "There are too many rules in her life.",
+     "p1"
+    ],
+    [
+     "Does Dr Know think Alice is right?",
+     "Yes, there are many rules in life. But rules can help her to become a better person.",
+     "p3"
+    ]
+   ]
+  },
+  {
+   "type": "cloze",
+   "no": "1c",
+   "q": "Read the letters again and complete Alice’s notes about her problem.",
+   "zh": "再读两封信，补全 Alice 关于她的烦恼的笔记。",
+   "items": [
+    [
+     "Family rules — have to ___ before breakfast",
+     "make my bed",
+     "p1"
+    ],
+    [
+     "Family rules — have to make my bed before ___",
+     "breakfast",
+     "p1"
+    ],
+    [
+     "Family rules — have to ___ and practise the piano before I can play basketball",
+     "finish my homework",
+     "p2"
+    ],
+    [
+     "Family rules — have to finish my homework and ___ before I can play basketball",
+     "practise the piano",
+     "p2"
+    ],
+    [
+     "Family rules — can’t ___ with my friends on weekdays",
+     "hang out",
+     "p2"
+    ],
+    [
+     "School rules — can’t ___ for school",
+     "be late",
+     "p1"
+    ],
+    [
+     "School rules — mustn’t use ___ in class",
+     "my phone",
+     "p1"
+    ],
+    [
+     "School rules — must only wear ___",
+     "the uniform",
+     "p1"
+    ],
+    [
+     "Dr Know’s advice — understand rules help me to become a ___",
+     "better person",
+     "p3"
+    ],
+    [
+     "Dr Know’s advice — think about the things I ___",
+     "can do",
+     "p5"
+    ],
+    [
+     "Dr Know’s advice — understand rules help to make ___",
+     "the world better",
+     "p6"
+    ]
+   ]
+  },
+  {
+   "type": "cloze",
+   "no": "2a",
+   "q": "Complete the letter to Dr Know using can, have to / must, or can’t / mustn’t.",
+   "zh": "用 can、have to / must、can’t / mustn’t 补全 Eric 写给 Dr Know 的信。",
+   "items": [
+    [
+     "Can you help me? I ___ follow too many rules at home and at school.",
+     "have to / must"
+    ],
+    [
+     "I ___ clean my room every day,",
+     "have to / must"
+    ],
+    [
+     "and I ___ let my desk get untidy.",
+     "can’t / mustn’t"
+    ],
+    [
+     "At school, I ___ wear my own clothes.",
+     "can’t / mustn’t"
+    ],
+    [
+     "I ___ wear my favourite cap either.",
+     "can’t / mustn’t"
+    ],
+    [
+     "After school, I ___ watch TV, but only after I finish my homework, walk the dog, and do lots of other things!",
+     "can"
+    ],
+    [
+     "I can’t even relax at weekends, because I ___ practise the violin every day!",
+     "have to / must"
+    ],
+    [
+     "I never have fun. What ___ I do?",
+     "can"
+    ]
+   ]
+  }
+ ],
+ "no": {},
+ "ex": "课本 1b、1c、2a · 读后练习"
+}

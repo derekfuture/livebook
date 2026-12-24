@@ -1,0 +1,92 @@
+{
+ "ideas": [],
+ "tf": [],
+ "notes": [
+  "Pauline · 11:35 · About me: Singapore, my parrot Coco and tennis",
+  "Peter · 13:40 · About me: from London, now in Beijing"
+ ],
+ "more": [
+  {
+   "type": "match",
+   "no": "1b",
+   "q": "Read the two students’ posts. Match the students with their photo boards.",
+   "zh": "读两个学生的帖子，把人和他的照片板配起来（照片板上的东西照课本 1a 的词）。",
+   "pairs": [
+    [
+     "Pauline",
+     "Photo board A: parrot · Singapore · tennis",
+     "p1"
+    ],
+    [
+     "Peter",
+     "Photo board B: guitar · the Great Wall · the UK · Beijing roast duck",
+     "p2"
+    ]
+   ]
+  },
+  {
+   "type": "cloze",
+   "no": "1c",
+   "q": "Read again and complete the table with the information from the posts.",
+   "zh": "再读一遍，用帖子里的信息完成表格（课文没写到的格子不填）。",
+   "items": [
+    [
+     "Age · Pauline: ___",
+     "14",
+     "p1"
+    ],
+    [
+     "Age · Peter: ___",
+     "13",
+     "p2"
+    ],
+    [
+     "Country · Pauline: ___",
+     "Singapore",
+     "p1"
+    ],
+    [
+     "Country · Peter: ___",
+     "the UK",
+     "p2"
+    ],
+    [
+     "Family · Pauline: a ___ family",
+     "big",
+     "p1"
+    ],
+    [
+     "Pet · Pauline: a ___ (Coco)",
+     "parrot",
+     "p1"
+    ],
+    [
+     "Favourite food · Peter: ___",
+     "Beijing roast duck",
+     "p2"
+    ],
+    [
+     "Favourite place · Peter: ___",
+     "the Great Wall",
+     "p2"
+    ],
+    [
+     "Hobby · Pauline: ___",
+     "tennis",
+     "p1"
+    ],
+    [
+     "Hobby · Peter: music, playing the ___",
+     "guitar",
+     "p2"
+    ]
+   ],
+   "extra": [
+    "London",
+    "Beijing"
+   ]
+  }
+ ],
+ "no": {},
+ "ex": "课本 1b、1c · 读后练习"
+}

@@ -1,0 +1,1474 @@
+{
+ "p1": {
+  "p1w0": {
+   "pos": "noun",
+   "role": "今天",
+   "scene": "",
+   "links": []
+  },
+  "p1w1": {
+   "pos": "verb",
+   "role": "是",
+   "scene": "",
+   "links": []
+  },
+  "p1w2": {
+   "pos": "det",
+   "role": "我们的",
+   "scene": "",
+   "links": []
+  },
+  "p1w3": {
+   "pos": "num",
+   "role": "第一（个）",
+   "scene": "",
+   "links": []
+  },
+  "p1w4": {
+   "pos": "noun",
+   "role": "天；日子",
+   "scene": "",
+   "links": []
+  },
+  "p1w5": {
+   "pos": "verb",
+   "role": "游览；参观",
+   "scene": "",
+   "links": []
+  },
+  "p1w6": {
+   "pos": "noun",
+   "role": "莫斯科（俄罗斯首都）",
+   "scene": "",
+   "links": []
+  },
+  "p1w7": {
+   "pos": "det",
+   "role": "（特指）",
+   "scene": "",
+   "links": []
+  },
+  "p1w8": {
+   "pos": "noun",
+   "role": "天气",
+   "scene": "",
+   "links": []
+  },
+  "p1w9": {
+   "pos": "verb",
+   "role": "是",
+   "scene": "",
+   "links": []
+  },
+  "p1w10": {
+   "pos": "adj",
+   "role": "晴朗的；（天气）好的",
+   "scene": "",
+   "links": []
+  },
+  "p1w11": {
+   "pos": "conj",
+   "role": "而且",
+   "scene": "",
+   "links": []
+  },
+  "p1w12": {
+   "pos": "pron",
+   "role": "每个人；大家",
+   "scene": "",
+   "links": []
+  },
+  "p1w13": {
+   "pos": "verb",
+   "role": "感到",
+   "scene": "",
+   "links": []
+  },
+  "p1w14": {
+   "pos": "adj",
+   "role": "兴奋的；激动的",
+   "scene": "",
+   "links": []
+  },
+  "p1w15": {
+   "pos": "part",
+   "role": "（不定式符号）",
+   "scene": "",
+   "links": []
+  },
+  "p1w16": {
+   "pos": "verb",
+   "role": "游览；参观",
+   "scene": "",
+   "links": []
+  },
+  "p1w17": {
+   "pos": "det",
+   "role": "一些",
+   "scene": "",
+   "links": []
+  },
+  "p1w18": {
+   "pos": "adj",
+   "role": "著名的",
+   "scene": "",
+   "links": []
+  },
+  "p1w19": {
+   "pos": "noun",
+   "role": "地方",
+   "scene": "",
+   "links": []
+  },
+  "p1w20": {
+   "pos": "prep",
+   "role": "在……（国家）",
+   "scene": "",
+   "links": []
+  },
+  "p1w21": {
+   "pos": "noun",
+   "role": "俄罗斯",
+   "scene": "",
+   "links": []
+  }
+ },
+ "p2": {
+  "p2w0": {
+   "pos": "prep",
+   "role": "在",
+   "scene": "",
+   "links": []
+  },
+  "p2w1": {
+   "pos": "det",
+   "role": "（特指）",
+   "scene": "",
+   "links": []
+  },
+  "p2w2": {
+   "pos": "noun",
+   "role": "上午",
+   "scene": "",
+   "links": []
+  },
+  "p2w3": {
+   "pos": "pron",
+   "role": "我们（Vincent 和同学们）",
+   "scene": "",
+   "links": []
+  },
+  "p2w4": {
+   "pos": "verb",
+   "role": "去",
+   "scene": "",
+   "links": []
+  },
+  "p2w5": {
+   "pos": "prep",
+   "role": "到；往",
+   "scene": "",
+   "links": []
+  },
+  "p2w6": {
+   "pos": "noun",
+   "role": "胜利博物馆（在莫斯科，纪念第二次世界大战中卫国战争的胜利）",
+   "scene": "",
+   "links": []
+  },
+  "p2w9": {
+   "pos": "det",
+   "role": "（特指）",
+   "scene": "",
+   "links": []
+  },
+  "p2w10": {
+   "pos": "adj",
+   "role": "俄罗斯的",
+   "scene": "",
+   "links": []
+  },
+  "p2w11": {
+   "pos": "noun",
+   "role": "人民",
+   "scene": "",
+   "links": []
+  },
+  "p2w12": {
+   "pos": "verb",
+   "role": "建造",
+   "scene": "",
+   "links": []
+  },
+  "p2w13": {
+   "pos": "det",
+   "role": "这个",
+   "scene": "",
+   "links": []
+  },
+  "p2w14": {
+   "pos": "noun",
+   "role": "博物馆",
+   "scene": "",
+   "links": []
+  },
+  "p2w15": {
+   "pos": "part",
+   "role": "（不定式符号）",
+   "scene": "",
+   "links": []
+  },
+  "p2w16": {
+   "pos": "verb",
+   "role": "纪念；记住",
+   "scene": "",
+   "links": []
+  },
+  "p2w17": {
+   "pos": "det",
+   "role": "他们的（俄罗斯人民的）",
+   "scene": "",
+   "links": []
+  },
+  "p2w18": {
+   "pos": "noun",
+   "role": "战斗；斗争",
+   "scene": "",
+   "links": []
+  },
+  "p2w19": {
+   "pos": "prep",
+   "role": "与……对抗；反对",
+   "scene": "",
+   "links": []
+  },
+  "p2w20": {
+   "pos": "det",
+   "role": "（特指）",
+   "scene": "",
+   "links": []
+  },
+  "p2w21": {
+   "pos": "noun",
+   "role": "纳粹分子",
+   "scene": "",
+   "links": []
+  },
+  "p2w22": {
+   "pos": "prep",
+   "role": "在……期间",
+   "scene": "",
+   "links": []
+  },
+  "p2w23": {
+   "pos": "noun",
+   "role": "第二次世界大战（1939—1945）",
+   "scene": "",
+   "links": []
+  },
+  "p2w26": {
+   "pos": "conj",
+   "role": "当……的时候；一边……（一边）",
+   "scene": "",
+   "links": []
+  },
+  "p2w27": {
+   "pos": "pron",
+   "role": "我们",
+   "scene": "",
+   "links": []
+  },
+  "p2w28": {
+   "pos": "verb",
+   "role": "走",
+   "scene": "",
+   "links": []
+  },
+  "p2w29": {
+   "pos": "prep",
+   "role": "穿过；经过",
+   "scene": "",
+   "links": []
+  },
+  "p2w30": {
+   "pos": "det",
+   "role": "（特指）",
+   "scene": "",
+   "links": []
+  },
+  "p2w31": {
+   "pos": "noun",
+   "role": "展厅；大厅",
+   "scene": "",
+   "links": []
+  },
+  "p2w32": {
+   "pos": "det",
+   "role": "（特指）",
+   "scene": "",
+   "links": []
+  },
+  "p2w33": {
+   "pos": "noun",
+   "role": "参观；游览",
+   "scene": "",
+   "links": []
+  },
+  "p2w34": {
+   "pos": "noun",
+   "role": "导游；讲解员",
+   "scene": "",
+   "links": []
+  },
+  "p2w35": {
+   "pos": "verb",
+   "role": "讲",
+   "scene": "",
+   "links": []
+  },
+  "p2w36": {
+   "pos": "pron",
+   "role": "我们",
+   "scene": "",
+   "links": []
+  },
+  "p2w37": {
+   "pos": "noun",
+   "role": "故事",
+   "scene": "",
+   "links": []
+  },
+  "p2w38": {
+   "pos": "prep",
+   "role": "关于",
+   "scene": "",
+   "links": []
+  },
+  "p2w39": {
+   "pos": "det",
+   "role": "（特指）",
+   "scene": "",
+   "links": []
+  },
+  "p2w40": {
+   "pos": "noun",
+   "role": "战争",
+   "scene": "",
+   "links": []
+  }
+ },
+ "p3": {
+  "p3w0": {
+   "pos": "prep",
+   "role": "在……里",
+   "scene": "",
+   "links": []
+  },
+  "p3w1": {
+   "pos": "num",
+   "role": "一个",
+   "scene": "",
+   "links": []
+  },
+  "p3w2": {
+   "pos": "noun",
+   "role": "大厅",
+   "scene": "",
+   "links": []
+  },
+  "p3w3": {
+   "pos": "pron",
+   "role": "我（Vincent）",
+   "scene": "",
+   "links": []
+  },
+  "p3w4": {
+   "pos": "verb",
+   "role": "看见",
+   "scene": "",
+   "links": []
+  },
+  "p3w5": {
+   "pos": "det",
+   "role": "一件",
+   "scene": "",
+   "links": []
+  },
+  "p3w6": {
+   "pos": "noun",
+   "role": "艺术作品",
+   "scene": "",
+   "links": []
+  },
+  "p3w7": {
+   "pos": "prep",
+   "role": "带有",
+   "scene": "",
+   "links": []
+  },
+  "p3w8": {
+   "pos": "noun",
+   "role": "成千上万",
+   "scene": "",
+   "links": []
+  },
+  "p3w9": {
+   "pos": "prep",
+   "role": "（thousands of 成千上万的）",
+   "scene": "",
+   "links": []
+  },
+  "p3w10": {
+   "pos": "noun",
+   "role": "玻璃（做的）",
+   "scene": "",
+   "links": []
+  },
+  "p3w11": {
+   "pos": "noun",
+   "role": "眼泪（这里指像泪滴的玻璃珠）",
+   "scene": "",
+   "links": []
+  },
+  "p3w12": {
+   "pos": "verb",
+   "role": "垂下；落下",
+   "scene": "",
+   "links": []
+  },
+  "p3w13": {
+   "pos": "adv",
+   "role": "向下",
+   "scene": "",
+   "links": []
+  },
+  "p3w14": {
+   "pos": "pron",
+   "role": "它（这件艺术作品）",
+   "scene": "",
+   "links": []
+  },
+  "p3w15": {
+   "pos": "verb",
+   "role": "提醒；使想起",
+   "scene": "",
+   "links": []
+  },
+  "p3w16": {
+   "pos": "pron",
+   "role": "我们（看到它的人）",
+   "scene": "",
+   "links": []
+  },
+  "p3w17": {
+   "pos": "conj",
+   "role": "（引导宾语从句）",
+   "scene": "",
+   "links": []
+  },
+  "p3w18": {
+   "pos": "noun",
+   "role": "战争",
+   "scene": "",
+   "links": []
+  },
+  "p3w19": {
+   "pos": "verb",
+   "role": "是",
+   "scene": "",
+   "links": []
+  },
+  "p3w20": {
+   "pos": "adj",
+   "role": "可怕的",
+   "scene": "",
+   "links": []
+  },
+  "p3w21": {
+   "pos": "conj",
+   "role": "而且",
+   "scene": "",
+   "links": []
+  },
+  "p3w22": {
+   "pos": "noun",
+   "role": "和平",
+   "scene": "",
+   "links": []
+  },
+  "p3w23": {
+   "pos": "verb",
+   "role": "（构成否定）",
+   "scene": "",
+   "links": []
+  },
+  "p3w24": {
+   "pos": "adv",
+   "role": "不",
+   "scene": "",
+   "links": []
+  },
+  "p3w25": {
+   "pos": "verb",
+   "role": "来；到来",
+   "scene": "",
+   "links": []
+  },
+  "p3w26": {
+   "pos": "adv",
+   "role": "容易地；轻易地",
+   "scene": "",
+   "links": []
+  },
+  "p3w27": {
+   "pos": "pron",
+   "role": "我们",
+   "scene": "",
+   "links": []
+  },
+  "p3w28": {
+   "pos": "verb",
+   "role": "应该",
+   "scene": "",
+   "links": []
+  },
+  "p3w29": {
+   "pos": "adv",
+   "role": "不",
+   "scene": "",
+   "links": []
+  },
+  "p3w30": {
+   "pos": "verb",
+   "role": "忘记",
+   "scene": "",
+   "links": []
+  },
+  "p3w31": {
+   "pos": "pron",
+   "role": "那（指上一句说的：战争可怕，和平来之不易）",
+   "scene": "",
+   "links": []
+  }
+ },
+ "p4": {
+  "p4w0": {
+   "pos": "prep",
+   "role": "在（某个时刻）",
+   "scene": "",
+   "links": []
+  },
+  "p4w1": {
+   "pos": "noun",
+   "role": "中午；正午",
+   "scene": "",
+   "links": []
+  },
+  "p4w2": {
+   "pos": "pron",
+   "role": "我们",
+   "scene": "",
+   "links": []
+  },
+  "p4w3": {
+   "pos": "verb",
+   "role": "吃",
+   "scene": "",
+   "links": []
+  },
+  "p4w4": {
+   "pos": "noun",
+   "role": "午饭",
+   "scene": "",
+   "links": []
+  },
+  "p4w5": {
+   "pos": "prep",
+   "role": "在（某处）",
+   "scene": "",
+   "links": []
+  },
+  "p4w6": {
+   "pos": "det",
+   "role": "一家",
+   "scene": "",
+   "links": []
+  },
+  "p4w7": {
+   "pos": "noun",
+   "role": "餐馆",
+   "scene": "",
+   "links": []
+  },
+  "p4w8": {
+   "pos": "prep",
+   "role": "在……附近",
+   "scene": "",
+   "links": []
+  },
+  "p4w9": {
+   "pos": "det",
+   "role": "（特指）",
+   "scene": "",
+   "links": []
+  },
+  "p4w10": {
+   "pos": "noun",
+   "role": "公园",
+   "scene": "",
+   "links": []
+  },
+  "p4w11": {
+   "pos": "pron",
+   "role": "我",
+   "scene": "",
+   "links": []
+  },
+  "p4w12": {
+   "pos": "verb",
+   "role": "喜欢",
+   "scene": "",
+   "links": []
+  },
+  "p4w13": {
+   "pos": "det",
+   "role": "（特指：那里的）",
+   "scene": "",
+   "links": []
+  },
+  "p4w14": {
+   "pos": "noun",
+   "role": "冰淇淋",
+   "scene": "",
+   "links": []
+  },
+  "p4w16": {
+   "pos": "adv",
+   "role": "在那里（那家餐馆）",
+   "scene": "",
+   "links": []
+  },
+  "p4w17": {
+   "pos": "conj",
+   "role": "所以",
+   "scene": "",
+   "links": []
+  },
+  "p4w18": {
+   "pos": "pron",
+   "role": "我",
+   "scene": "",
+   "links": []
+  },
+  "p4w19": {
+   "pos": "verb",
+   "role": "吃",
+   "scene": "",
+   "links": []
+  },
+  "p4w20": {
+   "pos": "det",
+   "role": "（a lot 许多）",
+   "scene": "",
+   "links": []
+  },
+  "p4w21": {
+   "pos": "noun",
+   "role": "许多",
+   "scene": "",
+   "links": []
+  },
+  "p4w22": {
+   "pos": "prep",
+   "role": "（a lot of 许多）",
+   "scene": "",
+   "links": []
+  },
+  "p4w23": {
+   "pos": "pron",
+   "role": "它（那里的冰淇淋）",
+   "scene": "",
+   "links": []
+  },
+  "p4w24": {
+   "pos": "conj",
+   "role": "但是",
+   "scene": "",
+   "links": []
+  },
+  "p4w25": {
+   "pos": "prep",
+   "role": "在……期间",
+   "scene": "",
+   "links": []
+  },
+  "p4w26": {
+   "pos": "noun",
+   "role": "晚饭",
+   "scene": "",
+   "links": []
+  },
+  "p4w27": {
+   "pos": "pron",
+   "role": "我",
+   "scene": "",
+   "links": []
+  },
+  "p4w28": {
+   "pos": "verb",
+   "role": "没有（did not）",
+   "scene": "",
+   "links": []
+  },
+  "p4w29": {
+   "pos": "verb",
+   "role": "想要（feel like）",
+   "scene": "",
+   "links": []
+  },
+  "p4w30": {
+   "pos": "prep",
+   "role": "（feel like 想要）",
+   "scene": "",
+   "links": []
+  },
+  "p4w31": {
+   "pos": "verb",
+   "role": "吃",
+   "scene": "",
+   "links": []
+  },
+  "p4w32": {
+   "pos": "conj",
+   "role": "因为",
+   "scene": "",
+   "links": []
+  },
+  "p4w33": {
+   "pos": "pron",
+   "role": "我",
+   "scene": "",
+   "links": []
+  },
+  "p4w34": {
+   "pos": "verb",
+   "role": "感到；觉得",
+   "scene": "",
+   "links": []
+  },
+  "p4w35": {
+   "pos": "adj",
+   "role": "恶心的；不舒服的",
+   "scene": "",
+   "links": []
+  },
+  "p4w36": {
+   "pos": "conj",
+   "role": "所以；因此",
+   "scene": "",
+   "links": []
+  },
+  "p4w37": {
+   "pos": "adv",
+   "role": "现在（写日记的时候）",
+   "scene": "",
+   "links": []
+  },
+  "p4w38": {
+   "pos": "pron",
+   "role": "我",
+   "scene": "",
+   "links": []
+  },
+  "p4w39": {
+   "pos": "adv",
+   "role": "只（是）",
+   "scene": "",
+   "links": []
+  },
+  "p4w40": {
+   "pos": "verb",
+   "role": "想要",
+   "scene": "",
+   "links": []
+  },
+  "p4w41": {
+   "pos": "part",
+   "role": "（不定式符号）",
+   "scene": "",
+   "links": []
+  },
+  "p4w42": {
+   "pos": "verb",
+   "role": "得到；好好（睡一觉）",
+   "scene": "",
+   "links": []
+  },
+  "p4w43": {
+   "pos": "det",
+   "role": "一（晚）",
+   "scene": "",
+   "links": []
+  },
+  "p4w44": {
+   "pos": "adj",
+   "role": "好的",
+   "scene": "",
+   "links": []
+  },
+  "p4w45": {
+   "pos": "noun",
+   "role": "一晚的",
+   "scene": "",
+   "links": []
+  },
+  "p4w46": {
+   "pos": "noun",
+   "role": "睡眠",
+   "scene": "",
+   "links": []
+  }
+ },
+ "p5": {
+  "p5w0": {
+   "pos": "pron",
+   "role": "（说天气，不用译出）",
+   "scene": "",
+   "links": []
+  },
+  "p5w1": {
+   "pos": "verb",
+   "role": "下雨",
+   "scene": "",
+   "links": []
+  },
+  "p5w2": {
+   "pos": "adj",
+   "role": "昨（晚）；上一个",
+   "scene": "",
+   "links": []
+  },
+  "p5w3": {
+   "pos": "noun",
+   "role": "夜晚",
+   "scene": "",
+   "links": []
+  },
+  "p5w4": {
+   "pos": "conj",
+   "role": "所以",
+   "scene": "",
+   "links": []
+  },
+  "p5w5": {
+   "pos": "det",
+   "role": "今天（的）；这个",
+   "scene": "",
+   "links": []
+  },
+  "p5w6": {
+   "pos": "noun",
+   "role": "早上",
+   "scene": "",
+   "links": []
+  },
+  "p5w7": {
+   "pos": "det",
+   "role": "（特指）",
+   "scene": "",
+   "links": []
+  },
+  "p5w8": {
+   "pos": "noun",
+   "role": "空气",
+   "scene": "",
+   "links": []
+  },
+  "p5w9": {
+   "pos": "verb",
+   "role": "是",
+   "scene": "",
+   "links": []
+  },
+  "p5w10": {
+   "pos": "adj",
+   "role": "清新的",
+   "scene": "",
+   "links": []
+  },
+  "p5w11": {
+   "pos": "conj",
+   "role": "和",
+   "scene": "",
+   "links": []
+  },
+  "p5w12": {
+   "pos": "adj",
+   "role": "凉爽的",
+   "scene": "",
+   "links": []
+  },
+  "p5w13": {
+   "pos": "pron",
+   "role": "我",
+   "scene": "",
+   "links": []
+  },
+  "p5w14": {
+   "pos": "verb",
+   "role": "感到；觉得",
+   "scene": "",
+   "links": []
+  },
+  "p5w15": {
+   "pos": "adv",
+   "role": "……得多",
+   "scene": "",
+   "links": []
+  },
+  "p5w16": {
+   "pos": "adj",
+   "role": "（身体）好些的",
+   "scene": "",
+   "links": []
+  },
+  "p5w17": {
+   "pos": "adv",
+   "role": "今天",
+   "scene": "",
+   "links": []
+  }
+ },
+ "p6": {
+  "p6w0": {
+   "pos": "pron",
+   "role": "我们",
+   "scene": "",
+   "links": []
+  },
+  "p6w1": {
+   "pos": "verb",
+   "role": "乘坐",
+   "scene": "",
+   "links": []
+  },
+  "p6w2": {
+   "pos": "det",
+   "role": "（特指）",
+   "scene": "",
+   "links": []
+  },
+  "p6w3": {
+   "pos": "noun",
+   "role": "莫斯科地铁",
+   "scene": "",
+   "links": []
+  },
+  "p6w5": {
+   "pos": "part",
+   "role": "（不定式符号）",
+   "scene": "",
+   "links": []
+  },
+  "p6w6": {
+   "pos": "verb",
+   "role": "游览；旅行",
+   "scene": "",
+   "links": []
+  },
+  "p6w7": {
+   "pos": "adv",
+   "role": "到处；四处",
+   "scene": "",
+   "links": []
+  },
+  "p6w8": {
+   "pos": "det",
+   "role": "（特指）",
+   "scene": "",
+   "links": []
+  },
+  "p6w9": {
+   "pos": "noun",
+   "role": "地铁",
+   "scene": "",
+   "links": []
+  },
+  "p6w10": {
+   "pos": "noun",
+   "role": "车站",
+   "scene": "",
+   "links": []
+  },
+  "p6w11": {
+   "pos": "verb",
+   "role": "是",
+   "scene": "",
+   "links": []
+  },
+  "p6w12": {
+   "pos": "adv",
+   "role": "真的；非常",
+   "scene": "",
+   "links": []
+  },
+  "p6w13": {
+   "pos": "adj",
+   "role": "美丽的",
+   "scene": "",
+   "links": []
+  },
+  "p6w14": {
+   "pos": "adv",
+   "role": "有时",
+   "scene": "",
+   "links": []
+  },
+  "p6w15": {
+   "pos": "pron",
+   "role": "我",
+   "scene": "",
+   "links": []
+  },
+  "p6w16": {
+   "pos": "verb",
+   "role": "感觉",
+   "scene": "",
+   "links": []
+  },
+  "p6w17": {
+   "pos": "conj",
+   "role": "好像",
+   "scene": "",
+   "links": []
+  },
+  "p6w18": {
+   "pos": "pron",
+   "role": "我",
+   "scene": "",
+   "links": []
+  },
+  "p6w19": {
+   "pos": "verb",
+   "role": "正在（构成过去进行时）",
+   "scene": "",
+   "links": []
+  },
+  "p6w20": {
+   "pos": "verb",
+   "role": "走",
+   "scene": "",
+   "links": []
+  },
+  "p6w21": {
+   "pos": "prep",
+   "role": "在……里面",
+   "scene": "",
+   "links": []
+  },
+  "p6w22": {
+   "pos": "det",
+   "role": "一座",
+   "scene": "",
+   "links": []
+  },
+  "p6w23": {
+   "pos": "noun",
+   "role": "宫殿",
+   "scene": "",
+   "links": []
+  },
+  "p6w24": {
+   "pos": "prep",
+   "role": "在……之后",
+   "scene": "",
+   "links": []
+  },
+  "p6w25": {
+   "pos": "pron",
+   "role": "那（指坐地铁游览）",
+   "scene": "",
+   "links": []
+  },
+  "p6w26": {
+   "pos": "pron",
+   "role": "我们",
+   "scene": "",
+   "links": []
+  },
+  "p6w27": {
+   "pos": "verb",
+   "role": "去",
+   "scene": "",
+   "links": []
+  },
+  "p6w28": {
+   "pos": "prep",
+   "role": "到",
+   "scene": "",
+   "links": []
+  },
+  "p6w29": {
+   "pos": "noun",
+   "role": "红场（莫斯科市中心的广场）",
+   "scene": "",
+   "links": []
+  },
+  "p6w31": {
+   "pos": "pron",
+   "role": "我们",
+   "scene": "",
+   "links": []
+  },
+  "p6w32": {
+   "pos": "verb",
+   "role": "看到",
+   "scene": "",
+   "links": []
+  },
+  "p6w33": {
+   "pos": "det",
+   "role": "一些",
+   "scene": "",
+   "links": []
+  },
+  "p6w34": {
+   "pos": "adj",
+   "role": "极好的；奇妙的",
+   "scene": "",
+   "links": []
+  },
+  "p6w35": {
+   "pos": "noun",
+   "role": "建筑物",
+   "scene": "",
+   "links": []
+  },
+  "p6w36": {
+   "pos": "adv",
+   "role": "在那里（红场）",
+   "scene": "",
+   "links": []
+  }
+ },
+ "p7": {
+  "p7w0": {
+   "pos": "prep",
+   "role": "在",
+   "scene": "",
+   "links": []
+  },
+  "p7w1": {
+   "pos": "det",
+   "role": "（特指）",
+   "scene": "",
+   "links": []
+  },
+  "p7w2": {
+   "pos": "noun",
+   "role": "下午",
+   "scene": "",
+   "links": []
+  },
+  "p7w3": {
+   "pos": "pron",
+   "role": "我们",
+   "scene": "",
+   "links": []
+  },
+  "p7w4": {
+   "pos": "verb",
+   "role": "到达",
+   "scene": "",
+   "links": []
+  },
+  "p7w5": {
+   "pos": "prep",
+   "role": "在；到",
+   "scene": "",
+   "links": []
+  },
+  "p7w6": {
+   "pos": "det",
+   "role": "一所",
+   "scene": "",
+   "links": []
+  },
+  "p7w7": {
+   "pos": "noun",
+   "role": "学校",
+   "scene": "",
+   "links": []
+  },
+  "p7w8": {
+   "pos": "conj",
+   "role": "然后；和",
+   "scene": "",
+   "links": []
+  },
+  "p7w9": {
+   "pos": "verb",
+   "role": "遇见；认识",
+   "scene": "",
+   "links": []
+  },
+  "p7w10": {
+   "pos": "det",
+   "role": "一（群）",
+   "scene": "",
+   "links": []
+  },
+  "p7w11": {
+   "pos": "noun",
+   "role": "群；组",
+   "scene": "",
+   "links": []
+  },
+  "p7w12": {
+   "pos": "prep",
+   "role": "（a group of 一群）",
+   "scene": "",
+   "links": []
+  },
+  "p7w13": {
+   "pos": "adj",
+   "role": "俄罗斯的",
+   "scene": "",
+   "links": []
+  },
+  "p7w14": {
+   "pos": "noun",
+   "role": "学生",
+   "scene": "",
+   "links": []
+  },
+  "p7w15": {
+   "pos": "pron",
+   "role": "我们（两边的学生）",
+   "scene": "",
+   "links": []
+  },
+  "p7w16": {
+   "pos": "verb",
+   "role": "玩；做（游戏）",
+   "scene": "",
+   "links": []
+  },
+  "p7w17": {
+   "pos": "noun",
+   "role": "游戏",
+   "scene": "",
+   "links": []
+  },
+  "p7w18": {
+   "pos": "conj",
+   "role": "然后；而且",
+   "scene": "",
+   "links": []
+  },
+  "p7w19": {
+   "pos": "adv",
+   "role": "很快",
+   "scene": "",
+   "links": []
+  },
+  "p7w20": {
+   "pos": "verb",
+   "role": "成为；变成",
+   "scene": "",
+   "links": []
+  },
+  "p7w21": {
+   "pos": "noun",
+   "role": "朋友",
+   "scene": "",
+   "links": []
+  },
+  "p7w22": {
+   "pos": "adv",
+   "role": "后来",
+   "scene": "",
+   "links": []
+  },
+  "p7w23": {
+   "pos": "pron",
+   "role": "某人；有个人",
+   "scene": "",
+   "links": []
+  },
+  "p7w24": {
+   "pos": "verb",
+   "role": "拿",
+   "scene": "",
+   "links": []
+  },
+  "p7w25": {
+   "pos": "adv",
+   "role": "出来",
+   "scene": "",
+   "links": []
+  },
+  "p7w26": {
+   "pos": "det",
+   "role": "他的（那个人的）",
+   "scene": "",
+   "links": []
+  },
+  "p7w27": {
+   "pos": "noun",
+   "role": "手风琴",
+   "scene": "",
+   "links": []
+  },
+  "p7w28": {
+   "pos": "conj",
+   "role": "然后；而且",
+   "scene": "",
+   "links": []
+  },
+  "p7w29": {
+   "pos": "adv",
+   "role": "很快",
+   "scene": "",
+   "links": []
+  },
+  "p7w30": {
+   "pos": "pron",
+   "role": "每个人；大家",
+   "scene": "",
+   "links": []
+  },
+  "p7w31": {
+   "pos": "verb",
+   "role": "聚（在一起）",
+   "scene": "",
+   "links": []
+  },
+  "p7w32": {
+   "pos": "adv",
+   "role": "一起",
+   "scene": "",
+   "links": []
+  },
+  "p7w33": {
+   "pos": "part",
+   "role": "（不定式符号）",
+   "scene": "",
+   "links": []
+  },
+  "p7w34": {
+   "pos": "verb",
+   "role": "唱歌",
+   "scene": "",
+   "links": []
+  },
+  "p7w35": {
+   "pos": "conj",
+   "role": "和",
+   "scene": "",
+   "links": []
+  },
+  "p7w36": {
+   "pos": "verb",
+   "role": "跳舞",
+   "scene": "",
+   "links": []
+  },
+  "p7w37": {
+   "pos": "pron",
+   "role": "我们",
+   "scene": "",
+   "links": []
+  },
+  "p7w38": {
+   "pos": "verb",
+   "role": "是",
+   "scene": "",
+   "links": []
+  },
+  "p7w39": {
+   "pos": "adv",
+   "role": "如此；那么",
+   "scene": "",
+   "links": []
+  },
+  "p7w40": {
+   "pos": "adj",
+   "role": "开心的",
+   "scene": "",
+   "links": []
+  },
+  "p7w41": {
+   "pos": "conj",
+   "role": "以至于",
+   "scene": "",
+   "links": []
+  },
+  "p7w42": {
+   "pos": "pron",
+   "role": "我们",
+   "scene": "",
+   "links": []
+  },
+  "p7w43": {
+   "pos": "verb",
+   "role": "没有（did not）",
+   "scene": "",
+   "links": []
+  },
+  "p7w44": {
+   "pos": "verb",
+   "role": "注意到",
+   "scene": "",
+   "links": []
+  },
+  "p7w45": {
+   "pos": "det",
+   "role": "（特指）",
+   "scene": "",
+   "links": []
+  },
+  "p7w46": {
+   "pos": "noun",
+   "role": "时间",
+   "scene": "",
+   "links": []
+  },
+  "p7w47": {
+   "pos": "pron",
+   "role": "它（这次经历）",
+   "scene": "",
+   "links": []
+  },
+  "p7w48": {
+   "pos": "verb",
+   "role": "是",
+   "scene": "",
+   "links": []
+  },
+  "p7w49": {
+   "pos": "det",
+   "role": "这么；如此",
+   "scene": "",
+   "links": []
+  },
+  "p7w50": {
+   "pos": "det",
+   "role": "一次",
+   "scene": "",
+   "links": []
+  },
+  "p7w51": {
+   "pos": "adj",
+   "role": "好的",
+   "scene": "",
+   "links": []
+  },
+  "p7w52": {
+   "pos": "noun",
+   "role": "经历",
+   "scene": "",
+   "links": []
+  }
+ }
+}

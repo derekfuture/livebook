@@ -1,0 +1,1553 @@
+{
+ "p1": {
+  "words": {
+   "0": {
+    "ent": "",
+    "focus": 6,
+    "scene": "",
+    "play": false,
+    "card": "Today was our first day：今天是他们在莫斯科的第一天——他们刚从旅馆出来。"
+   },
+   "1": {
+    "ent": "",
+    "focus": 6,
+    "scene": "",
+    "play": false
+   },
+   "2": {
+    "ent": "weContext",
+    "focus": 6,
+    "scene": ""
+   },
+   "3": {
+    "ent": "",
+    "focus": 6,
+    "scene": "",
+    "play": false
+   },
+   "4": {
+    "ent": "",
+    "focus": 6,
+    "scene": "",
+    "play": false,
+    "card": "Today was our first day：今天是他们在莫斯科的第一天——他们刚从旅馆出来。"
+   },
+   "5": {
+    "ent": "weContext",
+    "focus": 6,
+    "scene": "",
+    "play": false
+   },
+   "6": {
+    "ent": "street",
+    "focus": 6,
+    "scene": ""
+   },
+   "7": {
+    "ent": "",
+    "focus": 10,
+    "scene": "",
+    "play": false
+   },
+   "8": {
+    "ent": "streetContext",
+    "focus": 10,
+    "scene": ""
+   },
+   "9": {
+    "ent": "",
+    "focus": 10,
+    "scene": "",
+    "play": false
+   },
+   "10": {
+    "ent": "streetContext",
+    "focus": 10,
+    "scene": ""
+   },
+   "11": {
+    "ent": "",
+    "focus": 14,
+    "scene": "",
+    "play": false
+   },
+   "12": {
+    "ent": "we",
+    "focus": 14,
+    "scene": ""
+   },
+   "13": {
+    "ent": "weContext",
+    "focus": 14,
+    "scene": "",
+    "play": false
+   },
+   "14": {
+    "ent": "weContext",
+    "focus": 14,
+    "scene": ""
+   },
+   "15": {
+    "ent": "",
+    "focus": 21,
+    "scene": "",
+    "play": false
+   },
+   "16": {
+    "ent": "weContext",
+    "focus": 21,
+    "scene": "",
+    "play": false
+   },
+   "17": {
+    "ent": "",
+    "focus": 21,
+    "scene": "",
+    "play": false,
+    "card": "some famous places in Russia：要去的地方还没到，后面几段一处处出现。"
+   },
+   "18": {
+    "ent": "",
+    "focus": 21,
+    "scene": "",
+    "play": false,
+    "card": "some famous places in Russia：要去的地方还没到，后面几段一处处出现。"
+   },
+   "19": {
+    "ent": "",
+    "focus": 21,
+    "scene": "",
+    "play": false,
+    "card": "some famous places in Russia：要去的地方还没到，后面几段一处处出现。"
+   },
+   "20": {
+    "ent": "",
+    "focus": 21,
+    "scene": "",
+    "play": false,
+    "card": "some famous places in Russia：要去的地方还没到，后面几段一处处出现。"
+   },
+   "21": {
+    "ent": "",
+    "focus": 21,
+    "scene": "",
+    "play": false,
+    "card": "some famous places in Russia：要去的地方还没到，后面几段一处处出现。"
+   }
+  },
+  "pins": {
+   "we": "everyone",
+   "street": "Moscow"
+  },
+  "pick": [
+   "we",
+   "street"
+  ]
+ },
+ "p2": {
+  "words": {
+   "0": {
+    "ent": "",
+    "focus": 2,
+    "scene": "",
+    "play": false
+   },
+   "1": {
+    "ent": "",
+    "focus": 2,
+    "scene": "",
+    "play": false
+   },
+   "2": {
+    "ent": "",
+    "focus": 2,
+    "scene": "",
+    "play": false
+   },
+   "3": {
+    "ent": "we",
+    "focus": 4,
+    "scene": ""
+   },
+   "4": {
+    "ent": "weContext",
+    "focus": 8,
+    "scene": "",
+    "play": 3
+   },
+   "5": {
+    "ent": "",
+    "focus": 8,
+    "scene": "",
+    "play": false
+   },
+   "6": {
+    "ent": "museum",
+    "focus": 8,
+    "scene": ""
+   },
+   "7": {
+    "ent": "museum",
+    "focus": 8,
+    "scene": ""
+   },
+   "8": {
+    "ent": "museum",
+    "focus": 8,
+    "scene": ""
+   },
+   "9": {
+    "ent": "",
+    "focus": 11,
+    "scene": "",
+    "play": false,
+    "card": "The Russian people：建博物馆的俄罗斯人民，画面里不另画人。"
+   },
+   "10": {
+    "ent": "",
+    "focus": 11,
+    "scene": "",
+    "play": false,
+    "card": "The Russian people：建博物馆的俄罗斯人民，画面里不另画人。"
+   },
+   "11": {
+    "ent": "",
+    "focus": 11,
+    "scene": "",
+    "play": false,
+    "card": "The Russian people：建博物馆的俄罗斯人民，画面里不另画人。"
+   },
+   "12": {
+    "ent": "museumContext",
+    "focus": 14,
+    "scene": "",
+    "play": false
+   },
+   "13": {
+    "ent": "museumContext",
+    "focus": 14,
+    "scene": ""
+   },
+   "14": {
+    "ent": "museumContext",
+    "focus": 14,
+    "scene": ""
+   },
+   "15": {
+    "ent": "",
+    "focus": 16,
+    "scene": "",
+    "play": false
+   },
+   "16": {
+    "ent": "plaque",
+    "focus": 18,
+    "scene": "",
+    "play": false
+   },
+   "17": {
+    "ent": "",
+    "focus": 21,
+    "scene": "",
+    "play": false,
+    "card": "their fight against the Nazis：只给词卡，画面不演战争；墙上只有一枚金星，不写年份。"
+   },
+   "18": {
+    "ent": "",
+    "focus": 21,
+    "scene": "",
+    "play": false,
+    "card": "their fight against the Nazis：只给词卡，画面不演战争；墙上只有一枚金星，不写年份。"
+   },
+   "19": {
+    "ent": "",
+    "focus": 21,
+    "scene": "",
+    "play": false,
+    "card": "their fight against the Nazis：只给词卡，画面不演战争；墙上只有一枚金星，不写年份。"
+   },
+   "20": {
+    "ent": "",
+    "focus": 21,
+    "scene": "",
+    "play": false,
+    "card": "their fight against the Nazis：只给词卡，画面不演战争；墙上只有一枚金星，不写年份。"
+   },
+   "21": {
+    "ent": "",
+    "focus": 21,
+    "scene": "",
+    "play": false,
+    "card": "their fight against the Nazis：只给词卡，画面不演战争；墙上只有一枚金星，不写年份。"
+   },
+   "22": {
+    "ent": "plaque",
+    "focus": 25,
+    "scene": "",
+    "play": false
+   },
+   "23": {
+    "ent": "plaque",
+    "focus": 25,
+    "scene": ""
+   },
+   "24": {
+    "ent": "plaque",
+    "focus": 25,
+    "scene": ""
+   },
+   "25": {
+    "ent": "plaque",
+    "focus": 25,
+    "scene": ""
+   },
+   "26": {
+    "ent": "",
+    "focus": 31,
+    "scene": "",
+    "play": false
+   },
+   "27": {
+    "ent": "we",
+    "focus": 31,
+    "scene": ""
+   },
+   "28": {
+    "ent": "weContext",
+    "focus": 31,
+    "scene": "",
+    "play": 26
+   },
+   "29": {
+    "ent": "weContext",
+    "focus": 31,
+    "scene": "",
+    "ground": "halls",
+    "play": 26
+   },
+   "30": {
+    "ent": "hallsContext",
+    "focus": 31,
+    "scene": ""
+   },
+   "31": {
+    "ent": "halls",
+    "focus": 31,
+    "scene": ""
+   },
+   "32": {
+    "ent": "guideContext",
+    "focus": 37,
+    "scene": ""
+   },
+   "33": {
+    "ent": "guideContext",
+    "focus": 37,
+    "scene": ""
+   },
+   "34": {
+    "ent": "guide",
+    "focus": 37,
+    "scene": ""
+   },
+   "35": {
+    "ent": "guideContext",
+    "focus": 37,
+    "scene": "",
+    "play": 32
+   },
+   "36": {
+    "ent": "weContext",
+    "focus": 37,
+    "scene": ""
+   },
+   "37": {
+    "ent": "",
+    "focus": 40,
+    "scene": "",
+    "play": false,
+    "card": "stories about the war：讲解员站在展柜边讲；画面不演战争。"
+   },
+   "38": {
+    "ent": "",
+    "focus": 40,
+    "scene": "",
+    "play": false,
+    "card": "stories about the war：讲解员站在展柜边讲；画面不演战争。"
+   },
+   "39": {
+    "ent": "",
+    "focus": 40,
+    "scene": "",
+    "play": false,
+    "card": "stories about the war：讲解员站在展柜边讲；画面不演战争。"
+   },
+   "40": {
+    "ent": "",
+    "focus": 40,
+    "scene": "",
+    "play": false,
+    "card": "stories about the war：讲解员站在展柜边讲；画面不演战争。"
+   }
+  },
+  "pins": {
+   "we": "we",
+   "museum": "the Victory Museum",
+   "halls": "halls",
+   "guide": "guide"
+  },
+  "pick": [
+   "guide",
+   "we",
+   "museum"
+  ]
+ },
+ "p3": {
+  "words": {
+   "0": {
+    "ent": "",
+    "focus": 2,
+    "scene": "",
+    "play": false
+   },
+   "1": {
+    "ent": "hall3Context",
+    "focus": 2,
+    "scene": ""
+   },
+   "2": {
+    "ent": "hall3",
+    "focus": 2,
+    "scene": ""
+   },
+   "3": {
+    "ent": "V",
+    "focus": 4,
+    "scene": ""
+   },
+   "4": {
+    "ent": "VContext",
+    "focus": 6,
+    "scene": "",
+    "play": false
+   },
+   "5": {
+    "ent": "tearsContext",
+    "focus": 13,
+    "scene": ""
+   },
+   "6": {
+    "ent": "tearsContext",
+    "focus": 13,
+    "scene": ""
+   },
+   "7": {
+    "ent": "",
+    "focus": 13,
+    "scene": "",
+    "play": false
+   },
+   "8": {
+    "ent": "tearsContext",
+    "focus": 13,
+    "scene": ""
+   },
+   "9": {
+    "ent": "",
+    "focus": 13,
+    "scene": "",
+    "play": false
+   },
+   "10": {
+    "ent": "tearsContext",
+    "focus": 13,
+    "scene": ""
+   },
+   "11": {
+    "ent": "tears",
+    "focus": 13,
+    "scene": ""
+   },
+   "12": {
+    "ent": "tearsContext",
+    "focus": 13,
+    "scene": "",
+    "play": 8
+   },
+   "13": {
+    "ent": "tearsContext",
+    "focus": 13,
+    "scene": "",
+    "play": 8
+   },
+   "14": {
+    "ent": "tearsContext",
+    "focus": 15,
+    "scene": ""
+   },
+   "15": {
+    "ent": "",
+    "focus": 16,
+    "scene": "",
+    "play": false,
+    "card": "reminds us：大厅里静下来，大家仰头看着这些“泪滴”。"
+   },
+   "16": {
+    "ent": "weContext",
+    "focus": 16,
+    "scene": ""
+   },
+   "17": {
+    "ent": "",
+    "focus": 26,
+    "scene": "",
+    "play": false
+   },
+   "18": {
+    "ent": "",
+    "focus": 26,
+    "scene": "",
+    "play": false,
+    "card": "war is terrible：只给词卡，画面不演战争。"
+   },
+   "19": {
+    "ent": "",
+    "focus": 26,
+    "scene": "",
+    "play": false,
+    "card": "war is terrible：只给词卡，画面不演战争。"
+   },
+   "20": {
+    "ent": "",
+    "focus": 26,
+    "scene": "",
+    "play": false,
+    "card": "war is terrible：只给词卡，画面不演战争。"
+   },
+   "21": {
+    "ent": "",
+    "focus": 26,
+    "scene": "",
+    "play": false
+   },
+   "22": {
+    "ent": "",
+    "focus": 26,
+    "scene": "",
+    "play": false,
+    "card": "peace does not come easily：大家仰着头，泪滴的光亮了一点——画面不另造和平的符号。"
+   },
+   "23": {
+    "ent": "",
+    "focus": 26,
+    "scene": "",
+    "play": false,
+    "card": "peace does not come easily：大家仰着头，泪滴的光亮了一点——画面不另造和平的符号。"
+   },
+   "24": {
+    "ent": "",
+    "focus": 26,
+    "scene": "",
+    "play": false,
+    "card": "peace does not come easily：大家仰着头，泪滴的光亮了一点——画面不另造和平的符号。"
+   },
+   "25": {
+    "ent": "",
+    "focus": 26,
+    "scene": "",
+    "play": false,
+    "card": "peace does not come easily：大家仰着头，泪滴的光亮了一点——画面不另造和平的符号。"
+   },
+   "26": {
+    "ent": "",
+    "focus": 26,
+    "scene": "",
+    "play": false,
+    "card": "peace does not come easily：大家仰着头，泪滴的光亮了一点——画面不另造和平的符号。"
+   },
+   "27": {
+    "ent": "we",
+    "focus": 31,
+    "scene": ""
+   },
+   "28": {
+    "ent": "",
+    "focus": 31,
+    "scene": "",
+    "play": false
+   },
+   "29": {
+    "ent": "",
+    "focus": 31,
+    "scene": "",
+    "play": false
+   },
+   "30": {
+    "ent": "weContext",
+    "focus": 31,
+    "scene": "",
+    "play": false
+   },
+   "31": {
+    "ent": "",
+    "focus": 31,
+    "scene": "",
+    "play": false
+   }
+  },
+  "pins": {
+   "V": "I",
+   "tears": "tears",
+   "hall3": "hall",
+   "we": "We"
+  },
+  "pick": [
+   "V",
+   "we",
+   "tears",
+   "hall3"
+  ]
+ },
+ "p4": {
+  "words": {
+   "0": {
+    "ent": "",
+    "focus": 1,
+    "scene": "",
+    "play": false
+   },
+   "1": {
+    "ent": "",
+    "focus": 1,
+    "scene": "",
+    "play": false,
+    "card": "At noon：中午，太阳正高。"
+   },
+   "2": {
+    "ent": "we",
+    "focus": 4,
+    "scene": ""
+   },
+   "3": {
+    "ent": "weContext",
+    "focus": 4,
+    "scene": "",
+    "play": false
+   },
+   "4": {
+    "ent": "lunch",
+    "focus": 4,
+    "scene": ""
+   },
+   "5": {
+    "ent": "",
+    "focus": 10,
+    "scene": "",
+    "play": false
+   },
+   "6": {
+    "ent": "restContext",
+    "focus": 10,
+    "scene": ""
+   },
+   "7": {
+    "ent": "rest",
+    "focus": 10,
+    "scene": ""
+   },
+   "8": {
+    "ent": "restContext",
+    "focus": 10,
+    "scene": "",
+    "ground": "park"
+   },
+   "9": {
+    "ent": "parkContext",
+    "focus": 10,
+    "scene": ""
+   },
+   "10": {
+    "ent": "park",
+    "focus": 10,
+    "scene": ""
+   },
+   "11": {
+    "ent": "V",
+    "focus": 12,
+    "scene": ""
+   },
+   "12": {
+    "ent": "VContext",
+    "focus": 15,
+    "scene": "",
+    "play": false
+   },
+   "13": {
+    "ent": "iceContext",
+    "focus": 15,
+    "scene": ""
+   },
+   "14": {
+    "ent": "ice",
+    "focus": 15,
+    "scene": ""
+   },
+   "15": {
+    "ent": "ice",
+    "focus": 15,
+    "scene": ""
+   },
+   "16": {
+    "ent": "restContext",
+    "focus": 16,
+    "scene": ""
+   },
+   "17": {
+    "ent": "",
+    "focus": 23,
+    "scene": "",
+    "play": false
+   },
+   "18": {
+    "ent": "V",
+    "focus": 23,
+    "scene": ""
+   },
+   "19": {
+    "ent": "VContext",
+    "focus": 23,
+    "scene": "",
+    "play": 18
+   },
+   "20": {
+    "ent": "cups",
+    "focus": 23,
+    "scene": ""
+   },
+   "21": {
+    "ent": "cups",
+    "focus": 23,
+    "scene": ""
+   },
+   "22": {
+    "ent": "cups",
+    "focus": 23,
+    "scene": ""
+   },
+   "23": {
+    "ent": "iceContext",
+    "focus": 23,
+    "scene": ""
+   },
+   "24": {
+    "ent": "",
+    "focus": 26,
+    "scene": "",
+    "play": false
+   },
+   "25": {
+    "ent": "",
+    "focus": 26,
+    "scene": "",
+    "play": false
+   },
+   "26": {
+    "ent": "dinner",
+    "focus": 26,
+    "scene": ""
+   },
+   "27": {
+    "ent": "V",
+    "focus": 31,
+    "scene": ""
+   },
+   "28": {
+    "ent": "",
+    "focus": 31,
+    "scene": "",
+    "play": false
+   },
+   "29": {
+    "ent": "VContext",
+    "focus": 31,
+    "scene": "",
+    "play": 27
+   },
+   "30": {
+    "ent": "",
+    "focus": 31,
+    "scene": "",
+    "play": false
+   },
+   "31": {
+    "ent": "dinV",
+    "focus": 31,
+    "scene": "",
+    "play": false
+   },
+   "32": {
+    "ent": "",
+    "focus": 35,
+    "scene": "",
+    "play": false
+   },
+   "33": {
+    "ent": "V",
+    "focus": 35,
+    "scene": ""
+   },
+   "34": {
+    "ent": "VContext",
+    "focus": 35,
+    "scene": "",
+    "play": false
+   },
+   "35": {
+    "ent": "VContext",
+    "focus": 35,
+    "scene": ""
+   },
+   "36": {
+    "ent": "",
+    "focus": 40,
+    "scene": "",
+    "play": false
+   },
+   "37": {
+    "ent": "",
+    "focus": 40,
+    "scene": "",
+    "play": false,
+    "card": "now：写日记的这时候——他坐在旅馆床边写今天的日记。"
+   },
+   "38": {
+    "ent": "V",
+    "focus": 40,
+    "scene": ""
+   },
+   "39": {
+    "ent": "",
+    "focus": 40,
+    "scene": "",
+    "play": false
+   },
+   "40": {
+    "ent": "VContext",
+    "focus": 46,
+    "scene": "",
+    "play": false
+   },
+   "41": {
+    "ent": "",
+    "focus": 46,
+    "scene": "",
+    "play": false
+   },
+   "42": {
+    "ent": "pillow",
+    "focus": 46,
+    "scene": "",
+    "play": false
+   },
+   "43": {
+    "ent": "pillow",
+    "focus": 46,
+    "scene": ""
+   },
+   "44": {
+    "ent": "pillow",
+    "focus": 46,
+    "scene": ""
+   },
+   "45": {
+    "ent": "pillow",
+    "focus": 46,
+    "scene": ""
+   },
+   "46": {
+    "ent": "pillow",
+    "focus": 46,
+    "scene": ""
+   }
+  },
+  "pins": {
+   "rest": "restaurant",
+   "park": "park",
+   "V": "I",
+   "we": "we",
+   "ice": "ice cream",
+   "lunch": "lunch",
+   "dinner": "dinner"
+  },
+  "pick": [
+   "ice",
+   "lunch",
+   "dinner",
+   "V",
+   "we",
+   "rest",
+   "park"
+  ]
+ },
+ "p5": {
+  "words": {
+   "0": {
+    "ent": "",
+    "focus": 3,
+    "scene": "",
+    "play": false
+   },
+   "1": {
+    "ent": "puddles",
+    "focus": 3,
+    "scene": "",
+    "play": 0
+   },
+   "2": {
+    "ent": "",
+    "focus": 3,
+    "scene": "",
+    "play": false
+   },
+   "3": {
+    "ent": "",
+    "focus": 3,
+    "scene": "",
+    "play": false,
+    "card": "last night：夜里——雨下在旅馆门前的街上。"
+   },
+   "4": {
+    "ent": "",
+    "focus": 12,
+    "scene": "",
+    "play": false
+   },
+   "5": {
+    "ent": "",
+    "focus": 12,
+    "scene": "",
+    "play": false
+   },
+   "6": {
+    "ent": "",
+    "focus": 12,
+    "scene": "",
+    "play": false,
+    "card": "this morning：雨停了，天亮了，他走出门。"
+   },
+   "7": {
+    "ent": "",
+    "focus": 12,
+    "scene": "",
+    "play": false
+   },
+   "8": {
+    "ent": "",
+    "focus": 12,
+    "scene": "",
+    "play": false,
+    "card": "the air was fresh and cool：雨后的街上飘着淡淡的雾气，他张开手深吸一口气。"
+   },
+   "9": {
+    "ent": "",
+    "focus": 12,
+    "scene": "",
+    "play": false
+   },
+   "10": {
+    "ent": "",
+    "focus": 12,
+    "scene": "",
+    "play": false,
+    "card": "the air was fresh and cool：雨后的街上飘着淡淡的雾气，他张开手深吸一口气。"
+   },
+   "11": {
+    "ent": "",
+    "focus": 12,
+    "scene": "",
+    "play": false
+   },
+   "12": {
+    "ent": "",
+    "focus": 12,
+    "scene": "",
+    "play": false,
+    "card": "the air was fresh and cool：雨后的街上飘着淡淡的雾气，他张开手深吸一口气。"
+   },
+   "13": {
+    "ent": "V",
+    "focus": 16,
+    "scene": ""
+   },
+   "14": {
+    "ent": "VContext",
+    "focus": 16,
+    "scene": "",
+    "play": false
+   },
+   "15": {
+    "ent": "",
+    "focus": 16,
+    "scene": "",
+    "play": false
+   },
+   "16": {
+    "ent": "VContext",
+    "focus": 16,
+    "scene": ""
+   },
+   "17": {
+    "ent": "",
+    "focus": 17,
+    "scene": "",
+    "play": false
+   }
+  },
+  "pins": {
+   "V": "I"
+  },
+  "pick": [
+   "V"
+  ]
+ },
+ "p6": {
+  "words": {
+   "0": {
+    "ent": "we",
+    "focus": 1,
+    "scene": ""
+   },
+   "1": {
+    "ent": "metroContext",
+    "focus": 4,
+    "scene": "",
+    "play": 0
+   },
+   "2": {
+    "ent": "metroContext",
+    "focus": 4,
+    "scene": ""
+   },
+   "3": {
+    "ent": "metro",
+    "focus": 4,
+    "scene": ""
+   },
+   "4": {
+    "ent": "metro",
+    "focus": 4,
+    "scene": ""
+   },
+   "5": {
+    "ent": "",
+    "focus": 7,
+    "scene": "",
+    "play": false
+   },
+   "6": {
+    "ent": "weContext",
+    "focus": 7,
+    "scene": "",
+    "play": 5
+   },
+   "7": {
+    "ent": "",
+    "focus": 7,
+    "scene": "",
+    "play": false
+   },
+   "8": {
+    "ent": "stationsContext",
+    "focus": 13,
+    "scene": ""
+   },
+   "9": {
+    "ent": "stationsContext",
+    "focus": 13,
+    "scene": ""
+   },
+   "10": {
+    "ent": "stations",
+    "focus": 13,
+    "scene": ""
+   },
+   "11": {
+    "ent": "",
+    "focus": 13,
+    "scene": "",
+    "play": false
+   },
+   "12": {
+    "ent": "",
+    "focus": 13,
+    "scene": "",
+    "play": false
+   },
+   "13": {
+    "ent": "stationsContext",
+    "focus": 13,
+    "scene": ""
+   },
+   "14": {
+    "ent": "",
+    "focus": 23,
+    "scene": "",
+    "play": false
+   },
+   "15": {
+    "ent": "V",
+    "focus": 23,
+    "scene": ""
+   },
+   "16": {
+    "ent": "VContext",
+    "focus": 23,
+    "scene": "",
+    "play": false
+   },
+   "17": {
+    "ent": "",
+    "focus": 23,
+    "scene": "",
+    "play": false
+   },
+   "18": {
+    "ent": "V",
+    "focus": 23,
+    "scene": ""
+   },
+   "19": {
+    "ent": "",
+    "focus": 23,
+    "scene": "",
+    "play": false
+   },
+   "20": {
+    "ent": "VContext",
+    "focus": 23,
+    "scene": "",
+    "play": 14
+   },
+   "21": {
+    "ent": "VContext",
+    "focus": 23,
+    "scene": "",
+    "ground": "palace"
+   },
+   "22": {
+    "ent": "palaceContext",
+    "focus": 23,
+    "scene": ""
+   },
+   "23": {
+    "ent": "palace",
+    "focus": 23,
+    "scene": ""
+   },
+   "24": {
+    "ent": "",
+    "focus": 25,
+    "scene": "",
+    "play": false
+   },
+   "25": {
+    "ent": "",
+    "focus": 25,
+    "scene": "",
+    "play": false
+   },
+   "26": {
+    "ent": "we",
+    "focus": 30,
+    "scene": ""
+   },
+   "27": {
+    "ent": "weContext",
+    "focus": 30,
+    "scene": "",
+    "play": 24
+   },
+   "28": {
+    "ent": "",
+    "focus": 30,
+    "scene": "",
+    "play": false
+   },
+   "29": {
+    "ent": "square",
+    "focus": 30,
+    "scene": ""
+   },
+   "30": {
+    "ent": "square",
+    "focus": 30,
+    "scene": ""
+   },
+   "31": {
+    "ent": "we",
+    "focus": 36,
+    "scene": ""
+   },
+   "32": {
+    "ent": "weContext",
+    "focus": 36,
+    "scene": "",
+    "play": false
+   },
+   "33": {
+    "ent": "buildingsContext",
+    "focus": 36,
+    "scene": ""
+   },
+   "34": {
+    "ent": "buildingsContext",
+    "focus": 36,
+    "scene": ""
+   },
+   "35": {
+    "ent": "buildings",
+    "focus": 36,
+    "scene": ""
+   },
+   "36": {
+    "ent": "square",
+    "focus": 36,
+    "scene": ""
+   }
+  },
+  "pins": {
+   "V": "I",
+   "we": "We",
+   "metro": "Moscow Metro",
+   "stations": "stations",
+   "palace": "palace",
+   "buildings": "buildings"
+  },
+  "pick": [
+   "V",
+   "we",
+   "metro",
+   "palace",
+   "buildings",
+   "stations"
+  ]
+ },
+ "p7": {
+  "words": {
+   "0": {
+    "ent": "",
+    "focus": 2,
+    "scene": "",
+    "play": false
+   },
+   "1": {
+    "ent": "",
+    "focus": 2,
+    "scene": "",
+    "play": false
+   },
+   "2": {
+    "ent": "",
+    "focus": 2,
+    "scene": "",
+    "play": false
+   },
+   "3": {
+    "ent": "we",
+    "focus": 4,
+    "scene": ""
+   },
+   "4": {
+    "ent": "weContext",
+    "focus": 7,
+    "scene": "",
+    "play": 3
+   },
+   "5": {
+    "ent": "",
+    "focus": 7,
+    "scene": "",
+    "play": false
+   },
+   "6": {
+    "ent": "schoolContext",
+    "focus": 7,
+    "scene": ""
+   },
+   "7": {
+    "ent": "school",
+    "focus": 7,
+    "scene": ""
+   },
+   "8": {
+    "ent": "",
+    "focus": 14,
+    "scene": "",
+    "play": false
+   },
+   "9": {
+    "ent": "studentsContext",
+    "focus": 14,
+    "scene": "",
+    "play": 9
+   },
+   "10": {
+    "ent": "studentsContext",
+    "focus": 14,
+    "scene": ""
+   },
+   "11": {
+    "ent": "studentsContext",
+    "focus": 14,
+    "scene": ""
+   },
+   "12": {
+    "ent": "",
+    "focus": 14,
+    "scene": "",
+    "play": false
+   },
+   "13": {
+    "ent": "studentsContext",
+    "focus": 14,
+    "scene": ""
+   },
+   "14": {
+    "ent": "students",
+    "focus": 14,
+    "scene": ""
+   },
+   "15": {
+    "ent": "friends",
+    "focus": 17,
+    "scene": ""
+   },
+   "16": {
+    "ent": "ball",
+    "focus": 17,
+    "scene": "",
+    "play": 15
+   },
+   "17": {
+    "ent": "ball",
+    "focus": 17,
+    "scene": ""
+   },
+   "18": {
+    "ent": "",
+    "focus": 21,
+    "scene": "",
+    "play": false
+   },
+   "19": {
+    "ent": "",
+    "focus": 21,
+    "scene": "",
+    "play": false
+   },
+   "20": {
+    "ent": "friends",
+    "focus": 21,
+    "scene": "",
+    "play": 18
+   },
+   "21": {
+    "ent": "friends",
+    "focus": 21,
+    "scene": ""
+   },
+   "22": {
+    "ent": "",
+    "focus": 27,
+    "scene": "",
+    "play": false
+   },
+   "23": {
+    "ent": "acc",
+    "focus": 27,
+    "scene": ""
+   },
+   "24": {
+    "ent": "accContext",
+    "focus": 27,
+    "scene": "",
+    "play": 22
+   },
+   "25": {
+    "ent": "",
+    "focus": 27,
+    "scene": "",
+    "play": false
+   },
+   "26": {
+    "ent": "accordContext",
+    "focus": 27,
+    "scene": ""
+   },
+   "27": {
+    "ent": "accord",
+    "focus": 27,
+    "scene": ""
+   },
+   "28": {
+    "ent": "",
+    "focus": 32,
+    "scene": "",
+    "play": false
+   },
+   "29": {
+    "ent": "",
+    "focus": 32,
+    "scene": "",
+    "play": false
+   },
+   "30": {
+    "ent": "everyone",
+    "focus": 32,
+    "scene": ""
+   },
+   "31": {
+    "ent": "everyone",
+    "focus": 32,
+    "scene": "",
+    "play": 28
+   },
+   "32": {
+    "ent": "everyone",
+    "focus": 32,
+    "scene": ""
+   },
+   "33": {
+    "ent": "",
+    "focus": 36,
+    "scene": "",
+    "play": false
+   },
+   "34": {
+    "ent": "everyone",
+    "focus": 36,
+    "scene": "",
+    "play": 33
+   },
+   "36": {
+    "ent": "everyone",
+    "focus": 36,
+    "scene": "",
+    "play": 33
+   },
+   "35": {
+    "ent": "",
+    "focus": 36,
+    "scene": "",
+    "play": false
+   },
+   "37": {
+    "ent": "everyone",
+    "focus": 40,
+    "scene": ""
+   },
+   "38": {
+    "ent": "",
+    "focus": 40,
+    "scene": "",
+    "play": false
+   },
+   "39": {
+    "ent": "",
+    "focus": 40,
+    "scene": "",
+    "play": false
+   },
+   "40": {
+    "ent": "everyone",
+    "focus": 40,
+    "scene": ""
+   },
+   "41": {
+    "ent": "",
+    "focus": 46,
+    "scene": "",
+    "play": false
+   },
+   "42": {
+    "ent": "everyone",
+    "focus": 46,
+    "scene": ""
+   },
+   "43": {
+    "ent": "",
+    "focus": 46,
+    "scene": "",
+    "play": false
+   },
+   "44": {
+    "ent": "clock",
+    "focus": 46,
+    "scene": "",
+    "play": false
+   },
+   "45": {
+    "ent": "clock",
+    "focus": 46,
+    "scene": ""
+   },
+   "46": {
+    "ent": "clock",
+    "focus": 46,
+    "scene": ""
+   },
+   "47": {
+    "ent": "",
+    "focus": 52,
+    "scene": "",
+    "play": false,
+    "card": "It：指这一天在学校的经历。"
+   },
+   "48": {
+    "ent": "",
+    "focus": 52,
+    "scene": "",
+    "play": false
+   },
+   "49": {
+    "ent": "",
+    "focus": 52,
+    "scene": "",
+    "play": false
+   },
+   "50": {
+    "ent": "",
+    "focus": 52,
+    "scene": "",
+    "play": false
+   },
+   "51": {
+    "ent": "",
+    "focus": 52,
+    "scene": "",
+    "play": false
+   },
+   "52": {
+    "ent": "",
+    "focus": 52,
+    "scene": "",
+    "play": false,
+    "card": "such a good experience：停在大家手拉手转圈、唱歌跳舞的这一刻。"
+   }
+  },
+  "pins": {
+   "we": "we",
+   "students": "students",
+   "acc": "someone",
+   "accord": "accordion",
+   "school": "school"
+  },
+  "pick": [
+   "accord",
+   "acc",
+   "students",
+   "we",
+   "school"
+  ]
+ }
+}

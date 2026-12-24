@@ -1,0 +1,1758 @@
+{
+ "p1": {
+  "p1w0": {
+   "pos": "noun",
+   "role": "做饭",
+   "scene": "",
+   "links": []
+  },
+  "p1w1": {
+   "pos": "verb",
+   "role": "是",
+   "scene": "",
+   "links": []
+  },
+  "p1w2": {
+   "pos": "noun",
+   "role": "爱",
+   "scene": "",
+   "links": []
+  },
+  "p1w3": {
+   "pos": "verb",
+   "role": "使……（变得）",
+   "scene": "",
+   "links": []
+  },
+  "p1w4": {
+   "pos": "adj",
+   "role": "看得见的",
+   "scene": "",
+   "links": []
+  },
+  "p1w5": {
+   "pos": "pron",
+   "role": "那（指上一句那句话）",
+   "scene": "",
+   "links": []
+  },
+  "p1w6": {
+   "pos": "verb",
+   "role": "是",
+   "scene": "",
+   "links": []
+  },
+  "p1w7": {
+   "pos": "pron",
+   "role": "……的话（所……的）",
+   "scene": "",
+   "links": []
+  },
+  "p1w8": {
+   "pos": "det",
+   "role": "我的",
+   "scene": "",
+   "links": []
+  },
+  "p1w9": {
+   "pos": "noun",
+   "role": "奶奶",
+   "scene": "",
+   "links": []
+  },
+  "p1w10": {
+   "pos": "adv",
+   "role": "总是",
+   "scene": "",
+   "links": []
+  },
+  "p1w11": {
+   "pos": "verb",
+   "role": "告诉；对……说",
+   "scene": "",
+   "links": []
+  },
+  "p1w12": {
+   "pos": "pron",
+   "role": "我",
+   "scene": "",
+   "links": []
+  },
+  "p1w13": {
+   "pos": "prep",
+   "role": "多亏；由于",
+   "scene": "",
+   "links": []
+  },
+  "p1w14": {
+   "pos": "prep",
+   "role": "（thanks to 多亏了）",
+   "scene": "",
+   "links": []
+  },
+  "p1w15": {
+   "pos": "pron",
+   "role": "她（奶奶）",
+   "scene": "",
+   "links": []
+  },
+  "p1w16": {
+   "pos": "pron",
+   "role": "我",
+   "scene": "",
+   "links": []
+  },
+  "p1w17": {
+   "pos": "verb",
+   "role": "热爱；很喜欢",
+   "scene": "",
+   "links": []
+  },
+  "p1w18": {
+   "pos": "noun",
+   "role": "做饭",
+   "scene": "",
+   "links": []
+  },
+  "p1w19": {
+   "pos": "pron",
+   "role": "它是（It 指做饭）",
+   "scene": "",
+   "links": []
+  },
+  "p1w20": {
+   "pos": "det",
+   "role": "一（种）",
+   "scene": "",
+   "links": []
+  },
+  "p1w21": {
+   "pos": "adj",
+   "role": "很好的",
+   "scene": "",
+   "links": []
+  },
+  "p1w22": {
+   "pos": "noun",
+   "role": "方式；方法",
+   "scene": "",
+   "links": []
+  },
+  "p1w23": {
+   "pos": "prep",
+   "role": "（for me 由我来……）",
+   "scene": "",
+   "links": []
+  },
+  "p1w24": {
+   "pos": "pron",
+   "role": "我",
+   "scene": "",
+   "links": []
+  },
+  "p1w25": {
+   "pos": "part",
+   "role": "（不定式符号，后面跟动词原形）",
+   "scene": "",
+   "links": []
+  },
+  "p1w26": {
+   "pos": "verb",
+   "role": "分享",
+   "scene": "",
+   "links": []
+  },
+  "p1w27": {
+   "pos": "det",
+   "role": "我的",
+   "scene": "",
+   "links": []
+  },
+  "p1w28": {
+   "pos": "noun",
+   "role": "爱",
+   "scene": "",
+   "links": []
+  },
+  "p1w29": {
+   "pos": "prep",
+   "role": "和；给",
+   "scene": "",
+   "links": []
+  },
+  "p1w30": {
+   "pos": "pron",
+   "role": "别人",
+   "scene": "",
+   "links": []
+  },
+  "p1w31": {
+   "pos": "conj",
+   "role": "每次（……的时候）",
+   "scene": "",
+   "links": []
+  },
+  "p1w32": {
+   "pos": "conj",
+   "role": "（every time 每次……的时候）",
+   "scene": "",
+   "links": []
+  },
+  "p1w33": {
+   "pos": "pron",
+   "role": "我",
+   "scene": "",
+   "links": []
+  },
+  "p1w34": {
+   "pos": "verb",
+   "role": "坐",
+   "scene": "",
+   "links": []
+  },
+  "p1w35": {
+   "pos": "prep",
+   "role": "在……旁边",
+   "scene": "",
+   "links": []
+  },
+  "p1w36": {
+   "pos": "det",
+   "role": "（定冠词）",
+   "scene": "",
+   "links": []
+  },
+  "p1w37": {
+   "pos": "noun",
+   "role": "饭桌",
+   "scene": "",
+   "links": []
+  },
+  "p1w38": {
+   "pos": "prep",
+   "role": "在……以后",
+   "scene": "",
+   "links": []
+  },
+  "p1w39": {
+   "pos": "noun",
+   "role": "做饭",
+   "scene": "",
+   "links": []
+  },
+  "p1w40": {
+   "pos": "prep",
+   "role": "为；给",
+   "scene": "",
+   "links": []
+  },
+  "p1w41": {
+   "pos": "det",
+   "role": "我的",
+   "scene": "",
+   "links": []
+  },
+  "p1w42": {
+   "pos": "noun",
+   "role": "家人",
+   "scene": "",
+   "links": []
+  },
+  "p1w43": {
+   "pos": "pron",
+   "role": "我们（我和家人）",
+   "scene": "",
+   "links": []
+  },
+  "p1w44": {
+   "pos": "verb",
+   "role": "创造；留下",
+   "scene": "",
+   "links": []
+  },
+  "p1w45": {
+   "pos": "noun",
+   "role": "回忆",
+   "scene": "",
+   "links": []
+  },
+  "p1w46": {
+   "pos": "det",
+   "role": "（定冠词）",
+   "scene": "",
+   "links": []
+  },
+  "p1w47": {
+   "pos": "noun",
+   "role": "气味（饭菜的香味）",
+   "scene": "",
+   "links": []
+  },
+  "p1w48": {
+   "pos": "conj",
+   "role": "和",
+   "scene": "",
+   "links": []
+  },
+  "p1w49": {
+   "pos": "det",
+   "role": "（定冠词）",
+   "scene": "",
+   "links": []
+  },
+  "p1w50": {
+   "pos": "noun",
+   "role": "食物的",
+   "scene": "",
+   "links": []
+  },
+  "p1w51": {
+   "pos": "noun",
+   "role": "味道",
+   "scene": "",
+   "links": []
+  },
+  "p1w52": {
+   "pos": "prep",
+   "role": "（along with 连同）",
+   "scene": "",
+   "links": []
+  },
+  "p1w53": {
+   "pos": "prep",
+   "role": "（along with 连同）",
+   "scene": "",
+   "links": []
+  },
+  "p1w54": {
+   "pos": "det",
+   "role": "我们的",
+   "scene": "",
+   "links": []
+  },
+  "p1w55": {
+   "pos": "noun",
+   "role": "谈话；聊天",
+   "scene": "",
+   "links": []
+  },
+  "p1w56": {
+   "pos": "verb",
+   "role": "把……连在一起",
+   "scene": "",
+   "links": []
+  },
+  "p1w57": {
+   "pos": "pron",
+   "role": "我们",
+   "scene": "",
+   "links": []
+  },
+  "p1w58": {
+   "pos": "prep",
+   "role": "和……（连起来）",
+   "scene": "",
+   "links": []
+  },
+  "p1w59": {
+   "pos": "pron",
+   "role": "（each other 彼此）",
+   "scene": "",
+   "links": []
+  },
+  "p1w60": {
+   "pos": "pron",
+   "role": "（each other 彼此）",
+   "scene": "",
+   "links": []
+  },
+  "p1w61": {
+   "pos": "det",
+   "role": "多么",
+   "scene": "",
+   "links": []
+  },
+  "p1w62": {
+   "pos": "adj",
+   "role": "美好的",
+   "scene": "",
+   "links": []
+  },
+  "p1w63": {
+   "pos": "noun",
+   "role": "回忆",
+   "scene": "",
+   "links": []
+  },
+  "p1w64": {
+   "pos": "pron",
+   "role": "我",
+   "scene": "",
+   "links": []
+  },
+  "p1w65": {
+   "pos": "verb",
+   "role": "有",
+   "scene": "",
+   "links": []
+  }
+ },
+ "p2": {
+  "p2w0": {
+   "pos": "pron",
+   "role": "其中一个",
+   "scene": "",
+   "links": []
+  },
+  "p2w1": {
+   "pos": "prep",
+   "role": "……中的",
+   "scene": "",
+   "links": []
+  },
+  "p2w2": {
+   "pos": "det",
+   "role": "我的",
+   "scene": "",
+   "links": []
+  },
+  "p2w3": {
+   "pos": "adj",
+   "role": "最喜欢的",
+   "scene": "",
+   "links": []
+  },
+  "p2w4": {
+   "pos": "noun",
+   "role": "回忆",
+   "scene": "",
+   "links": []
+  },
+  "p2w5": {
+   "pos": "verb",
+   "role": "是",
+   "scene": "",
+   "links": []
+  },
+  "p2w6": {
+   "pos": "det",
+   "role": "我的",
+   "scene": "",
+   "links": []
+  },
+  "p2w7": {
+   "pos": "noun",
+   "role": "奶奶的",
+   "scene": "",
+   "links": []
+  },
+  "p2w8": {
+   "pos": "noun",
+   "role": "南瓜",
+   "scene": "",
+   "links": []
+  },
+  "p2w9": {
+   "pos": "noun",
+   "role": "派；馅饼",
+   "scene": "",
+   "links": []
+  },
+  "p2w10": {
+   "pos": "pron",
+   "role": "她（奶奶）",
+   "scene": "",
+   "links": []
+  },
+  "p2w11": {
+   "pos": "adv",
+   "role": "总是",
+   "scene": "",
+   "links": []
+  },
+  "p2w12": {
+   "pos": "verb",
+   "role": "做",
+   "scene": "",
+   "links": []
+  },
+  "p2w13": {
+   "pos": "pron",
+   "role": "它（南瓜派）",
+   "scene": "",
+   "links": []
+  },
+  "p2w14": {
+   "pos": "prep",
+   "role": "在（某个季节）",
+   "scene": "",
+   "links": []
+  },
+  "p2w15": {
+   "pos": "noun",
+   "role": "秋天",
+   "scene": "",
+   "links": []
+  },
+  "p2w16": {
+   "pos": "adv",
+   "role": "（那时）",
+   "scene": "",
+   "links": []
+  },
+  "p2w17": {
+   "pos": "det",
+   "role": "（定冠词）",
+   "scene": "",
+   "links": []
+  },
+  "p2w18": {
+   "pos": "noun",
+   "role": "天气",
+   "scene": "",
+   "links": []
+  },
+  "p2w19": {
+   "pos": "verb",
+   "role": "变得",
+   "scene": "",
+   "links": []
+  },
+  "p2w20": {
+   "pos": "adj",
+   "role": "更冷的",
+   "scene": "",
+   "links": []
+  },
+  "p2w21": {
+   "pos": "det",
+   "role": "她的（奶奶的）",
+   "scene": "",
+   "links": []
+  },
+  "p2w22": {
+   "pos": "adj",
+   "role": "温馨的；亲切的",
+   "scene": "",
+   "links": []
+  },
+  "p2w23": {
+   "pos": "noun",
+   "role": "厨房",
+   "scene": "",
+   "links": []
+  },
+  "p2w24": {
+   "pos": "verb",
+   "role": "是",
+   "scene": "",
+   "links": []
+  },
+  "p2w25": {
+   "pos": "det",
+   "role": "（定冠词）",
+   "scene": "",
+   "links": []
+  },
+  "p2w26": {
+   "pos": "adj",
+   "role": "再合适不过的；完美的",
+   "scene": "",
+   "links": []
+  },
+  "p2w27": {
+   "pos": "noun",
+   "role": "地方",
+   "scene": "",
+   "links": []
+  },
+  "p2w28": {
+   "pos": "part",
+   "role": "（不定式符号，后面跟动词原形）",
+   "scene": "",
+   "links": []
+  },
+  "p2w29": {
+   "pos": "verb",
+   "role": "（warm up 暖和起来）",
+   "scene": "",
+   "links": []
+  },
+  "p2w30": {
+   "pos": "part",
+   "role": "（warm up 暖和起来）",
+   "scene": "",
+   "links": []
+  },
+  "p2w31": {
+   "pos": "conj",
+   "role": "并且",
+   "scene": "",
+   "links": []
+  },
+  "p2w32": {
+   "pos": "verb",
+   "role": "享受；品尝",
+   "scene": "",
+   "links": []
+  },
+  "p2w33": {
+   "pos": "det",
+   "role": "一（口）",
+   "scene": "",
+   "links": []
+  },
+  "p2w34": {
+   "pos": "noun",
+   "role": "（尝一口的）味道",
+   "scene": "",
+   "links": []
+  },
+  "p2w35": {
+   "pos": "prep",
+   "role": "……的",
+   "scene": "",
+   "links": []
+  },
+  "p2w36": {
+   "pos": "det",
+   "role": "（定冠词）",
+   "scene": "",
+   "links": []
+  },
+  "p2w37": {
+   "pos": "adj",
+   "role": "变化着的",
+   "scene": "",
+   "links": []
+  },
+  "p2w38": {
+   "pos": "noun",
+   "role": "季节",
+   "scene": "",
+   "links": []
+  },
+  "p2w39": {
+   "pos": "pron",
+   "role": "我",
+   "scene": "",
+   "links": []
+  },
+  "p2w40": {
+   "pos": "adv",
+   "role": "仍然；还",
+   "scene": "",
+   "links": []
+  },
+  "p2w41": {
+   "pos": "verb",
+   "role": "记得",
+   "scene": "",
+   "links": []
+  },
+  "p2w42": {
+   "pos": "det",
+   "role": "（定冠词）",
+   "scene": "",
+   "links": []
+  },
+  "p2w43": {
+   "pos": "noun",
+   "role": "日子",
+   "scene": "",
+   "links": []
+  },
+  "p2w44": {
+   "pos": "adv",
+   "role": "（那些日子里）",
+   "scene": "",
+   "links": []
+  },
+  "p2w45": {
+   "pos": "det",
+   "role": "（定冠词）",
+   "scene": "",
+   "links": []
+  },
+  "p2w46": {
+   "pos": "noun",
+   "role": "气味",
+   "scene": "",
+   "links": []
+  },
+  "p2w47": {
+   "pos": "prep",
+   "role": "……的",
+   "scene": "",
+   "links": []
+  },
+  "p2w48": {
+   "pos": "noun",
+   "role": "肉桂（香料）",
+   "scene": "",
+   "links": []
+  },
+  "p2w49": {
+   "pos": "verb",
+   "role": "使充满",
+   "scene": "",
+   "links": []
+  },
+  "p2w50": {
+   "pos": "det",
+   "role": "（定冠词）",
+   "scene": "",
+   "links": []
+  },
+  "p2w51": {
+   "pos": "noun",
+   "role": "屋子（这里指厨房）",
+   "scene": "",
+   "links": []
+  },
+  "p2w52": {
+   "pos": "prep",
+   "role": "用",
+   "scene": "",
+   "links": []
+  },
+  "p2w53": {
+   "pos": "noun",
+   "role": "香甜；甜美",
+   "scene": "",
+   "links": []
+  },
+  "p2w54": {
+   "pos": "adv",
+   "role": "现在",
+   "scene": "",
+   "links": []
+  },
+  "p2w55": {
+   "pos": "conj",
+   "role": "每次（……的时候）",
+   "scene": "",
+   "links": []
+  },
+  "p2w56": {
+   "pos": "conj",
+   "role": "（every time 每次……的时候）",
+   "scene": "",
+   "links": []
+  },
+  "p2w57": {
+   "pos": "pron",
+   "role": "我",
+   "scene": "",
+   "links": []
+  },
+  "p2w58": {
+   "pos": "verb",
+   "role": "闻到",
+   "scene": "",
+   "links": []
+  },
+  "p2w59": {
+   "pos": "noun",
+   "role": "肉桂（的香味）",
+   "scene": "",
+   "links": []
+  },
+  "p2w60": {
+   "pos": "pron",
+   "role": "我",
+   "scene": "",
+   "links": []
+  },
+  "p2w61": {
+   "pos": "verb",
+   "role": "（think of 想起）",
+   "scene": "",
+   "links": []
+  },
+  "p2w62": {
+   "pos": "prep",
+   "role": "（think of 想起）",
+   "scene": "",
+   "links": []
+  },
+  "p2w63": {
+   "pos": "det",
+   "role": "我的",
+   "scene": "",
+   "links": []
+  },
+  "p2w64": {
+   "pos": "noun",
+   "role": "奶奶的",
+   "scene": "",
+   "links": []
+  },
+  "p2w65": {
+   "pos": "noun",
+   "role": "南瓜",
+   "scene": "",
+   "links": []
+  },
+  "p2w66": {
+   "pos": "noun",
+   "role": "派",
+   "scene": "",
+   "links": []
+  }
+ },
+ "p3": {
+  "p3w0": {
+   "pos": "det",
+   "role": "我的",
+   "scene": "",
+   "links": []
+  },
+  "p3w1": {
+   "pos": "noun",
+   "role": "奶奶",
+   "scene": "",
+   "links": []
+  },
+  "p3w2": {
+   "pos": "verb",
+   "role": "讲；告诉",
+   "scene": "",
+   "links": []
+  },
+  "p3w3": {
+   "pos": "pron",
+   "role": "我",
+   "scene": "",
+   "links": []
+  },
+  "p3w4": {
+   "pos": "prep",
+   "role": "关于",
+   "scene": "",
+   "links": []
+  },
+  "p3w5": {
+   "pos": "det",
+   "role": "她的",
+   "scene": "",
+   "links": []
+  },
+  "p3w6": {
+   "pos": "num",
+   "role": "第一个",
+   "scene": "",
+   "links": []
+  },
+  "p3w7": {
+   "pos": "noun",
+   "role": "南瓜",
+   "scene": "",
+   "links": []
+  },
+  "p3w8": {
+   "pos": "noun",
+   "role": "派",
+   "scene": "",
+   "links": []
+  },
+  "p3w9": {
+   "pos": "conj",
+   "role": "当……的时候",
+   "scene": "",
+   "links": []
+  },
+  "p3w10": {
+   "pos": "pron",
+   "role": "她（奶奶）",
+   "scene": "",
+   "links": []
+  },
+  "p3w11": {
+   "pos": "verb",
+   "role": "是",
+   "scene": "",
+   "links": []
+  },
+  "p3w12": {
+   "pos": "det",
+   "role": "一（名）",
+   "scene": "",
+   "links": []
+  },
+  "p3w13": {
+   "pos": "noun",
+   "role": "大学；学院",
+   "scene": "",
+   "links": []
+  },
+  "p3w14": {
+   "pos": "noun",
+   "role": "学生",
+   "scene": "",
+   "links": []
+  },
+  "p3w15": {
+   "pos": "prep",
+   "role": "在（某个国家）",
+   "scene": "",
+   "links": []
+  },
+  "p3w16": {
+   "pos": "det",
+   "role": "（the US 美国）",
+   "scene": "",
+   "links": []
+  },
+  "p3w17": {
+   "pos": "noun",
+   "role": "美国",
+   "scene": "",
+   "links": []
+  },
+  "p3w18": {
+   "pos": "pron",
+   "role": "她（奶奶）",
+   "scene": "",
+   "links": []
+  },
+  "p3w19": {
+   "pos": "verb",
+   "role": "暂住；住",
+   "scene": "",
+   "links": []
+  },
+  "p3w20": {
+   "pos": "prep",
+   "role": "和……（住）",
+   "scene": "",
+   "links": []
+  },
+  "p3w21": {
+   "pos": "det",
+   "role": "一（个）",
+   "scene": "",
+   "links": []
+  },
+  "p3w22": {
+   "pos": "noun",
+   "role": "主人；东道主",
+   "scene": "",
+   "links": []
+  },
+  "p3w23": {
+   "pos": "noun",
+   "role": "家庭",
+   "scene": "",
+   "links": []
+  },
+  "p3w24": {
+   "pos": "num",
+   "role": "（某）一",
+   "scene": "",
+   "links": []
+  },
+  "p3w25": {
+   "pos": "noun",
+   "role": "年",
+   "scene": "",
+   "links": []
+  },
+  "p3w26": {
+   "pos": "prep",
+   "role": "在……前后",
+   "scene": "",
+   "links": []
+  },
+  "p3w27": {
+   "pos": "noun",
+   "role": "感恩节",
+   "scene": "",
+   "links": []
+  },
+  "p3w28": {
+   "pos": "det",
+   "role": "（定冠词）",
+   "scene": "",
+   "links": []
+  },
+  "p3w29": {
+   "pos": "noun",
+   "role": "女主人",
+   "scene": "",
+   "links": []
+  },
+  "p3w30": {
+   "pos": "verb",
+   "role": "教",
+   "scene": "",
+   "links": []
+  },
+  "p3w31": {
+   "pos": "pron",
+   "role": "她（年轻时的奶奶）",
+   "scene": "",
+   "links": []
+  },
+  "p3w32": {
+   "pos": "adv",
+   "role": "怎样",
+   "scene": "",
+   "links": []
+  },
+  "p3w33": {
+   "pos": "part",
+   "role": "（不定式符号，后面跟动词原形）",
+   "scene": "",
+   "links": []
+  },
+  "p3w34": {
+   "pos": "verb",
+   "role": "做",
+   "scene": "",
+   "links": []
+  },
+  "p3w35": {
+   "pos": "det",
+   "role": "一（个）",
+   "scene": "",
+   "links": []
+  },
+  "p3w36": {
+   "pos": "noun",
+   "role": "南瓜",
+   "scene": "",
+   "links": []
+  },
+  "p3w37": {
+   "pos": "noun",
+   "role": "派",
+   "scene": "",
+   "links": []
+  },
+  "p3w38": {
+   "pos": "det",
+   "role": "很多",
+   "scene": "",
+   "links": []
+  },
+  "p3w39": {
+   "pos": "noun",
+   "role": "年",
+   "scene": "",
+   "links": []
+  },
+  "p3w40": {
+   "pos": "adv",
+   "role": "以后",
+   "scene": "",
+   "links": []
+  },
+  "p3w41": {
+   "pos": "pron",
+   "role": "她（奶奶）",
+   "scene": "",
+   "links": []
+  },
+  "p3w42": {
+   "pos": "verb",
+   "role": "教",
+   "scene": "",
+   "links": []
+  },
+  "p3w43": {
+   "pos": "pron",
+   "role": "我",
+   "scene": "",
+   "links": []
+  },
+  "p3w44": {
+   "pos": "adv",
+   "role": "怎样",
+   "scene": "",
+   "links": []
+  },
+  "p3w45": {
+   "pos": "part",
+   "role": "（不定式符号，后面跟动词原形）",
+   "scene": "",
+   "links": []
+  },
+  "p3w46": {
+   "pos": "verb",
+   "role": "做",
+   "scene": "",
+   "links": []
+  },
+  "p3w47": {
+   "pos": "pron",
+   "role": "它（南瓜派）",
+   "scene": "",
+   "links": []
+  },
+  "p3w48": {
+   "pos": "adv",
+   "role": "也",
+   "scene": "",
+   "links": []
+  }
+ },
+ "p4": {
+  "p4w0": {
+   "pos": "noun",
+   "role": "食材；原料",
+   "scene": "",
+   "links": []
+  },
+  "p4w1": {
+   "pos": "noun",
+   "role": "鸡蛋",
+   "scene": "",
+   "links": []
+  },
+  "p4w2": {
+   "pos": "noun",
+   "role": "糖",
+   "scene": "",
+   "links": []
+  },
+  "p4w3": {
+   "pos": "noun",
+   "role": "肉桂（粉）",
+   "scene": "",
+   "links": []
+  },
+  "p4w4": {
+   "pos": "noun",
+   "role": "盐",
+   "scene": "",
+   "links": []
+  },
+  "p4w5": {
+   "pos": "noun",
+   "role": "南瓜（泥）",
+   "scene": "",
+   "links": []
+  },
+  "p4w6": {
+   "pos": "noun",
+   "role": "奶油",
+   "scene": "",
+   "links": []
+  },
+  "p4w7": {
+   "pos": "noun",
+   "role": "派",
+   "scene": "",
+   "links": []
+  },
+  "p4w8": {
+   "pos": "noun",
+   "role": "酥皮；（派的）皮",
+   "scene": "",
+   "links": []
+  },
+  "p4w9": {
+   "pos": "noun",
+   "role": "（做法）说明；步骤",
+   "scene": "",
+   "links": []
+  },
+  "p4w10": {
+   "pos": "adv",
+   "role": "首先",
+   "scene": "",
+   "links": []
+  },
+  "p4w11": {
+   "pos": "verb",
+   "role": "搅拌；混合",
+   "scene": "",
+   "links": []
+  },
+  "p4w12": {
+   "pos": "det",
+   "role": "（定冠词）",
+   "scene": "",
+   "links": []
+  },
+  "p4w13": {
+   "pos": "noun",
+   "role": "鸡蛋",
+   "scene": "",
+   "links": []
+  },
+  "p4w14": {
+   "pos": "adv",
+   "role": "然后",
+   "scene": "",
+   "links": []
+  },
+  "p4w15": {
+   "pos": "verb",
+   "role": "加；放进",
+   "scene": "",
+   "links": []
+  },
+  "p4w16": {
+   "pos": "det",
+   "role": "（定冠词）",
+   "scene": "",
+   "links": []
+  },
+  "p4w17": {
+   "pos": "noun",
+   "role": "糖",
+   "scene": "",
+   "links": []
+  },
+  "p4w18": {
+   "pos": "noun",
+   "role": "肉桂（粉）",
+   "scene": "",
+   "links": []
+  },
+  "p4w19": {
+   "pos": "noun",
+   "role": "盐",
+   "scene": "",
+   "links": []
+  },
+  "p4w20": {
+   "pos": "noun",
+   "role": "南瓜（泥）",
+   "scene": "",
+   "links": []
+  },
+  "p4w21": {
+   "pos": "conj",
+   "role": "和",
+   "scene": "",
+   "links": []
+  },
+  "p4w22": {
+   "pos": "noun",
+   "role": "奶油",
+   "scene": "",
+   "links": []
+  },
+  "p4w23": {
+   "pos": "adv",
+   "role": "接下来",
+   "scene": "",
+   "links": []
+  },
+  "p4w24": {
+   "pos": "verb",
+   "role": "倒",
+   "scene": "",
+   "links": []
+  },
+  "p4w25": {
+   "pos": "det",
+   "role": "（定冠词）",
+   "scene": "",
+   "links": []
+  },
+  "p4w26": {
+   "pos": "noun",
+   "role": "混合物（拌好的馅）",
+   "scene": "",
+   "links": []
+  },
+  "p4w27": {
+   "pos": "prep",
+   "role": "到……里面",
+   "scene": "",
+   "links": []
+  },
+  "p4w28": {
+   "pos": "det",
+   "role": "（定冠词）",
+   "scene": "",
+   "links": []
+  },
+  "p4w29": {
+   "pos": "noun",
+   "role": "派",
+   "scene": "",
+   "links": []
+  },
+  "p4w30": {
+   "pos": "noun",
+   "role": "酥皮；（派的）皮",
+   "scene": "",
+   "links": []
+  },
+  "p4w31": {
+   "pos": "prep",
+   "role": "在……之后",
+   "scene": "",
+   "links": []
+  },
+  "p4w32": {
+   "pos": "pron",
+   "role": "那（前一步）",
+   "scene": "",
+   "links": []
+  },
+  "p4w33": {
+   "pos": "verb",
+   "role": "放；放置",
+   "scene": "",
+   "links": []
+  },
+  "p4w34": {
+   "pos": "det",
+   "role": "（定冠词）",
+   "scene": "",
+   "links": []
+  },
+  "p4w35": {
+   "pos": "noun",
+   "role": "派",
+   "scene": "",
+   "links": []
+  },
+  "p4w36": {
+   "pos": "prep",
+   "role": "在……里",
+   "scene": "",
+   "links": []
+  },
+  "p4w37": {
+   "pos": "det",
+   "role": "（定冠词）",
+   "scene": "",
+   "links": []
+  },
+  "p4w38": {
+   "pos": "noun",
+   "role": "烤箱",
+   "scene": "",
+   "links": []
+  },
+  "p4w39": {
+   "pos": "conj",
+   "role": "然后；并且",
+   "scene": "",
+   "links": []
+  },
+  "p4w40": {
+   "pos": "verb",
+   "role": "烤；加热做熟",
+   "scene": "",
+   "links": []
+  },
+  "p4w41": {
+   "pos": "prep",
+   "role": "（持续）……",
+   "scene": "",
+   "links": []
+  },
+  "p4w42": {
+   "pos": "num",
+   "role": "四十",
+   "scene": "",
+   "links": []
+  },
+  "p4w43": {
+   "pos": "prep",
+   "role": "到",
+   "scene": "",
+   "links": []
+  },
+  "p4w44": {
+   "pos": "num",
+   "role": "五十",
+   "scene": "",
+   "links": []
+  },
+  "p4w45": {
+   "pos": "noun",
+   "role": "分钟",
+   "scene": "",
+   "links": []
+  },
+  "p4w46": {
+   "pos": "adv",
+   "role": "最后",
+   "scene": "",
+   "links": []
+  },
+  "p4w47": {
+   "pos": "verb",
+   "role": "让",
+   "scene": "",
+   "links": []
+  },
+  "p4w48": {
+   "pos": "det",
+   "role": "（定冠词）",
+   "scene": "",
+   "links": []
+  },
+  "p4w49": {
+   "pos": "noun",
+   "role": "派",
+   "scene": "",
+   "links": []
+  },
+  "p4w50": {
+   "pos": "verb",
+   "role": "变凉；冷却",
+   "scene": "",
+   "links": []
+  },
+  "p4w51": {
+   "pos": "prep",
+   "role": "（持续）……",
+   "scene": "",
+   "links": []
+  },
+  "p4w52": {
+   "pos": "prep",
+   "role": "（at least 至少）",
+   "scene": "",
+   "links": []
+  },
+  "p4w53": {
+   "pos": "adv",
+   "role": "（at least 至少）",
+   "scene": "",
+   "links": []
+  },
+  "p4w54": {
+   "pos": "det",
+   "role": "一（个）",
+   "scene": "",
+   "links": []
+  },
+  "p4w55": {
+   "pos": "noun",
+   "role": "小时",
+   "scene": "",
+   "links": []
+  },
+  "p4w56": {
+   "pos": "prep",
+   "role": "在……之前",
+   "scene": "",
+   "links": []
+  },
+  "p4w57": {
+   "pos": "noun",
+   "role": "（把饭菜）端上桌",
+   "scene": "",
+   "links": []
+  }
+ },
+ "p5": {
+  "p5w0": {
+   "pos": "det",
+   "role": "我的",
+   "scene": "",
+   "links": []
+  },
+  "p5w1": {
+   "pos": "noun",
+   "role": "奶奶",
+   "scene": "",
+   "links": []
+  },
+  "p5w2": {
+   "pos": "verb",
+   "role": "热爱；很喜欢",
+   "scene": "",
+   "links": []
+  },
+  "p5w3": {
+   "pos": "noun",
+   "role": "学",
+   "scene": "",
+   "links": []
+  },
+  "p5w4": {
+   "pos": "adv",
+   "role": "怎样",
+   "scene": "",
+   "links": []
+  },
+  "p5w5": {
+   "pos": "part",
+   "role": "（不定式符号，后面跟动词原形）",
+   "scene": "",
+   "links": []
+  },
+  "p5w6": {
+   "pos": "verb",
+   "role": "做",
+   "scene": "",
+   "links": []
+  },
+  "p5w7": {
+   "pos": "noun",
+   "role": "食物；饭菜",
+   "scene": "",
+   "links": []
+  },
+  "p5w8": {
+   "pos": "prep",
+   "role": "来自",
+   "scene": "",
+   "links": []
+  },
+  "p5w9": {
+   "pos": "adj",
+   "role": "别的；其他的",
+   "scene": "",
+   "links": []
+  },
+  "p5w10": {
+   "pos": "noun",
+   "role": "文化（不同国家、民族的生活方式）",
+   "scene": "",
+   "links": []
+  },
+  "p5w11": {
+   "pos": "pron",
+   "role": "它是（It 指学做别国的菜）",
+   "scene": "",
+   "links": []
+  },
+  "p5w12": {
+   "pos": "det",
+   "role": "我的（奶奶自己说的“我”）",
+   "scene": "",
+   "links": []
+  },
+  "p5w13": {
+   "pos": "noun",
+   "role": "方式；办法",
+   "scene": "",
+   "links": []
+  },
+  "p5w14": {
+   "pos": "prep",
+   "role": "……的",
+   "scene": "",
+   "links": []
+  },
+  "p5w15": {
+   "pos": "noun",
+   "role": "（make friends 交朋友）",
+   "scene": "",
+   "links": []
+  },
+  "p5w16": {
+   "pos": "noun",
+   "role": "朋友",
+   "scene": "",
+   "links": []
+  },
+  "p5w17": {
+   "pos": "prep",
+   "role": "来自",
+   "scene": "",
+   "links": []
+  },
+  "p5w18": {
+   "pos": "prep",
+   "role": "遍及；在……各处",
+   "scene": "",
+   "links": []
+  },
+  "p5w19": {
+   "pos": "det",
+   "role": "（定冠词）",
+   "scene": "",
+   "links": []
+  },
+  "p5w20": {
+   "pos": "noun",
+   "role": "世界",
+   "scene": "",
+   "links": []
+  },
+  "p5w21": {
+   "pos": "pron",
+   "role": "她（奶奶）",
+   "scene": "",
+   "links": []
+  },
+  "p5w22": {
+   "pos": "verb",
+   "role": "说",
+   "scene": "",
+   "links": []
+  },
+  "p5w23": {
+   "pos": "noun",
+   "role": "奶奶",
+   "scene": "",
+   "links": []
+  },
+  "p5w24": {
+   "pos": "verb",
+   "role": "教",
+   "scene": "",
+   "links": []
+  },
+  "p5w25": {
+   "pos": "pron",
+   "role": "我",
+   "scene": "",
+   "links": []
+  },
+  "p5w26": {
+   "pos": "det",
+   "role": "（定冠词）",
+   "scene": "",
+   "links": []
+  },
+  "p5w27": {
+   "pos": "noun",
+   "role": "诀窍；秘诀",
+   "scene": "",
+   "links": []
+  },
+  "p5w28": {
+   "pos": "prep",
+   "role": "（……的诀窍）",
+   "scene": "",
+   "links": []
+  },
+  "p5w29": {
+   "pos": "noun",
+   "role": "做饭",
+   "scene": "",
+   "links": []
+  },
+  "p5w30": {
+   "pos": "verb",
+   "role": "做饭",
+   "scene": "",
+   "links": []
+  },
+  "p5w31": {
+   "pos": "prep",
+   "role": "带着；用",
+   "scene": "",
+   "links": []
+  },
+  "p5w32": {
+   "pos": "noun",
+   "role": "爱",
+   "scene": "",
+   "links": []
+  },
+  "p5w33": {
+   "pos": "prep",
+   "role": "多亏；由于",
+   "scene": "",
+   "links": []
+  },
+  "p5w34": {
+   "pos": "prep",
+   "role": "（thanks to 多亏了）",
+   "scene": "",
+   "links": []
+  },
+  "p5w35": {
+   "pos": "det",
+   "role": "我的",
+   "scene": "",
+   "links": []
+  },
+  "p5w36": {
+   "pos": "noun",
+   "role": "奶奶",
+   "scene": "",
+   "links": []
+  },
+  "p5w37": {
+   "pos": "pron",
+   "role": "我",
+   "scene": "",
+   "links": []
+  },
+  "p5w38": {
+   "pos": "verb",
+   "role": "热爱；很喜欢",
+   "scene": "",
+   "links": []
+  },
+  "p5w39": {
+   "pos": "part",
+   "role": "（不定式符号，后面跟动词原形）",
+   "scene": "",
+   "links": []
+  },
+  "p5w40": {
+   "pos": "verb",
+   "role": "尝试；尝",
+   "scene": "",
+   "links": []
+  },
+  "p5w41": {
+   "pos": "adj",
+   "role": "新的",
+   "scene": "",
+   "links": []
+  },
+  "p5w42": {
+   "pos": "noun",
+   "role": "食物",
+   "scene": "",
+   "links": []
+  },
+  "p5w43": {
+   "pos": "conj",
+   "role": "和",
+   "scene": "",
+   "links": []
+  },
+  "p5w44": {
+   "pos": "adj",
+   "role": "新的",
+   "scene": "",
+   "links": []
+  },
+  "p5w45": {
+   "pos": "noun",
+   "role": "菜谱；食谱",
+   "scene": "",
+   "links": []
+  },
+  "p5w46": {
+   "pos": "prep",
+   "role": "来自",
+   "scene": "",
+   "links": []
+  },
+  "p5w47": {
+   "pos": "adj",
+   "role": "别的；其他的",
+   "scene": "",
+   "links": []
+  },
+  "p5w48": {
+   "pos": "noun",
+   "role": "国家",
+   "scene": "",
+   "links": []
+  },
+  "p5w49": {
+   "pos": "conj",
+   "role": "和",
+   "scene": "",
+   "links": []
+  },
+  "p5w50": {
+   "pos": "noun",
+   "role": "文化（不同国家、民族的生活方式）",
+   "scene": "",
+   "links": []
+  }
+ }
+}

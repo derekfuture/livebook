@@ -1,0 +1,85 @@
+{
+ "ideas": [],
+ "tf": [],
+ "notes": [
+  "Tom’s question: similar or different?",
+  "Matt: a good friend is like a mirror",
+  "Matt: similar in other ways",
+  "Diana: friends who are different make me better",
+  "Diana: an honest friend"
+ ],
+ "more": [
+  {
+   "type": "match",
+   "no": "1c",
+   "q": "Match the people with the descriptions.",
+   "zh": "把人和描述配起来。",
+   "pairs": [
+    [
+     "Matt",
+     "reads more history books",
+     "p3"
+    ],
+    [
+     "Stephen",
+     "reads a lot of novels",
+     "p3"
+    ],
+    [
+     "Diana",
+     "is kind of shy",
+     "p4"
+    ],
+    [
+     "Yuan Lei",
+     "helps a friend become more outgoing",
+     "p4"
+    ],
+    [
+     "Zhang Yong",
+     "gives direct opinions",
+     "p5"
+    ]
+   ]
+  },
+  {
+   "type": "cloze",
+   "no": "1d",
+   "q": "Read the posts again and answer the questions.",
+   "zh": "再读一遍帖子，给每个问题选出答案（第 6 题开放，不放）。",
+   "items": [
+    [
+     "1. Why does Matt think that a good friend is like a mirror? ___",
+     "Because you can understand people by knowing their friends.",
+     "p2"
+    ],
+    [
+     "2. Why is Matt getting better at badminton? ___",
+     "Because Stephen plays better and always wins, so Matt tries harder when he practises.",
+     "p2"
+    ],
+    [
+     "3. In what ways is Stephen similar to Matt? ___",
+     "They both love sport and reading, and Stephen is as serious as Matt.",
+     "p3"
+    ],
+    [
+     "4. How is Yuan Lei different from Diana? ___",
+     "Diana is kind of shy, but Yuan Lei is outgoing.",
+     "p4"
+    ],
+    [
+     "5. Why is Diana glad to have an honest friend? ___",
+     "Because Zhang Yong is not afraid to give his opinion when he thinks she is making a mistake.",
+     "p5"
+    ]
+   ],
+   "extra": [
+    "Because Stephen always loses their matches.",
+    "Yuan Lei is kind of shy, but Diana is outgoing."
+   ]
+  }
+ ],
+ "no": {},
+ "ex": "课本 1c、1d · 读后练习"
+}

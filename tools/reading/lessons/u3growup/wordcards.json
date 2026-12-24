@@ -1,0 +1,5372 @@
+{
+ "p1": {
+  "0": {
+   "w": "When",
+   "pos": "conj",
+   "posL": "Subordinating Conjunction · 从属连词",
+   "ipa": "/wen/",
+   "mean": "当……的时候",
+   "se": "连词",
+   "lk": [
+    [
+     3,
+     "adverbial clause · 状语从句",
+     "When the bell rang",
+     "状语从句"
+    ],
+    [
+     5,
+     "predicate · 谓语"
+    ]
+   ],
+   "wb": "when 引导时间状语从句：铃一响，他就进来了"
+  },
+  "1": {
+   "w": "the",
+   "pos": "det",
+   "posL": "Definite Article · 定冠词",
+   "ipa": "/ðə/",
+   "mean": "（特指上课的那个铃）",
+   "se": "冠词",
+   "lk": [
+    [
+     2,
+     "subject · 主语"
+    ]
+   ]
+  },
+  "2": {
+   "w": "bell",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/bel/",
+   "mean": "铃",
+   "se": "主语",
+   "lk": [
+    [
+     1,
+     "article · 冠词"
+    ],
+    [
+     3,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "3": {
+   "w": "rang,",
+   "pos": "verb",
+   "posL": "Verb (Past Tense) · 动词过去式",
+   "ipa": "/ræŋ/",
+   "mean": "（铃）响了",
+   "se": "谓语",
+   "lk": [
+    [
+     2,
+     "subject · 主语"
+    ],
+    [
+     0,
+     "conjunction · 连词"
+    ]
+   ],
+   "wb": "ring → rang → rung（不规则动词）；词汇表黑体词，要会用"
+  },
+  "4": {
+   "w": "Matt",
+   "pos": "noun",
+   "posL": "Proper Noun · 专有名词（人名）",
+   "ipa": "/mæt/",
+   "mean": "马特（人名）",
+   "se": "主语",
+   "lk": [
+    [
+     5,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "5": {
+   "w": "entered",
+   "pos": "verb",
+   "posL": "Verb (Past Tense) · 动词过去式",
+   "ipa": "/ˈentəd/",
+   "mean": "进入；走进",
+   "se": "谓语",
+   "lk": [
+    [
+     4,
+     "subject · 主语"
+    ],
+    [
+     7,
+     "object · 宾语",
+     "the classroom",
+     "宾语"
+    ],
+    [
+     11,
+     "manner adverbial · 方式状语",
+     "with a heavy heart",
+     "方式状语"
+    ]
+   ],
+   "wb": "enter the classroom：enter 后面直接跟地点，不加 into；词汇表黑体词，要会用"
+  },
+  "6": {
+   "w": "the",
+   "pos": "det",
+   "posL": "Definite Article · 定冠词",
+   "ipa": "/ðə/",
+   "mean": "（特指）",
+   "se": "冠词",
+   "lk": [
+    [
+     7,
+     "object · 宾语"
+    ]
+   ]
+  },
+  "7": {
+   "w": "classroom",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/ˈklɑːsruːm/",
+   "mean": "教室",
+   "se": "宾语",
+   "lk": [
+    [
+     5,
+     "predicate · 谓语"
+    ],
+    [
+     6,
+     "article · 冠词"
+    ]
+   ],
+   "wb": "class（班级）+ room（房间）"
+  },
+  "8": {
+   "w": "with",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/wɪð/",
+   "mean": "带着（某种心情）",
+   "se": "介词",
+   "lk": [
+    [
+     11,
+     "object of a preposition · 介词宾语",
+     "a heavy heart",
+     "介词宾语"
+    ],
+    [
+     5,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "with a heavy heart 心情沉重地"
+  },
+  "9": {
+   "w": "a",
+   "pos": "det",
+   "posL": "Indefinite Article · 不定冠词",
+   "ipa": "/ə/",
+   "mean": "一颗",
+   "se": "冠词",
+   "lk": [
+    [
+     11,
+     "object of a preposition · 介词宾语"
+    ]
+   ],
+   "ch": "with a heavy heart 心情沉重地"
+  },
+  "10": {
+   "w": "heavy",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/ˈhevi/",
+   "mean": "沉重的",
+   "se": "定语",
+   "lk": [
+    [
+     11,
+     "object of a preposition · 介词宾语"
+    ]
+   ],
+   "ch": "with a heavy heart 心情沉重地",
+   "wb": "习语线索：heavy（重）+ heart（心）＝心里压着事，沉甸甸的；相反的说法是 a light heart（轻松的心情）"
+  },
+  "11": {
+   "w": "heart.",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/hɑːt/",
+   "mean": "心；心情",
+   "se": "介词宾语",
+   "lk": [
+    [
+     8,
+     "preposition · 介词"
+    ],
+    [
+     10,
+     "attribute · 定语"
+    ],
+    [
+     9,
+     "article · 冠词"
+    ]
+   ],
+   "ch": "with a heavy heart 心情沉重地",
+   "wb": "习语：with a heavy heart 说他心情沉重"
+  },
+  "12": {
+   "w": "“Hey,",
+   "pos": "interj",
+   "posL": "Interjection · 感叹词",
+   "ipa": "/heɪ/",
+   "mean": "嘿（打招呼）",
+   "se": "感叹语",
+   "lk": [
+    [
+     13,
+     "vocative · 呼语"
+    ]
+   ]
+  },
+  "13": {
+   "w": "Matt,”",
+   "pos": "noun",
+   "posL": "Proper Noun · 专有名词（人名）",
+   "ipa": "/mæt/",
+   "mean": "马特（Tom 在叫他）",
+   "se": "呼语",
+   "lk": [
+    [
+     12,
+     "exclamation · 感叹语"
+    ]
+   ]
+  },
+  "14": {
+   "w": "his",
+   "pos": "det",
+   "posL": "Possessive Determiner · 形容词性物主代词",
+   "ipa": "/hɪz/",
+   "mean": "他的（Matt 的）",
+   "se": "限定词",
+   "lk": [
+    [
+     16,
+     "subject · 主语",
+     "his best friend",
+     "主语"
+    ]
+   ]
+  },
+  "15": {
+   "w": "best",
+   "pos": "adj",
+   "posL": "Adjective (Superlative) · 形容词最高级",
+   "ipa": "/best/",
+   "mean": "最好的",
+   "se": "定语",
+   "lk": [
+    [
+     16,
+     "subject · 主语"
+    ]
+   ],
+   "ch": "best friend 最好的朋友",
+   "wb": "good → better → best"
+  },
+  "16": {
+   "w": "friend",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/frend/",
+   "mean": "朋友",
+   "se": "主语",
+   "lk": [
+    [
+     15,
+     "attribute · 定语"
+    ],
+    [
+     17,
+     "appositive · 同位语"
+    ],
+    [
+     18,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "17": {
+   "w": "Tom",
+   "pos": "noun",
+   "posL": "Proper Noun · 专有名词（人名）",
+   "ipa": "/tɒm/",
+   "mean": "汤姆（人名；就是他最好的朋友）",
+   "se": "同位语",
+   "lk": [
+    [
+     16,
+     "subject · 主语",
+     "his best friend",
+     "主语"
+    ],
+    [
+     18,
+     "predicate · 谓语"
+    ]
+   ],
+   "wb": "his best friend Tom：Tom 和 his best friend 说的是同一个人"
+  },
+  "18": {
+   "w": "greeted",
+   "pos": "verb",
+   "posL": "Verb (Past Tense) · 动词过去式",
+   "ipa": "/ˈɡriːtɪd/",
+   "mean": "跟……打招呼；问候",
+   "se": "谓语",
+   "lk": [
+    [
+     17,
+     "subject · 主语",
+     "his best friend Tom",
+     "主语"
+    ],
+    [
+     19,
+     "object · 宾语"
+    ]
+   ],
+   "wb": "greet sb 跟某人打招呼"
+  },
+  "19": {
+   "w": "him.",
+   "pos": "pron",
+   "posL": "Object Pronoun · 宾格代词",
+   "ipa": "/hɪm/",
+   "mean": "他（指 Matt）",
+   "se": "宾语",
+   "lk": [
+    [
+     18,
+     "predicate · 谓语"
+    ],
+    [
+     13,
+     "referent · 指代对象"
+    ]
+   ]
+  },
+  "20": {
+   "w": "He",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/hiː/",
+   "mean": "他（指 Matt）",
+   "se": "主语",
+   "lk": [
+    [
+     21,
+     "conjunction · 连词"
+    ],
+    [
+     22,
+     "subject · 主语"
+    ],
+    [
+     23,
+     "linking verb · 系动词"
+    ]
+   ]
+  },
+  "21": {
+   "w": "and",
+   "pos": "conj",
+   "posL": "Coordinating Conjunction · 并列连词",
+   "ipa": "/ənd/",
+   "mean": "和",
+   "se": "连词",
+   "lk": [
+    [
+     20,
+     "subject · 主语"
+    ],
+    [
+     22,
+     "subject · 主语"
+    ]
+   ]
+  },
+  "22": {
+   "w": "Tom",
+   "pos": "noun",
+   "posL": "Proper Noun · 专有名词（人名）",
+   "ipa": "/tɒm/",
+   "mean": "汤姆",
+   "se": "主语",
+   "lk": [
+    [
+     21,
+     "conjunction · 连词"
+    ],
+    [
+     23,
+     "linking verb · 系动词"
+    ]
+   ]
+  },
+  "23": {
+   "w": "were",
+   "pos": "verb",
+   "posL": "Linking Verb (Past Tense) · 系动词过去式",
+   "ipa": "/wɜː/",
+   "mean": "是；在（系动词）",
+   "se": "系动词",
+   "lk": [
+    [
+     22,
+     "subject · 主语",
+     "He and Tom",
+     "主语"
+    ],
+    [
+     28,
+     "predicative · 表语",
+     "in the school’s basketball team",
+     "表语"
+    ]
+   ],
+   "wb": "主语是两个人（He and Tom），所以用 were"
+  },
+  "24": {
+   "w": "in",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/ɪn/",
+   "mean": "在……里",
+   "se": "介词",
+   "lk": [
+    [
+     28,
+     "object of a preposition · 介词宾语",
+     "the school’s basketball team",
+     "介词宾语"
+    ],
+    [
+     23,
+     "linking verb · 系动词"
+    ]
+   ],
+   "ch": "be in the team 是队里的一员"
+  },
+  "25": {
+   "w": "the",
+   "pos": "det",
+   "posL": "Definite Article · 定冠词",
+   "ipa": "/ðə/",
+   "mean": "（特指）",
+   "se": "冠词",
+   "lk": [
+    [
+     26,
+     "attribute · 定语"
+    ]
+   ]
+  },
+  "26": {
+   "w": "school’s",
+   "pos": "noun",
+   "posL": "Noun (Possessive) · 名词所有格",
+   "ipa": "/skuːlz/",
+   "mean": "学校的",
+   "se": "定语",
+   "lk": [
+    [
+     25,
+     "article · 冠词"
+    ],
+    [
+     28,
+     "object of a preposition · 介词宾语"
+    ]
+   ],
+   "wb": "名词所有格：school + ’s"
+  },
+  "27": {
+   "w": "basketball",
+   "pos": "noun",
+   "posL": "Noun · 名词（作定语）",
+   "ipa": "/ˈbɑːskɪtbɔːl/",
+   "mean": "篮球（作定语）",
+   "se": "定语",
+   "lk": [
+    [
+     28,
+     "object of a preposition · 介词宾语"
+    ]
+   ],
+   "ch": "basketball team 篮球队",
+   "wb": "basket（篮子）+ ball（球）"
+  },
+  "28": {
+   "w": "team.",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/tiːm/",
+   "mean": "队",
+   "se": "介词宾语",
+   "lk": [
+    [
+     24,
+     "preposition · 介词"
+    ],
+    [
+     26,
+     "attribute · 定语"
+    ],
+    [
+     27,
+     "attribute · 定语"
+    ]
+   ],
+   "ch": "basketball team 篮球队"
+  },
+  "29": {
+   "w": "“Why",
+   "pos": "adv",
+   "posL": "Wh-word · 疑问副词",
+   "ipa": "/waɪ/",
+   "mean": "为什么",
+   "se": "状语",
+   "lk": [
+    [
+     32,
+     "object · 宾语",
+     "the long face",
+     "宾语"
+    ]
+   ],
+   "ch": "Why the long face? 怎么拉长着脸？（怎么不高兴？）",
+   "wb": "省略句：相当于 Why do you have a long face?"
+  },
+  "30": {
+   "w": "the",
+   "pos": "det",
+   "posL": "Definite Article · 定冠词",
+   "ipa": "/ðə/",
+   "mean": "（特指你现在这张脸）",
+   "se": "冠词",
+   "lk": [
+    [
+     32,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "Why the long face? 怎么拉长着脸？（怎么不高兴？）"
+  },
+  "31": {
+   "w": "long",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/lɒŋ/",
+   "mean": "长的；拉长的",
+   "se": "定语",
+   "lk": [
+    [
+     32,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "Why the long face? 怎么拉长着脸？（怎么不高兴？）",
+   "wb": "习语线索：long（长）+ face（脸）＝嘴角往下、脸拉得长长的，就是不高兴；相反的说法是 be all smiles（笑容满面）"
+  },
+  "32": {
+   "w": "face?",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/feɪs/",
+   "mean": "脸",
+   "se": "宾语",
+   "lk": [
+    [
+     31,
+     "attribute · 定语"
+    ],
+    [
+     29,
+     "adverbial · 状语"
+    ]
+   ],
+   "ch": "Why the long face? 怎么拉长着脸？（怎么不高兴？）",
+   "wb": "习语：have a long face 拉长着脸（不高兴）"
+  },
+  "33": {
+   "w": "Are",
+   "pos": "aux",
+   "posL": "Auxiliary Verb · 助动词 be",
+   "ipa": "/ɑː/",
+   "mean": "（助动词，和 feeling 一起构成现在进行时）",
+   "se": "助动词",
+   "lk": [
+    [
+     36,
+     "predicate · 谓语"
+    ],
+    [
+     34,
+     "subject · 主语"
+    ]
+   ],
+   "wb": "Are you … feeling …? 现在进行时的一般疑问句：问他这会儿是不是还难过"
+  },
+  "34": {
+   "w": "you",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/juː/",
+   "mean": "你（Tom 在问 Matt）",
+   "se": "主语",
+   "lk": [
+    [
+     33,
+     "auxiliary verb · 助动词"
+    ],
+    [
+     36,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "35": {
+   "w": "still",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/stɪl/",
+   "mean": "仍然；还",
+   "se": "状语",
+   "lk": [
+    [
+     36,
+     "predicate · 谓语"
+    ]
+   ],
+   "wb": "still：比赛过去两天了，他还在难过"
+  },
+  "36": {
+   "w": "feeling",
+   "pos": "verb",
+   "posL": "Verb (-ing Form) · 动词 -ing 形式（现在分词）",
+   "ipa": "/ˈfiːlɪŋ/",
+   "mean": "感到",
+   "se": "谓语",
+   "lk": [
+    [
+     33,
+     "auxiliary verb · 助动词"
+    ],
+    [
+     34,
+     "subject · 主语"
+    ],
+    [
+     37,
+     "predicative · 表语"
+    ]
+   ],
+   "ch": "feel blue 感到忧郁；feel blue about sth 为某事难过",
+   "wb": "feel 作系动词，后面跟形容词 blue"
+  },
+  "37": {
+   "w": "blue",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/bluː/",
+   "mean": "忧郁的；难过的",
+   "se": "表语",
+   "lk": [
+    [
+     36,
+     "predicate · 谓语"
+    ],
+    [
+     41,
+     "object of a preposition · 介词宾语",
+     "Saturday night’s game",
+     "介词宾语"
+    ]
+   ],
+   "ch": "feel blue 感到忧郁；feel blue about sth 为某事难过",
+   "wb": "习语线索：blue（蓝色）给人冷、往下沉的感觉；相反的说法是 feel on top of the world（欢天喜地）"
+  },
+  "38": {
+   "w": "about",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/əˈbaʊt/",
+   "mean": "为了；关于（某事）",
+   "se": "介词",
+   "lk": [
+    [
+     41,
+     "object of a preposition · 介词宾语",
+     "Saturday night’s game",
+     "介词宾语"
+    ],
+    [
+     37,
+     "predicative · 表语"
+    ]
+   ],
+   "ch": "feel blue about … 为……难过"
+  },
+  "39": {
+   "w": "Saturday",
+   "pos": "noun",
+   "posL": "Proper Noun · 专有名词",
+   "ipa": "/ˈsætədeɪ/",
+   "mean": "星期六",
+   "se": "定语",
+   "lk": [
+    [
+     40,
+     "attribute · 定语"
+    ],
+    [
+     41,
+     "object of a preposition · 介词宾语"
+    ]
+   ],
+   "wb": "星期几首字母大写"
+  },
+  "40": {
+   "w": "night’s",
+   "pos": "noun",
+   "posL": "Noun (Possessive) · 名词所有格",
+   "ipa": "/naɪts/",
+   "mean": "晚上的",
+   "se": "定语",
+   "lk": [
+    [
+     39,
+     "attribute · 定语"
+    ],
+    [
+     41,
+     "object of a preposition · 介词宾语"
+    ]
+   ],
+   "wb": "Saturday night’s game：周六晚上的比赛（名词所有格也可以表示时间）"
+  },
+  "41": {
+   "w": "game?”",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/ɡeɪm/",
+   "mean": "比赛",
+   "se": "介词宾语",
+   "lk": [
+    [
+     38,
+     "preposition · 介词"
+    ],
+    [
+     40,
+     "attribute · 定语"
+    ]
+   ]
+  },
+  "42": {
+   "w": "Tom",
+   "pos": "noun",
+   "posL": "Proper Noun · 专有名词（人名）",
+   "ipa": "/tɒm/",
+   "mean": "汤姆",
+   "se": "主语",
+   "lk": [
+    [
+     43,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "43": {
+   "w": "asked.",
+   "pos": "verb",
+   "posL": "Verb (Past Tense) · 动词过去式",
+   "ipa": "/ɑːskt/",
+   "mean": "问",
+   "se": "谓语",
+   "lk": [
+    [
+     42,
+     "subject · 主语"
+    ]
+   ],
+   "wb": "引号里的两个问题是他问的原话（直接引语）"
+  },
+  "44": {
+   "w": "“Of",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/ɒv/",
+   "mean": "（of course 当然）",
+   "se": "状语",
+   "lk": [
+    [
+     45,
+     "adverbial · 状语",
+     "Of course",
+     "状语"
+    ],
+    [
+     47,
+     "auxiliary verb · 助动词"
+    ]
+   ],
+   "ch": "of course 当然"
+  },
+  "45": {
+   "w": "course",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/kɔːs/",
+   "mean": "（of course 当然）",
+   "se": "状语",
+   "lk": [
+    [
+     44,
+     "adverbial · 状语",
+     "Of course",
+     "状语"
+    ],
+    [
+     47,
+     "auxiliary verb · 助动词"
+    ]
+   ],
+   "ch": "of course 当然"
+  },
+  "46": {
+   "w": "I",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/aɪ/",
+   "mean": "我（Matt 自己）",
+   "se": "主语",
+   "lk": [
+    [
+     47,
+     "auxiliary verb · 助动词"
+    ]
+   ]
+  },
+  "47": {
+   "w": "am,”",
+   "pos": "aux",
+   "posL": "Auxiliary Verb · 助动词 be",
+   "ipa": "/æm/",
+   "mean": "（是的，我还在难过）",
+   "se": "助动词",
+   "lk": [
+    [
+     46,
+     "subject · 主语"
+    ]
+   ],
+   "wb": "答语省略了和问句相同的部分：I am (still feeling blue)."
+  },
+  "48": {
+   "w": "Matt",
+   "pos": "noun",
+   "posL": "Proper Noun · 专有名词（人名）",
+   "ipa": "/mæt/",
+   "mean": "马特",
+   "se": "主语",
+   "lk": [
+    [
+     49,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "49": {
+   "w": "said",
+   "pos": "verb",
+   "posL": "Verb (Past Tense) · 动词过去式",
+   "ipa": "/sed/",
+   "mean": "说",
+   "se": "谓语",
+   "lk": [
+    [
+     48,
+     "subject · 主语"
+    ],
+    [
+     50,
+     "manner adverbial · 方式状语"
+    ]
+   ],
+   "wb": "say → said"
+  },
+  "50": {
+   "w": "quietly.",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/ˈkwaɪətli/",
+   "mean": "小声地；轻声地",
+   "se": "方式状语",
+   "lk": [
+    [
+     49,
+     "predicate · 谓语"
+    ]
+   ],
+   "wb": "quiet（安静的）+ -ly → 副词"
+  },
+  "51": {
+   "w": "He",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/hiː/",
+   "mean": "他（Matt）",
+   "se": "主语",
+   "lk": [
+    [
+     52,
+     "auxiliary verb · 助动词"
+    ],
+    [
+     53,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "52": {
+   "w": "didn’t",
+   "pos": "aux",
+   "posL": "Auxiliary Verb · 助动词（did not 的缩写）",
+   "ipa": "/ˈdɪdnt/",
+   "mean": "没有（构成否定）",
+   "se": "助动词",
+   "lk": [
+    [
+     53,
+     "predicate · 谓语"
+    ],
+    [
+     51,
+     "subject · 主语"
+    ]
+   ]
+  },
+  "53": {
+   "w": "dare",
+   "pos": "verb",
+   "posL": "Verb · 动词原形",
+   "ipa": "/deə(r)/",
+   "mean": "敢",
+   "se": "谓语",
+   "lk": [
+    [
+     51,
+     "subject · 主语"
+    ],
+    [
+     52,
+     "auxiliary verb · 助动词"
+    ],
+    [
+     55,
+     "object · 宾语",
+     "to look at Tom",
+     "宾语"
+    ]
+   ],
+   "ch": "dare to do sth 敢于做某事；didn’t dare to … 不敢……",
+   "wb": "dare 在这里是实义动词，后面跟带 to 的不定式"
+  },
+  "54": {
+   "w": "to",
+   "pos": "part",
+   "posL": "Infinitive Marker · 不定式符号",
+   "ipa": "/tə/",
+   "mean": "（不定式符号）",
+   "se": "不定式",
+   "lk": [
+    [
+     55,
+     "object · 宾语",
+     "to look at Tom",
+     "宾语"
+    ],
+    [
+     53,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "55": {
+   "w": "look",
+   "pos": "verb",
+   "posL": "Verb · 动词原形（不定式）",
+   "ipa": "/lʊk/",
+   "mean": "看",
+   "se": "宾语",
+   "lk": [
+    [
+     54,
+     "infinitive · 不定式"
+    ],
+    [
+     56,
+     "preposition · 介词"
+    ],
+    [
+     57,
+     "object of a preposition · 介词宾语"
+    ]
+   ],
+   "ch": "look at … 看着……"
+  },
+  "56": {
+   "w": "at",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/ət/",
+   "mean": "（look at 看着）",
+   "se": "介词",
+   "lk": [
+    [
+     57,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     55,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "look at … 看着……"
+  },
+  "57": {
+   "w": "Tom",
+   "pos": "noun",
+   "posL": "Proper Noun · 专有名词（人名）",
+   "ipa": "/tɒm/",
+   "mean": "汤姆",
+   "se": "介词宾语",
+   "lk": [
+    [
+     56,
+     "preposition · 介词"
+    ]
+   ]
+  },
+  "58": {
+   "w": "as",
+   "pos": "conj",
+   "posL": "Subordinating Conjunction · 从属连词",
+   "ipa": "/əz/",
+   "mean": "当……时；一边……一边",
+   "se": "连词",
+   "lk": [
+    [
+     60,
+     "adverbial clause · 状语从句",
+     "as he spoke",
+     "状语从句"
+    ],
+    [
+     53,
+     "predicate · 谓语"
+    ]
+   ],
+   "wb": "as 引导时间状语从句：两件事同时发生（他说话的时候不敢看 Tom）"
+  },
+  "59": {
+   "w": "he",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/hiː/",
+   "mean": "他（Matt）",
+   "se": "主语",
+   "lk": [
+    [
+     60,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "60": {
+   "w": "spoke.",
+   "pos": "verb",
+   "posL": "Verb (Past Tense) · 动词过去式",
+   "ipa": "/spəʊk/",
+   "mean": "说话",
+   "se": "谓语",
+   "lk": [
+    [
+     59,
+     "subject · 主语"
+    ],
+    [
+     58,
+     "conjunction · 连词"
+    ]
+   ],
+   "wb": "speak → spoke → spoken"
+  },
+  "61": {
+   "w": "“I’m",
+   "pos": "pron",
+   "posL": "Pronoun + Linking Verb · 代词 + 系动词（I am 的缩写）",
+   "ipa": "/aɪm/",
+   "mean": "我是",
+   "se": "主语＋系动词",
+   "lk": [
+    [
+     63,
+     "predicative · 表语"
+    ]
+   ]
+  },
+  "62": {
+   "w": "really",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/ˈrɪəli/",
+   "mean": "真的；非常",
+   "se": "状语",
+   "lk": [
+    [
+     63,
+     "predicative · 表语"
+    ]
+   ]
+  },
+  "63": {
+   "w": "sorry",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/ˈsɒri/",
+   "mean": "抱歉的；过意不去的",
+   "se": "表语",
+   "lk": [
+    [
+     61,
+     "subject · 主语"
+    ],
+    [
+     64,
+     "preposition · 介词"
+    ]
+   ],
+   "ch": "be sorry about … 为……感到抱歉"
+  },
+  "64": {
+   "w": "about",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/əˈbaʊt/",
+   "mean": "为了；关于",
+   "se": "介词",
+   "lk": [
+    [
+     65,
+     "object of a preposition · 介词宾语",
+     "letting everybody down",
+     "介词宾语"
+    ],
+    [
+     63,
+     "predicative · 表语"
+    ]
+   ],
+   "ch": "be sorry about … 为……感到抱歉"
+  },
+  "65": {
+   "w": "letting",
+   "pos": "verb",
+   "posL": "Gerund · 动名词",
+   "ipa": "/ˈletɪŋ/",
+   "mean": "让（某人失望）",
+   "se": "介词宾语",
+   "lk": [
+    [
+     64,
+     "preposition · 介词"
+    ],
+    [
+     66,
+     "object · 宾语"
+    ],
+    [
+     67,
+     "particle · 小品词"
+    ]
+   ],
+   "ch": "let sb down 让某人失望",
+   "wb": "动名词作 about 的宾语；习语线索：let（让）+ down（往下）＝让大家的心情往下沉"
+  },
+  "66": {
+   "w": "everybody",
+   "pos": "pron",
+   "posL": "Indefinite Pronoun · 不定代词",
+   "ipa": "/ˈevribɒdi/",
+   "mean": "每个人；大家",
+   "se": "宾语",
+   "lk": [
+    [
+     65,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     67,
+     "particle · 小品词"
+    ]
+   ],
+   "ch": "let everybody down 让大家失望",
+   "wb": "词汇表黑体词，要会用；作主语时谓语用单数"
+  },
+  "67": {
+   "w": "down.",
+   "pos": "part",
+   "posL": "Particle · 小品词",
+   "ipa": "/daʊn/",
+   "mean": "（let … down 让……失望）",
+   "se": "小品词",
+   "lk": [
+    [
+     65,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     66,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "let sb down 让某人失望"
+  },
+  "68": {
+   "w": "The",
+   "pos": "det",
+   "posL": "Definite Article · 定冠词",
+   "ipa": "/ðə/",
+   "mean": "（特指）",
+   "se": "冠词",
+   "lk": [
+    [
+     70,
+     "subject · 主语"
+    ]
+   ]
+  },
+  "69": {
+   "w": "other",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/ˈʌðə/",
+   "mean": "另一个；对方的",
+   "se": "定语",
+   "lk": [
+    [
+     70,
+     "subject · 主语"
+    ]
+   ],
+   "ch": "the other team 对方球队（两队中的另一队）"
+  },
+  "70": {
+   "w": "team",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/tiːm/",
+   "mean": "队",
+   "se": "主语",
+   "lk": [
+    [
+     69,
+     "attribute · 定语"
+    ],
+    [
+     71,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "71": {
+   "w": "got",
+   "pos": "verb",
+   "posL": "Verb (Past Tense) · 动词过去式",
+   "ipa": "/ɡɒt/",
+   "mean": "得到",
+   "se": "谓语",
+   "lk": [
+    [
+     70,
+     "subject · 主语",
+     "The other team",
+     "主语"
+    ],
+    [
+     73,
+     "object · 宾语",
+     "those points",
+     "宾语"
+    ]
+   ],
+   "wb": "get → got"
+  },
+  "72": {
+   "w": "those",
+   "pos": "det",
+   "posL": "Demonstrative Determiner · 指示限定词",
+   "ipa": "/ðəʊz/",
+   "mean": "那些",
+   "se": "限定词",
+   "lk": [
+    [
+     73,
+     "object · 宾语"
+    ]
+   ]
+  },
+  "73": {
+   "w": "points",
+   "pos": "noun",
+   "posL": "Noun (Plural) · 可数名词复数",
+   "ipa": "/pɔɪnts/",
+   "mean": "分；得分",
+   "se": "宾语",
+   "lk": [
+    [
+     71,
+     "predicate · 谓语"
+    ],
+    [
+     72,
+     "determiner · 限定词"
+    ]
+   ]
+  },
+  "74": {
+   "w": "because",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/bɪˈkɒz/",
+   "mean": "因为（because of 由于）",
+   "se": "介词",
+   "lk": [
+    [
+     76,
+     "reason adverbial · 原因状语",
+     "because of me",
+     "原因状语"
+    ],
+    [
+     71,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "because of … 因为……（后面跟名词、代词）"
+  },
+  "75": {
+   "w": "of",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/əv/",
+   "mean": "（because of 由于）",
+   "se": "介词",
+   "lk": [
+    [
+     76,
+     "reason adverbial · 原因状语",
+     "because of me",
+     "原因状语"
+    ]
+   ],
+   "ch": "because of … 因为……（后面跟名词、代词）"
+  },
+  "76": {
+   "w": "me.”",
+   "pos": "pron",
+   "posL": "Object Pronoun · 宾格代词",
+   "ipa": "/miː/",
+   "mean": "我（宾格）",
+   "se": "介词宾语",
+   "lk": [
+    [
+     74,
+     "preposition · 介词"
+    ],
+    [
+     75,
+     "preposition · 介词"
+    ]
+   ]
+  },
+  "77": {
+   "w": "“Don’t",
+   "pos": "aux",
+   "posL": "Auxiliary Verb · 助动词（do not 的缩写）",
+   "ipa": "/dəʊnt/",
+   "mean": "不要（否定的祈使句）",
+   "se": "助动词",
+   "lk": [
+    [
+     78,
+     "linking verb · 系动词"
+    ]
+   ],
+   "ch": "be hard on sb 对某人苛刻；Don’t be too hard on yourself. 别太责怪自己了",
+   "wb": "祈使句的否定：Don’t + 动词原形"
+  },
+  "78": {
+   "w": "be",
+   "pos": "verb",
+   "posL": "Linking Verb · 系动词原形",
+   "ipa": "/bi/",
+   "mean": "是（系动词原形）",
+   "se": "系动词",
+   "lk": [
+    [
+     77,
+     "auxiliary verb · 助动词"
+    ],
+    [
+     80,
+     "predicative · 表语"
+    ]
+   ],
+   "ch": "be hard on sb 对某人苛刻；Don’t be too hard on yourself. 别太责怪自己了"
+  },
+  "79": {
+   "w": "too",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/tuː/",
+   "mean": "太",
+   "se": "状语",
+   "lk": [
+    [
+     80,
+     "predicative · 表语"
+    ]
+   ]
+  },
+  "80": {
+   "w": "hard",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/hɑːd/",
+   "mean": "严厉的；苛刻的",
+   "se": "表语",
+   "lk": [
+    [
+     78,
+     "linking verb · 系动词"
+    ],
+    [
+     79,
+     "adverbial · 状语"
+    ],
+    [
+     81,
+     "preposition · 介词"
+    ]
+   ],
+   "ch": "be hard on sb 对某人苛刻；Don’t be too hard on yourself. 别太责怪自己了",
+   "wb": "习语线索：hard（硬、严）+ on yourself（对你自己）＝对自己太严，一直怪自己"
+  },
+  "81": {
+   "w": "on",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/ɒn/",
+   "mean": "对（be hard on）",
+   "se": "介词",
+   "lk": [
+    [
+     82,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     80,
+     "predicative · 表语"
+    ]
+   ],
+   "ch": "be hard on sb 对某人苛刻；Don’t be too hard on yourself. 别太责怪自己了"
+  },
+  "82": {
+   "w": "yourself!”",
+   "pos": "pron",
+   "posL": "Reflexive Pronoun · 反身代词",
+   "ipa": "/jɔːˈself/",
+   "mean": "你自己",
+   "se": "介词宾语",
+   "lk": [
+    [
+     81,
+     "preposition · 介词"
+    ]
+   ],
+   "ch": "be hard on sb 对某人苛刻；Don’t be too hard on yourself. 别太责怪自己了"
+  },
+  "83": {
+   "w": "Tom",
+   "pos": "noun",
+   "posL": "Proper Noun · 专有名词（人名）",
+   "ipa": "/tɒm/",
+   "mean": "汤姆",
+   "se": "主语",
+   "lk": [
+    [
+     84,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "84": {
+   "w": "said.",
+   "pos": "verb",
+   "posL": "Verb (Past Tense) · 动词过去式",
+   "ipa": "/sed/",
+   "mean": "说",
+   "se": "谓语",
+   "lk": [
+    [
+     83,
+     "subject · 主语"
+    ]
+   ]
+  },
+  "85": {
+   "w": "“Although",
+   "pos": "conj",
+   "posL": "Subordinating Conjunction · 从属连词",
+   "ipa": "/ɔːlˈðəʊ/",
+   "mean": "尽管；虽然",
+   "se": "连词",
+   "lk": [
+    [
+     89,
+     "adverbial clause · 状语从句",
+     "Although you pushed their player",
+     "状语从句"
+    ],
+    [
+     91,
+     "linking verb · 系动词"
+    ]
+   ],
+   "wb": "although 引导让步状语从句：推人是真的，只是意外也是真的——后半句才是要说的；although 和 but 不能同时用"
+  },
+  "86": {
+   "w": "you",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/juː/",
+   "mean": "你（Matt）",
+   "se": "主语",
+   "lk": [
+    [
+     87,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "87": {
+   "w": "pushed",
+   "pos": "verb",
+   "posL": "Verb (Past Tense) · 动词过去式",
+   "ipa": "/pʊʃt/",
+   "mean": "推",
+   "se": "谓语",
+   "lk": [
+    [
+     86,
+     "subject · 主语"
+    ],
+    [
+     89,
+     "object · 宾语",
+     "their player",
+     "宾语"
+    ],
+    [
+     85,
+     "conjunction · 连词"
+    ]
+   ]
+  },
+  "88": {
+   "w": "their",
+   "pos": "det",
+   "posL": "Possessive Determiner · 形容词性物主代词",
+   "ipa": "/ðeə/",
+   "mean": "他们的（对方的）",
+   "se": "限定词",
+   "lk": [
+    [
+     89,
+     "object · 宾语"
+    ]
+   ]
+  },
+  "89": {
+   "w": "player,",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/ˈpleɪə/",
+   "mean": "运动员；球员",
+   "se": "宾语",
+   "lk": [
+    [
+     87,
+     "predicate · 谓语"
+    ],
+    [
+     88,
+     "determiner · 限定词"
+    ]
+   ],
+   "wb": "play + -er（做……的人）；词汇表黑体词，要会用"
+  },
+  "90": {
+   "w": "it",
+   "pos": "pron",
+   "posL": "Pronoun · 代词",
+   "ipa": "/ɪt/",
+   "mean": "它（指推人这件事）",
+   "se": "主语",
+   "lk": [
+    [
+     91,
+     "linking verb · 系动词"
+    ],
+    [
+     94,
+     "predicative · 表语",
+     "just an accident",
+     "表语"
+    ]
+   ]
+  },
+  "91": {
+   "w": "was",
+   "pos": "verb",
+   "posL": "Linking Verb (Past Tense) · 系动词过去式",
+   "ipa": "/wɒz/",
+   "mean": "是",
+   "se": "系动词",
+   "lk": [
+    [
+     90,
+     "subject · 主语"
+    ],
+    [
+     94,
+     "predicative · 表语",
+     "just an accident",
+     "表语"
+    ]
+   ]
+  },
+  "92": {
+   "w": "just",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/dʒʌst/",
+   "mean": "只是；仅仅",
+   "se": "状语",
+   "lk": [
+    [
+     94,
+     "predicative · 表语"
+    ]
+   ]
+  },
+  "93": {
+   "w": "an",
+   "pos": "det",
+   "posL": "Indefinite Article · 不定冠词",
+   "ipa": "/ən/",
+   "mean": "一个",
+   "se": "冠词",
+   "lk": [
+    [
+     94,
+     "predicative · 表语"
+    ]
+   ],
+   "wb": "accident 以元音音素开头，用 an"
+  },
+  "94": {
+   "w": "accident.",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/ˈæksɪdənt/",
+   "mean": "意外",
+   "se": "表语",
+   "lk": [
+    [
+     91,
+     "linking verb · 系动词"
+    ],
+    [
+     92,
+     "adverbial · 状语"
+    ],
+    [
+     93,
+     "article · 冠词"
+    ]
+   ],
+   "wb": "an accident：不是故意的"
+  },
+  "95": {
+   "w": "Everyone",
+   "pos": "pron",
+   "posL": "Indefinite Pronoun · 不定代词",
+   "ipa": "/ˈevriwʌn/",
+   "mean": "每个人；大家",
+   "se": "主语",
+   "lk": [
+    [
+     96,
+     "predicate · 谓语"
+    ]
+   ],
+   "wb": "everyone 作主语时谓语用单数：Everyone knows"
+  },
+  "96": {
+   "w": "knows",
+   "pos": "verb",
+   "posL": "Verb (Present Tense, Third Person Singular) · 动词第三人称单数（一般现在时）",
+   "ipa": "/nəʊz/",
+   "mean": "知道",
+   "se": "谓语",
+   "lk": [
+    [
+     95,
+     "subject · 主语"
+    ],
+    [
+     97,
+     "object · 宾语"
+    ]
+   ]
+  },
+  "97": {
+   "w": "that!”",
+   "pos": "pron",
+   "posL": "Demonstrative Pronoun · 指示代词",
+   "ipa": "/ðæt/",
+   "mean": "那（指推人只是意外这件事）",
+   "se": "宾语",
+   "lk": [
+    [
+     96,
+     "predicate · 谓语"
+    ]
+   ]
+  }
+ },
+ "p2": {
+  "0": {
+   "w": "Tom",
+   "pos": "noun",
+   "posL": "Proper Noun · 专有名词（人名）",
+   "ipa": "/tɒm/",
+   "mean": "汤姆",
+   "se": "主语",
+   "lk": [
+    [
+     1,
+     "linking verb · 系动词"
+    ]
+   ]
+  },
+  "1": {
+   "w": "was",
+   "pos": "verb",
+   "posL": "Linking Verb (Past Tense) · 系动词过去式",
+   "ipa": "/wɒz/",
+   "mean": "是",
+   "se": "系动词",
+   "lk": [
+    [
+     0,
+     "subject · 主语"
+    ],
+    [
+     4,
+     "predicative · 表语",
+     "a good friend",
+     "表语"
+    ]
+   ]
+  },
+  "2": {
+   "w": "a",
+   "pos": "det",
+   "posL": "Indefinite Article · 不定冠词",
+   "ipa": "/ə/",
+   "mean": "一个",
+   "se": "冠词",
+   "lk": [
+    [
+     4,
+     "predicative · 表语"
+    ]
+   ]
+  },
+  "3": {
+   "w": "good",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/ɡʊd/",
+   "mean": "好的",
+   "se": "定语",
+   "lk": [
+    [
+     4,
+     "predicative · 表语"
+    ]
+   ]
+  },
+  "4": {
+   "w": "friend.",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/frend/",
+   "mean": "朋友",
+   "se": "表语",
+   "lk": [
+    [
+     1,
+     "linking verb · 系动词"
+    ],
+    [
+     3,
+     "attribute · 定语"
+    ]
+   ]
+  },
+  "5": {
+   "w": "But",
+   "pos": "conj",
+   "posL": "Coordinating Conjunction · 并列连词（表转折）",
+   "ipa": "/bʌt/",
+   "mean": "但是",
+   "se": "连词",
+   "lk": [
+    [
+     7,
+     "predicate · 谓语"
+    ]
+   ],
+   "wb": "转折：Tom 这么看，可是裁判不这么看"
+  },
+  "6": {
+   "w": "Matt",
+   "pos": "noun",
+   "posL": "Proper Noun · 专有名词（人名）",
+   "ipa": "/mæt/",
+   "mean": "马特",
+   "se": "主语",
+   "lk": [
+    [
+     7,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "7": {
+   "w": "knew",
+   "pos": "verb",
+   "posL": "Verb (Past Tense) · 动词过去式",
+   "ipa": "/njuː/",
+   "mean": "知道",
+   "se": "谓语",
+   "lk": [
+    [
+     6,
+     "subject · 主语"
+    ],
+    [
+     11,
+     "object clause · 宾语从句",
+     "the referee didn’t share Tom’s opinion",
+     "宾语从句"
+    ]
+   ],
+   "wb": "know → knew → known；knew 后面是宾语从句（省略了 that）"
+  },
+  "8": {
+   "w": "the",
+   "pos": "det",
+   "posL": "Definite Article · 定冠词",
+   "ipa": "/ðə/",
+   "mean": "（特指那场比赛的）",
+   "se": "冠词",
+   "lk": [
+    [
+     9,
+     "subject · 主语"
+    ]
+   ]
+  },
+  "9": {
+   "w": "referee",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/ˌrefəˈriː/",
+   "mean": "裁判",
+   "se": "主语",
+   "lk": [
+    [
+     8,
+     "article · 冠词"
+    ],
+    [
+     11,
+     "predicate · 谓语"
+    ]
+   ],
+   "wb": "篮球、足球比赛里执法的人"
+  },
+  "10": {
+   "w": "didn’t",
+   "pos": "aux",
+   "posL": "Auxiliary Verb · 助动词（did not 的缩写）",
+   "ipa": "/ˈdɪdnt/",
+   "mean": "没有（构成否定）",
+   "se": "助动词",
+   "lk": [
+    [
+     11,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "11": {
+   "w": "share",
+   "pos": "verb",
+   "posL": "Verb · 动词原形",
+   "ipa": "/ʃeə/",
+   "mean": "有同样的（看法）",
+   "se": "谓语",
+   "lk": [
+    [
+     9,
+     "subject · 主语"
+    ],
+    [
+     10,
+     "auxiliary verb · 助动词"
+    ],
+    [
+     13,
+     "object · 宾语",
+     "Tom’s opinion",
+     "宾语"
+    ]
+   ],
+   "ch": "share sb’s opinion 和某人看法一样"
+  },
+  "12": {
+   "w": "Tom’s",
+   "pos": "noun",
+   "posL": "Noun (Possessive) · 名词所有格",
+   "ipa": "/tɒmz/",
+   "mean": "汤姆的",
+   "se": "定语",
+   "lk": [
+    [
+     13,
+     "object · 宾语"
+    ]
+   ]
+  },
+  "13": {
+   "w": "opinion.",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/əˈpɪnjən/",
+   "mean": "看法；意见",
+   "se": "宾语",
+   "lk": [
+    [
+     11,
+     "predicate · 谓语"
+    ],
+    [
+     12,
+     "attribute · 定语"
+    ]
+   ],
+   "wb": "Tom 的看法：推人只是意外"
+  },
+  "14": {
+   "w": "When",
+   "pos": "conj",
+   "posL": "Subordinating Conjunction · 从属连词",
+   "ipa": "/wen/",
+   "mean": "当……的时候",
+   "se": "连词",
+   "lk": [
+    [
+     19,
+     "adverbial clause · 状语从句",
+     "When the referee saw Matt push another player",
+     "状语从句"
+    ],
+    [
+     23,
+     "predicate · 谓语"
+    ]
+   ],
+   "wb": "when 引导时间状语从句：裁判一看到他推人，就判了罚球"
+  },
+  "15": {
+   "w": "the",
+   "pos": "det",
+   "posL": "Definite Article · 定冠词",
+   "ipa": "/ðə/",
+   "mean": "（特指）",
+   "se": "冠词",
+   "lk": [
+    [
+     16,
+     "subject · 主语"
+    ]
+   ]
+  },
+  "16": {
+   "w": "referee",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/ˌrefəˈriː/",
+   "mean": "裁判",
+   "se": "主语",
+   "lk": [
+    [
+     15,
+     "article · 冠词"
+    ],
+    [
+     17,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "17": {
+   "w": "saw",
+   "pos": "verb",
+   "posL": "Verb (Past Tense) · 动词过去式",
+   "ipa": "/sɔː/",
+   "mean": "看见",
+   "se": "谓语",
+   "lk": [
+    [
+     16,
+     "subject · 主语"
+    ],
+    [
+     18,
+     "object · 宾语"
+    ],
+    [
+     19,
+     "object complement · 宾语补足语"
+    ]
+   ],
+   "ch": "see sb do sth 看见某人做了某事（看到整个过程）",
+   "wb": "see → saw → seen"
+  },
+  "18": {
+   "w": "Matt",
+   "pos": "noun",
+   "posL": "Proper Noun · 专有名词（人名）",
+   "ipa": "/mæt/",
+   "mean": "马特",
+   "se": "宾语",
+   "lk": [
+    [
+     17,
+     "predicate · 谓语"
+    ],
+    [
+     19,
+     "object complement · 宾语补足语"
+    ]
+   ]
+  },
+  "19": {
+   "w": "push",
+   "pos": "verb",
+   "posL": "Verb · 动词原形（不带 to 的不定式）",
+   "ipa": "/pʊʃ/",
+   "mean": "推",
+   "se": "宾语补足语",
+   "lk": [
+    [
+     18,
+     "object · 宾语"
+    ],
+    [
+     21,
+     "object · 宾语",
+     "another player",
+     "宾语"
+    ]
+   ],
+   "ch": "see sb do sth 看见某人做某事",
+   "wb": "see 后面的宾语补足语用不带 to 的动词原形：saw Matt push"
+  },
+  "20": {
+   "w": "another",
+   "pos": "det",
+   "posL": "Determiner · 限定词",
+   "ipa": "/əˈnʌðə/",
+   "mean": "另一个（别的队的一个）",
+   "se": "限定词",
+   "lk": [
+    [
+     21,
+     "object · 宾语"
+    ]
+   ],
+   "wb": "another = an + other，后面跟单数名词"
+  },
+  "21": {
+   "w": "player,",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/ˈpleɪə/",
+   "mean": "运动员；球员",
+   "se": "宾语",
+   "lk": [
+    [
+     19,
+     "object complement · 宾语补足语"
+    ],
+    [
+     20,
+     "determiner · 限定词"
+    ]
+   ],
+   "wb": "词汇表黑体词，要会用"
+  },
+  "22": {
+   "w": "he",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/hiː/",
+   "mean": "他（裁判）",
+   "se": "主语",
+   "lk": [
+    [
+     23,
+     "predicate · 谓语"
+    ],
+    [
+     16,
+     "referent · 指代对象"
+    ]
+   ]
+  },
+  "23": {
+   "w": "gave",
+   "pos": "verb",
+   "posL": "Verb (Past Tense) · 动词过去式",
+   "ipa": "/ɡeɪv/",
+   "mean": "给",
+   "se": "谓语",
+   "lk": [
+    [
+     22,
+     "subject · 主语"
+    ],
+    [
+     26,
+     "indirect object · 间接宾语",
+     "the other team",
+     "间接宾语"
+    ],
+    [
+     29,
+     "direct object · 直接宾语",
+     "two free throws",
+     "直接宾语"
+    ]
+   ],
+   "ch": "give sb sth 给某人某物",
+   "wb": "give → gave → given；双宾语：给谁（the other team）、给什么（two free throws）"
+  },
+  "24": {
+   "w": "the",
+   "pos": "det",
+   "posL": "Definite Article · 定冠词",
+   "ipa": "/ðə/",
+   "mean": "（特指）",
+   "se": "冠词",
+   "lk": [
+    [
+     26,
+     "indirect object · 间接宾语"
+    ]
+   ]
+  },
+  "25": {
+   "w": "other",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/ˈʌðə/",
+   "mean": "另一个；对方的",
+   "se": "定语",
+   "lk": [
+    [
+     26,
+     "indirect object · 间接宾语"
+    ]
+   ],
+   "ch": "the other team 对方球队"
+  },
+  "26": {
+   "w": "team",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/tiːm/",
+   "mean": "队",
+   "se": "间接宾语",
+   "lk": [
+    [
+     23,
+     "predicate · 谓语"
+    ],
+    [
+     25,
+     "attribute · 定语"
+    ]
+   ]
+  },
+  "27": {
+   "w": "two",
+   "pos": "num",
+   "posL": "Numeral · 数词",
+   "ipa": "/tuː/",
+   "mean": "两（个）",
+   "se": "定语",
+   "lk": [
+    [
+     29,
+     "direct object · 直接宾语"
+    ]
+   ]
+  },
+  "28": {
+   "w": "free",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/friː/",
+   "mean": "自由的；不受阻拦的",
+   "se": "定语",
+   "lk": [
+    [
+     29,
+     "direct object · 直接宾语"
+    ]
+   ],
+   "ch": "free throw 罚球"
+  },
+  "29": {
+   "w": "throws.",
+   "pos": "noun",
+   "posL": "Noun (Plural) · 可数名词复数",
+   "ipa": "/θrəʊz/",
+   "mean": "（一次）罚球投篮",
+   "se": "直接宾语",
+   "lk": [
+    [
+     23,
+     "predicate · 谓语"
+    ],
+    [
+     27,
+     "attribute · 定语"
+    ],
+    [
+     28,
+     "attribute · 定语"
+    ]
+   ],
+   "ch": "free throw 罚球",
+   "wb": "投篮时被对方犯规，罚球线上罚两次：没有人防守，投进一个得一分"
+  },
+  "30": {
+   "w": "Matt",
+   "pos": "noun",
+   "posL": "Proper Noun · 专有名词（人名）",
+   "ipa": "/mæt/",
+   "mean": "马特",
+   "se": "主语",
+   "lk": [
+    [
+     31,
+     "linking verb · 系动词"
+    ]
+   ]
+  },
+  "31": {
+   "w": "was",
+   "pos": "verb",
+   "posL": "Linking Verb (Past Tense) · 系动词过去式",
+   "ipa": "/wɒz/",
+   "mean": "是",
+   "se": "系动词",
+   "lk": [
+    [
+     30,
+     "subject · 主语"
+    ],
+    [
+     33,
+     "predicative · 表语"
+    ]
+   ]
+  },
+  "32": {
+   "w": "as",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/əz/",
+   "mean": "一样（as … as 和……一样）",
+   "se": "状语",
+   "lk": [
+    [
+     33,
+     "predicative · 表语"
+    ],
+    [
+     34,
+     "conjunction · 连词"
+    ]
+   ],
+   "ch": "as + 形容词 + as … 和……一样……"
+  },
+  "33": {
+   "w": "shocked",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/ʃɒkt/",
+   "mean": "震惊的；吃惊的",
+   "se": "表语",
+   "lk": [
+    [
+     31,
+     "linking verb · 系动词"
+    ],
+    [
+     32,
+     "adverbial · 状语"
+    ],
+    [
+     34,
+     "conjunction · 连词"
+    ]
+   ],
+   "ch": "as shocked as anyone else 和别人一样吃惊",
+   "wb": "他自己也吓了一跳：说明不是故意的"
+  },
+  "34": {
+   "w": "as",
+   "pos": "conj",
+   "posL": "Coordinating Conjunction · 并列连词",
+   "ipa": "/əz/",
+   "mean": "和……一样（引出比较的对象）",
+   "se": "连词",
+   "lk": [
+    [
+     32,
+     "adverbial · 状语",
+     "as shocked as",
+     "状语"
+    ],
+    [
+     35,
+     "subject · 主语"
+    ]
+   ],
+   "ch": "as + 形容词 + as … 和……一样……"
+  },
+  "35": {
+   "w": "anyone",
+   "pos": "pron",
+   "posL": "Indefinite Pronoun · 不定代词",
+   "ipa": "/ˈeniwʌn/",
+   "mean": "任何人",
+   "se": "主语",
+   "lk": [
+    [
+     34,
+     "conjunction · 连词"
+    ],
+    [
+     36,
+     "attribute · 定语"
+    ]
+   ],
+   "ch": "anyone else 其他任何人",
+   "wb": "后面省略了 was：as anyone else (was)"
+  },
+  "36": {
+   "w": "else",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/els/",
+   "mean": "别的；其他的",
+   "se": "定语",
+   "lk": [
+    [
+     35,
+     "subject · 主语"
+    ]
+   ],
+   "ch": "anyone else 其他任何人",
+   "wb": "else 放在 anyone、everyone、something 这类词后面"
+  },
+  "37": {
+   "w": "when",
+   "pos": "conj",
+   "posL": "Subordinating Conjunction · 从属连词",
+   "ipa": "/wen/",
+   "mean": "当……的时候",
+   "se": "连词",
+   "lk": [
+    [
+     40,
+     "adverbial clause · 状语从句",
+     "when the accident happened",
+     "状语从句"
+    ],
+    [
+     31,
+     "linking verb · 系动词"
+    ]
+   ]
+  },
+  "38": {
+   "w": "the",
+   "pos": "det",
+   "posL": "Definite Article · 定冠词",
+   "ipa": "/ðə/",
+   "mean": "（特指推人那一下）",
+   "se": "冠词",
+   "lk": [
+    [
+     39,
+     "subject · 主语"
+    ]
+   ]
+  },
+  "39": {
+   "w": "accident",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/ˈæksɪdənt/",
+   "mean": "意外",
+   "se": "主语",
+   "lk": [
+    [
+     38,
+     "article · 冠词"
+    ],
+    [
+     40,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "40": {
+   "w": "happened,",
+   "pos": "verb",
+   "posL": "Verb (Past Tense) · 动词过去式",
+   "ipa": "/ˈhæpənd/",
+   "mean": "发生",
+   "se": "谓语",
+   "lk": [
+    [
+     39,
+     "subject · 主语"
+    ]
+   ]
+  },
+  "41": {
+   "w": "but",
+   "pos": "conj",
+   "posL": "Coordinating Conjunction · 并列连词（表转折）",
+   "ipa": "/bʌt/",
+   "mean": "但是",
+   "se": "连词",
+   "lk": [
+    [
+     43,
+     "linking verb · 系动词"
+    ]
+   ]
+  },
+  "42": {
+   "w": "it",
+   "pos": "pron",
+   "posL": "Pronoun · 代词",
+   "ipa": "/ɪt/",
+   "mean": "（指时间、情况）",
+   "se": "主语",
+   "lk": [
+    [
+     43,
+     "linking verb · 系动词"
+    ],
+    [
+     45,
+     "predicative · 表语"
+    ]
+   ],
+   "wb": "it was too late：it 指当时的情况，“已经太晚了”"
+  },
+  "43": {
+   "w": "was",
+   "pos": "verb",
+   "posL": "Linking Verb (Past Tense) · 系动词过去式",
+   "ipa": "/wɒz/",
+   "mean": "是",
+   "se": "系动词",
+   "lk": [
+    [
+     42,
+     "subject · 主语"
+    ],
+    [
+     45,
+     "predicative · 表语"
+    ]
+   ]
+  },
+  "44": {
+   "w": "too",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/tuː/",
+   "mean": "太",
+   "se": "状语",
+   "lk": [
+    [
+     45,
+     "predicative · 表语"
+    ]
+   ]
+  },
+  "45": {
+   "w": "late.",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/leɪt/",
+   "mean": "晚的；迟的",
+   "se": "表语",
+   "lk": [
+    [
+     43,
+     "linking verb · 系动词"
+    ],
+    [
+     44,
+     "adverbial · 状语"
+    ]
+   ]
+  },
+  "46": {
+   "w": "He",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/hiː/",
+   "mean": "他（Matt）",
+   "se": "主语",
+   "lk": [
+    [
+     47,
+     "modal verb · 情态动词"
+    ],
+    [
+     48,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "47": {
+   "w": "couldn’t",
+   "pos": "aux",
+   "posL": "Modal Verb · 情态动词（could not 的缩写）",
+   "ipa": "/ˈkʊdnt/",
+   "mean": "不能",
+   "se": "情态动词",
+   "lk": [
+    [
+     48,
+     "predicate · 谓语"
+    ]
+   ],
+   "wb": "could 是 can 的过去式"
+  },
+  "48": {
+   "w": "take",
+   "pos": "verb",
+   "posL": "Verb · 动词原形",
+   "ipa": "/teɪk/",
+   "mean": "拿（take back 收回）",
+   "se": "谓语",
+   "lk": [
+    [
+     46,
+     "subject · 主语"
+    ],
+    [
+     47,
+     "modal verb · 情态动词"
+    ],
+    [
+     49,
+     "object · 宾语"
+    ],
+    [
+     50,
+     "particle · 小品词"
+    ]
+   ],
+   "ch": "take … back 收回；撤回（宾语是代词时放在中间：take it back）",
+   "wb": "习语线索：take（拿）+ back（回来）＝把做过的事、说过的话收回来"
+  },
+  "49": {
+   "w": "it",
+   "pos": "pron",
+   "posL": "Pronoun · 代词",
+   "ipa": "/ɪt/",
+   "mean": "它（指推人那一下）",
+   "se": "宾语",
+   "lk": [
+    [
+     48,
+     "predicate · 谓语"
+    ],
+    [
+     50,
+     "particle · 小品词"
+    ]
+   ],
+   "ch": "take … back 收回；撤回（宾语是代词时放在中间：take it back）"
+  },
+  "50": {
+   "w": "back.",
+   "pos": "part",
+   "posL": "Particle · 小品词",
+   "ipa": "/bæk/",
+   "mean": "回来（take back 收回）",
+   "se": "小品词",
+   "lk": [
+    [
+     48,
+     "predicate · 谓语"
+    ],
+    [
+     49,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "take … back 收回；撤回（宾语是代词时放在中间：take it back）"
+  },
+  "51": {
+   "w": "“I",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/aɪ/",
+   "mean": "我（Matt）",
+   "se": "主语",
+   "lk": [
+    [
+     52,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "52": {
+   "w": "guess",
+   "pos": "verb",
+   "posL": "Verb (Present Tense) · 动词（一般现在时）",
+   "ipa": "/ɡes/",
+   "mean": "猜；想",
+   "se": "谓语",
+   "lk": [
+    [
+     51,
+     "subject · 主语"
+    ],
+    [
+     56,
+     "object clause · 宾语从句",
+     "we have to respect his decision",
+     "宾语从句"
+    ]
+   ],
+   "ch": "I guess … 我想……",
+   "wb": "后面是宾语从句（省略了 that）；I guess 让语气不那么肯定"
+  },
+  "53": {
+   "w": "we",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/wiː/",
+   "mean": "我们（全队）",
+   "se": "主语",
+   "lk": [
+    [
+     54,
+     "modal verb · 情态动词",
+     "have to",
+     "情态动词"
+    ],
+    [
+     56,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "54": {
+   "w": "have",
+   "pos": "aux",
+   "posL": "Modal Verb Phrase · 情态动词短语 have to（必须；不得不）",
+   "ipa": "/hæv/",
+   "mean": "必须；不得不",
+   "se": "情态动词",
+   "lk": [
+    [
+     53,
+     "subject · 主语"
+    ],
+    [
+     54,
+     "modal verb · 情态动词",
+     "have to",
+     "情态动词"
+    ],
+    [
+     56,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "have to + 动词原形 不得不做"
+  },
+  "55": {
+   "w": "to",
+   "pos": "aux",
+   "posL": "Part of have to · have to 的一部分",
+   "ipa": "/tə/",
+   "mean": "（have to 不得不）",
+   "se": "情态动词",
+   "lk": [
+    [
+     54,
+     "modal verb · 情态动词",
+     "have to",
+     "情态动词"
+    ],
+    [
+     56,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "have to + 动词原形 不得不做"
+  },
+  "56": {
+   "w": "respect",
+   "pos": "verb",
+   "posL": "Verb · 动词原形",
+   "ipa": "/rɪˈspekt/",
+   "mean": "尊重",
+   "se": "谓语",
+   "lk": [
+    [
+     53,
+     "subject · 主语"
+    ],
+    [
+     54,
+     "modal verb · 情态动词",
+     "have to",
+     "情态动词"
+    ],
+    [
+     58,
+     "object · 宾语",
+     "his decision",
+     "宾语"
+    ]
+   ],
+   "ch": "respect sb’s decision 尊重某人的决定"
+  },
+  "57": {
+   "w": "his",
+   "pos": "det",
+   "posL": "Possessive Determiner · 形容词性物主代词",
+   "ipa": "/hɪz/",
+   "mean": "他的（裁判的）",
+   "se": "限定词",
+   "lk": [
+    [
+     58,
+     "object · 宾语"
+    ]
+   ]
+  },
+  "58": {
+   "w": "decision,”",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/dɪˈsɪʒn/",
+   "mean": "决定；（裁判的）判罚",
+   "se": "宾语",
+   "lk": [
+    [
+     56,
+     "predicate · 谓语"
+    ],
+    [
+     57,
+     "determiner · 限定词"
+    ]
+   ],
+   "wb": "decide（决定）→ decision（名词）；词汇表黑体词，要会用"
+  },
+  "59": {
+   "w": "Matt",
+   "pos": "noun",
+   "posL": "Proper Noun · 专有名词（人名）",
+   "ipa": "/mæt/",
+   "mean": "马特",
+   "se": "主语",
+   "lk": [
+    [
+     60,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "60": {
+   "w": "said",
+   "pos": "verb",
+   "posL": "Verb (Past Tense) · 动词过去式",
+   "ipa": "/sed/",
+   "mean": "说",
+   "se": "谓语",
+   "lk": [
+    [
+     59,
+     "subject · 主语"
+    ],
+    [
+     63,
+     "time adverbial · 时间状语",
+     "after a while",
+     "时间状语"
+    ]
+   ]
+  },
+  "61": {
+   "w": "after",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/ˈɑːftə/",
+   "mean": "在……之后",
+   "se": "介词",
+   "lk": [
+    [
+     63,
+     "object of a preposition · 介词宾语",
+     "a while",
+     "介词宾语"
+    ],
+    [
+     60,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "after a while 过了一会儿"
+  },
+  "62": {
+   "w": "a",
+   "pos": "det",
+   "posL": "Indefinite Article · 不定冠词",
+   "ipa": "/ə/",
+   "mean": "一（段）",
+   "se": "冠词",
+   "lk": [
+    [
+     63,
+     "object of a preposition · 介词宾语"
+    ]
+   ],
+   "ch": "after a while 过了一会儿"
+  },
+  "63": {
+   "w": "while.",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/waɪl/",
+   "mean": "一段时间",
+   "se": "介词宾语",
+   "lk": [
+    [
+     61,
+     "preposition · 介词"
+    ],
+    [
+     62,
+     "article · 冠词"
+    ]
+   ],
+   "ch": "after a while 过了一会儿"
+  },
+  "64": {
+   "w": "“But",
+   "pos": "conj",
+   "posL": "Coordinating Conjunction · 并列连词（表转折）",
+   "ipa": "/bʌt/",
+   "mean": "但是",
+   "se": "连词",
+   "lk": [
+    [
+     66,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "65": {
+   "w": "we",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/wiː/",
+   "mean": "我们（全队）",
+   "se": "主语",
+   "lk": [
+    [
+     66,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "66": {
+   "w": "had",
+   "pos": "verb",
+   "posL": "Verb (Past Tense) · 动词过去式",
+   "ipa": "/hæd/",
+   "mean": "有",
+   "se": "谓语",
+   "lk": [
+    [
+     65,
+     "subject · 主语"
+    ],
+    [
+     69,
+     "object · 宾语",
+     "a good chance",
+     "宾语"
+    ],
+    [
+     72,
+     "conjunction · 连词"
+    ]
+   ]
+  },
+  "67": {
+   "w": "a",
+   "pos": "det",
+   "posL": "Indefinite Article · 不定冠词",
+   "ipa": "/ə/",
+   "mean": "一个",
+   "se": "冠词",
+   "lk": [
+    [
+     69,
+     "object · 宾语"
+    ]
+   ]
+  },
+  "68": {
+   "w": "good",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/ɡʊd/",
+   "mean": "好的",
+   "se": "定语",
+   "lk": [
+    [
+     69,
+     "object · 宾语"
+    ]
+   ]
+  },
+  "69": {
+   "w": "chance",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/tʃɑːns/",
+   "mean": "机会",
+   "se": "宾语",
+   "lk": [
+    [
+     66,
+     "predicate · 谓语"
+    ],
+    [
+     68,
+     "attribute · 定语"
+    ],
+    [
+     71,
+     "attribute · 定语",
+     "to win",
+     "定语"
+    ]
+   ],
+   "ch": "have a good chance to do sth 很有希望做成某事"
+  },
+  "70": {
+   "w": "to",
+   "pos": "part",
+   "posL": "Infinitive Marker · 不定式符号",
+   "ipa": "/tə/",
+   "mean": "（不定式符号）",
+   "se": "不定式",
+   "lk": [
+    [
+     71,
+     "attribute · 定语",
+     "to win",
+     "定语"
+    ]
+   ]
+  },
+  "71": {
+   "w": "win",
+   "pos": "verb",
+   "posL": "Verb · 动词原形（不定式）",
+   "ipa": "/wɪn/",
+   "mean": "赢",
+   "se": "定语",
+   "lk": [
+    [
+     70,
+     "infinitive · 不定式"
+    ],
+    [
+     69,
+     "object · 宾语"
+    ]
+   ],
+   "wb": "to win 修饰 chance：赢的机会"
+  },
+  "72": {
+   "w": "until",
+   "pos": "conj",
+   "posL": "Subordinating Conjunction · 从属连词",
+   "ipa": "/ənˈtɪl/",
+   "mean": "直到……为止",
+   "se": "连词",
+   "lk": [
+    [
+     76,
+     "adverbial clause · 状语从句",
+     "until I made that mistake",
+     "状语从句"
+    ],
+    [
+     66,
+     "predicate · 谓语"
+    ]
+   ],
+   "wb": "until 引导时间状语从句：在那之前一直有机会，到他犯错那一刻为止"
+  },
+  "73": {
+   "w": "I",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/aɪ/",
+   "mean": "我（Matt）",
+   "se": "主语",
+   "lk": [
+    [
+     74,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "74": {
+   "w": "made",
+   "pos": "verb",
+   "posL": "Verb (Past Tense) · 动词过去式",
+   "ipa": "/meɪd/",
+   "mean": "犯（错误）",
+   "se": "谓语",
+   "lk": [
+    [
+     73,
+     "subject · 主语"
+    ],
+    [
+     76,
+     "object · 宾语",
+     "that mistake",
+     "宾语"
+    ]
+   ],
+   "ch": "make a mistake 犯错误",
+   "wb": "make → made"
+  },
+  "75": {
+   "w": "that",
+   "pos": "det",
+   "posL": "Demonstrative Determiner · 指示限定词",
+   "ipa": "/ðæt/",
+   "mean": "那个",
+   "se": "限定词",
+   "lk": [
+    [
+     76,
+     "object · 宾语"
+    ]
+   ]
+  },
+  "76": {
+   "w": "mistake.",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/mɪˈsteɪk/",
+   "mean": "错误",
+   "se": "宾语",
+   "lk": [
+    [
+     74,
+     "predicate · 谓语"
+    ],
+    [
+     75,
+     "determiner · 限定词"
+    ]
+   ],
+   "ch": "make a mistake 犯错误"
+  },
+  "77": {
+   "w": "Why",
+   "pos": "adv",
+   "posL": "Wh-word · 疑问副词",
+   "ipa": "/waɪ/",
+   "mean": "为什么",
+   "se": "状语",
+   "lk": [
+    [
+     78,
+     "linking verb · 系动词"
+    ]
+   ]
+  },
+  "78": {
+   "w": "wasn’t",
+   "pos": "verb",
+   "posL": "Linking Verb (Past Tense) · 系动词过去式（was not 的缩写）",
+   "ipa": "/ˈwɒznt/",
+   "mean": "不是",
+   "se": "系动词",
+   "lk": [
+    [
+     79,
+     "subject · 主语"
+    ],
+    [
+     81,
+     "predicative · 表语",
+     "more careful",
+     "表语"
+    ]
+   ],
+   "wb": "Why wasn’t I …? 我为什么没有……？（他在怪自己）"
+  },
+  "79": {
+   "w": "I",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/aɪ/",
+   "mean": "我（Matt）",
+   "se": "主语",
+   "lk": [
+    [
+     78,
+     "linking verb · 系动词"
+    ]
+   ]
+  },
+  "80": {
+   "w": "more",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/mɔː/",
+   "mean": "更",
+   "se": "状语",
+   "lk": [
+    [
+     81,
+     "predicative · 表语"
+    ]
+   ],
+   "wb": "more careful：careful 的比较级（多音节形容词前面加 more）"
+  },
+  "81": {
+   "w": "careful?”",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/ˈkeəfl/",
+   "mean": "小心的；仔细的",
+   "se": "表语",
+   "lk": [
+    [
+     78,
+     "linking verb · 系动词"
+    ],
+    [
+     80,
+     "adverbial · 状语"
+    ]
+   ],
+   "wb": "care（小心）+ -ful → 形容词"
+  }
+ },
+ "p3": {
+  "0": {
+   "w": "“Listen,",
+   "pos": "verb",
+   "posL": "Verb · 动词原形（祈使句）",
+   "ipa": "/ˈlɪsn/",
+   "mean": "听（我说）",
+   "se": "谓语",
+   "lk": [
+    [
+     1,
+     "vocative · 呼语"
+    ]
+   ],
+   "wb": "祈使句，用动词原形开头"
+  },
+  "1": {
+   "w": "Matt,”",
+   "pos": "noun",
+   "posL": "Proper Noun · 专有名词（人名）",
+   "ipa": "/mæt/",
+   "mean": "马特（Tom 在叫他）",
+   "se": "呼语",
+   "lk": [
+    [
+     0,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "2": {
+   "w": "said",
+   "pos": "verb",
+   "posL": "Verb (Past Tense) · 动词过去式",
+   "ipa": "/sed/",
+   "mean": "说",
+   "se": "谓语",
+   "lk": [
+    [
+     3,
+     "subject · 主语"
+    ]
+   ],
+   "wb": "said Tom：说话的人放到 said 后面，和 Tom said 一个意思"
+  },
+  "3": {
+   "w": "Tom,",
+   "pos": "noun",
+   "posL": "Proper Noun · 专有名词（人名）",
+   "ipa": "/tɒm/",
+   "mean": "汤姆",
+   "se": "主语",
+   "lk": [
+    [
+     2,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "4": {
+   "w": "“try",
+   "pos": "verb",
+   "posL": "Verb · 动词原形（祈使句）",
+   "ipa": "/traɪ/",
+   "mean": "试着；尽力",
+   "se": "谓语",
+   "lk": [
+    [
+     6,
+     "object · 宾语",
+     "to look on the bright side",
+     "宾语"
+    ]
+   ],
+   "ch": "try to do sth 尽力做某事",
+   "wb": "祈使句，用动词原形开头"
+  },
+  "5": {
+   "w": "to",
+   "pos": "part",
+   "posL": "Infinitive Marker · 不定式符号",
+   "ipa": "/tə/",
+   "mean": "（不定式符号）",
+   "se": "不定式",
+   "lk": [
+    [
+     6,
+     "object · 宾语",
+     "to look on the bright side",
+     "宾语"
+    ],
+    [
+     4,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "6": {
+   "w": "look",
+   "pos": "verb",
+   "posL": "Verb · 动词原形（不定式）",
+   "ipa": "/lʊk/",
+   "mean": "看",
+   "se": "宾语",
+   "lk": [
+    [
+     5,
+     "infinitive · 不定式"
+    ],
+    [
+     7,
+     "preposition · 介词"
+    ],
+    [
+     10,
+     "object of a preposition · 介词宾语",
+     "the bright side",
+     "介词宾语"
+    ]
+   ],
+   "ch": "look on the bright side 往好的方面想；抱乐观态度",
+   "wb": "习语线索：bright（明亮的）+ side（一面）＝转过来看亮的那一面，就是往好处想"
+  },
+  "7": {
+   "w": "on",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/ɒn/",
+   "mean": "在……上",
+   "se": "介词",
+   "lk": [
+    [
+     10,
+     "object of a preposition · 介词宾语",
+     "the bright side",
+     "介词宾语"
+    ],
+    [
+     6,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "look on the bright side 往好的方面想；抱乐观态度"
+  },
+  "8": {
+   "w": "the",
+   "pos": "det",
+   "posL": "Definite Article · 定冠词",
+   "ipa": "/ðə/",
+   "mean": "（特指）",
+   "se": "冠词",
+   "lk": [
+    [
+     10,
+     "object of a preposition · 介词宾语"
+    ]
+   ],
+   "ch": "look on the bright side 往好的方面想；抱乐观态度"
+  },
+  "9": {
+   "w": "bright",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/braɪt/",
+   "mean": "明亮的；光明的",
+   "se": "定语",
+   "lk": [
+    [
+     10,
+     "object of a preposition · 介词宾语"
+    ]
+   ],
+   "ch": "look on the bright side 往好的方面想；抱乐观态度"
+  },
+  "10": {
+   "w": "side.",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/saɪd/",
+   "mean": "一面；一边",
+   "se": "介词宾语",
+   "lk": [
+    [
+     7,
+     "preposition · 介词"
+    ],
+    [
+     9,
+     "attribute · 定语"
+    ]
+   ],
+   "ch": "look on the bright side 往好的方面想；抱乐观态度"
+  },
+  "11": {
+   "w": "The",
+   "pos": "det",
+   "posL": "Definite Article · 定冠词",
+   "ipa": "/ðə/",
+   "mean": "（特指）",
+   "se": "冠词",
+   "lk": [
+    [
+     13,
+     "subject · 主语"
+    ]
+   ]
+  },
+  "12": {
+   "w": "other",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/ˈʌðə/",
+   "mean": "另一个；对方的",
+   "se": "定语",
+   "lk": [
+    [
+     13,
+     "subject · 主语"
+    ]
+   ],
+   "ch": "the other team 对方球队"
+  },
+  "13": {
+   "w": "team",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/tiːm/",
+   "mean": "队",
+   "se": "主语",
+   "lk": [
+    [
+     12,
+     "attribute · 定语"
+    ],
+    [
+     14,
+     "linking verb · 系动词"
+    ]
+   ]
+  },
+  "14": {
+   "w": "is",
+   "pos": "verb",
+   "posL": "Linking Verb (Present Tense) · 系动词（一般现在时）",
+   "ipa": "/ɪz/",
+   "mean": "是",
+   "se": "系动词",
+   "lk": [
+    [
+     13,
+     "subject · 主语",
+     "The other team",
+     "主语"
+    ],
+    [
+     16,
+     "predicative · 表语",
+     "the best",
+     "表语"
+    ]
+   ]
+  },
+  "15": {
+   "w": "the",
+   "pos": "det",
+   "posL": "Definite Article · 定冠词",
+   "ipa": "/ðə/",
+   "mean": "（最高级前用 the）",
+   "se": "冠词",
+   "lk": [
+    [
+     16,
+     "predicative · 表语"
+    ]
+   ]
+  },
+  "16": {
+   "w": "best",
+   "pos": "adj",
+   "posL": "Adjective (Superlative) · 形容词最高级",
+   "ipa": "/best/",
+   "mean": "最好的",
+   "se": "表语",
+   "lk": [
+    [
+     14,
+     "linking verb · 系动词"
+    ],
+    [
+     19,
+     "adverbial · 状语",
+     "in our area",
+     "状语"
+    ]
+   ],
+   "wb": "good → better → best；最高级常用 in … 说出范围：in our area"
+  },
+  "17": {
+   "w": "in",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/ɪn/",
+   "mean": "在……里",
+   "se": "介词",
+   "lk": [
+    [
+     19,
+     "object of a preposition · 介词宾语",
+     "our area",
+     "介词宾语"
+    ],
+    [
+     16,
+     "predicative · 表语"
+    ]
+   ]
+  },
+  "18": {
+   "w": "our",
+   "pos": "det",
+   "posL": "Possessive Determiner · 形容词性物主代词",
+   "ipa": "/ˈaʊə/",
+   "mean": "我们的",
+   "se": "限定词",
+   "lk": [
+    [
+     19,
+     "object of a preposition · 介词宾语"
+    ]
+   ]
+  },
+  "19": {
+   "w": "area,",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/ˈeəriə/",
+   "mean": "地区",
+   "se": "介词宾语",
+   "lk": [
+    [
+     17,
+     "preposition · 介词"
+    ],
+    [
+     18,
+     "determiner · 限定词"
+    ]
+   ]
+  },
+  "20": {
+   "w": "but",
+   "pos": "conj",
+   "posL": "Coordinating Conjunction · 并列连词（表转折）",
+   "ipa": "/bʌt/",
+   "mean": "但是",
+   "se": "连词",
+   "lk": [
+    [
+     23,
+     "linking verb · 系动词"
+    ]
+   ],
+   "wb": "转折：对手是最强的，比分却很接近——后半句是让人骄傲的地方"
+  },
+  "21": {
+   "w": "our",
+   "pos": "det",
+   "posL": "Possessive Determiner · 形容词性物主代词",
+   "ipa": "/ˈaʊə/",
+   "mean": "我们的",
+   "se": "限定词",
+   "lk": [
+    [
+     22,
+     "subject · 主语"
+    ]
+   ]
+  },
+  "22": {
+   "w": "scores",
+   "pos": "noun",
+   "posL": "Noun (Plural) · 可数名词复数",
+   "ipa": "/skɔːz/",
+   "mean": "比分；得分",
+   "se": "主语",
+   "lk": [
+    [
+     21,
+     "determiner · 限定词"
+    ],
+    [
+     23,
+     "linking verb · 系动词"
+    ]
+   ],
+   "wb": "词汇表黑体词，要会用；score 也可以作动词：得分"
+  },
+  "23": {
+   "w": "were",
+   "pos": "verb",
+   "posL": "Linking Verb (Past Tense) · 系动词过去式",
+   "ipa": "/wɜː/",
+   "mean": "是",
+   "se": "系动词",
+   "lk": [
+    [
+     22,
+     "subject · 主语",
+     "our scores",
+     "主语"
+    ],
+    [
+     25,
+     "predicative · 表语"
+    ]
+   ]
+  },
+  "24": {
+   "w": "really",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/ˈrɪəli/",
+   "mean": "真的；非常",
+   "se": "状语",
+   "lk": [
+    [
+     25,
+     "predicative · 表语"
+    ]
+   ]
+  },
+  "25": {
+   "w": "close.",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/kləʊs/",
+   "mean": "接近的；（比分）咬得紧的",
+   "se": "表语",
+   "lk": [
+    [
+     23,
+     "linking verb · 系动词"
+    ],
+    [
+     24,
+     "adverbial · 状语"
+    ]
+   ],
+   "wb": "形容词读 /kləʊs/；动词“关上”读 /kləʊz/"
+  },
+  "26": {
+   "w": "I’m",
+   "pos": "pron",
+   "posL": "Pronoun + Linking Verb · 代词 + 系动词（I am 的缩写）",
+   "ipa": "/aɪm/",
+   "mean": "我是",
+   "se": "主语＋系动词",
+   "lk": [
+    [
+     27,
+     "predicative · 表语"
+    ]
+   ]
+  },
+  "27": {
+   "w": "proud",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/praʊd/",
+   "mean": "骄傲的；自豪的",
+   "se": "表语",
+   "lk": [
+    [
+     26,
+     "subject · 主语"
+    ],
+    [
+     28,
+     "preposition · 介词"
+    ]
+   ],
+   "ch": "be proud of … 为……感到骄傲",
+   "wb": "词汇表黑体词，要会用"
+  },
+  "28": {
+   "w": "of",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/əv/",
+   "mean": "（be proud of 为……骄傲）",
+   "se": "介词",
+   "lk": [
+    [
+     29,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     27,
+     "predicative · 表语"
+    ]
+   ],
+   "ch": "be proud of … 为……感到骄傲"
+  },
+  "29": {
+   "w": "us,",
+   "pos": "pron",
+   "posL": "Object Pronoun · 宾格代词",
+   "ipa": "/əs/",
+   "mean": "我们（全队）",
+   "se": "介词宾语",
+   "lk": [
+    [
+     28,
+     "preposition · 介词"
+    ]
+   ]
+  },
+  "30": {
+   "w": "and",
+   "pos": "conj",
+   "posL": "Coordinating Conjunction · 并列连词",
+   "ipa": "/ənd/",
+   "mean": "而且",
+   "se": "连词",
+   "lk": [
+    [
+     26,
+     "subject · 主语"
+    ],
+    [
+     31,
+     "subject · 主语"
+    ]
+   ]
+  },
+  "31": {
+   "w": "I",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/aɪ/",
+   "mean": "我（Tom）",
+   "se": "主语",
+   "lk": [
+    [
+     32,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "32": {
+   "w": "know",
+   "pos": "verb",
+   "posL": "Verb (Present Tense) · 动词（一般现在时）",
+   "ipa": "/nəʊ/",
+   "mean": "知道",
+   "se": "谓语",
+   "lk": [
+    [
+     31,
+     "subject · 主语"
+    ]
+   ],
+   "wb": "know 后面是宾语从句（省略了 that）：our coach and everyone else in our school are (proud of us) as well"
+  },
+  "33": {
+   "w": "our",
+   "pos": "det",
+   "posL": "Possessive Determiner · 形容词性物主代词",
+   "ipa": "/ˈaʊə/",
+   "mean": "我们的",
+   "se": "限定词",
+   "lk": [
+    [
+     34,
+     "subject · 主语"
+    ]
+   ]
+  },
+  "34": {
+   "w": "coach",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/kəʊtʃ/",
+   "mean": "教练",
+   "se": "主语",
+   "lk": [
+    [
+     33,
+     "determiner · 限定词"
+    ],
+    [
+     35,
+     "conjunction · 连词"
+    ],
+    [
+     41,
+     "linking verb · 系动词"
+    ]
+   ],
+   "wb": "词汇表黑体词，要会用"
+  },
+  "35": {
+   "w": "and",
+   "pos": "conj",
+   "posL": "Coordinating Conjunction · 并列连词",
+   "ipa": "/ənd/",
+   "mean": "和",
+   "se": "连词",
+   "lk": [
+    [
+     34,
+     "subject · 主语"
+    ],
+    [
+     36,
+     "subject · 主语"
+    ]
+   ]
+  },
+  "36": {
+   "w": "everyone",
+   "pos": "pron",
+   "posL": "Indefinite Pronoun · 不定代词",
+   "ipa": "/ˈevriwʌn/",
+   "mean": "每个人",
+   "se": "主语",
+   "lk": [
+    [
+     37,
+     "attribute · 定语"
+    ],
+    [
+     40,
+     "attribute · 定语",
+     "in our school",
+     "定语"
+    ],
+    [
+     41,
+     "linking verb · 系动词"
+    ]
+   ],
+   "ch": "everyone else 其他所有人"
+  },
+  "37": {
+   "w": "else",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/els/",
+   "mean": "别的；其他的",
+   "se": "定语",
+   "lk": [
+    [
+     36,
+     "subject · 主语"
+    ]
+   ],
+   "ch": "everyone else 其他所有人"
+  },
+  "38": {
+   "w": "in",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/ɪn/",
+   "mean": "在……里",
+   "se": "介词",
+   "lk": [
+    [
+     40,
+     "object of a preposition · 介词宾语",
+     "our school",
+     "介词宾语"
+    ],
+    [
+     36,
+     "subject · 主语"
+    ]
+   ]
+  },
+  "39": {
+   "w": "our",
+   "pos": "det",
+   "posL": "Possessive Determiner · 形容词性物主代词",
+   "ipa": "/ˈaʊə/",
+   "mean": "我们的",
+   "se": "限定词",
+   "lk": [
+    [
+     40,
+     "object of a preposition · 介词宾语"
+    ]
+   ]
+  },
+  "40": {
+   "w": "school",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/skuːl/",
+   "mean": "学校",
+   "se": "介词宾语",
+   "lk": [
+    [
+     38,
+     "preposition · 介词"
+    ],
+    [
+     39,
+     "determiner · 限定词"
+    ]
+   ]
+  },
+  "41": {
+   "w": "are",
+   "pos": "verb",
+   "posL": "Linking Verb (Present Tense) · 系动词（一般现在时）",
+   "ipa": "/ɑː/",
+   "mean": "是",
+   "se": "系动词",
+   "lk": [
+    [
+     34,
+     "subject · 主语"
+    ],
+    [
+     36,
+     "subject · 主语"
+    ],
+    [
+     43,
+     "adverbial · 状语",
+     "as well",
+     "状语"
+    ]
+   ],
+   "wb": "后面省略了和前面相同的 proud of us；主语是 our coach and everyone else，所以用 are"
+  },
+  "42": {
+   "w": "as",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/əz/",
+   "mean": "（as well 也）",
+   "se": "状语",
+   "lk": [
+    [
+     43,
+     "adverbial · 状语",
+     "as well",
+     "状语"
+    ],
+    [
+     41,
+     "linking verb · 系动词"
+    ]
+   ],
+   "ch": "as well 也（放在句末）"
+  },
+  "43": {
+   "w": "well.”",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/wel/",
+   "mean": "（as well 也）",
+   "se": "状语",
+   "lk": [
+    [
+     42,
+     "adverbial · 状语",
+     "as well",
+     "状语"
+    ],
+    [
+     41,
+     "linking verb · 系动词"
+    ]
+   ],
+   "ch": "as well 也（放在句末）"
+  },
+  "44": {
+   "w": "Matt",
+   "pos": "noun",
+   "posL": "Proper Noun · 专有名词（人名）",
+   "ipa": "/mæt/",
+   "mean": "马特",
+   "se": "主语",
+   "lk": [
+    [
+     45,
+     "linking verb · 系动词"
+    ]
+   ]
+  },
+  "45": {
+   "w": "felt",
+   "pos": "verb",
+   "posL": "Linking Verb (Past Tense) · 系动词过去式",
+   "ipa": "/felt/",
+   "mean": "感觉",
+   "se": "系动词",
+   "lk": [
+    [
+     44,
+     "subject · 主语"
+    ],
+    [
+     48,
+     "predicative · 表语"
+    ]
+   ],
+   "wb": "feel → felt；这里 feel 是系动词，后面跟形容词"
+  },
+  "46": {
+   "w": "a",
+   "pos": "det",
+   "posL": "Indefinite Article · 不定冠词",
+   "ipa": "/ə/",
+   "mean": "（a bit 有点儿）",
+   "se": "状语",
+   "lk": [
+    [
+     47,
+     "adverbial · 状语",
+     "a bit",
+     "状语"
+    ],
+    [
+     48,
+     "predicative · 表语"
+    ]
+   ],
+   "ch": "a bit 有点儿；稍微"
+  },
+  "47": {
+   "w": "bit",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/bɪt/",
+   "mean": "（a bit 有点儿）",
+   "se": "状语",
+   "lk": [
+    [
+     46,
+     "adverbial · 状语",
+     "a bit",
+     "状语"
+    ],
+    [
+     48,
+     "predicative · 表语"
+    ]
+   ],
+   "ch": "a bit 有点儿；稍微",
+   "wb": "词汇表黑体词，要会用；a bit + 比较级：a bit better 好一点儿"
+  },
+  "48": {
+   "w": "better.",
+   "pos": "adj",
+   "posL": "Adjective (Comparative) · 形容词比较级",
+   "ipa": "/ˈbetə/",
+   "mean": "好一些的",
+   "se": "表语",
+   "lk": [
+    [
+     45,
+     "linking verb · 系动词"
+    ],
+    [
+     47,
+     "adverbial · 状语",
+     "a bit",
+     "状语"
+    ]
+   ],
+   "wb": "good → better → best"
+  },
+  "49": {
+   "w": "“Thanks,",
+   "pos": "interj",
+   "posL": "Interjection · 感叹词",
+   "ipa": "/θæŋks/",
+   "mean": "谢谢",
+   "se": "感叹语",
+   "lk": [
+    [
+     50,
+     "vocative · 呼语"
+    ]
+   ]
+  },
+  "50": {
+   "w": "Tom.",
+   "pos": "noun",
+   "posL": "Proper Noun · 专有名词（人名）",
+   "ipa": "/tɒm/",
+   "mean": "汤姆（Matt 在叫他）",
+   "se": "呼语",
+   "lk": [
+    [
+     49,
+     "exclamation · 感叹语"
+    ]
+   ]
+  },
+  "51": {
+   "w": "I",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/aɪ/",
+   "mean": "我（Matt）",
+   "se": "主语",
+   "lk": [
+    [
+     52,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "52": {
+   "w": "guess",
+   "pos": "verb",
+   "posL": "Verb (Present Tense) · 动词（一般现在时）",
+   "ipa": "/ɡes/",
+   "mean": "猜；想",
+   "se": "谓语",
+   "lk": [
+    [
+     51,
+     "subject · 主语"
+    ]
+   ],
+   "ch": "I guess … 我想……",
+   "wb": "后面是宾语从句（省略了 that）"
+  },
+  "53": {
+   "w": "it’s",
+   "pos": "pron",
+   "posL": "Pronoun + Linking Verb · 代词 + 系动词（it is 的缩写）",
+   "ipa": "/ɪts/",
+   "mean": "（它）是",
+   "se": "形式主语＋系动词",
+   "lk": [
+    [
+     57,
+     "real subject · 真正的主语",
+     "to lose",
+     "真正的主语"
+    ],
+    [
+     55,
+     "predicative · 表语"
+    ]
+   ],
+   "ch": "It’s hard to do sth 做某事很难",
+   "wb": "it 是形式主语，真正的主语是后面的 to lose"
+  },
+  "54": {
+   "w": "just",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/dʒʌst/",
+   "mean": "就是；真是",
+   "se": "状语",
+   "lk": [
+    [
+     55,
+     "predicative · 表语"
+    ]
+   ]
+  },
+  "55": {
+   "w": "hard",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/hɑːd/",
+   "mean": "难的",
+   "se": "表语",
+   "lk": [
+    [
+     53,
+     "formal subject · 形式主语"
+    ],
+    [
+     54,
+     "adverbial · 状语"
+    ]
+   ],
+   "ch": "It’s hard to do sth 做某事很难"
+  },
+  "56": {
+   "w": "to",
+   "pos": "part",
+   "posL": "Infinitive Marker · 不定式符号",
+   "ipa": "/tə/",
+   "mean": "（不定式符号）",
+   "se": "不定式",
+   "lk": [
+    [
+     57,
+     "real subject · 真正的主语",
+     "to lose",
+     "真正的主语"
+    ]
+   ]
+  },
+  "57": {
+   "w": "lose.”",
+   "pos": "verb",
+   "posL": "Verb · 动词原形（不定式）",
+   "ipa": "/luːz/",
+   "mean": "输",
+   "se": "真正的主语",
+   "lk": [
+    [
+     56,
+     "infinitive · 不定式"
+    ],
+    [
+     53,
+     "formal subject · 形式主语"
+    ]
+   ],
+   "wb": "lose → lost；反义词 win"
+  }
+ },
+ "p4": {
+  "0": {
+   "w": "“Hey,",
+   "pos": "interj",
+   "posL": "Interjection · 感叹词",
+   "ipa": "/heɪ/",
+   "mean": "嘿",
+   "se": "感叹语",
+   "lk": []
+  },
+  "1": {
+   "w": "you",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/juː/",
+   "mean": "你；（泛指）谁都",
+   "se": "主语",
+   "lk": [
+    [
+     2,
+     "modal verb · 情态动词"
+    ],
+    [
+     3,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "You can’t win them all. 不可能场场都赢",
+   "wb": "这里的 you 泛指任何人"
+  },
+  "2": {
+   "w": "can’t",
+   "pos": "aux",
+   "posL": "Modal Verb · 情态动词（cannot 的缩写）",
+   "ipa": "/kɑːnt/",
+   "mean": "不能",
+   "se": "情态动词",
+   "lk": [
+    [
+     3,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "You can’t win them all. 不可能场场都赢"
+  },
+  "3": {
+   "w": "win",
+   "pos": "verb",
+   "posL": "Verb · 动词原形",
+   "ipa": "/wɪn/",
+   "mean": "赢",
+   "se": "谓语",
+   "lk": [
+    [
+     1,
+     "subject · 主语"
+    ],
+    [
+     2,
+     "modal verb · 情态动词"
+    ],
+    [
+     5,
+     "object · 宾语",
+     "them all",
+     "宾语"
+    ]
+   ],
+   "ch": "You can’t win them all. 不可能场场都赢",
+   "wb": "习语线索：win（赢）+ them all（它们全部）＝不可能每一场都赢，谁都会输"
+  },
+  "4": {
+   "w": "them",
+   "pos": "pron",
+   "posL": "Object Pronoun · 宾格代词",
+   "ipa": "/ðəm/",
+   "mean": "它们（所有的比赛）",
+   "se": "宾语",
+   "lk": [
+    [
+     3,
+     "predicate · 谓语"
+    ],
+    [
+     5,
+     "appositive · 同位语"
+    ]
+   ],
+   "ch": "You can’t win them all. 不可能场场都赢"
+  },
+  "5": {
+   "w": "all,”",
+   "pos": "pron",
+   "posL": "Indefinite Pronoun · 不定代词",
+   "ipa": "/ɔːl/",
+   "mean": "全部",
+   "se": "同位语",
+   "lk": [
+    [
+     4,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "You can’t win them all. 不可能场场都赢",
+   "wb": "them all：all 说明 them 的全部"
+  },
+  "6": {
+   "w": "said",
+   "pos": "verb",
+   "posL": "Verb (Past Tense) · 动词过去式",
+   "ipa": "/sed/",
+   "mean": "说",
+   "se": "谓语",
+   "lk": [
+    [
+     7,
+     "subject · 主语"
+    ]
+   ],
+   "wb": "said Tom = Tom said"
+  },
+  "7": {
+   "w": "Tom.",
+   "pos": "noun",
+   "posL": "Proper Noun · 专有名词（人名）",
+   "ipa": "/tɒm/",
+   "mean": "汤姆",
+   "se": "主语",
+   "lk": [
+    [
+     6,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "8": {
+   "w": "“It’s",
+   "pos": "pron",
+   "posL": "Pronoun + Linking Verb · 代词 + 系动词（it is 的缩写）",
+   "ipa": "/ɪts/",
+   "mean": "（它）是",
+   "se": "形式主语＋系动词",
+   "lk": [
+    [
+     12,
+     "real subject · 真正的主语",
+     "to learn from your mistakes",
+     "真正的主语"
+    ],
+    [
+     10,
+     "predicative · 表语",
+     "more important",
+     "表语"
+    ]
+   ],
+   "wb": "it 是形式主语，真正的主语是后面的 to learn from your mistakes"
+  },
+  "9": {
+   "w": "more",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/mɔː/",
+   "mean": "更",
+   "se": "状语",
+   "lk": [
+    [
+     10,
+     "predicative · 表语"
+    ]
+   ],
+   "wb": "more important：important 的比较级"
+  },
+  "10": {
+   "w": "important",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/ɪmˈpɔːtnt/",
+   "mean": "重要的",
+   "se": "表语",
+   "lk": [
+    [
+     8,
+     "formal subject · 形式主语"
+    ],
+    [
+     9,
+     "adverbial · 状语"
+    ]
+   ]
+  },
+  "11": {
+   "w": "to",
+   "pos": "part",
+   "posL": "Infinitive Marker · 不定式符号",
+   "ipa": "/tə/",
+   "mean": "（不定式符号）",
+   "se": "不定式",
+   "lk": [
+    [
+     12,
+     "real subject · 真正的主语",
+     "to learn from your mistakes",
+     "真正的主语"
+    ]
+   ]
+  },
+  "12": {
+   "w": "learn",
+   "pos": "verb",
+   "posL": "Verb · 动词原形（不定式）",
+   "ipa": "/lɜːn/",
+   "mean": "学；吸取（教训）",
+   "se": "真正的主语",
+   "lk": [
+    [
+     11,
+     "infinitive · 不定式"
+    ],
+    [
+     13,
+     "preposition · 介词"
+    ],
+    [
+     15,
+     "object of a preposition · 介词宾语",
+     "your mistakes",
+     "介词宾语"
+    ],
+    [
+     8,
+     "formal subject · 形式主语"
+    ]
+   ],
+   "ch": "learn from one’s mistakes 从错误中吸取教训"
+  },
+  "13": {
+   "w": "from",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/frəm/",
+   "mean": "从",
+   "se": "介词",
+   "lk": [
+    [
+     15,
+     "object of a preposition · 介词宾语",
+     "your mistakes",
+     "介词宾语"
+    ],
+    [
+     12,
+     "real subject · 真正的主语"
+    ]
+   ],
+   "ch": "learn from one’s mistakes 从错误中吸取教训"
+  },
+  "14": {
+   "w": "your",
+   "pos": "det",
+   "posL": "Possessive Determiner · 形容词性物主代词",
+   "ipa": "/jɔː/",
+   "mean": "你的",
+   "se": "限定词",
+   "lk": [
+    [
+     15,
+     "object of a preposition · 介词宾语"
+    ]
+   ]
+  },
+  "15": {
+   "w": "mistakes",
+   "pos": "noun",
+   "posL": "Noun (Plural) · 可数名词复数",
+   "ipa": "/mɪˈsteɪks/",
+   "mean": "错误",
+   "se": "介词宾语",
+   "lk": [
+    [
+     13,
+     "preposition · 介词"
+    ],
+    [
+     14,
+     "determiner · 限定词"
+    ]
+   ]
+  },
+  "16": {
+   "w": "so",
+   "pos": "conj",
+   "posL": "Subordinating Conjunction · 从属连词",
+   "ipa": "/səʊ/",
+   "mean": "以便；为了（so that）",
+   "se": "连词",
+   "lk": [
+    [
+     17,
+     "conjunction · 连词",
+     "so that",
+     "连词"
+    ],
+    [
+     20,
+     "purpose adverbial · 目的状语",
+     "so that you don’t repeat them in future",
+     "目的状语"
+    ]
+   ],
+   "ch": "so that … 以便；为的是",
+   "wb": "so that 引导目的状语从句：学到教训，是为了将来不再犯"
+  },
+  "17": {
+   "w": "that",
+   "pos": "conj",
+   "posL": "Subordinating Conjunction · 从属连词",
+   "ipa": "/ðət/",
+   "mean": "（so that 以便）",
+   "se": "连词",
+   "lk": [
+    [
+     16,
+     "conjunction · 连词",
+     "so that",
+     "连词"
+    ],
+    [
+     20,
+     "purpose adverbial · 目的状语",
+     "so that you don’t repeat them in future",
+     "目的状语"
+    ]
+   ],
+   "ch": "so that … 以便；为的是"
+  },
+  "18": {
+   "w": "you",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/juː/",
+   "mean": "你",
+   "se": "主语",
+   "lk": [
+    [
+     19,
+     "auxiliary verb · 助动词"
+    ],
+    [
+     20,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "19": {
+   "w": "don’t",
+   "pos": "aux",
+   "posL": "Auxiliary Verb · 助动词（do not 的缩写）",
+   "ipa": "/dəʊnt/",
+   "mean": "不（构成否定）",
+   "se": "助动词",
+   "lk": [
+    [
+     20,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "20": {
+   "w": "repeat",
+   "pos": "verb",
+   "posL": "Verb · 动词原形",
+   "ipa": "/rɪˈpiːt/",
+   "mean": "重复；再犯",
+   "se": "谓语",
+   "lk": [
+    [
+     18,
+     "subject · 主语"
+    ],
+    [
+     19,
+     "auxiliary verb · 助动词"
+    ],
+    [
+     21,
+     "object · 宾语"
+    ],
+    [
+     23,
+     "time adverbial · 时间状语",
+     "in future",
+     "时间状语"
+    ]
+   ],
+   "wb": "词汇表黑体词，要会用"
+  },
+  "21": {
+   "w": "them",
+   "pos": "pron",
+   "posL": "Object Pronoun · 宾格代词",
+   "ipa": "/ðəm/",
+   "mean": "它们（那些错误）",
+   "se": "宾语",
+   "lk": [
+    [
+     20,
+     "predicate · 谓语"
+    ],
+    [
+     15,
+     "referent · 指代对象"
+    ]
+   ]
+  },
+  "22": {
+   "w": "in",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/ɪn/",
+   "mean": "在（in future 今后）",
+   "se": "介词",
+   "lk": [
+    [
+     23,
+     "time adverbial · 时间状语",
+     "in future",
+     "时间状语"
+    ]
+   ],
+   "ch": "in future 今后；将来"
+  },
+  "23": {
+   "w": "future.",
+   "pos": "noun",
+   "posL": "Noun (Uncountable) · 不可数名词",
+   "ipa": "/ˈfjuːtʃə/",
+   "mean": "将来",
+   "se": "介词宾语",
+   "lk": [
+    [
+     22,
+     "preposition · 介词"
+    ]
+   ],
+   "ch": "in future 今后；将来"
+  },
+  "24": {
+   "w": "We’ll",
+   "pos": "pron",
+   "posL": "Pronoun + Auxiliary Verb · 代词 + 助动词（we will 的缩写）",
+   "ipa": "/wiːl/",
+   "mean": "我们会",
+   "se": "主语＋情态动词",
+   "lk": [
+    [
+     25,
+     "predicate · 谓语"
+    ]
+   ],
+   "wb": "will 表示将来"
+  },
+  "25": {
+   "w": "keep",
+   "pos": "verb",
+   "posL": "Verb · 动词原形",
+   "ipa": "/kiːp/",
+   "mean": "继续；一直（做）",
+   "se": "谓语",
+   "lk": [
+    [
+     24,
+     "subject · 主语"
+    ],
+    [
+     26,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "keep doing sth 一直做某事"
+  },
+  "26": {
+   "w": "working",
+   "pos": "verb",
+   "posL": "Gerund · 动名词",
+   "ipa": "/ˈwɜːkɪŋ/",
+   "mean": "努力；干",
+   "se": "宾语",
+   "lk": [
+    [
+     25,
+     "predicate · 谓语"
+    ],
+    [
+     27,
+     "adverbial · 状语"
+    ]
+   ],
+   "ch": "keep working 继续努力",
+   "wb": "keep 后面接动词 -ing 形式"
+  },
+  "27": {
+   "w": "together",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/təˈɡeðə/",
+   "mean": "一起",
+   "se": "状语",
+   "lk": [
+    [
+     26,
+     "object · 宾语"
+    ]
+   ]
+  },
+  "28": {
+   "w": "as",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/əz/",
+   "mean": "作为",
+   "se": "介词",
+   "lk": [
+    [
+     30,
+     "object of a preposition · 介词宾语",
+     "a team",
+     "介词宾语"
+    ],
+    [
+     26,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "as a team 作为一个团队"
+  },
+  "29": {
+   "w": "a",
+   "pos": "det",
+   "posL": "Indefinite Article · 不定冠词",
+   "ipa": "/ə/",
+   "mean": "一个",
+   "se": "冠词",
+   "lk": [
+    [
+     30,
+     "object of a preposition · 介词宾语"
+    ]
+   ]
+  },
+  "30": {
+   "w": "team.",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/tiːm/",
+   "mean": "团队；队",
+   "se": "介词宾语",
+   "lk": [
+    [
+     28,
+     "preposition · 介词"
+    ],
+    [
+     29,
+     "article · 冠词"
+    ]
+   ]
+  },
+  "31": {
+   "w": "One",
+   "pos": "pron",
+   "posL": "Indefinite Pronoun · 不定代词",
+   "ipa": "/wʌn/",
+   "mean": "一个人（每个人）",
+   "se": "主语",
+   "lk": [
+    [
+     32,
+     "preposition · 介词"
+    ],
+    [
+     33,
+     "object of a preposition · 介词宾语"
+    ]
+   ],
+   "ch": "One for all, and all for one. 人人为我，我为人人（一人为大家，大家为一人）",
+   "wb": "省略句：One (is) for all, and all (are) for one. 一句团队的口号"
+  },
+  "32": {
+   "w": "for",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/fɔː/",
+   "mean": "为了",
+   "se": "介词",
+   "lk": [
+    [
+     33,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     31,
+     "subject · 主语"
+    ]
+   ],
+   "ch": "One for all, and all for one. 人人为我，我为人人（一人为大家，大家为一人）"
+  },
+  "33": {
+   "w": "all,",
+   "pos": "pron",
+   "posL": "Indefinite Pronoun · 不定代词",
+   "ipa": "/ɔːl/",
+   "mean": "大家",
+   "se": "介词宾语",
+   "lk": [
+    [
+     32,
+     "preposition · 介词"
+    ]
+   ],
+   "ch": "One for all, and all for one. 人人为我，我为人人（一人为大家，大家为一人）"
+  },
+  "34": {
+   "w": "and",
+   "pos": "conj",
+   "posL": "Coordinating Conjunction · 并列连词",
+   "ipa": "/ənd/",
+   "mean": "和；而且",
+   "se": "连词",
+   "lk": [
+    [
+     31,
+     "subject · 主语"
+    ],
+    [
+     35,
+     "subject · 主语"
+    ]
+   ],
+   "ch": "One for all, and all for one. 人人为我，我为人人（一人为大家，大家为一人）"
+  },
+  "35": {
+   "w": "all",
+   "pos": "pron",
+   "posL": "Indefinite Pronoun · 不定代词",
+   "ipa": "/ɔːl/",
+   "mean": "大家",
+   "se": "主语",
+   "lk": [
+    [
+     36,
+     "preposition · 介词"
+    ],
+    [
+     37,
+     "object of a preposition · 介词宾语"
+    ]
+   ],
+   "ch": "One for all, and all for one. 人人为我，我为人人（一人为大家，大家为一人）",
+   "wb": "省略句：One (is) for all, and all (are) for one. 一句团队的口号"
+  },
+  "36": {
+   "w": "for",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/fɔː/",
+   "mean": "为了",
+   "se": "介词",
+   "lk": [
+    [
+     37,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     35,
+     "subject · 主语"
+    ]
+   ],
+   "ch": "One for all, and all for one. 人人为我，我为人人（一人为大家，大家为一人）"
+  },
+  "37": {
+   "w": "one,",
+   "pos": "pron",
+   "posL": "Indefinite Pronoun · 不定代词",
+   "ipa": "/wʌn/",
+   "mean": "一个人（每个人）",
+   "se": "介词宾语",
+   "lk": [
+    [
+     36,
+     "preposition · 介词"
+    ]
+   ],
+   "ch": "One for all, and all for one. 人人为我，我为人人（一人为大家，大家为一人）"
+  },
+  "38": {
+   "w": "right?”",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/raɪt/",
+   "mean": "对吧？（加在句末问对方）",
+   "se": "独立成分",
+   "lk": [],
+   "wb": "句末加 right? 让对方表示同意"
+  },
+  "39": {
+   "w": "“You’re",
+   "pos": "pron",
+   "posL": "Pronoun + Linking Verb · 代词 + 系动词（you are 的缩写）",
+   "ipa": "/jɔː/",
+   "mean": "你是",
+   "se": "主语＋系动词",
+   "lk": [
+    [
+     40,
+     "predicative · 表语"
+    ]
+   ]
+  },
+  "40": {
+   "w": "right.",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/raɪt/",
+   "mean": "对的；正确的",
+   "se": "表语",
+   "lk": [
+    [
+     39,
+     "subject · 主语"
+    ]
+   ]
+  },
+  "41": {
+   "w": "If",
+   "pos": "conj",
+   "posL": "Subordinating Conjunction · 从属连词",
+   "ipa": "/ɪf/",
+   "mean": "如果",
+   "se": "连词",
+   "lk": [
+    [
+     44,
+     "adverbial clause · 状语从句",
+     "If we pull together",
+     "状语从句"
+    ],
+    [
+     46,
+     "modal verb · 情态动词"
+    ]
+   ],
+   "wb": "if 引导条件状语从句：从句用一般现在时（pull），主句说那样就会怎样（should win）"
+  },
+  "42": {
+   "w": "we",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/wiː/",
+   "mean": "我们（全队）",
+   "se": "主语",
+   "lk": [
+    [
+     43,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "43": {
+   "w": "pull",
+   "pos": "verb",
+   "posL": "Verb · 动词原形",
+   "ipa": "/pʊl/",
+   "mean": "拉（pull together 齐心协力）",
+   "se": "谓语",
+   "lk": [
+    [
+     42,
+     "subject · 主语"
+    ],
+    [
+     44,
+     "adverbial · 状语"
+    ]
+   ],
+   "ch": "pull together 齐心协力；通力合作",
+   "wb": "习语线索：pull（拉）+ together（一起）＝大家往一个方向用力"
+  },
+  "44": {
+   "w": "together,",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/təˈɡeðə/",
+   "mean": "一起",
+   "se": "状语",
+   "lk": [
+    [
+     43,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "pull together 齐心协力；通力合作"
+  },
+  "45": {
+   "w": "we",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/wiː/",
+   "mean": "我们",
+   "se": "主语",
+   "lk": [
+    [
+     46,
+     "modal verb · 情态动词"
+    ],
+    [
+     47,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "46": {
+   "w": "should",
+   "pos": "aux",
+   "posL": "Modal Verb · 情态动词",
+   "ipa": "/ʃʊd/",
+   "mean": "应该（会）",
+   "se": "情态动词",
+   "lk": [
+    [
+     47,
+     "predicate · 谓语"
+    ]
+   ],
+   "wb": "should 在这里表示推测：照理应该会……"
+  },
+  "47": {
+   "w": "win",
+   "pos": "verb",
+   "posL": "Verb · 动词原形",
+   "ipa": "/wɪn/",
+   "mean": "赢",
+   "se": "谓语",
+   "lk": [
+    [
+     45,
+     "subject · 主语"
+    ],
+    [
+     46,
+     "modal verb · 情态动词"
+    ],
+    [
+     49,
+     "time adverbial · 时间状语",
+     "next time",
+     "时间状语"
+    ]
+   ]
+  },
+  "48": {
+   "w": "next",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/nekst/",
+   "mean": "下一个；下次的",
+   "se": "定语",
+   "lk": [
+    [
+     49,
+     "time adverbial · 时间状语"
+    ]
+   ],
+   "ch": "next time 下一次"
+  },
+  "49": {
+   "w": "time,”",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/taɪm/",
+   "mean": "次；回",
+   "se": "时间状语",
+   "lk": [
+    [
+     47,
+     "predicate · 谓语"
+    ],
+    [
+     48,
+     "attribute · 定语"
+    ]
+   ],
+   "ch": "next time 下一次"
+  },
+  "50": {
+   "w": "Matt",
+   "pos": "noun",
+   "posL": "Proper Noun · 专有名词（人名）",
+   "ipa": "/mæt/",
+   "mean": "马特",
+   "se": "主语",
+   "lk": [
+    [
+     51,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "51": {
+   "w": "smiled.",
+   "pos": "verb",
+   "posL": "Verb (Past Tense) · 动词过去式",
+   "ipa": "/smaɪld/",
+   "mean": "微笑",
+   "se": "谓语",
+   "lk": [
+    [
+     50,
+     "subject · 主语"
+    ]
+   ],
+   "wb": "“…,” Matt smiled.：他一边说一边笑"
+  },
+  "52": {
+   "w": "He",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/hiː/",
+   "mean": "他（Matt）",
+   "se": "主语",
+   "lk": [
+    [
+     53,
+     "linking verb · 系动词"
+    ]
+   ]
+  },
+  "53": {
+   "w": "was",
+   "pos": "verb",
+   "posL": "Linking Verb (Past Tense) · 系动词过去式",
+   "ipa": "/wɒz/",
+   "mean": "是",
+   "se": "系动词",
+   "lk": [
+    [
+     52,
+     "subject · 主语"
+    ],
+    [
+     54,
+     "predicative · 表语"
+    ]
+   ]
+  },
+  "54": {
+   "w": "lucky",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/ˈlʌki/",
+   "mean": "幸运的",
+   "se": "表语",
+   "lk": [
+    [
+     53,
+     "linking verb · 系动词"
+    ],
+    [
+     56,
+     "adverbial · 状语",
+     "to have a friend like Tom",
+     "状语"
+    ]
+   ],
+   "ch": "be lucky to do sth 做某事很幸运"
+  },
+  "55": {
+   "w": "to",
+   "pos": "part",
+   "posL": "Infinitive Marker · 不定式符号",
+   "ipa": "/tə/",
+   "mean": "（不定式符号）",
+   "se": "不定式",
+   "lk": [
+    [
+     56,
+     "adverbial · 状语",
+     "to have a friend like Tom",
+     "状语"
+    ]
+   ]
+  },
+  "56": {
+   "w": "have",
+   "pos": "verb",
+   "posL": "Verb · 动词原形（不定式）",
+   "ipa": "/hæv/",
+   "mean": "有",
+   "se": "状语",
+   "lk": [
+    [
+     55,
+     "infinitive · 不定式"
+    ],
+    [
+     58,
+     "object · 宾语",
+     "a friend",
+     "宾语"
+    ],
+    [
+     54,
+     "predicative · 表语"
+    ]
+   ],
+   "wb": "to have …：说明他为什么幸运"
+  },
+  "57": {
+   "w": "a",
+   "pos": "det",
+   "posL": "Indefinite Article · 不定冠词",
+   "ipa": "/ə/",
+   "mean": "一个",
+   "se": "冠词",
+   "lk": [
+    [
+     58,
+     "object · 宾语"
+    ]
+   ]
+  },
+  "58": {
+   "w": "friend",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/frend/",
+   "mean": "朋友",
+   "se": "宾语",
+   "lk": [
+    [
+     56,
+     "adverbial · 状语"
+    ],
+    [
+     57,
+     "article · 冠词"
+    ],
+    [
+     60,
+     "attribute · 定语",
+     "like Tom",
+     "定语"
+    ]
+   ]
+  },
+  "59": {
+   "w": "like",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/laɪk/",
+   "mean": "像",
+   "se": "介词",
+   "lk": [
+    [
+     60,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     58,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "a friend like Tom 像 Tom 这样的朋友"
+  },
+  "60": {
+   "w": "Tom!",
+   "pos": "noun",
+   "posL": "Proper Noun · 专有名词（人名）",
+   "ipa": "/tɒm/",
+   "mean": "汤姆",
+   "se": "介词宾语",
+   "lk": [
+    [
+     59,
+     "preposition · 介词"
+    ]
+   ]
+  }
+ }
+}

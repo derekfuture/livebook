@@ -1,0 +1,5359 @@
+{
+ "p1": {
+  "0": {
+   "w": "“Cooking",
+   "pos": "noun",
+   "posL": "Gerund · 动名词",
+   "ipa": "/ˈkʊkɪŋ/",
+   "mean": "做饭",
+   "se": "主语",
+   "lk": [
+    [
+     1,
+     "linking verb · 系动词"
+    ],
+    [
+     4,
+     "predicative · 表语",
+     "love made visible",
+     "表语"
+    ]
+   ],
+   "ch": "cook（做饭）+ -ing → cooking 做饭这件事（动名词作主语）"
+  },
+  "1": {
+   "w": "is",
+   "pos": "verb",
+   "posL": "Linking Verb (Present Tense) · 系动词（一般现在时）",
+   "ipa": "/ɪz/",
+   "mean": "是",
+   "se": "系动词",
+   "lk": [
+    [
+     0,
+     "subject · 主语"
+    ],
+    [
+     2,
+     "predicative · 表语"
+    ]
+   ]
+  },
+  "2": {
+   "w": "love",
+   "pos": "noun",
+   "posL": "Noun (Uncountable) · 不可数名词",
+   "ipa": "/lʌv/",
+   "mean": "爱",
+   "se": "表语",
+   "lk": [
+    [
+     1,
+     "linking verb · 系动词"
+    ],
+    [
+     4,
+     "attribute · 定语",
+     "made visible",
+     "定语"
+    ]
+   ],
+   "ch": "love made visible 变得看得见的爱（made visible 从后面修饰 love）"
+  },
+  "3": {
+   "w": "made",
+   "pos": "verb",
+   "posL": "Past Participle · 过去分词",
+   "ipa": "/meɪd/",
+   "mean": "使……（变得）",
+   "se": "定语",
+   "lk": [
+    [
+     2,
+     "predicative · 表语"
+    ],
+    [
+     4,
+     "attribute · 定语",
+     "made visible",
+     "定语"
+    ]
+   ],
+   "ch": "make sth visible 使某物看得见；made visible 是过去分词短语，放在 love 后面作定语",
+   "wb": "make → made → made"
+  },
+  "4": {
+   "w": "visible.”",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/ˈvɪzəbl/",
+   "mean": "看得见的",
+   "se": "主语补足语",
+   "lk": [
+    [
+     3,
+     "attribute · 定语"
+    ],
+    [
+     4,
+     "attribute · 定语",
+     "made visible",
+     "定语"
+    ]
+   ],
+   "ch": "love made visible = love that is made visible：visible 补充说明被“变得”怎样的 love，作主语补足语；made visible 整组作 love 的定语",
+   "wb": "vis（看）+ -ible（能……的）→ visible 看得见的"
+  },
+  "5": {
+   "w": "That",
+   "pos": "pron",
+   "posL": "Demonstrative Pronoun · 指示代词",
+   "ipa": "/ðæt/",
+   "mean": "那（指上一句那句话）",
+   "se": "主语",
+   "lk": [
+    [
+     6,
+     "linking verb · 系动词"
+    ],
+    [
+     4,
+     "referent · 指代对象",
+     "Cooking is love made visible",
+     "指代对象"
+    ]
+   ]
+  },
+  "6": {
+   "w": "is",
+   "pos": "verb",
+   "posL": "Linking Verb (Present Tense) · 系动词（一般现在时）",
+   "ipa": "/ɪz/",
+   "mean": "是",
+   "se": "系动词",
+   "lk": [
+    [
+     5,
+     "subject · 主语"
+    ],
+    [
+     12,
+     "predicative clause · 表语从句",
+     "what my grandmother always told me",
+     "表语从句"
+    ]
+   ]
+  },
+  "7": {
+   "w": "what",
+   "pos": "pron",
+   "posL": "Conjunctive Pronoun · 连接代词（引导名词性从句）",
+   "ipa": "/wɒt/",
+   "mean": "……的话（所……的）",
+   "se": "直接宾语",
+   "lk": [
+    [
+     12,
+     "predicative clause · 表语从句",
+     "what my grandmother always told me",
+     "表语从句"
+    ],
+    [
+     11,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "what 引导表语从句：what my grandmother always told me 奶奶总对我说的话（what 在从句里作 told 的直接宾语）"
+  },
+  "8": {
+   "w": "my",
+   "pos": "det",
+   "posL": "Possessive Determiner · 形容词性物主代词",
+   "ipa": "/maɪ/",
+   "mean": "我的",
+   "se": "限定词",
+   "lk": [
+    [
+     9,
+     "subject · 主语"
+    ]
+   ]
+  },
+  "9": {
+   "w": "grandmother",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/ˈɡrænmʌðə/",
+   "mean": "奶奶",
+   "se": "主语",
+   "lk": [
+    [
+     8,
+     "determiner · 限定词"
+    ],
+    [
+     11,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "奶奶（grandmother 指父亲或母亲的妈妈，画面里画成奶奶）"
+  },
+  "10": {
+   "w": "always",
+   "pos": "adv",
+   "posL": "Adverb of Frequency · 频度副词",
+   "ipa": "/ˈɔːlweɪz/",
+   "mean": "总是",
+   "se": "状语",
+   "lk": [
+    [
+     11,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "always 放在实义动词前面：always told 总是说"
+  },
+  "11": {
+   "w": "told",
+   "pos": "verb",
+   "posL": "Verb (Past Tense) · 动词（一般过去时）",
+   "ipa": "/təʊld/",
+   "mean": "告诉；对……说",
+   "se": "谓语",
+   "lk": [
+    [
+     9,
+     "subject · 主语"
+    ],
+    [
+     12,
+     "indirect object · 间接宾语"
+    ],
+    [
+     7,
+     "direct object · 直接宾语"
+    ]
+   ],
+   "ch": "tell sb sth 告诉某人某事",
+   "wb": "tell → told → told"
+  },
+  "12": {
+   "w": "me.",
+   "pos": "pron",
+   "posL": "Object Pronoun · 宾格代词",
+   "ipa": "/miː/",
+   "mean": "我",
+   "se": "间接宾语",
+   "lk": [
+    [
+     11,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "13": {
+   "w": "Thanks",
+   "pos": "prep",
+   "posL": "Phrasal Preposition · 短语介词（thanks to）",
+   "ipa": "/θæŋks/",
+   "mean": "多亏；由于",
+   "se": "介词",
+   "lk": [
+    [
+     14,
+     "preposition · 介词"
+    ],
+    [
+     15,
+     "reason adverbial · 原因状语",
+     "Thanks to her",
+     "原因状语"
+    ]
+   ],
+   "ch": "thanks to sb/sth 多亏了……；由于……"
+  },
+  "14": {
+   "w": "to",
+   "pos": "prep",
+   "posL": "Phrasal Preposition · 短语介词（thanks to）",
+   "ipa": "/tə/",
+   "mean": "（thanks to 多亏了）",
+   "se": "介词",
+   "lk": [
+    [
+     15,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     15,
+     "reason adverbial · 原因状语",
+     "Thanks to her",
+     "原因状语"
+    ]
+   ],
+   "ch": "thanks to sb/sth 多亏了……；由于……"
+  },
+  "15": {
+   "w": "her,",
+   "pos": "pron",
+   "posL": "Object Pronoun · 宾格代词",
+   "ipa": "/hɜː/",
+   "mean": "她（奶奶）",
+   "se": "介词宾语",
+   "lk": [
+    [
+     14,
+     "preposition · 介词"
+    ],
+    [
+     9,
+     "referent · 指代对象",
+     "grandmother",
+     "指代对象"
+    ]
+   ]
+  },
+  "16": {
+   "w": "I",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/aɪ/",
+   "mean": "我",
+   "se": "主语",
+   "lk": [
+    [
+     17,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "17": {
+   "w": "love",
+   "pos": "verb",
+   "posL": "Verb (Present Tense) · 动词（一般现在时）",
+   "ipa": "/lʌv/",
+   "mean": "热爱；很喜欢",
+   "se": "谓语",
+   "lk": [
+    [
+     16,
+     "subject · 主语"
+    ],
+    [
+     18,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "love doing sth 热爱做某事"
+  },
+  "18": {
+   "w": "cooking.",
+   "pos": "noun",
+   "posL": "Gerund · 动名词",
+   "ipa": "/ˈkʊkɪŋ/",
+   "mean": "做饭",
+   "se": "宾语",
+   "lk": [
+    [
+     17,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "19": {
+   "w": "It’s",
+   "pos": "pron",
+   "posL": "Pronoun + be · it is 的缩写",
+   "ipa": "/ɪts/",
+   "mean": "它是（It 指做饭）",
+   "se": "主语＋系动词",
+   "lk": [
+    [
+     22,
+     "predicative · 表语",
+     "a great way",
+     "表语"
+    ],
+    [
+     18,
+     "referent · 指代对象",
+     "cooking",
+     "指代对象"
+    ]
+   ],
+   "ch": "It’s = It is；It 指前面说的 cooking"
+  },
+  "20": {
+   "w": "a",
+   "pos": "det",
+   "posL": "Indefinite Article · 不定冠词",
+   "ipa": "/ə/",
+   "mean": "一（种）",
+   "se": "冠词",
+   "lk": [
+    [
+     22,
+     "predicative · 表语"
+    ]
+   ]
+  },
+  "21": {
+   "w": "great",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/ɡreɪt/",
+   "mean": "很好的",
+   "se": "定语",
+   "lk": [
+    [
+     22,
+     "predicative · 表语"
+    ]
+   ]
+  },
+  "22": {
+   "w": "way",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/weɪ/",
+   "mean": "方式；方法",
+   "se": "表语",
+   "lk": [
+    [
+     19,
+     "subject + linking verb · 主语＋系动词"
+    ],
+    [
+     21,
+     "attribute · 定语"
+    ],
+    [
+     30,
+     "attribute · 定语",
+     "for me to share my love with others",
+     "定语"
+    ]
+   ],
+   "ch": "a way (for sb) to do sth （某人）做某事的方式"
+  },
+  "23": {
+   "w": "for",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/fə/",
+   "mean": "（for me 由我来……）",
+   "se": "介词",
+   "lk": [
+    [
+     24,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     30,
+     "attribute · 定语",
+     "for me to share my love with others",
+     "定语"
+    ]
+   ],
+   "ch": "for sb to do sth：for me 说明是谁来 share"
+  },
+  "24": {
+   "w": "me",
+   "pos": "pron",
+   "posL": "Object Pronoun · 宾格代词",
+   "ipa": "/miː/",
+   "mean": "我",
+   "se": "介词宾语",
+   "lk": [
+    [
+     23,
+     "preposition · 介词"
+    ]
+   ]
+  },
+  "25": {
+   "w": "to",
+   "pos": "part",
+   "posL": "Infinitive Marker · 不定式符号",
+   "ipa": "/tə/",
+   "mean": "（不定式符号，后面跟动词原形）",
+   "se": "不定式",
+   "lk": [
+    [
+     26,
+     "attribute · 定语"
+    ],
+    [
+     30,
+     "attribute · 定语",
+     "for me to share my love with others",
+     "定语"
+    ]
+   ]
+  },
+  "26": {
+   "w": "share",
+   "pos": "verb",
+   "posL": "Verb · 动词原形（跟在 to 后面）",
+   "ipa": "/ʃeə/",
+   "mean": "分享",
+   "se": "定语",
+   "lk": [
+    [
+     25,
+     "infinitive · 不定式"
+    ],
+    [
+     28,
+     "object · 宾语"
+    ],
+    [
+     29,
+     "preposition · 介词"
+    ],
+    [
+     30,
+     "attribute · 定语",
+     "for me to share my love with others",
+     "定语"
+    ]
+   ],
+   "ch": "share sth with sb 和某人分享某物；to share … 修饰 way"
+  },
+  "27": {
+   "w": "my",
+   "pos": "det",
+   "posL": "Possessive Determiner · 形容词性物主代词",
+   "ipa": "/maɪ/",
+   "mean": "我的",
+   "se": "限定词",
+   "lk": [
+    [
+     28,
+     "object · 宾语"
+    ]
+   ]
+  },
+  "28": {
+   "w": "love",
+   "pos": "noun",
+   "posL": "Noun (Uncountable) · 不可数名词",
+   "ipa": "/lʌv/",
+   "mean": "爱",
+   "se": "宾语",
+   "lk": [
+    [
+     27,
+     "determiner · 限定词"
+    ],
+    [
+     26,
+     "attribute · 定语"
+    ]
+   ],
+   "ch": "share my love with others 把我的爱分享给别人"
+  },
+  "29": {
+   "w": "with",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/wɪð/",
+   "mean": "和；给",
+   "se": "介词",
+   "lk": [
+    [
+     30,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     26,
+     "attribute · 定语"
+    ]
+   ],
+   "ch": "share … with … 和……分享……"
+  },
+  "30": {
+   "w": "others.",
+   "pos": "pron",
+   "posL": "Indefinite Pronoun · 不定代词",
+   "ipa": "/ˈʌðəz/",
+   "mean": "别人",
+   "se": "介词宾语",
+   "lk": [
+    [
+     29,
+     "preposition · 介词"
+    ]
+   ],
+   "ch": "others = other people 别人（这里是我的家人）"
+  },
+  "31": {
+   "w": "Every",
+   "pos": "conj",
+   "posL": "Conjunction · 连词（every time 每次……的时候）",
+   "ipa": "/ˈevri/",
+   "mean": "每次（……的时候）",
+   "se": "连词",
+   "lk": [
+    [
+     32,
+     "conjunction · 连词"
+    ],
+    [
+     37,
+     "adverbial clause · 状语从句",
+     "Every time I sit at the table",
+     "状语从句"
+    ]
+   ],
+   "ch": "every time + 句子：每次……的时候（every time 在这里像连词一样引出从句）"
+  },
+  "32": {
+   "w": "time",
+   "pos": "conj",
+   "posL": "Conjunction · 连词（every time 每次……的时候）",
+   "ipa": "/taɪm/",
+   "mean": "（every time 每次……的时候）",
+   "se": "连词",
+   "lk": [
+    [
+     31,
+     "conjunction · 连词"
+    ],
+    [
+     37,
+     "adverbial clause · 状语从句",
+     "Every time I sit at the table",
+     "状语从句"
+    ]
+   ],
+   "ch": "every time + 句子：每次……的时候（every time 在这里像连词一样引出从句）"
+  },
+  "33": {
+   "w": "I",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/aɪ/",
+   "mean": "我",
+   "se": "主语",
+   "lk": [
+    [
+     34,
+     "predicate · 谓语"
+    ],
+    [
+     37,
+     "adverbial clause · 状语从句",
+     "Every time I sit at the table",
+     "状语从句"
+    ]
+   ]
+  },
+  "34": {
+   "w": "sit",
+   "pos": "verb",
+   "posL": "Verb (Present Tense) · 动词（一般现在时）",
+   "ipa": "/sɪt/",
+   "mean": "坐",
+   "se": "谓语",
+   "lk": [
+    [
+     33,
+     "subject · 主语"
+    ],
+    [
+     37,
+     "place adverbial · 地点状语",
+     "at the table",
+     "地点状语"
+    ]
+   ],
+   "ch": "sit at the table 坐在饭桌边（坐下来吃饭）"
+  },
+  "35": {
+   "w": "at",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/ət/",
+   "mean": "在……旁边",
+   "se": "介词",
+   "lk": [
+    [
+     37,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     37,
+     "place adverbial · 地点状语",
+     "at the table",
+     "地点状语"
+    ]
+   ],
+   "ch": "at the table 在饭桌边"
+  },
+  "36": {
+   "w": "the",
+   "pos": "det",
+   "posL": "Definite Article · 定冠词",
+   "ipa": "/ðə/",
+   "mean": "（定冠词）",
+   "se": "冠词",
+   "lk": [
+    [
+     37,
+     "object of a preposition · 介词宾语"
+    ]
+   ]
+  },
+  "37": {
+   "w": "table,",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/ˈteɪbl/",
+   "mean": "饭桌",
+   "se": "介词宾语",
+   "lk": [
+    [
+     35,
+     "preposition · 介词"
+    ],
+    [
+     36,
+     "article · 冠词"
+    ]
+   ]
+  },
+  "38": {
+   "w": "after",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/ˈɑːftə/",
+   "mean": "在……以后",
+   "se": "介词",
+   "lk": [
+    [
+     39,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     42,
+     "time adverbial · 时间状语",
+     "after cooking for my family",
+     "时间状语"
+    ]
+   ],
+   "ch": "after + 动名词：做完……以后（先做饭，再坐下）"
+  },
+  "39": {
+   "w": "cooking",
+   "pos": "noun",
+   "posL": "Gerund · 动名词",
+   "ipa": "/ˈkʊkɪŋ/",
+   "mean": "做饭",
+   "se": "介词宾语",
+   "lk": [
+    [
+     38,
+     "preposition · 介词"
+    ],
+    [
+     42,
+     "time adverbial · 时间状语",
+     "after cooking for my family",
+     "时间状语"
+    ]
+   ],
+   "ch": "cook for sb 给某人做饭"
+  },
+  "40": {
+   "w": "for",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/fə/",
+   "mean": "为；给",
+   "se": "介词",
+   "lk": [
+    [
+     42,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     39,
+     "object of a preposition · 介词宾语"
+    ]
+   ],
+   "ch": "cook for my family 给家人做饭"
+  },
+  "41": {
+   "w": "my",
+   "pos": "det",
+   "posL": "Possessive Determiner · 形容词性物主代词",
+   "ipa": "/maɪ/",
+   "mean": "我的",
+   "se": "限定词",
+   "lk": [
+    [
+     42,
+     "object of a preposition · 介词宾语"
+    ]
+   ]
+  },
+  "42": {
+   "w": "family,",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/ˈfæməli/",
+   "mean": "家人",
+   "se": "介词宾语",
+   "lk": [
+    [
+     40,
+     "preposition · 介词"
+    ],
+    [
+     41,
+     "determiner · 限定词"
+    ]
+   ]
+  },
+  "43": {
+   "w": "we",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/wiː/",
+   "mean": "我们（我和家人）",
+   "se": "主语",
+   "lk": [
+    [
+     44,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "44": {
+   "w": "create",
+   "pos": "verb",
+   "posL": "Verb (Present Tense) · 动词（一般现在时）",
+   "ipa": "/kriˈeɪt/",
+   "mean": "创造；留下",
+   "se": "谓语",
+   "lk": [
+    [
+     43,
+     "subject · 主语"
+    ],
+    [
+     45,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "create memories 创造回忆（一起留下美好的回忆）"
+  },
+  "45": {
+   "w": "memories.",
+   "pos": "noun",
+   "posL": "Noun (Plural) · 可数名词复数",
+   "ipa": "/ˈmeməriz/",
+   "mean": "回忆",
+   "se": "宾语",
+   "lk": [
+    [
+     44,
+     "predicate · 谓语"
+    ]
+   ],
+   "wb": "memory → memories（y 变 i 加 -es）"
+  },
+  "46": {
+   "w": "The",
+   "pos": "det",
+   "posL": "Definite Article · 定冠词",
+   "ipa": "/ðə/",
+   "mean": "（定冠词）",
+   "se": "冠词",
+   "lk": [
+    [
+     47,
+     "subject · 主语"
+    ]
+   ]
+  },
+  "47": {
+   "w": "smells",
+   "pos": "noun",
+   "posL": "Noun (Plural) · 可数名词复数",
+   "ipa": "/smelz/",
+   "mean": "气味（饭菜的香味）",
+   "se": "主语",
+   "lk": [
+    [
+     46,
+     "article · 冠词"
+    ],
+    [
+     48,
+     "conjunction · 连词"
+    ],
+    [
+     56,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "the smells 饭菜的各种香味（用复数）"
+  },
+  "48": {
+   "w": "and",
+   "pos": "conj",
+   "posL": "Coordinating Conjunction · 并列连词",
+   "ipa": "/ənd/",
+   "mean": "和",
+   "se": "连词",
+   "lk": [
+    [
+     47,
+     "subject · 主语"
+    ],
+    [
+     51,
+     "subject · 主语"
+    ]
+   ]
+  },
+  "49": {
+   "w": "the",
+   "pos": "det",
+   "posL": "Definite Article · 定冠词",
+   "ipa": "/ðə/",
+   "mean": "（定冠词）",
+   "se": "冠词",
+   "lk": [
+    [
+     51,
+     "subject · 主语"
+    ]
+   ]
+  },
+  "50": {
+   "w": "food’s",
+   "pos": "noun",
+   "posL": "Noun (Possessive) · 名词所有格",
+   "ipa": "/fuːdz/",
+   "mean": "食物的",
+   "se": "定语",
+   "lk": [
+    [
+     51,
+     "subject · 主语"
+    ]
+   ],
+   "ch": "the food’s taste 饭菜的味道（food’s 是名词所有格）"
+  },
+  "51": {
+   "w": "taste,",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/teɪst/",
+   "mean": "味道",
+   "se": "主语",
+   "lk": [
+    [
+     50,
+     "attribute · 定语"
+    ],
+    [
+     48,
+     "conjunction · 连词"
+    ],
+    [
+     56,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "52": {
+   "w": "along",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/əˈlɒŋ/",
+   "mean": "（along with 连同）",
+   "se": "介词",
+   "lk": [
+    [
+     53,
+     "preposition · 介词"
+    ],
+    [
+     55,
+     "adverbial · 状语",
+     "along with our conversations",
+     "状语"
+    ]
+   ],
+   "ch": "A along with B：A 连同 B 一起（谓语看前面的 A）"
+  },
+  "53": {
+   "w": "with",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/wɪð/",
+   "mean": "（along with 连同）",
+   "se": "介词",
+   "lk": [
+    [
+     55,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     55,
+     "adverbial · 状语",
+     "along with our conversations",
+     "状语"
+    ]
+   ],
+   "ch": "along with sth 连同……；和……一起"
+  },
+  "54": {
+   "w": "our",
+   "pos": "det",
+   "posL": "Possessive Determiner · 形容词性物主代词",
+   "ipa": "/ˈaʊə/",
+   "mean": "我们的",
+   "se": "限定词",
+   "lk": [
+    [
+     55,
+     "object of a preposition · 介词宾语"
+    ]
+   ]
+  },
+  "55": {
+   "w": "conversations,",
+   "pos": "noun",
+   "posL": "Noun (Plural) · 可数名词复数",
+   "ipa": "/ˌkɒnvəˈseɪʃnz/",
+   "mean": "谈话；聊天",
+   "se": "介词宾语",
+   "lk": [
+    [
+     53,
+     "preposition · 介词"
+    ],
+    [
+     54,
+     "determiner · 限定词"
+    ]
+   ],
+   "wb": "conversation → conversations（加 -s）"
+  },
+  "56": {
+   "w": "connect",
+   "pos": "verb",
+   "posL": "Verb (Present Tense) · 动词（一般现在时）",
+   "ipa": "/kəˈnekt/",
+   "mean": "把……连在一起",
+   "se": "谓语",
+   "lk": [
+    [
+     51,
+     "subject · 主语",
+     "The smells and the food’s taste",
+     "主语"
+    ],
+    [
+     57,
+     "object · 宾语"
+    ],
+    [
+     58,
+     "preposition · 介词"
+    ]
+   ],
+   "ch": "connect A to B 把 A 和 B 连起来；connect us to each other 把我们彼此连在一起"
+  },
+  "57": {
+   "w": "us",
+   "pos": "pron",
+   "posL": "Object Pronoun · 宾格代词",
+   "ipa": "/ʌs/",
+   "mean": "我们",
+   "se": "宾语",
+   "lk": [
+    [
+     56,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "58": {
+   "w": "to",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/tə/",
+   "mean": "和……（连起来）",
+   "se": "介词",
+   "lk": [
+    [
+     60,
+     "object of a preposition · 介词宾语",
+     "each other",
+     "介词宾语"
+    ],
+    [
+     56,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "connect … to … 把……和……连起来"
+  },
+  "59": {
+   "w": "each",
+   "pos": "pron",
+   "posL": "Reciprocal Pronoun · 相互代词（each other）",
+   "ipa": "/iːtʃ/",
+   "mean": "（each other 彼此）",
+   "se": "介词宾语",
+   "lk": [
+    [
+     58,
+     "preposition · 介词"
+    ],
+    [
+     60,
+     "object of a preposition · 介词宾语",
+     "each other",
+     "介词宾语"
+    ]
+   ],
+   "ch": "each other 互相；彼此"
+  },
+  "60": {
+   "w": "other.",
+   "pos": "pron",
+   "posL": "Reciprocal Pronoun · 相互代词（each other）",
+   "ipa": "/ˈʌðə/",
+   "mean": "（each other 彼此）",
+   "se": "介词宾语",
+   "lk": [
+    [
+     58,
+     "preposition · 介词"
+    ],
+    [
+     60,
+     "object of a preposition · 介词宾语",
+     "each other",
+     "介词宾语"
+    ]
+   ],
+   "ch": "each other 互相；彼此"
+  },
+  "61": {
+   "w": "What",
+   "pos": "det",
+   "posL": "Exclamatory Word · 感叹词（What + 名词 …!）",
+   "ipa": "/wɒt/",
+   "mean": "多么",
+   "se": "定语",
+   "lk": [
+    [
+     63,
+     "object · 宾语",
+     "What wonderful memories",
+     "宾语"
+    ],
+    [
+     65,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "感叹句：What + (形容词) + 名词 + 主语 + 谓语！memories 是复数，前面不加 a"
+  },
+  "62": {
+   "w": "wonderful",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/ˈwʌndəfl/",
+   "mean": "美好的",
+   "se": "定语",
+   "lk": [
+    [
+     63,
+     "object · 宾语"
+    ]
+   ],
+   "wb": "wonder（惊奇）+ -ful（充满……的）→ wonderful"
+  },
+  "63": {
+   "w": "memories",
+   "pos": "noun",
+   "posL": "Noun (Plural) · 可数名词复数",
+   "ipa": "/ˈmeməriz/",
+   "mean": "回忆",
+   "se": "宾语",
+   "lk": [
+    [
+     61,
+     "attribute · 定语"
+    ],
+    [
+     62,
+     "attribute · 定语"
+    ],
+    [
+     65,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "宾语提到句首成了感叹句：I have wonderful memories. → What wonderful memories I have!"
+  },
+  "64": {
+   "w": "I",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/aɪ/",
+   "mean": "我",
+   "se": "主语",
+   "lk": [
+    [
+     65,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "65": {
+   "w": "have!",
+   "pos": "verb",
+   "posL": "Verb (Present Tense) · 动词（一般现在时）",
+   "ipa": "/hæv/",
+   "mean": "有",
+   "se": "谓语",
+   "lk": [
+    [
+     64,
+     "subject · 主语"
+    ],
+    [
+     63,
+     "object · 宾语",
+     "What wonderful memories",
+     "宾语"
+    ]
+   ]
+  }
+ },
+ "p2": {
+  "0": {
+   "w": "One",
+   "pos": "pron",
+   "posL": "Indefinite Pronoun · 不定代词",
+   "ipa": "/wʌn/",
+   "mean": "其中一个",
+   "se": "主语",
+   "lk": [
+    [
+     4,
+     "subject · 主语",
+     "One of my favourite memories",
+     "主语"
+    ],
+    [
+     5,
+     "linking verb · 系动词"
+    ]
+   ],
+   "ch": "one of + 复数名词：……中的一个（主语是 one，谓语用 is）"
+  },
+  "1": {
+   "w": "of",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/əv/",
+   "mean": "……中的",
+   "se": "介词",
+   "lk": [
+    [
+     4,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     4,
+     "subject · 主语",
+     "One of my favourite memories",
+     "主语"
+    ]
+   ],
+   "ch": "one of … ……之一"
+  },
+  "2": {
+   "w": "my",
+   "pos": "det",
+   "posL": "Possessive Determiner · 形容词性物主代词",
+   "ipa": "/maɪ/",
+   "mean": "我的",
+   "se": "限定词",
+   "lk": [
+    [
+     4,
+     "object of a preposition · 介词宾语"
+    ]
+   ]
+  },
+  "3": {
+   "w": "favourite",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/ˈfeɪvərɪt/",
+   "mean": "最喜欢的",
+   "se": "定语",
+   "lk": [
+    [
+     4,
+     "object of a preposition · 介词宾语"
+    ]
+   ],
+   "wb": "英式拼作 favourite，美式拼作 favorite"
+  },
+  "4": {
+   "w": "memories",
+   "pos": "noun",
+   "posL": "Noun (Plural) · 可数名词复数",
+   "ipa": "/ˈmeməriz/",
+   "mean": "回忆",
+   "se": "介词宾语",
+   "lk": [
+    [
+     1,
+     "preposition · 介词"
+    ],
+    [
+     3,
+     "attribute · 定语"
+    ]
+   ],
+   "wb": "memory → memories（y 变 i 加 -es）"
+  },
+  "5": {
+   "w": "is",
+   "pos": "verb",
+   "posL": "Linking Verb (Present Tense) · 系动词（一般现在时）",
+   "ipa": "/ɪz/",
+   "mean": "是",
+   "se": "系动词",
+   "lk": [
+    [
+     4,
+     "subject · 主语",
+     "One of my favourite memories",
+     "主语"
+    ],
+    [
+     9,
+     "predicative · 表语",
+     "my grandmother’s pumpkin pie",
+     "表语"
+    ]
+   ]
+  },
+  "6": {
+   "w": "my",
+   "pos": "det",
+   "posL": "Possessive Determiner · 形容词性物主代词",
+   "ipa": "/maɪ/",
+   "mean": "我的",
+   "se": "限定词",
+   "lk": [
+    [
+     7,
+     "attribute · 定语"
+    ]
+   ]
+  },
+  "7": {
+   "w": "grandmother’s",
+   "pos": "noun",
+   "posL": "Noun (Possessive) · 名词所有格",
+   "ipa": "/ˈɡrænmʌðəz/",
+   "mean": "奶奶的",
+   "se": "定语",
+   "lk": [
+    [
+     9,
+     "predicative · 表语"
+    ]
+   ],
+   "ch": "grandmother’s = grandmother + ’s（名词所有格：奶奶的）"
+  },
+  "8": {
+   "w": "pumpkin",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/ˈpʌmpkɪn/",
+   "mean": "南瓜",
+   "se": "定语",
+   "lk": [
+    [
+     9,
+     "predicative · 表语"
+    ]
+   ],
+   "ch": "pumpkin pie 南瓜派（pumpkin 说是什么馅的派）"
+  },
+  "9": {
+   "w": "pie.",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/paɪ/",
+   "mean": "派；馅饼",
+   "se": "表语",
+   "lk": [
+    [
+     5,
+     "linking verb · 系动词"
+    ],
+    [
+     8,
+     "attribute · 定语"
+    ],
+    [
+     7,
+     "attribute · 定语"
+    ]
+   ],
+   "ch": "pie 派：一层酥皮里装上馅烤出来的点心；pumpkin pie 南瓜派，橙色的南瓜馅"
+  },
+  "10": {
+   "w": "She",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/ʃiː/",
+   "mean": "她（奶奶）",
+   "se": "主语",
+   "lk": [
+    [
+     12,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "11": {
+   "w": "always",
+   "pos": "adv",
+   "posL": "Adverb of Frequency · 频度副词",
+   "ipa": "/ˈɔːlweɪz/",
+   "mean": "总是",
+   "se": "状语",
+   "lk": [
+    [
+     12,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "12": {
+   "w": "made",
+   "pos": "verb",
+   "posL": "Verb (Past Tense) · 动词（一般过去时）",
+   "ipa": "/meɪd/",
+   "mean": "做",
+   "se": "谓语",
+   "lk": [
+    [
+     10,
+     "subject · 主语"
+    ],
+    [
+     13,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "make a pie 做派",
+   "wb": "make → made"
+  },
+  "13": {
+   "w": "it",
+   "pos": "pron",
+   "posL": "Object Pronoun · 宾格代词",
+   "ipa": "/ɪt/",
+   "mean": "它（南瓜派）",
+   "se": "宾语",
+   "lk": [
+    [
+     12,
+     "predicate · 谓语"
+    ],
+    [
+     9,
+     "referent · 指代对象",
+     "pumpkin pie",
+     "指代对象"
+    ]
+   ]
+  },
+  "14": {
+   "w": "in",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/ɪn/",
+   "mean": "在（某个季节）",
+   "se": "介词",
+   "lk": [
+    [
+     15,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     15,
+     "time adverbial · 时间状语",
+     "in autumn",
+     "时间状语"
+    ]
+   ],
+   "ch": "in + 季节：in autumn 在秋天"
+  },
+  "15": {
+   "w": "autumn,",
+   "pos": "noun",
+   "posL": "Noun (Uncountable) · 不可数名词",
+   "ipa": "/ˈɔːtəm/",
+   "mean": "秋天",
+   "se": "介词宾语",
+   "lk": [
+    [
+     14,
+     "preposition · 介词"
+    ],
+    [
+     20,
+     "relative clause · 定语从句",
+     "when the weather got colder",
+     "定语从句"
+    ]
+   ],
+   "ch": "autumn 秋天（英式；美式常说 fall）"
+  },
+  "16": {
+   "w": "when",
+   "pos": "adv",
+   "posL": "Relative Adverb · 关系副词",
+   "ipa": "/wen/",
+   "mean": "（那时）",
+   "se": "状语",
+   "lk": [
+    [
+     15,
+     "antecedent · 先行词"
+    ],
+    [
+     20,
+     "relative clause · 定语从句",
+     "when the weather got colder",
+     "定语从句"
+    ]
+   ],
+   "ch": "when 引导定语从句，补充说明 autumn：秋天，那时天气变冷了（when 在从句里作时间状语）"
+  },
+  "17": {
+   "w": "the",
+   "pos": "det",
+   "posL": "Definite Article · 定冠词",
+   "ipa": "/ðə/",
+   "mean": "（定冠词）",
+   "se": "冠词",
+   "lk": [
+    [
+     18,
+     "subject · 主语"
+    ]
+   ]
+  },
+  "18": {
+   "w": "weather",
+   "pos": "noun",
+   "posL": "Noun (Uncountable) · 不可数名词",
+   "ipa": "/ˈweðə/",
+   "mean": "天气",
+   "se": "主语",
+   "lk": [
+    [
+     19,
+     "linking verb · 系动词"
+    ]
+   ]
+  },
+  "19": {
+   "w": "got",
+   "pos": "verb",
+   "posL": "Linking Verb (Past Tense) · 系动词（一般过去时）",
+   "ipa": "/ɡɒt/",
+   "mean": "变得",
+   "se": "系动词",
+   "lk": [
+    [
+     18,
+     "subject · 主语"
+    ],
+    [
+     20,
+     "predicative · 表语"
+    ]
+   ],
+   "ch": "get + 形容词：变得……（get colder 变得更冷）",
+   "wb": "get → got"
+  },
+  "20": {
+   "w": "colder.",
+   "pos": "adj",
+   "posL": "Adjective (Comparative) · 形容词比较级",
+   "ipa": "/ˈkəʊldə/",
+   "mean": "更冷的",
+   "se": "表语",
+   "lk": [
+    [
+     19,
+     "linking verb · 系动词"
+    ]
+   ],
+   "wb": "cold → colder（比较级）"
+  },
+  "21": {
+   "w": "Her",
+   "pos": "det",
+   "posL": "Possessive Determiner · 形容词性物主代词",
+   "ipa": "/hɜː/",
+   "mean": "她的（奶奶的）",
+   "se": "限定词",
+   "lk": [
+    [
+     23,
+     "subject · 主语"
+    ]
+   ]
+  },
+  "22": {
+   "w": "friendly",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/ˈfrendli/",
+   "mean": "温馨的；亲切的",
+   "se": "定语",
+   "lk": [
+    [
+     23,
+     "subject · 主语"
+    ]
+   ],
+   "ch": "friendly 本义是友好的；说一个地方时指让人觉得亲切、温暖的",
+   "wb": "friend（朋友）+ -ly → friendly（形容词）"
+  },
+  "23": {
+   "w": "kitchen",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/ˈkɪtʃɪn/",
+   "mean": "厨房",
+   "se": "主语",
+   "lk": [
+    [
+     21,
+     "determiner · 限定词"
+    ],
+    [
+     22,
+     "attribute · 定语"
+    ],
+    [
+     24,
+     "linking verb · 系动词"
+    ]
+   ]
+  },
+  "24": {
+   "w": "was",
+   "pos": "verb",
+   "posL": "Linking Verb (Past Tense) · 系动词（一般过去时）",
+   "ipa": "/wəz/",
+   "mean": "是",
+   "se": "系动词",
+   "lk": [
+    [
+     23,
+     "subject · 主语"
+    ],
+    [
+     27,
+     "predicative · 表语",
+     "the perfect place",
+     "表语"
+    ]
+   ]
+  },
+  "25": {
+   "w": "the",
+   "pos": "det",
+   "posL": "Definite Article · 定冠词",
+   "ipa": "/ðə/",
+   "mean": "（定冠词）",
+   "se": "冠词",
+   "lk": [
+    [
+     27,
+     "predicative · 表语"
+    ]
+   ]
+  },
+  "26": {
+   "w": "perfect",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/ˈpɜːfɪkt/",
+   "mean": "再合适不过的；完美的",
+   "se": "定语",
+   "lk": [
+    [
+     27,
+     "predicative · 表语"
+    ]
+   ]
+  },
+  "27": {
+   "w": "place",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/pleɪs/",
+   "mean": "地方",
+   "se": "表语",
+   "lk": [
+    [
+     24,
+     "linking verb · 系动词"
+    ],
+    [
+     26,
+     "attribute · 定语"
+    ],
+    [
+     38,
+     "attribute · 定语",
+     "to warm up and enjoy a taste of the changing seasons",
+     "定语"
+    ]
+   ],
+   "ch": "the perfect place to do sth 做某事最好的地方"
+  },
+  "28": {
+   "w": "to",
+   "pos": "part",
+   "posL": "Infinitive Marker · 不定式符号",
+   "ipa": "/tə/",
+   "mean": "（不定式符号，后面跟动词原形）",
+   "se": "不定式",
+   "lk": [
+    [
+     29,
+     "attribute · 定语"
+    ],
+    [
+     38,
+     "attribute · 定语",
+     "to warm up and enjoy a taste of the changing seasons",
+     "定语"
+    ]
+   ]
+  },
+  "29": {
+   "w": "warm",
+   "pos": "verb",
+   "posL": "Verb · 动词原形（跟在 to 后面）",
+   "ipa": "/wɔːm/",
+   "mean": "（warm up 暖和起来）",
+   "se": "定语",
+   "lk": [
+    [
+     30,
+     "particle · 小品词"
+    ],
+    [
+     38,
+     "attribute · 定语",
+     "to warm up and enjoy a taste of the changing seasons",
+     "定语"
+    ]
+   ],
+   "ch": "warm up 变暖和；暖和起来"
+  },
+  "30": {
+   "w": "up",
+   "pos": "part",
+   "posL": "Particle · 小品词（warm up 里的 up）",
+   "ipa": "/ʌp/",
+   "mean": "（warm up 暖和起来）",
+   "se": "小品词",
+   "lk": [
+    [
+     29,
+     "attribute · 定语"
+    ]
+   ],
+   "ch": "warm up 变暖和；暖和起来"
+  },
+  "31": {
+   "w": "and",
+   "pos": "conj",
+   "posL": "Coordinating Conjunction · 并列连词",
+   "ipa": "/ənd/",
+   "mean": "并且",
+   "se": "连词",
+   "lk": [
+    [
+     29,
+     "attribute · 定语"
+    ],
+    [
+     32,
+     "attribute · 定语"
+    ]
+   ],
+   "ch": "and 连起两件事：warm up 和 enjoy …"
+  },
+  "32": {
+   "w": "enjoy",
+   "pos": "verb",
+   "posL": "Verb · 动词原形（跟在 to 后面）",
+   "ipa": "/ɪnˈdʒɔɪ/",
+   "mean": "享受；品尝",
+   "se": "定语",
+   "lk": [
+    [
+     34,
+     "object · 宾语"
+    ],
+    [
+     38,
+     "attribute · 定语",
+     "to warm up and enjoy a taste of the changing seasons",
+     "定语"
+    ]
+   ],
+   "ch": "enjoy a taste of … 尝一尝……的味道"
+  },
+  "33": {
+   "w": "a",
+   "pos": "det",
+   "posL": "Indefinite Article · 不定冠词",
+   "ipa": "/ə/",
+   "mean": "一（口）",
+   "se": "冠词",
+   "lk": [
+    [
+     34,
+     "object · 宾语"
+    ]
+   ]
+  },
+  "34": {
+   "w": "taste",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/teɪst/",
+   "mean": "（尝一口的）味道",
+   "se": "宾语",
+   "lk": [
+    [
+     32,
+     "attribute · 定语"
+    ],
+    [
+     38,
+     "attribute · 定语",
+     "of the changing seasons",
+     "定语"
+    ]
+   ],
+   "ch": "a taste of sth 尝一尝……的味道"
+  },
+  "35": {
+   "w": "of",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/əv/",
+   "mean": "……的",
+   "se": "介词",
+   "lk": [
+    [
+     38,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     34,
+     "object · 宾语"
+    ]
+   ]
+  },
+  "36": {
+   "w": "the",
+   "pos": "det",
+   "posL": "Definite Article · 定冠词",
+   "ipa": "/ðə/",
+   "mean": "（定冠词）",
+   "se": "冠词",
+   "lk": [
+    [
+     38,
+     "object of a preposition · 介词宾语"
+    ]
+   ]
+  },
+  "37": {
+   "w": "changing",
+   "pos": "adj",
+   "posL": "Present Participle · 现在分词（作定语）",
+   "ipa": "/ˈtʃeɪndʒɪŋ/",
+   "mean": "变化着的",
+   "se": "定语",
+   "lk": [
+    [
+     38,
+     "object of a preposition · 介词宾语"
+    ]
+   ],
+   "ch": "the changing seasons 变换着的季节（四季更替）",
+   "wb": "change → changing（现在分词作定语，表示正在变）"
+  },
+  "38": {
+   "w": "seasons.",
+   "pos": "noun",
+   "posL": "Noun (Plural) · 可数名词复数",
+   "ipa": "/ˈsiːznz/",
+   "mean": "季节",
+   "se": "介词宾语",
+   "lk": [
+    [
+     35,
+     "preposition · 介词"
+    ],
+    [
+     37,
+     "attribute · 定语"
+    ]
+   ],
+   "wb": "season → seasons（加 -s）"
+  },
+  "39": {
+   "w": "I",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/aɪ/",
+   "mean": "我",
+   "se": "主语",
+   "lk": [
+    [
+     41,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "40": {
+   "w": "still",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/stɪl/",
+   "mean": "仍然；还",
+   "se": "状语",
+   "lk": [
+    [
+     41,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "41": {
+   "w": "remember",
+   "pos": "verb",
+   "posL": "Verb (Present Tense) · 动词（一般现在时）",
+   "ipa": "/rɪˈmembə/",
+   "mean": "记得",
+   "se": "谓语",
+   "lk": [
+    [
+     39,
+     "subject · 主语"
+    ],
+    [
+     43,
+     "object · 宾语",
+     "the days",
+     "宾语"
+    ]
+   ]
+  },
+  "42": {
+   "w": "the",
+   "pos": "det",
+   "posL": "Definite Article · 定冠词",
+   "ipa": "/ðə/",
+   "mean": "（定冠词）",
+   "se": "冠词",
+   "lk": [
+    [
+     43,
+     "object · 宾语"
+    ]
+   ]
+  },
+  "43": {
+   "w": "days",
+   "pos": "noun",
+   "posL": "Noun (Plural) · 可数名词复数",
+   "ipa": "/deɪz/",
+   "mean": "日子",
+   "se": "宾语",
+   "lk": [
+    [
+     41,
+     "predicate · 谓语"
+    ],
+    [
+     53,
+     "relative clause · 定语从句",
+     "when the smell of cinnamon filled the room with sweetness",
+     "定语从句"
+    ]
+   ],
+   "ch": "the days when … ……的那些日子（when 引导定语从句修饰 days）"
+  },
+  "44": {
+   "w": "when",
+   "pos": "adv",
+   "posL": "Relative Adverb · 关系副词",
+   "ipa": "/wen/",
+   "mean": "（那些日子里）",
+   "se": "状语",
+   "lk": [
+    [
+     43,
+     "antecedent · 先行词"
+    ],
+    [
+     53,
+     "relative clause · 定语从句",
+     "when the smell of cinnamon filled the room with sweetness",
+     "定语从句"
+    ]
+   ],
+   "ch": "when 引导定语从句，修饰 the days；when 在从句里作时间状语"
+  },
+  "45": {
+   "w": "the",
+   "pos": "det",
+   "posL": "Definite Article · 定冠词",
+   "ipa": "/ðə/",
+   "mean": "（定冠词）",
+   "se": "冠词",
+   "lk": [
+    [
+     46,
+     "subject · 主语"
+    ]
+   ]
+  },
+  "46": {
+   "w": "smell",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/smel/",
+   "mean": "气味",
+   "se": "主语",
+   "lk": [
+    [
+     45,
+     "article · 冠词"
+    ],
+    [
+     48,
+     "attribute · 定语",
+     "of cinnamon",
+     "定语"
+    ],
+    [
+     49,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "the smell of sth ……的气味"
+  },
+  "47": {
+   "w": "of",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/əv/",
+   "mean": "……的",
+   "se": "介词",
+   "lk": [
+    [
+     48,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     48,
+     "attribute · 定语",
+     "of cinnamon",
+     "定语"
+    ]
+   ]
+  },
+  "48": {
+   "w": "cinnamon",
+   "pos": "noun",
+   "posL": "Noun (Uncountable) · 不可数名词",
+   "ipa": "/ˈsɪnəmən/",
+   "mean": "肉桂（香料）",
+   "se": "介词宾语",
+   "lk": [
+    [
+     47,
+     "preposition · 介词"
+    ]
+   ],
+   "ch": "cinnamon 肉桂：卷起来的棕色树皮，也磨成粉，做点心用，有甜甜的香味"
+  },
+  "49": {
+   "w": "filled",
+   "pos": "verb",
+   "posL": "Verb (Past Tense) · 动词（一般过去时）",
+   "ipa": "/fɪld/",
+   "mean": "使充满",
+   "se": "谓语",
+   "lk": [
+    [
+     46,
+     "subject · 主语"
+    ],
+    [
+     51,
+     "object · 宾语"
+    ],
+    [
+     52,
+     "preposition · 介词"
+    ]
+   ],
+   "ch": "fill … with … 用……充满……",
+   "wb": "fill → filled（加 -ed）"
+  },
+  "50": {
+   "w": "the",
+   "pos": "det",
+   "posL": "Definite Article · 定冠词",
+   "ipa": "/ðə/",
+   "mean": "（定冠词）",
+   "se": "冠词",
+   "lk": [
+    [
+     51,
+     "object · 宾语"
+    ]
+   ]
+  },
+  "51": {
+   "w": "room",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/ruːm/",
+   "mean": "屋子（这里指厨房）",
+   "se": "宾语",
+   "lk": [
+    [
+     49,
+     "predicate · 谓语"
+    ],
+    [
+     50,
+     "article · 冠词"
+    ]
+   ]
+  },
+  "52": {
+   "w": "with",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/wɪð/",
+   "mean": "用",
+   "se": "介词",
+   "lk": [
+    [
+     53,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     49,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "fill … with … 用……充满……"
+  },
+  "53": {
+   "w": "sweetness.",
+   "pos": "noun",
+   "posL": "Noun (Uncountable) · 不可数名词",
+   "ipa": "/ˈswiːtnəs/",
+   "mean": "香甜；甜美",
+   "se": "介词宾语",
+   "lk": [
+    [
+     52,
+     "preposition · 介词"
+    ]
+   ],
+   "wb": "sweet（甜的）+ -ness → sweetness（名词）"
+  },
+  "54": {
+   "w": "Now,",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/naʊ/",
+   "mean": "现在",
+   "se": "时间状语",
+   "lk": [
+    [
+     61,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "55": {
+   "w": "every",
+   "pos": "conj",
+   "posL": "Conjunction · 连词（every time 每次……的时候）",
+   "ipa": "/ˈevri/",
+   "mean": "每次（……的时候）",
+   "se": "连词",
+   "lk": [
+    [
+     56,
+     "conjunction · 连词"
+    ],
+    [
+     59,
+     "adverbial clause · 状语从句",
+     "every time I smell cinnamon",
+     "状语从句"
+    ]
+   ],
+   "ch": "every time + 句子：每次……的时候（every time 在这里像连词一样引出从句）"
+  },
+  "56": {
+   "w": "time",
+   "pos": "conj",
+   "posL": "Conjunction · 连词（every time 每次……的时候）",
+   "ipa": "/taɪm/",
+   "mean": "（every time 每次……的时候）",
+   "se": "连词",
+   "lk": [
+    [
+     55,
+     "conjunction · 连词"
+    ],
+    [
+     59,
+     "adverbial clause · 状语从句",
+     "every time I smell cinnamon",
+     "状语从句"
+    ]
+   ],
+   "ch": "every time + 句子：每次……的时候（every time 在这里像连词一样引出从句）"
+  },
+  "57": {
+   "w": "I",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/aɪ/",
+   "mean": "我",
+   "se": "主语",
+   "lk": [
+    [
+     58,
+     "predicate · 谓语"
+    ],
+    [
+     59,
+     "adverbial clause · 状语从句",
+     "every time I smell cinnamon",
+     "状语从句"
+    ]
+   ]
+  },
+  "58": {
+   "w": "smell",
+   "pos": "verb",
+   "posL": "Verb (Present Tense) · 动词（一般现在时）",
+   "ipa": "/smel/",
+   "mean": "闻到",
+   "se": "谓语",
+   "lk": [
+    [
+     57,
+     "subject · 主语"
+    ],
+    [
+     59,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "smell 作动词：闻到（前面 the smell 是名词：气味）"
+  },
+  "59": {
+   "w": "cinnamon,",
+   "pos": "noun",
+   "posL": "Noun (Uncountable) · 不可数名词",
+   "ipa": "/ˈsɪnəmən/",
+   "mean": "肉桂（的香味）",
+   "se": "宾语",
+   "lk": [
+    [
+     58,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "60": {
+   "w": "I",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/aɪ/",
+   "mean": "我",
+   "se": "主语",
+   "lk": [
+    [
+     61,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "61": {
+   "w": "think",
+   "pos": "verb",
+   "posL": "Verb (Present Tense) · 动词（一般现在时）",
+   "ipa": "/θɪŋk/",
+   "mean": "（think of 想起）",
+   "se": "谓语",
+   "lk": [
+    [
+     60,
+     "subject · 主语"
+    ],
+    [
+     62,
+     "preposition · 介词"
+    ]
+   ],
+   "ch": "think of 想起；想到"
+  },
+  "62": {
+   "w": "of",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/əv/",
+   "mean": "（think of 想起）",
+   "se": "介词",
+   "lk": [
+    [
+     66,
+     "object of a preposition · 介词宾语",
+     "my grandmother’s pumpkin pie",
+     "介词宾语"
+    ],
+    [
+     61,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "think of 想起；想到"
+  },
+  "63": {
+   "w": "my",
+   "pos": "det",
+   "posL": "Possessive Determiner · 形容词性物主代词",
+   "ipa": "/maɪ/",
+   "mean": "我的",
+   "se": "限定词",
+   "lk": [
+    [
+     64,
+     "attribute · 定语"
+    ]
+   ]
+  },
+  "64": {
+   "w": "grandmother’s",
+   "pos": "noun",
+   "posL": "Noun (Possessive) · 名词所有格",
+   "ipa": "/ˈɡrænmʌðəz/",
+   "mean": "奶奶的",
+   "se": "定语",
+   "lk": [
+    [
+     66,
+     "object of a preposition · 介词宾语"
+    ]
+   ],
+   "ch": "grandmother’s = grandmother + ’s（名词所有格：奶奶的）"
+  },
+  "65": {
+   "w": "pumpkin",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/ˈpʌmpkɪn/",
+   "mean": "南瓜",
+   "se": "定语",
+   "lk": [
+    [
+     66,
+     "object of a preposition · 介词宾语"
+    ]
+   ]
+  },
+  "66": {
+   "w": "pie.",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/paɪ/",
+   "mean": "派",
+   "se": "介词宾语",
+   "lk": [
+    [
+     62,
+     "preposition · 介词"
+    ],
+    [
+     65,
+     "attribute · 定语"
+    ],
+    [
+     64,
+     "attribute · 定语"
+    ]
+   ],
+   "ch": "pie 派：一层酥皮里装上馅烤出来的点心；pumpkin pie 南瓜派，橙色的南瓜馅"
+  }
+ },
+ "p3": {
+  "0": {
+   "w": "My",
+   "pos": "det",
+   "posL": "Possessive Determiner · 形容词性物主代词",
+   "ipa": "/maɪ/",
+   "mean": "我的",
+   "se": "限定词",
+   "lk": [
+    [
+     1,
+     "subject · 主语"
+    ]
+   ]
+  },
+  "1": {
+   "w": "grandmother",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/ˈɡrænmʌðə/",
+   "mean": "奶奶",
+   "se": "主语",
+   "lk": [
+    [
+     0,
+     "determiner · 限定词"
+    ],
+    [
+     2,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "奶奶（grandmother 指父亲或母亲的妈妈，画面里画成奶奶）"
+  },
+  "2": {
+   "w": "told",
+   "pos": "verb",
+   "posL": "Verb (Past Tense) · 动词（一般过去时）",
+   "ipa": "/təʊld/",
+   "mean": "讲；告诉",
+   "se": "谓语",
+   "lk": [
+    [
+     1,
+     "subject · 主语"
+    ],
+    [
+     3,
+     "object · 宾语"
+    ],
+    [
+     4,
+     "preposition · 介词"
+    ]
+   ],
+   "ch": "tell sb about sth 给某人讲……的事",
+   "wb": "tell → told"
+  },
+  "3": {
+   "w": "me",
+   "pos": "pron",
+   "posL": "Object Pronoun · 宾格代词",
+   "ipa": "/miː/",
+   "mean": "我",
+   "se": "宾语",
+   "lk": [
+    [
+     2,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "4": {
+   "w": "about",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/əˈbaʊt/",
+   "mean": "关于",
+   "se": "介词",
+   "lk": [
+    [
+     8,
+     "object of a preposition · 介词宾语",
+     "her first pumpkin pie",
+     "介词宾语"
+    ],
+    [
+     2,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "5": {
+   "w": "her",
+   "pos": "det",
+   "posL": "Possessive Determiner · 形容词性物主代词",
+   "ipa": "/hɜː/",
+   "mean": "她的",
+   "se": "限定词",
+   "lk": [
+    [
+     8,
+     "object of a preposition · 介词宾语"
+    ]
+   ]
+  },
+  "6": {
+   "w": "first",
+   "pos": "num",
+   "posL": "Ordinal Number · 序数词",
+   "ipa": "/fɜːst/",
+   "mean": "第一个",
+   "se": "定语",
+   "lk": [
+    [
+     8,
+     "object of a preposition · 介词宾语"
+    ]
+   ],
+   "ch": "her first pumpkin pie 她做的第一个南瓜派"
+  },
+  "7": {
+   "w": "pumpkin",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/ˈpʌmpkɪn/",
+   "mean": "南瓜",
+   "se": "定语",
+   "lk": [
+    [
+     8,
+     "object of a preposition · 介词宾语"
+    ]
+   ]
+  },
+  "8": {
+   "w": "pie.",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/paɪ/",
+   "mean": "派",
+   "se": "介词宾语",
+   "lk": [
+    [
+     4,
+     "preposition · 介词"
+    ],
+    [
+     6,
+     "attribute · 定语"
+    ],
+    [
+     7,
+     "attribute · 定语"
+    ]
+   ],
+   "ch": "pie 派：一层酥皮里装上馅烤出来的点心；pumpkin pie 南瓜派，橙色的南瓜馅"
+  },
+  "9": {
+   "w": "When",
+   "pos": "conj",
+   "posL": "Subordinating Conjunction · 从属连词",
+   "ipa": "/wen/",
+   "mean": "当……的时候",
+   "se": "连词",
+   "lk": [
+    [
+     17,
+     "adverbial clause · 状语从句",
+     "When she was a college student in the US",
+     "状语从句"
+    ],
+    [
+     19,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "when + 句子：……的时候（引导时间状语从句）"
+  },
+  "10": {
+   "w": "she",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/ʃiː/",
+   "mean": "她（奶奶）",
+   "se": "主语",
+   "lk": [
+    [
+     11,
+     "linking verb · 系动词"
+    ],
+    [
+     17,
+     "adverbial clause · 状语从句",
+     "When she was a college student in the US",
+     "状语从句"
+    ]
+   ]
+  },
+  "11": {
+   "w": "was",
+   "pos": "verb",
+   "posL": "Linking Verb (Past Tense) · 系动词（一般过去时）",
+   "ipa": "/wɒz/",
+   "mean": "是",
+   "se": "系动词",
+   "lk": [
+    [
+     10,
+     "subject · 主语"
+    ],
+    [
+     14,
+     "predicative · 表语",
+     "a college student",
+     "表语"
+    ]
+   ]
+  },
+  "12": {
+   "w": "a",
+   "pos": "det",
+   "posL": "Indefinite Article · 不定冠词",
+   "ipa": "/ə/",
+   "mean": "一（名）",
+   "se": "冠词",
+   "lk": [
+    [
+     14,
+     "predicative · 表语"
+    ]
+   ]
+  },
+  "13": {
+   "w": "college",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/ˈkɒlɪdʒ/",
+   "mean": "大学；学院",
+   "se": "定语",
+   "lk": [
+    [
+     14,
+     "predicative · 表语"
+    ]
+   ],
+   "ch": "a college student 大学生"
+  },
+  "14": {
+   "w": "student",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/ˈstjuːdnt/",
+   "mean": "学生",
+   "se": "表语",
+   "lk": [
+    [
+     11,
+     "linking verb · 系动词"
+    ],
+    [
+     13,
+     "attribute · 定语"
+    ],
+    [
+     17,
+     "attribute · 定语",
+     "in the US",
+     "定语"
+    ]
+   ]
+  },
+  "15": {
+   "w": "in",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/ɪn/",
+   "mean": "在（某个国家）",
+   "se": "介词",
+   "lk": [
+    [
+     17,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     17,
+     "attribute · 定语",
+     "in the US",
+     "定语"
+    ]
+   ]
+  },
+  "16": {
+   "w": "the",
+   "pos": "det",
+   "posL": "Definite Article · 定冠词",
+   "ipa": "/ðə/",
+   "mean": "（the US 美国）",
+   "se": "冠词",
+   "lk": [
+    [
+     17,
+     "object of a preposition · 介词宾语"
+    ]
+   ],
+   "ch": "the US = the United States 美国（前面要加 the）"
+  },
+  "17": {
+   "w": "US,",
+   "pos": "noun",
+   "posL": "Proper Noun · 专有名词",
+   "ipa": "/ˌjuː ˈes/",
+   "mean": "美国",
+   "se": "介词宾语",
+   "lk": [
+    [
+     15,
+     "preposition · 介词"
+    ],
+    [
+     16,
+     "article · 冠词"
+    ]
+   ],
+   "ch": "the US = the United States 美国（字母一个个读：U-S）"
+  },
+  "18": {
+   "w": "she",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/ʃiː/",
+   "mean": "她（奶奶）",
+   "se": "主语",
+   "lk": [
+    [
+     19,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "19": {
+   "w": "stayed",
+   "pos": "verb",
+   "posL": "Verb (Past Tense) · 动词（一般过去时）",
+   "ipa": "/steɪd/",
+   "mean": "暂住；住",
+   "se": "谓语",
+   "lk": [
+    [
+     18,
+     "subject · 主语"
+    ],
+    [
+     23,
+     "adverbial · 状语",
+     "with a host family",
+     "状语"
+    ]
+   ],
+   "ch": "stay with sb 和某人住在一起；寄住在某人家",
+   "wb": "stay → stayed（加 -ed）"
+  },
+  "20": {
+   "w": "with",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/wɪð/",
+   "mean": "和……（住）",
+   "se": "介词",
+   "lk": [
+    [
+     23,
+     "object of a preposition · 介词宾语",
+     "a host family",
+     "介词宾语"
+    ],
+    [
+     19,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "21": {
+   "w": "a",
+   "pos": "det",
+   "posL": "Indefinite Article · 不定冠词",
+   "ipa": "/ə/",
+   "mean": "一（个）",
+   "se": "冠词",
+   "lk": [
+    [
+     23,
+     "object of a preposition · 介词宾语"
+    ]
+   ]
+  },
+  "22": {
+   "w": "host",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/həʊst/",
+   "mean": "主人；东道主",
+   "se": "定语",
+   "lk": [
+    [
+     23,
+     "object of a preposition · 介词宾语"
+    ]
+   ],
+   "ch": "host family 寄宿家庭（接待外地、外国学生住在自己家里的人家）"
+  },
+  "23": {
+   "w": "family.",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/ˈfæməli/",
+   "mean": "家庭",
+   "se": "介词宾语",
+   "lk": [
+    [
+     20,
+     "preposition · 介词"
+    ],
+    [
+     22,
+     "attribute · 定语"
+    ]
+   ]
+  },
+  "24": {
+   "w": "One",
+   "pos": "num",
+   "posL": "Number · 数词",
+   "ipa": "/wʌn/",
+   "mean": "（某）一",
+   "se": "定语",
+   "lk": [
+    [
+     25,
+     "time adverbial · 时间状语",
+     "One year",
+     "时间状语"
+    ]
+   ],
+   "ch": "one year 有一年（前面不用 in）"
+  },
+  "25": {
+   "w": "year",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/jɪə/",
+   "mean": "年",
+   "se": "时间状语",
+   "lk": [
+    [
+     24,
+     "attribute · 定语"
+    ],
+    [
+     25,
+     "time adverbial · 时间状语",
+     "One year",
+     "时间状语"
+    ]
+   ]
+  },
+  "26": {
+   "w": "around",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/əˈraʊnd/",
+   "mean": "在……前后",
+   "se": "介词",
+   "lk": [
+    [
+     27,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     27,
+     "time adverbial · 时间状语",
+     "around Thanksgiving",
+     "时间状语"
+    ]
+   ],
+   "ch": "around + 时间：……前后；……左右"
+  },
+  "27": {
+   "w": "Thanksgiving,",
+   "pos": "noun",
+   "posL": "Proper Noun · 专有名词",
+   "ipa": "/ˌθæŋksˈɡɪvɪŋ/",
+   "mean": "感恩节",
+   "se": "介词宾语",
+   "lk": [
+    [
+     26,
+     "preposition · 介词"
+    ]
+   ],
+   "ch": "Thanksgiving 感恩节：美国在 11 月的第四个星期四，一家人团聚，吃烤火鸡、南瓜派",
+   "wb": "thanks（感谢）+ giving（给予）"
+  },
+  "28": {
+   "w": "the",
+   "pos": "det",
+   "posL": "Definite Article · 定冠词",
+   "ipa": "/ðə/",
+   "mean": "（定冠词）",
+   "se": "冠词",
+   "lk": [
+    [
+     29,
+     "subject · 主语"
+    ]
+   ]
+  },
+  "29": {
+   "w": "hostess",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/ˈhəʊstəs/",
+   "mean": "女主人",
+   "se": "主语",
+   "lk": [
+    [
+     28,
+     "article · 冠词"
+    ],
+    [
+     30,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "the hostess 寄宿家庭的女主人",
+   "wb": "host（主人）+ -ess（表示女性）→ hostess 女主人"
+  },
+  "30": {
+   "w": "taught",
+   "pos": "verb",
+   "posL": "Verb (Past Tense) · 动词（一般过去时）",
+   "ipa": "/tɔːt/",
+   "mean": "教",
+   "se": "谓语",
+   "lk": [
+    [
+     29,
+     "subject · 主语"
+    ],
+    [
+     31,
+     "indirect object · 间接宾语"
+    ],
+    [
+     37,
+     "direct object · 直接宾语",
+     "how to make a pumpkin pie",
+     "直接宾语"
+    ]
+   ],
+   "ch": "teach sb how to do sth 教某人怎样做某事",
+   "wb": "teach → taught → taught"
+  },
+  "31": {
+   "w": "her",
+   "pos": "pron",
+   "posL": "Object Pronoun · 宾格代词",
+   "ipa": "/hɜː/",
+   "mean": "她（年轻时的奶奶）",
+   "se": "间接宾语",
+   "lk": [
+    [
+     30,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "32": {
+   "w": "how",
+   "pos": "adv",
+   "posL": "Adverb · 连接副词（how to do 里的 how）",
+   "ipa": "/haʊ/",
+   "mean": "怎样",
+   "se": "直接宾语",
+   "lk": [
+    [
+     37,
+     "direct object · 直接宾语",
+     "how to make a pumpkin pie",
+     "直接宾语"
+    ],
+    [
+     30,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "how to do sth 怎样做某事（整个短语作 taught 的直接宾语）"
+  },
+  "33": {
+   "w": "to",
+   "pos": "part",
+   "posL": "Infinitive Marker · 不定式符号",
+   "ipa": "/tə/",
+   "mean": "（不定式符号，后面跟动词原形）",
+   "se": "不定式",
+   "lk": [
+    [
+     34,
+     "direct object · 直接宾语"
+    ],
+    [
+     37,
+     "direct object · 直接宾语",
+     "how to make a pumpkin pie",
+     "直接宾语"
+    ]
+   ]
+  },
+  "34": {
+   "w": "make",
+   "pos": "verb",
+   "posL": "Verb · 动词原形（跟在 to 后面）",
+   "ipa": "/meɪk/",
+   "mean": "做",
+   "se": "直接宾语",
+   "lk": [
+    [
+     33,
+     "infinitive · 不定式"
+    ],
+    [
+     37,
+     "object · 宾语"
+    ],
+    [
+     37,
+     "direct object · 直接宾语",
+     "how to make a pumpkin pie",
+     "直接宾语"
+    ]
+   ],
+   "ch": "make a pumpkin pie 做一个南瓜派"
+  },
+  "35": {
+   "w": "a",
+   "pos": "det",
+   "posL": "Indefinite Article · 不定冠词",
+   "ipa": "/ə/",
+   "mean": "一（个）",
+   "se": "冠词",
+   "lk": [
+    [
+     37,
+     "object · 宾语"
+    ]
+   ]
+  },
+  "36": {
+   "w": "pumpkin",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/ˈpʌmpkɪn/",
+   "mean": "南瓜",
+   "se": "定语",
+   "lk": [
+    [
+     37,
+     "object · 宾语"
+    ]
+   ]
+  },
+  "37": {
+   "w": "pie.",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/paɪ/",
+   "mean": "派",
+   "se": "宾语",
+   "lk": [
+    [
+     34,
+     "direct object · 直接宾语"
+    ],
+    [
+     35,
+     "article · 冠词"
+    ],
+    [
+     36,
+     "attribute · 定语"
+    ]
+   ],
+   "ch": "make 的宾语：做什么——做南瓜派"
+  },
+  "38": {
+   "w": "Many",
+   "pos": "det",
+   "posL": "Quantifier · 数量限定词",
+   "ipa": "/ˈmeni/",
+   "mean": "很多",
+   "se": "定语",
+   "lk": [
+    [
+     40,
+     "time adverbial · 时间状语",
+     "Many years later",
+     "时间状语"
+    ]
+   ]
+  },
+  "39": {
+   "w": "years",
+   "pos": "noun",
+   "posL": "Noun (Plural) · 可数名词复数",
+   "ipa": "/jɪəz/",
+   "mean": "年",
+   "se": "时间状语",
+   "lk": [
+    [
+     38,
+     "attribute · 定语"
+    ],
+    [
+     40,
+     "time adverbial · 时间状语",
+     "Many years later",
+     "时间状语"
+    ]
+   ]
+  },
+  "40": {
+   "w": "later,",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/ˈleɪtə/",
+   "mean": "以后",
+   "se": "时间状语",
+   "lk": [
+    [
+     40,
+     "time adverbial · 时间状语",
+     "Many years later",
+     "时间状语"
+    ]
+   ],
+   "ch": "一段时间 + later：……以后（many years later 很多年以后）"
+  },
+  "41": {
+   "w": "she",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/ʃiː/",
+   "mean": "她（奶奶）",
+   "se": "主语",
+   "lk": [
+    [
+     42,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "42": {
+   "w": "taught",
+   "pos": "verb",
+   "posL": "Verb (Past Tense) · 动词（一般过去时）",
+   "ipa": "/tɔːt/",
+   "mean": "教",
+   "se": "谓语",
+   "lk": [
+    [
+     41,
+     "subject · 主语"
+    ],
+    [
+     43,
+     "indirect object · 间接宾语"
+    ],
+    [
+     47,
+     "direct object · 直接宾语",
+     "how to make it",
+     "直接宾语"
+    ]
+   ],
+   "ch": "teach sb how to do sth 教某人怎样做某事",
+   "wb": "teach → taught → taught"
+  },
+  "43": {
+   "w": "me",
+   "pos": "pron",
+   "posL": "Object Pronoun · 宾格代词",
+   "ipa": "/miː/",
+   "mean": "我",
+   "se": "间接宾语",
+   "lk": [
+    [
+     42,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "44": {
+   "w": "how",
+   "pos": "adv",
+   "posL": "Adverb · 连接副词（how to do 里的 how）",
+   "ipa": "/haʊ/",
+   "mean": "怎样",
+   "se": "直接宾语",
+   "lk": [
+    [
+     47,
+     "direct object · 直接宾语",
+     "how to make it",
+     "直接宾语"
+    ],
+    [
+     42,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "how to do sth 怎样做某事"
+  },
+  "45": {
+   "w": "to",
+   "pos": "part",
+   "posL": "Infinitive Marker · 不定式符号",
+   "ipa": "/tə/",
+   "mean": "（不定式符号，后面跟动词原形）",
+   "se": "不定式",
+   "lk": [
+    [
+     46,
+     "direct object · 直接宾语"
+    ],
+    [
+     47,
+     "direct object · 直接宾语",
+     "how to make it",
+     "直接宾语"
+    ]
+   ]
+  },
+  "46": {
+   "w": "make",
+   "pos": "verb",
+   "posL": "Verb · 动词原形（跟在 to 后面）",
+   "ipa": "/meɪk/",
+   "mean": "做",
+   "se": "直接宾语",
+   "lk": [
+    [
+     45,
+     "infinitive · 不定式"
+    ],
+    [
+     47,
+     "object · 宾语"
+    ],
+    [
+     47,
+     "direct object · 直接宾语",
+     "how to make it",
+     "直接宾语"
+    ]
+   ]
+  },
+  "47": {
+   "w": "it",
+   "pos": "pron",
+   "posL": "Object Pronoun · 宾格代词",
+   "ipa": "/ɪt/",
+   "mean": "它（南瓜派）",
+   "se": "宾语",
+   "lk": [
+    [
+     46,
+     "direct object · 直接宾语"
+    ],
+    [
+     37,
+     "referent · 指代对象",
+     "pumpkin pie",
+     "指代对象"
+    ]
+   ]
+  },
+  "48": {
+   "w": "too.",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/tuː/",
+   "mean": "也",
+   "se": "状语",
+   "lk": [
+    [
+     42,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "too 放在句末：也（女主人教了她，她也教了我）"
+  }
+ },
+ "p4": {
+  "0": {
+   "w": "Ingredients:",
+   "pos": "noun",
+   "posL": "Noun (Plural) · 可数名词复数",
+   "ipa": "/ɪnˈɡriːdiənts/",
+   "mean": "食材；原料",
+   "se": "独立成分",
+   "lk": [
+    [
+     8,
+     "appositive · 同位语",
+     "eggs sugar cinnamon salt pumpkin cream pie crust",
+     "同位语"
+    ]
+   ],
+   "ch": "食谱的小标题：Ingredients（食材）后面用冒号列出要用的东西",
+   "wb": "ingredient → ingredients（加 -s）"
+  },
+  "1": {
+   "w": "eggs,",
+   "pos": "noun",
+   "posL": "Noun (Plural) · 可数名词复数",
+   "ipa": "/eɡz/",
+   "mean": "鸡蛋",
+   "se": "同位语",
+   "lk": [
+    [
+     0,
+     "independent element · 独立成分"
+    ],
+    [
+     8,
+     "appositive · 同位语",
+     "eggs sugar cinnamon salt pumpkin cream pie crust",
+     "同位语"
+    ]
+   ]
+  },
+  "2": {
+   "w": "sugar,",
+   "pos": "noun",
+   "posL": "Noun (Uncountable) · 不可数名词",
+   "ipa": "/ˈʃʊɡə/",
+   "mean": "糖",
+   "se": "同位语",
+   "lk": [
+    [
+     0,
+     "independent element · 独立成分"
+    ],
+    [
+     8,
+     "appositive · 同位语",
+     "eggs sugar cinnamon salt pumpkin cream pie crust",
+     "同位语"
+    ]
+   ]
+  },
+  "3": {
+   "w": "cinnamon,",
+   "pos": "noun",
+   "posL": "Noun (Uncountable) · 不可数名词",
+   "ipa": "/ˈsɪnəmən/",
+   "mean": "肉桂（粉）",
+   "se": "同位语",
+   "lk": [
+    [
+     0,
+     "independent element · 独立成分"
+    ],
+    [
+     8,
+     "appositive · 同位语",
+     "eggs sugar cinnamon salt pumpkin cream pie crust",
+     "同位语"
+    ]
+   ],
+   "ch": "cinnamon 肉桂：卷起来的棕色树皮，做派时用磨成粉的肉桂"
+  },
+  "4": {
+   "w": "salt,",
+   "pos": "noun",
+   "posL": "Noun (Uncountable) · 不可数名词",
+   "ipa": "/sɔːlt/",
+   "mean": "盐",
+   "se": "同位语",
+   "lk": [
+    [
+     0,
+     "independent element · 独立成分"
+    ],
+    [
+     8,
+     "appositive · 同位语",
+     "eggs sugar cinnamon salt pumpkin cream pie crust",
+     "同位语"
+    ]
+   ]
+  },
+  "5": {
+   "w": "pumpkin,",
+   "pos": "noun",
+   "posL": "Noun (Uncountable) · 不可数名词",
+   "ipa": "/ˈpʌmpkɪn/",
+   "mean": "南瓜（泥）",
+   "se": "同位语",
+   "lk": [
+    [
+     0,
+     "independent element · 独立成分"
+    ],
+    [
+     8,
+     "appositive · 同位语",
+     "eggs sugar cinnamon salt pumpkin cream pie crust",
+     "同位语"
+    ]
+   ],
+   "ch": "做南瓜派用的是煮熟、捣成泥的南瓜"
+  },
+  "6": {
+   "w": "cream,",
+   "pos": "noun",
+   "posL": "Noun (Uncountable) · 不可数名词",
+   "ipa": "/kriːm/",
+   "mean": "奶油",
+   "se": "同位语",
+   "lk": [
+    [
+     0,
+     "independent element · 独立成分"
+    ],
+    [
+     8,
+     "appositive · 同位语",
+     "eggs sugar cinnamon salt pumpkin cream pie crust",
+     "同位语"
+    ]
+   ]
+  },
+  "7": {
+   "w": "pie",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/paɪ/",
+   "mean": "派",
+   "se": "定语",
+   "lk": [
+    [
+     8,
+     "appositive · 同位语"
+    ]
+   ],
+   "ch": "pie crust 派皮"
+  },
+  "8": {
+   "w": "crust",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/krʌst/",
+   "mean": "酥皮；（派的）皮",
+   "se": "同位语",
+   "lk": [
+    [
+     7,
+     "attribute · 定语"
+    ],
+    [
+     0,
+     "independent element · 独立成分"
+    ]
+   ],
+   "ch": "pie crust 派皮：装馅的那层酥皮，烤好后边上一圈金黄"
+  },
+  "9": {
+   "w": "Instructions:",
+   "pos": "noun",
+   "posL": "Noun (Plural) · 可数名词复数",
+   "ipa": "/ɪnˈstrʌkʃnz/",
+   "mean": "（做法）说明；步骤",
+   "se": "独立成分",
+   "lk": [],
+   "ch": "食谱的小标题：Instructions（做法）后面一步一步写怎么做",
+   "wb": "instruct（指导）+ -ion → instruction；做法说明用复数 instructions"
+  },
+  "10": {
+   "w": "First,",
+   "pos": "adv",
+   "posL": "Adverb of Sequence · 表顺序的副词",
+   "ipa": "/fɜːst/",
+   "mean": "首先",
+   "se": "状语",
+   "lk": [
+    [
+     11,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "表顺序的副词：First → Then → Next → After that → Finally（一步一步说做法）"
+  },
+  "11": {
+   "w": "mix",
+   "pos": "verb",
+   "posL": "Verb (Imperative) · 动词原形（祈使句）",
+   "ipa": "/mɪks/",
+   "mean": "搅拌；混合",
+   "se": "谓语",
+   "lk": [
+    [
+     13,
+     "object · 宾语",
+     "the eggs",
+     "宾语"
+    ]
+   ],
+   "ch": "祈使句：动词原形开头，告诉别人怎么做（食谱、说明里常这样写）"
+  },
+  "12": {
+   "w": "the",
+   "pos": "det",
+   "posL": "Definite Article · 定冠词",
+   "ipa": "/ðə/",
+   "mean": "（定冠词）",
+   "se": "冠词",
+   "lk": [
+    [
+     13,
+     "object · 宾语"
+    ]
+   ]
+  },
+  "13": {
+   "w": "eggs.",
+   "pos": "noun",
+   "posL": "Noun (Plural) · 可数名词复数",
+   "ipa": "/eɡz/",
+   "mean": "鸡蛋",
+   "se": "宾语",
+   "lk": [
+    [
+     11,
+     "predicate · 谓语"
+    ],
+    [
+     12,
+     "article · 冠词"
+    ]
+   ]
+  },
+  "14": {
+   "w": "Then,",
+   "pos": "adv",
+   "posL": "Adverb of Sequence · 表顺序的副词",
+   "ipa": "/ðen/",
+   "mean": "然后",
+   "se": "状语",
+   "lk": [
+    [
+     15,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "表顺序的副词：First → Then → Next → After that → Finally（一步一步说做法）"
+  },
+  "15": {
+   "w": "add",
+   "pos": "verb",
+   "posL": "Verb (Imperative) · 动词原形（祈使句）",
+   "ipa": "/æd/",
+   "mean": "加；放进",
+   "se": "谓语",
+   "lk": [
+    [
+     22,
+     "object · 宾语",
+     "the sugar cinnamon salt pumpkin and cream",
+     "宾语"
+    ]
+   ],
+   "ch": "add sth (to sth) 把……加进（……里）；祈使句：动词原形开头，告诉别人怎么做（食谱、说明里常这样写）"
+  },
+  "16": {
+   "w": "the",
+   "pos": "det",
+   "posL": "Definite Article · 定冠词",
+   "ipa": "/ðə/",
+   "mean": "（定冠词）",
+   "se": "冠词",
+   "lk": [
+    [
+     22,
+     "object · 宾语",
+     "the sugar cinnamon salt pumpkin and cream",
+     "宾语"
+    ]
+   ]
+  },
+  "17": {
+   "w": "sugar,",
+   "pos": "noun",
+   "posL": "Noun (Uncountable) · 不可数名词",
+   "ipa": "/ˈʃʊɡə/",
+   "mean": "糖",
+   "se": "宾语",
+   "lk": [
+    [
+     15,
+     "predicate · 谓语"
+    ],
+    [
+     22,
+     "object · 宾语",
+     "the sugar cinnamon salt pumpkin and cream",
+     "宾语"
+    ]
+   ]
+  },
+  "18": {
+   "w": "cinnamon,",
+   "pos": "noun",
+   "posL": "Noun (Uncountable) · 不可数名词",
+   "ipa": "/ˈsɪnəmən/",
+   "mean": "肉桂（粉）",
+   "se": "宾语",
+   "lk": [
+    [
+     15,
+     "predicate · 谓语"
+    ],
+    [
+     22,
+     "object · 宾语",
+     "the sugar cinnamon salt pumpkin and cream",
+     "宾语"
+    ]
+   ]
+  },
+  "19": {
+   "w": "salt,",
+   "pos": "noun",
+   "posL": "Noun (Uncountable) · 不可数名词",
+   "ipa": "/sɔːlt/",
+   "mean": "盐",
+   "se": "宾语",
+   "lk": [
+    [
+     15,
+     "predicate · 谓语"
+    ],
+    [
+     22,
+     "object · 宾语",
+     "the sugar cinnamon salt pumpkin and cream",
+     "宾语"
+    ]
+   ]
+  },
+  "20": {
+   "w": "pumpkin,",
+   "pos": "noun",
+   "posL": "Noun (Uncountable) · 不可数名词",
+   "ipa": "/ˈpʌmpkɪn/",
+   "mean": "南瓜（泥）",
+   "se": "宾语",
+   "lk": [
+    [
+     15,
+     "predicate · 谓语"
+    ],
+    [
+     22,
+     "object · 宾语",
+     "the sugar cinnamon salt pumpkin and cream",
+     "宾语"
+    ]
+   ]
+  },
+  "22": {
+   "w": "cream.",
+   "pos": "noun",
+   "posL": "Noun (Uncountable) · 不可数名词",
+   "ipa": "/kriːm/",
+   "mean": "奶油",
+   "se": "宾语",
+   "lk": [
+    [
+     15,
+     "predicate · 谓语"
+    ],
+    [
+     22,
+     "object · 宾语",
+     "the sugar cinnamon salt pumpkin and cream",
+     "宾语"
+    ]
+   ]
+  },
+  "21": {
+   "w": "and",
+   "pos": "conj",
+   "posL": "Coordinating Conjunction · 并列连词",
+   "ipa": "/ənd/",
+   "mean": "和",
+   "se": "连词",
+   "lk": [
+    [
+     20,
+     "object · 宾语"
+    ],
+    [
+     22,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "一串东西：A, B, C, and D（最后一项前面加 and）"
+  },
+  "23": {
+   "w": "Next,",
+   "pos": "adv",
+   "posL": "Adverb of Sequence · 表顺序的副词",
+   "ipa": "/nekst/",
+   "mean": "接下来",
+   "se": "状语",
+   "lk": [
+    [
+     24,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "表顺序的副词：First → Then → Next → After that → Finally（一步一步说做法）"
+  },
+  "24": {
+   "w": "pour",
+   "pos": "verb",
+   "posL": "Verb (Imperative) · 动词原形（祈使句）",
+   "ipa": "/pɔː/",
+   "mean": "倒",
+   "se": "谓语",
+   "lk": [
+    [
+     26,
+     "object · 宾语",
+     "the mixture",
+     "宾语"
+    ],
+    [
+     27,
+     "preposition · 介词"
+    ]
+   ],
+   "ch": "pour … into … 把……倒进……；祈使句：动词原形开头，告诉别人怎么做（食谱、说明里常这样写）"
+  },
+  "25": {
+   "w": "the",
+   "pos": "det",
+   "posL": "Definite Article · 定冠词",
+   "ipa": "/ðə/",
+   "mean": "（定冠词）",
+   "se": "冠词",
+   "lk": [
+    [
+     26,
+     "object · 宾语"
+    ]
+   ]
+  },
+  "26": {
+   "w": "mixture",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/ˈmɪkstʃə/",
+   "mean": "混合物（拌好的馅）",
+   "se": "宾语",
+   "lk": [
+    [
+     24,
+     "predicate · 谓语"
+    ],
+    [
+     25,
+     "article · 冠词"
+    ]
+   ],
+   "ch": "the mixture 前两步拌在一起的馅",
+   "wb": "mix（混合）+ -ture → mixture 混合物"
+  },
+  "27": {
+   "w": "into",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/ˈɪntə/",
+   "mean": "到……里面",
+   "se": "介词",
+   "lk": [
+    [
+     30,
+     "object of a preposition · 介词宾语",
+     "the pie crust",
+     "介词宾语"
+    ],
+    [
+     24,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "into 表示从外面进到里面"
+  },
+  "28": {
+   "w": "the",
+   "pos": "det",
+   "posL": "Definite Article · 定冠词",
+   "ipa": "/ðə/",
+   "mean": "（定冠词）",
+   "se": "冠词",
+   "lk": [
+    [
+     30,
+     "object of a preposition · 介词宾语"
+    ]
+   ]
+  },
+  "29": {
+   "w": "pie",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/paɪ/",
+   "mean": "派",
+   "se": "定语",
+   "lk": [
+    [
+     30,
+     "object of a preposition · 介词宾语"
+    ]
+   ],
+   "ch": "pie crust 派皮"
+  },
+  "30": {
+   "w": "crust.",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/krʌst/",
+   "mean": "酥皮；（派的）皮",
+   "se": "介词宾语",
+   "lk": [
+    [
+     27,
+     "preposition · 介词"
+    ],
+    [
+     29,
+     "attribute · 定语"
+    ]
+   ]
+  },
+  "31": {
+   "w": "After",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/ˈɑːftə/",
+   "mean": "在……之后",
+   "se": "介词",
+   "lk": [
+    [
+     32,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     32,
+     "time adverbial · 时间状语",
+     "After that",
+     "时间状语"
+    ]
+   ],
+   "ch": "after that 在那之后（接着前一步）；表顺序的副词：First → Then → Next → After that → Finally（一步一步说做法）"
+  },
+  "32": {
+   "w": "that,",
+   "pos": "pron",
+   "posL": "Demonstrative Pronoun · 指示代词",
+   "ipa": "/ðæt/",
+   "mean": "那（前一步）",
+   "se": "介词宾语",
+   "lk": [
+    [
+     31,
+     "preposition · 介词"
+    ],
+    [
+     32,
+     "time adverbial · 时间状语",
+     "After that",
+     "时间状语"
+    ]
+   ]
+  },
+  "33": {
+   "w": "place",
+   "pos": "verb",
+   "posL": "Verb (Imperative) · 动词原形（祈使句）",
+   "ipa": "/pleɪs/",
+   "mean": "放；放置",
+   "se": "谓语",
+   "lk": [
+    [
+     35,
+     "object · 宾语",
+     "the pie",
+     "宾语"
+    ],
+    [
+     38,
+     "place adverbial · 地点状语",
+     "in the oven",
+     "地点状语"
+    ]
+   ],
+   "ch": "place 作动词：（小心地）放；祈使句：动词原形开头，告诉别人怎么做（食谱、说明里常这样写）"
+  },
+  "34": {
+   "w": "the",
+   "pos": "det",
+   "posL": "Definite Article · 定冠词",
+   "ipa": "/ðə/",
+   "mean": "（定冠词）",
+   "se": "冠词",
+   "lk": [
+    [
+     35,
+     "object · 宾语"
+    ]
+   ]
+  },
+  "35": {
+   "w": "pie",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/paɪ/",
+   "mean": "派",
+   "se": "宾语",
+   "lk": [
+    [
+     33,
+     "predicate · 谓语"
+    ],
+    [
+     34,
+     "article · 冠词"
+    ]
+   ]
+  },
+  "36": {
+   "w": "in",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/ɪn/",
+   "mean": "在……里",
+   "se": "介词",
+   "lk": [
+    [
+     38,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     38,
+     "place adverbial · 地点状语",
+     "in the oven",
+     "地点状语"
+    ]
+   ]
+  },
+  "37": {
+   "w": "the",
+   "pos": "det",
+   "posL": "Definite Article · 定冠词",
+   "ipa": "/ðə/",
+   "mean": "（定冠词）",
+   "se": "冠词",
+   "lk": [
+    [
+     38,
+     "object of a preposition · 介词宾语"
+    ]
+   ]
+  },
+  "38": {
+   "w": "oven",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/ˈʌvn/",
+   "mean": "烤箱",
+   "se": "介词宾语",
+   "lk": [
+    [
+     36,
+     "preposition · 介词"
+    ],
+    [
+     37,
+     "article · 冠词"
+    ]
+   ]
+  },
+  "39": {
+   "w": "and",
+   "pos": "conj",
+   "posL": "Coordinating Conjunction · 并列连词",
+   "ipa": "/ənd/",
+   "mean": "然后；并且",
+   "se": "连词",
+   "lk": [
+    [
+     33,
+     "predicate · 谓语"
+    ],
+    [
+     40,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "and 连起两个动作：place … and cook …"
+  },
+  "40": {
+   "w": "cook",
+   "pos": "verb",
+   "posL": "Verb (Imperative) · 动词原形（祈使句）",
+   "ipa": "/kʊk/",
+   "mean": "烤；加热做熟",
+   "se": "谓语",
+   "lk": [
+    [
+     39,
+     "conjunction · 连词"
+    ],
+    [
+     45,
+     "time adverbial · 时间状语",
+     "for 40 to 50 minutes",
+     "时间状语"
+    ]
+   ],
+   "ch": "cook 把食物做熟；这里指在烤箱里烤"
+  },
+  "41": {
+   "w": "for",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/fə/",
+   "mean": "（持续）……",
+   "se": "介词",
+   "lk": [
+    [
+     45,
+     "object of a preposition · 介词宾语",
+     "40 to 50 minutes",
+     "介词宾语"
+    ],
+    [
+     45,
+     "time adverbial · 时间状语",
+     "for 40 to 50 minutes",
+     "时间状语"
+    ]
+   ],
+   "ch": "for + 一段时间：持续多久"
+  },
+  "42": {
+   "w": "40",
+   "pos": "num",
+   "posL": "Number · 数词",
+   "ipa": "/ˈfɔːti/",
+   "mean": "四十",
+   "se": "定语",
+   "lk": [
+    [
+     45,
+     "object of a preposition · 介词宾语"
+    ]
+   ],
+   "ch": "40 to 50 minutes 40 到 50 分钟（读作 forty to fifty）"
+  },
+  "43": {
+   "w": "to",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/tə/",
+   "mean": "到",
+   "se": "介词",
+   "lk": [
+    [
+     42,
+     "attribute · 定语"
+    ],
+    [
+     44,
+     "attribute · 定语"
+    ]
+   ],
+   "ch": "A to B：从 A 到 B（说一个范围）"
+  },
+  "44": {
+   "w": "50",
+   "pos": "num",
+   "posL": "Number · 数词",
+   "ipa": "/ˈfɪfti/",
+   "mean": "五十",
+   "se": "定语",
+   "lk": [
+    [
+     45,
+     "object of a preposition · 介词宾语"
+    ]
+   ]
+  },
+  "45": {
+   "w": "minutes.",
+   "pos": "noun",
+   "posL": "Noun (Plural) · 可数名词复数",
+   "ipa": "/ˈmɪnɪts/",
+   "mean": "分钟",
+   "se": "介词宾语",
+   "lk": [
+    [
+     41,
+     "preposition · 介词"
+    ],
+    [
+     42,
+     "attribute · 定语"
+    ],
+    [
+     44,
+     "attribute · 定语"
+    ]
+   ],
+   "wb": "minute → minutes（加 -s）"
+  },
+  "46": {
+   "w": "Finally,",
+   "pos": "adv",
+   "posL": "Adverb of Sequence · 表顺序的副词",
+   "ipa": "/ˈfaɪnəli/",
+   "mean": "最后",
+   "se": "状语",
+   "lk": [
+    [
+     47,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "表顺序的副词：First → Then → Next → After that → Finally（一步一步说做法）",
+   "wb": "final（最后的）+ -ly → finally"
+  },
+  "47": {
+   "w": "let",
+   "pos": "verb",
+   "posL": "Verb (Imperative) · 动词原形（祈使句）",
+   "ipa": "/let/",
+   "mean": "让",
+   "se": "谓语",
+   "lk": [
+    [
+     49,
+     "object · 宾语"
+    ],
+    [
+     50,
+     "object complement · 宾语补足语"
+    ]
+   ],
+   "ch": "let sth do 让……（怎样）（do 前面不带 to）；祈使句：动词原形开头，告诉别人怎么做（食谱、说明里常这样写）"
+  },
+  "48": {
+   "w": "the",
+   "pos": "det",
+   "posL": "Definite Article · 定冠词",
+   "ipa": "/ðə/",
+   "mean": "（定冠词）",
+   "se": "冠词",
+   "lk": [
+    [
+     49,
+     "object · 宾语"
+    ]
+   ]
+  },
+  "49": {
+   "w": "pie",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/paɪ/",
+   "mean": "派",
+   "se": "宾语",
+   "lk": [
+    [
+     47,
+     "predicate · 谓语"
+    ],
+    [
+     48,
+     "article · 冠词"
+    ]
+   ]
+  },
+  "50": {
+   "w": "cool",
+   "pos": "verb",
+   "posL": "Verb · 动词原形（let sth do 里不带 to）",
+   "ipa": "/kuːl/",
+   "mean": "变凉；冷却",
+   "se": "宾语补足语",
+   "lk": [
+    [
+     47,
+     "predicate · 谓语"
+    ],
+    [
+     49,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "let the pie cool 让派放凉（cool 在这里是动词）"
+  },
+  "51": {
+   "w": "for",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/fə/",
+   "mean": "（持续）……",
+   "se": "介词",
+   "lk": [
+    [
+     55,
+     "object of a preposition · 介词宾语",
+     "an hour",
+     "介词宾语"
+    ],
+    [
+     55,
+     "time adverbial · 时间状语",
+     "for at least an hour",
+     "时间状语"
+    ]
+   ],
+   "ch": "for + 一段时间：持续多久"
+  },
+  "52": {
+   "w": "at",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/ət/",
+   "mean": "（at least 至少）",
+   "se": "状语",
+   "lk": [
+    [
+     53,
+     "adverbial · 状语"
+    ],
+    [
+     53,
+     "adverbial · 状语",
+     "at least",
+     "状语"
+    ]
+   ],
+   "ch": "at least 至少"
+  },
+  "53": {
+   "w": "least",
+   "pos": "adv",
+   "posL": "Adverb (Superlative) · 副词最高级",
+   "ipa": "/liːst/",
+   "mean": "（at least 至少）",
+   "se": "状语",
+   "lk": [
+    [
+     52,
+     "adverbial · 状语"
+    ],
+    [
+     53,
+     "adverbial · 状语",
+     "at least",
+     "状语"
+    ]
+   ],
+   "ch": "at least 至少",
+   "wb": "little → less → least（最少）"
+  },
+  "54": {
+   "w": "an",
+   "pos": "det",
+   "posL": "Indefinite Article · 不定冠词",
+   "ipa": "/ən/",
+   "mean": "一（个）",
+   "se": "冠词",
+   "lk": [
+    [
+     55,
+     "object of a preposition · 介词宾语"
+    ]
+   ],
+   "ch": "hour 的 h 不发音，开头是元音 /aʊ/，前面用 an"
+  },
+  "55": {
+   "w": "hour",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/ˈaʊə/",
+   "mean": "小时",
+   "se": "介词宾语",
+   "lk": [
+    [
+     51,
+     "preposition · 介词"
+    ],
+    [
+     54,
+     "article · 冠词"
+    ]
+   ]
+  },
+  "56": {
+   "w": "before",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/bɪˈfɔː/",
+   "mean": "在……之前",
+   "se": "介词",
+   "lk": [
+    [
+     57,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     57,
+     "time adverbial · 时间状语",
+     "before serving",
+     "时间状语"
+    ]
+   ],
+   "ch": "before + 动名词：在……之前"
+  },
+  "57": {
+   "w": "serving.",
+   "pos": "noun",
+   "posL": "Gerund · 动名词",
+   "ipa": "/ˈsɜːvɪŋ/",
+   "mean": "（把饭菜）端上桌",
+   "se": "介词宾语",
+   "lk": [
+    [
+     56,
+     "preposition · 介词"
+    ]
+   ],
+   "ch": "serve 上菜；端上桌（serving 是动名词）"
+  }
+ },
+ "p5": {
+  "0": {
+   "w": "My",
+   "pos": "det",
+   "posL": "Possessive Determiner · 形容词性物主代词",
+   "ipa": "/maɪ/",
+   "mean": "我的",
+   "se": "限定词",
+   "lk": [
+    [
+     1,
+     "subject · 主语"
+    ]
+   ]
+  },
+  "1": {
+   "w": "grandmother",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/ˈɡrænmʌðə/",
+   "mean": "奶奶",
+   "se": "主语",
+   "lk": [
+    [
+     0,
+     "determiner · 限定词"
+    ],
+    [
+     2,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "奶奶（grandmother 指父亲或母亲的妈妈，画面里画成奶奶）"
+  },
+  "2": {
+   "w": "loved",
+   "pos": "verb",
+   "posL": "Verb (Past Tense) · 动词（一般过去时）",
+   "ipa": "/lʌvd/",
+   "mean": "热爱；很喜欢",
+   "se": "谓语",
+   "lk": [
+    [
+     1,
+     "subject · 主语"
+    ],
+    [
+     3,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "love doing sth 喜欢做某事",
+   "wb": "love → loved"
+  },
+  "3": {
+   "w": "learning",
+   "pos": "noun",
+   "posL": "Gerund · 动名词",
+   "ipa": "/ˈlɜːnɪŋ/",
+   "mean": "学",
+   "se": "宾语",
+   "lk": [
+    [
+     2,
+     "predicate · 谓语"
+    ],
+    [
+     10,
+     "object · 宾语",
+     "how to make food from other cultures",
+     "宾语"
+    ]
+   ],
+   "ch": "learn how to do sth 学怎样做某事"
+  },
+  "4": {
+   "w": "how",
+   "pos": "adv",
+   "posL": "Adverb · 连接副词（how to do 里的 how）",
+   "ipa": "/haʊ/",
+   "mean": "怎样",
+   "se": "宾语",
+   "lk": [
+    [
+     10,
+     "object · 宾语",
+     "how to make food from other cultures",
+     "宾语"
+    ]
+   ],
+   "ch": "how to do sth 怎样做某事"
+  },
+  "5": {
+   "w": "to",
+   "pos": "part",
+   "posL": "Infinitive Marker · 不定式符号",
+   "ipa": "/tə/",
+   "mean": "（不定式符号，后面跟动词原形）",
+   "se": "不定式",
+   "lk": [
+    [
+     6,
+     "object · 宾语"
+    ],
+    [
+     10,
+     "object · 宾语",
+     "how to make food from other cultures",
+     "宾语"
+    ]
+   ]
+  },
+  "6": {
+   "w": "make",
+   "pos": "verb",
+   "posL": "Verb · 动词原形（跟在 to 后面）",
+   "ipa": "/meɪk/",
+   "mean": "做",
+   "se": "宾语",
+   "lk": [
+    [
+     5,
+     "infinitive · 不定式"
+    ],
+    [
+     7,
+     "object · 宾语"
+    ],
+    [
+     10,
+     "object · 宾语",
+     "how to make food from other cultures",
+     "宾语"
+    ]
+   ]
+  },
+  "7": {
+   "w": "food",
+   "pos": "noun",
+   "posL": "Noun (Uncountable) · 不可数名词",
+   "ipa": "/fuːd/",
+   "mean": "食物；饭菜",
+   "se": "宾语",
+   "lk": [
+    [
+     6,
+     "object · 宾语"
+    ],
+    [
+     10,
+     "attribute · 定语",
+     "from other cultures",
+     "定语"
+    ]
+   ]
+  },
+  "8": {
+   "w": "from",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/frəm/",
+   "mean": "来自",
+   "se": "介词",
+   "lk": [
+    [
+     10,
+     "object of a preposition · 介词宾语",
+     "other cultures",
+     "介词宾语"
+    ],
+    [
+     10,
+     "attribute · 定语",
+     "from other cultures",
+     "定语"
+    ]
+   ]
+  },
+  "9": {
+   "w": "other",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/ˈʌðə/",
+   "mean": "别的；其他的",
+   "se": "定语",
+   "lk": [
+    [
+     10,
+     "object of a preposition · 介词宾语"
+    ]
+   ]
+  },
+  "10": {
+   "w": "cultures.",
+   "pos": "noun",
+   "posL": "Noun (Plural) · 可数名词复数",
+   "ipa": "/ˈkʌltʃəz/",
+   "mean": "文化（不同国家、民族的生活方式）",
+   "se": "介词宾语",
+   "lk": [
+    [
+     8,
+     "preposition · 介词"
+    ],
+    [
+     9,
+     "attribute · 定语"
+    ]
+   ],
+   "ch": "food from other cultures 别的文化（别的国家、民族）的饭菜",
+   "wb": "culture → cultures（加 -s）"
+  },
+  "11": {
+   "w": "“It’s",
+   "pos": "pron",
+   "posL": "Pronoun + be · it is 的缩写",
+   "ipa": "/ɪts/",
+   "mean": "它是（It 指学做别国的菜）",
+   "se": "主语＋系动词",
+   "lk": [
+    [
+     13,
+     "predicative · 表语",
+     "my way",
+     "表语"
+    ],
+    [
+     20,
+     "direct speech · 直接引语",
+     "It’s my way of making friends from around the world",
+     "直接引语"
+    ]
+   ],
+   "ch": "It’s = It is；引号里是奶奶说的话（直接引语）"
+  },
+  "12": {
+   "w": "my",
+   "pos": "det",
+   "posL": "Possessive Determiner · 形容词性物主代词",
+   "ipa": "/maɪ/",
+   "mean": "我的（奶奶自己说的“我”）",
+   "se": "限定词",
+   "lk": [
+    [
+     13,
+     "predicative · 表语"
+    ]
+   ]
+  },
+  "13": {
+   "w": "way",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/weɪ/",
+   "mean": "方式；办法",
+   "se": "表语",
+   "lk": [
+    [
+     11,
+     "subject + linking verb · 主语＋系动词"
+    ],
+    [
+     20,
+     "attribute · 定语",
+     "of making friends from around the world",
+     "定语"
+    ]
+   ],
+   "ch": "one’s way of doing sth 某人做某事的方式"
+  },
+  "14": {
+   "w": "of",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/əv/",
+   "mean": "……的",
+   "se": "介词",
+   "lk": [
+    [
+     15,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     20,
+     "attribute · 定语",
+     "of making friends from around the world",
+     "定语"
+    ]
+   ]
+  },
+  "15": {
+   "w": "making",
+   "pos": "noun",
+   "posL": "Gerund · 动名词",
+   "ipa": "/ˈmeɪkɪŋ/",
+   "mean": "（make friends 交朋友）",
+   "se": "介词宾语",
+   "lk": [
+    [
+     14,
+     "preposition · 介词"
+    ],
+    [
+     16,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "make friends 交朋友"
+  },
+  "16": {
+   "w": "friends",
+   "pos": "noun",
+   "posL": "Noun (Plural) · 可数名词复数",
+   "ipa": "/frendz/",
+   "mean": "朋友",
+   "se": "宾语",
+   "lk": [
+    [
+     15,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     20,
+     "attribute · 定语",
+     "from around the world",
+     "定语"
+    ]
+   ],
+   "ch": "make friends 交朋友"
+  },
+  "17": {
+   "w": "from",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/frəm/",
+   "mean": "来自",
+   "se": "介词",
+   "lk": [
+    [
+     20,
+     "object of a preposition · 介词宾语",
+     "around the world",
+     "介词宾语"
+    ],
+    [
+     20,
+     "attribute · 定语",
+     "from around the world",
+     "定语"
+    ]
+   ],
+   "ch": "from around the world 来自世界各地"
+  },
+  "18": {
+   "w": "around",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/əˈraʊnd/",
+   "mean": "遍及；在……各处",
+   "se": "介词",
+   "lk": [
+    [
+     20,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     17,
+     "preposition · 介词"
+    ]
+   ],
+   "ch": "around the world 世界各地"
+  },
+  "19": {
+   "w": "the",
+   "pos": "det",
+   "posL": "Definite Article · 定冠词",
+   "ipa": "/ðə/",
+   "mean": "（定冠词）",
+   "se": "冠词",
+   "lk": [
+    [
+     20,
+     "object of a preposition · 介词宾语"
+    ]
+   ]
+  },
+  "20": {
+   "w": "world,”",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/wɜːld/",
+   "mean": "世界",
+   "se": "介词宾语",
+   "lk": [
+    [
+     18,
+     "preposition · 介词"
+    ],
+    [
+     19,
+     "article · 冠词"
+    ]
+   ]
+  },
+  "21": {
+   "w": "she",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/ʃiː/",
+   "mean": "她（奶奶）",
+   "se": "主语",
+   "lk": [
+    [
+     22,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "22": {
+   "w": "said.",
+   "pos": "verb",
+   "posL": "Verb (Past Tense) · 动词（一般过去时）",
+   "ipa": "/sed/",
+   "mean": "说",
+   "se": "谓语",
+   "lk": [
+    [
+     21,
+     "subject · 主语"
+    ],
+    [
+     20,
+     "direct speech · 直接引语",
+     "It’s my way of making friends from around the world",
+     "直接引语"
+    ]
+   ],
+   "ch": "say → said"
+  },
+  "23": {
+   "w": "Grandmother",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/ˈɡrænmʌðə/",
+   "mean": "奶奶",
+   "se": "主语",
+   "lk": [
+    [
+     24,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "Grandmother 大写：当称呼用，像名字一样"
+  },
+  "24": {
+   "w": "taught",
+   "pos": "verb",
+   "posL": "Verb (Past Tense) · 动词（一般过去时）",
+   "ipa": "/tɔːt/",
+   "mean": "教",
+   "se": "谓语",
+   "lk": [
+    [
+     23,
+     "subject · 主语"
+    ],
+    [
+     25,
+     "indirect object · 间接宾语"
+    ],
+    [
+     29,
+     "direct object · 直接宾语",
+     "the secret to cooking",
+     "直接宾语"
+    ]
+   ],
+   "ch": "teach sb sth 教某人某事",
+   "wb": "teach → taught → taught"
+  },
+  "25": {
+   "w": "me",
+   "pos": "pron",
+   "posL": "Object Pronoun · 宾格代词",
+   "ipa": "/miː/",
+   "mean": "我",
+   "se": "间接宾语",
+   "lk": [
+    [
+     24,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "26": {
+   "w": "the",
+   "pos": "det",
+   "posL": "Definite Article · 定冠词",
+   "ipa": "/ðə/",
+   "mean": "（定冠词）",
+   "se": "冠词",
+   "lk": [
+    [
+     27,
+     "direct object · 直接宾语"
+    ]
+   ]
+  },
+  "27": {
+   "w": "secret",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/ˈsiːkrət/",
+   "mean": "诀窍；秘诀",
+   "se": "直接宾语",
+   "lk": [
+    [
+     24,
+     "predicate · 谓语"
+    ],
+    [
+     29,
+     "attribute · 定语",
+     "to cooking",
+     "定语"
+    ],
+    [
+     32,
+     "appositive · 同位语",
+     "Cook with love",
+     "同位语"
+    ]
+   ],
+   "ch": "the secret to sth ……的诀窍（介词用 to）；冒号后面就是这个诀窍"
+  },
+  "28": {
+   "w": "to",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/tə/",
+   "mean": "（……的诀窍）",
+   "se": "介词",
+   "lk": [
+    [
+     29,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     27,
+     "direct object · 直接宾语"
+    ]
+   ],
+   "ch": "the secret to sth ……的诀窍"
+  },
+  "29": {
+   "w": "cooking:",
+   "pos": "noun",
+   "posL": "Gerund · 动名词",
+   "ipa": "/ˈkʊkɪŋ/",
+   "mean": "做饭",
+   "se": "介词宾语",
+   "lk": [
+    [
+     28,
+     "preposition · 介词"
+    ]
+   ]
+  },
+  "30": {
+   "w": "Cook",
+   "pos": "verb",
+   "posL": "Verb (Imperative) · 动词原形（祈使句）",
+   "ipa": "/kʊk/",
+   "mean": "做饭",
+   "se": "谓语",
+   "lk": [
+    [
+     32,
+     "appositive · 同位语",
+     "Cook with love",
+     "同位语"
+    ],
+    [
+     27,
+     "direct object · 直接宾语"
+    ]
+   ],
+   "ch": "Cook with love. 用心（带着爱）做饭（祈使句，整句是 secret 的同位语）"
+  },
+  "31": {
+   "w": "with",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/wɪð/",
+   "mean": "带着；用",
+   "se": "介词",
+   "lk": [
+    [
+     32,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     30,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "with love 带着爱"
+  },
+  "32": {
+   "w": "love.",
+   "pos": "noun",
+   "posL": "Noun (Uncountable) · 不可数名词",
+   "ipa": "/lʌv/",
+   "mean": "爱",
+   "se": "介词宾语",
+   "lk": [
+    [
+     31,
+     "preposition · 介词"
+    ]
+   ]
+  },
+  "33": {
+   "w": "Thanks",
+   "pos": "prep",
+   "posL": "Phrasal Preposition · 短语介词（thanks to）",
+   "ipa": "/θæŋks/",
+   "mean": "多亏；由于",
+   "se": "介词",
+   "lk": [
+    [
+     34,
+     "preposition · 介词"
+    ],
+    [
+     36,
+     "reason adverbial · 原因状语",
+     "Thanks to my grandmother",
+     "原因状语"
+    ]
+   ],
+   "ch": "thanks to sb/sth 多亏了……；由于……"
+  },
+  "34": {
+   "w": "to",
+   "pos": "prep",
+   "posL": "Phrasal Preposition · 短语介词（thanks to）",
+   "ipa": "/tə/",
+   "mean": "（thanks to 多亏了）",
+   "se": "介词",
+   "lk": [
+    [
+     36,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     36,
+     "reason adverbial · 原因状语",
+     "Thanks to my grandmother",
+     "原因状语"
+    ]
+   ],
+   "ch": "thanks to sb/sth 多亏了……；由于……"
+  },
+  "35": {
+   "w": "my",
+   "pos": "det",
+   "posL": "Possessive Determiner · 形容词性物主代词",
+   "ipa": "/maɪ/",
+   "mean": "我的",
+   "se": "限定词",
+   "lk": [
+    [
+     36,
+     "object of a preposition · 介词宾语"
+    ]
+   ]
+  },
+  "36": {
+   "w": "grandmother,",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/ˈɡrænmʌðə/",
+   "mean": "奶奶",
+   "se": "介词宾语",
+   "lk": [
+    [
+     34,
+     "preposition · 介词"
+    ],
+    [
+     35,
+     "determiner · 限定词"
+    ]
+   ]
+  },
+  "37": {
+   "w": "I",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/aɪ/",
+   "mean": "我",
+   "se": "主语",
+   "lk": [
+    [
+     38,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "38": {
+   "w": "love",
+   "pos": "verb",
+   "posL": "Verb (Present Tense) · 动词（一般现在时）",
+   "ipa": "/lʌv/",
+   "mean": "热爱；很喜欢",
+   "se": "谓语",
+   "lk": [
+    [
+     37,
+     "subject · 主语"
+    ],
+    [
+     50,
+     "object · 宾语",
+     "to try new food and new recipes from other countries and cultures",
+     "宾语"
+    ]
+   ],
+   "ch": "love to do sth 喜欢做某事"
+  },
+  "39": {
+   "w": "to",
+   "pos": "part",
+   "posL": "Infinitive Marker · 不定式符号",
+   "ipa": "/tə/",
+   "mean": "（不定式符号，后面跟动词原形）",
+   "se": "不定式",
+   "lk": [
+    [
+     40,
+     "object · 宾语"
+    ],
+    [
+     50,
+     "object · 宾语",
+     "to try new food and new recipes from other countries and cultures",
+     "宾语"
+    ]
+   ]
+  },
+  "40": {
+   "w": "try",
+   "pos": "verb",
+   "posL": "Verb · 动词原形（跟在 to 后面）",
+   "ipa": "/traɪ/",
+   "mean": "尝试；尝",
+   "se": "宾语",
+   "lk": [
+    [
+     39,
+     "infinitive · 不定式"
+    ],
+    [
+     42,
+     "object · 宾语"
+    ],
+    [
+     45,
+     "object · 宾语"
+    ],
+    [
+     50,
+     "object · 宾语",
+     "to try new food and new recipes from other countries and cultures",
+     "宾语"
+    ]
+   ],
+   "ch": "try new food 尝新的食物；try new recipes 试做新的菜"
+  },
+  "41": {
+   "w": "new",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/njuː/",
+   "mean": "新的",
+   "se": "定语",
+   "lk": [
+    [
+     42,
+     "object · 宾语"
+    ]
+   ]
+  },
+  "42": {
+   "w": "food",
+   "pos": "noun",
+   "posL": "Noun (Uncountable) · 不可数名词",
+   "ipa": "/fuːd/",
+   "mean": "食物",
+   "se": "宾语",
+   "lk": [
+    [
+     40,
+     "object · 宾语"
+    ],
+    [
+     41,
+     "attribute · 定语"
+    ]
+   ]
+  },
+  "43": {
+   "w": "and",
+   "pos": "conj",
+   "posL": "Coordinating Conjunction · 并列连词",
+   "ipa": "/ənd/",
+   "mean": "和",
+   "se": "连词",
+   "lk": [
+    [
+     42,
+     "object · 宾语"
+    ],
+    [
+     45,
+     "object · 宾语"
+    ]
+   ]
+  },
+  "44": {
+   "w": "new",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/njuː/",
+   "mean": "新的",
+   "se": "定语",
+   "lk": [
+    [
+     45,
+     "object · 宾语"
+    ]
+   ]
+  },
+  "45": {
+   "w": "recipes",
+   "pos": "noun",
+   "posL": "Noun (Plural) · 可数名词复数",
+   "ipa": "/ˈresəpiz/",
+   "mean": "菜谱；食谱",
+   "se": "宾语",
+   "lk": [
+    [
+     40,
+     "object · 宾语"
+    ],
+    [
+     44,
+     "attribute · 定语"
+    ],
+    [
+     50,
+     "attribute · 定语",
+     "from other countries and cultures",
+     "定语"
+    ]
+   ],
+   "ch": "recipe 菜谱：写明用什么食材、怎么一步步做",
+   "wb": "recipe → recipes（加 -s）"
+  },
+  "46": {
+   "w": "from",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/frəm/",
+   "mean": "来自",
+   "se": "介词",
+   "lk": [
+    [
+     50,
+     "object of a preposition · 介词宾语",
+     "other countries and cultures",
+     "介词宾语"
+    ],
+    [
+     50,
+     "attribute · 定语",
+     "from other countries and cultures",
+     "定语"
+    ]
+   ]
+  },
+  "47": {
+   "w": "other",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/ˈʌðə/",
+   "mean": "别的；其他的",
+   "se": "定语",
+   "lk": [
+    [
+     48,
+     "object of a preposition · 介词宾语"
+    ]
+   ]
+  },
+  "48": {
+   "w": "countries",
+   "pos": "noun",
+   "posL": "Noun (Plural) · 可数名词复数",
+   "ipa": "/ˈkʌntriz/",
+   "mean": "国家",
+   "se": "介词宾语",
+   "lk": [
+    [
+     46,
+     "preposition · 介词"
+    ],
+    [
+     47,
+     "attribute · 定语"
+    ]
+   ],
+   "wb": "country → countries（y 变 i 加 -es）"
+  },
+  "49": {
+   "w": "and",
+   "pos": "conj",
+   "posL": "Coordinating Conjunction · 并列连词",
+   "ipa": "/ənd/",
+   "mean": "和",
+   "se": "连词",
+   "lk": [
+    [
+     48,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     50,
+     "object of a preposition · 介词宾语"
+    ]
+   ]
+  },
+  "50": {
+   "w": "cultures.",
+   "pos": "noun",
+   "posL": "Noun (Plural) · 可数名词复数",
+   "ipa": "/ˈkʌltʃəz/",
+   "mean": "文化（不同国家、民族的生活方式）",
+   "se": "介词宾语",
+   "lk": [
+    [
+     46,
+     "preposition · 介词"
+    ]
+   ],
+   "wb": "culture → cultures（加 -s）"
+  }
+ }
+}

@@ -1,0 +1,656 @@
+{
+ "p1": {
+  "words": {
+   "0": {
+    "ent": "pauline",
+    "focus": 0,
+    "scene": "",
+    "play": 0
+   },
+   "1": {
+    "ent": "pauline",
+    "focus": 3,
+    "scene": "",
+    "play": false
+   },
+   "2": {
+    "ent": "pauline",
+    "focus": 3,
+    "scene": ""
+   },
+   "3": {
+    "ent": "pauline",
+    "focus": 3,
+    "scene": ""
+   },
+   "4": {
+    "ent": "",
+    "focus": 5,
+    "scene": "",
+    "play": false,
+    "card": "and 连起两个分句。"
+   },
+   "5": {
+    "ent": "pauline",
+    "focus": 8,
+    "scene": "",
+    "play": false
+   },
+   "6": {
+    "ent": "pauline",
+    "focus": 8,
+    "scene": ""
+   },
+   "7": {
+    "ent": "pauline",
+    "focus": 8,
+    "scene": ""
+   },
+   "8": {
+    "ent": "pauline",
+    "focus": 8,
+    "scene": ""
+   },
+   "9": {
+    "ent": "pauline",
+    "focus": 9,
+    "scene": ""
+   },
+   "10": {
+    "ent": "live",
+    "focus": 12,
+    "scene": "",
+    "play": false
+   },
+   "11": {
+    "ent": "pauline",
+    "focus": 12,
+    "scene": "",
+    "ground": "sg"
+   },
+   "12": {
+    "ent": "sg",
+    "focus": 12,
+    "scene": ""
+   },
+   "13": {
+    "ent": "pauline",
+    "focus": 16,
+    "scene": "",
+    "ground": "family"
+   },
+   "14": {
+    "ent": "family",
+    "focus": 16,
+    "scene": ""
+   },
+   "15": {
+    "ent": "family",
+    "focus": 16,
+    "scene": ""
+   },
+   "16": {
+    "ent": "family",
+    "focus": 16,
+    "scene": ""
+   },
+   "17": {
+    "ent": "pauline",
+    "focus": 17,
+    "scene": ""
+   },
+   "18": {
+    "ent": "paulinePet",
+    "focus": 20,
+    "scene": "",
+    "play": false
+   },
+   "19": {
+    "ent": "pet",
+    "focus": 20,
+    "scene": ""
+   },
+   "20": {
+    "ent": "pet",
+    "focus": 20,
+    "scene": ""
+   },
+   "21": {
+    "ent": "parrot",
+    "focus": 23,
+    "scene": "",
+    "play": false
+   },
+   "22": {
+    "ent": "parrot",
+    "focus": 23,
+    "scene": ""
+   },
+   "23": {
+    "ent": "parrot",
+    "focus": 23,
+    "scene": ""
+   },
+   "24": {
+    "ent": "coco",
+    "focus": 27,
+    "scene": ""
+   },
+   "25": {
+    "ent": "coco",
+    "focus": 27,
+    "scene": ""
+   },
+   "26": {
+    "ent": "",
+    "focus": 27,
+    "scene": "",
+    "play": false,
+    "card": "系动词：Her name is Coco."
+   },
+   "27": {
+    "ent": "coco",
+    "focus": 27,
+    "scene": ""
+   },
+   "28": {
+    "ent": "coco",
+    "focus": 28,
+    "scene": ""
+   },
+   "29": {
+    "ent": "",
+    "focus": 30,
+    "scene": "",
+    "play": false,
+    "card": "can 能、会：情态动词，后面跟动词原形 speak。"
+   },
+   "30": {
+    "ent": "cocoSay",
+    "focus": 32,
+    "scene": ""
+   },
+   "31": {
+    "ent": "",
+    "focus": 32,
+    "scene": "",
+    "play": false,
+    "card": "some 一些：some Chinese 几句中文。"
+   },
+   "32": {
+    "ent": "cocoSay",
+    "focus": 32,
+    "scene": "",
+    "play": false
+   },
+   "33": {
+    "ent": "tennis",
+    "focus": 37,
+    "scene": ""
+   },
+   "34": {
+    "ent": "tennis",
+    "focus": 37,
+    "scene": ""
+   },
+   "35": {
+    "ent": "tennis",
+    "focus": 37,
+    "scene": ""
+   },
+   "36": {
+    "ent": "",
+    "focus": 37,
+    "scene": "",
+    "play": false,
+    "card": "系动词：My favourite sport is tennis."
+   },
+   "37": {
+    "ent": "tennis",
+    "focus": 37,
+    "scene": ""
+   },
+   "38": {
+    "ent": "pauline",
+    "focus": 38,
+    "scene": ""
+   },
+   "39": {
+    "ent": "",
+    "focus": 41,
+    "scene": "",
+    "play": false,
+    "card": "often 经常：说常做的事。"
+   },
+   "40": {
+    "ent": "rally",
+    "focus": 41,
+    "scene": ""
+   },
+   "41": {
+    "ent": "tennis",
+    "focus": 41,
+    "scene": ""
+   },
+   "42": {
+    "ent": "pauline",
+    "focus": 44,
+    "scene": "",
+    "ground": "friends"
+   },
+   "43": {
+    "ent": "friends",
+    "focus": 44,
+    "scene": ""
+   },
+   "44": {
+    "ent": "friends",
+    "focus": 44,
+    "scene": ""
+   },
+   "45": {
+    "ent": "bags",
+    "focus": 46,
+    "scene": ""
+   },
+   "46": {
+    "ent": "bags",
+    "focus": 46,
+    "scene": ""
+   },
+   "47": {
+    "ent": "",
+    "focus": 49,
+    "scene": "",
+    "play": false,
+    "card": "Do：助动词，帮着把句子变成问句。"
+   },
+   "48": {
+    "ent": "",
+    "focus": 49,
+    "scene": "",
+    "play": false,
+    "card": "you：读帖子的人，就是我们；Pauline 转过来面向我们问。"
+   },
+   "49": {
+    "ent": "paulineAsk",
+    "focus": 53,
+    "scene": "",
+    "play": false
+   },
+   "50": {
+    "ent": "",
+    "focus": 53,
+    "scene": "",
+    "play": false,
+    "card": "to：不定式符号，后面跟动词原形 be。"
+   },
+   "51": {
+    "ent": "paulineAsk",
+    "focus": 53,
+    "scene": "",
+    "play": false
+   },
+   "52": {
+    "ent": "paulineAsk",
+    "focus": 53,
+    "scene": ""
+   },
+   "53": {
+    "ent": "paulineAsk",
+    "focus": 53,
+    "scene": ""
+   }
+  },
+  "pins": {
+   "pauline": "Pauline Lee",
+   "family": "family",
+   "friends": "friends",
+   "coco": "Coco",
+   "parrot": "parrot",
+   "pet": "pet",
+   "sg": "Singapore",
+   "tennis": "tennis"
+  },
+  "pick": [
+   "pauline",
+   "coco",
+   "parrot",
+   "pet",
+   "family",
+   "friends",
+   "tennis",
+   "sg"
+  ]
+ },
+ "p2": {
+  "words": {
+   "0": {
+    "ent": "peter",
+    "focus": 1,
+    "scene": "",
+    "play": 0
+   },
+   "1": {
+    "ent": "peter",
+    "focus": 1,
+    "scene": "",
+    "play": 0
+   },
+   "2": {
+    "ent": "peter",
+    "focus": 6,
+    "scene": ""
+   },
+   "3": {
+    "ent": "peter",
+    "focus": 6,
+    "scene": ""
+   },
+   "4": {
+    "ent": "",
+    "focus": 6,
+    "scene": "",
+    "play": false,
+    "card": "系动词：My name is Peter Brown."
+   },
+   "5": {
+    "ent": "peter",
+    "focus": 6,
+    "scene": ""
+   },
+   "6": {
+    "ent": "peter",
+    "focus": 6,
+    "scene": ""
+   },
+   "7": {
+    "ent": "peter",
+    "focus": 10,
+    "scene": "",
+    "play": false
+   },
+   "8": {
+    "ent": "peter",
+    "focus": 10,
+    "scene": ""
+   },
+   "9": {
+    "ent": "peter",
+    "focus": 10,
+    "scene": ""
+   },
+   "10": {
+    "ent": "peter",
+    "focus": 10,
+    "scene": ""
+   },
+   "11": {
+    "ent": "peter",
+    "focus": 13,
+    "scene": "",
+    "play": false
+   },
+   "12": {
+    "ent": "peter",
+    "focus": 13,
+    "scene": "",
+    "ground": "london"
+   },
+   "13": {
+    "ent": "london",
+    "focus": 13,
+    "scene": ""
+   },
+   "14": {
+    "ent": "london",
+    "focus": 16,
+    "scene": "",
+    "ground": "uk"
+   },
+   "15": {
+    "ent": "uk",
+    "focus": 16,
+    "scene": ""
+   },
+   "16": {
+    "ent": "uk",
+    "focus": 16,
+    "scene": ""
+   },
+   "17": {
+    "ent": "beijing",
+    "focus": 17,
+    "scene": "",
+    "ground": "london"
+   },
+   "18": {
+    "ent": "peter",
+    "focus": 21,
+    "scene": ""
+   },
+   "19": {
+    "ent": "live2",
+    "focus": 21,
+    "scene": "",
+    "play": false
+   },
+   "20": {
+    "ent": "peter",
+    "focus": 21,
+    "scene": "",
+    "ground": "beijing"
+   },
+   "21": {
+    "ent": "beijing",
+    "focus": 21,
+    "scene": ""
+   },
+   "22": {
+    "ent": "peter",
+    "focus": 24,
+    "scene": "",
+    "ground": "family2"
+   },
+   "23": {
+    "ent": "family2",
+    "focus": 24,
+    "scene": ""
+   },
+   "24": {
+    "ent": "family2",
+    "focus": 24,
+    "scene": ""
+   },
+   "25": {
+    "ent": "duck",
+    "focus": 31,
+    "scene": ""
+   },
+   "26": {
+    "ent": "duck",
+    "focus": 31,
+    "scene": ""
+   },
+   "27": {
+    "ent": "duck",
+    "focus": 31,
+    "scene": ""
+   },
+   "28": {
+    "ent": "",
+    "focus": 31,
+    "scene": "",
+    "play": false,
+    "card": "系动词：My favourite food is …"
+   },
+   "29": {
+    "ent": "duck",
+    "focus": 31,
+    "scene": ""
+   },
+   "30": {
+    "ent": "duck",
+    "focus": 31,
+    "scene": ""
+   },
+   "31": {
+    "ent": "duck",
+    "focus": 31,
+    "scene": ""
+   },
+   "32": {
+    "ent": "",
+    "focus": 33,
+    "scene": "",
+    "play": false,
+    "card": "and 连起两个分句。"
+   },
+   "33": {
+    "ent": "wall",
+    "focus": 39,
+    "scene": ""
+   },
+   "34": {
+    "ent": "wall",
+    "focus": 39,
+    "scene": ""
+   },
+   "35": {
+    "ent": "wall",
+    "focus": 39,
+    "scene": ""
+   },
+   "36": {
+    "ent": "",
+    "focus": 39,
+    "scene": "",
+    "play": false,
+    "card": "系动词：my favourite place is …"
+   },
+   "37": {
+    "ent": "wall",
+    "focus": 39,
+    "scene": ""
+   },
+   "38": {
+    "ent": "wall",
+    "focus": 39,
+    "scene": ""
+   },
+   "39": {
+    "ent": "wall",
+    "focus": 39,
+    "scene": ""
+   },
+   "40": {
+    "ent": "peter",
+    "focus": 40,
+    "scene": ""
+   },
+   "41": {
+    "ent": "peter",
+    "focus": 42,
+    "scene": "",
+    "play": false
+   },
+   "42": {
+    "ent": "",
+    "focus": 42,
+    "scene": "",
+    "play": false,
+    "card": "music 音乐：他喜欢音乐，后面就弹起吉他。"
+   },
+   "43": {
+    "ent": "",
+    "focus": 44,
+    "scene": "",
+    "play": false,
+    "card": "and 连起两个分句。"
+   },
+   "44": {
+    "ent": "peter",
+    "focus": 44,
+    "scene": ""
+   },
+   "45": {
+    "ent": "strum",
+    "focus": 47,
+    "scene": ""
+   },
+   "46": {
+    "ent": "guitar",
+    "focus": 47,
+    "scene": ""
+   },
+   "47": {
+    "ent": "guitar",
+    "focus": 47,
+    "scene": ""
+   },
+   "48": {
+    "ent": "",
+    "focus": 50,
+    "scene": "",
+    "play": false,
+    "card": "Would：情态动词，would like to 比 want to 更客气。"
+   },
+   "49": {
+    "ent": "",
+    "focus": 50,
+    "scene": "",
+    "play": false,
+    "card": "you：读帖子的人，就是我们；Peter 转过来面向我们问。"
+   },
+   "50": {
+    "ent": "peterAsk",
+    "focus": 54,
+    "scene": "",
+    "play": false
+   },
+   "51": {
+    "ent": "",
+    "focus": 54,
+    "scene": "",
+    "play": false,
+    "card": "to：不定式符号，后面跟动词原形 be。"
+   },
+   "52": {
+    "ent": "peterAsk",
+    "focus": 54,
+    "scene": "",
+    "play": false
+   },
+   "53": {
+    "ent": "peterAsk",
+    "focus": 54,
+    "scene": ""
+   },
+   "54": {
+    "ent": "peterAsk",
+    "focus": 54,
+    "scene": ""
+   }
+  },
+  "pins": {
+   "peter": "Peter Brown",
+   "family2": "family",
+   "london": "London",
+   "uk": "UK",
+   "beijing": "Beijing",
+   "duck": "Beijing roast duck",
+   "wall": "the Great Wall",
+   "guitar": "guitar"
+  },
+  "pick": [
+   "peter",
+   "family2",
+   "duck",
+   "guitar",
+   "uk",
+   "london",
+   "wall",
+   "beijing"
+  ]
+ }
+}

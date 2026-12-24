@@ -1,0 +1,1731 @@
+{
+ "p1": {
+  "words": {
+   "0": {
+    "ent": "cookMe",
+    "focus": 0,
+    "scene": ""
+   },
+   "1": {
+    "ent": "",
+    "focus": 4,
+    "scene": "",
+    "play": false,
+    "card": "系动词 is：连起主语 Cooking 和表语 love made visible。"
+   },
+   "2": {
+    "ent": "wisp",
+    "focus": 4,
+    "scene": ""
+   },
+   "3": {
+    "ent": "wisp",
+    "focus": 4,
+    "scene": "",
+    "play": 3
+   },
+   "4": {
+    "ent": "wisp",
+    "focus": 4,
+    "scene": ""
+   },
+   "5": {
+    "ent": "",
+    "focus": 12,
+    "scene": "",
+    "play": false,
+    "card": "That 指上一句 Cooking is love made visible；what 引出“奶奶总对我说的话”。"
+   },
+   "6": {
+    "ent": "",
+    "focus": 12,
+    "scene": "",
+    "play": false,
+    "card": "That 指上一句 Cooking is love made visible；what 引出“奶奶总对我说的话”。"
+   },
+   "7": {
+    "ent": "",
+    "focus": 12,
+    "scene": "",
+    "play": false,
+    "card": "That 指上一句 Cooking is love made visible；what 引出“奶奶总对我说的话”。"
+   },
+   "8": {
+    "ent": "photo",
+    "focus": 9,
+    "scene": ""
+   },
+   "9": {
+    "ent": "photo",
+    "focus": 9,
+    "scene": ""
+   },
+   "10": {
+    "ent": "",
+    "focus": 12,
+    "scene": "",
+    "play": false,
+    "card": "always 总是：奶奶不是只说过一次。"
+   },
+   "11": {
+    "ent": "photo",
+    "focus": 12,
+    "scene": "",
+    "play": false
+   },
+   "12": {
+    "ent": "me",
+    "focus": 12,
+    "scene": ""
+   },
+   "13": {
+    "ent": "photo",
+    "focus": 15,
+    "scene": ""
+   },
+   "14": {
+    "ent": "photo",
+    "focus": 15,
+    "scene": ""
+   },
+   "15": {
+    "ent": "photo",
+    "focus": 15,
+    "scene": ""
+   },
+   "16": {
+    "ent": "me",
+    "focus": 16,
+    "scene": ""
+   },
+   "17": {
+    "ent": "me",
+    "focus": 18,
+    "scene": "",
+    "play": false
+   },
+   "18": {
+    "ent": "pot",
+    "focus": 18,
+    "scene": ""
+   },
+   "19": {
+    "ent": "",
+    "focus": 30,
+    "scene": "",
+    "play": false,
+    "card": "It’s a great way：It 指做饭，做饭是分享爱的好方式。"
+   },
+   "20": {
+    "ent": "",
+    "focus": 30,
+    "scene": "",
+    "play": false,
+    "card": "It’s a great way：It 指做饭，做饭是分享爱的好方式。"
+   },
+   "21": {
+    "ent": "",
+    "focus": 30,
+    "scene": "",
+    "play": false,
+    "card": "It’s a great way：It 指做饭，做饭是分享爱的好方式。"
+   },
+   "22": {
+    "ent": "",
+    "focus": 30,
+    "scene": "",
+    "play": false,
+    "card": "It’s a great way：It 指做饭，做饭是分享爱的好方式。"
+   },
+   "23": {
+    "ent": "me",
+    "focus": 24,
+    "scene": ""
+   },
+   "24": {
+    "ent": "me",
+    "focus": 24,
+    "scene": ""
+   },
+   "25": {
+    "ent": "",
+    "focus": 30,
+    "scene": "",
+    "play": false,
+    "card": "to：不定式符号，后面跟动词原形 share。"
+   },
+   "26": {
+    "ent": "serve",
+    "focus": 30,
+    "scene": "",
+    "play": 26
+   },
+   "27": {
+    "ent": "wisp",
+    "focus": 28,
+    "scene": ""
+   },
+   "28": {
+    "ent": "wisp",
+    "focus": 28,
+    "scene": ""
+   },
+   "29": {
+    "ent": "familyO",
+    "focus": 30,
+    "scene": ""
+   },
+   "30": {
+    "ent": "familyO",
+    "focus": 30,
+    "scene": ""
+   },
+   "31": {
+    "ent": "",
+    "focus": 37,
+    "scene": "",
+    "play": false,
+    "card": "every time 每次……的时候：说的是常常发生的事。"
+   },
+   "32": {
+    "ent": "",
+    "focus": 37,
+    "scene": "",
+    "play": false,
+    "card": "every time 每次……的时候：说的是常常发生的事。"
+   },
+   "33": {
+    "ent": "me",
+    "focus": 33,
+    "scene": ""
+   },
+   "34": {
+    "ent": "me",
+    "focus": 37,
+    "scene": "",
+    "play": 33
+   },
+   "35": {
+    "ent": "me",
+    "focus": 37,
+    "scene": "",
+    "ground": "table"
+   },
+   "36": {
+    "ent": "table",
+    "focus": 37,
+    "scene": ""
+   },
+   "37": {
+    "ent": "table",
+    "focus": 37,
+    "scene": ""
+   },
+   "38": {
+    "ent": "me",
+    "focus": 42,
+    "scene": "",
+    "ground": "pot"
+   },
+   "39": {
+    "ent": "pot",
+    "focus": 42,
+    "scene": ""
+   },
+   "40": {
+    "ent": "family",
+    "focus": 42,
+    "scene": ""
+   },
+   "41": {
+    "ent": "family",
+    "focus": 42,
+    "scene": ""
+   },
+   "42": {
+    "ent": "family",
+    "focus": 42,
+    "scene": ""
+   },
+   "43": {
+    "ent": "us",
+    "focus": 43,
+    "scene": ""
+   },
+   "44": {
+    "ent": "us",
+    "focus": 45,
+    "scene": "",
+    "play": 43
+   },
+   "45": {
+    "ent": "us",
+    "focus": 45,
+    "scene": ""
+   },
+   "46": {
+    "ent": "wisp",
+    "focus": 47,
+    "scene": ""
+   },
+   "47": {
+    "ent": "wisp",
+    "focus": 47,
+    "scene": ""
+   },
+   "48": {
+    "ent": "",
+    "focus": 51,
+    "scene": "",
+    "play": false,
+    "card": "and 连起两个主语：the smells 和 the food’s taste。"
+   },
+   "49": {
+    "ent": "dishes",
+    "focus": 51,
+    "scene": ""
+   },
+   "50": {
+    "ent": "dishes",
+    "focus": 51,
+    "scene": ""
+   },
+   "51": {
+    "ent": "dishes",
+    "focus": 51,
+    "scene": ""
+   },
+   "52": {
+    "ent": "",
+    "focus": 55,
+    "scene": "",
+    "play": false,
+    "card": "along with 连同：气味和味道，连同我们的谈话。"
+   },
+   "53": {
+    "ent": "",
+    "focus": 55,
+    "scene": "",
+    "play": false,
+    "card": "along with 连同：气味和味道，连同我们的谈话。"
+   },
+   "54": {
+    "ent": "us",
+    "focus": 55,
+    "scene": ""
+   },
+   "55": {
+    "ent": "talkers",
+    "focus": 55,
+    "scene": ""
+   },
+   "56": {
+    "ent": "warm",
+    "focus": 60,
+    "scene": "",
+    "play": 56
+   },
+   "57": {
+    "ent": "us",
+    "focus": 57,
+    "scene": ""
+   },
+   "58": {
+    "ent": "",
+    "focus": 60,
+    "scene": "",
+    "play": false,
+    "card": "connect … to …：把……和……连起来。"
+   },
+   "59": {
+    "ent": "us",
+    "focus": 60,
+    "scene": ""
+   },
+   "60": {
+    "ent": "us",
+    "focus": 60,
+    "scene": ""
+   },
+   "61": {
+    "ent": "",
+    "focus": 65,
+    "scene": "",
+    "play": false,
+    "card": "感叹句 What + 形容词 + 名词复数 + 主语 + 谓语！"
+   },
+   "62": {
+    "ent": "us",
+    "focus": 65,
+    "scene": ""
+   },
+   "63": {
+    "ent": "us",
+    "focus": 65,
+    "scene": ""
+   },
+   "64": {
+    "ent": "me",
+    "focus": 64,
+    "scene": ""
+   },
+   "65": {
+    "ent": "us",
+    "focus": 65,
+    "scene": "",
+    "play": false
+   }
+  },
+  "pins": {
+   "me": "I",
+   "photo": "grandmother",
+   "family": "family",
+   "dishes": "food’s"
+  },
+  "pick": [
+   "me",
+   "photo",
+   "family",
+   "dishes"
+  ]
+ },
+ "p2": {
+  "words": {
+   "0": {
+    "ent": "gpie",
+    "focus": 9,
+    "scene": ""
+   },
+   "1": {
+    "ent": "gpie",
+    "focus": 9,
+    "scene": ""
+   },
+   "2": {
+    "ent": "gpie",
+    "focus": 9,
+    "scene": ""
+   },
+   "3": {
+    "ent": "gpie",
+    "focus": 9,
+    "scene": ""
+   },
+   "4": {
+    "ent": "gpie",
+    "focus": 9,
+    "scene": ""
+   },
+   "5": {
+    "ent": "",
+    "focus": 9,
+    "scene": "",
+    "play": false,
+    "card": "系动词 is。"
+   },
+   "6": {
+    "ent": "gma",
+    "focus": 7,
+    "scene": ""
+   },
+   "7": {
+    "ent": "gma",
+    "focus": 7,
+    "scene": ""
+   },
+   "8": {
+    "ent": "gpie",
+    "focus": 9,
+    "scene": ""
+   },
+   "9": {
+    "ent": "gpie",
+    "focus": 9,
+    "scene": ""
+   },
+   "10": {
+    "ent": "gma",
+    "focus": 10,
+    "scene": ""
+   },
+   "11": {
+    "ent": "",
+    "focus": 13,
+    "scene": "",
+    "play": false,
+    "card": "always 总是：每年秋天都做。"
+   },
+   "12": {
+    "ent": "gmaOven",
+    "focus": 13,
+    "scene": "",
+    "play": 10
+   },
+   "13": {
+    "ent": "gpie",
+    "focus": 13,
+    "scene": ""
+   },
+   "14": {
+    "ent": "autumn",
+    "focus": 15,
+    "scene": ""
+   },
+   "15": {
+    "ent": "autumn",
+    "focus": 15,
+    "scene": ""
+   },
+   "16": {
+    "ent": "",
+    "focus": 20,
+    "scene": "",
+    "play": false,
+    "card": "when 引出从句，补充说明那个秋天：天变冷了。"
+   },
+   "17": {
+    "ent": "cold",
+    "focus": 20,
+    "scene": ""
+   },
+   "18": {
+    "ent": "cold",
+    "focus": 20,
+    "scene": ""
+   },
+   "19": {
+    "ent": "cold",
+    "focus": 20,
+    "scene": "",
+    "play": 16
+   },
+   "20": {
+    "ent": "cold",
+    "focus": 20,
+    "scene": ""
+   },
+   "21": {
+    "ent": "gma",
+    "focus": 21,
+    "scene": ""
+   },
+   "22": {
+    "ent": "kitchen",
+    "focus": 23,
+    "scene": ""
+   },
+   "23": {
+    "ent": "kitchen",
+    "focus": 23,
+    "scene": ""
+   },
+   "24": {
+    "ent": "",
+    "focus": 27,
+    "scene": "",
+    "play": false,
+    "card": "系动词 was。"
+   },
+   "25": {
+    "ent": "kitchen",
+    "focus": 27,
+    "scene": ""
+   },
+   "26": {
+    "ent": "kitchen",
+    "focus": 27,
+    "scene": ""
+   },
+   "27": {
+    "ent": "kitchen",
+    "focus": 27,
+    "scene": ""
+   },
+   "28": {
+    "ent": "",
+    "focus": 30,
+    "scene": "",
+    "play": false,
+    "card": "to：不定式符号，后面跟动词原形 warm up、enjoy。"
+   },
+   "29": {
+    "ent": "meKid",
+    "focus": 30,
+    "scene": "",
+    "play": 29
+   },
+   "30": {
+    "ent": "meKid",
+    "focus": 30,
+    "scene": "",
+    "play": 29
+   },
+   "31": {
+    "ent": "",
+    "focus": 34,
+    "scene": "",
+    "play": false,
+    "card": "and 连起 warm up 和 enjoy 两件事。"
+   },
+   "32": {
+    "ent": "taste",
+    "focus": 34,
+    "scene": "",
+    "play": 32
+   },
+   "33": {
+    "ent": "slice",
+    "focus": 34,
+    "scene": ""
+   },
+   "34": {
+    "ent": "slice",
+    "focus": 34,
+    "scene": ""
+   },
+   "35": {
+    "ent": "",
+    "focus": 38,
+    "scene": "",
+    "play": false,
+    "card": "of：a taste of 尝一尝……的味道。"
+   },
+   "36": {
+    "ent": "autumn",
+    "focus": 38,
+    "scene": ""
+   },
+   "37": {
+    "ent": "autumn",
+    "focus": 38,
+    "scene": ""
+   },
+   "38": {
+    "ent": "autumn",
+    "focus": 38,
+    "scene": ""
+   },
+   "39": {
+    "ent": "meKid",
+    "focus": 39,
+    "scene": ""
+   },
+   "40": {
+    "ent": "",
+    "focus": 43,
+    "scene": "",
+    "play": false,
+    "card": "still remember 仍然记得：说的是回忆。"
+   },
+   "41": {
+    "ent": "",
+    "focus": 43,
+    "scene": "",
+    "play": false,
+    "card": "still remember 仍然记得：说的是回忆。"
+   },
+   "42": {
+    "ent": "kitchen",
+    "focus": 53,
+    "scene": ""
+   },
+   "43": {
+    "ent": "kitchen",
+    "focus": 53,
+    "scene": ""
+   },
+   "44": {
+    "ent": "",
+    "focus": 53,
+    "scene": "",
+    "play": false,
+    "card": "when 引出定语从句，修饰 the days。"
+   },
+   "45": {
+    "ent": "cinnW",
+    "focus": 48,
+    "scene": ""
+   },
+   "46": {
+    "ent": "cinnW",
+    "focus": 48,
+    "scene": ""
+   },
+   "47": {
+    "ent": "",
+    "focus": 48,
+    "scene": "",
+    "play": false,
+    "card": "of：the smell of cinnamon 肉桂的香味。"
+   },
+   "48": {
+    "ent": "gcinn",
+    "focus": 48,
+    "scene": ""
+   },
+   "49": {
+    "ent": "cinnW",
+    "focus": 53,
+    "scene": "",
+    "play": 45
+   },
+   "50": {
+    "ent": "kitchen",
+    "focus": 51,
+    "scene": ""
+   },
+   "51": {
+    "ent": "kitchen",
+    "focus": 51,
+    "scene": ""
+   },
+   "52": {
+    "ent": "",
+    "focus": 53,
+    "scene": "",
+    "play": false,
+    "card": "with：fill … with … 用……充满。"
+   },
+   "53": {
+    "ent": "cinnW",
+    "focus": 53,
+    "scene": ""
+   },
+   "54": {
+    "ent": "meNow",
+    "focus": 54,
+    "scene": ""
+   },
+   "55": {
+    "ent": "",
+    "focus": 59,
+    "scene": "",
+    "play": false,
+    "card": "every time 每次……的时候。"
+   },
+   "56": {
+    "ent": "",
+    "focus": 59,
+    "scene": "",
+    "play": false,
+    "card": "every time 每次……的时候。"
+   },
+   "57": {
+    "ent": "meNow",
+    "focus": 57,
+    "scene": ""
+   },
+   "58": {
+    "ent": "meNow",
+    "focus": 59,
+    "scene": "",
+    "play": 54
+   },
+   "59": {
+    "ent": "meNow",
+    "focus": 59,
+    "scene": ""
+   },
+   "60": {
+    "ent": "meNow",
+    "focus": 60,
+    "scene": ""
+   },
+   "61": {
+    "ent": "gpie",
+    "focus": 66,
+    "scene": "",
+    "play": false,
+    "card": "think of 想起：心里想起的是奶奶的南瓜派。"
+   },
+   "62": {
+    "ent": "gpie",
+    "focus": 66,
+    "scene": "",
+    "play": false,
+    "card": "think of 想起：心里想起的是奶奶的南瓜派。"
+   },
+   "63": {
+    "ent": "gma",
+    "focus": 64,
+    "scene": ""
+   },
+   "64": {
+    "ent": "gma",
+    "focus": 64,
+    "scene": ""
+   },
+   "65": {
+    "ent": "gpie",
+    "focus": 66,
+    "scene": ""
+   },
+   "66": {
+    "ent": "gpie",
+    "focus": 66,
+    "scene": ""
+   }
+  },
+  "pins": {
+   "gma": "grandmother’s",
+   "meKid": "I",
+   "gpie": "pumpkin pie",
+   "gcinn": "cinnamon",
+   "slice": "taste",
+   "autumn": "autumn",
+   "meNow": "I"
+  },
+  "pick": [
+   "gma",
+   "meKid",
+   "gpie",
+   "gcinn",
+   "slice",
+   "autumn",
+   "meNow"
+  ]
+ },
+ "p3": {
+  "words": {
+   "0": {
+    "ent": "gma",
+    "focus": 1,
+    "scene": ""
+   },
+   "1": {
+    "ent": "gma",
+    "focus": 1,
+    "scene": ""
+   },
+   "2": {
+    "ent": "gmaTell",
+    "focus": 3,
+    "scene": "",
+    "play": false
+   },
+   "3": {
+    "ent": "meKid",
+    "focus": 3,
+    "scene": ""
+   },
+   "4": {
+    "ent": "",
+    "focus": 8,
+    "scene": "",
+    "play": false,
+    "card": "her first pumpkin pie：奶奶做的第一个南瓜派——下一句开始讲。"
+   },
+   "5": {
+    "ent": "",
+    "focus": 8,
+    "scene": "",
+    "play": false,
+    "card": "her first pumpkin pie：奶奶做的第一个南瓜派——下一句开始讲。"
+   },
+   "6": {
+    "ent": "",
+    "focus": 8,
+    "scene": "",
+    "play": false,
+    "card": "her first pumpkin pie：奶奶做的第一个南瓜派——下一句开始讲。"
+   },
+   "7": {
+    "ent": "",
+    "focus": 8,
+    "scene": "",
+    "play": false,
+    "card": "her first pumpkin pie：奶奶做的第一个南瓜派——下一句开始讲。"
+   },
+   "8": {
+    "ent": "",
+    "focus": 8,
+    "scene": "",
+    "play": false,
+    "card": "her first pumpkin pie：奶奶做的第一个南瓜派——下一句开始讲。"
+   },
+   "9": {
+    "ent": "",
+    "focus": 17,
+    "scene": "",
+    "play": false,
+    "card": "When 引出时间状语从句：她在美国读大学的时候。"
+   },
+   "10": {
+    "ent": "gmaYs",
+    "focus": 14,
+    "scene": ""
+   },
+   "11": {
+    "ent": "",
+    "focus": 14,
+    "scene": "",
+    "play": false,
+    "card": "系动词 was。"
+   },
+   "12": {
+    "ent": "gmaYs",
+    "focus": 14,
+    "scene": ""
+   },
+   "13": {
+    "ent": "gmaYs",
+    "focus": 14,
+    "scene": ""
+   },
+   "14": {
+    "ent": "gmaY",
+    "focus": 14,
+    "scene": ""
+   },
+   "15": {
+    "ent": "flag",
+    "focus": 17,
+    "scene": ""
+   },
+   "16": {
+    "ent": "flag",
+    "focus": 17,
+    "scene": ""
+   },
+   "17": {
+    "ent": "flag",
+    "focus": 17,
+    "scene": ""
+   },
+   "18": {
+    "ent": "gmaYs",
+    "focus": 18,
+    "scene": ""
+   },
+   "19": {
+    "ent": "stay",
+    "focus": 23,
+    "scene": "",
+    "play": false,
+    "card": "stayed with 和……住在一起：她住在这户人家。"
+   },
+   "20": {
+    "ent": "hostFam",
+    "focus": 23,
+    "scene": ""
+   },
+   "21": {
+    "ent": "hostFam",
+    "focus": 23,
+    "scene": ""
+   },
+   "22": {
+    "ent": "hostFam",
+    "focus": 23,
+    "scene": ""
+   },
+   "23": {
+    "ent": "hostFam",
+    "focus": 23,
+    "scene": ""
+   },
+   "24": {
+    "ent": "",
+    "focus": 27,
+    "scene": "",
+    "play": false,
+    "card": "One year 有一年：说的是过去的某一年。"
+   },
+   "25": {
+    "ent": "",
+    "focus": 27,
+    "scene": "",
+    "play": false,
+    "card": "One year 有一年：说的是过去的某一年。"
+   },
+   "26": {
+    "ent": "tg",
+    "focus": 27,
+    "scene": ""
+   },
+   "27": {
+    "ent": "tg",
+    "focus": 27,
+    "scene": ""
+   },
+   "28": {
+    "ent": "hostess",
+    "focus": 29,
+    "scene": ""
+   },
+   "29": {
+    "ent": "hostess",
+    "focus": 29,
+    "scene": ""
+   },
+   "30": {
+    "ent": "teach1",
+    "focus": 37,
+    "scene": "",
+    "play": 30
+   },
+   "31": {
+    "ent": "gmaYs",
+    "focus": 31,
+    "scene": ""
+   },
+   "32": {
+    "ent": "teach1",
+    "focus": 37,
+    "scene": "",
+    "play": 30
+   },
+   "33": {
+    "ent": "teach1",
+    "focus": 37,
+    "scene": "",
+    "play": 30
+   },
+   "34": {
+    "ent": "teach1",
+    "focus": 37,
+    "scene": "",
+    "play": 30
+   },
+   "35": {
+    "ent": "pieUS",
+    "focus": 37,
+    "scene": ""
+   },
+   "36": {
+    "ent": "pieUS",
+    "focus": 37,
+    "scene": ""
+   },
+   "37": {
+    "ent": "pieUS",
+    "focus": 37,
+    "scene": ""
+   },
+   "38": {
+    "ent": "teach2",
+    "focus": 40,
+    "scene": ""
+   },
+   "39": {
+    "ent": "teach2",
+    "focus": 40,
+    "scene": ""
+   },
+   "40": {
+    "ent": "teach2",
+    "focus": 40,
+    "scene": ""
+   },
+   "41": {
+    "ent": "gma",
+    "focus": 41,
+    "scene": ""
+   },
+   "42": {
+    "ent": "teach2",
+    "focus": 48,
+    "scene": "",
+    "play": 38
+   },
+   "43": {
+    "ent": "meKid",
+    "focus": 43,
+    "scene": ""
+   },
+   "44": {
+    "ent": "teach2",
+    "focus": 48,
+    "scene": "",
+    "play": 38
+   },
+   "45": {
+    "ent": "teach2",
+    "focus": 48,
+    "scene": "",
+    "play": 38
+   },
+   "46": {
+    "ent": "teach2",
+    "focus": 48,
+    "scene": "",
+    "play": 38
+   },
+   "47": {
+    "ent": "pieG",
+    "focus": 48,
+    "scene": ""
+   },
+   "48": {
+    "ent": "teach2",
+    "focus": 48,
+    "scene": ""
+   }
+  },
+  "pins": {
+   "gma": "grandmother",
+   "meKid": "me",
+   "gmaY": "student",
+   "hostess": "hostess",
+   "hostFam": "host family",
+   "flag": "US",
+   "tg": "Thanksgiving",
+   "pieUS": "pumpkin pie",
+   "pieG": "it"
+  },
+  "pick": [
+   "gma",
+   "meKid",
+   "gmaY",
+   "hostess",
+   "hostFam",
+   "flag",
+   "tg",
+   "pieUS",
+   "pieG"
+  ]
+ },
+ "p4": {
+  "words": {
+   "0": {
+    "ent": "ingr",
+    "focus": 8,
+    "scene": ""
+   },
+   "1": {
+    "ent": "eggs",
+    "focus": 1,
+    "scene": ""
+   },
+   "2": {
+    "ent": "sugar",
+    "focus": 2,
+    "scene": ""
+   },
+   "3": {
+    "ent": "cinn",
+    "focus": 3,
+    "scene": ""
+   },
+   "4": {
+    "ent": "salt",
+    "focus": 4,
+    "scene": ""
+   },
+   "5": {
+    "ent": "pumpkin",
+    "focus": 5,
+    "scene": ""
+   },
+   "6": {
+    "ent": "cream",
+    "focus": 6,
+    "scene": ""
+   },
+   "7": {
+    "ent": "crust",
+    "focus": 8,
+    "scene": ""
+   },
+   "8": {
+    "ent": "crust",
+    "focus": 8,
+    "scene": ""
+   },
+   "9": {
+    "ent": "",
+    "focus": 13,
+    "scene": "",
+    "play": false,
+    "card": "Instructions：食谱的小标题，下面一步步写做法。"
+   },
+   "10": {
+    "ent": "step1",
+    "focus": 13,
+    "scene": ""
+   },
+   "11": {
+    "ent": "mix",
+    "focus": 13,
+    "scene": "",
+    "play": 11
+   },
+   "12": {
+    "ent": "mix",
+    "focus": 13,
+    "scene": ""
+   },
+   "13": {
+    "ent": "mix",
+    "focus": 13,
+    "scene": ""
+   },
+   "14": {
+    "ent": "step2",
+    "focus": 22,
+    "scene": ""
+   },
+   "15": {
+    "ent": "step2",
+    "focus": 22,
+    "scene": "",
+    "play": 15
+   },
+   "16": {
+    "ent": "step2",
+    "focus": 22,
+    "scene": ""
+   },
+   "17": {
+    "ent": "sugar",
+    "focus": 17,
+    "scene": ""
+   },
+   "18": {
+    "ent": "cinn",
+    "focus": 18,
+    "scene": ""
+   },
+   "19": {
+    "ent": "salt",
+    "focus": 19,
+    "scene": ""
+   },
+   "20": {
+    "ent": "pumpkin",
+    "focus": 20,
+    "scene": ""
+   },
+   "21": {
+    "ent": "",
+    "focus": 22,
+    "scene": "",
+    "play": false,
+    "card": "and：最后一项前面加 and。"
+   },
+   "22": {
+    "ent": "cream",
+    "focus": 22,
+    "scene": ""
+   },
+   "23": {
+    "ent": "step3",
+    "focus": 30,
+    "scene": ""
+   },
+   "24": {
+    "ent": "pour",
+    "focus": 30,
+    "scene": "",
+    "play": 24
+   },
+   "25": {
+    "ent": "bowl",
+    "focus": 26,
+    "scene": ""
+   },
+   "26": {
+    "ent": "bowl",
+    "focus": 26,
+    "scene": ""
+   },
+   "27": {
+    "ent": "crust",
+    "focus": 30,
+    "scene": "",
+    "ground": "bowl"
+   },
+   "28": {
+    "ent": "crust",
+    "focus": 30,
+    "scene": ""
+   },
+   "29": {
+    "ent": "crust",
+    "focus": 30,
+    "scene": ""
+   },
+   "30": {
+    "ent": "crust",
+    "focus": 30,
+    "scene": ""
+   },
+   "31": {
+    "ent": "step4",
+    "focus": 38,
+    "scene": ""
+   },
+   "32": {
+    "ent": "step4",
+    "focus": 38,
+    "scene": ""
+   },
+   "33": {
+    "ent": "placePie",
+    "focus": 38,
+    "scene": "",
+    "play": 33
+   },
+   "34": {
+    "ent": "pie",
+    "focus": 34,
+    "scene": ""
+   },
+   "35": {
+    "ent": "pie",
+    "focus": 34,
+    "scene": ""
+   },
+   "36": {
+    "ent": "oven",
+    "focus": 38,
+    "scene": ""
+   },
+   "37": {
+    "ent": "oven",
+    "focus": 38,
+    "scene": ""
+   },
+   "38": {
+    "ent": "oven",
+    "focus": 38,
+    "scene": ""
+   },
+   "39": {
+    "ent": "",
+    "focus": 40,
+    "scene": "",
+    "play": false,
+    "card": "and 连起两个动作：放进烤箱、烤。"
+   },
+   "40": {
+    "ent": "oven",
+    "focus": 40,
+    "scene": "",
+    "play": 40
+   },
+   "41": {
+    "ent": "clock",
+    "focus": 45,
+    "scene": "",
+    "play": 41
+   },
+   "42": {
+    "ent": "clock",
+    "focus": 45,
+    "scene": ""
+   },
+   "43": {
+    "ent": "clock",
+    "focus": 45,
+    "scene": ""
+   },
+   "44": {
+    "ent": "clock",
+    "focus": 45,
+    "scene": ""
+   },
+   "45": {
+    "ent": "clock",
+    "focus": 45,
+    "scene": ""
+   },
+   "46": {
+    "ent": "step5",
+    "focus": 50,
+    "scene": ""
+   },
+   "47": {
+    "ent": "cool",
+    "focus": 50,
+    "scene": "",
+    "play": false,
+    "card": "let：让派放凉（let the pie cool）。"
+   },
+   "48": {
+    "ent": "pie",
+    "focus": 49,
+    "scene": ""
+   },
+   "49": {
+    "ent": "pie",
+    "focus": 49,
+    "scene": ""
+   },
+   "50": {
+    "ent": "cool",
+    "focus": 55,
+    "scene": "",
+    "play": 50
+   },
+   "51": {
+    "ent": "clock",
+    "focus": 55,
+    "scene": "",
+    "play": 51
+   },
+   "52": {
+    "ent": "clock",
+    "focus": 55,
+    "scene": ""
+   },
+   "53": {
+    "ent": "clock",
+    "focus": 55,
+    "scene": ""
+   },
+   "54": {
+    "ent": "clock",
+    "focus": 55,
+    "scene": ""
+   },
+   "55": {
+    "ent": "clock",
+    "focus": 55,
+    "scene": ""
+   },
+   "56": {
+    "ent": "pie",
+    "focus": 57,
+    "scene": ""
+   },
+   "57": {
+    "ent": "pie",
+    "focus": 57,
+    "scene": ""
+   }
+  },
+  "pins": {
+   "oven": "oven",
+   "crust": "crust",
+   "clock": "minutes hour",
+   "pie": "pie",
+   "bowl": "mixture",
+   "eggs": "eggs",
+   "sugar": "sugar",
+   "cinn": "cinnamon",
+   "salt": "salt",
+   "pumpkin": "pumpkin",
+   "cream": "cream"
+  },
+  "pick": [
+   "eggs",
+   "sugar",
+   "cinn",
+   "salt",
+   "pumpkin",
+   "cream",
+   "crust",
+   "bowl",
+   "pie",
+   "oven",
+   "clock"
+  ]
+ },
+ "p5": {
+  "words": {
+   "0": {
+    "ent": "gma",
+    "focus": 1,
+    "scene": ""
+   },
+   "1": {
+    "ent": "gma",
+    "focus": 1,
+    "scene": ""
+   },
+   "2": {
+    "ent": "gma",
+    "focus": 3,
+    "scene": "",
+    "play": false,
+    "card": "loved 热爱：奶奶一直喜欢这样做。"
+   },
+   "3": {
+    "ent": "gmaLearn",
+    "focus": 3,
+    "scene": ""
+   },
+   "4": {
+    "ent": "gmaCook",
+    "focus": 7,
+    "scene": ""
+   },
+   "5": {
+    "ent": "gmaCook",
+    "focus": 7,
+    "scene": ""
+   },
+   "6": {
+    "ent": "gmaCook",
+    "focus": 7,
+    "scene": "",
+    "play": 6
+   },
+   "7": {
+    "ent": "otherFood",
+    "focus": 10,
+    "scene": ""
+   },
+   "8": {
+    "ent": "otherFood",
+    "focus": 10,
+    "scene": ""
+   },
+   "9": {
+    "ent": "otherFood",
+    "focus": 10,
+    "scene": ""
+   },
+   "10": {
+    "ent": "otherFood",
+    "focus": 10,
+    "scene": ""
+   },
+   "11": {
+    "ent": "",
+    "focus": 20,
+    "scene": "",
+    "play": false,
+    "card": "“It’s my way of …” 是奶奶说的话：这是她交朋友的方式。"
+   },
+   "12": {
+    "ent": "",
+    "focus": 20,
+    "scene": "",
+    "play": false,
+    "card": "“It’s my way of …” 是奶奶说的话：这是她交朋友的方式。"
+   },
+   "13": {
+    "ent": "",
+    "focus": 20,
+    "scene": "",
+    "play": false,
+    "card": "“It’s my way of …” 是奶奶说的话：这是她交朋友的方式。"
+   },
+   "14": {
+    "ent": "",
+    "focus": 20,
+    "scene": "",
+    "play": false,
+    "card": "“It’s my way of …” 是奶奶说的话：这是她交朋友的方式。"
+   },
+   "15": {
+    "ent": "friends",
+    "focus": 16,
+    "scene": "",
+    "play": 15
+   },
+   "16": {
+    "ent": "friends",
+    "focus": 16,
+    "scene": ""
+   },
+   "17": {
+    "ent": "friends",
+    "focus": 20,
+    "scene": ""
+   },
+   "18": {
+    "ent": "friends",
+    "focus": 20,
+    "scene": ""
+   },
+   "19": {
+    "ent": "friends",
+    "focus": 20,
+    "scene": ""
+   },
+   "20": {
+    "ent": "friends",
+    "focus": 20,
+    "scene": ""
+   },
+   "21": {
+    "ent": "gma",
+    "focus": 21,
+    "scene": ""
+   },
+   "22": {
+    "ent": "gma",
+    "focus": 22,
+    "scene": "",
+    "play": 21
+   },
+   "23": {
+    "ent": "gma",
+    "focus": 23,
+    "scene": ""
+   },
+   "24": {
+    "ent": "gmaTeach",
+    "focus": 29,
+    "scene": "",
+    "play": false,
+    "card": "taught 教：奶奶教给我做饭的诀窍。"
+   },
+   "25": {
+    "ent": "meKid",
+    "focus": 25,
+    "scene": ""
+   },
+   "26": {
+    "ent": "wispEnd",
+    "focus": 32,
+    "scene": ""
+   },
+   "27": {
+    "ent": "wispEnd",
+    "focus": 32,
+    "scene": ""
+   },
+   "28": {
+    "ent": "",
+    "focus": 29,
+    "scene": "",
+    "play": false,
+    "card": "to cooking：the secret to cooking 做饭的诀窍。"
+   },
+   "29": {
+    "ent": "",
+    "focus": 29,
+    "scene": "",
+    "play": false,
+    "card": "to cooking：the secret to cooking 做饭的诀窍。"
+   },
+   "30": {
+    "ent": "wispEnd",
+    "focus": 32,
+    "scene": "",
+    "play": 30
+   },
+   "31": {
+    "ent": "wispEnd",
+    "focus": 32,
+    "scene": ""
+   },
+   "32": {
+    "ent": "wispEnd",
+    "focus": 32,
+    "scene": ""
+   },
+   "33": {
+    "ent": "photo",
+    "focus": 36,
+    "scene": ""
+   },
+   "34": {
+    "ent": "photo",
+    "focus": 36,
+    "scene": ""
+   },
+   "35": {
+    "ent": "photo",
+    "focus": 36,
+    "scene": ""
+   },
+   "36": {
+    "ent": "photo",
+    "focus": 36,
+    "scene": ""
+   },
+   "37": {
+    "ent": "me",
+    "focus": 37,
+    "scene": ""
+   },
+   "38": {
+    "ent": "me",
+    "focus": 40,
+    "scene": "",
+    "play": false,
+    "card": "love to do 喜欢做某事。"
+   },
+   "39": {
+    "ent": "",
+    "focus": 40,
+    "scene": "",
+    "play": false,
+    "card": "to：不定式符号，后面跟动词原形 try。"
+   },
+   "40": {
+    "ent": "meTaste",
+    "focus": 42,
+    "scene": "",
+    "play": 40
+   },
+   "41": {
+    "ent": "newFood",
+    "focus": 42,
+    "scene": ""
+   },
+   "42": {
+    "ent": "newFood",
+    "focus": 42,
+    "scene": ""
+   },
+   "43": {
+    "ent": "",
+    "focus": 45,
+    "scene": "",
+    "play": false,
+    "card": "and 连起 new food 和 new recipes。"
+   },
+   "44": {
+    "ent": "book",
+    "focus": 45,
+    "scene": ""
+   },
+   "45": {
+    "ent": "book",
+    "focus": 45,
+    "scene": ""
+   },
+   "46": {
+    "ent": "newFood",
+    "focus": 50,
+    "scene": ""
+   },
+   "47": {
+    "ent": "newFood",
+    "focus": 50,
+    "scene": ""
+   },
+   "48": {
+    "ent": "newFood",
+    "focus": 50,
+    "scene": ""
+   },
+   "49": {
+    "ent": "newFood",
+    "focus": 50,
+    "scene": ""
+   },
+   "50": {
+    "ent": "newFood",
+    "focus": 50,
+    "scene": ""
+   }
+  },
+  "pins": {
+   "gma": "grandmother",
+   "meKid": "me",
+   "me": "I",
+   "friends": "friends",
+   "otherFood": "food",
+   "newFood": "food",
+   "book": "recipes",
+   "photo": "grandmother"
+  },
+  "pick": [
+   "gma",
+   "meKid",
+   "me",
+   "friends",
+   "otherFood",
+   "newFood",
+   "book",
+   "photo"
+  ]
+ }
+}

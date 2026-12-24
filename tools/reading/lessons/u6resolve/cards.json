@@ -1,0 +1,1486 @@
+{
+ "p1": {
+  "p1w0": {
+   "pos": "verb",
+   "role": "（构成一般疑问句）",
+   "scene": "",
+   "links": []
+  },
+  "p1w1": {
+   "pos": "pron",
+   "role": "你（读文章的人）",
+   "scene": "",
+   "links": []
+  },
+  "p1w2": {
+   "pos": "verb",
+   "role": "知道",
+   "scene": "",
+   "links": []
+  },
+  "p1w3": {
+   "pos": "pron",
+   "role": "什么",
+   "scene": "",
+   "links": []
+  },
+  "p1w4": {
+   "pos": "det",
+   "role": "一个",
+   "scene": "",
+   "links": []
+  },
+  "p1w5": {
+   "pos": "noun",
+   "role": "决心；决定",
+   "scene": "",
+   "links": []
+  },
+  "p1w6": {
+   "pos": "verb",
+   "role": "是",
+   "scene": "",
+   "links": []
+  },
+  "p1w7": {
+   "pos": "det",
+   "role": "一个（泛指任何一个）",
+   "scene": "",
+   "links": []
+  },
+  "p1w8": {
+   "pos": "noun",
+   "role": "决心",
+   "scene": "",
+   "links": []
+  },
+  "p1w9": {
+   "pos": "verb",
+   "role": "是",
+   "scene": "",
+   "links": []
+  },
+  "p1w10": {
+   "pos": "det",
+   "role": "一个",
+   "scene": "",
+   "links": []
+  },
+  "p1w11": {
+   "pos": "noun",
+   "role": "承诺；诺言",
+   "scene": "",
+   "links": []
+  },
+  "p1w12": {
+   "pos": "pron",
+   "role": "（关系代词，指 promise）",
+   "scene": "",
+   "links": []
+  },
+  "p1w13": {
+   "pos": "pron",
+   "role": "你（泛指任何人）",
+   "scene": "",
+   "links": []
+  },
+  "p1w14": {
+   "pos": "verb",
+   "role": "做出（承诺）",
+   "scene": "",
+   "links": []
+  },
+  "p1w15": {
+   "pos": "prep",
+   "role": "向；对",
+   "scene": "",
+   "links": []
+  },
+  "p1w16": {
+   "pos": "pron",
+   "role": "你自己",
+   "scene": "",
+   "links": []
+  },
+  "p1w17": {
+   "pos": "noun",
+   "role": "人们",
+   "scene": "",
+   "links": []
+  },
+  "p1w18": {
+   "pos": "verb",
+   "role": "下（决心）",
+   "scene": "",
+   "links": []
+  },
+  "p1w19": {
+   "pos": "noun",
+   "role": "决心",
+   "scene": "",
+   "links": []
+  },
+  "p1w20": {
+   "pos": "part",
+   "role": "（不定式符号）",
+   "scene": "",
+   "links": []
+  },
+  "p1w21": {
+   "pos": "verb",
+   "role": "改善；提高",
+   "scene": "",
+   "links": []
+  },
+  "p1w22": {
+   "pos": "det",
+   "role": "他们的",
+   "scene": "",
+   "links": []
+  },
+  "p1w23": {
+   "pos": "noun",
+   "role": "生活",
+   "scene": "",
+   "links": []
+  },
+  "p1w24": {
+   "pos": "det",
+   "role": "（特指）",
+   "scene": "",
+   "links": []
+  },
+  "p1w25": {
+   "pos": "adv",
+   "role": "最",
+   "scene": "",
+   "links": []
+  },
+  "p1w26": {
+   "pos": "adj",
+   "role": "常见的；普遍的",
+   "scene": "",
+   "links": []
+  },
+  "p1w27": {
+   "pos": "noun",
+   "role": "种类",
+   "scene": "",
+   "links": []
+  },
+  "p1w28": {
+   "pos": "verb",
+   "role": "是",
+   "scene": "",
+   "links": []
+  },
+  "p1w29": {
+   "pos": "det",
+   "role": "一个",
+   "scene": "",
+   "links": []
+  },
+  "p1w30": {
+   "pos": "noun",
+   "role": "新年的",
+   "scene": "",
+   "links": []
+  },
+  "p1w32": {
+   "pos": "noun",
+   "role": "决心",
+   "scene": "",
+   "links": []
+  },
+  "p1w33": {
+   "pos": "prep",
+   "role": "（after all 毕竟）",
+   "scene": "",
+   "links": []
+  },
+  "p1w34": {
+   "pos": "pron",
+   "role": "（after all 毕竟）",
+   "scene": "",
+   "links": []
+  },
+  "p1w35": {
+   "pos": "det",
+   "role": "（特指）",
+   "scene": "",
+   "links": []
+  },
+  "p1w36": {
+   "pos": "noun",
+   "role": "开始；开端",
+   "scene": "",
+   "links": []
+  },
+  "p1w37": {
+   "pos": "prep",
+   "role": "……的",
+   "scene": "",
+   "links": []
+  },
+  "p1w38": {
+   "pos": "det",
+   "role": "（特指）",
+   "scene": "",
+   "links": []
+  },
+  "p1w39": {
+   "pos": "noun",
+   "role": "年",
+   "scene": "",
+   "links": []
+  },
+  "p1w40": {
+   "pos": "verb",
+   "role": "是",
+   "scene": "",
+   "links": []
+  },
+  "p1w41": {
+   "pos": "adv",
+   "role": "常常；往往",
+   "scene": "",
+   "links": []
+  },
+  "p1w42": {
+   "pos": "det",
+   "role": "一个",
+   "scene": "",
+   "links": []
+  },
+  "p1w43": {
+   "pos": "adj",
+   "role": "最合适的；完美的",
+   "scene": "",
+   "links": []
+  },
+  "p1w44": {
+   "pos": "noun",
+   "role": "时候；时机",
+   "scene": "",
+   "links": []
+  },
+  "p1w45": {
+   "pos": "prep",
+   "role": "为了；用于",
+   "scene": "",
+   "links": []
+  },
+  "p1w46": {
+   "pos": "verb",
+   "role": "下（决心）",
+   "scene": "",
+   "links": []
+  },
+  "p1w47": {
+   "pos": "noun",
+   "role": "决心",
+   "scene": "",
+   "links": []
+  }
+ },
+ "p2": {
+  "p2w0": {
+   "pos": "noun",
+   "role": "决心",
+   "scene": "",
+   "links": []
+  },
+  "p2w1": {
+   "pos": "verb",
+   "role": "可以；可能",
+   "scene": "",
+   "links": []
+  },
+  "p2w2": {
+   "pos": "verb",
+   "role": "是",
+   "scene": "",
+   "links": []
+  },
+  "p2w3": {
+   "pos": "prep",
+   "role": "关于",
+   "scene": "",
+   "links": []
+  },
+  "p2w4": {
+   "pos": "pron",
+   "role": "任何事",
+   "scene": "",
+   "links": []
+  },
+  "p2w5": {
+   "pos": "pron",
+   "role": "有些（决心）",
+   "scene": "",
+   "links": []
+  },
+  "p2w6": {
+   "pos": "verb",
+   "role": "是",
+   "scene": "",
+   "links": []
+  },
+  "p2w7": {
+   "pos": "prep",
+   "role": "关于",
+   "scene": "",
+   "links": []
+  },
+  "p2w8": {
+   "pos": "adj",
+   "role": "身体的",
+   "scene": "",
+   "links": []
+  },
+  "p2w9": {
+   "pos": "noun",
+   "role": "健康",
+   "scene": "",
+   "links": []
+  },
+  "p2w10": {
+   "pos": "prep",
+   "role": "（for example 例如）",
+   "scene": "",
+   "links": []
+  },
+  "p2w11": {
+   "pos": "noun",
+   "role": "例子",
+   "scene": "",
+   "links": []
+  },
+  "p2w12": {
+   "pos": "det",
+   "role": "一些",
+   "scene": "",
+   "links": []
+  },
+  "p2w13": {
+   "pos": "noun",
+   "role": "人",
+   "scene": "",
+   "links": []
+  },
+  "p2w14": {
+   "pos": "verb",
+   "role": "可能",
+   "scene": "",
+   "links": []
+  },
+  "p2w15": {
+   "pos": "verb",
+   "role": "承诺；答应",
+   "scene": "",
+   "links": []
+  },
+  "p2w16": {
+   "pos": "part",
+   "role": "（不定式符号）",
+   "scene": "",
+   "links": []
+  },
+  "p2w17": {
+   "pos": "verb",
+   "role": "锻炼",
+   "scene": "",
+   "links": []
+  },
+  "p2w18": {
+   "pos": "adv",
+   "role": "更多",
+   "scene": "",
+   "links": []
+  },
+  "p2w19": {
+   "pos": "conj",
+   "role": "或者",
+   "scene": "",
+   "links": []
+  },
+  "p2w20": {
+   "pos": "verb",
+   "role": "吃",
+   "scene": "",
+   "links": []
+  },
+  "p2w21": {
+   "pos": "adv",
+   "role": "更",
+   "scene": "",
+   "links": []
+  },
+  "p2w22": {
+   "pos": "adv",
+   "role": "健康地",
+   "scene": "",
+   "links": []
+  },
+  "p2w23": {
+   "pos": "det",
+   "role": "有些",
+   "scene": "",
+   "links": []
+  },
+  "p2w24": {
+   "pos": "noun",
+   "role": "决心",
+   "scene": "",
+   "links": []
+  },
+  "p2w25": {
+   "pos": "verb",
+   "role": "（have to do with 与……有关）",
+   "scene": "",
+   "links": []
+  },
+  "p2w26": {
+   "pos": "part",
+   "role": "（have to do with 与……有关）",
+   "scene": "",
+   "links": []
+  },
+  "p2w27": {
+   "pos": "verb",
+   "role": "（have to do with 与……有关）",
+   "scene": "",
+   "links": []
+  },
+  "p2w28": {
+   "pos": "prep",
+   "role": "（have to do with 与……有关）",
+   "scene": "",
+   "links": []
+  },
+  "p2w29": {
+   "pos": "verb",
+   "role": "学习",
+   "scene": "",
+   "links": []
+  },
+  "p2w30": {
+   "pos": "adj",
+   "role": "新的",
+   "scene": "",
+   "links": []
+  },
+  "p2w31": {
+   "pos": "noun",
+   "role": "东西；事情",
+   "scene": "",
+   "links": []
+  },
+  "p2w32": {
+   "pos": "noun",
+   "role": "人们",
+   "scene": "",
+   "links": []
+  },
+  "p2w33": {
+   "pos": "verb",
+   "role": "可能",
+   "scene": "",
+   "links": []
+  },
+  "p2w34": {
+   "pos": "verb",
+   "role": "决定",
+   "scene": "",
+   "links": []
+  },
+  "p2w35": {
+   "pos": "pron",
+   "role": "他们（指这些人）",
+   "scene": "",
+   "links": []
+  },
+  "p2w36": {
+   "pos": "verb",
+   "role": "（be going to 打算）",
+   "scene": "",
+   "links": []
+  },
+  "p2w37": {
+   "pos": "verb",
+   "role": "（be going to 打算）",
+   "scene": "",
+   "links": []
+  },
+  "p2w38": {
+   "pos": "verb",
+   "role": "（be going to 打算）",
+   "scene": "",
+   "links": []
+  },
+  "p2w39": {
+   "pos": "verb",
+   "role": "（take up 开始学；开始从事）",
+   "scene": "",
+   "links": []
+  },
+  "p2w40": {
+   "pos": "part",
+   "role": "（take up 开始学；开始从事）",
+   "scene": "",
+   "links": []
+  },
+  "p2w41": {
+   "pos": "det",
+   "role": "一个",
+   "scene": "",
+   "links": []
+  },
+  "p2w42": {
+   "pos": "noun",
+   "role": "爱好",
+   "scene": "",
+   "links": []
+  },
+  "p2w43": {
+   "pos": "prep",
+   "role": "比如；像",
+   "scene": "",
+   "links": []
+  },
+  "p2w44": {
+   "pos": "noun",
+   "role": "绘画",
+   "scene": "",
+   "links": []
+  },
+  "p2w45": {
+   "pos": "conj",
+   "role": "或者",
+   "scene": "",
+   "links": []
+  },
+  "p2w46": {
+   "pos": "noun",
+   "role": "摄影",
+   "scene": "",
+   "links": []
+  },
+  "p2w47": {
+   "pos": "conj",
+   "role": "还有；而且",
+   "scene": "",
+   "links": []
+  },
+  "p2w48": {
+   "pos": "det",
+   "role": "有些",
+   "scene": "",
+   "links": []
+  },
+  "p2w49": {
+   "pos": "noun",
+   "role": "决心",
+   "scene": "",
+   "links": []
+  },
+  "p2w50": {
+   "pos": "verb",
+   "role": "（have to do with 与……有关）",
+   "scene": "",
+   "links": []
+  },
+  "p2w51": {
+   "pos": "part",
+   "role": "（have to do with 与……有关）",
+   "scene": "",
+   "links": []
+  },
+  "p2w52": {
+   "pos": "verb",
+   "role": "（have to do with 与……有关）",
+   "scene": "",
+   "links": []
+  },
+  "p2w53": {
+   "pos": "prep",
+   "role": "（have to do with 与……有关）",
+   "scene": "",
+   "links": []
+  },
+  "p2w54": {
+   "pos": "noun",
+   "role": "自我提高；自我改进",
+   "scene": "",
+   "links": []
+  },
+  "p2w55": {
+   "pos": "prep",
+   "role": "比如；像",
+   "scene": "",
+   "links": []
+  },
+  "p2w56": {
+   "pos": "verb",
+   "role": "变得",
+   "scene": "",
+   "links": []
+  },
+  "p2w57": {
+   "pos": "adv",
+   "role": "更",
+   "scene": "",
+   "links": []
+  },
+  "p2w58": {
+   "pos": "adj",
+   "role": "自信的",
+   "scene": "",
+   "links": []
+  },
+  "p2w59": {
+   "pos": "conj",
+   "role": "或者",
+   "scene": "",
+   "links": []
+  },
+  "p2w60": {
+   "pos": "adj",
+   "role": "有条理的",
+   "scene": "",
+   "links": []
+  },
+  "p2w61": {
+   "pos": "prep",
+   "role": "（for example 例如）",
+   "scene": "",
+   "links": []
+  },
+  "p2w62": {
+   "pos": "noun",
+   "role": "例子",
+   "scene": "",
+   "links": []
+  },
+  "p2w63": {
+   "pos": "det",
+   "role": "一个",
+   "scene": "",
+   "links": []
+  },
+  "p2w64": {
+   "pos": "noun",
+   "role": "学生",
+   "scene": "",
+   "links": []
+  },
+  "p2w65": {
+   "pos": "verb",
+   "role": "可能",
+   "scene": "",
+   "links": []
+  },
+  "p2w66": {
+   "pos": "verb",
+   "role": "决定",
+   "scene": "",
+   "links": []
+  },
+  "p2w67": {
+   "pos": "part",
+   "role": "（不定式符号）",
+   "scene": "",
+   "links": []
+  },
+  "p2w68": {
+   "pos": "verb",
+   "role": "开始",
+   "scene": "",
+   "links": []
+  },
+  "p2w69": {
+   "pos": "det",
+   "role": "一个",
+   "scene": "",
+   "links": []
+  },
+  "p2w70": {
+   "pos": "adj",
+   "role": "新的",
+   "scene": "",
+   "links": []
+  },
+  "p2w71": {
+   "pos": "noun",
+   "role": "学习",
+   "scene": "",
+   "links": []
+  },
+  "p2w72": {
+   "pos": "noun",
+   "role": "计划",
+   "scene": "",
+   "links": []
+  }
+ },
+ "p3": {
+  "p3w0": {
+   "pos": "conj",
+   "role": "虽然",
+   "scene": "",
+   "links": []
+  },
+  "p3w1": {
+   "pos": "adv",
+   "role": "（there be 有）",
+   "scene": "",
+   "links": []
+  },
+  "p3w2": {
+   "pos": "verb",
+   "role": "有",
+   "scene": "",
+   "links": []
+  },
+  "p3w3": {
+   "pos": "noun",
+   "role": "不同之处；差别",
+   "scene": "",
+   "links": []
+  },
+  "p3w4": {
+   "pos": "det",
+   "role": "大多数",
+   "scene": "",
+   "links": []
+  },
+  "p3w5": {
+   "pos": "noun",
+   "role": "决心",
+   "scene": "",
+   "links": []
+  },
+  "p3w6": {
+   "pos": "verb",
+   "role": "有",
+   "scene": "",
+   "links": []
+  },
+  "p3w7": {
+   "pos": "num",
+   "role": "一个",
+   "scene": "",
+   "links": []
+  },
+  "p3w8": {
+   "pos": "noun",
+   "role": "事情；（共同的）一点",
+   "scene": "",
+   "links": []
+  },
+  "p3w9": {
+   "pos": "prep",
+   "role": "（in common 共同）",
+   "scene": "",
+   "links": []
+  },
+  "p3w10": {
+   "pos": "noun",
+   "role": "（in common 共有）",
+   "scene": "",
+   "links": []
+  },
+  "p3w11": {
+   "pos": "noun",
+   "role": "人们",
+   "scene": "",
+   "links": []
+  },
+  "p3w12": {
+   "pos": "adv",
+   "role": "几乎不",
+   "scene": "",
+   "links": []
+  },
+  "p3w13": {
+   "pos": "adv",
+   "role": "曾经；任何时候",
+   "scene": "",
+   "links": []
+  },
+  "p3w14": {
+   "pos": "verb",
+   "role": "坚持；遵守",
+   "scene": "",
+   "links": []
+  },
+  "p3w15": {
+   "pos": "pron",
+   "role": "它们（指这些决心）",
+   "scene": "",
+   "links": []
+  },
+  "p3w16": {
+   "pos": "conj",
+   "role": "但是",
+   "scene": "",
+   "links": []
+  },
+  "p3w17": {
+   "pos": "adv",
+   "role": "（there be 有）",
+   "scene": "",
+   "links": []
+  },
+  "p3w18": {
+   "pos": "verb",
+   "role": "有",
+   "scene": "",
+   "links": []
+  },
+  "p3w19": {
+   "pos": "adj",
+   "role": "充分的；好的",
+   "scene": "",
+   "links": []
+  },
+  "p3w20": {
+   "pos": "noun",
+   "role": "理由；原因",
+   "scene": "",
+   "links": []
+  },
+  "p3w21": {
+   "pos": "prep",
+   "role": "……的（原因）",
+   "scene": "",
+   "links": []
+  },
+  "p3w22": {
+   "pos": "pron",
+   "role": "这（指人们几乎从来坚持不下来这件事）",
+   "scene": "",
+   "links": []
+  },
+  "p3w23": {
+   "pos": "adv",
+   "role": "有时",
+   "scene": "",
+   "links": []
+  },
+  "p3w24": {
+   "pos": "det",
+   "role": "（特指）",
+   "scene": "",
+   "links": []
+  },
+  "p3w25": {
+   "pos": "noun",
+   "role": "决心",
+   "scene": "",
+   "links": []
+  },
+  "p3w26": {
+   "pos": "verb",
+   "role": "可能",
+   "scene": "",
+   "links": []
+  },
+  "p3w27": {
+   "pos": "verb",
+   "role": "是",
+   "scene": "",
+   "links": []
+  },
+  "p3w28": {
+   "pos": "adv",
+   "role": "太",
+   "scene": "",
+   "links": []
+  },
+  "p3w29": {
+   "pos": "adj",
+   "role": "困难的",
+   "scene": "",
+   "links": []
+  },
+  "p3w30": {
+   "pos": "part",
+   "role": "（不定式符号）",
+   "scene": "",
+   "links": []
+  },
+  "p3w31": {
+   "pos": "verb",
+   "role": "坚持",
+   "scene": "",
+   "links": []
+  },
+  "p3w32": {
+   "pos": "conj",
+   "role": "而且",
+   "scene": "",
+   "links": []
+  },
+  "p3w33": {
+   "pos": "adv",
+   "role": "有时",
+   "scene": "",
+   "links": []
+  },
+  "p3w34": {
+   "pos": "noun",
+   "role": "人们",
+   "scene": "",
+   "links": []
+  },
+  "p3w35": {
+   "pos": "adv",
+   "role": "只是；干脆",
+   "scene": "",
+   "links": []
+  },
+  "p3w36": {
+   "pos": "verb",
+   "role": "忘记",
+   "scene": "",
+   "links": []
+  },
+  "p3w37": {
+   "pos": "prep",
+   "role": "（forget about 忘了）",
+   "scene": "",
+   "links": []
+  },
+  "p3w38": {
+   "pos": "pron",
+   "role": "它们（指这些决心）",
+   "scene": "",
+   "links": []
+  }
+ },
+ "p4": {
+  "p4w0": {
+   "pos": "part",
+   "role": "（不定式符号）",
+   "scene": "",
+   "links": []
+  },
+  "p4w1": {
+   "pos": "verb",
+   "role": "使",
+   "scene": "",
+   "links": []
+  },
+  "p4w2": {
+   "pos": "det",
+   "role": "你的",
+   "scene": "",
+   "links": []
+  },
+  "p4w3": {
+   "pos": "noun",
+   "role": "决心",
+   "scene": "",
+   "links": []
+  },
+  "p4w4": {
+   "pos": "verb",
+   "role": "起作用；奏效",
+   "scene": "",
+   "links": []
+  },
+  "p4w5": {
+   "pos": "pron",
+   "role": "你（泛指下决心的人）",
+   "scene": "",
+   "links": []
+  },
+  "p4w6": {
+   "pos": "verb",
+   "role": "需要",
+   "scene": "",
+   "links": []
+  },
+  "p4w7": {
+   "pos": "part",
+   "role": "（不定式符号）",
+   "scene": "",
+   "links": []
+  },
+  "p4w8": {
+   "pos": "verb",
+   "role": "计划；规划",
+   "scene": "",
+   "links": []
+  },
+  "p4w9": {
+   "pos": "pron",
+   "role": "它们（指你的决心）",
+   "scene": "",
+   "links": []
+  },
+  "p4w10": {
+   "pos": "adv",
+   "role": "聪明地；明智地",
+   "scene": "",
+   "links": []
+  },
+  "p4w11": {
+   "pos": "adv",
+   "role": "总是；一定",
+   "scene": "",
+   "links": []
+  },
+  "p4w12": {
+   "pos": "verb",
+   "role": "（make sure 确保）",
+   "scene": "",
+   "links": []
+  },
+  "p4w13": {
+   "pos": "adj",
+   "role": "（make sure 确保）",
+   "scene": "",
+   "links": []
+  },
+  "p4w14": {
+   "pos": "det",
+   "role": "你的",
+   "scene": "",
+   "links": []
+  },
+  "p4w15": {
+   "pos": "noun",
+   "role": "决心",
+   "scene": "",
+   "links": []
+  },
+  "p4w16": {
+   "pos": "verb",
+   "role": "是",
+   "scene": "",
+   "links": []
+  },
+  "p4w17": {
+   "pos": "adj",
+   "role": "可能的；能做到的",
+   "scene": "",
+   "links": []
+  },
+  "p4w18": {
+   "pos": "part",
+   "role": "（不定式符号）",
+   "scene": "",
+   "links": []
+  },
+  "p4w19": {
+   "pos": "verb",
+   "role": "（经过努力）达到；实现",
+   "scene": "",
+   "links": []
+  },
+  "p4w20": {
+   "pos": "verb",
+   "role": "不要",
+   "scene": "",
+   "links": []
+  },
+  "p4w21": {
+   "pos": "verb",
+   "role": "设定；定下",
+   "scene": "",
+   "links": []
+  },
+  "p4w22": {
+   "pos": "det",
+   "role": "一个",
+   "scene": "",
+   "links": []
+  },
+  "p4w23": {
+   "pos": "noun",
+   "role": "目标",
+   "scene": "",
+   "links": []
+  },
+  "p4w24": {
+   "pos": "pron",
+   "role": "（关系代词，指 goal）",
+   "scene": "",
+   "links": []
+  },
+  "p4w25": {
+   "pos": "verb",
+   "role": "是",
+   "scene": "",
+   "links": []
+  },
+  "p4w26": {
+   "pos": "adv",
+   "role": "太",
+   "scene": "",
+   "links": []
+  },
+  "p4w27": {
+   "pos": "adj",
+   "role": "困难的",
+   "scene": "",
+   "links": []
+  },
+  "p4w28": {
+   "pos": "conj",
+   "role": "或者",
+   "scene": "",
+   "links": []
+  },
+  "p4w29": {
+   "pos": "adv",
+   "role": "太",
+   "scene": "",
+   "links": []
+  },
+  "p4w30": {
+   "pos": "pron",
+   "role": "多；大量",
+   "scene": "",
+   "links": []
+  },
+  "p4w31": {
+   "pos": "prep",
+   "role": "对……来说",
+   "scene": "",
+   "links": []
+  },
+  "p4w32": {
+   "pos": "pron",
+   "role": "你",
+   "scene": "",
+   "links": []
+  },
+  "p4w33": {
+   "pos": "verb",
+   "role": "尽量；努力",
+   "scene": "",
+   "links": []
+  },
+  "p4w34": {
+   "pos": "part",
+   "role": "（不定式符号）",
+   "scene": "",
+   "links": []
+  },
+  "p4w35": {
+   "pos": "verb",
+   "role": "设定；定下",
+   "scene": "",
+   "links": []
+  },
+  "p4w36": {
+   "pos": "noun",
+   "role": "小目标",
+   "scene": "",
+   "links": []
+  },
+  "p4w37": {
+   "pos": "part",
+   "role": "（不定式符号）",
+   "scene": "",
+   "links": []
+  },
+  "p4w38": {
+   "pos": "verb",
+   "role": "帮助",
+   "scene": "",
+   "links": []
+  },
+  "p4w39": {
+   "pos": "pron",
+   "role": "你",
+   "scene": "",
+   "links": []
+  },
+  "p4w40": {
+   "pos": "verb",
+   "role": "（经过努力）达到；实现",
+   "scene": "",
+   "links": []
+  },
+  "p4w41": {
+   "pos": "det",
+   "role": "你的",
+   "scene": "",
+   "links": []
+  },
+  "p4w42": {
+   "pos": "noun",
+   "role": "决心",
+   "scene": "",
+   "links": []
+  },
+  "p4w43": {
+   "pos": "conj",
+   "role": "而且",
+   "scene": "",
+   "links": []
+  },
+  "p4w44": {
+   "pos": "conj",
+   "role": "如果",
+   "scene": "",
+   "links": []
+  },
+  "p4w45": {
+   "pos": "pron",
+   "role": "你",
+   "scene": "",
+   "links": []
+  },
+  "p4w46": {
+   "pos": "verb",
+   "role": "（构成否定）",
+   "scene": "",
+   "links": []
+  },
+  "p4w47": {
+   "pos": "verb",
+   "role": "想要",
+   "scene": "",
+   "links": []
+  },
+  "p4w48": {
+   "pos": "part",
+   "role": "（不定式符号）",
+   "scene": "",
+   "links": []
+  },
+  "p4w49": {
+   "pos": "verb",
+   "role": "忘记",
+   "scene": "",
+   "links": []
+  },
+  "p4w50": {
+   "pos": "det",
+   "role": "你的",
+   "scene": "",
+   "links": []
+  },
+  "p4w51": {
+   "pos": "noun",
+   "role": "决心",
+   "scene": "",
+   "links": []
+  },
+  "p4w52": {
+   "pos": "verb",
+   "role": "写",
+   "scene": "",
+   "links": []
+  },
+  "p4w53": {
+   "pos": "pron",
+   "role": "它们（指你的决心）",
+   "scene": "",
+   "links": []
+  },
+  "p4w54": {
+   "pos": "part",
+   "role": "（write down 写下）",
+   "scene": "",
+   "links": []
+  },
+  "p4w55": {
+   "pos": "adv",
+   "role": "还有；另外",
+   "scene": "",
+   "links": []
+  },
+  "p4w56": {
+   "pos": "verb",
+   "role": "谈；谈论",
+   "scene": "",
+   "links": []
+  },
+  "p4w57": {
+   "pos": "prep",
+   "role": "关于",
+   "scene": "",
+   "links": []
+  },
+  "p4w58": {
+   "pos": "pron",
+   "role": "它们（指你的决心）",
+   "scene": "",
+   "links": []
+  },
+  "p4w59": {
+   "pos": "prep",
+   "role": "和；跟",
+   "scene": "",
+   "links": []
+  },
+  "p4w60": {
+   "pos": "det",
+   "role": "你的",
+   "scene": "",
+   "links": []
+  },
+  "p4w61": {
+   "pos": "noun",
+   "role": "家人；家庭",
+   "scene": "",
+   "links": []
+  },
+  "p4w62": {
+   "pos": "conj",
+   "role": "和",
+   "scene": "",
+   "links": []
+  },
+  "p4w63": {
+   "pos": "noun",
+   "role": "朋友",
+   "scene": "",
+   "links": []
+  },
+  "p4w64": {
+   "pos": "verb",
+   "role": "鼓励",
+   "scene": "",
+   "links": []
+  },
+  "p4w65": {
+   "pos": "pron",
+   "role": "他们（指你的家人和朋友）",
+   "scene": "",
+   "links": []
+  },
+  "p4w66": {
+   "pos": "part",
+   "role": "（不定式符号）",
+   "scene": "",
+   "links": []
+  },
+  "p4w67": {
+   "pos": "verb",
+   "role": "提醒",
+   "scene": "",
+   "links": []
+  },
+  "p4w68": {
+   "pos": "pron",
+   "role": "你",
+   "scene": "",
+   "links": []
+  },
+  "p4w69": {
+   "pos": "prep",
+   "role": "（remind sb of sth 提醒某人某事）",
+   "scene": "",
+   "links": []
+  },
+  "p4w70": {
+   "pos": "det",
+   "role": "你的",
+   "scene": "",
+   "links": []
+  },
+  "p4w71": {
+   "pos": "noun",
+   "role": "目标",
+   "scene": "",
+   "links": []
+  },
+  "p4w72": {
+   "pos": "adv",
+   "role": "那么",
+   "scene": "",
+   "links": []
+  },
+  "p4w73": {
+   "pos": "det",
+   "role": "什么（样的）",
+   "scene": "",
+   "links": []
+  },
+  "p4w74": {
+   "pos": "noun",
+   "role": "决心",
+   "scene": "",
+   "links": []
+  },
+  "p4w75": {
+   "pos": "verb",
+   "role": "（be going to 打算）",
+   "scene": "",
+   "links": []
+  },
+  "p4w76": {
+   "pos": "pron",
+   "role": "你（读文章的人）",
+   "scene": "",
+   "links": []
+  },
+  "p4w77": {
+   "pos": "verb",
+   "role": "（be going to 打算）",
+   "scene": "",
+   "links": []
+  },
+  "p4w78": {
+   "pos": "verb",
+   "role": "（be going to 打算）",
+   "scene": "",
+   "links": []
+  },
+  "p4w79": {
+   "pos": "verb",
+   "role": "下（决心）",
+   "scene": "",
+   "links": []
+  },
+  "p4w80": {
+   "pos": "adv",
+   "role": "怎样",
+   "scene": "",
+   "links": []
+  },
+  "p4w81": {
+   "pos": "verb",
+   "role": "（be going to 打算）",
+   "scene": "",
+   "links": []
+  },
+  "p4w82": {
+   "pos": "pron",
+   "role": "你（读文章的人）",
+   "scene": "",
+   "links": []
+  },
+  "p4w83": {
+   "pos": "verb",
+   "role": "（be going to 打算）",
+   "scene": "",
+   "links": []
+  },
+  "p4w84": {
+   "pos": "verb",
+   "role": "（be going to 打算）",
+   "scene": "",
+   "links": []
+  },
+  "p4w85": {
+   "pos": "verb",
+   "role": "坚持；遵守",
+   "scene": "",
+   "links": []
+  },
+  "p4w86": {
+   "pos": "pron",
+   "role": "它们（指你的决心）",
+   "scene": "",
+   "links": []
+  }
+ }
+}

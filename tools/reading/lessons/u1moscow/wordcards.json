@@ -1,0 +1,4696 @@
+{
+ "p1": {
+  "0": {
+   "w": "Today",
+   "pos": "noun",
+   "posL": "Noun · 名词",
+   "ipa": "/təˈdeɪ/",
+   "mean": "今天",
+   "se": "主语",
+   "lk": [
+    [
+     1,
+     "linking verb · 系动词"
+    ],
+    [
+     4,
+     "predicative · 表语",
+     "our first day",
+     "表语"
+    ]
+   ],
+   "wb": "today 在这里是名词，作主语"
+  },
+  "1": {
+   "w": "was",
+   "pos": "verb",
+   "posL": "Linking Verb (Past Tense) · 系动词过去式",
+   "ipa": "/wɒz/",
+   "mean": "是",
+   "se": "系动词",
+   "lk": [
+    [
+     0,
+     "subject · 主语"
+    ],
+    [
+     4,
+     "predicative · 表语",
+     "our first day",
+     "表语"
+    ]
+   ]
+  },
+  "2": {
+   "w": "our",
+   "pos": "det",
+   "posL": "Possessive Determiner · 形容词性物主代词",
+   "ipa": "/ˈaʊə/",
+   "mean": "我们的",
+   "se": "限定词",
+   "lk": [
+    [
+     4,
+     "predicative · 表语"
+    ]
+   ]
+  },
+  "3": {
+   "w": "first",
+   "pos": "num",
+   "posL": "Ordinal Numeral · 序数词",
+   "ipa": "/fɜːst/",
+   "mean": "第一（个）",
+   "se": "定语",
+   "lk": [
+    [
+     4,
+     "predicative · 表语"
+    ]
+   ],
+   "ch": "the / our first day 第一天"
+  },
+  "4": {
+   "w": "day",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/deɪ/",
+   "mean": "天；日子",
+   "se": "表语",
+   "lk": [
+    [
+     1,
+     "linking verb · 系动词"
+    ],
+    [
+     2,
+     "determiner · 限定词"
+    ],
+    [
+     3,
+     "attribute · 定语"
+    ],
+    [
+     6,
+     "attribute · 定语",
+     "visiting Moscow",
+     "定语"
+    ]
+   ],
+   "ch": "our first day visiting Moscow 我们游览莫斯科的第一天"
+  },
+  "5": {
+   "w": "visiting",
+   "pos": "verb",
+   "posL": "Verb (-ing Form) · 动词 -ing 形式（现在分词）",
+   "ipa": "/ˈvɪzɪtɪŋ/",
+   "mean": "游览；参观",
+   "se": "定语",
+   "lk": [
+    [
+     4,
+     "predicative · 表语"
+    ],
+    [
+     6,
+     "object · 宾语"
+    ]
+   ],
+   "wb": "visiting Moscow 是动词 -ing 短语，修饰 day：游览莫斯科的（第一天）"
+  },
+  "6": {
+   "w": "Moscow.",
+   "pos": "noun",
+   "posL": "Proper Noun · 专有名词",
+   "ipa": "/ˈmɒskəʊ/",
+   "mean": "莫斯科（俄罗斯首都）",
+   "se": "宾语",
+   "lk": [
+    [
+     5,
+     "attribute · 定语"
+    ]
+   ],
+   "wb": "书后词汇表专有名词（印刷 6 页）"
+  },
+  "7": {
+   "w": "The",
+   "pos": "det",
+   "posL": "Definite Article · 定冠词",
+   "ipa": "/ðə/",
+   "mean": "（特指）",
+   "se": "冠词",
+   "lk": [
+    [
+     8,
+     "subject · 主语"
+    ]
+   ]
+  },
+  "8": {
+   "w": "weather",
+   "pos": "noun",
+   "posL": "Noun (Uncountable) · 不可数名词",
+   "ipa": "/ˈweðə/",
+   "mean": "天气",
+   "se": "主语",
+   "lk": [
+    [
+     7,
+     "article · 冠词"
+    ],
+    [
+     9,
+     "linking verb · 系动词"
+    ],
+    [
+     10,
+     "predicative · 表语"
+    ]
+   ]
+  },
+  "9": {
+   "w": "was",
+   "pos": "verb",
+   "posL": "Linking Verb (Past Tense) · 系动词过去式",
+   "ipa": "/wɒz/",
+   "mean": "是",
+   "se": "系动词",
+   "lk": [
+    [
+     8,
+     "subject · 主语"
+    ],
+    [
+     10,
+     "predicative · 表语"
+    ]
+   ]
+  },
+  "10": {
+   "w": "fine",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/faɪn/",
+   "mean": "晴朗的；（天气）好的",
+   "se": "表语",
+   "lk": [
+    [
+     8,
+     "subject · 主语"
+    ],
+    [
+     9,
+     "linking verb · 系动词"
+    ]
+   ],
+   "ch": "The weather was fine. 天气晴朗。"
+  },
+  "11": {
+   "w": "and",
+   "pos": "conj",
+   "posL": "Coordinating Conjunction · 并列连词",
+   "ipa": "/ənd/",
+   "mean": "而且",
+   "se": "连词",
+   "lk": [
+    [
+     10,
+     "predicative · 表语"
+    ],
+    [
+     13,
+     "linking verb · 系动词"
+    ]
+   ],
+   "wb": "and 连接两个分句"
+  },
+  "12": {
+   "w": "everyone",
+   "pos": "pron",
+   "posL": "Indefinite Pronoun · 不定代词",
+   "ipa": "/ˈevriwʌn/",
+   "mean": "每个人；大家",
+   "se": "主语",
+   "lk": [
+    [
+     13,
+     "linking verb · 系动词"
+    ],
+    [
+     14,
+     "predicative · 表语"
+    ]
+   ],
+   "wb": "不定代词：一群人里的每一个，一个不落；作主语时看作单数（everyone is …）"
+  },
+  "13": {
+   "w": "felt",
+   "pos": "verb",
+   "posL": "Linking Verb (Past Tense) · 系动词过去式",
+   "ipa": "/felt/",
+   "mean": "感到",
+   "se": "系动词",
+   "lk": [
+    [
+     12,
+     "subject · 主语"
+    ],
+    [
+     14,
+     "predicative · 表语"
+    ]
+   ],
+   "ch": "feel excited 感到兴奋",
+   "wb": "feel → felt → felt"
+  },
+  "14": {
+   "w": "excited",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/ɪkˈsaɪtɪd/",
+   "mean": "兴奋的；激动的",
+   "se": "表语",
+   "lk": [
+    [
+     12,
+     "subject · 主语"
+    ],
+    [
+     13,
+     "linking verb · 系动词"
+    ],
+    [
+     16,
+     "reason adverbial · 原因状语",
+     "to visit",
+     "原因状语"
+    ]
+   ],
+   "ch": "be / feel excited to do sth 因为要做某事而兴奋",
+   "wb": "-ed 形容词说人的感受：感到兴奋（exciting 是“令人兴奋的”）"
+  },
+  "15": {
+   "w": "to",
+   "pos": "part",
+   "posL": "Infinitive Marker · 不定式符号",
+   "ipa": "/tə/",
+   "mean": "（不定式符号）",
+   "se": "不定式",
+   "lk": [
+    [
+     16,
+     "reason adverbial · 原因状语",
+     "to visit",
+     "原因状语"
+    ]
+   ]
+  },
+  "16": {
+   "w": "visit",
+   "pos": "verb",
+   "posL": "Verb · 动词原形（不定式）",
+   "ipa": "/ˈvɪzɪt/",
+   "mean": "游览；参观",
+   "se": "原因状语",
+   "lk": [
+    [
+     15,
+     "infinitive · 不定式"
+    ],
+    [
+     19,
+     "object · 宾语",
+     "some famous places",
+     "宾语"
+    ],
+    [
+     14,
+     "predicative · 表语"
+    ]
+   ],
+   "wb": "不定式 to visit 说明为什么兴奋"
+  },
+  "17": {
+   "w": "some",
+   "pos": "det",
+   "posL": "Determiner · 限定词",
+   "ipa": "/sʌm/",
+   "mean": "一些",
+   "se": "限定词",
+   "lk": [
+    [
+     19,
+     "object · 宾语"
+    ]
+   ]
+  },
+  "18": {
+   "w": "famous",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/ˈfeɪməs/",
+   "mean": "著名的",
+   "se": "定语",
+   "lk": [
+    [
+     19,
+     "object · 宾语"
+    ]
+   ]
+  },
+  "19": {
+   "w": "places",
+   "pos": "noun",
+   "posL": "Noun (Plural) · 可数名词复数",
+   "ipa": "/ˈpleɪsɪz/",
+   "mean": "地方",
+   "se": "宾语",
+   "lk": [
+    [
+     16,
+     "reason adverbial · 原因状语"
+    ],
+    [
+     17,
+     "determiner · 限定词"
+    ],
+    [
+     18,
+     "attribute · 定语"
+    ],
+    [
+     21,
+     "attribute · 定语",
+     "in Russia",
+     "定语"
+    ]
+   ]
+  },
+  "20": {
+   "w": "in",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/ɪn/",
+   "mean": "在……（国家）",
+   "se": "介词",
+   "lk": [
+    [
+     21,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     19,
+     "object · 宾语"
+    ]
+   ]
+  },
+  "21": {
+   "w": "Russia.",
+   "pos": "noun",
+   "posL": "Proper Noun · 专有名词",
+   "ipa": "/ˈrʌʃə/",
+   "mean": "俄罗斯",
+   "se": "介词宾语",
+   "lk": [
+    [
+     20,
+     "preposition · 介词"
+    ]
+   ],
+   "wb": "书后词汇表专有名词（印刷 6 页）"
+  }
+ },
+ "p2": {
+  "0": {
+   "w": "In",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/ɪn/",
+   "mean": "在",
+   "se": "介词",
+   "lk": [
+    [
+     2,
+     "time adverbial · 时间状语",
+     "In the morning",
+     "时间状语"
+    ]
+   ],
+   "ch": "in the morning 在上午"
+  },
+  "1": {
+   "w": "the",
+   "pos": "det",
+   "posL": "Definite Article · 定冠词",
+   "ipa": "/ðə/",
+   "mean": "（特指）",
+   "se": "冠词",
+   "lk": [
+    [
+     2,
+     "object of a preposition · 介词宾语"
+    ]
+   ]
+  },
+  "2": {
+   "w": "morning,",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/ˈmɔːnɪŋ/",
+   "mean": "上午",
+   "se": "介词宾语",
+   "lk": [
+    [
+     0,
+     "preposition · 介词"
+    ],
+    [
+     1,
+     "article · 冠词"
+    ]
+   ],
+   "ch": "in the morning 在上午"
+  },
+  "3": {
+   "w": "we",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/wiː/",
+   "mean": "我们（Vincent 和同学们）",
+   "se": "主语",
+   "lk": [
+    [
+     4,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "4": {
+   "w": "went",
+   "pos": "verb",
+   "posL": "Verb (Past Tense) · 动词过去式",
+   "ipa": "/went/",
+   "mean": "去",
+   "se": "谓语",
+   "lk": [
+    [
+     3,
+     "subject · 主语"
+    ],
+    [
+     8,
+     "place adverbial · 地点状语",
+     "to the Victory Museum",
+     "地点状语"
+    ],
+    [
+     2,
+     "time adverbial · 时间状语",
+     "In the morning",
+     "时间状语"
+    ]
+   ],
+   "ch": "go to … 去……",
+   "wb": "go → went → gone"
+  },
+  "5": {
+   "w": "to",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/tə/",
+   "mean": "到；往",
+   "se": "介词",
+   "lk": [
+    [
+     8,
+     "object of a preposition · 介词宾语",
+     "the Victory Museum",
+     "介词宾语"
+    ],
+    [
+     4,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "6": {
+   "w": "the",
+   "pos": "noun",
+   "posL": "Proper Noun · 专有名词",
+   "ipa": "/ðə ˈvɪktəri mjuˈziːəm/",
+   "mean": "胜利博物馆（在莫斯科，纪念第二次世界大战中卫国战争的胜利）",
+   "se": "介词宾语",
+   "lk": [
+    [
+     5,
+     "preposition · 介词"
+    ]
+   ],
+   "wb": "书后词汇表专有名词（印刷 6 页）；victory 胜利（词汇表黑体词，要会用）",
+   "grp": [
+    6,
+    7,
+    8
+   ],
+   "head": "the Victory Museum"
+  },
+  "7": {
+   "w": "Victory",
+   "pos": "noun",
+   "posL": "Proper Noun · 专有名词",
+   "ipa": "/ðə ˈvɪktəri mjuˈziːəm/",
+   "mean": "胜利博物馆（在莫斯科，纪念第二次世界大战中卫国战争的胜利）",
+   "se": "介词宾语",
+   "lk": [
+    [
+     5,
+     "preposition · 介词"
+    ]
+   ],
+   "wb": "书后词汇表专有名词（印刷 6 页）；victory 胜利（词汇表黑体词，要会用）",
+   "grp": [
+    6,
+    7,
+    8
+   ],
+   "head": "the Victory Museum"
+  },
+  "8": {
+   "w": "Museum.",
+   "pos": "noun",
+   "posL": "Proper Noun · 专有名词",
+   "ipa": "/ðə ˈvɪktəri mjuˈziːəm/",
+   "mean": "胜利博物馆（在莫斯科，纪念第二次世界大战中卫国战争的胜利）",
+   "se": "介词宾语",
+   "lk": [
+    [
+     5,
+     "preposition · 介词"
+    ]
+   ],
+   "wb": "书后词汇表专有名词（印刷 6 页）；victory 胜利（词汇表黑体词，要会用）",
+   "grp": [
+    6,
+    7,
+    8
+   ],
+   "head": "the Victory Museum"
+  },
+  "9": {
+   "w": "The",
+   "pos": "det",
+   "posL": "Definite Article · 定冠词",
+   "ipa": "/ðə/",
+   "mean": "（特指）",
+   "se": "冠词",
+   "lk": [
+    [
+     11,
+     "subject · 主语",
+     "The Russian people",
+     "主语"
+    ]
+   ]
+  },
+  "10": {
+   "w": "Russian",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/ˈrʌʃn/",
+   "mean": "俄罗斯的",
+   "se": "定语",
+   "lk": [
+    [
+     11,
+     "subject · 主语"
+    ]
+   ],
+   "wb": "Russia 俄罗斯 → Russian 俄罗斯的；俄罗斯人；俄语"
+  },
+  "11": {
+   "w": "people",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/ˈpiːpl/",
+   "mean": "人民",
+   "se": "主语",
+   "lk": [
+    [
+     9,
+     "article · 冠词"
+    ],
+    [
+     10,
+     "attribute · 定语"
+    ],
+    [
+     12,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "the Russian people 俄罗斯人民"
+  },
+  "12": {
+   "w": "built",
+   "pos": "verb",
+   "posL": "Verb (Past Tense) · 动词过去式",
+   "ipa": "/bɪlt/",
+   "mean": "建造",
+   "se": "谓语",
+   "lk": [
+    [
+     11,
+     "subject · 主语"
+    ],
+    [
+     14,
+     "object · 宾语",
+     "this museum",
+     "宾语"
+    ],
+    [
+     16,
+     "purpose adverbial · 目的状语",
+     "to remember",
+     "目的状语"
+    ]
+   ],
+   "wb": "build → built → built"
+  },
+  "13": {
+   "w": "this",
+   "pos": "det",
+   "posL": "Demonstrative Determiner · 指示限定词",
+   "ipa": "/ðɪs/",
+   "mean": "这个",
+   "se": "限定词",
+   "lk": [
+    [
+     14,
+     "object · 宾语"
+    ]
+   ]
+  },
+  "14": {
+   "w": "museum",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/mjuˈziːəm/",
+   "mean": "博物馆",
+   "se": "宾语",
+   "lk": [
+    [
+     12,
+     "predicate · 谓语"
+    ],
+    [
+     13,
+     "determiner · 限定词"
+    ]
+   ]
+  },
+  "15": {
+   "w": "to",
+   "pos": "part",
+   "posL": "Infinitive Marker · 不定式符号",
+   "ipa": "/tə/",
+   "mean": "（不定式符号）",
+   "se": "不定式",
+   "lk": [
+    [
+     16,
+     "purpose adverbial · 目的状语",
+     "to remember",
+     "目的状语"
+    ]
+   ]
+  },
+  "16": {
+   "w": "remember",
+   "pos": "verb",
+   "posL": "Verb · 动词原形（不定式）",
+   "ipa": "/rɪˈmembə/",
+   "mean": "纪念；记住",
+   "se": "目的状语",
+   "lk": [
+    [
+     15,
+     "infinitive · 不定式"
+    ],
+    [
+     18,
+     "object · 宾语",
+     "their fight",
+     "宾语"
+    ],
+    [
+     12,
+     "predicate · 谓语"
+    ]
+   ],
+   "wb": "不定式 to remember … 说明建这座博物馆的目的"
+  },
+  "17": {
+   "w": "their",
+   "pos": "det",
+   "posL": "Possessive Determiner · 形容词性物主代词",
+   "ipa": "/ðeə/",
+   "mean": "他们的（俄罗斯人民的）",
+   "se": "限定词",
+   "lk": [
+    [
+     18,
+     "object · 宾语"
+    ],
+    [
+     11,
+     "referent · 指代对象"
+    ]
+   ]
+  },
+  "18": {
+   "w": "fight",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/faɪt/",
+   "mean": "战斗；斗争",
+   "se": "宾语",
+   "lk": [
+    [
+     16,
+     "purpose adverbial · 目的状语"
+    ],
+    [
+     17,
+     "determiner · 限定词"
+    ],
+    [
+     21,
+     "attribute · 定语",
+     "against the Nazis",
+     "定语"
+    ],
+    [
+     25,
+     "attribute · 定语",
+     "during World War II",
+     "定语"
+    ]
+   ],
+   "ch": "fight against … 与……作斗争",
+   "wb": "fight 在这里是名词；词汇表黑体词，要会用"
+  },
+  "19": {
+   "w": "against",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/əˈɡenst/",
+   "mean": "与……对抗；反对",
+   "se": "介词",
+   "lk": [
+    [
+     21,
+     "object of a preposition · 介词宾语",
+     "the Nazis",
+     "介词宾语"
+    ],
+    [
+     18,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "fight against … 与……作斗争",
+   "wb": "词汇表黑体词，要会用"
+  },
+  "20": {
+   "w": "the",
+   "pos": "det",
+   "posL": "Definite Article · 定冠词",
+   "ipa": "/ðə/",
+   "mean": "（特指）",
+   "se": "冠词",
+   "lk": [
+    [
+     21,
+     "object of a preposition · 介词宾语"
+    ]
+   ]
+  },
+  "21": {
+   "w": "Nazis",
+   "pos": "noun",
+   "posL": "Noun (Plural) · 可数名词复数",
+   "ipa": "/ˈnɑːtsiz/",
+   "mean": "纳粹分子",
+   "se": "介词宾语",
+   "lk": [
+    [
+     19,
+     "preposition · 介词"
+    ],
+    [
+     20,
+     "article · 冠词"
+    ]
+   ],
+   "wb": "Nazi 的复数，书后词汇表专有名词（印刷 6 页）；纳粹：第二次世界大战时德国的法西斯政党"
+  },
+  "22": {
+   "w": "during",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/ˈdjʊərɪŋ/",
+   "mean": "在……期间",
+   "se": "介词",
+   "lk": [
+    [
+     25,
+     "object of a preposition · 介词宾语",
+     "World War II",
+     "介词宾语"
+    ],
+    [
+     18,
+     "object · 宾语"
+    ]
+   ],
+   "wb": "词汇表黑体词，要会用"
+  },
+  "23": {
+   "w": "World",
+   "pos": "noun",
+   "posL": "Proper Noun · 专有名词",
+   "ipa": "/ˌwɜːld wɔː ˈtuː/",
+   "mean": "第二次世界大战（1939—1945）",
+   "se": "介词宾语",
+   "lk": [
+    [
+     22,
+     "preposition · 介词"
+    ]
+   ],
+   "wb": "II 是罗马数字 2，读作 two；书后词汇表专有名词（印刷 6 页）；苏联和俄罗斯把其中对德作战的 1941—1945 年叫“卫国战争”",
+   "grp": [
+    23,
+    24,
+    25
+   ],
+   "head": "World War II"
+  },
+  "24": {
+   "w": "War",
+   "pos": "noun",
+   "posL": "Proper Noun · 专有名词",
+   "ipa": "/ˌwɜːld wɔː ˈtuː/",
+   "mean": "第二次世界大战（1939—1945）",
+   "se": "介词宾语",
+   "lk": [
+    [
+     22,
+     "preposition · 介词"
+    ]
+   ],
+   "wb": "II 是罗马数字 2，读作 two；书后词汇表专有名词（印刷 6 页）；苏联和俄罗斯把其中对德作战的 1941—1945 年叫“卫国战争”",
+   "grp": [
+    23,
+    24,
+    25
+   ],
+   "head": "World War II"
+  },
+  "25": {
+   "w": "II.",
+   "pos": "noun",
+   "posL": "Proper Noun · 专有名词",
+   "ipa": "/ˌwɜːld wɔː ˈtuː/",
+   "mean": "第二次世界大战（1939—1945）",
+   "se": "介词宾语",
+   "lk": [
+    [
+     22,
+     "preposition · 介词"
+    ]
+   ],
+   "wb": "II 是罗马数字 2，读作 two；书后词汇表专有名词（印刷 6 页）；苏联和俄罗斯把其中对德作战的 1941—1945 年叫“卫国战争”",
+   "grp": [
+    23,
+    24,
+    25
+   ],
+   "head": "World War II"
+  },
+  "26": {
+   "w": "As",
+   "pos": "conj",
+   "posL": "Subordinating Conjunction · 从属连词",
+   "ipa": "/æz/",
+   "mean": "当……的时候；一边……（一边）",
+   "se": "连词",
+   "lk": [
+    [
+     28,
+     "predicate · 谓语"
+    ],
+    [
+     35,
+     "predicate · 谓语"
+    ]
+   ],
+   "wb": "as 引导时间状语从句：我们走着的同时，讲解员在讲"
+  },
+  "27": {
+   "w": "we",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/wiː/",
+   "mean": "我们",
+   "se": "主语",
+   "lk": [
+    [
+     28,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "28": {
+   "w": "walked",
+   "pos": "verb",
+   "posL": "Verb (Past Tense) · 动词过去式",
+   "ipa": "/wɔːkt/",
+   "mean": "走",
+   "se": "谓语",
+   "lk": [
+    [
+     27,
+     "subject · 主语"
+    ],
+    [
+     31,
+     "place adverbial · 地点状语",
+     "through the halls",
+     "地点状语"
+    ],
+    [
+     26,
+     "conjunction · 连词"
+    ]
+   ],
+   "ch": "walk through … 走过；穿过"
+  },
+  "29": {
+   "w": "through",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/θruː/",
+   "mean": "穿过；经过",
+   "se": "介词",
+   "lk": [
+    [
+     31,
+     "object of a preposition · 介词宾语",
+     "the halls",
+     "介词宾语"
+    ],
+    [
+     28,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "walk through … 走过；穿过"
+  },
+  "30": {
+   "w": "the",
+   "pos": "det",
+   "posL": "Definite Article · 定冠词",
+   "ipa": "/ðə/",
+   "mean": "（特指）",
+   "se": "冠词",
+   "lk": [
+    [
+     31,
+     "object of a preposition · 介词宾语"
+    ]
+   ]
+  },
+  "31": {
+   "w": "halls,",
+   "pos": "noun",
+   "posL": "Noun (Plural) · 可数名词复数",
+   "ipa": "/hɔːlz/",
+   "mean": "展厅；大厅",
+   "se": "介词宾语",
+   "lk": [
+    [
+     29,
+     "preposition · 介词"
+    ],
+    [
+     30,
+     "article · 冠词"
+    ]
+   ]
+  },
+  "32": {
+   "w": "the",
+   "pos": "det",
+   "posL": "Definite Article · 定冠词",
+   "ipa": "/ðə/",
+   "mean": "（特指）",
+   "se": "冠词",
+   "lk": [
+    [
+     34,
+     "subject · 主语",
+     "the tour guide",
+     "主语"
+    ]
+   ]
+  },
+  "33": {
+   "w": "tour",
+   "pos": "noun",
+   "posL": "Noun · 名词（作定语）",
+   "ipa": "/tʊə/",
+   "mean": "参观；游览",
+   "se": "定语",
+   "lk": [
+    [
+     34,
+     "subject · 主语"
+    ]
+   ],
+   "ch": "tour guide 导游；讲解员"
+  },
+  "34": {
+   "w": "guide",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/ɡaɪd/",
+   "mean": "导游；讲解员",
+   "se": "主语",
+   "lk": [
+    [
+     32,
+     "article · 冠词"
+    ],
+    [
+     33,
+     "attribute · 定语"
+    ],
+    [
+     35,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "tour guide 导游；讲解员",
+   "wb": "词汇表黑体词，要会用（印刷 5 页）"
+  },
+  "35": {
+   "w": "told",
+   "pos": "verb",
+   "posL": "Verb (Past Tense) · 动词过去式",
+   "ipa": "/təʊld/",
+   "mean": "讲",
+   "se": "谓语",
+   "lk": [
+    [
+     34,
+     "subject · 主语"
+    ],
+    [
+     36,
+     "indirect object · 间接宾语"
+    ],
+    [
+     37,
+     "direct object · 直接宾语"
+    ]
+   ],
+   "ch": "tell sb stories about … 给某人讲关于……的故事",
+   "wb": "tell → told → told"
+  },
+  "36": {
+   "w": "us",
+   "pos": "pron",
+   "posL": "Object Pronoun · 宾格代词",
+   "ipa": "/ʌs/",
+   "mean": "我们",
+   "se": "间接宾语",
+   "lk": [
+    [
+     35,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "37": {
+   "w": "stories",
+   "pos": "noun",
+   "posL": "Noun (Plural) · 可数名词复数",
+   "ipa": "/ˈstɔːriz/",
+   "mean": "故事",
+   "se": "直接宾语",
+   "lk": [
+    [
+     35,
+     "predicate · 谓语"
+    ],
+    [
+     40,
+     "attribute · 定语",
+     "about the war",
+     "定语"
+    ]
+   ],
+   "wb": "story 的复数（y → ies）"
+  },
+  "38": {
+   "w": "about",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/əˈbaʊt/",
+   "mean": "关于",
+   "se": "介词",
+   "lk": [
+    [
+     40,
+     "object of a preposition · 介词宾语",
+     "the war",
+     "介词宾语"
+    ],
+    [
+     37,
+     "direct object · 直接宾语"
+    ]
+   ]
+  },
+  "39": {
+   "w": "the",
+   "pos": "det",
+   "posL": "Definite Article · 定冠词",
+   "ipa": "/ðə/",
+   "mean": "（特指）",
+   "se": "冠词",
+   "lk": [
+    [
+     40,
+     "object of a preposition · 介词宾语"
+    ]
+   ]
+  },
+  "40": {
+   "w": "war.",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/wɔː/",
+   "mean": "战争",
+   "se": "介词宾语",
+   "lk": [
+    [
+     38,
+     "preposition · 介词"
+    ],
+    [
+     39,
+     "article · 冠词"
+    ]
+   ],
+   "wb": "the war 指前面说的第二次世界大战"
+  }
+ },
+ "p3": {
+  "0": {
+   "w": "In",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/ɪn/",
+   "mean": "在……里",
+   "se": "介词",
+   "lk": [
+    [
+     2,
+     "object of a preposition · 介词宾语",
+     "one hall",
+     "介词宾语"
+    ]
+   ]
+  },
+  "1": {
+   "w": "one",
+   "pos": "num",
+   "posL": "Numeral · 数词",
+   "ipa": "/wʌn/",
+   "mean": "一个",
+   "se": "定语",
+   "lk": [
+    [
+     2,
+     "object of a preposition · 介词宾语"
+    ]
+   ]
+  },
+  "2": {
+   "w": "hall,",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/hɔːl/",
+   "mean": "大厅",
+   "se": "介词宾语",
+   "lk": [
+    [
+     0,
+     "preposition · 介词"
+    ],
+    [
+     1,
+     "attribute · 定语"
+    ]
+   ],
+   "wb": "胜利博物馆里的“纪念与哀悼大厅”"
+  },
+  "3": {
+   "w": "I",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/aɪ/",
+   "mean": "我（Vincent）",
+   "se": "主语",
+   "lk": [
+    [
+     4,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "4": {
+   "w": "saw",
+   "pos": "verb",
+   "posL": "Verb (Past Tense) · 动词过去式",
+   "ipa": "/sɔː/",
+   "mean": "看见",
+   "se": "谓语",
+   "lk": [
+    [
+     3,
+     "subject · 主语"
+    ],
+    [
+     6,
+     "object · 宾语",
+     "an artwork",
+     "宾语"
+    ]
+   ],
+   "wb": "see → saw → seen"
+  },
+  "5": {
+   "w": "an",
+   "pos": "det",
+   "posL": "Indefinite Article · 不定冠词",
+   "ipa": "/ən/",
+   "mean": "一件",
+   "se": "冠词",
+   "lk": [
+    [
+     6,
+     "object · 宾语"
+    ]
+   ],
+   "wb": "artwork 以元音开头，用 an"
+  },
+  "6": {
+   "w": "artwork",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/ˈɑːtwɜːk/",
+   "mean": "艺术作品",
+   "se": "宾语",
+   "lk": [
+    [
+     4,
+     "predicate · 谓语"
+    ],
+    [
+     5,
+     "article · 冠词"
+    ],
+    [
+     11,
+     "attribute · 定语",
+     "with thousands of glass tears",
+     "定语"
+    ]
+   ],
+   "wb": "art 艺术 + work 作品"
+  },
+  "7": {
+   "w": "with",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/wɪð/",
+   "mean": "带有",
+   "se": "介词",
+   "lk": [
+    [
+     11,
+     "object of a preposition · 介词宾语",
+     "thousands of glass tears",
+     "介词宾语"
+    ],
+    [
+     6,
+     "object · 宾语"
+    ]
+   ],
+   "wb": "with + 名词 + 动词 -ing：带着正在……的……"
+  },
+  "8": {
+   "w": "thousands",
+   "pos": "noun",
+   "posL": "Noun (Plural) · 可数名词复数",
+   "ipa": "/ˈθaʊzndz/",
+   "mean": "成千上万",
+   "se": "定语",
+   "lk": [
+    [
+     9,
+     "preposition · 介词"
+    ],
+    [
+     11,
+     "object of a preposition · 介词宾语"
+    ]
+   ],
+   "ch": "thousands of … 成千上万的……"
+  },
+  "9": {
+   "w": "of",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/əv/",
+   "mean": "（thousands of 成千上万的）",
+   "se": "介词",
+   "lk": [
+    [
+     8,
+     "attribute · 定语"
+    ],
+    [
+     11,
+     "object of a preposition · 介词宾语"
+    ]
+   ],
+   "ch": "thousands of … 成千上万的……"
+  },
+  "10": {
+   "w": "glass",
+   "pos": "noun",
+   "posL": "Noun · 名词（作定语）",
+   "ipa": "/ɡlɑːs/",
+   "mean": "玻璃（做的）",
+   "se": "定语",
+   "lk": [
+    [
+     11,
+     "object of a preposition · 介词宾语"
+    ]
+   ]
+  },
+  "11": {
+   "w": "“tears”",
+   "pos": "noun",
+   "posL": "Noun (Plural) · 可数名词复数",
+   "ipa": "/tɪəz/",
+   "mean": "眼泪（这里指像泪滴的玻璃珠）",
+   "se": "介词宾语",
+   "lk": [
+    [
+     7,
+     "preposition · 介词"
+    ],
+    [
+     10,
+     "attribute · 定语"
+    ],
+    [
+     13,
+     "object complement · 宾语补足语",
+     "falling down",
+     "宾语补足语"
+    ]
+   ],
+   "wb": "tear 眼泪，读 /tɪə/；加引号：不是真的眼泪，是像泪滴一样的玻璃珠"
+  },
+  "12": {
+   "w": "falling",
+   "pos": "verb",
+   "posL": "Verb (-ing Form) · 动词 -ing 形式（现在分词）",
+   "ipa": "/ˈfɔːlɪŋ/",
+   "mean": "垂下；落下",
+   "se": "宾语补足语",
+   "lk": [
+    [
+     11,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     13,
+     "particle · 小品词"
+    ]
+   ],
+   "ch": "fall down 落下",
+   "wb": "with 后面的“名词 + 动词 -ing”：玻璃泪滴一串串往下垂着"
+  },
+  "13": {
+   "w": "down.",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/daʊn/",
+   "mean": "向下",
+   "se": "小品词",
+   "lk": [
+    [
+     12,
+     "object complement · 宾语补足语"
+    ]
+   ],
+   "ch": "fall down 落下"
+  },
+  "14": {
+   "w": "It",
+   "pos": "pron",
+   "posL": "Pronoun · 代词",
+   "ipa": "/ɪt/",
+   "mean": "它（这件艺术作品）",
+   "se": "主语",
+   "lk": [
+    [
+     15,
+     "predicate · 谓语"
+    ],
+    [
+     6,
+     "referent · 指代对象"
+    ]
+   ]
+  },
+  "15": {
+   "w": "reminds",
+   "pos": "verb",
+   "posL": "Verb (Present Tense, Third Person Singular) · 动词第三人称单数（一般现在时）",
+   "ipa": "/rɪˈmaɪndz/",
+   "mean": "提醒；使想起",
+   "se": "谓语",
+   "lk": [
+    [
+     14,
+     "subject · 主语"
+    ],
+    [
+     16,
+     "object · 宾语"
+    ],
+    [
+     20,
+     "object clause · 宾语从句",
+     "that war is terrible",
+     "宾语从句"
+    ]
+   ],
+   "ch": "remind sb that … 提醒某人……",
+   "wb": "一般现在时：这件作品一直都在提醒看到它的人；词汇表黑体词，要会用"
+  },
+  "16": {
+   "w": "us",
+   "pos": "pron",
+   "posL": "Object Pronoun · 宾格代词",
+   "ipa": "/ʌs/",
+   "mean": "我们（看到它的人）",
+   "se": "宾语",
+   "lk": [
+    [
+     15,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "17": {
+   "w": "that",
+   "pos": "conj",
+   "posL": "Subordinating Conjunction · 从属连词",
+   "ipa": "/ðət/",
+   "mean": "（引导宾语从句）",
+   "se": "连词",
+   "lk": [
+    [
+     20,
+     "object clause · 宾语从句",
+     "that war is terrible",
+     "宾语从句"
+    ],
+    [
+     15,
+     "predicate · 谓语"
+    ]
+   ],
+   "wb": "that 引导宾语从句，说提醒的内容；从句里用 and 并列了两件事"
+  },
+  "18": {
+   "w": "war",
+   "pos": "noun",
+   "posL": "Noun (Uncountable) · 不可数名词",
+   "ipa": "/wɔː/",
+   "mean": "战争",
+   "se": "主语",
+   "lk": [
+    [
+     19,
+     "linking verb · 系动词"
+    ],
+    [
+     20,
+     "predicative · 表语"
+    ]
+   ],
+   "wb": "泛指战争，不加 the"
+  },
+  "19": {
+   "w": "is",
+   "pos": "verb",
+   "posL": "Linking Verb (Present Tense) · 系动词（一般现在时）",
+   "ipa": "/ɪz/",
+   "mean": "是",
+   "se": "系动词",
+   "lk": [
+    [
+     18,
+     "subject · 主语"
+    ],
+    [
+     20,
+     "predicative · 表语"
+    ]
+   ]
+  },
+  "20": {
+   "w": "terrible",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/ˈterəbl/",
+   "mean": "可怕的",
+   "se": "表语",
+   "lk": [
+    [
+     18,
+     "subject · 主语"
+    ],
+    [
+     19,
+     "linking verb · 系动词"
+    ]
+   ]
+  },
+  "21": {
+   "w": "and",
+   "pos": "conj",
+   "posL": "Coordinating Conjunction · 并列连词",
+   "ipa": "/ənd/",
+   "mean": "而且",
+   "se": "连词",
+   "lk": [
+    [
+     20,
+     "predicative · 表语"
+    ],
+    [
+     25,
+     "predicate · 谓语"
+    ]
+   ],
+   "wb": "and 连接提醒的两件事：战争是可怕的；和平来之不易"
+  },
+  "22": {
+   "w": "peace",
+   "pos": "noun",
+   "posL": "Noun (Uncountable) · 不可数名词",
+   "ipa": "/piːs/",
+   "mean": "和平",
+   "se": "主语",
+   "lk": [
+    [
+     23,
+     "auxiliary verb · 助动词"
+    ],
+    [
+     25,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "peace does not come easily 和平来之不易",
+   "wb": "词汇表黑体词，要会用"
+  },
+  "23": {
+   "w": "does",
+   "pos": "aux",
+   "posL": "Auxiliary Verb · 助动词 does（构成否定）",
+   "ipa": "/dʌz/",
+   "mean": "（构成否定）",
+   "se": "助动词",
+   "lk": [
+    [
+     24,
+     "adverbial · 状语"
+    ],
+    [
+     25,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "24": {
+   "w": "not",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/nɒt/",
+   "mean": "不",
+   "se": "状语",
+   "lk": [
+    [
+     23,
+     "auxiliary verb · 助动词"
+    ],
+    [
+     25,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "25": {
+   "w": "come",
+   "pos": "verb",
+   "posL": "Verb · 动词原形",
+   "ipa": "/kʌm/",
+   "mean": "来；到来",
+   "se": "谓语",
+   "lk": [
+    [
+     22,
+     "subject · 主语"
+    ],
+    [
+     23,
+     "auxiliary verb · 助动词"
+    ],
+    [
+     26,
+     "manner adverbial · 方式状语"
+    ]
+   ],
+   "ch": "peace does not come easily 和平来之不易",
+   "wb": "does not 后面用动词原形"
+  },
+  "26": {
+   "w": "easily.",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/ˈiːzəli/",
+   "mean": "容易地；轻易地",
+   "se": "方式状语",
+   "lk": [
+    [
+     25,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "peace does not come easily 和平来之不易",
+   "wb": "easy → easily（y 变 i 加 -ly）；词汇表黑体词，要会用"
+  },
+  "27": {
+   "w": "We",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/wiː/",
+   "mean": "我们",
+   "se": "主语",
+   "lk": [
+    [
+     28,
+     "modal verb · 情态动词"
+    ],
+    [
+     30,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "28": {
+   "w": "should",
+   "pos": "aux",
+   "posL": "Modal Verb · 情态动词",
+   "ipa": "/ʃʊd/",
+   "mean": "应该",
+   "se": "情态动词",
+   "lk": [
+    [
+     29,
+     "adverbial · 状语"
+    ],
+    [
+     30,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "29": {
+   "w": "not",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/nɒt/",
+   "mean": "不",
+   "se": "状语",
+   "lk": [
+    [
+     28,
+     "modal verb · 情态动词"
+    ],
+    [
+     30,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "30": {
+   "w": "forget",
+   "pos": "verb",
+   "posL": "Verb · 动词原形",
+   "ipa": "/fəˈɡet/",
+   "mean": "忘记",
+   "se": "谓语",
+   "lk": [
+    [
+     27,
+     "subject · 主语"
+    ],
+    [
+     28,
+     "modal verb · 情态动词"
+    ],
+    [
+     31,
+     "object · 宾语"
+    ]
+   ],
+   "wb": "forget → forgot → forgotten；词汇表黑体词，要会用"
+  },
+  "31": {
+   "w": "that.",
+   "pos": "pron",
+   "posL": "Demonstrative Pronoun · 指示代词",
+   "ipa": "/ðæt/",
+   "mean": "那（指上一句说的：战争可怕，和平来之不易）",
+   "se": "宾语",
+   "lk": [
+    [
+     30,
+     "predicate · 谓语"
+    ],
+    [
+     22,
+     "referent · 指代对象"
+    ]
+   ]
+  }
+ },
+ "p4": {
+  "0": {
+   "w": "At",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/ət/",
+   "mean": "在（某个时刻）",
+   "se": "介词",
+   "lk": [
+    [
+     1,
+     "object of a preposition · 介词宾语"
+    ]
+   ],
+   "ch": "at noon 在中午"
+  },
+  "1": {
+   "w": "noon,",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/nuːn/",
+   "mean": "中午；正午",
+   "se": "介词宾语",
+   "lk": [
+    [
+     0,
+     "preposition · 介词"
+    ]
+   ],
+   "ch": "at noon 在中午",
+   "wb": "词汇表黑体词，要会用"
+  },
+  "2": {
+   "w": "we",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/wiː/",
+   "mean": "我们",
+   "se": "主语",
+   "lk": [
+    [
+     3,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "3": {
+   "w": "had",
+   "pos": "verb",
+   "posL": "Verb (Past Tense) · 动词过去式",
+   "ipa": "/hæd/",
+   "mean": "吃",
+   "se": "谓语",
+   "lk": [
+    [
+     2,
+     "subject · 主语"
+    ],
+    [
+     4,
+     "object · 宾语"
+    ],
+    [
+     7,
+     "place adverbial · 地点状语",
+     "at a restaurant",
+     "地点状语"
+    ]
+   ],
+   "ch": "have lunch 吃午饭",
+   "wb": "have → had → had"
+  },
+  "4": {
+   "w": "lunch",
+   "pos": "noun",
+   "posL": "Noun (Uncountable) · 不可数名词",
+   "ipa": "/lʌntʃ/",
+   "mean": "午饭",
+   "se": "宾语",
+   "lk": [
+    [
+     3,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "have lunch 吃午饭",
+   "wb": "三餐前面一般不加冠词"
+  },
+  "5": {
+   "w": "at",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/ət/",
+   "mean": "在（某处）",
+   "se": "介词",
+   "lk": [
+    [
+     7,
+     "object of a preposition · 介词宾语",
+     "a restaurant",
+     "介词宾语"
+    ],
+    [
+     3,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "6": {
+   "w": "a",
+   "pos": "det",
+   "posL": "Indefinite Article · 不定冠词",
+   "ipa": "/ə/",
+   "mean": "一家",
+   "se": "冠词",
+   "lk": [
+    [
+     7,
+     "object of a preposition · 介词宾语"
+    ]
+   ]
+  },
+  "7": {
+   "w": "restaurant",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/ˈrestrɒnt/",
+   "mean": "餐馆",
+   "se": "介词宾语",
+   "lk": [
+    [
+     5,
+     "preposition · 介词"
+    ],
+    [
+     6,
+     "article · 冠词"
+    ],
+    [
+     10,
+     "attribute · 定语",
+     "near the park",
+     "定语"
+    ]
+   ]
+  },
+  "8": {
+   "w": "near",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/nɪə/",
+   "mean": "在……附近",
+   "se": "介词",
+   "lk": [
+    [
+     10,
+     "object of a preposition · 介词宾语",
+     "the park",
+     "介词宾语"
+    ],
+    [
+     7,
+     "object of a preposition · 介词宾语"
+    ]
+   ]
+  },
+  "9": {
+   "w": "the",
+   "pos": "det",
+   "posL": "Definite Article · 定冠词",
+   "ipa": "/ðə/",
+   "mean": "（特指）",
+   "se": "冠词",
+   "lk": [
+    [
+     10,
+     "object of a preposition · 介词宾语"
+    ]
+   ]
+  },
+  "10": {
+   "w": "park.",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/pɑːk/",
+   "mean": "公园",
+   "se": "介词宾语",
+   "lk": [
+    [
+     8,
+     "preposition · 介词"
+    ],
+    [
+     9,
+     "article · 冠词"
+    ]
+   ]
+  },
+  "11": {
+   "w": "I",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/aɪ/",
+   "mean": "我",
+   "se": "主语",
+   "lk": [
+    [
+     12,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "12": {
+   "w": "liked",
+   "pos": "verb",
+   "posL": "Verb (Past Tense) · 动词过去式",
+   "ipa": "/laɪkt/",
+   "mean": "喜欢",
+   "se": "谓语",
+   "lk": [
+    [
+     11,
+     "subject · 主语"
+    ],
+    [
+     15,
+     "object · 宾语",
+     "the ice cream",
+     "宾语"
+    ]
+   ]
+  },
+  "13": {
+   "w": "the",
+   "pos": "det",
+   "posL": "Definite Article · 定冠词",
+   "ipa": "/ðə/",
+   "mean": "（特指：那里的）",
+   "se": "冠词",
+   "lk": [
+    [
+     15,
+     "object · 宾语"
+    ]
+   ]
+  },
+  "14": {
+   "w": "ice",
+   "pos": "noun",
+   "posL": "Noun (Uncountable) · 不可数名词",
+   "ipa": "/ˌaɪs ˈkriːm/",
+   "mean": "冰淇淋",
+   "se": "宾语",
+   "lk": [
+    [
+     13,
+     "article · 冠词"
+    ],
+    [
+     12,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "ice cream 冰淇淋（两个词合成一个名词）",
+   "grp": [
+    14,
+    15
+   ],
+   "head": "ice cream"
+  },
+  "15": {
+   "w": "cream",
+   "pos": "noun",
+   "posL": "Noun (Uncountable) · 不可数名词",
+   "ipa": "/ˌaɪs ˈkriːm/",
+   "mean": "冰淇淋",
+   "se": "宾语",
+   "lk": [
+    [
+     13,
+     "article · 冠词"
+    ],
+    [
+     12,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "ice cream 冰淇淋（两个词合成一个名词）",
+   "grp": [
+    14,
+    15
+   ],
+   "head": "ice cream"
+  },
+  "16": {
+   "w": "there,",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/ðeə/",
+   "mean": "在那里（那家餐馆）",
+   "se": "地点状语",
+   "lk": [
+    [
+     12,
+     "predicate · 谓语"
+    ],
+    [
+     7,
+     "referent · 指代对象"
+    ]
+   ]
+  },
+  "17": {
+   "w": "so",
+   "pos": "conj",
+   "posL": "Coordinating Conjunction · 并列连词",
+   "ipa": "/səʊ/",
+   "mean": "所以",
+   "se": "连词",
+   "lk": [
+    [
+     19,
+     "predicate · 谓语"
+    ]
+   ],
+   "wb": "so 连接两个分句：前面是原因（喜欢），后面是结果（吃了很多）"
+  },
+  "18": {
+   "w": "I",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/aɪ/",
+   "mean": "我",
+   "se": "主语",
+   "lk": [
+    [
+     19,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "19": {
+   "w": "ate",
+   "pos": "verb",
+   "posL": "Verb (Past Tense) · 动词过去式",
+   "ipa": "/et/",
+   "mean": "吃",
+   "se": "谓语",
+   "lk": [
+    [
+     18,
+     "subject · 主语"
+    ],
+    [
+     21,
+     "object · 宾语",
+     "a lot",
+     "宾语"
+    ]
+   ],
+   "wb": "eat → ate → eaten；ate 英式读 /et/"
+  },
+  "20": {
+   "w": "a",
+   "pos": "det",
+   "posL": "Indefinite Article · 不定冠词",
+   "ipa": "/ə/",
+   "mean": "（a lot 许多）",
+   "se": "冠词",
+   "lk": [
+    [
+     21,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "a lot of … 许多……"
+  },
+  "21": {
+   "w": "lot",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/lɒt/",
+   "mean": "许多",
+   "se": "宾语",
+   "lk": [
+    [
+     19,
+     "predicate · 谓语"
+    ],
+    [
+     20,
+     "article · 冠词"
+    ],
+    [
+     23,
+     "attribute · 定语",
+     "of it",
+     "定语"
+    ]
+   ],
+   "ch": "a lot of … 许多……"
+  },
+  "22": {
+   "w": "of",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/əv/",
+   "mean": "（a lot of 许多）",
+   "se": "介词",
+   "lk": [
+    [
+     23,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     21,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "a lot of … 许多……"
+  },
+  "23": {
+   "w": "it.",
+   "pos": "pron",
+   "posL": "Pronoun · 代词",
+   "ipa": "/ɪt/",
+   "mean": "它（那里的冰淇淋）",
+   "se": "介词宾语",
+   "lk": [
+    [
+     22,
+     "preposition · 介词"
+    ],
+    [
+     15,
+     "referent · 指代对象"
+    ]
+   ]
+  },
+  "24": {
+   "w": "But,",
+   "pos": "conj",
+   "posL": "Coordinating Conjunction · 并列连词（表转折）",
+   "ipa": "/bʌt/",
+   "mean": "但是",
+   "se": "连词",
+   "lk": [
+    [
+     28,
+     "auxiliary verb · 助动词"
+    ]
+   ],
+   "wb": "but 表示转折：中午吃了很多冰淇淋，晚饭却吃不下"
+  },
+  "25": {
+   "w": "during",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/ˈdjʊərɪŋ/",
+   "mean": "在……期间",
+   "se": "介词",
+   "lk": [
+    [
+     26,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     29,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "during dinner 吃晚饭的时候",
+   "wb": "词汇表黑体词，要会用"
+  },
+  "26": {
+   "w": "dinner,",
+   "pos": "noun",
+   "posL": "Noun (Uncountable) · 不可数名词",
+   "ipa": "/ˈdɪnə/",
+   "mean": "晚饭",
+   "se": "介词宾语",
+   "lk": [
+    [
+     25,
+     "preposition · 介词"
+    ]
+   ],
+   "ch": "during dinner 吃晚饭的时候"
+  },
+  "27": {
+   "w": "I",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/aɪ/",
+   "mean": "我",
+   "se": "主语",
+   "lk": [
+    [
+     28,
+     "auxiliary verb · 助动词"
+    ],
+    [
+     29,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "28": {
+   "w": "didn’t",
+   "pos": "aux",
+   "posL": "Auxiliary Verb · 助动词（did not 的缩写）",
+   "ipa": "/ˈdɪdnt/",
+   "mean": "没有（did not）",
+   "se": "助动词",
+   "lk": [
+    [
+     29,
+     "predicate · 谓语"
+    ]
+   ],
+   "wb": "didn’t 后面用动词原形"
+  },
+  "29": {
+   "w": "feel",
+   "pos": "verb",
+   "posL": "Verb · 动词原形",
+   "ipa": "/fiːl/",
+   "mean": "想要（feel like）",
+   "se": "谓语",
+   "lk": [
+    [
+     27,
+     "subject · 主语"
+    ],
+    [
+     28,
+     "auxiliary verb · 助动词"
+    ],
+    [
+     30,
+     "preposition · 介词"
+    ],
+    [
+     31,
+     "object of a preposition · 介词宾语"
+    ]
+   ],
+   "ch": "feel like doing sth 想要做某事"
+  },
+  "30": {
+   "w": "like",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/laɪk/",
+   "mean": "（feel like 想要）",
+   "se": "介词",
+   "lk": [
+    [
+     31,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     29,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "feel like doing sth 想要做某事",
+   "wb": "like 在这里是介词，后面跟动词 -ing"
+  },
+  "31": {
+   "w": "eating",
+   "pos": "verb",
+   "posL": "Gerund · 动名词",
+   "ipa": "/ˈiːtɪŋ/",
+   "mean": "吃",
+   "se": "介词宾语",
+   "lk": [
+    [
+     30,
+     "preposition · 介词"
+    ],
+    [
+     29,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "feel like doing sth 想要做某事"
+  },
+  "32": {
+   "w": "because",
+   "pos": "conj",
+   "posL": "Subordinating Conjunction · 从属连词",
+   "ipa": "/bɪˈkɒz/",
+   "mean": "因为",
+   "se": "连词",
+   "lk": [
+    [
+     34,
+     "linking verb · 系动词"
+    ],
+    [
+     29,
+     "predicate · 谓语"
+    ]
+   ],
+   "wb": "because 引导原因状语从句：为什么吃不下"
+  },
+  "33": {
+   "w": "I",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/aɪ/",
+   "mean": "我",
+   "se": "主语",
+   "lk": [
+    [
+     34,
+     "linking verb · 系动词"
+    ]
+   ]
+  },
+  "34": {
+   "w": "felt",
+   "pos": "verb",
+   "posL": "Linking Verb (Past Tense) · 系动词过去式",
+   "ipa": "/felt/",
+   "mean": "感到；觉得",
+   "se": "系动词",
+   "lk": [
+    [
+     33,
+     "subject · 主语"
+    ],
+    [
+     35,
+     "predicative · 表语"
+    ]
+   ]
+  },
+  "35": {
+   "w": "sick.",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/sɪk/",
+   "mean": "恶心的；不舒服的",
+   "se": "表语",
+   "lk": [
+    [
+     33,
+     "subject · 主语"
+    ],
+    [
+     34,
+     "linking verb · 系动词"
+    ]
+   ],
+   "ch": "feel sick 觉得恶心；不舒服",
+   "wb": "词汇表黑体词，要会用"
+  },
+  "36": {
+   "w": "So",
+   "pos": "conj",
+   "posL": "Coordinating Conjunction · 并列连词",
+   "ipa": "/səʊ/",
+   "mean": "所以；因此",
+   "se": "连词",
+   "lk": [
+    [
+     40,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "37": {
+   "w": "now,",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/naʊ/",
+   "mean": "现在（写日记的时候）",
+   "se": "时间状语",
+   "lk": [
+    [
+     40,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "38": {
+   "w": "I",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/aɪ/",
+   "mean": "我",
+   "se": "主语",
+   "lk": [
+    [
+     40,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "39": {
+   "w": "just",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/dʒʌst/",
+   "mean": "只（是）",
+   "se": "状语",
+   "lk": [
+    [
+     40,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "40": {
+   "w": "want",
+   "pos": "verb",
+   "posL": "Verb (Present Tense) · 动词（一般现在时）",
+   "ipa": "/wɒnt/",
+   "mean": "想要",
+   "se": "谓语",
+   "lk": [
+    [
+     38,
+     "subject · 主语"
+    ],
+    [
+     42,
+     "object · 宾语",
+     "to get",
+     "宾语"
+    ]
+   ],
+   "ch": "want to do sth 想做某事",
+   "wb": "一般现在时：写日记的这时候想"
+  },
+  "41": {
+   "w": "to",
+   "pos": "part",
+   "posL": "Infinitive Marker · 不定式符号",
+   "ipa": "/tə/",
+   "mean": "（不定式符号）",
+   "se": "不定式",
+   "lk": [
+    [
+     42,
+     "object · 宾语",
+     "to get",
+     "宾语"
+    ]
+   ]
+  },
+  "42": {
+   "w": "get",
+   "pos": "verb",
+   "posL": "Verb · 动词原形（不定式）",
+   "ipa": "/ɡet/",
+   "mean": "得到；好好（睡一觉）",
+   "se": "宾语",
+   "lk": [
+    [
+     41,
+     "infinitive · 不定式"
+    ],
+    [
+     46,
+     "object · 宾语",
+     "a good night’s sleep",
+     "宾语"
+    ],
+    [
+     40,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "get a good night’s sleep 好好睡一晚"
+  },
+  "43": {
+   "w": "a",
+   "pos": "det",
+   "posL": "Indefinite Article · 不定冠词",
+   "ipa": "/ə/",
+   "mean": "一（晚）",
+   "se": "冠词",
+   "lk": [
+    [
+     46,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "get a good night’s sleep 好好睡一晚"
+  },
+  "44": {
+   "w": "good",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/ɡʊd/",
+   "mean": "好的",
+   "se": "定语",
+   "lk": [
+    [
+     46,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "get a good night’s sleep 好好睡一晚"
+  },
+  "45": {
+   "w": "night’s",
+   "pos": "noun",
+   "posL": "Noun (Possessive) · 名词所有格",
+   "ipa": "/naɪts/",
+   "mean": "一晚的",
+   "se": "定语",
+   "lk": [
+    [
+     46,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "get a good night’s sleep 好好睡一晚",
+   "wb": "night’s 是名词所有格：一夜的"
+  },
+  "46": {
+   "w": "sleep.",
+   "pos": "noun",
+   "posL": "Noun (Uncountable) · 不可数名词",
+   "ipa": "/sliːp/",
+   "mean": "睡眠",
+   "se": "宾语",
+   "lk": [
+    [
+     42,
+     "object · 宾语"
+    ],
+    [
+     44,
+     "attribute · 定语"
+    ],
+    [
+     45,
+     "attribute · 定语"
+    ]
+   ],
+   "ch": "get a good night’s sleep 好好睡一晚",
+   "wb": "sleep 在这里是名词"
+  }
+ },
+ "p5": {
+  "0": {
+   "w": "It",
+   "pos": "pron",
+   "posL": "Pronoun · 代词",
+   "ipa": "/ɪt/",
+   "mean": "（说天气，不用译出）",
+   "se": "主语",
+   "lk": [
+    [
+     1,
+     "predicate · 谓语"
+    ]
+   ],
+   "wb": "it 用来说天气"
+  },
+  "1": {
+   "w": "rained",
+   "pos": "verb",
+   "posL": "Verb (Past Tense) · 动词过去式",
+   "ipa": "/reɪnd/",
+   "mean": "下雨",
+   "se": "谓语",
+   "lk": [
+    [
+     0,
+     "subject · 主语"
+    ],
+    [
+     3,
+     "time adverbial · 时间状语",
+     "last night",
+     "时间状语"
+    ]
+   ]
+  },
+  "2": {
+   "w": "last",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/lɑːst/",
+   "mean": "昨（晚）；上一个",
+   "se": "定语",
+   "lk": [
+    [
+     3,
+     "time adverbial · 时间状语"
+    ]
+   ],
+   "ch": "last night 昨晚"
+  },
+  "3": {
+   "w": "night,",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/naɪt/",
+   "mean": "夜晚",
+   "se": "时间状语",
+   "lk": [
+    [
+     1,
+     "predicate · 谓语"
+    ],
+    [
+     2,
+     "attribute · 定语"
+    ]
+   ],
+   "ch": "last night 昨晚"
+  },
+  "4": {
+   "w": "so",
+   "pos": "conj",
+   "posL": "Coordinating Conjunction · 并列连词",
+   "ipa": "/səʊ/",
+   "mean": "所以",
+   "se": "连词",
+   "lk": [
+    [
+     9,
+     "linking verb · 系动词"
+    ]
+   ],
+   "wb": "so 前面是原因（下了雨），后面是结果（空气清新凉爽）"
+  },
+  "5": {
+   "w": "this",
+   "pos": "det",
+   "posL": "Demonstrative Determiner · 指示限定词",
+   "ipa": "/ðɪs/",
+   "mean": "今天（的）；这个",
+   "se": "限定词",
+   "lk": [
+    [
+     6,
+     "time adverbial · 时间状语"
+    ]
+   ],
+   "ch": "this morning 今天早上"
+  },
+  "6": {
+   "w": "morning",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/ˈmɔːnɪŋ/",
+   "mean": "早上",
+   "se": "时间状语",
+   "lk": [
+    [
+     5,
+     "determiner · 限定词"
+    ],
+    [
+     9,
+     "linking verb · 系动词"
+    ]
+   ],
+   "ch": "this morning 今天早上"
+  },
+  "7": {
+   "w": "the",
+   "pos": "det",
+   "posL": "Definite Article · 定冠词",
+   "ipa": "/ðə/",
+   "mean": "（特指）",
+   "se": "冠词",
+   "lk": [
+    [
+     8,
+     "subject · 主语"
+    ]
+   ]
+  },
+  "8": {
+   "w": "air",
+   "pos": "noun",
+   "posL": "Noun (Uncountable) · 不可数名词",
+   "ipa": "/eə/",
+   "mean": "空气",
+   "se": "主语",
+   "lk": [
+    [
+     7,
+     "article · 冠词"
+    ],
+    [
+     9,
+     "linking verb · 系动词"
+    ],
+    [
+     10,
+     "predicative · 表语"
+    ],
+    [
+     12,
+     "predicative · 表语"
+    ]
+   ]
+  },
+  "9": {
+   "w": "was",
+   "pos": "verb",
+   "posL": "Linking Verb (Past Tense) · 系动词过去式",
+   "ipa": "/wɒz/",
+   "mean": "是",
+   "se": "系动词",
+   "lk": [
+    [
+     8,
+     "subject · 主语"
+    ],
+    [
+     10,
+     "predicative · 表语"
+    ],
+    [
+     12,
+     "predicative · 表语"
+    ]
+   ]
+  },
+  "10": {
+   "w": "fresh",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/freʃ/",
+   "mean": "清新的",
+   "se": "表语",
+   "lk": [
+    [
+     8,
+     "subject · 主语"
+    ],
+    [
+     9,
+     "linking verb · 系动词"
+    ],
+    [
+     11,
+     "conjunction · 连词"
+    ],
+    [
+     12,
+     "predicative · 表语"
+    ]
+   ],
+   "ch": "fresh and cool 清新凉爽"
+  },
+  "11": {
+   "w": "and",
+   "pos": "conj",
+   "posL": "Coordinating Conjunction · 并列连词",
+   "ipa": "/ənd/",
+   "mean": "和",
+   "se": "连词",
+   "lk": [
+    [
+     10,
+     "predicative · 表语"
+    ],
+    [
+     12,
+     "predicative · 表语"
+    ]
+   ]
+  },
+  "12": {
+   "w": "cool.",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/kuːl/",
+   "mean": "凉爽的",
+   "se": "表语",
+   "lk": [
+    [
+     8,
+     "subject · 主语"
+    ],
+    [
+     9,
+     "linking verb · 系动词"
+    ],
+    [
+     10,
+     "predicative · 表语"
+    ]
+   ],
+   "ch": "fresh and cool 清新凉爽"
+  },
+  "13": {
+   "w": "I",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/aɪ/",
+   "mean": "我",
+   "se": "主语",
+   "lk": [
+    [
+     14,
+     "linking verb · 系动词"
+    ]
+   ]
+  },
+  "14": {
+   "w": "felt",
+   "pos": "verb",
+   "posL": "Linking Verb (Past Tense) · 系动词过去式",
+   "ipa": "/felt/",
+   "mean": "感到；觉得",
+   "se": "系动词",
+   "lk": [
+    [
+     13,
+     "subject · 主语"
+    ],
+    [
+     16,
+     "predicative · 表语"
+    ]
+   ]
+  },
+  "15": {
+   "w": "much",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/mʌtʃ/",
+   "mean": "……得多",
+   "se": "状语",
+   "lk": [
+    [
+     16,
+     "predicative · 表语"
+    ]
+   ],
+   "wb": "much + 比较级：……得多"
+  },
+  "16": {
+   "w": "better",
+   "pos": "adj",
+   "posL": "Adjective (Comparative) · 形容词比较级",
+   "ipa": "/ˈbetə/",
+   "mean": "（身体）好些的",
+   "se": "表语",
+   "lk": [
+    [
+     13,
+     "subject · 主语"
+    ],
+    [
+     14,
+     "linking verb · 系动词"
+    ],
+    [
+     15,
+     "adverbial · 状语"
+    ]
+   ],
+   "wb": "well → better → best；这里说身体比昨天好"
+  },
+  "17": {
+   "w": "today.",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/təˈdeɪ/",
+   "mean": "今天",
+   "se": "时间状语",
+   "lk": [
+    [
+     14,
+     "linking verb · 系动词"
+    ]
+   ]
+  }
+ },
+ "p6": {
+  "0": {
+   "w": "We",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/wiː/",
+   "mean": "我们",
+   "se": "主语",
+   "lk": [
+    [
+     1,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "1": {
+   "w": "took",
+   "pos": "verb",
+   "posL": "Verb (Past Tense) · 动词过去式",
+   "ipa": "/tʊk/",
+   "mean": "乘坐",
+   "se": "谓语",
+   "lk": [
+    [
+     0,
+     "subject · 主语"
+    ],
+    [
+     4,
+     "object · 宾语",
+     "the Moscow Metro",
+     "宾语"
+    ],
+    [
+     6,
+     "purpose adverbial · 目的状语",
+     "to travel around",
+     "目的状语"
+    ]
+   ],
+   "ch": "take the metro 乘地铁",
+   "wb": "take → took → taken"
+  },
+  "2": {
+   "w": "the",
+   "pos": "det",
+   "posL": "Definite Article · 定冠词",
+   "ipa": "/ðə/",
+   "mean": "（特指）",
+   "se": "冠词",
+   "lk": [
+    [
+     4,
+     "object · 宾语"
+    ]
+   ]
+  },
+  "3": {
+   "w": "Moscow",
+   "pos": "noun",
+   "posL": "Proper Noun · 专有名词",
+   "ipa": "/ˈmɒskəʊ ˈmetrəʊ/",
+   "mean": "莫斯科地铁",
+   "se": "宾语",
+   "lk": [
+    [
+     2,
+     "article · 冠词"
+    ],
+    [
+     1,
+     "predicate · 谓语"
+    ]
+   ],
+   "wb": "书后词汇表专有名词（印刷 7 页）；metro 地铁",
+   "grp": [
+    3,
+    4
+   ],
+   "head": "Moscow Metro"
+  },
+  "4": {
+   "w": "Metro",
+   "pos": "noun",
+   "posL": "Proper Noun · 专有名词",
+   "ipa": "/ˈmɒskəʊ ˈmetrəʊ/",
+   "mean": "莫斯科地铁",
+   "se": "宾语",
+   "lk": [
+    [
+     2,
+     "article · 冠词"
+    ],
+    [
+     1,
+     "predicate · 谓语"
+    ]
+   ],
+   "wb": "书后词汇表专有名词（印刷 7 页）；metro 地铁",
+   "grp": [
+    3,
+    4
+   ],
+   "head": "Moscow Metro"
+  },
+  "5": {
+   "w": "to",
+   "pos": "part",
+   "posL": "Infinitive Marker · 不定式符号",
+   "ipa": "/tə/",
+   "mean": "（不定式符号）",
+   "se": "不定式",
+   "lk": [
+    [
+     6,
+     "purpose adverbial · 目的状语",
+     "to travel around",
+     "目的状语"
+    ]
+   ]
+  },
+  "6": {
+   "w": "travel",
+   "pos": "verb",
+   "posL": "Verb · 动词原形（不定式）",
+   "ipa": "/ˈtrævl/",
+   "mean": "游览；旅行",
+   "se": "目的状语",
+   "lk": [
+    [
+     5,
+     "infinitive · 不定式"
+    ],
+    [
+     7,
+     "adverbial · 状语"
+    ],
+    [
+     1,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "travel around 到处游览",
+   "wb": "不定式表示目的：乘地铁是为了到处游览"
+  },
+  "7": {
+   "w": "around.",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/əˈraʊnd/",
+   "mean": "到处；四处",
+   "se": "状语",
+   "lk": [
+    [
+     6,
+     "purpose adverbial · 目的状语"
+    ]
+   ],
+   "ch": "travel around 到处游览"
+  },
+  "8": {
+   "w": "The",
+   "pos": "det",
+   "posL": "Definite Article · 定冠词",
+   "ipa": "/ðə/",
+   "mean": "（特指）",
+   "se": "冠词",
+   "lk": [
+    [
+     10,
+     "subject · 主语",
+     "The metro stations",
+     "主语"
+    ]
+   ]
+  },
+  "9": {
+   "w": "metro",
+   "pos": "noun",
+   "posL": "Noun · 名词（作定语）",
+   "ipa": "/ˈmetrəʊ/",
+   "mean": "地铁",
+   "se": "定语",
+   "lk": [
+    [
+     10,
+     "subject · 主语"
+    ]
+   ],
+   "ch": "metro station 地铁站"
+  },
+  "10": {
+   "w": "stations",
+   "pos": "noun",
+   "posL": "Noun (Plural) · 可数名词复数",
+   "ipa": "/ˈsteɪʃnz/",
+   "mean": "车站",
+   "se": "主语",
+   "lk": [
+    [
+     8,
+     "article · 冠词"
+    ],
+    [
+     9,
+     "attribute · 定语"
+    ],
+    [
+     11,
+     "linking verb · 系动词"
+    ],
+    [
+     13,
+     "predicative · 表语"
+    ]
+   ],
+   "ch": "metro station 地铁站",
+   "wb": "词汇表黑体词，要会用"
+  },
+  "11": {
+   "w": "are",
+   "pos": "verb",
+   "posL": "Linking Verb (Present Tense) · 系动词（一般现在时）",
+   "ipa": "/ɑː/",
+   "mean": "是",
+   "se": "系动词",
+   "lk": [
+    [
+     10,
+     "subject · 主语"
+    ],
+    [
+     13,
+     "predicative · 表语"
+    ]
+   ],
+   "wb": "一般现在时：地铁站一直都这么美"
+  },
+  "12": {
+   "w": "really",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/ˈriːəli/",
+   "mean": "真的；非常",
+   "se": "状语",
+   "lk": [
+    [
+     13,
+     "predicative · 表语"
+    ]
+   ]
+  },
+  "13": {
+   "w": "beautiful.",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/ˈbjuːtɪfl/",
+   "mean": "美丽的",
+   "se": "表语",
+   "lk": [
+    [
+     10,
+     "subject · 主语"
+    ],
+    [
+     11,
+     "linking verb · 系动词"
+    ],
+    [
+     12,
+     "adverbial · 状语"
+    ]
+   ]
+  },
+  "14": {
+   "w": "Sometimes",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/ˈsʌmtaɪmz/",
+   "mean": "有时",
+   "se": "状语",
+   "lk": [
+    [
+     16,
+     "linking verb · 系动词"
+    ]
+   ]
+  },
+  "15": {
+   "w": "I",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/aɪ/",
+   "mean": "我",
+   "se": "主语",
+   "lk": [
+    [
+     16,
+     "linking verb · 系动词"
+    ]
+   ]
+  },
+  "16": {
+   "w": "felt",
+   "pos": "verb",
+   "posL": "Linking Verb (Past Tense) · 系动词过去式",
+   "ipa": "/felt/",
+   "mean": "感觉",
+   "se": "系动词",
+   "lk": [
+    [
+     15,
+     "subject · 主语"
+    ],
+    [
+     17,
+     "conjunction · 连词"
+    ],
+    [
+     20,
+     "predicative clause · 表语从句",
+     "I was walking inside a palace",
+     "表语从句"
+    ]
+   ],
+   "ch": "feel like + 句子 感觉好像……",
+   "wb": "felt like 后面跟一个完整的句子"
+  },
+  "17": {
+   "w": "like",
+   "pos": "conj",
+   "posL": "Conjunction · 连词（like = as if）",
+   "ipa": "/laɪk/",
+   "mean": "好像",
+   "se": "连词",
+   "lk": [
+    [
+     16,
+     "linking verb · 系动词"
+    ],
+    [
+     20,
+     "predicative clause · 表语从句",
+     "I was walking inside a palace",
+     "表语从句"
+    ]
+   ],
+   "ch": "feel like + 句子 感觉好像……",
+   "wb": "这里的 like 是连词（= as if），引出后面的句子；比较第 4 段的 feel like eating（想要吃）"
+  },
+  "18": {
+   "w": "I",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/aɪ/",
+   "mean": "我",
+   "se": "主语",
+   "lk": [
+    [
+     19,
+     "auxiliary verb · 助动词"
+    ],
+    [
+     20,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "19": {
+   "w": "was",
+   "pos": "aux",
+   "posL": "Auxiliary Verb · 助动词 be",
+   "ipa": "/wəz/",
+   "mean": "正在（构成过去进行时）",
+   "se": "助动词",
+   "lk": [
+    [
+     20,
+     "predicate · 谓语",
+     "was walking",
+     "谓语"
+    ]
+   ]
+  },
+  "20": {
+   "w": "walking",
+   "pos": "verb",
+   "posL": "Verb (-ing Form) · 动词 -ing 形式（现在分词）",
+   "ipa": "/ˈwɔːkɪŋ/",
+   "mean": "走",
+   "se": "谓语",
+   "lk": [
+    [
+     18,
+     "subject · 主语"
+    ],
+    [
+     19,
+     "auxiliary verb · 助动词"
+    ],
+    [
+     23,
+     "place adverbial · 地点状语",
+     "inside a palace",
+     "地点状语"
+    ]
+   ],
+   "wb": "was walking 过去进行时：那时正走着"
+  },
+  "21": {
+   "w": "inside",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/ɪnˈsaɪd/",
+   "mean": "在……里面",
+   "se": "介词",
+   "lk": [
+    [
+     23,
+     "object of a preposition · 介词宾语",
+     "a palace",
+     "介词宾语"
+    ],
+    [
+     20,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "22": {
+   "w": "a",
+   "pos": "det",
+   "posL": "Indefinite Article · 不定冠词",
+   "ipa": "/ə/",
+   "mean": "一座",
+   "se": "冠词",
+   "lk": [
+    [
+     23,
+     "object of a preposition · 介词宾语"
+    ]
+   ]
+  },
+  "23": {
+   "w": "palace.",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/ˈpæləs/",
+   "mean": "宫殿",
+   "se": "介词宾语",
+   "lk": [
+    [
+     21,
+     "preposition · 介词"
+    ],
+    [
+     22,
+     "article · 冠词"
+    ]
+   ],
+   "wb": "词汇表黑体词，要会用"
+  },
+  "24": {
+   "w": "After",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/ˈɑːftə/",
+   "mean": "在……之后",
+   "se": "介词",
+   "lk": [
+    [
+     25,
+     "object of a preposition · 介词宾语"
+    ],
+    [
+     27,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "after that 那以后；然后"
+  },
+  "25": {
+   "w": "that,",
+   "pos": "pron",
+   "posL": "Demonstrative Pronoun · 指示代词",
+   "ipa": "/ðæt/",
+   "mean": "那（指坐地铁游览）",
+   "se": "介词宾语",
+   "lk": [
+    [
+     24,
+     "preposition · 介词"
+    ]
+   ],
+   "ch": "after that 那以后；然后"
+  },
+  "26": {
+   "w": "we",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/wiː/",
+   "mean": "我们",
+   "se": "主语",
+   "lk": [
+    [
+     27,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "27": {
+   "w": "went",
+   "pos": "verb",
+   "posL": "Verb (Past Tense) · 动词过去式",
+   "ipa": "/went/",
+   "mean": "去",
+   "se": "谓语",
+   "lk": [
+    [
+     26,
+     "subject · 主语"
+    ],
+    [
+     30,
+     "place adverbial · 地点状语",
+     "to Red Square",
+     "地点状语"
+    ],
+    [
+     25,
+     "time adverbial · 时间状语",
+     "After that",
+     "时间状语"
+    ]
+   ],
+   "ch": "go to … 去……"
+  },
+  "28": {
+   "w": "to",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/tə/",
+   "mean": "到",
+   "se": "介词",
+   "lk": [
+    [
+     30,
+     "object of a preposition · 介词宾语",
+     "Red Square",
+     "介词宾语"
+    ],
+    [
+     27,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "29": {
+   "w": "Red",
+   "pos": "noun",
+   "posL": "Proper Noun · 专有名词",
+   "ipa": "/ˌred ˈskweə/",
+   "mean": "红场（莫斯科市中心的广场）",
+   "se": "介词宾语",
+   "lk": [
+    [
+     28,
+     "preposition · 介词"
+    ]
+   ],
+   "wb": "书后词汇表专有名词（印刷 6 页）；square 广场（词汇表黑体词，要会用）",
+   "grp": [
+    29,
+    30
+   ],
+   "head": "Red Square"
+  },
+  "30": {
+   "w": "Square.",
+   "pos": "noun",
+   "posL": "Proper Noun · 专有名词",
+   "ipa": "/ˌred ˈskweə/",
+   "mean": "红场（莫斯科市中心的广场）",
+   "se": "介词宾语",
+   "lk": [
+    [
+     28,
+     "preposition · 介词"
+    ]
+   ],
+   "wb": "书后词汇表专有名词（印刷 6 页）；square 广场（词汇表黑体词，要会用）",
+   "grp": [
+    29,
+    30
+   ],
+   "head": "Red Square"
+  },
+  "31": {
+   "w": "We",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/wiː/",
+   "mean": "我们",
+   "se": "主语",
+   "lk": [
+    [
+     32,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "32": {
+   "w": "saw",
+   "pos": "verb",
+   "posL": "Verb (Past Tense) · 动词过去式",
+   "ipa": "/sɔː/",
+   "mean": "看到",
+   "se": "谓语",
+   "lk": [
+    [
+     31,
+     "subject · 主语"
+    ],
+    [
+     35,
+     "object · 宾语",
+     "some fantastic buildings",
+     "宾语"
+    ],
+    [
+     36,
+     "place adverbial · 地点状语"
+    ]
+   ]
+  },
+  "33": {
+   "w": "some",
+   "pos": "det",
+   "posL": "Determiner · 限定词",
+   "ipa": "/sʌm/",
+   "mean": "一些",
+   "se": "限定词",
+   "lk": [
+    [
+     35,
+     "object · 宾语"
+    ]
+   ]
+  },
+  "34": {
+   "w": "fantastic",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/fænˈtæstɪk/",
+   "mean": "极好的；奇妙的",
+   "se": "定语",
+   "lk": [
+    [
+     35,
+     "object · 宾语"
+    ]
+   ],
+   "wb": "词汇表黑体词，要会用（印刷 3 页）"
+  },
+  "35": {
+   "w": "buildings",
+   "pos": "noun",
+   "posL": "Noun (Plural) · 可数名词复数",
+   "ipa": "/ˈbɪldɪŋz/",
+   "mean": "建筑物",
+   "se": "宾语",
+   "lk": [
+    [
+     32,
+     "predicate · 谓语"
+    ],
+    [
+     33,
+     "determiner · 限定词"
+    ],
+    [
+     34,
+     "attribute · 定语"
+    ]
+   ]
+  },
+  "36": {
+   "w": "there.",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/ðeə/",
+   "mean": "在那里（红场）",
+   "se": "地点状语",
+   "lk": [
+    [
+     32,
+     "predicate · 谓语"
+    ],
+    [
+     30,
+     "referent · 指代对象"
+    ]
+   ]
+  }
+ },
+ "p7": {
+  "0": {
+   "w": "In",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/ɪn/",
+   "mean": "在",
+   "se": "介词",
+   "lk": [
+    [
+     2,
+     "time adverbial · 时间状语",
+     "In the afternoon",
+     "时间状语"
+    ]
+   ],
+   "ch": "in the afternoon 在下午"
+  },
+  "1": {
+   "w": "the",
+   "pos": "det",
+   "posL": "Definite Article · 定冠词",
+   "ipa": "/ðə/",
+   "mean": "（特指）",
+   "se": "冠词",
+   "lk": [
+    [
+     2,
+     "object of a preposition · 介词宾语"
+    ]
+   ]
+  },
+  "2": {
+   "w": "afternoon,",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/ˌɑːftəˈnuːn/",
+   "mean": "下午",
+   "se": "介词宾语",
+   "lk": [
+    [
+     0,
+     "preposition · 介词"
+    ],
+    [
+     1,
+     "article · 冠词"
+    ]
+   ],
+   "ch": "in the afternoon 在下午"
+  },
+  "3": {
+   "w": "we",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/wiː/",
+   "mean": "我们",
+   "se": "主语",
+   "lk": [
+    [
+     4,
+     "predicate · 谓语"
+    ],
+    [
+     9,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "4": {
+   "w": "arrived",
+   "pos": "verb",
+   "posL": "Verb (Past Tense) · 动词过去式",
+   "ipa": "/əˈraɪvd/",
+   "mean": "到达",
+   "se": "谓语",
+   "lk": [
+    [
+     3,
+     "subject · 主语"
+    ],
+    [
+     7,
+     "place adverbial · 地点状语",
+     "at a school",
+     "地点状语"
+    ]
+   ],
+   "ch": "arrive at … 到达（某地）"
+  },
+  "5": {
+   "w": "at",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/ət/",
+   "mean": "在；到",
+   "se": "介词",
+   "lk": [
+    [
+     7,
+     "object of a preposition · 介词宾语",
+     "a school",
+     "介词宾语"
+    ],
+    [
+     4,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "arrive at … 到达（某地）"
+  },
+  "6": {
+   "w": "a",
+   "pos": "det",
+   "posL": "Indefinite Article · 不定冠词",
+   "ipa": "/ə/",
+   "mean": "一所",
+   "se": "冠词",
+   "lk": [
+    [
+     7,
+     "object of a preposition · 介词宾语"
+    ]
+   ]
+  },
+  "7": {
+   "w": "school",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/skuːl/",
+   "mean": "学校",
+   "se": "介词宾语",
+   "lk": [
+    [
+     5,
+     "preposition · 介词"
+    ],
+    [
+     6,
+     "article · 冠词"
+    ]
+   ]
+  },
+  "8": {
+   "w": "and",
+   "pos": "conj",
+   "posL": "Coordinating Conjunction · 并列连词",
+   "ipa": "/ənd/",
+   "mean": "然后；和",
+   "se": "连词",
+   "lk": [
+    [
+     4,
+     "predicate · 谓语"
+    ],
+    [
+     9,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "9": {
+   "w": "met",
+   "pos": "verb",
+   "posL": "Verb (Past Tense) · 动词过去式",
+   "ipa": "/met/",
+   "mean": "遇见；认识",
+   "se": "谓语",
+   "lk": [
+    [
+     3,
+     "subject · 主语"
+    ],
+    [
+     11,
+     "object · 宾语",
+     "a group",
+     "宾语"
+    ]
+   ],
+   "wb": "meet → met → met"
+  },
+  "10": {
+   "w": "a",
+   "pos": "det",
+   "posL": "Indefinite Article · 不定冠词",
+   "ipa": "/ə/",
+   "mean": "一（群）",
+   "se": "冠词",
+   "lk": [
+    [
+     11,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "a group of … 一群……"
+  },
+  "11": {
+   "w": "group",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/ɡruːp/",
+   "mean": "群；组",
+   "se": "宾语",
+   "lk": [
+    [
+     9,
+     "predicate · 谓语"
+    ],
+    [
+     10,
+     "article · 冠词"
+    ],
+    [
+     14,
+     "attribute · 定语",
+     "of Russian students",
+     "定语"
+    ]
+   ],
+   "ch": "a group of … 一群……"
+  },
+  "12": {
+   "w": "of",
+   "pos": "prep",
+   "posL": "Preposition · 介词",
+   "ipa": "/əv/",
+   "mean": "（a group of 一群）",
+   "se": "介词",
+   "lk": [
+    [
+     14,
+     "object of a preposition · 介词宾语",
+     "Russian students",
+     "介词宾语"
+    ],
+    [
+     11,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "a group of … 一群……"
+  },
+  "13": {
+   "w": "Russian",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/ˈrʌʃn/",
+   "mean": "俄罗斯的",
+   "se": "定语",
+   "lk": [
+    [
+     14,
+     "object of a preposition · 介词宾语"
+    ]
+   ]
+  },
+  "14": {
+   "w": "students.",
+   "pos": "noun",
+   "posL": "Noun (Plural) · 可数名词复数",
+   "ipa": "/ˈstjuːdnts/",
+   "mean": "学生",
+   "se": "介词宾语",
+   "lk": [
+    [
+     12,
+     "preposition · 介词"
+    ],
+    [
+     13,
+     "attribute · 定语"
+    ]
+   ]
+  },
+  "15": {
+   "w": "We",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/wiː/",
+   "mean": "我们（两边的学生）",
+   "se": "主语",
+   "lk": [
+    [
+     16,
+     "predicate · 谓语"
+    ],
+    [
+     20,
+     "linking verb · 系动词"
+    ]
+   ]
+  },
+  "16": {
+   "w": "played",
+   "pos": "verb",
+   "posL": "Verb (Past Tense) · 动词过去式",
+   "ipa": "/pleɪd/",
+   "mean": "玩；做（游戏）",
+   "se": "谓语",
+   "lk": [
+    [
+     15,
+     "subject · 主语"
+    ],
+    [
+     17,
+     "object · 宾语"
+    ]
+   ],
+   "ch": "play games 做游戏"
+  },
+  "17": {
+   "w": "games",
+   "pos": "noun",
+   "posL": "Noun (Plural) · 可数名词复数",
+   "ipa": "/ɡeɪmz/",
+   "mean": "游戏",
+   "se": "宾语",
+   "lk": [
+    [
+     16,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "play games 做游戏"
+  },
+  "18": {
+   "w": "and",
+   "pos": "conj",
+   "posL": "Coordinating Conjunction · 并列连词",
+   "ipa": "/ənd/",
+   "mean": "然后；而且",
+   "se": "连词",
+   "lk": [
+    [
+     16,
+     "predicate · 谓语"
+    ],
+    [
+     20,
+     "linking verb · 系动词"
+    ]
+   ]
+  },
+  "19": {
+   "w": "soon",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/suːn/",
+   "mean": "很快",
+   "se": "时间状语",
+   "lk": [
+    [
+     20,
+     "linking verb · 系动词"
+    ]
+   ]
+  },
+  "20": {
+   "w": "became",
+   "pos": "verb",
+   "posL": "Linking Verb (Past Tense) · 系动词过去式",
+   "ipa": "/bɪˈkeɪm/",
+   "mean": "成为；变成",
+   "se": "系动词",
+   "lk": [
+    [
+     15,
+     "subject · 主语"
+    ],
+    [
+     21,
+     "predicative · 表语"
+    ],
+    [
+     19,
+     "time adverbial · 时间状语"
+    ]
+   ],
+   "ch": "become friends 成为朋友",
+   "wb": "become → became → become"
+  },
+  "21": {
+   "w": "friends.",
+   "pos": "noun",
+   "posL": "Noun (Plural) · 可数名词复数",
+   "ipa": "/frendz/",
+   "mean": "朋友",
+   "se": "表语",
+   "lk": [
+    [
+     15,
+     "subject · 主语"
+    ],
+    [
+     20,
+     "linking verb · 系动词"
+    ]
+   ],
+   "ch": "become friends 成为朋友"
+  },
+  "22": {
+   "w": "Later,",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/ˈleɪtə/",
+   "mean": "后来",
+   "se": "时间状语",
+   "lk": [
+    [
+     24,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "23": {
+   "w": "someone",
+   "pos": "pron",
+   "posL": "Indefinite Pronoun · 不定代词",
+   "ipa": "/ˈsʌmwʌn/",
+   "mean": "某人；有个人",
+   "se": "主语",
+   "lk": [
+    [
+     24,
+     "predicate · 谓语"
+    ],
+    [
+     26,
+     "determiner · 限定词"
+    ]
+   ],
+   "wb": "不定代词：有一个人，没说是谁；后面的 his 指的就是这个人"
+  },
+  "24": {
+   "w": "took",
+   "pos": "verb",
+   "posL": "Verb (Past Tense) · 动词过去式",
+   "ipa": "/tʊk/",
+   "mean": "拿",
+   "se": "谓语",
+   "lk": [
+    [
+     23,
+     "subject · 主语"
+    ],
+    [
+     25,
+     "particle · 小品词"
+    ],
+    [
+     27,
+     "object · 宾语",
+     "his accordion",
+     "宾语"
+    ]
+   ],
+   "ch": "take out 拿出",
+   "wb": "take → took → taken"
+  },
+  "25": {
+   "w": "out",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/aʊt/",
+   "mean": "出来",
+   "se": "小品词",
+   "lk": [
+    [
+     24,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "take out 拿出"
+  },
+  "26": {
+   "w": "his",
+   "pos": "det",
+   "posL": "Possessive Determiner · 形容词性物主代词",
+   "ipa": "/hɪz/",
+   "mean": "他的（那个人的）",
+   "se": "限定词",
+   "lk": [
+    [
+     27,
+     "object · 宾语"
+    ],
+    [
+     23,
+     "referent · 指代对象"
+    ]
+   ]
+  },
+  "27": {
+   "w": "accordion,",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/əˈkɔːdiən/",
+   "mean": "手风琴",
+   "se": "宾语",
+   "lk": [
+    [
+     24,
+     "predicate · 谓语"
+    ],
+    [
+     26,
+     "determiner · 限定词"
+    ]
+   ],
+   "wb": "拉开、合上中间的风箱发声；在俄罗斯是很常见的民间乐器"
+  },
+  "28": {
+   "w": "and",
+   "pos": "conj",
+   "posL": "Coordinating Conjunction · 并列连词",
+   "ipa": "/ənd/",
+   "mean": "然后；而且",
+   "se": "连词",
+   "lk": [
+    [
+     24,
+     "predicate · 谓语"
+    ],
+    [
+     31,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "29": {
+   "w": "soon",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/suːn/",
+   "mean": "很快",
+   "se": "时间状语",
+   "lk": [
+    [
+     31,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "30": {
+   "w": "everyone",
+   "pos": "pron",
+   "posL": "Indefinite Pronoun · 不定代词",
+   "ipa": "/ˈevriwʌn/",
+   "mean": "每个人；大家",
+   "se": "主语",
+   "lk": [
+    [
+     31,
+     "predicate · 谓语"
+    ]
+   ],
+   "wb": "不定代词：在场的每一个人，一个都不少"
+  },
+  "31": {
+   "w": "got",
+   "pos": "verb",
+   "posL": "Verb (Past Tense) · 动词过去式",
+   "ipa": "/ɡɒt/",
+   "mean": "聚（在一起）",
+   "se": "谓语",
+   "lk": [
+    [
+     30,
+     "subject · 主语"
+    ],
+    [
+     32,
+     "adverbial · 状语"
+    ],
+    [
+     34,
+     "purpose adverbial · 目的状语",
+     "to sing and dance",
+     "目的状语"
+    ]
+   ],
+   "ch": "get together 聚在一起",
+   "wb": "get → got → got"
+  },
+  "32": {
+   "w": "together",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/təˈɡeðə/",
+   "mean": "一起",
+   "se": "状语",
+   "lk": [
+    [
+     31,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "get together 聚在一起"
+  },
+  "33": {
+   "w": "to",
+   "pos": "part",
+   "posL": "Infinitive Marker · 不定式符号",
+   "ipa": "/tə/",
+   "mean": "（不定式符号）",
+   "se": "不定式",
+   "lk": [
+    [
+     34,
+     "purpose adverbial · 目的状语",
+     "to sing and dance",
+     "目的状语"
+    ]
+   ]
+  },
+  "34": {
+   "w": "sing",
+   "pos": "verb",
+   "posL": "Verb · 动词原形（不定式）",
+   "ipa": "/sɪŋ/",
+   "mean": "唱歌",
+   "se": "目的状语",
+   "lk": [
+    [
+     33,
+     "infinitive · 不定式"
+    ],
+    [
+     35,
+     "conjunction · 连词"
+    ],
+    [
+     36,
+     "purpose adverbial · 目的状语"
+    ],
+    [
+     31,
+     "predicate · 谓语"
+    ]
+   ],
+   "ch": "sing and dance 唱歌跳舞",
+   "wb": "不定式表示目的：聚在一起，为了唱歌跳舞"
+  },
+  "35": {
+   "w": "and",
+   "pos": "conj",
+   "posL": "Coordinating Conjunction · 并列连词",
+   "ipa": "/ənd/",
+   "mean": "和",
+   "se": "连词",
+   "lk": [
+    [
+     34,
+     "purpose adverbial · 目的状语"
+    ],
+    [
+     36,
+     "purpose adverbial · 目的状语"
+    ]
+   ],
+   "ch": "sing and dance 唱歌跳舞"
+  },
+  "36": {
+   "w": "dance.",
+   "pos": "verb",
+   "posL": "Verb · 动词原形（不定式）",
+   "ipa": "/dɑːns/",
+   "mean": "跳舞",
+   "se": "目的状语",
+   "lk": [
+    [
+     33,
+     "infinitive · 不定式"
+    ],
+    [
+     34,
+     "purpose adverbial · 目的状语"
+    ]
+   ],
+   "ch": "sing and dance 唱歌跳舞",
+   "wb": "to sing and dance：dance 前面省略了 to"
+  },
+  "37": {
+   "w": "We",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/wiː/",
+   "mean": "我们",
+   "se": "主语",
+   "lk": [
+    [
+     38,
+     "linking verb · 系动词"
+    ]
+   ]
+  },
+  "38": {
+   "w": "were",
+   "pos": "verb",
+   "posL": "Linking Verb (Past Tense) · 系动词过去式",
+   "ipa": "/wɜː/",
+   "mean": "是",
+   "se": "系动词",
+   "lk": [
+    [
+     37,
+     "subject · 主语"
+    ],
+    [
+     40,
+     "predicative · 表语"
+    ]
+   ]
+  },
+  "39": {
+   "w": "so",
+   "pos": "adv",
+   "posL": "Adverb · 副词",
+   "ipa": "/səʊ/",
+   "mean": "如此；那么",
+   "se": "状语",
+   "lk": [
+    [
+     40,
+     "predicative · 表语"
+    ],
+    [
+     41,
+     "conjunction · 连词"
+    ]
+   ],
+   "ch": "so + 形容词 + that … 如此……以至于……",
+   "wb": "so … that：前面是原因（太开心了），that 后面是结果（没注意时间）"
+  },
+  "40": {
+   "w": "happy",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/ˈhæpi/",
+   "mean": "开心的",
+   "se": "表语",
+   "lk": [
+    [
+     37,
+     "subject · 主语"
+    ],
+    [
+     38,
+     "linking verb · 系动词"
+    ],
+    [
+     39,
+     "adverbial · 状语"
+    ]
+   ],
+   "ch": "so + 形容词 + that … 如此……以至于……"
+  },
+  "41": {
+   "w": "that",
+   "pos": "conj",
+   "posL": "Subordinating Conjunction · 从属连词",
+   "ipa": "/ðət/",
+   "mean": "以至于",
+   "se": "连词",
+   "lk": [
+    [
+     39,
+     "adverbial · 状语"
+    ],
+    [
+     44,
+     "adverbial clause · 状语从句",
+     "that we didn’t notice the time",
+     "状语从句"
+    ]
+   ],
+   "ch": "so + 形容词 + that … 如此……以至于……",
+   "wb": "that 引导结果状语从句"
+  },
+  "42": {
+   "w": "we",
+   "pos": "pron",
+   "posL": "Subject Pronoun · 主格代词",
+   "ipa": "/wiː/",
+   "mean": "我们",
+   "se": "主语",
+   "lk": [
+    [
+     43,
+     "auxiliary verb · 助动词"
+    ],
+    [
+     44,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "43": {
+   "w": "didn’t",
+   "pos": "aux",
+   "posL": "Auxiliary Verb · 助动词（did not 的缩写）",
+   "ipa": "/ˈdɪdnt/",
+   "mean": "没有（did not）",
+   "se": "助动词",
+   "lk": [
+    [
+     44,
+     "predicate · 谓语"
+    ]
+   ]
+  },
+  "44": {
+   "w": "notice",
+   "pos": "verb",
+   "posL": "Verb · 动词原形",
+   "ipa": "/ˈnəʊtɪs/",
+   "mean": "注意到",
+   "se": "谓语",
+   "lk": [
+    [
+     42,
+     "subject · 主语"
+    ],
+    [
+     43,
+     "auxiliary verb · 助动词"
+    ],
+    [
+     46,
+     "object · 宾语",
+     "the time",
+     "宾语"
+    ]
+   ],
+   "ch": "notice the time 注意到时间"
+  },
+  "45": {
+   "w": "the",
+   "pos": "det",
+   "posL": "Definite Article · 定冠词",
+   "ipa": "/ðə/",
+   "mean": "（特指）",
+   "se": "冠词",
+   "lk": [
+    [
+     46,
+     "object · 宾语"
+    ]
+   ]
+  },
+  "46": {
+   "w": "time.",
+   "pos": "noun",
+   "posL": "Noun (Uncountable) · 不可数名词",
+   "ipa": "/taɪm/",
+   "mean": "时间",
+   "se": "宾语",
+   "lk": [
+    [
+     44,
+     "predicate · 谓语"
+    ],
+    [
+     45,
+     "article · 冠词"
+    ]
+   ],
+   "ch": "notice the time 注意到时间"
+  },
+  "47": {
+   "w": "It",
+   "pos": "pron",
+   "posL": "Pronoun · 代词",
+   "ipa": "/ɪt/",
+   "mean": "它（这次经历）",
+   "se": "主语",
+   "lk": [
+    [
+     48,
+     "linking verb · 系动词"
+    ],
+    [
+     52,
+     "predicative · 表语",
+     "such a good experience",
+     "表语"
+    ]
+   ]
+  },
+  "48": {
+   "w": "was",
+   "pos": "verb",
+   "posL": "Linking Verb (Past Tense) · 系动词过去式",
+   "ipa": "/wɒz/",
+   "mean": "是",
+   "se": "系动词",
+   "lk": [
+    [
+     47,
+     "subject · 主语"
+    ],
+    [
+     52,
+     "predicative · 表语",
+     "such a good experience",
+     "表语"
+    ]
+   ]
+  },
+  "49": {
+   "w": "such",
+   "pos": "det",
+   "posL": "Determiner · 限定词",
+   "ipa": "/sʌtʃ/",
+   "mean": "这么；如此",
+   "se": "限定词",
+   "lk": [
+    [
+     52,
+     "predicative · 表语"
+    ]
+   ],
+   "ch": "such a / an + 形容词 + 名词 这么……的……",
+   "wb": "such 修饰带形容词的名词短语；so 修饰形容词（比较上一句的 so happy）"
+  },
+  "50": {
+   "w": "a",
+   "pos": "det",
+   "posL": "Indefinite Article · 不定冠词",
+   "ipa": "/ə/",
+   "mean": "一次",
+   "se": "冠词",
+   "lk": [
+    [
+     52,
+     "predicative · 表语"
+    ]
+   ]
+  },
+  "51": {
+   "w": "good",
+   "pos": "adj",
+   "posL": "Adjective · 形容词",
+   "ipa": "/ɡʊd/",
+   "mean": "好的",
+   "se": "定语",
+   "lk": [
+    [
+     52,
+     "predicative · 表语"
+    ]
+   ]
+  },
+  "52": {
+   "w": "experience!",
+   "pos": "noun",
+   "posL": "Noun · 可数名词",
+   "ipa": "/ɪkˈspɪəriəns/",
+   "mean": "经历",
+   "se": "表语",
+   "lk": [
+    [
+     47,
+     "subject · 主语"
+    ],
+    [
+     48,
+     "linking verb · 系动词"
+    ],
+    [
+     49,
+     "determiner · 限定词"
+    ],
+    [
+     51,
+     "attribute · 定语"
+    ]
+   ],
+   "wb": "可数名词：一次经历"
+  }
+ }
+}

@@ -1,0 +1,72 @@
+{
+ "ideas": [],
+ "tf": [],
+ "notes": [
+  "First day in Moscow",
+  "The Victory Museum",
+  "The glass “tears”",
+  "Lunch, dinner and a good night’s sleep",
+  "A fresh morning",
+  "The Moscow Metro and Red Square",
+  "A school visit"
+ ],
+ "more": [
+  {
+   "type": "cloze",
+   "no": "1b",
+   "q": "Read Vincent’s diary entries about his holiday. Then answer the questions. 1. What places did Vincent visit? 2. How did he feel during the trip?",
+   "zh": "读 Vincent 的日记，回答两个问题：他去了哪些地方？一路上感觉怎么样？",
+   "items": [
+    [
+     "1. What places did Vincent visit? ___",
+     "the Victory Museum, a restaurant near the park, the Moscow Metro, Red Square and a school",
+     "p2"
+    ],
+    [
+     "2. How did he feel during the trip? ___",
+     "excited, sick during dinner, much better the next day and very happy at the school",
+     "p7"
+    ]
+   ],
+   "extra": [
+    "the Great Wall, a museum in Beijing and a park",
+    "bored and tired all the time"
+   ]
+  },
+  {
+   "type": "match",
+   "no": "1c",
+   "q": "Read the diary entries again. Complete the timeline.",
+   "zh": "再读一遍日记，把时间线上的时段和那时做的事配起来（第一格课本已给出）。",
+   "pairs": [
+    [
+     "17 July · In the morning",
+     "went to the Victory Museum",
+     "p2"
+    ],
+    [
+     "17 July · At noon",
+     "had lunch at a restaurant near the park; ate a lot of ice cream",
+     "p4"
+    ],
+    [
+     "17 July · During dinner",
+     "didn’t feel like eating because he felt sick",
+     "p4"
+    ],
+    [
+     "18 July · In the morning",
+     "took the Moscow Metro; went to Red Square",
+     "p6"
+    ],
+    [
+     "18 July · In the afternoon",
+     "met a group of Russian students; played games, sang and danced",
+     "p7"
+    ]
+   ]
+  }
+ ],
+ "no": {},
+ "ex": "课本 1b、1c · 读后练习"
+}

@@ -1,0 +1,1898 @@
+{
+ "p1": {
+  "p1w0": {
+   "pos": "pron",
+   "role": "（它）是",
+   "scene": "",
+   "links": []
+  },
+  "p1w1": {
+   "pos": "adv",
+   "role": "这么；非常",
+   "scene": "",
+   "links": []
+  },
+  "p1w2": {
+   "pos": "adj",
+   "role": "好极了的",
+   "scene": "",
+   "links": []
+  },
+  "p1w3": {
+   "pos": "part",
+   "role": "（不定式符号）",
+   "scene": "",
+   "links": []
+  },
+  "p1w4": {
+   "pos": "verb",
+   "role": "听到；收到（消息）",
+   "scene": "",
+   "links": []
+  },
+  "p1w5": {
+   "pos": "prep",
+   "role": "从（某人那里）",
+   "scene": "",
+   "links": []
+  },
+  "p1w6": {
+   "pos": "pron",
+   "role": "你（Diana，收信的人）",
+   "scene": "",
+   "links": []
+  },
+  "p1w7": {
+   "pos": "noun",
+   "role": "生活",
+   "scene": "",
+   "links": []
+  },
+  "p1w8": {
+   "pos": "prep",
+   "role": "在",
+   "scene": "",
+   "links": []
+  },
+  "p1w9": {
+   "pos": "noun",
+   "role": "巴黎（法国首都）",
+   "scene": "",
+   "links": []
+  },
+  "p1w10": {
+   "pos": "verb",
+   "role": "是",
+   "scene": "",
+   "links": []
+  },
+  "p1w11": {
+   "pos": "adv",
+   "role": "相当；挺",
+   "scene": "",
+   "links": []
+  },
+  "p1w12": {
+   "pos": "adj",
+   "role": "好的",
+   "scene": "",
+   "links": []
+  },
+  "p1w13": {
+   "pos": "pron",
+   "role": "我（Nancy，写信的人）",
+   "scene": "",
+   "links": []
+  },
+  "p1w14": {
+   "pos": "verb",
+   "role": "是",
+   "scene": "",
+   "links": []
+  },
+  "p1w15": {
+   "pos": "det",
+   "role": "（a little 有点儿）",
+   "scene": "",
+   "links": []
+  },
+  "p1w16": {
+   "pos": "adv",
+   "role": "（a little 有点儿）",
+   "scene": "",
+   "links": []
+  },
+  "p1w17": {
+   "pos": "adj",
+   "role": "孤单的；寂寞的",
+   "scene": "",
+   "links": []
+  },
+  "p1w18": {
+   "pos": "prep",
+   "role": "（at first 起初）",
+   "scene": "",
+   "links": []
+  },
+  "p1w19": {
+   "pos": "noun",
+   "role": "（at first 起初）",
+   "scene": "",
+   "links": []
+  },
+  "p1w20": {
+   "pos": "conj",
+   "role": "但是",
+   "scene": "",
+   "links": []
+  },
+  "p1w21": {
+   "pos": "pron",
+   "role": "我（正在）",
+   "scene": "",
+   "links": []
+  },
+  "p1w22": {
+   "pos": "verb",
+   "role": "开始",
+   "scene": "",
+   "links": []
+  },
+  "p1w23": {
+   "pos": "part",
+   "role": "（不定式符号）",
+   "scene": "",
+   "links": []
+  },
+  "p1w24": {
+   "pos": "verb",
+   "role": "交（朋友）",
+   "scene": "",
+   "links": []
+  },
+  "p1w25": {
+   "pos": "det",
+   "role": "一些",
+   "scene": "",
+   "links": []
+  },
+  "p1w26": {
+   "pos": "noun",
+   "role": "朋友",
+   "scene": "",
+   "links": []
+  },
+  "p1w27": {
+   "pos": "pron",
+   "role": "他们（她新交的朋友）",
+   "scene": "",
+   "links": []
+  },
+  "p1w28": {
+   "pos": "verb",
+   "role": "帮助",
+   "scene": "",
+   "links": []
+  },
+  "p1w29": {
+   "pos": "pron",
+   "role": "我（Nancy）",
+   "scene": "",
+   "links": []
+  },
+  "p1w30": {
+   "pos": "part",
+   "role": "（不定式符号）",
+   "scene": "",
+   "links": []
+  },
+  "p1w31": {
+   "pos": "verb",
+   "role": "了解；学到",
+   "scene": "",
+   "links": []
+  },
+  "p1w32": {
+   "pos": "pron",
+   "role": "更多（的东西）",
+   "scene": "",
+   "links": []
+  },
+  "p1w33": {
+   "pos": "prep",
+   "role": "关于",
+   "scene": "",
+   "links": []
+  },
+  "p1w34": {
+   "pos": "det",
+   "role": "（特指这里的）",
+   "scene": "",
+   "links": []
+  },
+  "p1w35": {
+   "pos": "noun",
+   "role": "习俗；风俗",
+   "scene": "",
+   "links": []
+  },
+  "p1w36": {
+   "pos": "adv",
+   "role": "这里的（巴黎、法国的）",
+   "scene": "",
+   "links": []
+  },
+  "p1w37": {
+   "pos": "conj",
+   "role": "在……以后",
+   "scene": "",
+   "links": []
+  },
+  "p1w38": {
+   "pos": "pron",
+   "role": "我",
+   "scene": "",
+   "links": []
+  },
+  "p1w39": {
+   "pos": "verb",
+   "role": "有；经历",
+   "scene": "",
+   "links": []
+  },
+  "p1w40": {
+   "pos": "det",
+   "role": "一些",
+   "scene": "",
+   "links": []
+  },
+  "p1w41": {
+   "pos": "adj",
+   "role": "让人难堪的；令人尴尬的",
+   "scene": "",
+   "links": []
+  },
+  "p1w42": {
+   "pos": "noun",
+   "role": "经历",
+   "scene": "",
+   "links": []
+  },
+  "p1w43": {
+   "pos": "prep",
+   "role": "在（聚会上）",
+   "scene": "",
+   "links": []
+  },
+  "p1w44": {
+   "pos": "det",
+   "role": "一个",
+   "scene": "",
+   "links": []
+  },
+  "p1w45": {
+   "pos": "noun",
+   "role": "聚会",
+   "scene": "",
+   "links": []
+  },
+  "p1w46": {
+   "pos": "adj",
+   "role": "上一个的",
+   "scene": "",
+   "links": []
+  },
+  "p1w47": {
+   "pos": "noun",
+   "role": "月",
+   "scene": "",
+   "links": []
+  },
+  "p1w48": {
+   "pos": "pron",
+   "role": "我想",
+   "scene": "",
+   "links": []
+  },
+  "p1w49": {
+   "pos": "verb",
+   "role": "想要",
+   "scene": "",
+   "links": []
+  },
+  "p1w50": {
+   "pos": "part",
+   "role": "（不定式符号）",
+   "scene": "",
+   "links": []
+  },
+  "p1w51": {
+   "pos": "verb",
+   "role": "分享",
+   "scene": "",
+   "links": []
+  },
+  "p1w52": {
+   "pos": "det",
+   "role": "一些",
+   "scene": "",
+   "links": []
+  },
+  "p1w53": {
+   "pos": "noun",
+   "role": "建议；小窍门",
+   "scene": "",
+   "links": []
+  },
+  "p1w54": {
+   "pos": "prep",
+   "role": "和",
+   "scene": "",
+   "links": []
+  },
+  "p1w55": {
+   "pos": "pron",
+   "role": "你（Diana）",
+   "scene": "",
+   "links": []
+  }
+ },
+ "p2": {
+  "p2w0": {
+   "pos": "adv",
+   "role": "第一；首先",
+   "scene": "",
+   "links": []
+  },
+  "p2w1": {
+   "pos": "pron",
+   "role": "你；（泛指）去参加聚会的人",
+   "scene": "",
+   "links": []
+  },
+  "p2w2": {
+   "pos": "verb",
+   "role": "不应该",
+   "scene": "",
+   "links": []
+  },
+  "p2w3": {
+   "pos": "verb",
+   "role": "到达",
+   "scene": "",
+   "links": []
+  },
+  "p2w4": {
+   "pos": "adv",
+   "role": "早",
+   "scene": "",
+   "links": []
+  },
+  "p2w5": {
+   "pos": "prep",
+   "role": "到",
+   "scene": "",
+   "links": []
+  },
+  "p2w6": {
+   "pos": "det",
+   "role": "一个",
+   "scene": "",
+   "links": []
+  },
+  "p2w7": {
+   "pos": "noun",
+   "role": "聚会",
+   "scene": "",
+   "links": []
+  },
+  "p2w8": {
+   "pos": "pron",
+   "role": "（它）是",
+   "scene": "",
+   "links": []
+  },
+  "p2w9": {
+   "pos": "adj",
+   "role": "正常的；平常的",
+   "scene": "",
+   "links": []
+  },
+  "p2w10": {
+   "pos": "part",
+   "role": "（不定式符号）",
+   "scene": "",
+   "links": []
+  },
+  "p2w11": {
+   "pos": "verb",
+   "role": "是；处于（某种状态）",
+   "scene": "",
+   "links": []
+  },
+  "p2w12": {
+   "pos": "prep",
+   "role": "（on time 准时）",
+   "scene": "",
+   "links": []
+  },
+  "p2w13": {
+   "pos": "noun",
+   "role": "（on time 准时）",
+   "scene": "",
+   "links": []
+  },
+  "p2w14": {
+   "pos": "conj",
+   "role": "或者",
+   "scene": "",
+   "links": []
+  },
+  "p2w15": {
+   "pos": "det",
+   "role": "（a few 几个）",
+   "scene": "",
+   "links": []
+  },
+  "p2w16": {
+   "pos": "det",
+   "role": "几个",
+   "scene": "",
+   "links": []
+  },
+  "p2w17": {
+   "pos": "noun",
+   "role": "分钟",
+   "scene": "",
+   "links": []
+  },
+  "p2w18": {
+   "pos": "adj",
+   "role": "晚的；迟到的",
+   "scene": "",
+   "links": []
+  },
+  "p2w19": {
+   "pos": "conj",
+   "role": "但是",
+   "scene": "",
+   "links": []
+  },
+  "p2w20": {
+   "pos": "verb",
+   "role": "到达",
+   "scene": "",
+   "links": []
+  },
+  "p2w21": {
+   "pos": "adv",
+   "role": "早",
+   "scene": "",
+   "links": []
+  },
+  "p2w22": {
+   "pos": "verb",
+   "role": "会；可能",
+   "scene": "",
+   "links": []
+  },
+  "p2w23": {
+   "pos": "verb",
+   "role": "引起；造成",
+   "scene": "",
+   "links": []
+  },
+  "p2w24": {
+   "pos": "noun",
+   "role": "问题；麻烦",
+   "scene": "",
+   "links": []
+  },
+  "p2w25": {
+   "pos": "adv",
+   "role": "有一次；曾经",
+   "scene": "",
+   "links": []
+  },
+  "p2w26": {
+   "pos": "pron",
+   "role": "我（Nancy）",
+   "scene": "",
+   "links": []
+  },
+  "p2w27": {
+   "pos": "verb",
+   "role": "到达",
+   "scene": "",
+   "links": []
+  },
+  "p2w28": {
+   "pos": "num",
+   "role": "十",
+   "scene": "",
+   "links": []
+  },
+  "p2w29": {
+   "pos": "noun",
+   "role": "分钟",
+   "scene": "",
+   "links": []
+  },
+  "p2w30": {
+   "pos": "adv",
+   "role": "早",
+   "scene": "",
+   "links": []
+  },
+  "p2w31": {
+   "pos": "prep",
+   "role": "到",
+   "scene": "",
+   "links": []
+  },
+  "p2w32": {
+   "pos": "det",
+   "role": "一个",
+   "scene": "",
+   "links": []
+  },
+  "p2w33": {
+   "pos": "noun",
+   "role": "聚会",
+   "scene": "",
+   "links": []
+  },
+  "p2w34": {
+   "pos": "adv",
+   "role": "通常",
+   "scene": "",
+   "links": []
+  },
+  "p2w35": {
+   "pos": "pron",
+   "role": "那是",
+   "scene": "",
+   "links": []
+  },
+  "p2w36": {
+   "pos": "det",
+   "role": "（特指）",
+   "scene": "",
+   "links": []
+  },
+  "p2w37": {
+   "pos": "adj",
+   "role": "有礼貌的",
+   "scene": "",
+   "links": []
+  },
+  "p2w38": {
+   "pos": "noun",
+   "role": "事情",
+   "scene": "",
+   "links": []
+  },
+  "p2w39": {
+   "pos": "part",
+   "role": "（不定式符号）",
+   "scene": "",
+   "links": []
+  },
+  "p2w40": {
+   "pos": "verb",
+   "role": "做",
+   "scene": "",
+   "links": []
+  },
+  "p2w41": {
+   "pos": "adj",
+   "role": "对吧？（加在句末问对方）",
+   "scene": "",
+   "links": []
+  },
+  "p2w42": {
+   "pos": "conj",
+   "role": "但是",
+   "scene": "",
+   "links": []
+  },
+  "p2w43": {
+   "pos": "det",
+   "role": "我的",
+   "scene": "",
+   "links": []
+  },
+  "p2w44": {
+   "pos": "noun",
+   "role": "朋友（聚会的主人）",
+   "scene": "",
+   "links": []
+  },
+  "p2w45": {
+   "pos": "verb",
+   "role": "看起来",
+   "scene": "",
+   "links": []
+  },
+  "p2w46": {
+   "pos": "adv",
+   "role": "那么；非常",
+   "scene": "",
+   "links": []
+  },
+  "p2w47": {
+   "pos": "adj",
+   "role": "吃惊的；感到意外的",
+   "scene": "",
+   "links": []
+  },
+  "p2w48": {
+   "pos": "part",
+   "role": "（不定式符号）",
+   "scene": "",
+   "links": []
+  },
+  "p2w49": {
+   "pos": "verb",
+   "role": "看见",
+   "scene": "",
+   "links": []
+  },
+  "p2w50": {
+   "pos": "pron",
+   "role": "我",
+   "scene": "",
+   "links": []
+  },
+  "p2w51": {
+   "pos": "pron",
+   "role": "他（我的朋友）",
+   "scene": "",
+   "links": []
+  },
+  "p2w52": {
+   "pos": "verb",
+   "role": "（助动词，和 getting 一起构成过去进行时）",
+   "scene": "",
+   "links": []
+  },
+  "p2w53": {
+   "pos": "adv",
+   "role": "还；仍然",
+   "scene": "",
+   "links": []
+  },
+  "p2w54": {
+   "pos": "verb",
+   "role": "使（处于某种状态）",
+   "scene": "",
+   "links": []
+  },
+  "p2w55": {
+   "pos": "pron",
+   "role": "所有的东西",
+   "scene": "",
+   "links": []
+  },
+  "p2w56": {
+   "pos": "adj",
+   "role": "准备好的",
+   "scene": "",
+   "links": []
+  }
+ },
+ "p3": {
+  "p3w0": {
+   "pos": "adv",
+   "role": "第二；其次",
+   "scene": "",
+   "links": []
+  },
+  "p3w1": {
+   "pos": "pron",
+   "role": "（它）是",
+   "scene": "",
+   "links": []
+  },
+  "p3w2": {
+   "pos": "adj",
+   "role": "重要的",
+   "scene": "",
+   "links": []
+  },
+  "p3w3": {
+   "pos": "part",
+   "role": "（不定式符号）",
+   "scene": "",
+   "links": []
+  },
+  "p3w4": {
+   "pos": "verb",
+   "role": "带来",
+   "scene": "",
+   "links": []
+  },
+  "p3w5": {
+   "pos": "det",
+   "role": "一份",
+   "scene": "",
+   "links": []
+  },
+  "p3w6": {
+   "pos": "noun",
+   "role": "礼物",
+   "scene": "",
+   "links": []
+  },
+  "p3w7": {
+   "pos": "conj",
+   "role": "当……的时候",
+   "scene": "",
+   "links": []
+  },
+  "p3w8": {
+   "pos": "pron",
+   "role": "你（泛指）",
+   "scene": "",
+   "links": []
+  },
+  "p3w9": {
+   "pos": "verb",
+   "role": "拜访；看望",
+   "scene": "",
+   "links": []
+  },
+  "p3w10": {
+   "pos": "pron",
+   "role": "某人",
+   "scene": "",
+   "links": []
+  },
+  "p3w11": {
+   "pos": "conj",
+   "role": "当……的时候",
+   "scene": "",
+   "links": []
+  },
+  "p3w12": {
+   "pos": "pron",
+   "role": "我（Nancy）",
+   "scene": "",
+   "links": []
+  },
+  "p3w13": {
+   "pos": "verb",
+   "role": "参加；出席",
+   "scene": "",
+   "links": []
+  },
+  "p3w14": {
+   "pos": "det",
+   "role": "我的",
+   "scene": "",
+   "links": []
+  },
+  "p3w15": {
+   "pos": "noun",
+   "role": "朋友的",
+   "scene": "",
+   "links": []
+  },
+  "p3w16": {
+   "pos": "noun",
+   "role": "聚会",
+   "scene": "",
+   "links": []
+  },
+  "p3w17": {
+   "pos": "pron",
+   "role": "我",
+   "scene": "",
+   "links": []
+  },
+  "p3w18": {
+   "pos": "verb",
+   "role": "没有（构成否定）",
+   "scene": "",
+   "links": []
+  },
+  "p3w19": {
+   "pos": "verb",
+   "role": "带",
+   "scene": "",
+   "links": []
+  },
+  "p3w20": {
+   "pos": "pron",
+   "role": "任何东西",
+   "scene": "",
+   "links": []
+  },
+  "p3w21": {
+   "pos": "pron",
+   "role": "那（天）",
+   "scene": "",
+   "links": []
+  },
+  "p3w22": {
+   "pos": "verb",
+   "role": "不是",
+   "scene": "",
+   "links": []
+  },
+  "p3w23": {
+   "pos": "det",
+   "role": "他的（主人的）",
+   "scene": "",
+   "links": []
+  },
+  "p3w24": {
+   "pos": "noun",
+   "role": "生日",
+   "scene": "",
+   "links": []
+  },
+  "p3w25": {
+   "pos": "conj",
+   "role": "但是",
+   "scene": "",
+   "links": []
+  },
+  "p3w26": {
+   "pos": "pron",
+   "role": "每个人",
+   "scene": "",
+   "links": []
+  },
+  "p3w27": {
+   "pos": "adv",
+   "role": "别的；其他的",
+   "scene": "",
+   "links": []
+  },
+  "p3w28": {
+   "pos": "verb",
+   "role": "带来",
+   "scene": "",
+   "links": []
+  },
+  "p3w29": {
+   "pos": "noun",
+   "role": "礼物",
+   "scene": "",
+   "links": []
+  },
+  "p3w30": {
+   "pos": "prep",
+   "role": "像；比如",
+   "scene": "",
+   "links": []
+  },
+  "p3w31": {
+   "pos": "noun",
+   "role": "巧克力",
+   "scene": "",
+   "links": []
+  },
+  "p3w32": {
+   "pos": "conj",
+   "role": "或者",
+   "scene": "",
+   "links": []
+  },
+  "p3w33": {
+   "pos": "noun",
+   "role": "花",
+   "scene": "",
+   "links": []
+  },
+  "p3w34": {
+   "pos": "part",
+   "role": "（不定式符号）",
+   "scene": "",
+   "links": []
+  },
+  "p3w35": {
+   "pos": "verb",
+   "role": "感谢",
+   "scene": "",
+   "links": []
+  },
+  "p3w36": {
+   "pos": "pron",
+   "role": "他（主人）",
+   "scene": "",
+   "links": []
+  },
+  "p3w37": {
+   "pos": "prep",
+   "role": "为了；因为",
+   "scene": "",
+   "links": []
+  },
+  "p3w38": {
+   "pos": "det",
+   "role": "（特指这场）",
+   "scene": "",
+   "links": []
+  },
+  "p3w39": {
+   "pos": "noun",
+   "role": "聚会",
+   "scene": "",
+   "links": []
+  },
+  "p3w40": {
+   "pos": "pron",
+   "role": "我",
+   "scene": "",
+   "links": []
+  },
+  "p3w41": {
+   "pos": "verb",
+   "role": "是",
+   "scene": "",
+   "links": []
+  },
+  "p3w42": {
+   "pos": "adv",
+   "role": "那么；非常",
+   "scene": "",
+   "links": []
+  },
+  "p3w43": {
+   "pos": "adj",
+   "role": "尴尬的；难为情的",
+   "scene": "",
+   "links": []
+  }
+ },
+ "p4": {
+  "p4w0": {
+   "pos": "adv",
+   "role": "第三",
+   "scene": "",
+   "links": []
+  },
+  "p4w1": {
+   "pos": "pron",
+   "role": "你（泛指）",
+   "scene": "",
+   "links": []
+  },
+  "p4w2": {
+   "pos": "verb",
+   "role": "应该",
+   "scene": "",
+   "links": []
+  },
+  "p4w3": {
+   "pos": "adv",
+   "role": "总是",
+   "scene": "",
+   "links": []
+  },
+  "p4w4": {
+   "pos": "verb",
+   "role": "努力；尽力",
+   "scene": "",
+   "links": []
+  },
+  "p4w5": {
+   "pos": "part",
+   "role": "（不定式符号）",
+   "scene": "",
+   "links": []
+  },
+  "p4w6": {
+   "pos": "verb",
+   "role": "穿衣；打扮",
+   "scene": "",
+   "links": []
+  },
+  "p4w7": {
+   "pos": "prep",
+   "role": "为了；适合",
+   "scene": "",
+   "links": []
+  },
+  "p4w8": {
+   "pos": "det",
+   "role": "（特指所去的那个）",
+   "scene": "",
+   "links": []
+  },
+  "p4w9": {
+   "pos": "noun",
+   "role": "场合",
+   "scene": "",
+   "links": []
+  },
+  "p4w10": {
+   "pos": "prep",
+   "role": "在",
+   "scene": "",
+   "links": []
+  },
+  "p4w11": {
+   "pos": "det",
+   "role": "那个",
+   "scene": "",
+   "links": []
+  },
+  "p4w12": {
+   "pos": "noun",
+   "role": "聚会",
+   "scene": "",
+   "links": []
+  },
+  "p4w13": {
+   "pos": "pron",
+   "role": "（它，形式主语）",
+   "scene": "",
+   "links": []
+  },
+  "p4w14": {
+   "pos": "verb",
+   "role": "是",
+   "scene": "",
+   "links": []
+  },
+  "p4w15": {
+   "pos": "adj",
+   "role": "令人吃惊的；出人意料的",
+   "scene": "",
+   "links": []
+  },
+  "p4w16": {
+   "pos": "part",
+   "role": "（不定式符号）",
+   "scene": "",
+   "links": []
+  },
+  "p4w17": {
+   "pos": "verb",
+   "role": "看到",
+   "scene": "",
+   "links": []
+  },
+  "p4w18": {
+   "pos": "adv",
+   "role": "多么",
+   "scene": "",
+   "links": []
+  },
+  "p4w19": {
+   "pos": "adv",
+   "role": "漂亮地；好看地",
+   "scene": "",
+   "links": []
+  },
+  "p4w20": {
+   "pos": "pron",
+   "role": "每个人",
+   "scene": "",
+   "links": []
+  },
+  "p4w21": {
+   "pos": "verb",
+   "role": "是",
+   "scene": "",
+   "links": []
+  },
+  "p4w22": {
+   "pos": "adj",
+   "role": "穿着……的",
+   "scene": "",
+   "links": []
+  },
+  "p4w23": {
+   "pos": "pron",
+   "role": "（指时间）",
+   "scene": "",
+   "links": []
+  },
+  "p4w24": {
+   "pos": "verb",
+   "role": "是",
+   "scene": "",
+   "links": []
+  },
+  "p4w25": {
+   "pos": "noun",
+   "role": "夏天",
+   "scene": "",
+   "links": []
+  },
+  "p4w26": {
+   "pos": "conj",
+   "role": "所以",
+   "scene": "",
+   "links": []
+  },
+  "p4w27": {
+   "pos": "pron",
+   "role": "我",
+   "scene": "",
+   "links": []
+  },
+  "p4w28": {
+   "pos": "verb",
+   "role": "（助动词，和 wearing 一起构成过去进行时）",
+   "scene": "",
+   "links": []
+  },
+  "p4w29": {
+   "pos": "adv",
+   "role": "只是；仅仅",
+   "scene": "",
+   "links": []
+  },
+  "p4w30": {
+   "pos": "verb",
+   "role": "穿着",
+   "scene": "",
+   "links": []
+  },
+  "p4w31": {
+   "pos": "det",
+   "role": "一件",
+   "scene": "",
+   "links": []
+  },
+  "p4w32": {
+   "pos": "adj",
+   "role": "简单的；朴素的",
+   "scene": "",
+   "links": []
+  },
+  "p4w33": {
+   "pos": "noun",
+   "role": "（女式）衬衫",
+   "scene": "",
+   "links": []
+  },
+  "p4w34": {
+   "pos": "conj",
+   "role": "和",
+   "scene": "",
+   "links": []
+  },
+  "p4w35": {
+   "pos": "noun",
+   "role": "短裤",
+   "scene": "",
+   "links": []
+  },
+  "p4w36": {
+   "pos": "conj",
+   "role": "但是",
+   "scene": "",
+   "links": []
+  },
+  "p4w37": {
+   "pos": "pron",
+   "role": "每个人",
+   "scene": "",
+   "links": []
+  },
+  "p4w38": {
+   "pos": "adv",
+   "role": "别的；其他的",
+   "scene": "",
+   "links": []
+  },
+  "p4w39": {
+   "pos": "verb",
+   "role": "是",
+   "scene": "",
+   "links": []
+  },
+  "p4w40": {
+   "pos": "adj",
+   "role": "穿着……的",
+   "scene": "",
+   "links": []
+  },
+  "p4w41": {
+   "pos": "adv",
+   "role": "如此；那么",
+   "scene": "",
+   "links": []
+  },
+  "p4w42": {
+   "pos": "adv",
+   "role": "好",
+   "scene": "",
+   "links": []
+  },
+  "p4w43": {
+   "pos": "conj",
+   "role": "以至于",
+   "scene": "",
+   "links": []
+  },
+  "p4w44": {
+   "pos": "pron",
+   "role": "我",
+   "scene": "",
+   "links": []
+  },
+  "p4w45": {
+   "pos": "verb",
+   "role": "感觉",
+   "scene": "",
+   "links": []
+  },
+  "p4w46": {
+   "pos": "adj",
+   "role": "傻的；愚蠢的",
+   "scene": "",
+   "links": []
+  }
+ },
+ "p5": {
+  "p5w0": {
+   "pos": "adv",
+   "role": "第四",
+   "scene": "",
+   "links": []
+  },
+  "p5w1": {
+   "pos": "pron",
+   "role": "（它）是",
+   "scene": "",
+   "links": []
+  },
+  "p5w2": {
+   "pos": "adj",
+   "role": "最好的",
+   "scene": "",
+   "links": []
+  },
+  "p5w3": {
+   "pos": "adv",
+   "role": "不",
+   "scene": "",
+   "links": []
+  },
+  "p5w4": {
+   "pos": "part",
+   "role": "（不定式符号）",
+   "scene": "",
+   "links": []
+  },
+  "p5w5": {
+   "pos": "verb",
+   "role": "问",
+   "scene": "",
+   "links": []
+  },
+  "p5w6": {
+   "pos": "adj",
+   "role": "个人的；私人的",
+   "scene": "",
+   "links": []
+  },
+  "p5w7": {
+   "pos": "noun",
+   "role": "问题",
+   "scene": "",
+   "links": []
+  },
+  "p5w8": {
+   "pos": "conj",
+   "role": "除非；如果不",
+   "scene": "",
+   "links": []
+  },
+  "p5w9": {
+   "pos": "pron",
+   "role": "你（泛指）",
+   "scene": "",
+   "links": []
+  },
+  "p5w10": {
+   "pos": "verb",
+   "role": "了解；认识",
+   "scene": "",
+   "links": []
+  },
+  "p5w11": {
+   "pos": "det",
+   "role": "（特指你问的那个）",
+   "scene": "",
+   "links": []
+  },
+  "p5w12": {
+   "pos": "noun",
+   "role": "人",
+   "scene": "",
+   "links": []
+  },
+  "p5w13": {
+   "pos": "adv",
+   "role": "很好地；（熟）",
+   "scene": "",
+   "links": []
+  },
+  "p5w14": {
+   "pos": "det",
+   "role": "许多",
+   "scene": "",
+   "links": []
+  },
+  "p5w15": {
+   "pos": "adj",
+   "role": "法国的",
+   "scene": "",
+   "links": []
+  },
+  "p5w16": {
+   "pos": "noun",
+   "role": "人",
+   "scene": "",
+   "links": []
+  },
+  "p5w17": {
+   "pos": "verb",
+   "role": "是",
+   "scene": "",
+   "links": []
+  },
+  "p5w18": {
+   "pos": "adv",
+   "role": "相当；很",
+   "scene": "",
+   "links": []
+  },
+  "p5w19": {
+   "pos": "adj",
+   "role": "不愿谈论私事的；注重隐私的",
+   "scene": "",
+   "links": []
+  },
+  "p5w20": {
+   "pos": "pron",
+   "role": "他们（很多法国人）",
+   "scene": "",
+   "links": []
+  },
+  "p5w21": {
+   "pos": "verb",
+   "role": "不（构成否定）",
+   "scene": "",
+   "links": []
+  },
+  "p5w22": {
+   "pos": "verb",
+   "role": "喜欢",
+   "scene": "",
+   "links": []
+  },
+  "p5w23": {
+   "pos": "pron",
+   "role": "（指后面 when 说的那种情况）",
+   "scene": "",
+   "links": []
+  },
+  "p5w24": {
+   "pos": "conj",
+   "role": "当……的时候",
+   "scene": "",
+   "links": []
+  },
+  "p5w25": {
+   "pos": "pron",
+   "role": "别人",
+   "scene": "",
+   "links": []
+  },
+  "p5w26": {
+   "pos": "verb",
+   "role": "问",
+   "scene": "",
+   "links": []
+  },
+  "p5w27": {
+   "pos": "pron",
+   "role": "他们",
+   "scene": "",
+   "links": []
+  },
+  "p5w28": {
+   "pos": "prep",
+   "role": "关于",
+   "scene": "",
+   "links": []
+  },
+  "p5w29": {
+   "pos": "det",
+   "role": "他们的",
+   "scene": "",
+   "links": []
+  },
+  "p5w30": {
+   "pos": "noun",
+   "role": "年龄",
+   "scene": "",
+   "links": []
+  },
+  "p5w31": {
+   "pos": "det",
+   "role": "他们的",
+   "scene": "",
+   "links": []
+  },
+  "p5w32": {
+   "pos": "noun",
+   "role": "家庭；家人",
+   "scene": "",
+   "links": []
+  },
+  "p5w33": {
+   "pos": "conj",
+   "role": "是否",
+   "scene": "",
+   "links": []
+  },
+  "p5w34": {
+   "pos": "pron",
+   "role": "他们",
+   "scene": "",
+   "links": []
+  },
+  "p5w35": {
+   "pos": "verb",
+   "role": "是",
+   "scene": "",
+   "links": []
+  },
+  "p5w36": {
+   "pos": "adj",
+   "role": "已婚的",
+   "scene": "",
+   "links": []
+  },
+  "p5w37": {
+   "pos": "conj",
+   "role": "或者",
+   "scene": "",
+   "links": []
+  },
+  "p5w38": {
+   "pos": "adv",
+   "role": "多少",
+   "scene": "",
+   "links": []
+  },
+  "p5w39": {
+   "pos": "det",
+   "role": "多",
+   "scene": "",
+   "links": []
+  },
+  "p5w40": {
+   "pos": "noun",
+   "role": "钱",
+   "scene": "",
+   "links": []
+  },
+  "p5w41": {
+   "pos": "pron",
+   "role": "他们",
+   "scene": "",
+   "links": []
+  },
+  "p5w42": {
+   "pos": "verb",
+   "role": "挣（钱）",
+   "scene": "",
+   "links": []
+  },
+  "p5w43": {
+   "pos": "noun",
+   "role": "食物；吃的",
+   "scene": "",
+   "links": []
+  },
+  "p5w44": {
+   "pos": "conj",
+   "role": "和",
+   "scene": "",
+   "links": []
+  },
+  "p5w45": {
+   "pos": "noun",
+   "role": "文化",
+   "scene": "",
+   "links": []
+  },
+  "p5w46": {
+   "pos": "adv",
+   "role": "然而；不过",
+   "scene": "",
+   "links": []
+  },
+  "p5w47": {
+   "pos": "verb",
+   "role": "是",
+   "scene": "",
+   "links": []
+  },
+  "p5w48": {
+   "pos": "adj",
+   "role": "安全的；稳妥的",
+   "scene": "",
+   "links": []
+  },
+  "p5w49": {
+   "pos": "noun",
+   "role": "谈话（作定语）",
+   "scene": "",
+   "links": []
+  },
+  "p5w50": {
+   "pos": "noun",
+   "role": "话题",
+   "scene": "",
+   "links": []
+  }
+ },
+ "p6": {
+  "p6w0": {
+   "pos": "adv",
+   "role": "最后",
+   "scene": "",
+   "links": []
+  },
+  "p6w1": {
+   "pos": "conj",
+   "role": "但是",
+   "scene": "",
+   "links": []
+  },
+  "p6w2": {
+   "pos": "adv",
+   "role": "并不",
+   "scene": "",
+   "links": []
+  },
+  "p6w3": {
+   "pos": "adv",
+   "role": "最不（重要）",
+   "scene": "",
+   "links": []
+  },
+  "p6w4": {
+   "pos": "verb",
+   "role": "使；（make sure 确保）",
+   "scene": "",
+   "links": []
+  },
+  "p6w5": {
+   "pos": "adj",
+   "role": "确信的；（make sure 确保）",
+   "scene": "",
+   "links": []
+  },
+  "p6w6": {
+   "pos": "pron",
+   "role": "你（Diana）",
+   "scene": "",
+   "links": []
+  },
+  "p6w7": {
+   "pos": "verb",
+   "role": "使用；说（某种语言）",
+   "scene": "",
+   "links": []
+  },
+  "p6w8": {
+   "pos": "noun",
+   "role": "法语",
+   "scene": "",
+   "links": []
+  },
+  "p6w9": {
+   "pos": "conj",
+   "role": "无论什么时候；只要",
+   "scene": "",
+   "links": []
+  },
+  "p6w10": {
+   "pos": "pron",
+   "role": "你",
+   "scene": "",
+   "links": []
+  },
+  "p6w11": {
+   "pos": "verb",
+   "role": "能",
+   "scene": "",
+   "links": []
+  },
+  "p6w12": {
+   "pos": "noun",
+   "role": "许多",
+   "scene": "",
+   "links": []
+  },
+  "p6w13": {
+   "pos": "prep",
+   "role": "（lots of 许多）",
+   "scene": "",
+   "links": []
+  },
+  "p6w14": {
+   "pos": "noun",
+   "role": "人",
+   "scene": "",
+   "links": []
+  },
+  "p6w15": {
+   "pos": "verb",
+   "role": "说（某种语言）",
+   "scene": "",
+   "links": []
+  },
+  "p6w16": {
+   "pos": "noun",
+   "role": "英语",
+   "scene": "",
+   "links": []
+  },
+  "p6w17": {
+   "pos": "adv",
+   "role": "在这里（法国）",
+   "scene": "",
+   "links": []
+  },
+  "p6w18": {
+   "pos": "conj",
+   "role": "但是",
+   "scene": "",
+   "links": []
+  },
+  "p6w19": {
+   "pos": "pron",
+   "role": "你",
+   "scene": "",
+   "links": []
+  },
+  "p6w20": {
+   "pos": "verb",
+   "role": "能；可以",
+   "scene": "",
+   "links": []
+  },
+  "p6w21": {
+   "pos": "verb",
+   "role": "建立；发展",
+   "scene": "",
+   "links": []
+  },
+  "p6w22": {
+   "pos": "adj",
+   "role": "更亲密的",
+   "scene": "",
+   "links": []
+  },
+  "p6w23": {
+   "pos": "noun",
+   "role": "关系",
+   "scene": "",
+   "links": []
+  },
+  "p6w24": {
+   "pos": "prep",
+   "role": "和",
+   "scene": "",
+   "links": []
+  },
+  "p6w25": {
+   "pos": "pron",
+   "role": "他们（这里的人）",
+   "scene": "",
+   "links": []
+  },
+  "p6w26": {
+   "pos": "conj",
+   "role": "如果",
+   "scene": "",
+   "links": []
+  },
+  "p6w27": {
+   "pos": "pron",
+   "role": "你",
+   "scene": "",
+   "links": []
+  },
+  "p6w28": {
+   "pos": "verb",
+   "role": "使用；说",
+   "scene": "",
+   "links": []
+  },
+  "p6w29": {
+   "pos": "noun",
+   "role": "法语",
+   "scene": "",
+   "links": []
+  },
+  "p6w30": {
+   "pos": "pron",
+   "role": "它是",
+   "scene": "",
+   "links": []
+  },
+  "p6w31": {
+   "pos": "adv",
+   "role": "非常",
+   "scene": "",
+   "links": []
+  },
+  "p6w32": {
+   "pos": "adj",
+   "role": "重要的",
+   "scene": "",
+   "links": []
+  },
+  "p6w33": {
+   "pos": "prep",
+   "role": "在……里",
+   "scene": "",
+   "links": []
+  },
+  "p6w34": {
+   "pos": "det",
+   "role": "他们的（法国人的）",
+   "scene": "",
+   "links": []
+  },
+  "p6w35": {
+   "pos": "noun",
+   "role": "文化",
+   "scene": "",
+   "links": []
+  },
+  "p6w36": {
+   "pos": "pron",
+   "role": "我（Nancy）",
+   "scene": "",
+   "links": []
+  },
+  "p6w37": {
+   "pos": "verb",
+   "role": "发现",
+   "scene": "",
+   "links": []
+  },
+  "p6w38": {
+   "pos": "conj",
+   "role": "（引导宾语从句）",
+   "scene": "",
+   "links": []
+  },
+  "p6w39": {
+   "pos": "adv",
+   "role": "甚至；即使",
+   "scene": "",
+   "links": []
+  },
+  "p6w40": {
+   "pos": "det",
+   "role": "一句",
+   "scene": "",
+   "links": []
+  },
+  "p6w41": {
+   "pos": "adj",
+   "role": "简单的",
+   "scene": "",
+   "links": []
+  },
+  "p6w42": {
+   "pos": "noun",
+   "role": "（法语）谢谢",
+   "scene": "",
+   "links": []
+  },
+  "p6w43": {
+   "pos": "verb",
+   "role": "走（go a long way 很管用）",
+   "scene": "",
+   "links": []
+  },
+  "p6w44": {
+   "pos": "det",
+   "role": "（go a long way）",
+   "scene": "",
+   "links": []
+  },
+  "p6w45": {
+   "pos": "adj",
+   "role": "长的",
+   "scene": "",
+   "links": []
+  },
+  "p6w46": {
+   "pos": "noun",
+   "role": "路",
+   "scene": "",
+   "links": []
+  },
+  "p6w47": {
+   "pos": "pron",
+   "role": "你将",
+   "scene": "",
+   "links": []
+  },
+  "p6w48": {
+   "pos": "verb",
+   "role": "明白；理解",
+   "scene": "",
+   "links": []
+  },
+  "p6w49": {
+   "pos": "pron",
+   "role": "……的东西（我说的话）",
+   "scene": "",
+   "links": []
+  },
+  "p6w50": {
+   "pos": "pron",
+   "role": "我",
+   "scene": "",
+   "links": []
+  },
+  "p6w51": {
+   "pos": "verb",
+   "role": "意思是；指",
+   "scene": "",
+   "links": []
+  },
+  "p6w52": {
+   "pos": "conj",
+   "role": "（as soon as 一……就……）",
+   "scene": "",
+   "links": []
+  },
+  "p6w53": {
+   "pos": "adv",
+   "role": "（as soon as 一……就……）",
+   "scene": "",
+   "links": []
+  },
+  "p6w54": {
+   "pos": "conj",
+   "role": "（as soon as 一……就……）",
+   "scene": "",
+   "links": []
+  },
+  "p6w55": {
+   "pos": "pron",
+   "role": "你（Diana）",
+   "scene": "",
+   "links": []
+  },
+  "p6w56": {
+   "pos": "verb",
+   "role": "到达",
+   "scene": "",
+   "links": []
+  },
+  "p6w57": {
+   "pos": "adv",
+   "role": "这里（巴黎）",
+   "scene": "",
+   "links": []
+  },
+  "p6w58": {
+   "pos": "interj",
+   "role": "再见（法语）",
+   "scene": "",
+   "links": []
+  }
+ }
+}

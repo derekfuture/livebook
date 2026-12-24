@@ -1,0 +1,131 @@
+{
+ "ideas": [],
+ "tf": [],
+ "notes": [
+  "In the classroom: Matt feels blue",
+  "Saturday night’s game: the mistake",
+  "Tom’s advice: look on the bright side",
+  "Pull together as a team"
+ ],
+ "more": [
+  {
+   "type": "cloze",
+   "no": "1b",
+   "q": "Read the story. What mistake did Matt make at the basketball game?",
+   "zh": "读故事：Matt 在篮球比赛里犯了什么错？",
+   "items": [
+    [
+     "At the basketball game, Matt ___.",
+     "pushed a player on the other team",
+     "p2"
+    ]
+   ],
+   "extra": [
+    "missed two free throws",
+    "argued with the referee"
+   ]
+  },
+  {
+   "type": "cloze",
+   "no": "1c",
+   "q": "Read the story again. Complete the problems and solutions.",
+   "zh": "再读一遍，补全“问题—办法”表格里的空。",
+   "items": [
+    [
+     "Matt felt sorry about letting his team down. → Tom advised Matt not to be too ___ on himself.",
+     "hard",
+     "p1"
+    ],
+    [
+     "Matt felt shocked when the referee gave the other team ___.",
+     "two free throws",
+     "p2"
+    ],
+    [
+     "Matt tried to ___ the referee’s decision.",
+     "respect",
+     "p2"
+    ],
+    [
+     "Matt felt bad about not being more ___.",
+     "careful",
+     "p2"
+    ],
+    [
+     "Tom helped Matt to realize that everyone was still ___ of their team.",
+     "proud",
+     "p3"
+    ],
+    [
+     "Matt found it hard to ___.",
+     "lose",
+     "p3"
+    ],
+    [
+     "Tom told him that he couldn’t always win, and that they would keep working ___.",
+     "together",
+     "p4"
+    ]
+   ],
+   "extra": []
+  },
+  {
+   "type": "match",
+   "no": "1d",
+   "q": "Read again and answer the questions.",
+   "zh": "再读一遍，把问题和课文里的答案配起来（第 4 问开放，不放）。",
+   "pairs": [
+    [
+     "How did Tom know that Matt was sad when he saw him?",
+     "Matt entered the classroom with a heavy heart and had a long face.",
+     "p1"
+    ],
+    [
+     "Why did Tom feel proud of their team even though they lost?",
+     "The other team was the best in their area, but their scores were really close.",
+     "p3"
+    ],
+    [
+     "What did Tom say to make Matt feel better?",
+     "“Don’t be too hard on yourself!” “Try to look on the bright side.” “You can’t win them all.”",
+     "p3"
+    ]
+   ]
+  },
+  {
+   "type": "match",
+   "no": "1e",
+   "q": "Replace the underlined words with the idioms from the story.",
+   "zh": "方括号里是课本划线的部分，换成故事里的习语。",
+   "pairs": [
+    [
+     "Edward noticed that his friend had a [sad expression].",
+     "long face",
+     "p1"
+    ],
+    [
+     "The musician apologized for [disappointing everyone] when he fell sick and couldn’t attend the show.",
+     "letting everybody down",
+     "p1"
+    ],
+    [
+     "When something goes wrong, it’s easy to get angry. But if you [think about the good things in that bad situation], you’ll feel better.",
+     "look on the bright side",
+     "p3"
+    ],
+    [
+     "Even if you try your best, [you can’t always succeed or win].",
+     "you can’t win them all",
+     "p4"
+    ],
+    [
+     "When you [work together as a group], you can achieve great things.",
+     "pull together",
+     "p4"
+    ]
+   ]
+  }
+ ],
+ "no": {},
+ "ex": "课本 1b、1c、1d、1e · 读后练习"
+}
