@@ -55,7 +55,7 @@ export class PageTextures {
   /** 请求高清页（当前摊开的页）。 */
   want(pages) {
     for (const i of pages) {
-      if (i == null || i < 0 || i >= this.count) continue;
+      if (i == null || i < 0 || i >= this.count || i === this.skipHi) continue;          // skipHi：刚建书、马上要翻走的封面，先不要高清（见 main.js）
       if (this.hi.has(i)) {          // 刷新 LRU 顺序
         const t = this.hi.get(i); this.hi.delete(i); this.hi.set(i, t);
         continue;

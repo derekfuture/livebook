@@ -84,7 +84,7 @@ export class PdfSource {
 
 // 占位页：不用课本的版面和文字，只保留页码、标题和活页的位置，书看起来是完整的
 class PlaceholderSource {
-  constructor(base, manifest, spots) { this.kind = 'placeholder'; this.cover = new UrlSource(base); this.m = manifest; this.spots = spots; this.urls = new Map(); }
+  constructor(base, manifest, spots, coverLo = 'lo') { this.kind = 'placeholder'; this.cover = new UrlSource(base); this.coverLo = coverLo; this.m = manifest; this.spots = spots; this.urls = new Map(); }
   _titleOf(i) {
     let chap = '', sec = '';
     for (const c of this.m.chapters) { if (c.page != null && c.page <= i) { chap = c.title; sec = ''; } for (const s of c.sections || []) if (s.page != null && s.page <= i && (c.page == null || c.page <= i)) { chap = c.title; sec = s.title; } }
@@ -142,8 +142,9 @@ class PlaceholderSource {
   }
   async image(kind, i) {
     // 公开源码不附教材封面。缺图时也要让首页预载完成，才能翻到指定的活页。
-    if (i === 0 && this._hasCover(kind)) {
-      try { return await this.cover.image(kind, 0); } catch { /* 开发目录也可能没有原图 */ }
+    const size = kind === 'lo' ? this.coverLo : kind;
+    if (i === 0 && this._hasCover(size)) {
+      try { return await this.cover.image(size, 0); } catch { /* 开发目录也可能没有原图 */ }
     }
     return flip(this._draw(kind, i));
   }
@@ -158,8 +159,9 @@ const bundledPdf = (id) => new Promise((resolve) => {
   document.head.append(s);
 });
 
-/** 这本书用哪种书页：导入的 PDF（离线版：这台电脑上导入的 → 离线包里带的）→ 本地书页图片 → 占位页 */
-export async function createPageSource(content, manifest) {
+/** 这本书用哪种书页：导入的 PDF（离线版：这台电脑上导入的 → 离线包里带的）→ 本地书页图片 → 占位页。
+ *  coverLo：高清封面到之前先用哪张。从书桌拿进来的用 'mid'：书桌上那本就是这张，浏览器里已经有了，两本书交接时一样清楚 */
+export async function createPageSource(content, manifest, coverLo) {
   const rec = await getPdf(content.id);
   if (rec?.blob) {
     try { return await PdfSource.open(content.id, await rec.blob.arrayBuffer()); } catch (e) { console.warn('导入的课本打不开，改用占位页', e); }
@@ -167,10 +169,10 @@ export async function createPageSource(content, manifest) {
   if (OFFLINE) {
     const b = await bundledPdf(content.id);
     if (b) { try { const src = await PdfSource.open(content.id, fromB64(b.data)); src.bundled = true; return src; } catch (e) { console.warn('离线包里的课本打不开，改用占位页', e); } }
-    return new PlaceholderSource(content.base, manifest, content.spots);
+    return new PlaceholderSource(content.base, manifest, content.spots, coverLo);
   }
-  if (new URLSearchParams(location.search).get('pages') === 'placeholder') return new PlaceholderSource(content.base, manifest, content.spots);          // 测试用：假装没有本地书页（导入了 PDF 时仍然用导入的）
+  if (new URLSearchParams(location.search).get('pages') === 'placeholder') return new PlaceholderSource(content.base, manifest, content.spots, coverLo);          // 测试用：假装没有本地书页（导入了 PDF 时仍然用导入的）
   // 本地书页图片只在开发时用。线上不放书页，而且 Cloudflare 各地的缓存里可能还留着以前的图（删掉的文件最多留一周），不能去探
   if (import.meta.env.DEV) try { const r = await fetch(`${content.base}lo/${pad(1)}.jpg`, { method: 'HEAD' }); if (r.ok && (r.headers.get('content-type') || '').startsWith('image/')) return new UrlSource(content.base); } catch (e) { /* 没有书页图片 */ }
-  return new PlaceholderSource(content.base, manifest, content.spots);
+  return new PlaceholderSource(content.base, manifest, content.spots, coverLo);
 }

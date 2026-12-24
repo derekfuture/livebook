@@ -1,7 +1,6 @@
 import { viewport } from '../ui/viewport.js';
 import * as THREE from 'three';
 import { CSS3DRenderer } from 'three/examples/jsm/renderers/CSS3DRenderer.js';
-import { InkPost } from './InkPost.js';
 import { STYLE } from '../live/ink.js';
 import { rememberRuntimeError } from '../ui/runtimeErrors.js';
 
@@ -67,7 +66,7 @@ export class Stage {
     });
 
     this.updaters = new Set();
-    if (STYLE === 'ink') { this.post = new InkPost(this.renderer, this.scene, this.camera); document.body.classList.add('ink-style'); }
+    if (STYLE === 'ink') { document.body.classList.add('ink-style'); import('./InkPost.js').then(({ InkPost }) => { this.post = new InkPost(this.renderer, this.scene, this.camera); }); }          // 试验用的墨线画风（?style=ink）才要这套后期，平时不下：压缩后约 125 KB，占主程序四成
     this.timer = new THREE.Timer();
     this.timer.connect?.(document);
     this.resize();

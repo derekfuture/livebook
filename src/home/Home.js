@@ -348,6 +348,8 @@ export async function bootHome(stage, { enterBook = null, enterWorld = null } = 
     const pts = [];
     for (const g of items) if (g.userData.s === s) { const P = fanPose(g), u = g.userData; for (const sx of [-1, 1]) for (const sz of [-1, 1]) pts.push(new THREE.Vector3((sx * u.W) / 2, u.T / 2, (sz * BOOK_H) / 2 + (sz > 0 ? 0.12 : 0)).applyAxisAngle(Y, P.yaw).add(P.p)); }          // 前面留出小纸条的地方
     stage.shot({ ...frame(pts, THREE.MathUtils.degToRad(s.human ? 68 : 62), { bottom: 150, volumes:s.human }), instant });
+    // 封面在屏幕上比中图（高 720）还高才换高清：一般的屏幕上只有三四百像素高，换了也看不出来，却要多下一科的大图（3–5 MB）。拿起来的那一本照样换
+    if (!s.human && (BOOK_H * stage.canvas.height) / (2 * stage.rig.dist * Math.tan((stage.camera.fov * D2R) / 2)) > 720) for (const g of items) if (g.userData.s === s) g.userData.hiCover();
   };
   const deskShot = (u, instant = false) => { stage.cameraOffsetX = 0; const Wv = u.W * u.sv; stage.shot({ target: new THREE.Vector3(Wv / 2, 0, 0.06), dir: new THREE.Vector3(0, Math.sin(BOOK_ELEV), Math.cos(BOOK_ELEV)), dist: stage.fitDistance(Wv * 1.25, 2 * 1.2, 1.04), instant }); };
 
@@ -420,7 +422,7 @@ export async function bootHome(stage, { enterBook = null, enterWorld = null } = 
     access.hidden=true;
     if (s.human) { showVolumes(s,s.shelf); return; }
     backBtn.hidden = false;
-    for (const g of items) if (g.userData.s === s) { move(g, fanPose(g), 'tofan'); g.userData.hiCover(); }          // 摊开来看得大：换高清封面
+    for (const g of items) if (g.userData.s === s) move(g, fanPose(g), 'tofan');
     fanShot(s); mood.focus(fanCenter(s));
   }
   function closeFan(quick = false) {
@@ -569,7 +571,7 @@ export async function bootHome(stage, { enterBook = null, enterWorld = null } = 
       window.__dropSnap?.();
       setTimeout(() => { moodT = 1; moodRate = 1 / 1.6; }, 340);
       setTimeout(() => {          // 盖着的截图淡出完了再动（不然有一两帧重影）
-        if (s.books.length > 1) { open = s; backBtn.hidden = false; move(ret, fanPose(ret), 'back'); for (const g of items) if (g.userData.s === s && g !== ret) { move(g, fanPose(g), 'tofan'); g.userData.hiCover(); } fanShot(s); mood.focus(fanCenter(s)); }
+        if (s.books.length > 1) { open = s; backBtn.hidden = false; move(ret, fanPose(ret), 'back'); for (const g of items) if (g.userData.s === s && g !== ret) move(g, fanPose(g), 'tofan'); fanShot(s); mood.focus(fanCenter(s)); }
         else { move(ret, stackPose(ret), 'back'); homeShot(); }
       }, 340);
       setTimeout(() => ui.classList.remove('leaving'), 1000);

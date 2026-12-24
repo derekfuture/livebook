@@ -54,10 +54,14 @@ async function bootBook(id, { stage = null, handoff = null } = {}) {
 
   stage ||= new Stage($('#c'));
   stage.fogFollows = true;
-  const source = await createPageSource(content, manifest);
+  const source = await createPageSource(content, manifest, handoff && !OFFLINE ? 'mid' : 'lo');
   const textures = new PageTextures(source, manifest.pageCount, stage.renderer);
+  // 直接打开某一张活页：封面一闪就翻过去，先不要它的高清图（0.3–1.4 MB，见下面“加载”），把网速留给书页和活页。从书桌、地理世界拿进来的照旧：那边已经下好了，两边的封面要一模一样地接上
+  const fresh = !handoff && !document.documentElement.classList.contains('snap');
+  textures.skipHi = fresh ? 0 : null;
   mountImport({ content, manifest, source });
   const book = new Book(stage, manifest, textures);
+  textures.skipHi = null;
   if (handoff) book.group.visible = false;
   const hotspots = new Hotspots(stage, book, content.spots);
   const panel = new Panel($('#panel'));
@@ -99,6 +103,13 @@ async function bootBook(id, { stage = null, handoff = null } = {}) {
   const startPage = q0.has('live') ? content.spots.find((x) => x.lesson === q0.get('live'))?.page : q0.has('p') ? Number(q0.get('p')) : autoSpot ? autoSpot.page : world ? 3 : bookmark.get(content.id);
   const firstPages = [...new Set([0, 1, 2, 3, 4, ...(startPage != null ? book.turnPages(book.leafForPage(startPage), 0) : [])])];
   if (startPage != null) textures.want(book.turnPages(book.leafForPage(startPage), 0).slice(-2));          // 目的地那个跨页的高清图也先要
+  content.lessons[q0.get('live') || autoSpot?.lesson]?.load?.().catch(() => {});          // 一会儿就要打开的那张活页：书还在翻的时候先下它的代码，不等翻完了才去要
+  if (fresh) {          // 高清封面（0.3–1.4 MB）：网快的，封面还停着就换上；网慢的不和活页抢，等活页打开、过几秒再悄悄要（翻回封面、回书桌时照样清楚）
+    const cover = () => textures.want([0]), later = () => (live.opening ? setTimeout(later, 3000) : cover());
+    const slow = performance.getEntriesByType('resource').some((r) => r.transferSize > 1e5 && r.transferSize / (r.responseEnd - r.responseStart) < 600);          // 主程序下得慢不慢：每秒不到 600 KB 算慢；从缓存里来的、老浏览器量不出的当不慢
+    if (startPage == null || book.leafForPage(startPage) === 0 || !slow) cover();
+    else { const off = book.on((type) => { if (type === 'turned') { off(); setTimeout(later, 6000); } }); }
+  }
   if (world && q0.get('via') === 'block') world.preloadBlock(q0.get('place'));          // 从地理世界切出一块地形进来：那块地形的高程和影像（浏览器里已经有了）先解开，和书页一起准备
   let started = false, snapHold = 0;
   textures.preload(firstPages, (p, firstReady) => {
