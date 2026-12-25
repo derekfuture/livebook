@@ -2373,6 +2373,7 @@ function rain(ctx, dest, { level = 0.4 } = {}) {
 .u7pc .w.rel{box-shadow:inset 0 -2px 0 var(--sel);color:#fff}
 .u7pc .w.tap,.u7pc .w.pk{background:var(--sel)!important;color:#fff!important;box-shadow:none!important}
 .u7pc .pc-sents{cursor:pointer;touch-action:none}
+body.u7-portrait #viewctl{flex-direction:row;align-items:center;bottom:var(--u7-card-top,120px);right:12px}body.u7-portrait #viewctl :is(.zoom-in,.zoom-out){display:none}          /* 手机竖屏：“?”“反馈”横着放在卡的上沿右侧 */
 @media (max-width:451px){.u7pc .pc-bar{gap:8px}.u7pc .pc-sents{min-width:0;gap:3px}.u7pc .pc-sents .sg{min-width:0;flex:1 1 0}.u7pc .pc-sents .sg span{visibility:hidden;white-space:nowrap}.u7pc .pc-sents .sg.on span{visibility:visible}.u7pc .pc-spd .rule{display:none}.u7pc .pc-spd .val{cursor:pointer;padding:8px 4px;margin:-8px -4px}}          /* 窄屏（手机竖屏）：句子进度条平分、能缩，只标当前那一句的编号；语速尺收起来，点“1.0×”换一档。放在基础规则后面才盖得住 */
 .u7wc .wc-link:has(.wc-prole){flex-wrap:wrap;text-align:left}.u7wc .wc-prole{flex-basis:100%;color:#9097a2;font-size:11px;line-height:1.35}
 .u7pins{position:fixed;inset:0;pointer-events:none;z-index:40;display:none}.u7pins.on{display:block}
@@ -2563,6 +2564,11 @@ function rain(ctx, dest, { level = 0.4 } = {}) {
         }
         if (PC.shift) { const L2 = t.right + 12, W2 = right - L2; pos = { left: `${Math.round((L2 + W2 / 2) / k)}px`, maxWidth: `${Math.round(W2 / k)}px`, minWidth: `${Math.round(Math.min(420, W2 / k))}px` }; }
       }
+      // 手机竖屏（面板在上、卡在下，面板旁边放不下卡）：画面中心放在面板底边和卡顶边之间那块空当的正中；右边的“?”“反馈”横着放到空当下边、卡的上沿右侧，不压画面。电脑、平板、手机横屏不动
+      const portrait = innerHeight > innerWidth && t && t.width && S.L.pcard && !PC.shift && (innerWidth - t.right - 12) / k < 420;
+      document.body.classList.toggle('u7-portrait', !!portrait);
+      if (portrait) { const pr2 = PC.el.getBoundingClientRect(), top = t.top + (TB.el.classList.contains('min') ? t.height : Math.min(t.height, TB.el.scrollHeight * k)), mid = (top + pr2.top - 46) / 2, st = globalThis.__lb?.stage;          /* 卡上沿留出一条放按钮的空带 */ document.documentElement.style.setProperty('--u7-card-top', `${Math.round(innerHeight - pr2.top + 8)}px`); if (st && !globalThis.__lb?.live?.active?.closing) st.cameraOffsetY = innerHeight / 2 - mid; PC.portrait = true; }          /* 活页正在收场时不再写：LiveLayer.close() 已经把画面中心归零 */
+      else if (PC.portrait) { PC.portrait = false; document.documentElement.style.removeProperty('--u7-card-top'); }
       // 算好了一次写完，和现在一样就不动（中途写一次居中的宽度，卡里的文字会瞬间装得下、滚动位置被清零）
       for (const [kk, v] of Object.entries(pos)) if (PC.el.style[kk] !== v) PC.el.style[kk] = v;
       tbFit(k);
@@ -2785,11 +2791,12 @@ function rain(ctx, dest, { level = 0.4 } = {}) {
         if (m.type === 'match') pairSec(m.no || '', m.q || 'Match.', m.zh || '配对', m.pairs.map(([l], i) => ({ els: [mk('i', '', String(i + 1)), mk('span', 'ex-left', l)] })), m.pairs.map((q) => q[1]), null);
         else if (m.type === 'cloze') {          // 选词填空：先点上面的词，再点句子里的空（也可以把词拖进空里）
           const sec = { done: false, no: m.no || '' }; SECS.push(sec); const c = secHead(m.no || '', m.q || 'Fill in the blanks.', m.zh || '选词填空'), pick = { w: null };
-          const words = [...new Set([...m.items.map((q) => q[1]), ...(m.extra || [])])].sort((a, b) => ((a.length * 7 + a.charCodeAt(0)) % 11) - ((b.length * 7 + b.charCodeAt(0)) % 11) || a.localeCompare(b));
+          const ansOf = (q) => (Array.isArray(q[1]) ? q[1] : [q[1]]), uses = {}; m.items.forEach((q) => { const w0 = ansOf(q)[0]; uses[w0] = (uses[w0] || 0) + 1; });          // 一空可以有几个答案（数组，第一个是课本答案）；每个词还剩几个空用它，减到 0 才灰掉
+          const words = [...new Set([...m.items.flatMap(ansOf), ...(m.extra || [])])].sort((a, b) => ((a.length * 7 + a.charCodeAt(0)) % 11) - ((b.length * 7 + b.charCodeAt(0)) % 11) || a.localeCompare(b));
           const bank = mk('div', 'ex-tags ex-bank'), chips = words.map((w) => { const t = mk('div', 'ex-tag', w); t.onclick = () => { const was = pick.w === w; chips.forEach((q) => q.classList.remove('pick')); pick.w = was ? null : w; if (!was) t.classList.add('pick'); }; bank.append(t); return t; });
           const list = mk('div', 'ex-tfs'), okC = new Set();
           m.items.forEach(([sent, ans, k], i) => { const r = mk('div', 'ex-tf ex-cz'), t = mk('p', 'ex-s'), tip = mk('button', 'ex-tip', ''); const [a0, a1 = ''] = sent.split(/_{2,}/); const gap = mk('button', 'ex-gap', ''); t.append(a0, gap, a1);
-            gap.onclick = () => { if (okC.has(i) || !pick.w) return; const w = pick.w; if (w.toLowerCase() === ans.toLowerCase()) { okC.add(i); gap.textContent = ans; gap.classList.add('ok'); r.classList.add('ok'); tip.textContent = ''; step(true); chips.forEach((q) => q.classList.remove('pick')); pick.w = null; if (!m.extra?.includes(ans) && m.items.filter((q, j) => q[1] === ans && !okC.has(j)).length === 0) chips.find((q) => q.textContent === ans)?.classList.add('gone'); if (okC.size === m.items.length) { sec.done = true; check(); } } else { gap.classList.add('no'); step(false); setTimeout(() => gap.classList.remove('no'), 550); if (k) { tip.textContent = `回到第 ${k.slice(1)} 段找一找`; tip.onclick = () => backTo(k); } } tbSync(); };
+            gap.onclick = () => { if (okC.has(i) || !pick.w) return; const w = pick.w, acc = ansOf(m.items[i]); if (acc.some((x) => x.toLowerCase() === w.toLowerCase()) && (m.extra?.includes(w) || (uses[w] ?? 0) > 0)) { okC.add(i); gap.textContent = w; gap.classList.add('ok'); r.classList.add('ok'); tip.textContent = ''; step(true); chips.forEach((q) => q.classList.remove('pick')); pick.w = null; if (uses[w] != null) uses[w]--; if (!m.extra?.includes(w) && !(uses[w] > 0)) chips.find((q) => q.textContent === w)?.classList.add('gone'); if (okC.size === m.items.length) { sec.done = true; check(); } } else { gap.classList.add('no'); step(false); setTimeout(() => gap.classList.remove('no'), 550); if (k) { tip.textContent = `回到第 ${k.slice(1)} 段找一找`; tip.onclick = () => backTo(k); } } tbSync(); };
             r.append(mk('i', 'ex-num', String(i + 1)), t, tip); list.append(r); });
           c.append(bank, list); ex.append(c);
         }
@@ -2980,7 +2987,7 @@ function rain(ctx, dest, { level = 0.4 } = {}) {
           return false;
         },
       },
-      dispose() { perfRestore(); PINS.el?.remove(); hlClear(); if (SND.rain) SND.rain.stop(); SND.ctx?.close?.(); if (TB.popClose) removeEventListener('pointerdown', TB.popClose); PNL.style?.remove(); TB.el?.remove(); TB.ex?.remove(); TB.pop?.remove(); PC.el?.remove(); WC.box?.remove(); wcClose(false); wcClose(true); removeEventListener('resize', pcPlace); dead = true; if (STY.ws) STY.ws.dispose(); removeEventListener('keydown', onKey, true); audio.pause(); audio.src = ''; wa.pause(); for (const u of BLOB_OK.values()) URL.revokeObjectURL(u); spot.dispose?.(); candle.dispose?.(); const c = document.getElementById('c'); if (c && S.hover) c.style.cursor = ''; },
+      dispose() { document.body.classList.remove('u7-portrait'); document.documentElement.style.removeProperty('--u7-card-top'); perfRestore(); PINS.el?.remove(); hlClear(); if (SND.rain) SND.rain.stop(); SND.ctx?.close?.(); if (TB.popClose) removeEventListener('pointerdown', TB.popClose); PNL.style?.remove(); TB.el?.remove(); TB.ex?.remove(); TB.pop?.remove(); PC.el?.remove(); WC.box?.remove(); wcClose(false); wcClose(true); removeEventListener('resize', pcPlace); dead = true; if (STY.ws) STY.ws.dispose(); removeEventListener('keydown', onKey, true); audio.pause(); audio.src = ''; wa.pause(); for (const u of BLOB_OK.values()) URL.revokeObjectURL(u); spot.dispose?.(); candle.dispose?.(); const c = document.getElementById('c'); if (c && S.hover) c.style.cursor = ''; },
       update(dtReal) {
         if (dead) return; SELF = this;
         if (!ready) { const b = bk(), A = globalThis.__lb?.live?.active; if (!b || !A?.to || A.inst?.group !== root) return; S1 = A.s; ORIGIN.copy(A.to); Wd.scale.setScalar(1 / S1); build(); ready = true; setPara(START, false); setStyle('mist'); warmAll(); setFrame('all', DIR.open); prewarm?.(); }          // 按活页最后摆好的位置和缩放算（打开时它正从书上的那一处飞过来、放大，不能用当时的世界坐标）
