@@ -42,11 +42,9 @@ const jobs = [];
 for (const b of selectedBooks) for (const id of Object.keys(b.lessons)) if (have.has(id) && !(published && hiddenLessons.has(id)) && (!want.length || want.includes(id))) jobs.push([b.id, id]);
 const browser = await chromium.launch({ executablePath: chromium.executablePath(), headless: true, args: ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist', '--autoplay-policy=no-user-gesture-required'] });
 const t0 = Date.now(), results = [];
-const queue = [...jobs];
-await Promise.all(Array.from({ length: Math.min(PAR, queue.length) }, async () => {
-  while (queue.length) {
-    const [bid, id] = queue.shift();
-    const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+const check = async (bid, id) => {
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
+  try {
     // 关掉 Vite 的热更新连接：别人（并行的子任务）改了文件，不会把这个测试页面刷掉
     await page.addInitScript(() => { window.WebSocket = class { constructor() { this.readyState = 0; } addEventListener() {} removeEventListener() {} send() {} close() {} }; });
     const errs = [];
@@ -64,10 +62,16 @@ await Promise.all(Array.from({ length: Math.min(PAR, queue.length) }, async () =
     if (!published) await page.screenshot({ path: `/tmp/lb/smoke/${id}.png` });
     const real = errs.filter((e) => !/Clock|deprecated|GPU stall|WebGL: INVALID|Failed to load resource/.test(e));
     real.push(...pageErrors);
-    results.push({ bid, id, ok: open && !real.length, open, real });
-    await page.close();
-  }
-}));
+    return { bid, id, ok: open && !real.length, open, real };
+  } catch (e) { return { bid, id, ok: false, open: false, real: [e.message.split('\n')[0]] }; } finally { await page.close().catch(() => {}); }
+};
+const queue = [...jobs];
+await Promise.all(Array.from({ length: Math.min(PAR, queue.length) }, async () => { while (queue.length) results.push(await check(...queue.shift())); }));
+// 并行时机器忙，个别课会超时：没过的单独再开一次，单独也不过才算失败（和 deploy.sh 的改动课流程一样）；第一次为什么没过照样写出来
+if (PAR > 1) for (const [i, r] of results.entries()) if (!r.ok) {
+  console.log(`并行时没过，单独重开：${r.bid} ${r.id}${r.open ? '' : '（没有打开）'} ${r.real.slice(0, 3).join(' | ')}`);
+  results[i] = await check(r.bid, r.id);
+}
 await browser.close();
 let bad = 0;
 for (const r of results.sort((a, b) => a.id.localeCompare(b.id))) {
