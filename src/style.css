@@ -1462,3 +1462,31 @@ html.phone { touch-action: pan-x pan-y; overflow: hidden; }
 }
 .phone-scaled #drawer { right: max(16px, var(--safe-r)); bottom: max(16px, var(--safe-b)); }
 .phone-scaled #hud-pager { bottom: max(18px, var(--safe-b)); }
+
+/* Bilingual language selector */
+.lb-language-switch {
+  position: fixed;
+  z-index: 1200;
+  top: max(12px, env(safe-area-inset-top));
+  right: max(14px, env(safe-area-inset-right));
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 9px;
+  border: 1px solid rgba(105, 91, 69, .28);
+  border-radius: 999px;
+  background: rgba(250, 247, 239, .94);
+  color: #514735;
+  box-shadow: 0 2px 12px rgba(40, 32, 20, .10);
+  font: 12px/1.2 system-ui, sans-serif;
+  backdrop-filter: blur(8px);
+}
+.lb-language-switch select {
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.lb-language-switch span { white-space: nowrap; }
