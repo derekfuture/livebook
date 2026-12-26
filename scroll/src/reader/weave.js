@@ -344,7 +344,7 @@ const Weave=(()=>{
      const foot=caption.classList.contains('open')?caption.offsetHeight:0
      const avail=Math.max(height-foot,top+step*3)
      const fullHeight=Math.max(avail,top+step*maxRows+8)
-     piece.style.cssText='width:'+fullWidth+'px;height:'+Math.max(height,fullHeight+foot)+'px;--slot:'+slot+'px'
+     piece.style.cssText='width:'+(fullWidth===width?'100%':fullWidth+'px')+';height:'+(fullHeight+foot<=height?'100%':fullHeight+foot+'px')+';--slot:'+slot+'px'
      // The threads keep the chart's own height even when the cloth is lengthened under the note.
      piece.innerHTML='<div class="fibre"></div><svg class="filaments" width="'+fullWidth+'" height="'+fullHeight+'" style="height:'+fullHeight+'px" viewBox="0 0 '+fullWidth+' '+fullHeight+'" aria-hidden="true"></svg>'
      svg={height:fullHeight,el:piece.querySelector('svg')}
@@ -462,7 +462,7 @@ const Weave=(()=>{
    const observer=new ResizeObserver(()=>{
      if(!frame.isConnected){observer.disconnect();return}
      if(body.classList.contains('reading-volume'))return
-     if(frame.clientWidth!==oldSize?.[0]||frame.clientHeight!==oldSize?.[1])draw(true,false)
+     if(Math.abs(frame.clientWidth-(oldSize?.[0]??-1))>1||Math.abs(frame.clientHeight-(oldSize?.[1]??-1))>1)draw(true,false)          // 1px 内的抖动不重绘：防「重绘→尺寸微变→再重绘」的反馈振荡（画作背景会被整幅重新缩放）
    })
    observer.observe(frame)
  }
