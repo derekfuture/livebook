@@ -16,7 +16,7 @@ const LENGTH = 0.28,
   LIMIT = 0.195,
   ZERO = -0.114,
   LANE = 0.105,
-  RULE_Z = 0.135;
+  RULE_Z = 0.105 + 0.016 + 0.002;      // 尺压在纸带下半边，刻度边紧贴着中间那排点（真实操作就是这样读的），不用隔空对齐
 const W = 3072,
   H = 256;
 // 侧视剖面把上盖内的振片、振针和复写纸分开画，便于对照桌上的器材。
@@ -173,7 +173,7 @@ export default {
       scaleInk.fillText(label, x, height * 0.82);
     }
     face.needsUpdate = true;
-    ruler.position.set(ZERO + LENGTH / 2, 0.002, RULE_Z);
+    ruler.position.set(ZERO + LENGTH / 2, 0.0058, RULE_Z);      // 纸带放下来时在 0.004 高，尺压在它上面
     group.add(ruler);
     const grip = new THREE.Group();
     const hit = new THREE.Mesh(

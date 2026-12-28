@@ -91,18 +91,19 @@ export default {
       return d > 0.62 ? 'out' : d < -0.62 ? 'in' : Math.abs(d) < 0.3 ? 'par' : null;
     };
     let grab = null;
-    for (const m of Object.values(mags)) drags.push({ obj: m, plane: 'xz', offset: 0.006, keepOffset: true, hint: '拖中间：移动；拖一端：转动',
+    // 磁体不用 keepOffset：要拿到手按的真实位置，才分得出抓的是中间还是一端；平移时自己记住抓取偏移
+    for (const m of Object.values(mags)) drags.push({ obj: m, plane: 'xz', offset: 0.006, hint: '拖中间：移动；拖一端：转动',
       onDrag: (p) => {
         if (!grab) return;
         if (grab.rot) { const c = M.position; M.rotation.y = -Math.atan2(p.z - c.z, p.x - c.x) + (grab.end || 0); }
-        else M.position.set(clamp(p.x, -0.1, 0.1), 0.001, clamp(p.z, -0.06, 0.06));
+        else M.position.set(clamp(p.x + grab.dx, -0.1, 0.1), 0.001, clamp(p.z + grab.dz, -0.06, 0.06));
         changed();
       } });
     const pointer = draggable(group, drags, { tip: tag('', 'pill'), taps: [{ obj: shaker, hint: '点一下：在玻璃板上撒铁屑', onTap: sprinkle }, { obj: plate, hint: () => (S.shaken ? '点一下：轻轻敲打玻璃板' : '玻璃板（先撒铁屑）'), onTap: tap }] });
     // 拖磁体时：抓中间是移动，抓一端是转动（记住抓的是哪一端，转动时那一端跟着鼠标）
     for (const d of drags.slice(cps.length)) d.onStart = (p) => {
       if (!p) return; const l = M.worldToLocal(group.localToWorld(p.clone()));
-      grab = { rot: Math.abs(l.x) > 0.028, end: l.x < 0 ? Math.PI : 0 };
+      grab = { rot: Math.abs(l.x) > 0.028, end: l.x < 0 ? Math.PI : 0, dx: M.position.x - p.x, dz: M.position.z - p.z };
     };
 
     return {

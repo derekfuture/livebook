@@ -61,6 +61,10 @@ export default {
     group.add(block);
     const plate = inked(new THREE.Mesh(new THREE.BoxGeometry(0.004, 0.03, 0.06), paint(0xb0b7c3)));
     incline.add(plate);
+    // 金属片的拾取范围：比金属片本身宽一点、高一点，往小车那边多盖一点——小车跑完靠在金属片前面时，手指按在金属片附近也拿得到金属片
+    const platePick = new THREE.Mesh(new THREE.BoxGeometry(0.026, 0.05, 0.066), new THREE.MeshBasicMaterial({ visible: false }));      // 往上坡方向盖到小车前半截，后半截还能拿小车
+    platePick.position.set(-0.01, 0.01, 0);
+    plate.add(platePick);
     const cart = new THREE.Group();
     const cb = inked(new THREE.Mesh(new THREE.BoxGeometry(CAR * SCALE * 2, 0.012, 0.03), paint(0x2f7fd8)));
     cb.position.set(-CAR * SCALE, 0.012, 0);      // 车头在 cart 的原点
@@ -109,7 +113,7 @@ export default {
     bang.show(false);
     let bangT = 0;
     const layout = () => {
-      plate.position.set(plateS() * SCALE + 0.002, 0.015, 0);
+      plate.position.set((S.plateX ?? plateS() * SCALE) + 0.002, 0.015, 0);      // 拖的时候跟着手走
       plate.rotation.z = bangT > 0 ? Math.sin(bangT * 60) * 0.18 * bangT : 0;
       bang.loc(incline, plateS() * SCALE + 0.01, 0.05, 0).show(bangT > 0);
       cart.position.set(S.s * SCALE, 0, 0);
@@ -148,7 +152,10 @@ export default {
         onStart: (p) => { S.dragFrom = p?.x; S.dragged = false; },
         onDrag: (p) => { if (S.moving || S.timing) return; S.dragged = true; const x = clamp(p.x / SCALE, 0, LEN * 0.6); S.start = x > LEN / 4 ? LEN / 2 : 0; S.s = S.start; layout(); },
         onEnd: (moved) => { if (!moved || !S.dragged) release(); else status(S.start ? '小车放在了斜面<b>中点</b>（车头对着 40 cm）。' : '小车放在了斜面<b>顶端</b>（车头对着 0）。'); } },
-      { obj: plate, plane: 'xy', offset: 0, hint: '左右拖：放到斜面底端或中点', onDrag: (p) => { if (S.moving) return; S.plate = p.x / SCALE < LEN * 0.75 ? 'mid' : 'end'; layout(); } },
+      // 金属片跟着手沿斜面走，松手时放到离得近的那一处（中点或底端）
+      { obj: platePick, anchor: plate, keepOffset: true, plane: 'xy', offset: 0, hint: '左右拖：放到斜面底端或中点',
+        onDrag: (p) => { if (S.moving) return; S.plateX = clamp(p.x - 0.002, (LEN / 2) * SCALE - 0.02, LEN * SCALE); layout(); },
+        onEnd: () => { if (S.plateX == null) return; S.plate = S.plateX / SCALE < LEN * 0.75 ? 'mid' : 'end'; S.plateX = null; layout(); } },
     ], { tip: tag('', 'pill'), taps: [{ obj: ruler, hint: '点一下：凑近看刻度尺', onTap: () => { const x = plateS() * SCALE; const w = incline.localToWorld(new THREE.Vector3(x, 0, 0.03)); const l = group.worldToLocal(w); look([l.x - 0.03, l.y, l.z], [0, 0.6, 0.8], 0.16, () => back()); } }] });
     const watchPick = { down: (ray) => { if (ray.intersectObject(watch, true).length) { stopWatch(); return true; } return pointer.down(ray); }, move: (r) => pointer.move(r), up: (r) => pointer.up(r), items: pointer.items };
 
