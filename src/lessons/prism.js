@@ -5,6 +5,7 @@ import { seg, slider, readout, goals, note, h, buttons } from './kit/ui.js';
 import { canvasTex, thermometer } from './kit/props.js';
 import { OpticsScene, RayView, SPECTRUM, wavelengthColor, glassN } from './kit/optics.js';
 import { draggable, clamp, deg } from './kit/interact.js';
+import { drawBlurred } from './kit/blur.js';
 import { paint, inked, hull } from '../live/ink.js';
 
 const PY = 0.13;          // 三棱镜中心高度
@@ -149,10 +150,7 @@ export default {
         const top = y2p(Math.max(...ys)), bot = y2p(Math.min(...ys));
         const grd = g.createLinearGradient(0, top, 0, bot);
         SPECTRUM.forEach((sp, i) => grd.addColorStop(i / (SPECTRUM.length - 1), '#' + wavelengthColor(sp.nm).getHexString()));
-        g.fillStyle = grd;
-        g.filter = 'blur(3px)';
-        g.fillRect(W * 0.2, top - 6, W * 0.6, bot - top + 12);
-        g.filter = 'none';
+        drawBlurred(g, 3, 0, top - 6, W, bot - top + 12, (c) => { c.translate(0, 6 - top); c.fillStyle = grd; c.fillRect(W * 0.2, top - 6, W * 0.6, bot - top + 12); });
       }
       sTex.needsUpdate = true;
       // 温度计读数：在色带上升温，红端外升得最多（红外线），紫端外几乎不变

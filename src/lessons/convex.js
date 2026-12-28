@@ -7,6 +7,7 @@ import { opticalBench, benchPost, lensMesh, screenBoard } from './kit/optics.js'
 import { describeImage } from './kit/lensbench.js';
 import { draggable, clamp } from './kit/interact.js';
 import { varyBox, qaFlow } from './kit/chemlesson.js';
+import { drawBlurred } from './kit/blur.js';
 import { paint, inked } from '../live/ink.js';
 
 const LEN = 1.0, LENS_X = 0.5, F = 0.1, H = 0.12;
@@ -151,10 +152,9 @@ export default {
         g.save();
         g.translate(W / 2, Hh / 2 - up * px);
         g.scale(1, -1);             // 光屏迎光面和光源朝向相反，两面的纹理横轴也相反
-        g.filter = `blur(${blurPx.toFixed(1)}px)`;
         // 纸板挡住透镜上半边：每一点的光只剩一半穿过透镜，像还完整，只是暗一半
         g.globalAlpha = Math.min(1, 1.3 / Math.max(0.6, m)) * (S.cover ? 0.5 : 1);
-        g.drawImage(ledTex.canvas, -size / 2, -size / 2, size, size);
+        drawBlurred(g, +blurPx.toFixed(1), -size / 2, -size / 2, size, size, (c) => c.drawImage(ledTex.canvas, 0, 0, size, size));
         g.restore();
       });
       const L = (x, y) => [group, x, y0 + y, 0.04];

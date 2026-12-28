@@ -5,6 +5,7 @@ import { seg, goals, note, h } from './kit/ui.js';
 import { OpticsScene, RayView, lensMesh } from './kit/optics.js';
 import { canvasTex } from './kit/props.js';
 import { clamp, draggable } from './kit/interact.js';
+import { drawBlurred } from './kit/blur.js';
 import { paint, polyline } from '../live/ink.js';
 
 const Y = 0.09;
@@ -143,10 +144,10 @@ export default {
       // 看到的样子
       const g = viewTex.canvas.getContext('2d');
       g.fillStyle = '#fff'; g.fillRect(0, 0, 256, 256);
-      g.filter = `blur(${Math.min(14, spread * 2500).toFixed(1)}px)`;
-      g.fillStyle = '#1d2433'; g.font = 'bold 120px "Times New Roman", serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
-      g.fillText('E', 128, 132);
-      g.filter = 'none';
+      drawBlurred(g, +Math.min(14, spread * 2500).toFixed(1), 0, 0, 256, 256, (c) => {
+        c.fillStyle = '#1d2433'; c.font = 'bold 120px "Times New Roman", serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+        c.fillText('E', 128, 132);
+      });
       viewTex.needsUpdate = true;
       if (G) {
         G.view.getContext('2d').drawImage(viewTex.canvas, 0, 0, 120, 120);

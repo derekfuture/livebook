@@ -7,6 +7,7 @@ import { varyBox } from './kit/chemlesson.js';
 import { candle, canvasTex } from './kit/props.js';
 import { RayView, drawFlame } from './kit/optics.js';
 import { draggable, clamp } from './kit/interact.js';
+import { blurred } from './kit/blur.js';
 import { paint, inked, polyline } from '../live/ink.js';
 
 const R = 0.045, L = 0.15;          // 罐子半径、长度（小孔在 x = 0，薄膜在 x = L）；“换个条件再试”里可以换长短不同的筒，薄膜到小孔的距离是 S.v
@@ -62,7 +63,6 @@ export default {
     can.add(bottom);
     // 罐口的薄膜（像画在上面，两面都看得见）
     const filmTex = canvasTex(512, 512, () => {});
-    const spotCanvas = Object.assign(document.createElement('canvas'), { width: 512, height: 512 });
     const film = new THREE.Mesh(new THREE.CircleGeometry(R * 0.98, 48), new THREE.MeshBasicMaterial({ map: filmTex, transparent: true, side: THREE.DoubleSide, depthWrite: false, toneMapped: false }));
     film.userData.noInk = true;
     film.rotation.y = Math.PI / 2;
@@ -99,6 +99,7 @@ export default {
     group.add(rays.group);
 
     const tU = tag('', 'pill'), tImg = tag('', 'pill'), tHole = tag('小孔', 'pill');
+    const spots = {};          // 孔开大以后那团光斑，留着反复用
     const S = { u: 0.12, v: L, hole: 0, shape: 0, shapes: new Set([0]), mMax: 0, mMin: 9, lean: 0, blowT: 0, pred: true };
     let G = null;
 
@@ -145,15 +146,20 @@ export default {
       const lean = S.lean;                      // 真实烛焰向 +z 歪的角度
       if (hr <= 0.004) drawFlame(g, W / 2, baseY, size, { invert: true, rot: -lean, blur: Math.max(0.6, blurPx), alpha: bright, wick: true });
       if (hr > 0.004) {          // 孔开大了：烛焰上每一点都在薄膜上落成一个和小孔一样形状的光斑（放大 1 + m 倍），许多光斑叠成一团
-        const o = spotCanvas.getContext('2d'); o.clearRect(0, 0, W, W); o.globalCompositeOperation = 'lighter';
-        const NA = 8, NB = 16, pts = [];          // 点不要太多：每个光斑的透明度太低时，8 位颜色取整会让颜色发红
-        for (let a = 0; a < NA; a++) for (let b = 0; b < NB; b++) {
-          const fy = FLAME_BOT + (FLAME_TOP - FLAME_BOT) * ((b + 0.5) / NB), hw = 0.0055 * Math.sin(Math.PI * Math.min(1, ((b + 0.5) / NB) * 1.15));      // 烛焰：下宽上尖
-          pts.push([(((a + 0.5) / NA) * 2 - 1) * hw, fy]);
+        const key = [m, bright, hr, S.shape].join();
+        if (spots.key !== key) {          // 和烛焰摇晃无关：没变就用留着的图。光斑很大很软，缩小到四分之一来画，看不出差别
+          const NA = 8, NB = 16, pts = [];          // 点不要太多：每个光斑的透明度太低时，8 位颜色取整会让颜色发红
+          for (let a = 0; a < NA; a++) for (let b = 0; b < NB; b++) {
+            const fy = FLAME_BOT + (FLAME_TOP - FLAME_BOT) * ((b + 0.5) / NB), hw = 0.0055 * Math.sin(Math.PI * Math.min(1, ((b + 0.5) / NB) * 1.15));      // 烛焰：下宽上尖
+            pts.push([(((a + 0.5) / NA) * 2 - 1) * hw, fy]);
+          }
+          spots.key = key;
+          spots.pic = blurred(4, W, W, (c) => {
+            c.globalCompositeOperation = 'lighter'; c.fillStyle = `rgba(255,186,96,${Math.min(0.2, (2.6 * bright) / pts.length)})`;
+            for (const [fx, fy] of pts) { holePath(c, W / 2 - fx * m * px, W / 2 + fy * m * px, hr * (1 + m) * px, S.shape); c.fill(); }
+          }, spots.pic?.canvas, 4);
         }
-        o.fillStyle = `rgba(255,186,96,${Math.min(0.2, (2.6 * bright) / pts.length)})`;
-        for (const [fx, fy] of pts) { holePath(o, W / 2 - fx * m * px, W / 2 + fy * m * px, hr * (1 + m) * px, S.shape); o.fill(); }
-        g.filter = 'blur(4px)'; g.drawImage(spotCanvas, 0, 0); g.filter = 'none';
+        spots.pic.put(g, 0, 0);
       }
       g.restore();
       filmTex.needsUpdate = true;
@@ -214,7 +220,7 @@ export default {
           if (!right) return ui.status('再凑近看看薄膜：烛焰尖朝哪边？灯芯在哪边？');
           rows.push(key);
           S.saw = true; layout();
-          tb.add([`${SHAPES[S.shape]}，${['针尖', '黄豆', '手指'][S.hole]}大`, Math.round(S.u * 100), Math.round(S.v * 100), `${m.toFixed(1)} 倍`, '倒立', hr > 0.004 ? '模糊' : '清楚']);
+          tb.add([`${SHAPES[S.shape]}，${['针尖', '黄豆', '手指'][S.hole]}大`, Math.round(S.u * 100), Math.round(S.v * 100), `${m.toFixed(1)} 倍`, '倒立', hr > 0.004 ? '模糊' : hr > 0.002 ? '有点模糊' : '清楚']);
           if (rows.length >= 3) G.goal.done('rec');
           ui.status(`记下了第 ${rows.length} 组。${rows.length < 3 ? '换个距离（或换个孔）再记一组。' : ''}`);
         };

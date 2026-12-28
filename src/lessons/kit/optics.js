@@ -6,6 +6,7 @@ import { LineSegmentsGeometry } from 'three/examples/jsm/lines/LineSegmentsGeome
 import { LineMaterial } from 'three/examples/jsm/lines/LineMaterial.js';
 import { paint, hull, inked, glassEdge, polyline } from '../../live/ink.js';
 import { canvasTex, glowTexture } from './props.js';
+import { blurred } from './blur.js';
 
 const V2 = (x, y) => ({ x, y });
 const sub = (a, b) => V2(a.x - b.x, a.y - b.y);
@@ -281,40 +282,35 @@ export function screenBoard({ w = 0.1, h = 0.09 } = {}) {
   return g;
 }
 
-/** 在 2D 画布上画一个烛焰（像），用于光屏上的成像。 */
+let kept = { key: '', layers: [] };
+/** 在 2D 画布上画一个烛焰（像），用于光屏上的成像。blur 是糊多少像素。 */
 export function drawFlame(c, cx, cy, size, { invert = false, blur = 0, alpha = 1, rot = 0, wick = false } = {}) {
   // 局部坐标：原点在烛焰底部，烛焰尖在 y = −100（invert 时翻到下方）
-  const shape = (k) => {
-    c.beginPath();
-    c.moveTo(0, -100 * k);
-    c.bezierCurveTo(16 * k, -70 * k, 30 * k, -44 * k, 28 * k, -22 * k);
-    c.arc(0, -22 * k, 28 * k, 0, Math.PI, false);
-    c.bezierCurveTo(-30 * k, -44 * k, -16 * k, -70 * k, 0, -100 * k);
-    c.closePath();
-  };
+  const s = size / 100, key = [size, blur, wick].join();
+  if (kept.key !== key) {          // 烛焰摇晃只是整朵绕着底部转：大小、模糊没变就用留着的图，不重算
+    const shape = (d, k) => {
+      d.beginPath();
+      d.moveTo(0, -100 * k);
+      d.bezierCurveTo(16 * k, -70 * k, 30 * k, -44 * k, 28 * k, -22 * k);
+      d.arc(0, -22 * k, 28 * k, 0, Math.PI, false);
+      d.bezierCurveTo(-30 * k, -44 * k, -16 * k, -70 * k, 0, -100 * k);
+      d.closePath(); d.fill();
+    };
+    const fill = (d, g, ...stops) => { for (const [at, col] of stops) g.addColorStop(at, col); d.fillStyle = g; };
+    const spot = (d, y, rx, ry) => { d.beginPath(); d.ellipse(0, y, rx, ry, 0, 0, Math.PI * 2); d.fill(); };
+    // 一层一层画，每层糊好了再叠上去：光是先散开，再在薄膜上相加的。[糊多少, 怎么叠, 透明度, 左右多宽, 从 y0 到 y1, 画什么]
+    const list = [
+      wick && [blur, 'lighter', 1, 25, -27, 7, (d) => { fill(d, d.createRadialGradient(0, -6, 2, 0, -10, 26), [0, 'rgba(90,140,255,.9)'], [1, 'rgba(90,140,255,0)']); spot(d, -10, 24, 16); }],          // 焰心底部的淡蓝色
+      [Math.hypot(blur, 15), 'lighter', 1, 31, -101, 7, (d) => { fill(d, d.createLinearGradient(0, 0, 0, -100), [0, 'rgba(255,150,40,.855)'], [0.6, 'rgba(255,150,40,.765)'], [1, 'rgba(255,150,40,.18)']); shape(d, 1); }],          // 外焰周围的光晕
+      [blur, 'lighter', 1, 31, -101, 7, (d) => { fill(d, d.createLinearGradient(0, 0, 0, -100), [0, 'rgba(255,170,60,.95)'], [0.6, 'rgba(255,120,30,.85)'], [1, 'rgba(255,90,20,.2)']); shape(d, 1); }],          // 外焰：橙色
+      [blur, 'lighter', 1, 20, -69, 0, (d) => { d.translate(0, -6); fill(d, d.createLinearGradient(0, 0, 0, -70), [0, 'rgba(255,255,235,1)'], [1, 'rgba(255,230,140,.2)']); shape(d, 0.62); }],          // 内焰：亮黄白
+      wick && [blur, 'source-over', 0.85, 4, -12, 8, (d) => { d.fillStyle = '#3a2a22'; spot(d, -2, 3.2, 9); }],          // 灯芯：焰心底部一小截暗的
+    ].filter(Boolean);
+    kept = { key, layers: list.map(([sigma, op, al, hw, y0, y1, paint], i) => ({ op, al, x: -hw * s, y: y0 * s, pic: blurred(sigma, 2 * hw * s, (y1 - y0) * s, (d) => { d.translate(hw * s, -y0 * s); d.scale(s, s); paint(d); }, kept.layers[i]?.pic.canvas) })) };
+  }
   c.save();
-  c.globalAlpha = alpha;
-  c.translate(cx, cy);
-  c.rotate(rot);
-  if (invert) c.scale(1, -1);
-  c.scale(size / 100, size / 100);
-  c.filter = blur > 0.5 ? `blur(${blur}px)` : 'none';
-  c.globalCompositeOperation = 'lighter';
-  // 焰心底部的淡蓝色
-  if (wick) { const b = c.createRadialGradient(0, -6, 2, 0, -10, 26); b.addColorStop(0, 'rgba(90,140,255,.9)'); b.addColorStop(1, 'rgba(90,140,255,0)'); c.fillStyle = b; c.beginPath(); c.ellipse(0, -10, 24, 16, 0, 0, Math.PI * 2); c.fill(); }
-  // 外焰：橙色，带一圈光晕
-  c.shadowColor = 'rgba(255,150,40,.9)'; c.shadowBlur = 30;
-  const outer = c.createLinearGradient(0, 0, 0, -100);
-  outer.addColorStop(0, 'rgba(255,170,60,.95)'); outer.addColorStop(0.6, 'rgba(255,120,30,.85)'); outer.addColorStop(1, 'rgba(255,90,20,.2)');
-  c.fillStyle = outer; shape(1); c.fill();
-  // 内焰：亮黄白
-  c.shadowBlur = 0;
-  c.translate(0, -6);
-  const inner = c.createLinearGradient(0, 0, 0, -70);
-  inner.addColorStop(0, 'rgba(255,255,235,1)'); inner.addColorStop(1, 'rgba(255,230,140,.2)');
-  c.fillStyle = inner; shape(0.62); c.fill();
-  // 灯芯：焰心底部一小截暗的
-  if (wick) { c.globalCompositeOperation = 'source-over'; c.globalAlpha = alpha * 0.85; c.fillStyle = '#3a2a22'; c.beginPath(); c.ellipse(0, 4, 3.2, 9, 0, 0, Math.PI * 2); c.fill(); }
+  c.translate(cx, cy); c.rotate(rot); if (invert) c.scale(1, -1);
+  for (const { op, al, x, y, pic } of kept.layers) { c.globalAlpha = alpha * al; c.globalCompositeOperation = op; pic.put(c, x, y); }
   c.restore();
 }
 
