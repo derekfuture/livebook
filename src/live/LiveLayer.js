@@ -55,11 +55,19 @@ export class LiveLayer {
 
   get isOpen() { return !!this.active; }
 
+  /** 等书停在这一页再摆活页。书正翻着、或者等代码的时候又被翻走了，这时左右页认不出来，活页会摆到书的右边外面去 */
+  async _pageReady(page) {
+    const { book } = this, leaf = book.leafForPage(page);
+    for (let i = 0; i < 1200 && (book.anim || book.current !== leaf); i++) {
+      if (!book.anim) book.turnTo(leaf);
+      await new Promise((r) => requestAnimationFrame(r));
+    }
+  }
+
   async open(spot) {
     if (this.active || this.opening) return;
     this.opening = true;
     const { book, stage, textures } = this;
-    const side = book.restSide(spot.page);          // 书还没翻完也要认得出左右页
     // spot.def：已经加载好的活页（地球目录这种不在课本某张图上的）。活页的代码拿不到（网站更新后开着的旧页面、断网）：
     // 不能一直卡在“正在打开”，不然哪张都打不开了；main.js 的 vite:preloadError 会自动刷新一次
     this.loadingId = spot.lesson; this.openError = null;
@@ -67,6 +75,8 @@ export class LiveLayer {
     try { def = spot.def || (await this.content.lessons[spot.lesson].load()).default; }
     catch (err) { this.opening = false; this.openError = err; throw err; }
     finally { this.loadingId = null; }
+    if (!spot.world && spot.page != null) await this._pageReady(spot.page);          // 地理的地球主探索自己安排翻书和打开的先后
+    const side = book.restSide(spot.page);          // 从地球上落下来时书还没翻完，也要认得出左右页
 
     const [x0, y0, x1, y1] = spot.bbox;
     const a = book.pageToWorld(spot.page, x0, y0, 0.002), b = book.pageToWorld(spot.page, x1, y1, 0.002);
