@@ -1,0 +1,64 @@
+.silk-trace button.silk-colors{gap:1.45em;color:#ffe6ae}
+.silk-trace .silk-colors:after{content:'';position:absolute;height:.95em;left:max(-1.6vw,-25px);top:calc(50% - .48em);border-left:1px solid #eed6aa80}
+dialog.shan-colors{
+  --dye-height:min(36vh,324px);width:min(882px,94vw);max-width:none;max-height:92vh;max-height:92dvh;overflow:auto;
+  border:1px solid #947d55;padding:clamp(14px,2.6vw,32px);margin:auto;color:#213d3b;
+  background:radial-gradient(ellipse at 32% 30%,#fffdf0a1,transparent 75%),#f4eddc;
+  box-shadow:inset 0 0 65px #a8762b10,0 15px 80px #0c1e2470;
+  font:400 15px/1.68 var(--serif);letter-spacing:.05em;overscroll-behavior:contain;touch-action:pan-y
+}
+.shan-colors::backdrop{background:#13241dc4}
+.shan-colors :is(button,summary){display:inline-flex;align-items:center;justify-content:center;min-height:38px;color:#8c3924;font:inherit;letter-spacing:.075em;background:none;border:none;cursor:pointer;padding:0}
+.shan-colors :is(button,summary):focus-visible{outline:2px solid #a54522;outline-offset:2px}
+.shan-colors header{display:flex;align-items:center;gap:16px;border-bottom:1px solid #75512346;padding-bottom:7px}
+.shan-colors header b{font:400 clamp(24px,3vw,32px)/1.3 VoyBrush,Jiang,var(--serif);letter-spacing:.13em}
+.shan-colors header span{font-size:13px;color:#766549}
+.shan-colors header button{margin-left:auto}
+.shan-colors .dye-table{display:grid;grid-template-columns:1.07fr 1fr;align-items:center;gap:5%;padding:22px 0}
+.shan-colors .dye-table section{min-width:0}
+.shan-colors figure{margin:0;line-height:0}
+.shan-colors canvas{display:block;margin:auto;width:100%;height:auto;max-height:var(--dye-height);object-fit:contain;cursor:crosshair}
+.shan-colors .dye-swatches{display:flex;gap:6px;padding:12px 0 3px}
+.shan-colors .dye-swatches button{display:grid;flex:1;justify-content:stretch;font-size:14px;gap:6px;color:#52492e;font-variant-numeric:tabular-nums;padding:5px 3px}
+.shan-colors .dye-swatches i{height:clamp(27px,4vh,42px);display:block;border-radius:2px}
+.shan-colors .dye-swatches button[aria-pressed=true]{color:#9d361c}
+.shan-colors .dye-swatches button[aria-pressed=true] i{outline:1.5px solid #a34027;outline-offset:2.5px}
+.shan-colors p{margin:0}
+.shan-colors .dye-table p{font-size:14px;color:#544d39;text-align:center}
+.shan-colors .dye-flower{display:block;width:100%;height:min(48vh,356px,40vw);margin:auto;overflow:visible;stroke:#866330;stroke-width:1.05;stroke-linejoin:round}
+.shan-colors .dye-flower g{cursor:pointer;outline:none;touch-action:manipulation}
+.shan-colors .dye-flower g:focus-visible{stroke:#ab351d;stroke-width:3}
+@media(hover:hover){.shan-colors .dye-flower g:hover{stroke:#a83a1b;stroke-width:2.4}}
+.shan-colors .dye-tools{display:flex;align-items:center;gap:15px;padding-top:10px}
+.shan-colors .dye-tools>div{flex:auto;font-size:13px;color:#51472f}
+.shan-colors .dye-tools>div>div{display:flex;align-items:center;gap:10px}
+.shan-colors .dye-tools i{display:flex;flex:auto;height:10px;background:#fffdf5;box-shadow:0 0 0 1px #876c3a3b}
+.shan-colors .dye-tools button:disabled{opacity:.42;cursor:default}
+.shan-colors details{border-top:1px solid #75512346;padding-top:6px}
+.shan-colors summary{list-style:none}
+.shan-colors summary::-webkit-details-marker{display:none}
+.shan-colors summary:after{content:'＋';margin-left:8px}
+.shan-colors details[open] summary:after{content:'－'}
+.shan-colors details p{margin-bottom:.65em}
+.shan-colors small{display:block;font-size:13px;color:#665a46}
+@media(max-width:680px) and (orientation:portrait){
+ dialog.shan-colors{width:94vw;max-height:94dvh;padding:12px 17px}
+ .shan-colors .dye-table{grid-template-columns:1fr;gap:13px;padding:14px 0 9px}
+ .shan-colors header{gap:10px}
+ .shan-colors canvas{--dye-height:22vh}
+ .shan-colors .dye-swatches{padding:8px 0 0}
+ .shan-colors .dye-swatches button{font-size:13px;gap:4px}
+ .shan-colors .dye-table p{font-size:13px}
+ .shan-colors .dye-flower{height:clamp(192px,33vh,74vw)}
+ .shan-colors .dye-tools{padding-top:4px}
+ .shan-colors details{padding-top:3px}
+}
+@media(max-height:520px) and (orientation:landscape){
+ dialog.shan-colors{padding:8px 20px;max-height:96dvh}
+ .shan-colors header{padding:0}
+ .shan-colors .dye-table{padding:8px 0}
+ .shan-colors .dye-flower{height:50vh}
+ .shan-colors .dye-swatches{padding:4px 0}
+ .shan-colors .dye-tools,.shan-colors details{padding-top:1px}
+ .shan-colors .dye-table p{font-size:12px}
+}

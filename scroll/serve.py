@@ -24,7 +24,7 @@ HOST = "127.0.0.1"
 SERVER_ID = b"astra-static-reader-v2"
 PAGES = {"index.html", "progress.html", "workshop.html", "city/index.html", "tide/index.html"}
 NOTICES = {
-    "books.md", "art/贾湖骨笛.md", "art/维港.md", "art/音乐考古.md", "art/纸影.md", "art/史前农耕.md", "art/方升.md", "art/观星.md", "art/流觞.md", "art/神龙本.md", "art/百坭.md", "art/近现代选材.md", "sound/诗词朗读核对.md", "art/SOURCES.md", "art/关沟.md", "sound/SOURCES.md",
+    "books.md", "art/贾湖骨笛.md", "art/蓝印花布.md", "art/园林花窗.md", "art/从工具到劳作.md", "art/小石潭记.md", "art/维港.md", "art/音乐考古.md", "art/纸影.md", "art/史前农耕.md", "art/方升.md", "art/观星.md", "art/流觞.md", "art/神龙本.md", "art/百坭.md", "art/近现代选材.md", "sound/诗词朗读核对.md", "art/SOURCES.md", "art/关沟.md", "sound/SOURCES.md",
     "expanse/浔阳·两把琵琶.md", "assets/OFL.txt", "expanse/OFL-ZhiMangXing.txt",
     "assets/THREE-LICENSE.txt", "textbooks/pdfjs/NOTICE.txt",
 }

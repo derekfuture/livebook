@@ -115,16 +115,16 @@ async function run(page){
         if(key==='banpo'&&!el.querySelector('.ff-leaves .ff-picture'))return null
         if(key==='harbourLights'&&!el.querySelector('[data-passage="together"] .bay-print'))return null
         return expected.lines.filter(([index])=>typeof index==='number').map(([index,,note])=>{
-          const {file,page}=BOOKS[key][index]
-          return {file,page,note}
+          const {file,page,pdf}=BOOKS[key][index]
+          return {file,page,pdf,note}
         })
       },key)
       assert.ok(notes,key+' missing evidence')
       const plates=body.locator('.shan-facsimile')
       assert.equal(await plates.count(),notes.length,key)
-      for(const [i,{file,page:folio,note}] of notes.entries()){
+      for(const [i,{file,page:folio,pdf,note}] of notes.entries()){
         const plate=plates.nth(i)
-        assert.equal(await plate.locator('small').textContent(),note+'　·　第 '+folio+' 页')
+        assert.equal(await plate.locator('small').textContent(),note+'　·　'+(folio?'第 '+folio+' 页':'PDF '+pdf))
         if(imported.get(file)){
           const img=plate.locator('img[src^="blob:"]:visible')
           assert.ok(await img.evaluate(async e=>{await e.decode();return e.naturalWidth>0}))

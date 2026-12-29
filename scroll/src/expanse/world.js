@@ -235,7 +235,11 @@ function create(name,x,y,z,range,factory){
  if(!factory?.prepare)zone.prepare=null
  zones.push(zone);return zone
 }
+if(window.ShanPassCamp)create('关下',16.9,5.47,-231.15,5,ShanPassCamp)
 if(window.ShanBorder)create('塞上',50,0,-225,109,ShanBorder.build)
+const dyeYard=window.ShanIndigoYard&&create('蓝印花布',2056.25,0,165.625,35,ShanIndigoYard)
+const pool=window.ShanStonePool&&create('小石潭',134.375,8.5,237.5,19,ShanStonePool)
+const garden=window.ShanGarden&&create('苏州园林',1312.5,0,-46.875,96,ShanGarden)
 const gusu=window.ShanGusu&&create('姑苏',1336,0,8,75,ShanGusu)
 const ya=window.ShanYa&&create('崖画',-1312.5,5.6,-50,57,ShanYa)
 const anji=window.ShanAnji&&create('洨河',-109.375,0,243.75,77,ShanAnji)
@@ -244,22 +248,31 @@ create('蒹葭',-960,0,125,55,(T,r)=>ShanReedbank(T,r,land))
 if(window.ShanStoneQin)create('石上知音',782,4,218,47,window.ShanStoneQin)
 const headland=window.ShanHeadland&&create('碣石',-820,0,265,119,window.ShanHeadland)
 const surf=window.ShanSurf&&create('海浪',-820,0,265,119,(T,r)=>ShanSurf(T,r,land,vision.river.material,headland?.model))
+const rice=window.ShanRiceField&&create('早稻田',1671.875,12,303.125,39,ShanRiceField.make)
+const loess=window.ShanLoess&&create('窑院',1581.25,38,-146.875,40,ShanLoess.make)
+if(window.ShanOxPlough)create('牛耕',-650,3.625,25,23,ShanOxPlough.make)
 create('莲塘',-638,0,107,55,window.ShanLotus)
 create('富春',941,0,78,65,(T,r)=>ShanFuchun(T,r,land,vision.river.material))
 create('驿站',803,2.7,0,80,window.ShanInn)
 create('金石',-1080,3,0,65,window.ShanBronze)
 const jiahu=window.ShanMarsh&&create('贾湖',-1524,0,143,44,ShanMarsh)
 const grain=window.ShanQinMarket&&create('秦市',-868,3.6,-51,24,window.ShanQinMarket)
-create('河西',-735,4,-88,92,window.ShanPass)
+const hexi=create('河西',-735,4,-88,92,window.ShanPass)
 if(window.ShanGorge)create('三峡',-112,0,-120,169,window.ShanGorge)
 if(window.ShanTorrent)create('悬泉',-112,0,-120,182,(T,r)=>ShanTorrent(T,r,land,vision.river.material))
 if(window.ShanChannel)create('轻舟',-112,0,-120,156,ShanChannel.stage)
 if(window.ShanSwitchback)create('关沟',scroll.pass,10.8,-94,71,ShanSwitchback.create)
+const lanternFair=window.ShanLampFair&&create('灯摊',1727.75,21.5,-101.55,4,ShanLampFair)
 const theatre=window.ShanShadow&&create('影戏',1724,21.5,-117,31,ShanShadow.build)
-if(window.ShanBeiping)create('北平',1522,4.5,-56,24,ShanBeiping)
+const beiping=window.ShanBeiping&&create('北平',1522,4.5,-56,24,ShanBeiping)
 if(window.ShanStreet)create('树荫街',scroll.street,4,-49,60,window.ShanStreet)
 create('新桥',scroll.bridge,1.7,0,230,window.ShanRail)
 const orchid=window.ShanOrchid&&create('兰亭',-302,0,139,46,ShanOrchid)
+const opera=window.ShanOpera&&create('社戏',1543.75,0,153.125,167,ShanOpera.build)
+const palace=window.ShanPalace&&create('外朝',1121.875,7.6,-243.75,78,ShanPalace)
+const kites=window.ShanKiteField&&create('春堤',1225,.94,425,28,ShanKiteField)
+const paperMill=window.ShanPaperMill&&create('纸坊',-759.375,.49,125,16,ShanPaperMill)
+const weaving=window.ShanWeaving&&create('织户',-337.5,5.38,-90.625,33,ShanWeaving)
 const grove=window.ShanOrchard&&create('橘林',1870,21,184,45,window.ShanOrchard)
 create('观天台',scroll.sky,38.03,-224,54,window.ShanObservatory)
 create('鹤楼',60,9,0,94,window.HeLou)
@@ -269,6 +282,7 @@ create('青绿',594,0,-65,104,(T,r)=>ShanBlueridge(T,r,land))
 create('汴京',410,0,0,183,window.ShanPort)
 const shop=window.ShanPrint&&create('印坊',382.263,1.15,30.64,22,window.ShanPrint)
 create('春江',32,0,315,61,(T,r)=>ShanEstuary(T,r,land))
+const glazeYard=window.ShanGlazeYard&&create('陶案',25.18,3.30,-81.62,2.4,ShanGlazeYard)
 create('渭城',12,3.3,-82,52,(T,r)=>ShanWeicheng(T,r,land))
 create('夜泊',184,0,130,60,window.ShanMaple)
 if(window.ShanNightMusic)create('夜宴',218,5,6,26,(T,r)=>ShanNightMusic(T,r,land))
@@ -357,6 +371,12 @@ function blocks(x,z){
 }
 const origin={x:131,z:62,span:378,yaw:.009,pitch:.031,seat:0}
 const focus=V(),probe=V()
+// Only the small-scale court uses this eye height and walking speed.
+// The transition ends in open country, well short of the other towns.
+function courtAt(x,z){
+ if(!palace||abs(x-palace.x)>=62||abs(z-palace.z)>=97)return 0
+ return ramp(62,33,abs(x-palace.x))*ramp(97,65,abs(z-palace.z))
+}
 function frame(state){
  const {x,z,span,yaw,pitch}=state
  const air=ramp(12,270,span),far=ramp(150,1200,span)
@@ -366,8 +386,20 @@ function frame(state){
  // Clear the tree crowns at the top of the slope before settling on
  // the footpath. Both wide and narrow screens use the same rise.
  const orchard=effect(x,z,1870,183,35,27)*ramp(4.6,12,span)*(1-ramp(21,43,span))
- const angle=.055+.225*orchard+roofs+.31*ramp(2,65,span)+.095*air+.117*far+overhead
- const tilt=angle-pitch*(1-far)
+ const court=courtAt(x,z)
+ const axis=court*(1-ramp(105,155,span))*ramp(10,39,span)
+ // The overhead study belongs to the chosen viewpoint. Panning through
+ // these same plots from either neighbouring era keeps a normal horizon.
+ const survey=state.survey?state.survey*ramp(50,13,hypot(x+1195,z+20.2))*ramp(8,26,span)*ramp(89,42,span):0
+ const gate=effect(x,z,1312.5,-40.625,12,8)*ramp(6,15,span)*(1-ramp(20,36,span))
+ const gardenRise=.55*effect(x,z,1312.5,-46.875,24,26)*ramp(4.6,14,span)*(1-ramp(35,69,span))+.55*gate
+ const pondRise=.64*effect(x,z,1300.5,-88.875,61,48)*ramp(8,38,span)*(1-ramp(93,163,span))
+ const slope=.055+gardenRise+pondRise+.595*axis+.225*orchard+roofs+.31*ramp(2,65,span)+.095*air+.117*far+overhead
+ const angle=slope+(1.34-slope)*survey
+ // Keep all three bands in view while the paper seams open.
+ const spread=span<2.04&&abs(x-1727.98)<.58&&abs(z+101.539)<.37?
+   (lanternFair?.model?.spread()||0)*ramp(2.04,1.18,span)*ramp(.37,.13,hypot(x-1727.98,z+101.539)):0
+ const tilt=angle-pitch*(1-far)-.12*spread
  const fov=55-air*18-far*19
  const dist=span/(2*Math.tan(fov*PI/360))
  const dx=sin(yaw),dz=cos(yaw)
@@ -380,19 +412,65 @@ function frame(state){
  // the aim point would build walkable terrain on every passing ridge.
  // Keep the separate clearance check under the camera at all scales.
  const g=span>=180?0:bridge?max(ground(x,z),ground(x,0)*(1-ramp(2.44,10,abs(z)))):ground(x,z,0,below)
- const targetH=g*near*orchard+(1-near)*(g*(1-ramp(40,180,span))+(.146-.108*far)*span+2.7*ramp(4,18,span))+(1.62-dist*sin(angle))*near
+ const standing=1.62-1.25*court*(1-ramp(4,12,span))
+ const aim=g*near*orchard+court*ramp(5,10,span)*near*(g+.18*span)+(1-near)*(g*(1-ramp(40,180,span))+(.146-.108*far)*span+2.7*ramp(4,18,span))+(standing-dist*sin(angle))*near
+ const targetH=aim+(g+.24-aim)*survey
  const bend=effect(x,z,-302,139,2.7,3.8)*(1-ramp(1.65,4.3,span))
- const reach=dist*cos(angle)*(1-.29*bend)
+ // At the drying mat, kneel and orbit the wet clay rather than the standing eye.
+ const kiln=ShanPlaces.coil
+ const kneel=span<2.85&&kiln.near(state,.73)?ramp(2.85,1.34,span)*ramp(.73,.15,hypot(x-kiln.x,z-kiln.z)):0
+ // Small woodwork sits below eye level. Blend only in the last
+ // handspan of the approach so the house and alley retain their lens.
+ const {joint,benches}=ShanPlaces
+ const studyKey=span<1.69&&benches&&Object.keys(benches).find(k=>ShanPlaces.nearBench(k,state,.55))
+ const base=studyKey?benches[studyKey]:joint
+ const bench=span<1.69?ramp(1.69,1.22,span)*ramp(.55,.12,hypot(x-base.x,z-base.z)):0
+ const mill=span<6&&abs(x-1578.3)<2&&abs(z+143.525)<2?ramp(6,3.8,span)*ramp(2,.46,hypot(x-1578.3,z+143.525)):0
+ // Lean over the water without pushing the eye out to the far bank.
+ const lean=span<8&&abs(x-134.375)<6?ramp(8,4.9,span)*ramp(6,1.3,hypot(x-134.375,z-237.5))*ramp(.42,.74,-pitch):0
+ const reach=dist*(cos(angle)+(kneel+bench+mill+lean)*(cos(tilt)-cos(angle)))*(1-.29*bend)
  const eyeX=x+dx*reach,eyeZ=z+dz*reach
  const parapet=state.overArch&&abs(eyeX-410)<18?(1-ramp(2.4,22,abs(eyeZ)))*
    (1-ramp(12,18,abs(eyeX-410)))*max((3.64+.61*ramp(5,13,span))*ramp(4.68,6.7,span),ground(eyeX,0))*state.overArch:0
- const above=max(targetH+dist*sin(angle),1.62+parapet,1.62+1.01*(state.rampDeck||0),1.62+ground(eyeX,eyeZ,Math.min(2.3,.075+.312*span),below),1.62+(estuary.model?.surface?.(eyeX,eyeZ)??0))
+ // A single overhanging floor. Looking out from the cave, the hilltop
+ // is the ceiling, not the floor. Blend back before leaving its doorway.
+ const room=abs(eyeX-1581.25)<1.7&&eyeZ<-146.875&&eyeZ>-153.3&&dz<-.82?
+   ramp(1.66,1.23,abs(eyeX-1581.25))*ramp(-153.3,-152.84,eyeZ)*ramp(-146.875,-147.28,eyeZ)*ramp(6.5,5.3,span):0
+ const above=max(targetH+dist*sin(angle),standing+parapet,standing+1.01*(state.rampDeck||0),standing+ground(eyeX,eyeZ,Math.min(2.3,.075+.312*span),below),standing+(estuary.model?.surface?.(eyeX,eyeZ)??0))
  // From the alley to a seat under the tree. Keep the shift local to the bench.
  const sit=effect(eyeX,eyeZ,1519.75,-51.89,2.4,1.94)*(1-ramp(4,7,span))
  // Lower the eye to a seated visitor looking down the running water.
  const camH=above-.43*sit-1.14*bend+((1.746-above)*ramp(0,.12,state.seat||0)*(1-ramp(1.3,4,span)))
- const eyeHeight=camH+((state.deckY??camH)-camH)*(state.onDeck||0)
- return {air,far,tilt,dist,fov,targetH,bend,eyeX,eyeY:eyeHeight+(state.lift||0)+4.53*(state.highWater||0),eyeZ,reach}
+ // The kite and the top of the waterwheel have elevated views.
+ // Walkers and boats passing underneath retain their normal eye height.
+ const loft=state.loft?max(ramp(10,2.6,hypot(x-1219.5,z-419))*ramp(9,2.7,span),
+   ramp(8,2,hypot(x+74.75,z-24.98))*ramp(10,5,span)):0
+ const deck=camH+((state.deckY??camH)-camH)*(state.onDeck||0)+kneel*(max(kiln.y+.105,kiln.y+.17+dist*sin(tilt))-camH)
+ const focusY=studyKey==='tenon'?.062:studyKey==='moonMold'?.041:studyKey==='hanTile'?.071:0
+ const deskEye=deck+bench*(max(base.y+.12,base.y+focusY+dist*sin(tilt))-deck)
+ const vesselEye=loft?deck+loft*max(0,state.loft-dist*sin(pitch-angle)-deck):deskEye
+ const underRoof=vesselEye+mill*(max(39.46,38.71+dist*sin(tilt))-vesselEye)+room*(39.62-vesselEye)
+ // At close range the camera travels on the same high terrace as the
+ // building. The normal river-level interpolation aims below the court.
+ const slopeView=abs(x-1581.25)<32&&abs(z+150)<35?
+   ramp(34,10,hypot(x-1581.25,z+150))*ramp(91,27,span)*ramp(5.12,7.7,span):0
+ let eyeHeight=underRoof+slopeView*max(0,g+1.56+dist*sin(tilt)-underRoof)
+ // Pass above the garden gate and the shop roofs before descending
+ // to the window. The standing-eye calculation normally cancels pitch.
+ if(gardenRise+pondRise>0)eyeHeight=max(eyeHeight,3.1+dist*sin(gardenRise+pondRise))
+ // Enter this basin from its shoulder. Lower the eye only when right
+ // beside the tied stem, with clearance for a free walk on the bund.
+ if(abs(x-1671.875)<41&&abs(z-303.125)<44){
+   const d=hypot(x-1671.875,z-303.125)
+   eyeHeight+=ramp(39,10,d)*ramp(96,33,span)*ramp(5,12,span)*max(0,g+.83+dist*sin(tilt)-eyeHeight)
+   eyeHeight+=ramp(2.78,1.24,span)*ramp(1.08,.23,d)*(12.931+dist*sin(tilt)-eyeHeight)
+ }
+ if(lean)eyeHeight+=lean*(8.19+dist*sin(tilt)-eyeHeight)
+ if(abs(x-130)<6&&abs(z-242)<6&&span<10){
+   const creek=ramp(5,1.3,hypot(x-129.95,z-241.9))*ramp(10,6,span)*ramp(.17,.38,-pitch)
+   eyeHeight+=creek*max(0,8.49+reach*Math.tan(Math.min(1.03,tilt))-eyeHeight)
+ }
+ return {air,far,tilt,dist,fov,targetH,bend,spread,survey,kneel,bench,studyKey,eyeX,eyeY:eyeHeight+(state.lift||0)+4.53*(state.highWater||0),eyeZ,reach}
 }
 const lens=ShanFraming(ShanPlaces,frame,zones)
 function pose(state,left,width,screenH,dpr=1,incline=0,aperture=1){
@@ -402,10 +480,43 @@ function pose(state,left,width,screenH,dpr=1,incline=0,aperture=1){
  if(span<200)for(const a of zones)if(!a.model&&hypot(x-a.x,z-a.z)<a.range&&detail(a,x,z,span)>0){
    if(state!==traveller||!a.relief||span<35)a.build()
  }
- const {air,far,tilt,dist,fov,targetH,bend,eyeX,eyeY,eyeZ}=frame(state)
- const {zoom,dx,dy}=lens(state,width/dpr,screenH*aperture/dpr)
+ const {air,far,tilt,dist,fov,targetH,bend,spread,survey,kneel,bench,studyKey,eyeX,eyeY,eyeZ}=frame(state)
+ const {zoom,dx,dy}=lens(state.fieldAim||state,width/dpr,screenH*aperture/dpr)
  const study=bend*(orchid?.model?.close()||0)
  camera.zoom=zoom*(1+study*Math.min(2.83,2.26*width/(screenH*aperture)))
+ // The table is lower than a standing eye. Focus on the cup without
+ // forcing the camera down through the near edge of the table.
+ if(span<2.34&&abs(x-16.96)<.8&&abs(z+231.06)<.8){
+   const low=ramp(-.3,-.66,pitch)*ramp(2.34,1.18,span)*ramp(.8,.12,hypot(x-16.96,z+231.06))
+   camera.zoom*=1+low*Math.min(3.45,3.26*width/(screenH*aperture))
+ }
+ // Give the clay study some room for the line of its head and feet.
+ if(span<2.3&&Math.abs(x-25.18)<1.2&&abs(z+81.62)<1.1){
+   const point=ramp(2.26,1.24,span)*ramp(.76,.17,hypot(abs(x-25.18)-.405,z+81.62))
+   camera.zoom*=1+point*Math.min(.71,1.01*width/(screenH*aperture))
+ }
+ // Resolve a 10 cm paper fold without putting the eye through the table.
+ if(span<2.04&&abs(x-1727.98)<1&&abs(z+101.75)<1){
+   const approach=ramp(2.04,1.18,span)*ramp(.76,.31,hypot(x-1727.98,z+101.75))
+   const leaf=ramp(.13,.37,abs(z+101.539))
+   camera.zoom*=1+approach*Math.min(1.12+1.35*leaf-.71*spread,(1.88+2.65*leaf)*width/(screenH*aperture))
+ }
+ if(bench){
+   const aspect=width/(screenH*aperture)
+   const site=studyKey&&ShanPlaces.benches[studyKey]
+   if(site){
+     // The street lens has already widened for portrait. Fit the object
+     // once, allowing space for both the withdrawn piece and its support.
+     const face=studyKey==='hanTile'?ramp(.76,.15,abs(yaw)):0
+     const close=Math.min(site.zoom+1.03*face,(site.fit+1.41*face)*aspect)
+     camera.zoom+=bench*(close-camera.zoom)
+   }else camera.zoom*=1+bench*Math.min(3.07,Math.max(.55,8.3*aspect-1))
+ }
+ if(span<2.1&&abs(x-1671.875)<1.08&&abs(z-303.125)<1.08){
+   const k=ramp(2.1,1.21,span)*ramp(1.08,.23,hypot(x-1671.875,z-303.125))
+   camera.zoom*=1+k*Math.min(.67,.7*width/(screenH*aperture))
+ }
+ if(kneel)camera.zoom*=1+.78*kneel
  camera.fov=fov
  camera.aspect=width/(screenH*aperture)
  camera.position.set(eyeX,eyeY,eyeZ)
@@ -453,10 +564,10 @@ function pose(state,left,width,screenH,dpr=1,incline=0,aperture=1){
  focus.set(x,targetH,z)
  const climate=ShanWeather.volume(x,z,span)
  climate.blueHour=harbour?.light(x,z,span)||0
- const night=max(.935*(climate.lantern||0),climate.passMoon*climate.border,climate.banquet,climate.springMoon,climate.cliff,climate.midnight,effect(x,z,-58,110,106,84)*(1-ramp(18,188,span)))
+ const night=max(climate.opera||0,.935*(climate.lantern||0),climate.passMoon*climate.border,climate.banquet,climate.springMoon,climate.cliff,climate.midnight,effect(x,z,-58,110,106,84)*(1-ramp(18,188,span)))
  // Keep the ridge, reflected sky, light and snowfall in the same winter.
  const snow=climate.pavilion
- return {left,width,height:screenH,aperture,travelling:state===traveller,hand:state.hand||null,contact:state.contact||0,highWater:(state.highWater||0)*climate.xiao,rise:state.rise||0,chill:state.chill||0,clearStream:state.clearStream||0,swell:state.swell||0,cosmos:state.cosmos||0,wet:state.wet||0,setting:state.setting||0,piece:state.piece,grasp:state.grasp||0,x,z,span,yaw,pitch,air,night,snow,focus,...climate}
+ return {left,width,height:screenH,aperture,travelling:state===traveller,hand:state.hand||null,contact:state.contact||0,highWater:(state.highWater||0)*climate.xiao,rise:state.rise||0,survey,chill:state.chill||0,clearStream:state.clearStream||0,swell:state.swell||0,cosmos:state.cosmos||0,wet:state.wet||0,setting:state.setting||0,piece:state.piece,grasp:state.grasp||0,x,z,span,yaw,pitch,air,night,snow,focus,...climate}
 }
 const shower=ShanWeather.shower(T,scene)
 function surfSound(t,{x,z,swell,span}){
@@ -471,6 +582,11 @@ function waterSound(t,{x,z}){
 // Test the sides of the actual lens, including the reflected bank. Keep a
 // generous envelope for enlarged landmarks and room to drag past the edge.
 function inRange(a,view,distance,margin=.07){
+ if(a===pool&&(view.span>190||distance>70+view.span*.8))return false
+ if(a===garden&&(view.span>540||distance>120+view.span*.86&&hypot(view.x-1300.5,view.z+96)>99+view.span*.86))return false
+ if(a===dyeYard&&(view.span>275||distance>74+view.span*.72))return false
+ if(a===rice&&(view.span>240||distance>105+view.span*.49))return false
+ if(a===loess&&(view.span>330||distance>165+view.span*.59))return false
  if(a===surf)return view.shore>.0001
  if(distance>=a.range+max(230,view.span*1.88))return false
  if(view.span<900||abs(view.yaw)>.01)return true
@@ -617,5 +733,5 @@ for(const start of Array.isArray(opening)?opening:opening?[opening]:[]){
    }
  }
 }
-return {vision,approach,theatre,orchid,grove,vessels,geese,countryside,decor,studio,hearth,shop,grain,jiahu,surfSound,waterSound,origin,render,frame,pose,ground,blocks,pick,project,zones,land,canvas}
+return {vision,approach,dyeYard,loess,hexi,theatre,noria:habitat?.noria,fieldInk:habitat?.fieldInk,beiping,glazeYard,lanternFair,orchid,palace,courtAt,kites,paperMill,weaving,grove,vessels,geese,countryside,decor,studio,hearth,shop,grain,jiahu,surfSound,waterSound,origin,render,frame,pose,ground,blocks,pick,project,zones,land,canvas}
 }

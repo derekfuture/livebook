@@ -113,26 +113,43 @@ window.ShanWestlake=function ShanWestlake(T,root,land,riverMaterial){
    b.branch([x,y-.65,z],[x,y+2.44,z],.215,bark,.032)
    for(let j=0;j<6;j++)b.oval(x,y+j*.344,z,.53-j*.079,.13,.53-j*.079,j===5?gilt:slate,6)
  }
- function temple(b,x,z,w,h){
-   const y=surface(x,z)
-   b.box(x,y-1.78,z,w*2.08,4.03,w*1.19,stone)
-   b.box(x,y+.24+h*.44,z,w*1.83,h*.88,w*.94,pale)
-   for(const s of pair){
-     b.box(x,y+h*.56,z+s*w*.49,w*1.79,h*.56,.081,ink)
-     for(let i=-3;i<=3;i++)b.box(x+i*w*.308,y+.18+h*.51,z+s*w*.53,.17,h*1.02,.17,red)
-     for(const end of pair){
-       b.cloth(6,4,(u,v)=>{
-         const dx=mix(w*.758,w*1.23,v)*(end>0?2*u-1:s),dz=w*.791*v*(end>0?s:2*u-1)
-         return [x+dx,y+h+.96*(1-v)**1.59+.31*pow(abs(2*u-1),6)*v*v,z+dz]
-       },slate,(u,v,i)=>i%2?.81:1.19)
+ // Keep the existing hillside footprints. The roofs share their hip
+ // corners; the light screens sit behind the posts, under the eaves.
+ function temple(b,x,z,w,h,upper=false){
+   const base=surface(x,z)
+   b.box(x,base-1.78,z,w*2.08,4.03,w*1.19,stone)
+   for(let level=0;level<=(upper?1:0);level++){
+     const y=base+.22+level*h,a=w*(level?.76:.92),d=a*.53
+     const top=y+h*(level?.76:.88),loft=upper&&!level
+     b.box(x,y,z,2*a+.22,.13,2*d+.24,bark)
+     b.box(x,(top+y)/2,z,2*a,top-y,2*d,0x372925)
+     for(const s of pair)for(const end of [false,true]){
+       const at=(u,v,r)=>end?[x+s*r,v,z+u]:[x+u,v,z+s*r]
+       const half=end?d:a,depth=end?a:d,bays=end?3:5
+       const panel=(l,r,low,high,offset,color)=>{
+         const f=depth+offset
+         b.plane(at(l,low,f),at(r,low,f),at(r,high,f),at(l,high,f),color)
+       }
+       panel(-half,half,y,y+.36,.022,pale)
+       panel(-half,half,top-.19,top,.025,0x95653e)
+       for(let i=0;i<=bays;i++){
+         const u=half*(2*i/bays-1)
+         panel(u-.052,u+.052,y,top,.082,lacquer)
+         if(i<bays&&i%2===0)panel(u+.06,u+2*half/bays-.06,y+.39,top-.3,.032,level?0xe5b56c:0xc3a378)
+       }
+       // A slim projecting skirt separates two storeys without carrying
+       // a second ridge through the upper floor.
+       const edge=(u,v)=>{
+         const t=2*u-1
+         const rx=mix(loft?a*.79:a-d,a+.97,v),rz=mix(loft?d*.79:0,d+.97,v)
+         const high=top+(loft?.21:1.08)*pow(1-v,1.6)+.35*pow(abs(t),5)*v*v
+         return end?at(t*rz,high,rx):at(t*rx,high,rz)
+       }
+       b.cloth(8,3,edge,slate,(u,v,i)=>(i%2?.77:1.1)*(.87+.19*v))
+       b.cloth(8,1,(u,v)=>{const p=edge(u,1);p[1]-=.115*v;return p},bark)
      }
-     b.box(x,y+h-.011,z+s*w*.75,w*2.42,.15,.13,bark)
+     if(!loft)b.box(x,top+1.09,z,2*(a-d)+.32,.15,.18,ink)
    }
-   for(const s of pair){
-     b.box(x+s*w*.925,y+h*.55,z,.066,h*.49,w*.88,0x5e4333)
-     for(let i=-2;i<=2;i++)b.box(x+s*w*.95,y+h*.56,z+i*w*.222,.093,h*.78,.085,red)
-   }
-   b.box(x,y+h+1,z,w*1.7,.17,.22,ink)
  }
  function shoreline(){
    const mountain=batch(),b=batch(),green=batch()
@@ -141,8 +158,8 @@ window.ShanWestlake=function ShanWestlake(T,root,land,riverMaterial){
    heightGrid=m.geometry.attributes.position
    m.castShadow=false
    pagoda(b,true)
-   const courts=[[-44,-15,3.4,2],[-49,-11,3.6,2.5],[-56,-10,2.7,2.1],
-    [-34,-18,2.5,1.9],[-27,-28,3.5,2.4],[-59,19,2.6,1.9],[-65,17,3.2,2.4],[-16,-31,3.1,2.2]]
+   const courts=[[-44,-15,3.4,2,true],[-49,-11,3.6,2.5],[-56,-10,2.7,2.1],
+    [-34,-18,2.5,1.9],[-27,-28,3.5,2.4,true],[-59,19,2.6,1.9],[-65,17,3.2,2.4],[-16,-31,3.1,2.2]]
    for(const p of courts)temple(b,...p)
    // Group trees in short ink-dark strokes, interrupted by pale buildings.
    for(let i=0;i<496;i++){

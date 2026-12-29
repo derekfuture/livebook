@@ -314,7 +314,13 @@ function indexPanel(body){
  }
  body.querySelector('.filters').onclick=e=>{if(e.target.closest('button')){params.filter=e.target.textContent;update();list.scrollTop=0}}
  body.querySelector('[data-do=clear]').onclick=()=>{input.value='';update();input.focus()}
- input.oninput=update;input.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)list.querySelector('button')?.click()}
+ input.oninput=update
+ input.onkeydown=e=>{
+   if(e.key!=='Enter'||e.isComposing)return
+   // Opening a dialog can focus its return button during this same keydown.
+   e.preventDefault()
+   list.querySelector('button')?.click()
+ }
  update();if(innerWidth>760)input.focus({preventScroll:true})
 }
 function lookThrough(key){
@@ -446,7 +452,7 @@ function dispatch(cmd){
  case 'recall':visit({type:'object',...desk[+arg]});break
  case 'expand':visit({type:'object',...snapshot().state.items[+arg]});break
  case 'obj':openWork(arg);break
- case 'site':ShanAddress.encounter(arg);break
+ case 'site':ShanAddress.encounter(arg,index);break
  case 'pathof':traceOf(arg);break
  case 'enter':{
    const from=snapshot();Atlas.enter(arg,()=>visit({type:'object',id:arg==='pipa'?'bower':arg==='snow'?'lake':arg},from,true));break
@@ -550,8 +556,12 @@ function fromURL(){
    if(id==='moon'&&params.get('listen')==='cadence'){
      return openLandscape(ShanAddress.destination(id,{cadence:true,reading:false}))
    }
+   if((id==='fuchun'||id==='qianli')&&params.has('compare')){
+     return openLandscape(ShanAddress.destination(id,{compare:params.get('compare')}))
+   }
    const view=ShanWaymark.decode(id,params)
    if(view)return openLandscape(view)
+   if(ShanAddress.studyAt(id,params.get('study')))return openLandscape({focus:id,study:params.get('study')})
    const authored=id==='all'||id==='unroll'||ShanCourse.eraId(id)>=0||Object.hasOwn(ShanPlaces.lookup,id)
    const work=!authored&&Object.hasOwn(DB,id)
    const where=work&&(['音','史'].includes(DB[id].kind)||DB[id].readingNote)?ShanAddress.destination(id):null

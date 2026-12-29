@@ -1,0 +1,21 @@
+.shan .history-leaves {margin:0 0 .85em;letter-spacing:.048em;line-height:1.8}
+.shan .history-leaves > [role=group]{display:flex;justify-content:space-between;border-bottom:1px solid #e9d8ae42;margin-bottom:.7em}
+.shan .history-leaves > [role=group] button,.shan .history-leaves .south-pages button{font:inherit;letter-spacing:.09em;color:#f2dfbd;min-height:42px;padding:0}
+.shan .history-leaves > [role=group] button{min-width:18%;border-bottom:2px solid transparent}
+.shan .history-leaves > [role=group] [aria-pressed=true]{border-color:#ffcb80!important;color:#ffda98}
+.shan .history-leaves button:focus-visible{outline:1px solid #fce7bf;outline-offset:-1px}
+.shan .history-leaves small,.shan .history-leaves figcaption{font-size:max(.81em,13px);color:#ebcc9f}
+.shan .history-leaves blockquote{margin:.13em 0 .68em;color:#fff8ee;font-size:1.08em}
+.shan .history-leaves em{color:#ffcf85;font-style:normal;border-bottom:1px solid #ffcc807d}
+.shan .history-leaves figure:not(.shan-water-drive){text-align:center;margin:0 auto .6em;max-width:330px}
+.shan .history-leaves svg{display:block;width:100%}
+.shan .history-leaves .south-pages{display:flex;gap:0 .8em;flex-wrap:wrap;margin-top:.4em}
+.shan .south-pages button{color:#bde0dc;font-size:max(.85em,14px);text-align:left}
+.shan .jian-kang{display:grid;grid-template-columns:1fr 2fr;text-align:center;margin:.4em 0 1em}
+.shan .jian-kang span:nth-child(-n+2){font-size:max(.8em,13px);color:#ffda98;border-bottom:1px solid #ebce9777}
+.shan .jian-kang span:nth-child(odd){border-right:1px solid #ebce9777}
+
+.shan .labour-reading [data-shan^="witness:"]{color:#ffda98}
+.shan .labour-reading summary{cursor:pointer;color:#ffda98;padding:.35em 0}
+.shan .labour-reading .shan-facsimile{display:block;width:100%;text-align:left}
+.shan .labour-reading .shan-water-drive{max-width:450px;text-align:center;margin:.4em auto .8em}

@@ -597,94 +597,7 @@ window.ShanWeicheng=function(T,root,land){
    const frame=group(fine,'系马柳下',horseX,.035,horseZ)
    frame.rotation.y=heading
    blocks.push([horseX-.75,horseX+.623,horseZ-1.192,horseZ+.85])
-   const body=batch(),neck=batch(),tail=batch()
-   const coat=0xb98e6a,haunch=0xad7a50,mane=0x463424,boot=0x51372a
-   function section(b,stations,c){
-     b.cloth(18,stations.length-1,(u,v,i,j)=>{
-       const [x,h,w,y]=stations[j]
-       return [x,h+cos(u*tau)*y,w*sin(u*tau)]
-     },c,u=>.841+.176*cos(tau*u))
-   }
-   section(body,[[-.955,1.15,.032,.022],[-.879,1.18,.167,.206],[-.744,1.187,.247,.281],
-     [-.57,1.187,.251,.295],[-.386,1.148,.197,.254],[-.25,1.103,.221,.258],
-     [-.019,1.106,.265,.306],[.205,1.125,.257,.352],[.46,1.174,.196,.339],
-     [.591,1.23,.13,.224],[.658,1.286,.046,.074]],coat)
-   for(const s of sides){
-     const leg=(stations,c)=>body.rings(stations.map(([x,y,r,d],i)=>[x,y,s*(.142+.009*sin(i)),r,d||r]),c,12)
-     for(const k of sides){
-       const front=k>0
-       const x=front?.48+.101*s:-.703-.073*s
-       leg([[x+.035,.001,.072,.058],[x+.028,.057,.071,.059],[x,.11,.039]],boot)
-       leg([[x,.08,.043],[x-.029,.157,.044],[x-.012,.367,.034],[x+.017*k,.491,.056],
-         [x+.027*k,.521,.051],[x+.034*k,.577,.041]],mane)
-       if(front)leg([[x+.032,.54,.043],[x+.015,.728,.061],[.381+.064*s,.926,.09],[.435,1.123,.143,.105],
-         [.423,1.316,.088,.064],[.429,1.377,.025]],haunch)
-       else leg([[x-.031,.54,.043],[x+.041,.713,.083],[x+.147,.866,.11],[-.606,1.063,.171,.106],
-         [-.672,1.177,.147,.084],[-.659,1.373,.032]],haunch)
-     }
-     const drape=(u,v)=>[-.454+.658*u,.973+.461*v+.145*(u-.431)**2,s*(.224+.067*u+.013*sin(v*PI)-.141*v**4)]
-     body.cloth(12,8,drape,0x8a3221,(u,v)=>.942+.121*cos(19*u+v))
-     for(const t of [.032,.088,.162])body.cord(line(9,u=>drape(u,t)),t<.1?.011:.005,t<.1?reed:lime)
-     body.cord([[.121,1.409,.13*s],[.126,1.291,.254*s],[.135,.977,.261*s],[.133,.839,.192*s],[.132,.801,0]],.019,old)
-     body.cord([[-.102,1.451,s*.155],[-.117,1.216,s*.302],[-.128,.966,s*.317]],.017,boot)
-     body.cord(line(14,t=>[-.137+.061*sin(t*tau),.921+.062*cos(t*tau),.317*s]),.008,bronze)
-     body.oval(-.566,1.295,.218*s,.139,.169,.101,old,12)
-     body.oval(-.573,1.389,.205*s,.166,.084,.127,elm,12)
-   }
-   body.oval(-.141,1.454,0,.322,.082,.22,boot,16)
-   for(const k of [-.396,.093])body.oval(k,1.494,0,.051,.131,.195,old,12)
-   body.branch([-.581,1.547,-.256],[-.581,1.547,.256],.089,reed,.089,12)
-   for(const s of sides){
-     body.oval(-.581,1.547,s*.253,.09,.089,.017,reed,12)
-     body.cord(line(23,t=>[-.581+.076*t*cos(2*t*tau),1.547+.076*t*sin(2*t*tau),s*.269]),.004,old)
-     body.cord(line(17,t=>[-.581+.098*cos(t*tau),1.547+.098*sin(t*tau),s*.157]),.012,boot)
-   }
-   solid(body,'鞍与鞯',frame,paint)
-   section(neck,[[-.137,-.041,.129,.146],[0,-.018,.158,.214],[.159,.067,.144,.206],
-     [.319,.143,.114,.166],[.467,.221,.102,.12],[.583,.218,.089,.094]],coat)
-   for(let j=0;j<26;j++){
-     const k=j/25,x=.604*k-.119,y=.173+.196*k+.026*sin(k*PI)
-     neck.cord([[x,y-.03,0],[x-.015,y+.044,.026],[x-.086,y-.025,.089],[x-.119,y-.139+.037*sin(j),.146]],.026,mane,.008,6)
-   }
-   section(neck,[[.383,.216,.062,.05],[.446,.172,.118,.153],[.567,.169,.128,.177],
-     [.659,.135,.101,.149],[.717,.053,.097,.118],[.816,-.048,.086,.104],[.848,-.083,.069,.066]],haunch)
-   neck.oval(.823,-.066,0,.102,.097,.098,boot,14)
-   for(const s of sides){
-     neck.cord([[.509,.268,.069*s],[.477,.364,.089*s],[.489,.467,.102*s]],.041,mane,.007,9)
-     neck.oval(.629,.198,.118*s,.022,.016,.01,ink,12)
-     neck.oval(.635,.202,.127*s,.005,.005,.004,lime,6)
-     neck.oval(.886,-.057,.079*s,.026,.016,.01,ink,7)
-     neck.cord([[.508,.314,.077*s],[.541,.144,.132*s],[.619,.083,.124*s],[.806,-.088,.101*s]],.011,old,.01,6)
-     neck.cord([[.484,.271,.082*s],[.482,.066,.109*s],[.499,.007,.064*s],[.525,-.015,0]],.014,boot)
-     neck.cord([[.809,-.085,.101*s],[.828,.029,.096*s],[.851,.055,0]],.013,oxblood)
-   }
-   neck.cord([[.462,.367,0],[.569,.336,.023],[.648,.256,.071]],.037,mane,.004,7)
-   neck.cord([[.652,.272,0],[.733,.172,0],[.809,.081,0]],.012,lime,.021,7)
-   const nod=solid(neck,'马首',frame,paint)
-   nod.position.set(.439,1.286,0)
-   for(let i=0;i<15;i++){
-     const a=tau*i/15
-     tail.cord([[0,0,0],[-.106,-.14,.069*sin(a)],[-.152+.053*cos(a),-.321,.063*sin(a)],
-       [-.163+.097*cos(a),-.857-.089*cos(i),.072*sin(a)]],.036,mane,.014,5)
-   }
-   const swish=solid(tail,'长尾',frame,paint)
-   swish.position.set(-.871,1.286,0)
-   const bridle=batch()
-   const anchor=new T.Vector3(-8.495,1.006,7.594).sub(frame.position).applyQuaternion(frame.quaternion.clone().invert())
-   bridle.cord(line(19,t=>tween([.823,-.084,-.098],anchor.toArray(),t)),.008,reed)
-   const rope=solid(bridle,'缰绳',frame,paint)
-   const a=rope.geometry.attributes.position
-   const hook=new T.Vector3()
-   return t=>{
-     nod.rotation.z=-.061+.087*cos(1.32*t)+.034*sin(t*2.51)
-     swish.rotation.x=.173*sin(1.815*t)+.169*cos(5*t)*max(sin(.766*t),0)**4
-     hook.set(.823,-.084,-.098).applyQuaternion(nod.quaternion).add(nod.position)
-     for(let i=0;i<a.count;i++){
-       const u=(Math.floor(i/12)+Math.floor(i%12/6))/19,q=i%6*tau/5
-       a.setXYZ(i,mix(hook.x,anchor.x,u)+.008*cos(q),mix(hook.y,anchor.y,u)-.273*sin(u*PI)+.008*sin(q),mix(hook.z,anchor.z,u))
-     }
-     a.needsUpdate=true
-   }
+   return ShanWeicheng.tether(T,frame,[-8.495,1.006,7.594],{batch,tween,mix,paint})
  }
  let last=0,start=-100
  function toast(t=last){start=t}
@@ -785,4 +698,102 @@ window.ShanWeicheng=function(T,root,land){
  }
  update(0,0,true)
  return {toast,update,blocks,floor}
+}
+
+// The same saddle and bridle in the two imagined Tang settings.
+// tiedAt is the actual knot, expressed in the frame's parent space.
+ShanWeicheng.tether=function(T,frame,tiedAt,brush){
+   'use strict'
+   const {batch,tween,mix,paint}=brush
+   const {sin,cos,max,PI}=Math,tau=PI*2,sides=[-1,1]
+   const line=(n,fn)=>Array.from({length:n+1},(_,i)=>fn(i/n,i))
+   const ink=0x2c2a28,old=0x53382d,elm=0x814e35,bronze=0xa87743,oxblood=0x92432b,reed=0xbe985c,lime=0xdac3a0
+   const body=batch(),neck=batch(),tail=batch()
+   const coat=0xb98e6a,haunch=0xad7a50,mane=0x463424,boot=0x51372a
+   function section(b,stations,c){
+     b.cloth(18,stations.length-1,(u,v,i,j)=>{
+       const [x,h,w,y]=stations[j]
+       return [x,h+cos(u*tau)*y,w*sin(u*tau)]
+     },c,u=>.841+.176*cos(tau*u))
+   }
+   section(body,[[-.955,1.15,.032,.022],[-.879,1.18,.167,.206],[-.744,1.187,.247,.281],
+     [-.57,1.187,.251,.295],[-.386,1.148,.197,.254],[-.25,1.103,.221,.258],
+     [-.019,1.106,.265,.306],[.205,1.125,.257,.352],[.46,1.174,.196,.339],
+     [.591,1.23,.13,.224],[.658,1.286,.046,.074]],coat)
+   for(const s of sides){
+     const leg=(stations,c)=>body.rings(stations.map(([x,y,r,d],i)=>[x,y,s*(.142+.009*sin(i)),r,d||r]),c,12)
+     for(const k of sides){
+       const front=k>0
+       const x=front?.48+.101*s:-.703-.073*s
+       leg([[x+.035,.001,.072,.058],[x+.028,.057,.071,.059],[x,.11,.039]],boot)
+       leg([[x,.08,.043],[x-.029,.157,.044],[x-.012,.367,.034],[x+.017*k,.491,.056],
+         [x+.027*k,.521,.051],[x+.034*k,.577,.041]],mane)
+       if(front)leg([[x+.032,.54,.043],[x+.015,.728,.061],[.381+.064*s,.926,.09],[.435,1.123,.143,.105],
+         [.423,1.316,.088,.064],[.429,1.377,.025]],haunch)
+       else leg([[x-.031,.54,.043],[x+.041,.713,.083],[x+.147,.866,.11],[-.606,1.063,.171,.106],
+         [-.672,1.177,.147,.084],[-.659,1.373,.032]],haunch)
+     }
+     const drape=(u,v)=>[-.454+.658*u,.973+.461*v+.145*(u-.431)**2,s*(.224+.067*u+.013*sin(v*PI)-.141*v**4)]
+     body.cloth(12,8,drape,0x8a3221,(u,v)=>.942+.121*cos(19*u+v))
+     for(const t of [.032,.088,.162])body.cord(line(9,u=>drape(u,t)),t<.1?.011:.005,t<.1?reed:lime)
+     body.cord([[.121,1.409,.13*s],[.126,1.291,.254*s],[.135,.977,.261*s],[.133,.839,.192*s],[.132,.801,0]],.019,old)
+     body.cord([[-.102,1.451,s*.155],[-.117,1.216,s*.302],[-.128,.966,s*.317]],.017,boot)
+     body.cord(line(14,t=>[-.137+.061*sin(t*tau),.921+.062*cos(t*tau),.317*s]),.008,bronze)
+     body.oval(-.566,1.295,.218*s,.139,.169,.101,old,12)
+     body.oval(-.573,1.389,.205*s,.166,.084,.127,elm,12)
+   }
+   body.oval(-.141,1.454,0,.322,.082,.22,boot,16)
+   for(const k of [-.396,.093])body.oval(k,1.494,0,.051,.131,.195,old,12)
+   body.branch([-.581,1.547,-.256],[-.581,1.547,.256],.089,reed,.089,12)
+   for(const s of sides){
+     body.oval(-.581,1.547,s*.253,.09,.089,.017,reed,12)
+     body.cord(line(23,t=>[-.581+.076*t*cos(2*t*tau),1.547+.076*t*sin(2*t*tau),s*.269]),.004,old)
+     body.cord(line(17,t=>[-.581+.098*cos(t*tau),1.547+.098*sin(t*tau),s*.157]),.012,boot)
+   }
+   body.finish('鞍与鞯',frame,paint)
+   section(neck,[[-.137,-.041,.129,.146],[0,-.018,.158,.214],[.159,.067,.144,.206],
+     [.319,.143,.114,.166],[.467,.221,.102,.12],[.583,.218,.089,.094]],coat)
+   for(let j=0;j<26;j++){
+     const k=j/25,x=.604*k-.119,y=.173+.196*k+.026*sin(k*PI)
+     neck.cord([[x,y-.03,0],[x-.015,y+.044,.026],[x-.086,y-.025,.089],[x-.119,y-.139+.037*sin(j),.146]],.026,mane,.008,6)
+   }
+   section(neck,[[.383,.216,.062,.05],[.446,.172,.118,.153],[.567,.169,.128,.177],
+     [.659,.135,.101,.149],[.717,.053,.097,.118],[.816,-.048,.086,.104],[.848,-.083,.069,.066]],haunch)
+   neck.oval(.823,-.066,0,.102,.097,.098,boot,14)
+   for(const s of sides){
+     neck.cord([[.509,.268,.069*s],[.477,.364,.089*s],[.489,.467,.102*s]],.041,mane,.007,9)
+     neck.oval(.629,.198,.118*s,.022,.016,.01,ink,12)
+     neck.oval(.635,.202,.127*s,.005,.005,.004,lime,6)
+     neck.oval(.886,-.057,.079*s,.026,.016,.01,ink,7)
+     neck.cord([[.508,.314,.077*s],[.541,.144,.132*s],[.619,.083,.124*s],[.806,-.088,.101*s]],.011,old,.01,6)
+     neck.cord([[.484,.271,.082*s],[.482,.066,.109*s],[.499,.007,.064*s],[.525,-.015,0]],.014,boot)
+     neck.cord([[.809,-.085,.101*s],[.828,.029,.096*s],[.851,.055,0]],.013,oxblood)
+   }
+   neck.cord([[.462,.367,0],[.569,.336,.023],[.648,.256,.071]],.037,mane,.004,7)
+   neck.cord([[.652,.272,0],[.733,.172,0],[.809,.081,0]],.012,lime,.021,7)
+   const nod=neck.finish('马首',frame,paint)
+   nod.position.set(.439,1.286,0)
+   for(let i=0;i<15;i++){
+     const a=tau*i/15
+     tail.cord([[0,0,0],[-.106,-.14,.069*sin(a)],[-.152+.053*cos(a),-.321,.063*sin(a)],
+       [-.163+.097*cos(a),-.857-.089*cos(i),.072*sin(a)]],.036,mane,.014,5)
+   }
+   const swish=tail.finish('长尾',frame,paint)
+   swish.position.set(-.871,1.286,0)
+   const bridle=batch()
+   const anchor=new T.Vector3(...tiedAt).sub(frame.position).applyQuaternion(frame.quaternion.clone().invert())
+   bridle.cord(line(19,t=>tween([.823,-.084,-.098],anchor.toArray(),t)),.008,reed)
+   const rope=bridle.finish('缰绳',frame,paint)
+   const a=rope.geometry.attributes.position
+   const hook=new T.Vector3()
+   return t=>{
+     nod.rotation.z=-.061+.087*cos(1.32*t)+.034*sin(t*2.51)
+     swish.rotation.x=.173*sin(1.815*t)+.169*cos(5*t)*max(sin(.766*t),0)**4
+     hook.set(.823,-.084,-.098).applyQuaternion(nod.quaternion).add(nod.position)
+     for(let i=0;i<a.count;i++){
+       const u=(Math.floor(i/12)+Math.floor(i%12/6))/19,q=i%6*tau/5
+       a.setXYZ(i,mix(hook.x,anchor.x,u)+.008*cos(q),mix(hook.y,anchor.y,u)-.273*sin(u*PI)+.008*sin(q),mix(hook.z,anchor.z,u))
+     }
+     a.needsUpdate=true
+   }
 }

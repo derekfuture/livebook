@@ -79,6 +79,8 @@ function catalogue(){
    assert.equal(links.recall({stamp,period:4})?.index,5,stamp+' omitted the Song copy')
  }
  assert.equal(links.recall({stamp:'redBank',choice:{id:'red'}})?.index,5)
+ assert.equal(links.recall({stamp:'westDyke',reading:'linan'}),undefined)
+ assert.equal(links.recall({stamp:'chaoBank',choice:{id:'langtaosha'}}),undefined)
  assert.ok(!links.recall({}))
  for(const key of ['constructor','__proto__','unknown']){
    assert.ok(!links.find(key,1))

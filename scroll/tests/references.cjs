@@ -43,7 +43,14 @@ async function verify(b){
    await t.click()
    titles.add(await p.locator('.thread-relation').textContent())
  }
- assert.equal(titles.size,6)
+ assert.equal(titles.size,await threads.count())
+ assert(titles.has('从甲骨到钟铭'))
+ assert(titles.has('诗中钟鼓与出土编钟'))
+ // Keep the chosen work through a textbook round-trip, even as more
+ // connections are added or earlier ones are placed before it.
+ const poem=p.locator('[data-thread][title*="关雎"]')
+ await poem.click()
+ const selected=await poem.getAttribute('data-thread')
  await tap('.thread-end .ref-turn')
  const art=await importBook(p,await p.evaluate(()=>BOOKS.fangsheng[4].file))
  await tap('.ref-page[data-do="page:fangsheng:4"]')
@@ -52,7 +59,7 @@ async function verify(b){
  assert.match(await p.locator('.folio-heading').innerText(),/美术[\s\S]*编钟铭文[\s\S]*13 页/)
  await tap('#bar [data-do=back]')
  await wait('.ref-leaves .ref-page')
- assert.equal(await p.locator('[data-thread][aria-pressed=true]').getAttribute('data-thread'),'5')
+ assert.equal(await p.locator('[data-thread][aria-pressed=true]').getAttribute('data-thread'),selected)
  await tap('.thread-end:last-child .ref-turn')
  assert.match(await p.locator('.ref-running').innerText(),/关雎/)
  await p.keyboard.press('Escape')

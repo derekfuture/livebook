@@ -13,7 +13,8 @@ const rows=Object.entries(books).flatMap(([owner,links])=>links.map((record,i)=>
   const {file,page,pdf,area,subject,title}=record
   const [stage,folder,,name]=file.split('/')
   assert(stages.includes(stage)&&subjects.includes(subject),file+' '+subject)
-  assert(Number.isInteger(pdf)&&pdf>0&&Number.isInteger(page)&&page>0,file+' '+title)
+  assert(Number.isInteger(pdf)&&pdf>0,file+' '+title)
+  assert(record.unnumbered===true ? !Object.hasOwn(record,'page') : Number.isInteger(page)&&page>0,file+' '+title)
   const [x,y,w,h]=area
   assert(area.length===4&&area.every(Number.isFinite)&&x>=0&&y>=0&&w>0&&h>0&&x+w<=100&&y+h<=100,title)
   // The reader expects the original array position, including on a shared page.
@@ -62,10 +63,11 @@ function index(){
     for(const [file,records] of volumes(data)){
       const links=[]
       for(const entries of pages(records).values()){
-        const {page,pdf}=entries[0]
+        const {page,pdf,unnumbered}=entries[0]
         assert(entries.every(b=>b.page===page),'Conflicting page numbers in '+file)
         const titles=entries.map(r=>'['+r.title.replaceAll('|','&#124;')+']('+r.url+')')
-        links.push(page+' · '+pdf+'　'+titles.join('／'))
+        const location=unnumbered===true?'无印刷页码 · PDF '+pdf:page+' · '+pdf
+        links.push(location+'　'+titles.join('／'))
       }
       lines.push('| `'+file+'` | '+links.join('<br>')+' |')
     }
@@ -74,7 +76,7 @@ function index(){
   return lines.join('\n').trimEnd()
 }
 if(process.argv.includes('--local')){
-  const dir=path.resolve(home,'../../教材库')
+  const dir=process.env.ASTRA_BOOKS?path.resolve(process.env.ASTRA_BOOKS,'..'):path.resolve(home,'../../教材库')
   const manifest=JSON.parse(fs.readFileSync(path.join(dir,'清单.json'),'utf8'))
   const known=new Map(manifest.books.map(record=>[record.path,record]))
   for(const file of volumes(rows).keys()){

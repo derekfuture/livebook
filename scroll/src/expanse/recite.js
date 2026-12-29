@@ -8,6 +8,13 @@ window.ShanRecite=(before,toast,stage)=>{
  // times in seconds. The recording supplies the actual start of each line.
  // A plain location may be used between the poem's clickable quotations.
  const phrasing={
+   stonePool:[
+     ['从小丘西行百二十步',1.6],['隔篁竹，闻水声，如鸣珮环',2.1],['伐竹取道，下见小潭，水尤清冽',3.4],
+     ['近岸，卷石底以出',2.7],['青树翠蔓，蒙络摇缀',2.6],
+     ['潭中鱼可百许头',3.2],['日光下澈，影布石上',2.3],['佁然不动',1.2],
+     ['潭西南而望，斗折蛇行',3.1],['其岸势犬牙差互',2.5],
+     ['坐潭上，四面竹树环合',4.1],['以其境过清',3.9],['同游者',6,'poolPath']
+   ],
    pipa:[
      ['浔阳江头',2],['忽闻水上',3.4],['移船相近',2.8],
      ['千呼万唤',2.6],['转轴拨弦',2],['低眉信手',2.5],['轻拢慢捻',2.1],
@@ -56,6 +63,13 @@ window.ShanRecite=(before,toast,stage)=>{
  }
  function tracking(p){
    return current?.page===p&&!!current?.shots&&!current.resume
+ }
+ // A gesture in a scene can share the recorded phrasing, including
+ // pause, seek and speed changes. The timing belongs to this edition.
+ function offset(p,key){
+   if(!tracking(p))return
+   const shot=current.shots.find(s=>s.cue?.key===key)
+   if(shot)return current.audio.currentTime-shot.ms/1000
  }
  function release(p){
    const s=current
@@ -271,5 +285,5 @@ window.ShanRecite=(before,toast,stage)=>{
    if(!s.button.isConnected||s.page.paper.inert||s.page.paper.hidden||window.Listening?.isPlaying()){stop();return false}
    return s.playing
  }
- return {controls,stop,toggle,point,tick,release,follow,tracking}
+ return {controls,stop,toggle,point,tick,release,follow,tracking,offset}
 }

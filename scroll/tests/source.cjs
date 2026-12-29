@@ -48,12 +48,18 @@ async function check(engine,width,height){
    const cases=[
      ['pipa',4,'poet','座中泣下'],['tao',1,'spring','既出'],['nut',2,'peach','细若蚊足'],
      ['red',2,'cliff','耳得之而为声'],['moon',2,'moon','斜月沉沉'],['snow',1,'fire','到亭上'],
-     ['west',0,'innRain','渭城朝雨']
+     ['west',0,'innRain','渭城朝雨'],
+     ['liangzhou',0,'jadeCup','葡萄美酒'],['liangzhou',1,'passHorse','欲饮琵琶'],
+     ['liangzhou',2,'passHorse','欲饮琵琶'],['liangzhou',3,'passHorse','欲饮琵琶'],
+     ['cunju',0,'kiteBank','草长莺飞'],['cunju',1,'kiteWillow','拂堤杨柳'],
+     ['linan',0,'westLake','山外青山'],['linan',1,'westDyke','暖风熏得'],['linan',2,'westLake','山外青山'],
+     ['langtaosha',0,'chaoBank','八月涛声'],
+     ['mulan',0,'loomHouse','唧唧复唧唧'],['mulan',1,'moonPass','万里赴戎机'],['mulan',2,'twoHares','双兔傍地走']
    ]
    for(const [id,i,place,words] of cases){
      const s=await viaBook(id,i)
      const view=(await shot()).state.views[0]
-     assert.equal(view.chosen,place,id);assert.equal(view.reading,id)
+     assert.equal(view.chosen,place,id);assert.equal(view.reading,id,id+':'+i)
      const at=await page.evaluate(()=>{
        const d=document.querySelector('.shan-fragments'),b=d.querySelector('[aria-current]')
        const area=d.getBoundingClientRect(),box=b?.getBoundingClientRect()
@@ -78,7 +84,128 @@ async function check(engine,width,height){
      assert.equal(out.type,'page');assert.equal(out.id,s.id)
      assert.deepEqual(out.state,s.state)
    }
-   for(const [id,place,target,n] of [['silk','desert','caravan',3],['bells','metal','metal',1],['canal','ferry','barge',2],['post','inn','horse',1],['south','field','spring',1]]){
+   for(const i of [2,3]){
+     const src=await viaBook('silk',i)
+     const view=(await shot()).state.views[0]
+     assert.equal(view.chosen,'desert')
+     assert.equal(view.reading,'silk')
+     const frame=loc('.shan-facsimile'+key('entry:silk.'+i))
+     if(imported)await frame.locator('img[src^="blob:"]:visible').evaluate(img=>img.decode())
+     const visible=await frame.evaluate(el=>{
+       const box=el.getBoundingClientRect(),pane=el.parentElement.getBoundingClientRect()
+       return box.bottom>pane.top&&box.top<pane.bottom
+     })
+     assert(visible,'music mural out of view '+i)
+     await touch(key('back'));await loaded()
+     assert.deepEqual((await shot()).state,src.state)
+   }
+   for(const [offset,site] of ['kiteFace','kiteBack','kiteBack','kiteFace'].entries()){
+     const src=await viaBook('cunju',offset+2)
+     const v=(await shot()).state.views[0]
+     assert.equal(v.chosen,site)
+     assert(v.at.loft>8)
+     await touch(key('back'));await loaded()
+     assert.deepEqual((await shot()).state,src.state)
+   }
+   for(const [i,site] of ['coilSide','coilRim','coilSide','coilRim'].entries()){
+     const src=await viaBook('coilPot',i)
+     assert.equal((await shot()).state.views[0].chosen,site)
+     await touch(key('coil:-1'))
+     assert.equal((await shot()).state.views[0].turns,140)
+     await touch(key('back'));await loaded()
+     assert.deepEqual((await shot()).state,src.state)
+   }
+   for(const [i,site] of ['springWindow','springWindow','springWindow','cutBird','cutBird'].entries()){
+     const src=await viaBook('paperCut',i)
+     assert.equal((await shot()).state.views[0].chosen,site)
+     await touch(key('back'));await loaded()
+     assert.deepEqual((await shot()).state,src.state)
+   }
+   for(const [i,site] of ['woodLock','woodSlots','woodLock','woodSlots','woodLock'].entries()){
+     const src=await viaBook('luban',i)
+     assert.equal((await shot()).state.views[0].chosen,site)
+     await touch(key('join:6'))
+     assert.equal((await shot()).state.views[0].lock,85)
+     await touch(key('back'));await loaded()
+     assert.deepEqual((await shot()).state,src.state)
+   }
+   for(const [i,site] of ['timberHouse','timberHouse','timberSide','timberSide','timberHouse'].entries()){
+     const src=await viaBook('woodFrame',i)
+     assert.equal((await shot()).state.views[0].chosen,site)
+     await touch(key('back'));await loaded()
+     assert.deepEqual((await shot()).state,src.state)
+   }
+   for(const [i,site] of ['fieldScript','fieldScript','fieldPath','fieldScript','fieldPath'].entries()){
+     const src=await viaBook('oracle',i)
+     const v=(await shot()).state.views[0]
+     assert.equal(v.chosen,site)
+     assert.equal(!!v.at.survey,site==='fieldScript')
+     await touch(key('back'));await loaded()
+     assert.deepEqual((await shot()).state,src.state)
+   }
+   for(const [i,site] of ['noriaBank','noriaScoop','noriaLip','noriaLip'].entries()){
+     const src=await viaBook('noria',i)
+     const v=(await shot()).state.views[0]
+     assert.equal(v.chosen,site)
+     if(site==='noriaLip')assert(v.at.loft>8)
+     await touch(key('back'));await loaded()
+     assert.deepEqual((await shot()).state,src.state)
+   }
+   for(const [i,site] of ['stripeCamel','stripeCamel','lozengeCamel','stripeCamel','lozengeCamel','lozengeCamel','stripeCamel','stripeCamel'].entries()){
+     const src=await viaBook('sancai',i)
+     assert.equal((await shot()).state.views[0].chosen,site)
+     await touch(key('back'));await loaded()
+     assert.deepEqual((await shot()).state,src.state)
+   }
+   for(const [i,site] of ['lampYard','lampLeaf','lampStar','lampStar','lampYard','lampYard','lampFish','lampFish'].entries()){
+     const src=await viaBook('paperLamp',i)
+     assert.equal((await shot()).state.views[0].chosen,site)
+     await touch(key('back'));await loaded()
+     assert.deepEqual((await shot()).state,src.state)
+   }
+   for(const [i,site] of ['paperPulp','paperDip','paperYard','paperYard','paperPulp','paperDip','paperDry'].entries()){
+     const src=await viaBook('paperMill',i)
+     assert.equal((await shot()).state.views[0].chosen,site)
+     await touch(key('back'));await loaded()
+     assert.deepEqual((await shot()).state,src.state)
+   }
+   for(const [i,site] of ['operaSail','operaBend','operaBow','operaWake','operaEcho'].entries()){
+     const src=await viaBook('opera',i)
+     assert.equal((await shot()).state.views[0].chosen,site)
+     await touch(key('back'));await loaded()
+     assert.deepEqual((await shot()).state,src.state)
+   }
+   await page.goto(base+'#shan/opera')
+   const story=loc('.shan-evidence')
+   await story.waitFor()
+   assert.equal(await story.getAttribute('aria-label'),'社戏小说导读')
+   for(const site of ['operaSail','operaBend','operaBow','operaWake','operaEcho']){
+     await touch(key('witness:'+site))
+     const v=(await shot()).state.views[0]
+     assert.equal(v.chosen,site)
+     assert.equal(v.reading,'opera')
+   }
+   for(const [i,site] of ['palace','goldWater','threeHalls','palace','goldWater','threeHalls','harmony','southGate'].entries()){
+     const src=await viaBook('palace',i)
+     assert.equal((await shot()).state.views[0].chosen,site)
+     await touch(key('back'));await loaded()
+     assert.deepEqual((await shot()).state,src.state)
+   }
+   for(const i of [0,1,2,3,4]){
+     const src=await viaBook('weave',i)
+     assert.equal((await shot()).state.views[0].chosen,'loom')
+     await touch(key('weft'))
+     await touch(key('back'));await loaded()
+     assert.deepEqual((await shot()).state,src.state)
+   }
+   for(const i of [3,4,5,6]){
+     const src=await viaBook('huoban',i)
+     await loc('.imprinting').waitFor()
+     assert.equal((await shot()).state.views[0].chosen,'press')
+     await touch(key('back'));await loaded()
+     assert.deepEqual((await shot()).state,src.state)
+   }
+   for(const [id,place,target,n] of [['silk','desert','caravan',11],['bells','metal','metal',1],['canal','ferry','barge',4],['post','inn','horse',1],['south','field','spring',1]]){
      const src=await viaBook(id,0)
      const ev=loc('.shan-evidence');await ev.waitFor()
      const proof=ev.locator('.shan-facsimile')
@@ -92,7 +219,7 @@ async function check(engine,width,height){
      assert.equal(from.state.views[0].chosen,target)
      assert.equal(from.state.views[0].reading,id)
      if(id==='silk'){
-       await touch('.shan-facsimile:last-of-type')
+       await touch('.shan-facsimile'+key('entry:silk.1'))
        await loaded()
        assert.equal((await shot()).entry,1)
        await page.keyboard.press('Escape');await ev.waitFor();await next()
@@ -103,7 +230,7 @@ async function check(engine,width,height){
      await touch(key('back'));await loaded()
      assert.deepEqual((await shot()).state,src.state)
    }
-   for(const [id,idx,track,place] of [['stream',0,'stream','pine'],['sun',0,'sun','innRain'],['pipa',2,'lute','player']]){
+   for(const [id,idx,track,place] of [['stream',0,'stream','pine'],['stream',1,'stream','pine'],['sun',0,'sun','innRain'],['pipa',2,'lute','player']]){
      const choice=await page.evaluate(id=>BOOKS[id].findIndex(a=>a.target==='lute'),id)
      const src=await viaBook(id,id==='pipa'?choice:idx)
      await loc(key('play:'+track)).waitFor()
@@ -112,6 +239,16 @@ async function check(engine,width,height){
      await touch(key('play:'+track))
      assert.equal(await page.evaluate(()=>Listening.isPlaying()),false)
      await touch(key('end'));await touch(key('back'));await loaded()
+     assert.deepEqual((await shot()).state,src.state)
+   }
+   for(const i of [6,7]){
+     const src=await viaBook('qingming',i)
+     await page.waitForSelector('.shan-art.open')
+     const art=(await shot()).state.art
+     assert.equal(art.id,'qingming')
+     const x=await page.evaluate(i=>BOOKS.qingming[i].focus[0],i)
+     assert(Math.abs(art.x-x)<.005,`page ${i} expected ${x} got ${art.x}`)
+     await touch(key('leave'));await touch(key('back'));await loaded()
      assert.deepEqual((await shot()).state,src.state)
    }
    const scroll=await viaBook('qingming',0)
@@ -137,12 +274,31 @@ async function check(engine,width,height){
    assert.equal((await shot()).state.art.full,false)
    await touch(key('leave'));await touch(key('back'));await loaded()
    assert.deepEqual((await shot()).state,scroll.state)
-   const q=await viaBook('qin',0)
-   assert.equal((await shot()).state.views[0].at.hand,'qin')
-   await touch(key('release'));await loaded()
-   assert.deepEqual((await shot()).state,q.state)
+   const tale=await viaBook('boya',4)
+   const rock=(await shot()).state.views[0]
+   assert.equal(rock.chosen,'qinRock')
+   assert.equal(rock.reading,'boya')
+   assert.match(await loc('.shan-fragments [aria-current]').textContent(),/汤汤乎若流水/)
+   await touch(key('back'));await loaded()
+   assert.deepEqual((await shot()).state,tale.state)
+   for(const [owner,n] of [['qin',0],['qin',2],['qin',3],['boya',5]]){
+     const q=await viaBook(owner,n)
+     assert.equal((await shot()).state.views[0].at.hand,'qin')
+     if(owner==='qin'&&n>=2){
+       // These pages now open the printed pentatonic scale. Return to the
+       // actual strings before checking their open pitches.
+       await loc('.five-tones[data-part="book"]').waitFor()
+       await touch(key('five:off'))
+       for(const [i,pitch] of ['F2','G2','A2','C3','D3'].entries()){
+         await touch(key('pluck:'+(i+2)))
+         assert.match(await loc('.wire-status').textContent(),new RegExp(pitch))
+       }
+     }
+     await touch(key('release'));await loaded()
+     assert.deepEqual((await shot()).state,q.state)
+   }
    assert.deepEqual(errors,[])
-   console.log('PASS',engine.name(),width,'7 passages, 5 histories, 3 recordings, scroll navigation, strings and return')
+   console.log('PASS',engine.name(),width,cases.length,'passages, 2 mural editions, 4 coil-pot links, 5 paper-cut links, 5 joinery links, 5 timber links, 5 pictograph links, 4 waterwheel links, 8 ceramic details, 8 lantern links, 4 kite details, 7 paper sources, 2 picture details, 5 opera passages, 8 palace pages, 5 weaving sources, 4 print sources, 5 histories, 4 recording links, scroll navigation, 4 instrument links and return')
  }finally{await browser.close()}
 }
 ;(async()=>{

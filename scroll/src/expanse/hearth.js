@@ -545,12 +545,15 @@ window.ShanHearth=function ShanHearth(T,root){
     }
   }
   function household(){
-    const P=[[-7.24,8.15,0,0],[-8.11,9.21,1,0],[-6.55,9.61,0,0],[-9.31,8.005,0,1],[-8.411,8.072,2,1],
+    const P=[[-7.24,8.15,0,0],[-8.11,9.21,1,0],[-6.55,9.61,0,2],[-9.31,8.005,0,1],[-8.411,8.072,2,1],
       [-10.93,7.142,1,0],[-7.786,7.327,0,0],[-9.44,9.401,2,1],[-10.84,2.332,0,0],[-10.227,2.035,1,0],
       [-2.121,-3.46,1,0],[2.22,-3.626,1,1],[4.21,-2.913,0,1],[8.657,.773,0,0],[11.71,1.366,2,0],[6.712,8.495,0,0]]
     for(let [x,z,k,a] of P){
       const r=R(.246,.411)
-      if(a)basket(x,0,z,r,true);else pot(x,0,z,r,k)
+      // The low fish basin replaces the jar nearest the edge of the mat.
+      if(a===2)shade(x,.035,z,.56,.55)
+      else if(a)basket(x,0,z,r,true)
+      else pot(x,0,z,r,k)
       block(x,z,1.71*r,1.71*r)
     }
     // Hand-rolled coils and a shallow drying mat.
@@ -738,6 +741,11 @@ window.ShanHearth=function ShanHearth(T,root){
       shade(0,y-.012,0,.39,.39)
     })
   }
+  const work=ShanPlaces.coil
+  const cx=work.x-root.position.x,cz=work.z-root.position.z
+  block(cx,cz,.46,.46)
+  plane(contact,cx,.036,cz,.67,.63,srgb,.82)
+  let coil
   const dynamic=new Map()
   for(let a of mats.values()){
     if(!a.i.length)continue
@@ -778,6 +786,12 @@ window.ShanHearth=function ShanHearth(T,root){
   let last=-1
   function update(t,dt,near=true,camera,hush,ride,view){
     clay?.update(t,camera,view)
+    const here=view&&view.span<12&&work.near(view,8)
+    if(here){
+      coil??=ShanCoil(T,root,work,weather)
+      coil.update(view.turns??work.start)
+    }
+    if(coil)coil.group.visible=!!here
     if(!near&&last>=0&&abs(t-last)<.142)return
     last=t
     if(near)dance(t)
@@ -812,5 +826,6 @@ window.ShanHearth=function ShanHearth(T,root){
   }
   update(0,0)
   return {update,floor:(x,z)=>abs(x)<=48&&abs(z)<=29?0:null,blocks,
+    pickCoil:(...args)=>coil?.pick(...args),
     lens:clay?.lens,pick:clay?.pick,item:clay?.item}
 }

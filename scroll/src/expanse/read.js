@@ -83,8 +83,15 @@ window.ShanRead=(()=>{
    const rows=Array.from(body.children)
    const row=rows.findLastIndex(r=>r.offsetTop<=mid)
    const item=rows[Math.max(0,row)]
+   const dye=body.querySelector('[data-pottery=paint]')?.dataset.view
    const aperture=body.querySelector('.shan-aperture')
+   const drive=body.querySelector('.shan-water-drive')
    return {y,h,w:body.clientWidth,...(aperture?{open:aperture.getAttribute('aria-expanded')==='true'}:{}),
+     ...(dye&&dye!=='both'?{dye}:{}),
+     ...(body.dataset?.labour?{labour:body.dataset.labour}:{}),
+     ...(body.dataset?.labour==='farm'&&body.querySelector('.labour-reading details[open]')?{fishing:true}:{}),
+     ...(drive?{drive:{mode:drive.dataset.mode,angle:+drive.querySelector('[role=slider]').getAttribute('aria-valuenow')}}:{}),
+     ...(body.dataset?.south?{south:body.dataset.south}:{}),
      ...(body.dataset?.farmLeaf?{farmLeaf:body.dataset.farmLeaf}:{}),
      ...(body.dataset?.energyYear?{energyYear:Number(body.dataset.energyYear)}:{}),
      row:Math.max(0,row),fraction:(mid-item.offsetTop)/Math.max(1,item.offsetHeight),end:y>0&&y+h>=body.scrollHeight-1}

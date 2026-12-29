@@ -4,36 +4,62 @@ const fs=require('node:fs')
 const path=require('node:path')
 const {pathToFileURL}=require('node:url')
 const {chromium,webkit}=require('playwright')
-const base='http://127.0.0.1:8763/'
+const base=process.env.ASTRA_URL||'http://127.0.0.1:8763/'
 const portable=pathToFileURL(process.env.ASTRA_GUIDE||path.resolve(__dirname,'../tools/previews/山河人间·教材清单.html')).href
-const library=path.resolve(__dirname,'../../../教材库/课本')
+const library=path.resolve(process.env.ASTRA_BOOKS||path.join(__dirname,'../../../教材库/课本'))
 
 // Follow the actual standalone catalogue links. A row marked ready must
 // lead to the corresponding activity, even without the user's book.
 async function readyLessons(p){
   await p.locator('[data-search-books]').click()
   const guide=p.locator('#book-guide')
-  const covered=[['原始农业与史前社会','banpo'],['皮影的生命力','yingxi'],
+  const covered=[['隋朝统一与灭亡','hanjia'],['原始农业与史前社会','banpo'],['皮影的生命力','yingxi'],
+    ['丝绸之路的开通与经营西域','silk'],['辽宋夏金元时期经济的繁荣','songTrade'],
+    ['书籍印刷与设计','jacket'],['纺织工艺','weft'],
+    ['阳关三叠','west','简谱'],['阳关三叠','west','五线谱'],
+    ['古代的生产工具与劳作','labour'],['中国五声调式','qin','简谱'],['中国五声调式','qin','五线谱'],
     ['中国音乐考古博物馆','music','简谱'],['中国音乐考古博物馆','music','五线谱']]
   for(const [title,id,notation] of covered){
     await guide.getByRole('searchbox').fill(title)
-    const row=guide.locator('.g-row.done').filter({hasText:title})
-    let link=id==='banpo'?row.locator('a[data-work="banpo"]'):row.locator('a[data-lesson-entry]')
+    const row=guide.locator(id==='hanjia'?'.g-row.part':'.g-row.done').filter({hasText:title})
+    let link=['banpo','labour'].includes(id)?row.locator('a[data-work="'+id+'"]'):row.locator('a[data-lesson-entry]')
     if(notation){
-      const key=await p.evaluate(n=>Textbooks.books.find(b=>b.subject==='音乐'&&b.title==='七年级上册'&&b.edition.includes(n)).key,notation)
+      const key=await p.evaluate(([n,t])=>Textbooks.books.find(b=>b.subject==='音乐'&&b.edition.includes(n)&&b.rows.some(r=>r.title.includes(t))).key,[notation,title])
       link=row.locator('a[data-lesson-entry="'+key+'"]')
-      assert.equal(new URL(await link.getAttribute('href'),p.url()).hash,'#shan/marshFlute?music=objects&book='+key)
+      assert.equal(new URL(await link.getAttribute('href'),p.url()).hash,id==='west'?await p.evaluate(()=>Textbooks.names.west[1]):id==='qin'?'#shan/playQin?five=book':'#shan/marshFlute?music=objects&book='+key)
     }
     if(id==='yingxi')assert.equal(await row.locator('a[data-work="yingxi"]').count(),1)
     const [scene]=await Promise.all([p.context().waitForEvent('page'),link.click()])
     try{
       const errors=[]
       scene.on('pageerror',e=>errors.push(e.message))
-      if(id==='banpo'){
+      if(id==='hanjia'){
+        await scene.locator('[data-shan="spot:pitLining"]:visible').click()
+        await scene.locator('[data-shan="spot:hanjia"]:visible').waitFor()
+      }else if(id==='jacket'||id==='weft'){
+        await scene.locator('dialog.shan-study[open] .shan-'+id).waitFor()
+        await scene.locator('dialog.shan-study [data-back]').click()
+        await scene.locator('[data-shan="'+(id==='weft'?'weft':'press:print')+'"]').first().waitFor()
+      }else if(id==='west'){
+        await scene.locator('.shan-qin-verse').waitFor()
+        assert.equal(await scene.evaluate(()=>snapshot().state.views[0].reading),'west')
+        assert.equal(await scene.locator('.shan-qin-verse button').count(),2)
+      }else if(id==='banpo'){
         await scene.locator('[data-farm="houses"]').click()
         await scene.locator('.ff-picture').click()
         await scene.locator('[data-farm-leaf="houses+"]').waitFor()
         assert.match(await scene.locator('.ff-leaves figcaption').innerText(),/干栏式/)
+      }else if(id==='silk'||id==='songTrade'){
+        await scene.locator('.shan-evidence').waitFor()
+        assert.equal(await scene.evaluate(()=>snapshot().state.views[0].reading),id)
+        const key=id==='silk'?'witness:hexiTrail':'beside:lane'
+        await scene.locator('[data-shan="'+key+'"]').waitFor()
+      }else if(id==='labour'){
+        await scene.locator('[data-labour-leaf="water"]').click()
+        await scene.locator('.shan-water-drive [role="slider"]').waitFor()
+      }else if(id==='qin'){
+        await scene.locator('.five-tones[data-part="book"] [data-shan="pitch:3"]').click()
+        assert.match(await scene.locator('.five-tones output').innerText(),/G4/)
       }else if(id==='yingxi'){
         await scene.locator('[data-shan="paperActor:swap"]').click()
         await scene.locator('[data-shan="paperActor:line"]').click()

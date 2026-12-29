@@ -108,21 +108,22 @@ async function check(engine,mobile){
    // Every location should offer both the local file picker and a usable
    // work in the scroll, even in a fresh profile without any textbooks.
    const items=await page.evaluate(()=>Object.entries(BOOKS).flatMap(([id,list])=>
-     list.map((b,i)=>({hash:'#book/'+id+'/'+i,title:b.title,n:b.page,key:[b.pdf,id,i].join('|'),
+     list.map((b,i)=>({hash:'#book/'+id+'/'+i,title:b.title,key:[b.pdf,id,i].join('|'),
+       source:(b.unnumbered===true?'':'教材第 '+b.page+' 页 · ')+'PDF '+b.pdf,
        next:b.alternate?.[1]==='page'?b.alternate[2]:null}))))
-   for(const {hash,title,n,key,next} of items){
+   for(const {hash,title,source,key,next} of items){
      await page.goto(src+hash)
      await page.waitForFunction(key=>document.querySelector('#folio-chapters')?.value===key&&
        document.querySelector('.folio-load')?.offsetWidth,key)
-     const ok=await page.evaluate(([t,n])=>{
+     const ok=await page.evaluate(([t,source])=>{
        const load=document.querySelector('.folio-load')
        const sheet=load.closest('.sheet'),s=sheet.getBoundingClientRect(),r=load.getBoundingClientRect()
        return document.querySelector('.folio-heading h1').textContent===t&&
-         document.querySelector('.folio-source').textContent.includes('教材第 '+n+' 页')&&
+         document.querySelector('.folio-source').textContent.replace(/\s+/g,' ').trim()===source&&
          !document.querySelector('.folio-print img[src]')&&
          r.top>=s.top-1&&r.bottom<=s.bottom+1&&sheet.scrollWidth<=sheet.clientWidth+1&&
          [...document.querySelectorAll('.folio-go button')].some(el=>el.offsetWidth&&!el.disabled)
-     },[title,n])
+     },[title,source])
      assert.ok(ok,hash+' '+title)
      if(next){
        await press('.folio-other')

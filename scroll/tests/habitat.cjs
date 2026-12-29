@@ -16,7 +16,7 @@ if(process.env.CHANNEL){
  script('src/expanse/channel.js')
  scope.ShanChannel=scope.window.ShanChannel
 }
-for(const file of ['src/vendor/lake-three.js','src/expanse/land.js','src/expanse/places.js','src/expanse/habitat.js'])script(file)
+for(const file of ['src/vendor/lake-three.js','src/expanse/land.js','src/expanse/places.js','src/expanse/field-writing.js','src/expanse/hanjia.js','src/expanse/habitat.js'])script(file)
 const {THREE:T,window:{ShanLand,ShanHabitat,ShanPlaces}}=scope
 const bridge=ShanPlaces.lookup.rail.pin[0]
 const scene=new T.Scene(),land=ShanLand(T,scene,{})
@@ -59,13 +59,24 @@ for(let i=0;i<8;i++){
  const ledge=probe.intersectObject(land.terrain,true)[0]
  assert(ledge&&towerDeck>ledge.point.y&&towerDeck-ledge.point.y<1.5,'Unsupported tower edge '+i)
 }
+// Garden relief must agree with the plan even under the bridge decks.
+// Check the sampled triangles, not just the analytic height function.
+const pond=(x,z)=>land.ground(1312.5+x,-46.875+z)
+assert(pond(-10,-61.5)>3&&pond(6.15,-63.5)>3,'Missing hill above the central pool')
+for(const [x,z] of [[-7.8,-47],[-1.36,-61.28],[-28,-33],[-29,-19],[-29.12,-13.53]]){
+ assert(pond(x,z)<0,'Waterway filled in at '+x+','+z)
+}
 // A continuous crossing on foot, including all three arch crowns. Keep this
 // below the vertical step threshold used by the keyboard/touch walking code.
 let previous=0
 for(let x=1041;x<=1339;x+=.25){
- const z=-113+.106*(x-1040)+12*Math.sin((x-1040)*.021)
+ const z=land.causewayZ(x)
+ if(x>=1262)assert(z< -118,'Causeway inside the garden at '+x)
  const height=habitat.floor(x,z)
  assert(Number.isFinite(height)&&height>1,'Gap in the causeway '+x)
+ if(x>=1262)for(const d of [-1.68,0,1.68]){
+   assert(land.ground(x,z+d)<height,'Snow path buried by the bank at '+x)
+ }
  if(previous)assert(Math.abs(height-previous)<1.48,'Unwalkable step '+x)
  assert(!habitat.blocks(x,z),'Blocked path '+x)
  previous=height
@@ -115,6 +126,23 @@ if(scope.ShanChannel){
    }
  }
 }
+// The study table occupies its own clearing. Other scenery must still
+// stay out. The boards, mat and grain only exist on the last approach.
+const study=ShanPlaces.lookup.hanjia
+const [sx,,sz]=study.pin
+const atPit=pitSpread=>habitat.update(0,.016,{x:sx,z:sz,span:2,pitSpread})
+assert(!landscape.getObjectByName('含嘉仓 · 木板'))
+atPit(0)
+const lining=['夯土与窖壁','碎烧土与黑灰','木板','草席与谷物'].map(n=>landscape.getObjectByName('含嘉仓 · '+n))
+for(const mesh of lining)assert(mesh?.visible&&mesh.position.y===0)
+atPit(1)
+for(let i=1;i<lining.length;i++)assert(lining[i].position.y>lining[i-1].position.y)
+atPit(0)
+for(const mesh of lining)assert.equal(mesh.position.y,0)
+for(const u of [-2.2,0,2.2])for(const v of [-1.64,0,1.64]){
+ const gap=9.68-land.ground(sx+u,sz+v)
+ assert(gap>=0&&gap<.08,'Detached deck at '+[u,v,gap])
+}
 const point=new T.Vector3()
 landscape.traverse(o=>{
  if(!o.isMesh)return
@@ -124,7 +152,9 @@ landscape.traverse(o=>{
  // Keep the authored boat lanes, musicians and landing stages clear.
  for(let i=0;i<g.attributes.position.count;i++){
    point.fromBufferAttribute(g.attributes.position,i).applyMatrix4(o.matrixWorld)
-   if(ShanPlaces.reserved(point.x,point.z))assert.fail('Occupied reserved space at '+o.name)
+   if(o.name.startsWith('含嘉仓 · ')){
+     assert(ShanPlaces.reserved(point.x,point.z)&&Math.abs(point.x-sx)<3.3&&Math.abs(point.z-sz)<2.6,o.name)
+   }else if(ShanPlaces.reserved(point.x,point.z))assert.fail('Occupied reserved space at '+o.name)
  }
  triangles+=g.index.count/3
 })
@@ -155,5 +185,98 @@ for(const [x,z,object] of [[-76,22,wheel],[-57,22,net],[-832,-41,caravan]]){
  const start=pose(0,x,z,object),later=pose(3,x,z,object)
  assert.notDeepEqual(later,start)
  assert.deepEqual(pose(0,x,z,object),start,'A second view must not advance time')
+}
+// A full scoop interval covers all 22 repeating positions. Use actual
+// terrain triangles and the emitted water, not nominal bank elevations.
+{
+ const {x,y,z}=wheel.position
+ const near=t=>habitat.update(t,1/60,{x,z,span:5})
+ near(0)
+ const stream=landscape.getObjectByName('筒口与水槽')
+ const pos=wheel.geometry.attributes.position,water=stream.geometry.attributes.position
+ let low=Infinity,clearance=Infinity
+ for(let sample=0;sample<=48;sample++){
+   near(2*Math.PI*sample/(22*.23*48))
+   wheel.updateMatrix()
+   for(let i=0;i<pos.count;i+=2){
+     point.fromBufferAttribute(pos,i).applyMatrix4(wheel.matrix)
+     if(point.y>2)continue
+     low=Math.min(low,point.y)
+     clearance=Math.min(clearance,point.y-land.ground(point.x,point.z))
+   }
+   let pouring=false,watering=false
+   const end=stream.geometry.drawRange.count/6*4
+   assert(end<=water.count)
+   for(let i=0;i<end;i++){
+     const u=water.getX(i),v=water.getZ(i),h=water.getY(i)
+     assert(Number.isFinite(u+v+h))
+     if(z+v<15.4&&h<1.72){
+       assert(Math.abs(h+y-habitat.floor(x+u,z+v))<.02,'Water missed the field')
+       watering=true
+     }
+     if(i%4===0&&v> -2.4&&h>3.14+.054*u+.1){
+       const next=i+2
+       if(next<end&&water.getY(next)<3.14+.054*water.getX(next)+.09){
+         const a=water.getX(next),b=water.getZ(next)
+         assert(a> -8.17&&a<1.42&&Math.abs(b+1.96)<.37,'Water missed the trough')
+       }
+       pouring=true
+     }
+   }
+   assert(watering&&pouring,'Interrupted water path')
+ }
+ assert(low<-.32&&clearance>.1,'Wheel must enter the water and clear the riverbed')
+ const stop=2.5
+ near(stop)
+ const angle=wheel.rotation.z
+ const positions=()=>water.array.slice(0,stream.geometry.drawRange.count/6*12)
+ const frozen=positions()
+ habitat.noria.toggle(stop)
+ near(stop+10)
+ assert.equal(habitat.noria.beat(stop+10),null)
+ assert.equal(wheel.rotation.z,angle)
+ assert.deepEqual(positions(),frozen)
+ habitat.noria.toggle(stop+10)
+ near(stop+10)
+ assert.equal(wheel.rotation.z,angle)
+ near(stop+10.1)
+ assert(wheel.rotation.z>angle)
+ habitat.update(stop+11,.016,{x,z,span:1900})
+ assert(!stream.visible&&!wheel.visible)
+}
+// Real bent edges are shared by neighbouring fields. In a fold the
+// second view must not inherit either the ink or the close-up ears.
+{
+ const station=ShanPlaces.pose(ShanPlaces.lookup.fieldScript.view)
+ assert.equal(scene.getObjectByName('沿田埂着墨'),undefined)
+ const sample=fieldMask=>{
+   habitat.update(1,.016,{...station,fieldMask})
+   const pen=scene.getObjectByName('沿田埂着墨')
+   const colour=pen.geometry.attributes.color
+   assert(pen.visible)
+   let n=0
+   for(let i=0;i<colour.count;i++)if(colour.getW(i)>0)n++
+   return n
+ }
+ const one=sample(1)
+ assert(one>0)
+ assert.equal(sample(3),one*7/4)
+ assert.equal(sample(15),one*3)
+ const pen=scene.getObjectByName('沿田埂着墨')
+ const eye=new T.PerspectiveCamera(55,1,.1,100)
+ eye.position.set(station.x,37,station.z)
+ eye.rotation.set(-Math.PI/2,station.yaw,0,'YXZ')
+ const bits=new Set()
+ for(const u of [.38,.62])for(const v of [.38,.62])bits.add(habitat.fieldInk.pick(eye,u,v))
+ assert.deepEqual([...bits].sort(),[1,2,4,8])
+ assert.equal(habitat.fieldInk.pick(eye,.01,.01),0)
+ habitat.update(2,.016,{...station,survey:0,fieldMask:15})
+ assert(!pen.visible)
+ habitat.update(3,.016,ShanPlaces.pose(ShanPlaces.lookup.fieldPath.view))
+ const ears=scene.getObjectByName('田间 · 风过谷穗')
+ assert(ears.visible&&!pen.visible)
+ assert(ears.geometry.index.count<3*42000)
+ habitat.update(3,.016,{...station,span:1450})
+ assert(!ears.visible&&!pen.visible)
 }
 console.log('Habitat passed.',ShanPlaces.spots.length,'authored targets,',triangles,'triangles. Per-view counts',counts)

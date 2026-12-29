@@ -263,6 +263,10 @@ body.zen .shan .shan-ink,body.zen .shan .shan-ink *{opacity:0!important;pointer-
 .shan .shan-proof .shan-thread{color:#ffdf99;gap:.45em;white-space:normal;text-align:left;line-height:1.4}
 .shan-proof .shan-thread:before{content:'';width:.42em;height:.42em;transform:rotate(45deg);background:#d87342;flex:none}
 .shan .shan-leaf .shan-byline b{font-size:1.38em}
+/* Keep both figures in view above the fold, including on a short phone. */
+.shan-leaf[data-leaf=willow] .shan-evidence{flex:1;container-type:size}
+.shan-leaf[data-leaf=willow] .shan-facsimile:first-child{margin-top:.25em}
+.shan-leaf[data-leaf=willow] .shan-facsimile:first-child span{margin:auto;max-width:max(100px,calc(66cqh - 1.85em))}
 .shan-leaf .shan-proof{gap:.55em}
 .shan-leaf .shan-proof span{letter-spacing:.04em}
 .shan .shan-leaf .shan-proof button{white-space:nowrap}
@@ -746,6 +750,9 @@ body.zen .shan-profile,.shan:is(.dipping,.reading) .shan-profile,
 .shan.stacked .shan-pane.reading-verse .shan-fragments{margin-top:.4em;padding-block:.45em}
 .shan-winds{display:flex;align-items:center;justify-content:flex-start;gap:1.6em;flex:none;margin-inline:1.35em .5em;color:#f7e7c5;font-size:max(.76em,13px);letter-spacing:.14em}
 .shan-winds span{opacity:.84}
+.shan-qin-verse{gap:clamp(.6em,4cqi,1.6em);letter-spacing:.05em;white-space:nowrap}
+.shan-qin-verse button{min-width:3.75em}
+@container(max-width:345px){.shan-winds.shan-qin-verse{gap:.56em;margin-inline:.7em .1em;letter-spacing:0}}
 .shan-winds button{min-height:40px}
 .shan-winds button:before{content:"";width:17px;height:15px;background:currentColor;clip-path:polygon(0 42%,8% 42%,8% 81%,0 81%,0 42%,30% 42%,30% 11%,39% 11%,39% 100%,30% 100%,30% 42%,61% 42%,61% 24%,70% 24%,70% 84%,61% 84%,61% 42%,92% 42%,92% 32%,100% 32%,100% 70%,92% 70%,92% 42%)}
 .shan-winds button[aria-pressed=true]{color:#ffdb8c}

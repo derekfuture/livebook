@@ -458,40 +458,218 @@ function actor(name,draw,pose,level=1){
  buf=prev
  return mesh
 }
+// 唐代筒车原理示意。尺寸、筒数、坡度和转速只为看清动作。
+// The low edge travels downstream (+x). A scoop's mouth leads its
+// capped end on the rising side and turns down just over the trough.
 function wheel(x,r){
- const z=bank(x)+2.35,y=r-.42
- clear(x,z-3,1.6*r,r+2)
+ // Keep the original survey line for the willow. Move just the axle
+ // out past the underwater shelf, clear of the bank on the rising side.
+ const z=bank(-76)+3.95,y=r-.42
+ const n=22,step=tau/n,speed=.23,mouth=r-.08
+ const left=-8.1725,lip=3.14,channel=-1.96
+ clear(-76,z-4.6,1.6*r,r+2)
+ clear(x-8.4125,20,.33,5.2)
  at(x,y,z)
- footprint(solids,2.12*r,3.22)
- for(const s of both){
-   for(const a of both)rod([a*2.65,-y-1.55,s*1.15],[0,.15,s*1.15],.31,timber,.22)
-   box(0,-.41,s*1.15,2.7,.36,.45,oak)
-   box(0,-1.7,s*1.15,3.74,.25,.35,timber)
+ footprint(solids,2.12*r,3.4)
+ // Posts reach the surveyed bed. Keep the near trestle outside the
+ // projecting mouths and the far one clear of both rims.
+ const bed=(u,v)=>H(x+u,z+v)-y-.32
+ for(const s of [-1.68,1.1]){
+   for(const a of both)rod([a*2.65,bed(a*2.65,s),s],[0,.12,s],.245,timber,.19)
+   box(0,-.43,s,2.3,.28,.4,oak)
+   box(0,-1.79,s,3.38,.21,.31,timber)
  }
- box(0,-.22,0,.44,.44,3.81,cedar)
- box(-r*.24,r*.57,-1.77,r*1.95,.28,.86,oak)
- for(const s of both)box(-r*.24,r*.63,-1.77+s*.42,r*1.95,.34,.13,timber)
- for(const a of [-1,.59]){
-   const u=a*r
-   box(u,-r-.5,-1.77,.38,r*1.57+.58,.38,cedar)
-   rod([u-1,r*.57,-1.76],[u,r*.57-1,-1.76],.17,timber)
- }
- // Wooden wheel with two rim hoops, paddles and small skewed bamboo scoops.
- actor('筒车',()=>{
-   const count=22,p=(i,R,z)=>[R*sin(tau*i/count),R*cos(tau*i/count),z]
-   for(let i=0;i<count;i++){
-     const k=i%2===0
-     for(const s of both){
-       const depth=s*.64
-       rod(p(i,r*.88,depth),p(i+1,r*.88,depth),.13,timber)
-       rod(p(i,r,depth),p(i+1,r,depth),.105,oak)
-       rod(p(i+.28,.36,s*.45),p(i,r,depth),.091,k?oak:cedar,.063)
-     }
-     quad(p(i,r*.74,-.58),p(i,r*.74,.58),p(i+.1,r,.58),p(i+.1,r,-.58),oak)
-     rod(p(i+.02,r*.81,-.44),p(i+.28,r*1.02,-.98),.16,0xc58c44,.17,6)
+ rod([0,0,-2.07],[0,0,1.47],.185,cedar,.185,8)
+ // Open receiving trough and a gently falling wooden race to the bank.
+ // No water can reach the field by travelling through the axle.
+ const bevel=.054,top=u=>lip+bevel*u
+ function run(u0,v0,u1,v1,h0,h1,w){
+   const depth=.245,du=u1-u0,dv=v1-v0,len=hypot(du,dv)
+   const p=(end,d,h)=>[end?u1-d*dv/len:u0-d*dv/len,(end?h1:h0)+h,end?v1+d*du/len:v0+d*du/len]
+   const strip=(l,a,b,c,t)=>quad(p(0,l,a),p(1,l,a),p(1,b,c),p(0,b,c),t)
+   strip(-w,-.085,w,-.085,cedar)
+   strip(-w,.078,w,.078,0x66938b)
+   for(const s of both){
+     strip(s*w,-.085,s*w,depth,oak)
+     strip(s*w,depth,s*(w+.058),depth,timber)
+     strip(s*(w+.058),depth,s*(w+.058),-.085,cedar)
    }
-   rod([0,0,-1],[0,0,1],.62,cedar)
- },(m,t)=>{m.position.set(x,y,z);m.rotation.z=t*.23})
+ }
+ run(1.42,channel,left,channel,top(1.42),top(left),.37)
+ box(1.42,top(1.42)-.08,channel,.075,.33,.82,cedar)
+ for(const u of [left,-5.15,-2.53,1.23]){
+   const start=bed(u,channel)
+   box(u,start,channel,.245,top(u)-.08-start,.25,cedar)
+   box(u,top(u)-.24,channel,.33,.16,.94,timber)
+   rod([u+.82,top(u+.82)-.08,channel],[u,top(u)-1.13,channel],.102,oak)
+ }
+ const end=15.32-z,last=1.77
+ const head=top(left)
+ // Turn the open end onto the hillside. The inside of the bend is
+ // left open to the incoming water.
+ run(left-.24,channel-.37,left-.24,end,head,last,.24)
+ box(left-.24,head-.08,channel+.37,.57,.325,.068,cedar)
+ box(left-.51,head-.08,channel,.063,.325,.83,timber)
+ box(left-.24,head-.081,channel,.5,.155,.75,oak)
+ box(left-.24,head+.071,channel,.5,.009,.75,0x66938b)
+ for(const v of [channel-.55,mix(channel,end,.36),mix(channel,end,.68),end+.6]){
+   const h=mix(head,last,(v-channel+.37)/(end-channel+.37)),u=left-.24
+   const low=bed(u,v)
+   box(u,low,v,.22,h-.08-low,.245,cedar)
+   box(u,h-.24,v,.71,.16,.3,timber)
+   if(v>end+1.2)rod([u,h-.174,v-1.05],[u,h-1.36,v],.105,oak)
+   footprint(solids,.48,.5,true,u,v)
+ }
+ // Fill just the depression, below the actual lip of the bund.
+ home()
+ const saved=seed,level=6.31
+ clear(-82.8125,14.65,3.68,2.36)
+ const knot=(u,v)=>[u,H(u,v),v]
+ function water(triangle){
+   if(!triangle.some(([a,h,b])=>h<level&&inside(a,b)))return
+   const p=cut(triangle,1,level,-1)
+   if(p.length>2)poly(p.map(a=>[a[0],level,a[2]]),0x79927b,1+.08*sin(p[0][0]))
+ }
+ const grid=1.5625
+ const inside=(u,v)=>((u+82.8125+.17*sin(v*.75))/3.68)**2+((v-14.65)/2.36)**2<1.31
+ for(let u=-87.5;u<-78;u+=grid)for(let v=12.5;v<17;v+=grid){
+   const a=knot(u,v),b=knot(u+grid,v),c=knot(u+grid,v+grid),d=knot(u,v+grid)
+   water([a,d,b])
+   water([b,d,c])
+ }
+ indexArea(paths,-82.8125,14.65,3.68,2.36,(u,v)=>inside(u,v)&&H(u,v)<level?level:null)
+ detail(()=>{
+   for(let j=0;j<23;j++)for(let i=0;i<16;i++){
+     const u=-86.4+j*.342+R(-.04,.04),v=12.48+i*.34+.12*sin(j*.45)
+     if(!inside(u,v)||H(u,v)>level-.018||abs(u+82.8125)<.49&&v>14.5)continue
+     const tilt=.04+.045*sin(v*4+u*.8),tip=R(.14,.26)
+     for(let blade=-2;blade<=2;blade++){
+       const h=tip*R(.84,1.14),l=blade*.04+tilt
+       const colour=blade%2?0x9aa04c:0x69803f
+       const a=[u-.012+l*.25,level+h*.64,v-.022],b=[u+.012+l*.25,level+h*.64,v-.022]
+       quad([u-.014,level-.02,v],[u+.014,level-.02,v+.025],b,a,colour,.91)
+       poly([a,b,[u+l,level+h,v-.065]],colour,1.27)
+     }
+   }
+ })
+ seed=saved
+ let held=false,offset=0
+ const clock=t=>held?offset:t-offset
+ // Make the bamboo hollow: the dark lining stops at the back plug.
+ const wheel=actor('筒车',()=>{
+   const p=(a,R,v)=>[R*cos(a),R*sin(a),v]
+   for(let i=0;i<n;i++){
+     const a=step*i
+     for(const s of both){
+       const depth=s*.58
+       rod(p(a,r*.88,depth),p(a+step,r*.88,depth),.102,timber)
+       rod(p(a,r,depth),p(a+step,r,depth),.084,oak)
+       rod(p(a-.12,.36,s*.43),p(a,r,depth),.082,i%2?oak:cedar,.056)
+     }
+     quad(p(a-.018,r*.74,-.49),p(a-.018,r*.74,.51),p(a,r,.51),p(a,r,-.49),oak)
+     const A=p(a-.223,mouth,-.38),B=p(a,mouth,-1.27)
+     const axis=new T.Vector3().fromArray(B).sub(new T.Vector3().fromArray(A)).normalize()
+     const side=new T.Vector3(-axis.y,axis.x,0).normalize()
+     const up=new T.Vector3().crossVectors(axis,side)
+     function rim(t,R,j){
+       const d=tau*j/10,c=R*cos(d),s=R*sin(d)
+       return A.map((v,k)=>mix(v,B[k],t)+c*side.getComponent(k)+s*up.getComponent(k))
+     }
+     for(let j=0;j<10;j++){
+       const skin=(t0,R0,t1,R1,color,g=1)=>quad(rim(t0,R0,j),rim(t0,R0,j+1),rim(t1,R1,j+1),rim(t1,R1,j),color,g)
+       skin(0,.157,1,.17,i%3?0xc8964e:0xb88348,.9+j*.015)
+       skin(1,.17,1,.139,0xe6c079)
+       skin(1,.139,.065,.129,0x644626)
+       skin(0,.157,0,0,0x956a36)
+       skin(.065,.129,.065,0,0x352313)
+       skin(.15,.167,.194,.167,0x553b25)
+       skin(.828,.179,.861,.179,0x876036)
+     }
+     rod(p(a-.055,r*.88,-.58),p(a-.055,r-.16,-1.06),.05,timber)
+   }
+   rod([0,0,-.89],[0,0,.9],.49,cedar,.49,10)
+ },(m,t)=>{m.position.set(x,y,z);m.rotation.z=clock(t)*speed})
+ // Each strip samples the lip at its own release time. Even at a low
+ // frame rate, water already in flight cannot follow the next bucket.
+ let stream
+ const interval=step/speed
+ function waterfall(){
+   const g=new T.BufferGeometry(),maxQuads=96
+   const pos=new T.BufferAttribute(new Float32Array(maxQuads*12),3)
+   pos.setUsage(T.DynamicDrawUsage)
+   const indices=[]
+   for(let i=0;i<maxQuads*4;i+=4)indices.push(i,i+1,i+2,i,i+2,i+3)
+   g.setAttribute('position',pos);g.setIndex(indices)
+   const mesh=new T.Mesh(g,new T.MeshBasicMaterial({side:T.DoubleSide,
+     color:0xd1e8db,transparent:true,opacity:.72,depthWrite:false}))
+   mesh.name='筒口与水槽';mesh.position.set(x,y,z)
+   mesh.frustumCulled=false;root.add(mesh)
+   function animate(t){
+     let cursor=0
+     function fleck(a,b,c,w,h){
+       pos.setXYZ(cursor++,a-w,b,c)
+       pos.setXYZ(cursor++,a,b,c+h)
+       pos.setXYZ(cursor++,a+w,b,c)
+       pos.setXYZ(cursor++,a,b,c-h)
+     }
+     const phase=(t*speed-PI/2)/step
+     for(let k=floor(phase)-1;k<=floor(phase)+1;k++){
+       let start=true,u=0,h=0,d=0,half=0
+       for(let j=0;j<=19;j++){
+         const delay=j*.034,angle=(phase-k)*step-delay*speed
+         if(angle<-.153||angle>.22)continue
+         const c=cos(angle),s=sin(angle)
+         const a=-mouth*s-(speed*mouth+.72)*c*delay
+         const b=mouth*c-.136-(speed*mouth+.72)*s*delay-4.905*delay*delay
+         const v=-1.27-1.08*delay,water=top(a)+.08
+         const w=(.069-.056*delay)*sin((angle+.153)*PI/.373)
+         if(!start){
+           const low=max(water,b),q=w*.71
+           pos.setXYZ(cursor++,u-half,h,d-half)
+           pos.setXYZ(cursor++,u+half,h,d+half)
+           pos.setXYZ(cursor++,a+q,low,v+q)
+           pos.setXYZ(cursor++,a-q,low,v-q)
+           if(b<=water){fleck(a,water+.009,v,.105+w,.064+w);break}
+         }
+         u=a;h=b;d=v;half=w*.71;start=false
+       }
+     }
+     for(let j=0;j<16;j++){
+       const a=1.13-((t*1.41+j*.59)%(1.05-left))
+       fleck(a,top(a)+.083,channel+.13*sin(1.8*j+t),.10,.027)
+     }
+     for(let j=0;j<12;j++){
+       const v=channel-.45-((t*1.66+j*.745)%(channel-.57-end))
+       const h=mix(head,last,(v-channel+.37)/(end-channel+.37))
+       fleck(left-.24+.14*sin(1.4*j+t),h+.084,v,.026,.143)
+     }
+     // The open end discharges onto the upper plot, not into the slope.
+     for(let i=0;i<6;i++){
+       const u=left-.24+.053*(i-2.5),p=.21+.026*sin(i+t*9)
+       pos.setXYZ(cursor++,u-.028,last+.079,end)
+       pos.setXYZ(cursor++,u+.028,last+.079,end)
+       pos.setXYZ(cursor++,u+.021,level-y-.005,end-p)
+       pos.setXYZ(cursor++,u-.021,level-y-.005,end-p)
+     }
+     g.setDrawRange(0,cursor*1.5)
+     pos.needsUpdate=true
+   }
+   return {mesh,animate}
+ }
+ return {
+   held:()=>held,
+   toggle(t){offset=t-offset;held=!held},
+   beat:t=>held?null:floor((clock(t)-PI/(2*speed)-.2)/interval),
+   update(t,view){
+     if(!wheel.visible||view.span>58||hypot(x-view.x,z-view.z)>46){
+       if(stream)stream.mesh.visible=false
+       return
+     }
+     if(!stream)stream=waterfall()
+     stream.mesh.visible=true
+     stream.animate(clock(t))
+   }
+ }
 }
 function sampan(x,z,yaw){
  actor('泊舟',()=>{
@@ -873,16 +1051,67 @@ chapter('古刹与山田',()=>{
 // Later villages keep their own original palette and planting, independent
 // of the number of stones and terraces on the new reach.
 seed=821598671
+let noria
 chapter('江畔磨坊',()=>{
  for(const [x,z,w,d,a] of [[-54,-13,8,5.5,-.18],[-65,3,9,6.21,.14],[-57,-5,6.8,4.2,.133],[-66,-7,8,6.3,-.09],[-51,8,7,5,.27],[-42,3,7.1,5,-.11],[-46,-8,8.48,6.22,-.23],[-34,-6,6.2,4.87,.16],[-35,13,6.48,5,.27],[-23,10,8,5,.29],[-22,1,7,6,.26]]){
    homeLot(x,z,w,d,a,R()<.25?0:1,R(2.47,3.81),true)
  }
  stoneBank(-71,-62)
  stoneBank(-50,-11)
- wheel(-76,5.09)
+ noria=wheel(-74.4,5.09)
  landing(-58)
  const road=trail([[-73,14],[-66,11],[-60,15],[-52,14],[-43,11],[-38,7],[-32,4],[-29,-6],[-18,-12],[-7,-10]],1.89)
  carrier(road,.61);carrier(road,.27)
+})
+// An open study above the river, separate from the literary ferry.
+const pitLayers=[],studyX=173.4375
+chapter('含嘉仓 · 枫下展台',()=>{
+ const x=studyX
+ clear(x,0,3.82,3.62)
+ for(const u of both){
+   for(let i=0;i<9;i++){
+     const z=i*.48-1.94
+     const X=x+u*(2.63+.09*cos(3*i))
+     const y=H(X,z)
+     at(X,y,z,.27*sin(i))
+     oval(0,0,0,.28,.115+.06*cos(i*9),.28,0x807357)
+   }
+ }
+ at(x,9.68,0,PI)
+ detail(()=>{
+   for(const u of both){
+     for(const v of both){
+       box(2.13*u,-.68,1.52*v,.24,.54,.24,stone)
+       box(2.13*u,-.2,1.52*v,.19,.19,.19,cedar)
+     }
+     box(0,-.19,u*1.64,4.63,.13,.15,cedar)
+     box(u*2.23,-.19,0,.15,.13,3.54,cedar)
+   }
+   for(let i=-6;i<=6;i++)box(0,-.08,i*.276,4.7,.08,.273,0x78462c,.89+.04*cos(4*i))
+   for(const u of both){
+     box(1.15*u,0,0,.17,.07,1.31,cedar)
+     for(const v of both)box(u*1.15,.07,v*.5,.11,.54,.11,timber)
+     box(1.15*u,.17,0,.082,.083,1.09,timber)
+     box(0,.494,u*.53,2.36,.11,.046,cedar)
+   }
+   box(0,.595,0,2.68,.085,1.46,cedar)
+   box(0,.68,0,2.72,.026,1.49,0x905431)
+   box(0,.706,0,2.32,.05,1.23,0x192928)
+   box(0,.756,0,2.30,.009,1.22,0xae7b38)
+   box(0,.765,0,2.32,.037,1.23,0x273837)
+ },1)
+ detail(()=>{
+   for(const u of both){
+     box(0,.507,u*.557,2.15,.007,.005,0xa46a38)
+     for(const v of both){
+       box(1.15*u,.08,.5*v,.117,.032,.117,0xa97836)
+       box(1.15*u,.43,.5*v,.117,.018,.117,0xa97836)
+       rod([1.12*u,.36,.5*v],[.95*u,.54,.5*v],.035,timber)
+     }
+     box(0,.803,.582*u,2.23,.001,.005,0xd7a454)
+     box(1.111*u,.803,0,.005,.001,1.165,0xd7a454)
+   }
+ })
 })
 seed=22021723
 chapter('桑畦',()=>{
@@ -1104,6 +1333,7 @@ function bindingGrain(pt){
  worker(-1530.32,31.83,-1.08,.076,0x534438,false)
  seed=saved
 }
+const scriptPlots=[]
 let harvestPlot
 chapter('火塘外的稻粟',()=>{
  strips(-1553,35,4,5,14,7.94,.2,harvest,(i,j,pt)=>{if(i===3&&j===2)harvestPlot=pt})
@@ -1200,7 +1430,9 @@ chapter('江汉台榭',()=>{
  platform(-1134,-26,12.33,9.64,4.86,2)
  platform(-1042,-25,15.73,10.81,3.4,2)
  for(const p of [[-1131,-9,8.2,4.51,.65],[-1132,3,11.23,5.7,1.54],[-1128,16,9.21,5.49,1.27],[-1035,-8,8.52,5.24,1.5],[-1037,7,9.54,6.29,-1.57]])homeLot(...p,0)
- strips(-1196,-10,6,5,13.68,8.3,.19)
+ strips(-1196,-10,6,5,13.68,8.3,.19,harvest,(i,j,pt)=>{
+   if(i>=2&&i<4&&j<2)scriptPlots[2*j+i-2]=pt
+ })
  strips(-1176,31,4,3,13.33,7.69,-.18)
  trail([[-1080,27],[-1081,36],[-1079,42],[-1083,50]],3.44)
  landing(-1083)
@@ -1384,7 +1616,7 @@ function winterTree(x,y,z,k){
  home()
 }
 function causeway(){
- const z=x=>-113+.106*(x-1040)+12*sin((x-1040)*.021)
+ const z=land.causewayZ
  const arches=[[1087,4.3,2.32],[1190,8.6,4.27],[1256,5.6,3.08]]
  const area=x=>arches.reduce((a,b)=>abs(x-a[0])<abs(x-b[0])?a:b)
  const y=x=>{
@@ -1917,8 +2149,22 @@ function rig(item){
 }
 for(const item of moving)rig(item)
 thinForest()
+const fieldInk=window.ShanFieldWriting?.(T,root,scriptPlots)
 function update(t,dt,view,camera){
  const {x,z,span}=view
+ // Build the small section only on the final approach to the table.
+ if(!pitLayers.length&&window.ShanGranary&&span<86&&hypot(x-studyX,z)<46){
+   at(studyX,9.68,0,PI)
+   detail(()=>window.ShanGranary({quad,box,poly,rod,
+     finish(name){pitLayers.push(install(geometry(buf),'含嘉仓 · '+name,2))}
+   }))
+   home()
+ }
+ if(pitLayers.length){
+   // Each half of a folded scroll is drawn independently.
+   const gap=.088*(view.pitSpread||0)
+   pitLayers.forEach((mesh,i)=>{mesh.position.y=i*gap})
+ }
  // Preserve the original furrow at opening. Resolve the ears and bundle
  // joints only when this valley approaches the visible middle distance.
  if(harvestPlot&&span<560&&hypot(x+1532,z-33)<365){
@@ -1948,6 +2194,8 @@ function update(t,dt,view,camera){
    if(mesh.visible&&skin)skin()
    mesh.castShadow=mesh.visible&&span<160&&d<span+26
  }
+ fieldInk?.update(t,view)
+ noria.update(t,view)
 }
-return {update,floor:floorAt,blocks:blocked,eastLanding}
+return {update,floor:floorAt,blocks:blocked,eastLanding,noria,fieldInk}
 }

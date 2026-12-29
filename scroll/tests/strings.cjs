@@ -77,6 +77,19 @@ for(const [i,name,hz] of [[0,'A2',110],[1,'D3',146.8],[2,'E3',164.8],[3,'A3',220
   assert.equal(n.label,'缠老中子'[i]+'弦')
   assert.equal(+n.f.toFixed(1),hz)
 }
+// 四上《中国五声调式》以 C 为宫，卷中另以三弦散音 F 为宫。
+const five=[2,3,4,5,6].map(i=>note('qin',i))
+assert.deepEqual(five.map(n=>n.name),['F2','G2','A2','C3','D3'])
+assert.deepEqual(five.slice(1).map((n,i)=>Math.round(12*Math.log2(n.f/five[i].f))),[2,2,3,2])
 assert.equal(note('qin',0,'harmonic',.5).where,'七徽泛音')
 assert.equal(note('qin',0,'harmonic',7/8).where,'一徽泛音')
+require('../src/expanse/five-tones.js')
+for(const sr of [44100,48000])for(let i=0;i<=12;i++){
+ const n=window.ShanFive.reference(i),hz=440*2**((i-9)/12)
+ const heard=measure(wave(n,.8,.75,sr,7),hz,sr)
+ const cents=Math.abs(1200*Math.log2(heard/hz))
+ assert(cents<6,'Five tones '+n.name+' '+cents+' cents')
+ highest=Math.max(highest,cents)
+ voices++
+}
 console.log(voices+' rendered string sounds, maximum pitch error '+highest.toFixed(2)+' cents at 44.1/48 kHz.')

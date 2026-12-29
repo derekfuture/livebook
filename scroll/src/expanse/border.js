@@ -1,4 +1,4 @@
-// Two Tang poems, one painterly setting. No names or surveyed dimensions
+// Tang poems, one painterly setting. No names or surveyed dimensions
 // are inferred for the pass. z decreases from Weicheng into the mountains.
 window.ShanBorder=(()=>{
 'use strict'
@@ -308,12 +308,19 @@ const wash=`
      volume*=smoothstep(0.,.42,dy)*(1.-twilight)*smoothstep(.6,4.,flight);
      paperPass=mix(paperPass,vec3(.253,.158,.183)+.16*plume,.85*volume);
    }
+   // Keep the colour of the lit jade and wine instead of mapping
+   // the near table to the two tones of the far moonlit pass.
+   if(depthPass<7.){
+     float lamplight=1.-smoothstep(.57,2.81,length((p-vec3(16.9,6.2,-231.15))*vec3(1.,1.65,1.)));
+     float saddle=1.-smoothstep(.84,1.91,length(p-vec3(14.9,6.69,-234.19)));
+     paperPass=mix(paperPass,rawSea,max(lamplight*.88,saddle*.41)*(1.-smoothstep(3.,7.,depthPass)));
+   }
    rgb=mix(rgb,paperPass,sai.x);
  }
 `
 // Stay on the approach between sky, river and gate. In particular a
 // change of line should not send the visitor back above the whole valley.
-const sites=['border','sandRoad','longRiver','moonPass']
+const sites=['border','sandRoad','longRiver','moonPass','passFeast','jadeCup','passHorse']
 function transit(world,f,a,b){
  const left=world.frame(a),right=world.frame(b)
  if(Math.min(left.eyeZ,right.eyeZ)<-236.1||Math.max(a.span,b.span)>74)return

@@ -1,0 +1,32 @@
+.shan-pottery-study{
+ max-width:365px;margin:1.1em auto 1.4em;
+ font-size:max(.89em,14px);line-height:1.7;letter-spacing:.035em;text-wrap:pretty
+}
+.shan-pottery-study svg{display:block;width:100%;height:auto}
+.shan-pottery-study figcaption,.shan-pottery-study .pottery-pair{
+ font-size:max(.9em,13px);text-align:center;line-height:1.55
+}
+.shan-pottery-study figcaption{margin-top:.35em;color:#f5dfb3}
+.shan-pottery-study figcaption>*{display:block;margin-top:.5em;text-align:left;color:#fff6de;font-size:1.1em;line-height:1.7}
+.shan-pottery-study .pottery-pair{display:grid;grid-template-columns:1fr 1fr;gap:.46em;margin-top:.45em}
+.shan-pottery-study[data-view=white] .pottery-ink,
+.shan-pottery-study[data-view=ink] .pottery-white{display:none}
+.shan-pottery-study [role=group],.shan-pottery-study[data-pottery=note]{
+ display:flex;align-items:center;justify-content:space-evenly;gap:.25em;flex-wrap:wrap
+}
+.shan-pottery-study [role=group]{margin-top:.2em}
+.shan-pottery-study[data-pottery=note]{border-block:1px solid #e7c78f47;justify-content:space-between}
+.shan .shan-pottery-study :is(button,a){
+ display:inline-flex;align-items:center;justify-content:center;min-height:42px;min-width:42px;
+ font:inherit;color:inherit;letter-spacing:.06em;text-decoration:none;cursor:pointer;padding:0 .32em
+}
+.shan .shan-pottery-study :is([aria-pressed=true],a),.shan .shan-pottery-study[data-pottery=note] button{
+ color:#ffda8e;text-decoration:underline;text-underline-offset:.36em;text-decoration-thickness:1px
+}
+.shan .shan-pottery-study :is(button,a):hover{color:#fff4d1}
+.shan .shan-pottery-study :is(button,a):focus-visible{outline:1px solid #ffe298;outline-offset:1px}
+@container (max-width:660px){
+ .shan-pottery-study[data-pottery=paint] svg{max-height:14vh}
+ .shan-pottery-study[data-pottery=paint] figcaption{margin-top:0}
+ .shan-pottery-study[data-pottery=paint] output{margin-top:.16em}
+}

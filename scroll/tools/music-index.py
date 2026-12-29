@@ -18,6 +18,14 @@ OUTPUT = ROOT / "data/textbooks" / "music.json"
 # One link per existing book area, grouped by the actual curriculum activity.
 # Reference passages and related works do not by themselves complete a topic.
 MATERIALS = {
+    ("四年级上册", "中国五声调式"): (
+        ["qin:2"], [], "跟着课本唱五声，再到琴上拨三至七弦。换了宫音，哪两个相邻的音仍隔得最远？还可用自己搜集的音阶试音。"),
+    ("三年级上册", "丝绸之路敦煌舞"): (
+        ["silk:2", "liangzhou:2", "sancai:6"], [], "可对看壁画、载乐骆驼俑，读《隋书·音乐志》中的凉州与琵琶。未覆盖飞天舞姿。"),
+    ("三年级上册", "西安乐忆"): (
+        ["sancai:4"], [], "第 48 页忆唐乐。可从两幅骆驼俑照片观察乐人姿态，未收本课音乐。"),
+    ("一年级下册", "观灯"): (
+        ["paperLamp:6"], [], "可在鲤鱼灯下听辨开头两小节合成旋律，未覆盖全曲和锣鼓伴奏。"),
     ("一年级上册", "打击乐竞演"): (
         ["bells:3"], ["bells"], "可看曾侯乙编钟、试敲示意钟架，未收《楚商》录音。"),
     ("一年级上册", "彩排现场"): (
@@ -29,7 +37,7 @@ MATERIALS = {
     ("二年级上册", "中州古乐"): (
         ["jiahu:0"], [], "可试贾湖骨笛合成音，未收《原始狩猎图》录音。"),
     ("五年级上册", "阳关三叠"): (
-        [], ["sun", "west"], "可读王维送别诗，听古琴演奏节选。"),
+        ["sun:2", "west:3"], ["sun", "west"], "看戴敦邦画中的送别，在王维诗旁对听古琴的余韵和长句。听例为当代独奏节选。"),
     ("五年级上册", "东方之珠"): (
         ["harbourLights:3"], [], "在维港对照本册谱例、听辨乐段和节奏。原谱与歌曲录音自备。"),
     ("七年级上册", "中国音乐考古博物馆"): (
@@ -49,6 +57,13 @@ MATERIALS = {
 # Staff-notation scans have their own checked page areas. Keep work-only
 # references for the items whose staff-notation page has not been mapped.
 STAFF_AREAS = {
+    ("五年级上册", "阳关三叠"): ["sun:3", "west:4"],
+    ("四年级上册", "中国五声调式"): ["qin:3"],
+    ("一年级上册", "高山流水遇知音"): ["boya:4", "boya:5"],
+    ("一年级上册", "彩排现场"): ["stream:1"],
+    ("三年级上册", "丝绸之路敦煌舞"): ["silk:3", "liangzhou:3", "sancai:7"],
+    ("三年级上册", "西安乐忆"): ["sancai:5"],
+    ("一年级下册", "观灯"): ["paperLamp:7"],
     ("二年级上册", "中州古乐"): ["jiahu:1"],
     ("五年级上册", "东方之珠"): ["harbourLights:4"],
     ("七年级上册", "中国音乐考古博物馆"): ["jiahu:3"],
@@ -57,6 +72,24 @@ STAFF_AREAS = {
 # Reviewed activities, not a deduction from the number of linked works.
 # The two verified editions share an activity but never share page areas.
 REVIEWED = {
+    ("五年级上册", "阳关三叠"): {
+        "entry": {"site": "innRain", "reading": "west"},
+        "evidence": {
+            "material": "卷首中国音乐故事，PDF 7。两版分别定位戴敦邦画作与讲三叠的段落。另有王维全诗和当代古琴独奏节选。",
+            "task": "听一声散去，再听几个音怎样相连。选一句送别诗，试着放在琴音渐弱处读，再看柳下两人的手。",
+            "observe": "能指出声音的停顿或延续，解释自己为什么在那里开口。能说出诗怎样传唱成琴歌，分清听到的琴声与人的歌声。",
+            "source": "sound/SOURCES.md",
+        },
+    },
+    ("四年级上册", "中国五声调式"): {
+        "entry": {"site": "playQin", "five": "book"},
+        "evidence": {
+            "material": "四上第26页以 C 为宫的五声谱例和唱名，简谱与五线谱原页分别用个人教材打开。另有以 F 为宫的合成琴散音。",
+            "task": "逐音听唱宫、商、角、徵、羽，比较相邻两音的距离。换到琴上找出音高相差最大的两根相邻弦，再用自己搜集的音阶试音。",
+            "observe": "能在课本和琴上分别找出角与徵，听出角到徵比商到角隔得远，指出这组五声里没有小二度。",
+            "source": "sound/SOURCES.md",
+        },
+    },
     ("七年级上册", "中国音乐考古博物馆"): {
         "entry": {"site": "marshFlute", "music": "objects"},
         "evidence": {

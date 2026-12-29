@@ -20,10 +20,12 @@ window.ShanThreads=(()=>{
      ['crane',0,[53,7.3,35,16.55],'《黄鹤楼》注释 · 旧址与今楼']
    ]},
    willow:{title:'柳下送别',by:'戴敦邦 · 中国画',items:[
-     ['west',2,[23,4,58,59],'《送元二使安西》'],
+     ['west',2,[23,4,58,59],'《送元二使安西》',[3,4]],
      '柳条垂到两人中间。看看伸出去的手，你觉得他们正要分开，还是又挽留了一回？',
-     ['sun',1,[8,23,81,41],'音乐课本中的《阳关三叠》'],
-     '王维的诗传到后世，添入了新的唱词。卷中琴声由 Charlie Huang 于 2013 年录制，采用清代《琴学入门》1867 年谱本。'
+     '“劝君更尽一杯酒”，诗里只写了一回。后来人把这首诗谱成琴歌，反复咏叹送别之情，唱成了《阳关三叠》。',
+     ['sun',2,[8.4,66.6,80.2,15.4],'中国音乐故事 · 五上',[3]],
+     ['sun',1,[8,23,81,41],'诗与琴歌 · 高中'],
+     '这里听到的是 Charlie Huang 2013 年录制的古琴独奏节选，所据琴谱出自清代《琴学入门》。'
    ]},
    bridgeMoon:{title:'钟声落在何处',by:'华三川 · 中国画',items:[
      ['maple',1,[10.4,16.1,38.2,42.5],'《唐人诗意图·枫桥夜泊》'],
@@ -35,6 +37,12 @@ window.ShanThreads=(()=>{
      ['maple',2,[10,38.2,78,30.2],'徐丽仙等演出剧照与张继的诗'],
      '这页课本把诗句放在了弹词演员身旁。看她们手里的乐器，和夜宴画中人抱着的琵琶，有哪些相似的地方？',
      '照片记录了演出，未标明当时演唱的曲目。'
+   ]},
+   inkFish:{title:'画鱼，水在哪里',by:'四上美术 · 群鱼戏清波',items:[
+     ['stonePool',3,[4.4,17.9,48.1,58.1],'元 · 佚名《鱼藻图》局部'],
+     '要在这条鱼旁边添个同伴，你会让它朝哪儿游？',
+     ['stonePool',2,[4.7,26.5,36.7,66.5],'清 · 虚谷《紫绶金章》'],
+     '回到潭边，挑一条刚转过身的鱼。要把这一刻画下来，尾巴往哪边弯？'
    ]},
    blank:{title:'留白处是江',by:'南宋 · 马远',items:[
      ['riverSnow',1,[11.4,17.3,82.1,28.8],'《寒江独钓图》　绢本水墨'],
@@ -80,9 +88,11 @@ window.ShanThreads=(()=>{
    bluePeak:['看画里的主峰','art','qianli','主峰'],
    lotusVoice:['并看荷间的采莲人','fold','lotusSong','lotusTune','乱入池中看不见，闻歌始觉有人来'],
    downriver:['随李白下峡','fold','skiff','whiteKing','两岸猿声啼不住，轻舟已过万重山'],
+   inkFish:['看《鱼藻图》局部','leaf'],
+   stoneFish:['并看富春江游鱼','fold','fuFish','letter','游鱼细石，直视无碍'],
    ravine:['听郦道元笔下的回声','fold','tarn','sanxia','空谷传响，哀转久绝'],
    cliffsAbove:['看两岸连山','fold','kuimen','sanxia','自三峡七百里中，两岸连山，略无阙处'],
-   willow:['画里的柳下送别','leaf'],
+   willow:['柳下送别','leaf'],
    liuyao:['看夜宴中的舞者','art','banquet','观舞'],
    dancers:['再看夜宴的舞者','art','banquet','观舞'],
    poemLute:['听南唐席间','site','salon'],
@@ -107,8 +117,9 @@ window.ShanThreads=(()=>{
  const margins={
    chile:{'天似穹庐，笼盖四野':'bluePeak','风吹草低见牛羊':'lotusVoice','*':'snowPeaks'},
    whiteKing:{'两岸猿声啼不住，轻舟已过万重山':'ravine','*':'cliffsAbove'},
+   stonePool:{'潭中鱼可百许头':'inkFish','日光下澈，影布石上':'stoneFish','佁然不动':'inkFish','俶尔远逝，往来翕忽':'inkFish'},
    sanxia:{'*':'downriver'},
-   west:{'劝君更尽':'willow'},
+   west:{'*':'willow'},
    pipa:{'轻拢慢捻':'liuyao','忽闻水上':'partBoat'},
    tower:{'孤帆远影':'waitBoat','*':'craneTower'},
    crane:{'*':'craneTower'},
@@ -163,6 +174,7 @@ window.ShanThreads=(()=>{
    const spec=leaves[id]
    const el=document.createElement('section')
    el.className='shan-scroll shan-leaf'
+   el.dataset.leaf=id
    el.innerHTML='<div class="shan-byline"><b>'+spec.title+'</b><small>'+spec.by+'</small><button data-shan="closeLeaf">'+icon('back',14)+'收起</button></div>'+
      '<div class="shan-fragments shan-evidence" role="region" tabindex="0" aria-label="'+spec.title+'"></div>'+
      '<div class="shan-proof"><span>'+(spec.hint||'轻触图文，翻到原页')+'</span><button data-shan="closeLeaf">'+(p.reading?'回到原文':'回到眼前')+'</button></div>'

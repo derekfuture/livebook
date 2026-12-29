@@ -5,15 +5,63 @@ window.TextbookNotes=(()=>{
  'use strict'
  const cache=new Map(),whole=new Map(),marks=new WeakMap()
  const readings={
-   bower:['pipa:0'],lake:['snow:0','snow:1'],zhiyin:['boya:0','boya:1','boya:2'],
-   tingqin:['qin:1','boya:3','qinPoem:0'],xunyang:['pipa:5','pipa:0'],
+   bower:['pipa:0'],lake:['snow:0','snow:1'],zhiyin:['boya:0','boya:1','boya:2','boya:4'],
+   tingqin:['qin:1','boya:3','boya:5','qinPoem:0'],xunyang:['pipa:5','pipa:0'],
    chibi:['nut:1','red:1','red:3','red:0'],lute:['pipa:3','pipa:2','banquet:1']
  }
  const notes={
    'bells:1':'礼乐背景','bells:2':'同类乐器',
+   'danceBasin:2':'人面鱼纹','danceBasin:3':'船形网纹壶','danceBasin:4':'二方连续','danceBasin:5':'侧看与俯看','danceBasin:6':'器形与用途',
+   'fuchun:4':'对读 · 青卞隐居图','fuchun:5':'对读 · 溪山行旅图','fuchun:6':'对读 · 六君子图','fuchun:7':'两卷对读',
    'fuchun:1':'同卷对读','guanJu:1':'同集对读','fangsheng:2':'同类器物','nut:3':'另件核雕',
    'moon:1':'同名古曲','pond:1':'同名乐曲','haichao:3':'对读','haichao:4':'对读',
-   'duRed:1':'历史背景','pipa:1':'时代背景','drinking:1':'对读'
+   'duRed:1':'历史背景','pipa:1':'时代背景','drinking:1':'对读',
+   'qin:2':'五声 · 简谱','qin:3':'五声 · 五线谱',
+   'south:0':'人口南迁','south:1':'门阀政治','south:2':'东晋形势图','south:3':'南朝的政治','south:4':'农桑与手工业','south:5':'两部史书中的江南',
+   'tao:2':'《桃花源诗》节选',
+   'fishBasin:0':'变体鱼纹','fishBasin:1':'鹳、鱼与石斧','fishBasin:2':'排列与欣赏','banpo:3':'鱼形与几何纹',
+   'coilPot:0':'泥条盘筑','coilPot:1':'红船的船底','coilPot:2':'水罐、盆与壶','coilPot:3':'盘筑与轮制',
+   'paperCut:0':'剪窗花','paperCut:1':'窑洞窗花','paperCut:2':'窗头春意浓','paperCut:3':'四地剪纸','paperCut:4':'剪出眼睛',
+   'riceField:0':'从采访到往事','riceField:1':'1961 年的发现','riceField:2':'人物扫描','riceField:3':'大事年表','riceField:4':'1964 年的观察',
+   'loessCourt:0':'李家山村窑洞','loessCourt:1':'剪纸《乾坤湾》','loessCourt:2':'石碾与窑洞','loessCourt:3':'脑畔上的脚步',
+   'canal:0':'运河与两仓','canal:1':'含嘉仓与粮窖','canal:2':'隋末饥荒',
+   'yuanWater:0':'运河与海运','yuanWater:1':'元大都平面图','yuanWater:2':'京杭大运河','yuanWater:3':'大运河资料卡',
+   'labour:0':'战国铁犁铧','labour:1':'石器与铜器','labour:2':'铁农具','labour:3':'耕作方式','labour:4':'灌溉与畜牧','labour:5':'纺织与《机妇赋》','labour:6':'匣钵与支钉',
+   'labour:7':'双镰铁范','labour:8':'杜诗与水排','labour:9':'分户','labour:10':'家庭与庄园','labour:11':'作坊遗址','labour:12':'《管子》','labour:13':'渔具',
+   'seedDrill:0':'耧车模型','seedDrill:1':'开沟、播种、掩土','seedDrill:2':'桃花与播种',
+   'oxPlough:0':'牛耕图局部','oxPlough:1':'画像石全幅','oxPlough:2':'杏花与耕地',
+   'hanTile:0':'两块文字瓦当','hanTile:1':'徽章设计','hanTile:2':'四象瓦当',
+   'moonMold:0':'反描图案','moonMold:1':'木模凹纹','moonMold:2':'压实与出模','moonMold:3':'传统节日',
+   'tenon:0':'离骚（节选）','tenon:1':'方圜与周','tenon:2':'榫和卯',
+   'luban:0':'六根木条的开槽图','luban:1':'三组相互制约','luban:2':'木料尺寸','luban:3':'明式家具','luban:4':'应县木塔',
+   'woodFrame:0':'中国建筑的特征','woodFrame:1':'框架式木结构','woodFrame:2':'硬山式木构架','woodFrame:3':'中国民居','woodFrame:4':'唐会要',
+   'indigo:0':'花版透光','indigo:1':'灰缬与冰纹','indigo:2':'民间印染','indigo:3':'当代印染','indigo:4':'织布图与印染业','indigo:5':'染工与织工',
+   'garden:0':'亭廊布局','garden:1':'花墙和廊子','garden:2':'拙政园平面图','garden:3':'自选观赏路线','garden:4':'静观与动观','garden:5':'园林花窗',
+   'oracle:0':'甲骨文举例','oracle:1':'商代甲骨','oracle:2':'日月山川','oracle:3':'甲骨文联想','oracle:4':'田野欢歌',
+   'noria:0':'筒车图','noria:1':'翻车与筒车','noria:2':'水轮赋','noria:3':'乘水车看丽江',
+   'sancai:0':'唐代制陶','sancai:1':'丝路的故事','sancai:2':'菱格毯 · 全貌','sancai:3':'竖纹毯 · 造型',
+   'sancai:4':'忆唐乐 · 简谱','sancai:5':'忆唐乐 · 五线谱','sancai:6':'敦煌舞 · 简谱','sancai:7':'敦煌舞 · 五线谱',
+   'liangzhou:0':'全诗','liangzhou:1':'词句注释','liangzhou:2':'乐器史料 · 简谱','liangzhou:3':'乐器史料 · 五线谱',
+   'songTrade:0':'耕获图','songTrade:1':'稻麦复种','songTrade:2':'纺织','songTrade:3':'南北瓷器',
+   'songTrade:4':'商业与纸币','songTrade:5':'宋代经济图','songTrade:6':'仰给东南','songTrade:7':'课后活动',
+   'silk:0':'遗址与壁画','silk:1':'丝路示意图','silk:4':'初使路线','silk:5':'史记 · 凿空',
+   'silk:6':'铜马与锦袜','silk:7':'东西往来','silk:8':'海路','silk:9':'汉朝管理西域','silk:10':'课后活动',
+   'silk:2':'壁画 · 简谱','silk:3':'壁画 · 五线谱',
+   'paperLamp:0':'灯彩','paperLamp:1':'折角','paperLamp:2':'拼合','paperLamp:3':'透光',
+   'paperLamp:4':'元宵节','paperLamp:5':'灯笼','paperLamp:6':'观灯 · 简谱','paperLamp:7':'观灯 · 五线谱',
+   'cunju:0':'全诗','cunju:1':'想象画面','cunju:2':'沙燕','cunju:3':'竹骨','cunju:4':'绑扎','cunju:5':'提线',
+   'linan:1':'诗句','linan:2':'引诗',
+   'paperMill:0':'原料','paperMill:1':'竹帘','paperMill:2':'西汉纸地图','paperMill:3':'工艺想象图',
+   'paperMill:4':'制浆','paperMill:5':'湿纸','paperMill:6':'晾晒',
+   'qingming:6':'桥市左幅','qingming:7':'桥市右幅',
+   'sun:2':'中国音乐故事','sun:3':'中国音乐故事','west:3':'送别图','west:4':'送别图',
+   'opera:0':'月夜行船','opera:1':'叉港','opera:2':'船头','opera:3':'回望','opera:4':'横笛',
+   'stonePool:0':'闻水与观鱼','stonePool:1':'望溪与离潭','stonePool:2':'虚谷笔下的鱼','stonePool:3':'给鱼添同伴',
+   'palace:0':'课文','palace:1':'午门与太和门','palace:2':'三大殿','palace:3':'全图','palace:4':'五座桥','palace:5':'屋顶','palace:6':'太和殿广场','palace:7':'北京城图',
+   'weave:0':'提花机模型','weave:1':'家庭劳作','weave:2':'经纬图','weave:3':'引纬','weave:4':'北朝织物',
+   'weave:5':'工具与线材','weave:6':'打结收边','weave:7':'窗边设想','weave:8':'绕经',
+   'huoban:3':'印版','huoban:4':'印刷图示','huoban:5':'活字史料','huoban:6':'雕版书影',
+   'huoban:7':'古今对照','huoban:8':'书衣展开图','huoban:9':'版画做法','huoban:10':'选取形象','huoban:11':'学生作品'
  }
  // These pages have independent evidence. Never inherit the bone flute's
  // crop or the numbered edition's layout for a different instrument/score.
@@ -51,12 +99,22 @@ window.TextbookNotes=(()=>{
      if(!b)return
      list.push({...b,id:owner,entry,kind:kind||notes[key]||''});seen.add(key)
    }
+   if(id==='weave')take('mulan:0','拓展对读')
    if(readings[id])for(const key of readings[id])take(key,'拓展对读')
    else BOOKS[id]?.forEach((_,i)=>take(id+':'+i))
    for(const [owner,rows] of Object.entries(BOOKS))rows.forEach((b,i)=>{
      if(b.target===id)take(owner+':'+i,'对读')
    })
    if(id==='bells')take('fangsheng:4')
+   if(id==='stonePool')take('letter:0','对读 · 游鱼细石')
+   if(id==='mulan'){
+     take('weave:2','织造图解')
+     take('weave:4','北朝织物')
+   }
+   if(id==='langtaosha'){
+     take('haichao:3','《观潮》')
+     take('haichao:4','《观潮》')
+   }
    list.push(...extras(id))
    if(id==='moon'){
      const b=BOOKS.moon[1],file=b.file.replace('（简谱）','（五线谱）')
@@ -80,7 +138,14 @@ window.TextbookNotes=(()=>{
  }
  const page=(id,entry)=>{
    if(typeof entry==='number')return booksFor(id)[entry]
-   collect(id)
+   const list=collect(id)
+   // Preserve the old whole-page bookmarks after a lesson gets a precise crop.
+   const match=/^lesson-([a-f0-9]+)-(\d+)$/.exec(entry)
+   if(match&&!whole.has(id+':'+entry)){
+     const file=Textbooks.books.find(v=>v.key===match[1])?.file
+     const mapped=list.find(b=>b.id===id&&b.file===file&&b.pdf===+match[2]&&b.unnumbered)
+     if(mapped)return mapped
+   }
    return whole.get(id+':'+entry)
  }
  function short(b){

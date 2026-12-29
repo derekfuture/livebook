@@ -58,7 +58,18 @@ for(const book of books){
    if(status!=='none')assert(r.note,r.title+' 需要说明')
    if(r.entry){
      const site=ctx.ShanPlaces.lookup[r.entry.site]
-     assert(site?.works?.some(id=>works.has(id)),r.title+' 课堂入口与作品不符')
+     if(r.entry.five){
+       assert(subject==='音乐'&&site?.hand==='qin'&&works.has('qin')&&r.entry.five==='book'&&!r.entry.music,r.title+' 五声入口与古琴不符')
+     }else assert(site?.works?.some(id=>works.has(id)),r.title+' 课堂入口与作品不符')
+     if(r.entry.study)assert(subject==='美术'&&
+       (r.entry.study==='jacket'&&site.id==='press'&&works.has('huoban')||
+        r.entry.study==='weft'&&site.id==='loom'&&works.has('weave')),r.title+' 习作与现场不符')
+     if(r.entry.reading){
+       const linkedSong=subject==='音乐'&&site?.id==='innRain'&&r.entry.reading==='west'&&works.has('sun')
+       assert((subject==='历史'||linkedSong)&&works.has(r.entry.reading)&&site?.works.includes(r.entry.reading),r.title+' 读本入口与地点不符')
+     }
+     if(r.entry.compare)assert(subject==='美术'&&works.has(r.entry.compare)&&site.works.includes(r.entry.compare)&&
+       ['fuchun','qianli'].includes(r.entry.compare),r.title+' 对读入口与画作不符')
      if(r.entry.music)assert(subject==='音乐'&&r.entry.music==='objects'&&site.id==='marshFlute',r.title+' 未登记的音乐活动')
    }
    // The original Chinese reading list predates task-level reviews.

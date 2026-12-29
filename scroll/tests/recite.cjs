@@ -5,14 +5,28 @@ const base=process.env.ASTRA_URL||'http://127.0.0.1:8763/'
 function edition(){
  const scope=vm.createContext({});scope.window=scope
  // Match serve.py --readings-from without copying recordings into Git.
- const media=path.resolve(process.env.ASTRA_READINGS||path.join(__dirname,'..'))
+ const external=process.env.ASTRA_READINGS||process.env.LIVEBOOK_SCROLL_MEDIA
+ const root=path.resolve(external||path.join(__dirname,'..'))
+ const media=external&&fs.existsSync(path.join(root,'scroll'))?path.join(root,'scroll'):root
  const legacy=fs.existsSync(path.join(media,'expanse/recitations.js'))
- for(const f of ['data/content/poems.js','data/content/collection.js','src/expanse/recitations.js','src/expanse/recite.js'])
-   vm.runInContext(fs.readFileSync(f.endsWith('recitations.js')?path.join(media,legacy?'expanse/recitations.js':f):path.resolve(__dirname,'..',f),'utf8'),scope)
- const texts={...scope.POEMS,boya:vm.runInContext('DB.boya.text',scope)}
- const {ShanRecitations:tables}=scope,han=s=>[...s.matchAll(/\p{Script=Han}/gu)]
+ for(const f of ['data/content/poems.js','data/content/collection.js','src/expanse/recite.js'])
+   vm.runInContext(fs.readFileSync(path.resolve(__dirname,'..',f),'utf8'),scope)
+ // The media root supplies data only. Use the same JSON format as web_release.py.
+ const timing=fs.readFileSync(path.join(media,legacy?'expanse/recitations.js':'src/expanse/recitations.js'),'utf8')
+ const tables=scope.ShanRecitations=JSON.parse(timing.split('window.ShanRecitations=')[1])
+ assert(tables&&typeof tables==='object'&&!Array.isArray(tables),'朗读时间表格式错误')
+ // Match read.js, including works such as 伯牙鼓琴 with inline text.
+ const db=vm.runInContext('DB',scope),texts={...scope.POEMS}
+ for(const {id,text} of Object.values(db))if(text)texts[id]||=text
+ const han=s=>[...s.matchAll(/\p{Script=Han}/gu)]
+ const work=key=>key==='pipa-preface'?'pipa':key
+ const label=key=>'《'+(db[work(key)]?.name||key)+'》('+key+')'
+ if(external||Object.keys(tables).length){
+   const missing=[...Object.keys(texts),'pipa-preface'].filter(key=>!Object.hasOwn(tables,key))
+   assert(!missing.length,'缺少朗读时间表 '+missing.map(label).join('、'))
+ }
  const start=han(texts.pipa.split('浔阳江头夜送客')[0]).length
- assert.equal(start,138)
+ assert.equal(start,138,label('pipa-preface')+' 序文长度不符')
  let count=0
  const player=scope.ShanRecite(()=>assert.fail('unlisted reading'),()=>{})
  // No DOM or media mocks. Creating a hidden control or Audio would also fail here.
@@ -23,19 +37,29 @@ function edition(){
  }
  assert.equal(player.tick(),false)
  for(const key of Object.keys(tables)){
-   const s=texts[key==='pipa-preface'?'pipa':key],chars=han(s),t=tables[key]
-   assert(t&&t.length%2===0&&t[0]===0&&t[1]===(key==='pipa'?start:0),key)
-   assert.equal(t.at(-1),key==='pipa-preface'?start:chars.length,key)
+   const s=texts[work(key)],name=label(key),t=tables[key]
+   assert(s,name+' 未找到正文')
+   const chars=han(s)
+   assert(Array.isArray(t)&&t.length>=4&&t.length%2===0&&t.every(Number.isSafeInteger),name+' 时间表格式错误')
+   assert(t[0]===0&&t[1]===(key==='pipa'?start:0),name+' 朗读起点不符')
+   assert.equal(t.at(-1),key==='pipa-preface'?start:chars.length,name+' 朗读未覆盖完整正文')
    for(let i=0;i<t.length-2;i+=2){
      const [ms,a,end,b]=t.slice(i,i+4)
-     assert(end>ms&&b>a&&b<=chars.length,key+' '+ms)
+     assert(end>ms&&b>a&&b<=chars.length,name+' 时间或字序错误 '+ms+'ms')
      const prev=chars[b-1]
-     assert(/[。、，？！；：…—\n]/.test(s.slice(prev.index+prev[0].length,chars[b]?.index)),key+' '+ms)
+     assert(/[。、，？！；：…—\n]/.test(s.slice(prev.index+prev[0].length,chars[b]?.index)),name+' 断句错误 '+ms+'ms')
      count++
    }
-   // CBR 80 kbps. Account for the ID3 header, encoder delay and final frame.
-   const bytes=fs.statSync(path.join(media,legacy?'sound/readings':'assets/sound/readings',key+'.mp3')).size
-   assert(Math.abs(bytes-t.at(-2)*10)<1800,key)
+   const file=path.join(media,legacy?'sound/readings':'assets/sound/readings',key+'.mp3')
+   assert(fs.statSync(file,{throwIfNoEntry:false})?.isFile(),name+' 缺少音频 '+file)
+   // Skip the optional ID3v2 tag. Its four size bytes encode seven bits each.
+   const audio=fs.readFileSync(file)
+   const first=audio.toString('ascii',0,3)==='ID3'?10+audio.subarray(6,10).reduce((n,b)=>128*n+b,0):0
+   // The edition uses 80 kbps CBR, 24 kHz MPEG-2 Layer III (240 bytes/frame).
+   assert(Math.abs(audio.length-first-t.at(-2)*10)<1800,name+' 音频时长与时间表不符')
+   assert(first<audio.length&&(audio.length-first)%240===0,name+' MP3 格式或长度异常')
+   for(let i=first;i<audio.length;i+=240)
+     assert((audio.readUIntBE(i,3)&0xfffefc)===0xfff294,name+' MP3 帧损坏 '+i)
  }
  console.log(Object.keys(texts).length,'works,',Object.keys(tables).length,'listed tracks,',count,'aligned passages')
  return tables

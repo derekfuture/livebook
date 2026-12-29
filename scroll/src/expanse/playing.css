@@ -35,3 +35,38 @@
 }
 @media(prefers-reduced-motion:reduce){.wire-note{animation:none;opacity:.71}}
 @container (max-width:380px){.wire-modes{gap:1.95cqw}.wire-modes button{letter-spacing:.02em}}
+
+/* Open under the sounding board, leaving its strings directly playable. */
+.shan-fret.with-five :is(.wire-modes,.wire-help,.wire-status){display:none}
+.shan-fret.with-five:before{height:max(29%,164px);background:linear-gradient(transparent,#100f0b9c 31%,#100f0bd4)}
+.five-tones{position:absolute;bottom:max(1.4%,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);width:min(96%,548px);color:#fff4dc;text-align:center;white-space:nowrap;font-size:clamp(13px,1.16cqw,17px);text-shadow:0 1px 5px #130d04}
+.five-keys,.five-menu{display:flex;align-items:center;justify-content:center}
+.five-menu{gap:clamp(14px,3cqw,34px)}
+.shan .five-menu button{font-size:1em;letter-spacing:.06em}
+.shan .five-menu button:last-child{margin-left:1em}
+.shan .five-keys button{flex:auto;min-width:0;flex-direction:column;gap:0;font-size:1.32em;line-height:1.15;letter-spacing:.06em;min-height:42px}
+.shan .five-keys small{font-size:.72em;letter-spacing:.055em}
+.shan .five-keys button.ringing,.shan .five-menu [aria-pressed=true]{color:#ffda8a;text-shadow:0 0 12px #f9c65090,0 1px 3px #201800}
+.shan .five-keys button.ringing span{border-bottom:1px solid currentColor}
+.shan .five-tones[data-part=try] .five-keys button{font-size:1.04em;letter-spacing:0}
+.shan .five-tones[data-part=try] .five-keys button:has(+button){border-right:1px solid #dbbe842e}
+.five-tones output{font-size:.95em;letter-spacing:.07em;color:#f8dcae;display:block;line-height:1.7;white-space:normal}
+@container(max-width:410px){
+ .shan-fret[data-kind=qin] .wire-modes{width:97%;justify-content:space-evenly;gap:0}
+ .shan .shan-fret[data-kind=qin] .wire-modes button{letter-spacing:0}
+ .five-tones output{letter-spacing:.02em}
+}
+@container(max-width:308px){
+ .five-menu{gap:7px}
+ .five-tones{font-size:12px}
+ .five-keys{flex-wrap:wrap}
+ .five-tones[data-part=try] .five-keys button{min-width:14%}
+}
+@container(max-height:540px) and (min-width:430px){
+ .five-tones{bottom:5px;width:98%;display:grid;grid-template-columns:1fr min(248px,44%);grid-template-rows:auto auto;font-size:13px}
+ .five-tones output{grid-column:1;grid-row:2;line-height:1.3}
+ .five-menu{grid-column:2;grid-row:1 / 3;flex-wrap:wrap;column-gap:12px;row-gap:0}
+ .shan .five-menu button{min-height:28px}
+ .shan .five-menu button:last-child{margin-left:0}
+ .shan-fret.with-five:before{height:24%}
+}

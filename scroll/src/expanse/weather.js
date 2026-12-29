@@ -28,6 +28,8 @@ window.ShanWeather=(()=>{
       sunset:range(x,z,803,2,120,94)*approach(242),
       // The wide view of “上下一白” (110) is already inside the essay.
       pavilion:range(x,z,1170,0,131,119)*approach(198,100),
+      imperial:range(x,z,1121.875,-243.75,89,144)*approach(149,83),
+      opera:max(range(x,z,1491,23,72,38),range(x,z,1535,94,54,124))*approach(134,35),
       gusu:range(x,z,1336,8,98,82)*approach(194),
       crag:range(x,z,-1312.5,-50,49,43)*approach(115),
       xiao:range(x,z,-109.375,243.75,103,105)*approach(213),

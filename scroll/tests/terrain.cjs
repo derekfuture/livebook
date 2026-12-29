@@ -69,7 +69,8 @@ for(const o of tiles){
  assert.equal(p.count,(w+1)*(h+1))
  if(width===200){
    const x=p.getX(0),z=p.getZ(0)
-   assert.equal(w,Math.abs(x)<600&&z>=-200&&z<200?128:64)
+   const fine=(Math.abs(x)<600&&z>=-200&&z<200)||(x===1200&&z===-200)
+   assert.equal(w,fine?128:64)
  }
  for(const a of Object.values(g.attributes)){
    arrays.add(a.array)

@@ -39,10 +39,12 @@ function piece(g,x,y,z,w,h,d,color,rx=0,ry=0,rz=0){
 const mat=new T.MeshLambertMaterial({vertexColors:true})
 function plant(key,x,y,z,scale=1,yaw=r()*tau,shade=1,tilt=0){
  const tree=key.startsWith('tree')
+ if(tree&&abs(x-1671.875+.084*(z-303.125))<19&&abs(z-303.125)<27)return
  if(ShanPlaces.reserved(x,z,tree?6*scale:0))return
  addMark(key,x,y,z,scale,yaw,shade,tilt)
 }
 function addMark(key,x,y,z,scale,yaw,shade,tilt){
+ if(abs(x-134.375)<18&&abs(z-237.5)<18&&hypot(x-134.375,z-237.5)<17.7)return
  const id=key.startsWith('tree')?key:key+':'+floor(x/155)+','+floor(z/170)
  if(!batches.has(id))batches.set(id,{key,list:[]})
  batches.get(id).list.push({x,y,z,scale,yaw,shade,tilt})
@@ -381,7 +383,7 @@ if(land.extra){
      const y=ground(x,z)
      if(y<1.22||abs(ground(x+1,z)-ground(x-1,z))>2.54)continue
      const k=size*(.92+.32*cos(1.36*a))
-     addMark(i%3?'tree5':'tree0',x,y-.156,z,k,a,.61+.13*sin(a),.097)
+     addMark(i%3?'tree5':'tree0',x,y,z,k,a,.61+.13*sin(a),.097)
    }
  }
 }
@@ -393,6 +395,21 @@ if(land.extra&&window.ShanOrchard?.woodland){
    const x=cx+u,z=cz+v,y=ground(x,z)
    if(y>4)addMark('tree'+kind,x,y,z,k,yaw,shade,lean)
  })
+}
+// The dye yard shares the riverbank's trees at every distance. Keep a
+// break in the willows at the stone landing and around the drying lines.
+if(land.extra&&window.ShanIndigoYard){
+ const [cx,,cz]=ShanPlaces.lookup.dyeYard.pin
+ for(const [u,v,kind,k] of [
+   [-16,2,5,1.44],[-19,6,1,1.56],[-13,11,0,1.18],[-10,15,5,1.62],
+   [-6,13,1,1.63],[-3,20,1,1.37],[3,16,0,1.68],[6,13,5,1.31],
+   [12,12,1,1.84],[16,7,0,1.47],[19,2,5,1.83],[15,-2,1,1.69],
+   [-14,-6,6,1.04],[-12,-12,6,1.37],[11,-10,6,1.2],[7,-13,6,.83],
+   [-9,-3,7,.54],[-8,-6,7,.44],[-6,-7,7,.31],[7,-4,7,.42],[12,-9,7,.51]
+ ]){
+   const x=cx+u,z=cz+v,a=u*3.61-v*6.73
+   addMark('tree'+kind,x,ground(x,z),z,k,a,(kind===6?.64:.9)+.07*sin(a),.061*cos(a))
+ }
 }
 if(land.extra&&window.ShanShadow?.woodland){
  const [cx,,cz]=ShanPlaces.lookup.fair.pin
@@ -523,7 +540,11 @@ for(let j=0;j<ShanPlaces.scroll.extra*9;j++){
  if(h<.6||h>98||grove<-.18||clearing(x,z)||ShanPlaces.reserved(x,z,5))continue
  if(z>-64&&z<4&&grove<.52)continue
  const k=(.56+.92*scatter())*(.78+.27*grove)
- plant(h>22?'tree5':scatter()<.37?'tree1':'tree0',x,h,z,k,tau*scatter(),.91+.24*scatter())
+ const species=h>22?'tree5':scatter()<.37?'tree1':'tree0',yaw=tau*scatter(),tone=.91+.24*scatter()
+ // The new courtyard is set back in this survey. Consume its seed even
+ // when the trunk would have come up through a roof or a stair.
+ if(Math.abs(x-1581.25)<17&&Math.abs(z+154)<23)continue
+ plant(species,x,h,z,k,yaw,tone)
 }
 // Broken strings of windward pines describe a ridge with smaller marks
 // than the valley forests. Follow a contour with a slight uphill drift.

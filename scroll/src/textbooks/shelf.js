@@ -239,7 +239,8 @@ window.LessonShelf=(()=>{
      const sheet=unfold('volume-guide'+(search?' searching':''),'<div id="book-guide"></div>')
      const guide=sheet.querySelector('#book-guide')
      const go=alone?null:(id,music,entry)=>{
-       const dest=entry||ShanAddress.destination(id,music?{cadence:true,reading:false}:{})
+       const dest=entry?.compare?ShanAddress.destination(entry.compare,{site:entry.focus,compare:'same'}):
+         entry||ShanAddress.destination(id,music?{cadence:true,reading:false}:{})
        if(dest)visit({type:'shan',state:{...dest,fromSource:'课本'}})
      }
      BookGuide.mount(guide,state,go,(b,picked)=>{

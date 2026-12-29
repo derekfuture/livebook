@@ -70,6 +70,11 @@
   function row(prefix,title,line,detail,action=''){
     return '<article><details><summary><span class="prefix">'+prefix+'</span><span class="copy"><b>'+esc(title)+'</b><small>'+esc(line)+'</small></span><i aria-hidden="true"></i></summary><div class="more">'+detail+'</div></details>'+action+'</article>'
   }
+  function pageLabel(b,full=false){
+    const pdf='PDF '+b.pdf
+    if(!b.page)return pdf
+    return '第 '+b.page+' 页'+(full?' · '+pdf:'')
+  }
   const render={
     plan(r){
       const status='<span class="status '+r.state+'">'+d.states[r.state]+'</span>'
@@ -87,7 +92,7 @@
     works(r){
       const entries=d.books.filter(b=>b.id===r.ref)
       const label=r.id===r.ref?'教材选区':'相关教材 · '+d.targets[r.ref]?.[0]
-      const refs=entries.map(b=>bookLink(b,b.subject+' · '+b.book+' 第 '+b.page+' 页')).join('')
+      const refs=entries.map(b=>bookLink(b,b.subject+' · '+b.book+' '+pageLabel(b))).join('')
       const related=r.related.map(([id,why])=>'<li>'+jump(id)+' '+esc(why)+'</li>').join('')
       return row(d.kinds[r.kind],r.name,[r.tag,r.place,r.mode,r.borrowed?'跨期借景':''].filter(Boolean).join('　'),
         more(r.about)+more(r.note)+more(r.credit)+more('卷中位置 · '+r.scene,jump(r.id))+
@@ -96,7 +101,7 @@
         jump(r.id,({文:'读文',画:'看图',音:'听音',器:'试用'})[r.kind]||'走进','quick'))
     },
     books(r){
-      const p='第 '+r.page+' 页 · PDF '+r.pdf
+      const p=pageLabel(r,true)
       return row(r.subject,r.title,r.edition+' · '+r.book+'　'+p,more(r.caption,bookLink(r,p)+jump(r.id)),
        offline?jump(r.id,'看作品','quick'):launch(r.url,'原页','quick'))
     }

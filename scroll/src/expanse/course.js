@@ -17,9 +17,19 @@ window.ShanCourse=(()=>{
    [scroll.bridge,-47,231,-.085,.026]
  ]
  const pair={
-   fair:'beiping',curtain:'wings',wings:'shadow',shadow:'wings',
+   fair:'beiping',springWindow:'lampFish',cutBird:'shadow',curtain:'wings',wings:'shadow',shadow:'wings',
    border:'innRain',sandRoad:'road',longRiver:'moonPass',moonPass:'longRiver',
-   beiping:'gusu',hutong:'guLane',locust:'commute',morning:'westLotus',
+   poolPath:'pool',pool:'poolFish',poolRock:'poolShade',poolFish:'fuFish',poolStream:'poolShade',poolShade:'cold',
+   drillBank:'drillFoot',drillFoot:'drillBank',
+   ploughBank:'ploughTeam',ploughTeam:'ploughHand',ploughHand:'ploughTeam',
+   tileLip:'tileFace',tileFace:'tileLip',tileYard:'tileLip',
+   cakeBench:'cakeTop',cakeTop:'cakeBench',cakeShop:'cakeBench',
+   squarePin:'pinTop',pinTop:'squarePin',
+   woodLock:'woodSlots',woodSlots:'woodLock',
+   timberHouse:'timberSide',timberSide:'timberHouse',beiping:'gusu',hutong:'guLane',locust:'commute',morning:'westLotus',
+   dyeYard:'loom',dyeBoard:'dyeCloth',dyeCloth:'dyeBoard',
+   garden:'gardenWest',gardenWest:'gardenEast',gardenEast:'garden',gardenView:'harmony',
+   gardenGate:'gardenHall',gardenHall:'gardenIslet',gardenIslet:'gardenHall',gardenBoat:'gardenPool',gardenPool:'gardenBoat',gardenBridge:'gardenWestBank',gardenWestBank:'gardenBridge',
    gusu:'arch',guLane:'market',guBridge:'bank',
    ya:'bowl',yaLook:'bowl',
    zhao:'arch',zhaoDeck:'market',zhaoArch:'barge',
@@ -30,11 +40,14 @@ window.ShanCourse=(()=>{
    nightBell:'guest',guest:'ripple',ripple:'guest',pine:'player',qinRock:'pine',boPlayer:'ziListener',ziListener:'boPlayer',attendant:'pineGreen',playBoya:'playQin',pineGreen:'pineRed',pineRed:'pineGreen',
    player:'poet',poet:'player',autumn:'nightBell',moon:'autumn',moonSkiff:'moonRoom',moonRoom:'moonSkiff',
    playQin:'playPipa',playPipa:'playQin',cliff:'ripple',peach:'redBoat',studio:'guest',redBoat:'peach',redBank:'cliff',
+   riceValley:'ricePath',ricePath:'riceEar',riceEar:'ricePath',
+   terraceLook:'canyonYard',canyonYard:'caveSill',caveSill:'roofPath',roofPath:'caveSill',millStone:'millRing',millRing:'millStone',
+   grainPort:'carryGrain',carryGrain:'wharf',
    nets:'wharf',wharf:'nets',reedPath:'reedIsle',reedIsle:'reedPath',reeds:'lotus',warmRiver:'spring',fu:'jade',fuFish:'fish',fuBoat:'fuWindow',fuWindow:'fuBoat',fuHut:'fuBoat',jade:'fu',jadeBridge:'arch',jadeWalk:'market',rail:'arch',switchback:'train',turnout:'rail',
    marshFlute:'hearth',boneFlute:'bowl',orchid:'spring',cupBend:'orchid',qinMarket:'market',grainMeasure:'metal',baini:'commute',fruitRoad:'baini',
    capes:'lotus',foam:'stars',stars:'foam',compass:'caravan',desert:'lotus',caravan:'lotusSong',lotus:'desert',lotusSong:'caravan',fish:'caravan',
    bowl:'peach',railUnder:'arch',train:'barge',railWalk:'bank',
-   chime:'hearth',metal:'flame',hearth:'chime',flame:'metal',pots:'chime',
+   chime:'hearth',metal:'flame',hearth:'chime',flame:'metal',pots:'chime',coilSide:'coilRim',coilRim:'coilSide',
    innRain:'caravan',road:'desert',farewell:'send',inn:'spring',horse:'caravan',arch:'he',wayfarer:'caravan',city:'gate',lane:'table',bazaar:'ferry',market:'gate',gate:'market',he:'arch',
    westLake:'snowfall',westBoat:'westBoat',westCup:'westCup',westLotus:'lotus',westDyke:'chaoBank',chao:'arch',chaoBank:'market',bank:'ferry',barge:'watch',watch:'barge',wake:'barge',spring:'inn',wine:'table',table:'wine',field:'lotus',
    send:'ferry',ferry:'send'
@@ -72,7 +85,7 @@ window.ShanCourse=(()=>{
  // Carry the phase of the water, moon or held object through the join.
  // Otherwise moonlight or rain would appear one frame after the zoom.
  function conditions(eye,from,to,t){
-   for(const k of ['seat','wet','rise','chill','clearStream','swell','cosmos','setting','overArch'])
+   for(const k of ['seat','wet','rise','chill','clearStream','swell','cosmos','setting','overArch','survey'])
      if(from[k]||to[k])eye[k]=mix(from[k]||0,to[k]||0,t)
    if(from.piece||to.piece)ShanHold.interpolate(eye,to,t,true,from)
    return eye
@@ -505,6 +518,7 @@ window.ShanCourse=(()=>{
      v.yaw=from.yaw+atan2(sin(to.yaw-from.yaw),cos(to.yaw-from.yaw))*r
      v.pitch=mix(from.pitch,to.pitch,r)
      v.seat=mix(from.seat||0,to.seat||0,r)
+     if(from.survey||to.survey)v.survey=mix(from.survey||0,to.survey||0,r)
      if(id&&r>.81)p.chosen=id
      if(a.subject.holding&&next<=to.span){
        // Let a further movement choose a detail from the new view.

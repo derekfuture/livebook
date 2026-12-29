@@ -2,7 +2,7 @@
 // No saved work, search text, audio permission, or browsing trail leaves the tab.
 window.ShanWaymark=(()=>{
  'use strict'
- const {pose,lookup,scroll}=ShanPlaces
+ const {pose,lookup,scroll,nearPaperWindow,coil,joint}=ShanPlaces
  const num=n=>Number((n||0).toFixed(5))
  const pack=(...items)=>items.map(num).join(',')
  const own=(o,k)=>typeof k==='string'&&Object.hasOwn(o,k)
@@ -27,6 +27,13 @@ window.ShanWaymark=(()=>{
      if(!p.reading)return
      args.set(key+'read',p.reading)
      const m=p.mark
+     if(p.reading==='fishBasin'&&m?.dye)args.set(key+'dye',m.dye)
+     if(p.reading==='labour'&&m?.labour){
+       args.set(key+'labour',m.labour)
+       if(m.fishing)args.set(key+'fishing','1')
+       if(m.drive)args.set(key+'drive',pack(m.drive.mode==='bellows'?1:0,m.drive.angle))
+     }
+     if(p.reading==='south'&&m?.south)args.set(key+'south',m.south)
      if(p.reading==='banpo'&&m?.farmLeaf)args.set(key+'farm',m.farmLeaf)
      if(m?.open)args.set(key+'uncrop','1')
      if(m&&m.y>0)args.set(key+'row',pack(m.row,m.fraction,m.end?1:0))
@@ -44,15 +51,31 @@ window.ShanWaymark=(()=>{
      }
      else {
        if(a.ribbon)set('pan',1)
+       if(a.survey){
+         set('survey',num(a.survey))
+         if(p.fieldMask)set('furrows',p.fieldMask)
+       }
+       if(p.millAngle&&ShanLoess.near(a))set('mill',num(p.millAngle%(Math.PI*2)))
+       if(p.sowing&&ShanSowing.near(a))set('sow',pack(p.sowing.d,p.sowing.cut?1:0))
+       if(p.tillage&&ShanOxPlough.near(a))set('till',pack(p.tillage.d,p.tillage.paused?1:0))
+       for(const k of Object.keys(ShanPlaces.benches)){
+         if(p.crafts?.[k]&&ShanPlaces.nearBench(k,a))set(k,p.crafts[k])
+       }
+       if(p.lock!=null&&joint.near(a))set('lock',p.lock)
+       if(p.turns!=null&&coil.near(a))set('turns',p.turns)
+       if(p.cutMask!=null&&nearPaperWindow(a))set('cuts',p.cutMask)
+       if(p.houseMask!=null&&Math.hypot(a.x-1518.72,a.z+49.55)<18)set('house',p.houseMask)
+       if(a.loft)set('aloft',num(a.loft))
        set('eye',pack(a.x,a.z,a.span,Math.atan2(Math.sin(a.yaw),Math.cos(a.yaw)),a.pitch,a.seat))
        if(a.x>scroll.oldBank||moved.has(p.chosen))set('east',scroll.extra)
        if(a.piece){
          const v=a.piece
          set('object',v.name)
-         set('detail',pack(Math.atan2(Math.sin(v.spin),Math.cos(v.spin)),v.tip,v.scale,v.kind==='clay'?v.water:v.windows))
+         set('detail',pack(Math.atan2(Math.sin(v.spin),Math.cos(v.spin)),v.tip,v.scale,v.kind==='clay'?(v.fish??v.water):v.windows))
        }
        if(a.desk&&a.pressZoom>1)set('typecase',pack(a.pressZoom,a.pressX,a.pressZ))
        if(a.hand)set('near',num(a.detail))
+       if(a.hand==='qin'&&p.five)set('five',p.five)
        if(a.craft!=null)set('sail',pack(a.craft,a.keel,a.beam))
        if(a.rampDeck||a.overArch)set('approach',pack(a.rampDeck,a.overArch))
        if(p.ride)set('boat',pack(p.ride.m,Number(p.ride.still)))
@@ -83,7 +106,8 @@ window.ShanWaymark=(()=>{
    // restores the exact camera and takes precedence over any defaults.
    const pair=own(lookup,id)&&own(lookup,args.get('fold'))&&
      !args.has('eye')&&!args.has('beye')&&!args.has('era')&&!args.has('bera')
-   if(!pair&&!args.has('eye')&&!args.has('era')&&!oldVerse(id,''))return
+   const five=(name,key)=>own(lookup,name)&&lookup[name].hand==='qin'&&/^(qin|book|try)$/.test(raw(key+'five'))
+   if(!pair&&!args.has('eye')&&!args.has('era')&&!oldVerse(id,'')&&!five(id,''))return
    function raw(k){return args.get(k)||''}
    function tuple(k,...limits){
      const text=raw(k)
@@ -98,6 +122,14 @@ window.ShanWaymark=(()=>{
      p.reading=id
      const row=tuple(key+'row',[0,9999],[-.1,1000],[0,1])
      if(row)p.mark={row:Math.floor(row[0]),fraction:row[1],end:!!row[2],y:1}
+     if(id==='fishBasin'&&/^(ink|white)$/.test(raw(key+'dye')))p.mark={...p.mark,dye:raw(key+'dye')}
+     if(id==='labour'&&/^(farm|craft|water|work|iron)$/.test(raw(key+'labour'))){
+       p.mark={...p.mark,labour:raw(key+'labour')}
+       if(p.mark.labour==='farm'&&raw(key+'fishing')==='1')p.mark.fishing=true
+       const drive=tuple(key+'drive',[0,1],[0,360])
+       if(drive&&p.mark.labour==='water')p.mark.drive={mode:drive[0]===1?'bellows':'noria',angle:drive[1]}
+     }
+     if(id==='south'&&/^(court|river|harvest|peach)$/.test(raw(key+'south')))p.mark={...p.mark,south:raw(key+'south')}
      if(id==='banpo'&&/^(grain|houses|bones|pottery|graves|spread)\+?$/.test(raw(key+'farm')))p.mark={...p.mark,farmLeaf:raw(key+'farm')}
      if(id==='railway'&&raw(key+'uncrop')==='1')p.mark={...p.mark,open:true}
    }
@@ -105,9 +137,10 @@ window.ShanWaymark=(()=>{
    function view(name,key){
      if(name!=='all'&&name!=='river'&&!own(lookup,name))return
      const spot=own(lookup,name)?lookup[name]:null
-     const named=pair||(!args.has(key+'eye')&&oldVerse(name,key))
-     const eye=named?spot.view:tuple(key+'eye',[-1701,scroll.east+1],[-301,491],[.8,3750+scroll.extra+scroll.coast],[-3.142,3.142],[-.9,1.1],[-1,1])
+     const named=pair||(!args.has(key+'eye')&&(oldVerse(name,key)||five(name,key)))
+     const eye=named?spot.view:tuple(key+'eye',[-1701,scroll.east+1],[-301,491],[.8,3750+scroll.extra+scroll.coast],[-3.142,3.142],[-1.43,1.1],[-1,1])
      const p={chosen:spot?.id||''}
+     if(five(name,key))p.five=raw(key+'five')
      if(name==='all'){
        p.entire=true;p.period=Math.floor(tuple(key+'era',whole)?.[0]??4)
        p.bank=Math.floor(tuple(key+'bank',[0,2])?.[0]??1)
@@ -120,6 +153,36 @@ window.ShanWaymark=(()=>{
      }else if(!eye)return
      else{
        const a=p.at=pose(eye)
+       if(a.pitch<-.90&&!ShanLoess.overMill(a)&&!(a.span<1.8&&(ShanPlaces.nearBench('tenon',a,.49)||ShanPlaces.nearBench('moonMold',a,.52))))return
+       if(raw(key+'mill')&&ShanLoess.near(a))p.millAngle=tuple(key+'mill',[-6.284,6.284])?.[0]||0
+       if(raw(key+'sow')&&ShanSowing.near(a)){
+         const row=tuple(key+'sow',[0,1],[0,1])
+         if(row&&Number.isInteger(row[1]))p.sowing={d:row[0],cut:!!row[1]}
+       }
+       if(raw(key+'till')&&ShanOxPlough.near(a)){
+         const row=tuple(key+'till',[0,ShanOxPlough.length],[0,1])
+         if(row&&Number.isInteger(row[1]))p.tillage={d:row[0],paused:!!row[1]}
+       }
+       const cuts=tuple(key+'cuts',[0,3])?.[0]
+       if(Number.isInteger(cuts)&&nearPaperWindow(a))p.cutMask=cuts
+       for(const [k,site] of Object.entries(ShanPlaces.benches)){
+         const n=tuple(key+k,[0,site.top])?.[0]
+         if(Number.isInteger(n)&&n>0&&ShanPlaces.nearBench(k,a))(p.crafts??={})[k]=n
+       }
+       const lock=tuple(key+'lock',[0,100+joint.travel])?.[0]
+       if(Number.isInteger(lock)&&lock%100<=joint.travel&&joint.near(a))p.lock=lock
+       const turns=tuple(key+'turns',[0,coil.limit])?.[0]
+       if(Number.isInteger(turns)&&coil.near(a))p.turns=turns
+       const house=tuple(key+'house',[0,3])?.[0]
+       if(Number.isInteger(house)&&Math.hypot(a.x-1518.72,a.z+49.55)<18)p.houseMask=house
+       const survey=tuple(key+'survey',unit)
+       if(survey&&Math.hypot(a.x+1195,a.z+20.2)<50){
+         a.survey=survey[0]
+         const bits=tuple(key+'furrows',[1,15])?.[0]
+         if(Number.isInteger(bits))p.fieldMask=bits
+       }
+       const loft=tuple(key+'aloft',[0,9])
+       if(loft&&Math.hypot(a.x-1219.5,a.z-419)<11)a.loft=loft[0]
        // A copied view can predate the new valley. Keep the eye with
        // its bridge, window or telescope, including in a second fold.
        if(!pair&&(moved.has(name)||!spot&&a.x>scroll.oldBank)){
@@ -140,10 +203,10 @@ window.ShanWaymark=(()=>{
        }
        if(spot?.object==='clay'&&window.ShanClay){
          const name=raw(key+'object'),values=tuple(key+'detail',[-20,20],[.059,1.566],[.29,1.57],unit)
-         ShanClay.compose(a)
+         ShanClay.compose(a,null,null,spot.id)
          if(values&&['all','top','side','dance'].includes(name)){
            const [spin,tip,scale,water]=values
-           a.piece={...ShanClay.view(name,water),spin,tip,scale}
+           a.piece={...ShanClay.view(name,water,spot.id==='fishPot'?water:undefined),spin,tip,scale}
          }
        }
        if(spot?.desk){
@@ -158,7 +221,9 @@ window.ShanWaymark=(()=>{
          if(ride){
            p.ride={m:ride[0],still:!!ride[1]}
            // In a shared link the yaw is an absolute bearing at this bend.
+           if(name==='hexiTrail')a.trailYaw=track.platform(ride[0]).yaw
            if(name==='skiff')a.channelYaw=ShanChannel.heading(ride[0])
+           if(track.zone==='社戏')a.operaYaw=track.platform(ride[0],0).yaw
          }
        }
        if(!spot&&raw(key+'pan')==='1'&&a.span>=65)a.ribbon=1

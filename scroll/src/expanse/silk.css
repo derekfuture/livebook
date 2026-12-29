@@ -132,7 +132,7 @@ body.zen .silk-arrival.refining{display:none}
 .silk-world:not(.compare) .silk-split{display:none}
 .silk-split{position:absolute;top:0;bottom:0;left:var(--expose);width:1px;background:linear-gradient(transparent,#ffe4a1 15%,#ffe4a1 85%,transparent)}
 .silk-split:after{content:'‹　›';position:absolute;top:52%;left:50%;transform:translate(-50%,-50%);font:25px/1 serif;white-space:nowrap;text-shadow:0 1px 4px #302109}
-.shan-sounding{position:absolute;top:max(8.6%,52px);right:3.7%;font-size:14px;z-index:11;display:flex;gap:12px;align-items:center}
+.shan-sounding{position:absolute;top:max(8.6%,calc(max(2.5vh,env(safe-area-inset-top)) + 48px));right:calc(max(2.9%,env(safe-area-inset-right)) + 55px);font-size:14px;z-index:11;display:flex;gap:12px;align-items:center}
 .shan-sounding[data-work=cadence] span{display:inline-block;min-width:4.52em;letter-spacing:.05em;font-size:1.06em;color:#fffdf5}
 .shan-sounding[data-work=cadence] .unison{color:#ffe29b;text-shadow:0 0 10px #ffae52}
 .shan-sounding[data-work=cadence] button:last-child{border:1px solid #e7cc9180;padding:3px 5px;min-height:0;letter-spacing:0}
@@ -149,9 +149,14 @@ body.zen .shan-art:after{opacity:0}
  .silk-head b{font-size:clamp(16px,5vw,23px)}
  .silk-points button span{font-size:15px}
  .silk-trace{gap:3.3vw}
- .shan-sounding{font-size:13px;gap:clamp(7px,2.8vw,15px);top:max(57px,7.2%,calc(env(safe-area-inset-top) + 39px))}
+ .shan-sounding{font-size:13px;gap:clamp(7px,2.8vw,15px);top:max(64px,7.2%,calc(env(safe-area-inset-top) + 48px));right:calc(max(2.1vw,env(safe-area-inset-right)) + 50px)}
  .shan-sounding button{letter-spacing:.045em;min-height:38px}
  .shan-sounding button:is([data-shan^=study],[data-shan=end]){min-width:26px;justify-content:center}
+}
+@media(max-width:380px){
+ .shan-sounding{gap:2.2vw}
+ .shan-sounding button small{display:none}
+ .shan:has(.shan-sounding:not([hidden])) .shan-verse{top:max(17%,calc(109px + env(safe-area-inset-top)))}
 }
 @media(max-width:530px){
  .silk-original{bottom:max(10%,55px)}
@@ -160,5 +165,5 @@ body.zen .shan-art:after{opacity:0}
  .silk-head div{gap:2.6vw}
  .silk-head button{letter-spacing:.052em;font-size:13px}
  .silk-head button span{display:none}.silk-head button:first-child{min-width:32px}}
-@media(max-height:500px){.silk-trace{bottom:1.7%}.silk-head{top:1%}.silk-points button span{font-size:14px}.shan-sounding{top:max(56px,calc(env(safe-area-inset-top) + 39px))}}
+@media(max-height:500px){.silk-trace{bottom:1.7%}.silk-head{top:1%}.silk-points button span{font-size:14px}.shan-sounding{top:max(60px,calc(env(safe-area-inset-top) + 46px))}}
 @media(prefers-reduced-motion:reduce){.shan .shan-art{transition-duration:0s}}

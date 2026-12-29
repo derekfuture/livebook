@@ -20,7 +20,7 @@ async function main(){
        world=new Proxy(make,{apply:(fn,self,args)=>window.realm=fn.apply(self,args)})
      }})
    })
-   await p.goto('http://127.0.0.1:8763/#shan/player')
+   await p.goto((process.env.ASTRA_URL||'http://127.0.0.1:8763/')+'#shan/player')
    await p.waitForFunction(()=>window.realm&&active?.go&&document.querySelector('.shan-verse:not([hidden])'))
    const wait=()=>p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>r()))))
    const go=async id=>{await p.evaluate(id=>active.go(id),id);await wait()}
@@ -89,7 +89,7 @@ async function main(){
      let checks=0
      // A narrow fold should still show both sides of a valley. Between
      // the full scroll and street level, focal length stays monotonic.
-     const pairs={2:['desert','lotus'],3:['spring','steppe'],8:['sky','rail']}
+     const pairs={2:['desert','lotus'],3:['spring','steppe'],8:['sky','rail','fair']}
      for(let i=0;i<ShanPlaces.eras.length;i++){
        const centre=ShanCourse.era(i)
        for(const [w,h] of sizes){

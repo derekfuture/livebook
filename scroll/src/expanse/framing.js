@@ -11,7 +11,7 @@ window.ShanFraming=function(places,frame,zones){
    return k*k*(3-2*k)
  }
  const gazes=spots.flatMap(spot=>[spot.view,...Object.values(spot.glances||{})]
-   .map(view=>({spot,at:pose(view),read:+!!(spot.verse||spot.works.some(id=>DB[id]?.kind==='文'||DB[id]?.readingNote))})))
+   .map(view=>({spot,at:pose(view),read:+!!(spot.verse||spot.reservePlate||spot.works.some(id=>DB[id]?.kind==='文'||DB[id]?.readingNote))})))
  // Project a held instrument together with the body carrying it. Use its
  // actual outline once; following every breath or note would move the lens.
  function outline(item,zone,project){
@@ -156,6 +156,15 @@ window.ShanFraming=function(places,frame,zones){
    const anchors=new Set(ShanTime.windows[i].map(([key])=>key))
    marks.sort((a,b)=>Number(anchors.has(b.s.id))-Number(anchors.has(a.s.id))||a.distance-b.distance)
    const a=marks[0],b=a&&marks.find(m=>ShanTime.apart(a.s,m.s))
+   // If the second subject is incidental, a third valley can flank the
+   // primary one on the other side (the theatre, bridge and telescope).
+   // Keep both banks when they fit within half a frame height. Never
+   // replace a pair explicitly chosen for the full scroll.
+   if(b&&!anchors.has(b.s.id)){
+     const other=marks.find(m=>(m.u-a.u)*(b.u-a.u)<0&&abs(m.u-b.u)<=.5&&
+       ShanTime.apart(a.s,m.s)&&ShanTime.apart(b.s,m.s))
+     if(other)return {at,a:other,b}
+   }
    return {at,a,b}
  }
  function panorama(state,aspect){
@@ -224,8 +233,13 @@ window.ShanFraming=function(places,frame,zones){
    let cx=0,cy=0,read=0,total=0,match=0,body=0,top=0
    for(const gaze of gazes){
      const a=gaze.at
-     if(abs(x-a.x)>a.span||abs(z-a.z)>a.span)continue
-     const spatial=((x-a.x)**2+(z-a.z)**2)/a.span**2+
+     if(abs(z-a.z)>a.span)continue
+     // A continuous frontage has the same composition along its length.
+     // Do not zoom towards the plaster between two window frames.
+     const strip=gaze.spot.framingX
+     const dx=x-(strip?clamp(x,strip[0],strip[1]):a.x)
+     if(abs(dx)>a.span)continue
+     const spatial=(dx*dx+(z-a.z)**2)/a.span**2+
        2*(1-cos(yaw-a.yaw))+(pitch-a.pitch)**2
      const distance=log(span/a.span)
      if(spatial>=1||abs(distance)>2)continue

@@ -28,7 +28,7 @@ window.ProgressData=(()=>{
   for(const d of Object.values(DB)){
     const {id,kind,name,tag,place,about,credit,material}=d
     const dest=ShanAddress.destination(id)
-    const spot=lookup[dest.focus],at=pose(spot.view)
+    const spot=lookup[dest.focus],at=pose(spot.glances?.[dest.choice?.key]||spot.view)
     places.get(ShanTime.setting(spot)).primary.push(id)
     const cueCount=ShanRead.cues[id]?.length||0
     const folio=ShanSilk.folios[id]

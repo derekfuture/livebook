@@ -75,7 +75,7 @@ async function main(){
    const p=await browser.newPage({viewport:{width:1330,height:820},reducedMotion:'reduce'}),errors=[]
    p.on('pageerror',e=>errors.push(e.message))
    await p.addScriptTag({path:path.resolve(__dirname,'../src/vendor/lake-three.js')})
-   for(const name of ['places','spacetime','weather','course','switchback','street','gusu-boats','soundscape','brush','headland','surf','meadow']){
+   for(const name of ['places','spacetime','weather','course','switchback','street','gusu-boats','motion','soundscape','brush','headland','surf','meadow']){
      await p.addScriptTag({path:path.resolve(__dirname,'../src/expanse/'+name+'.js')})
    }
    const results=await p.evaluate(async()=>{
@@ -169,7 +169,7 @@ async function main(){
        facing.push(heard.stats().pan)
      }
      const levels={}
-     for(const id of ['flame','pots','metal','caravan','lotus','wine','steppe','windGrass','herd','observer','he','ferry','guest',
+     for(const id of ['flame','pots','fieldPath','fieldScript','metal','caravan','lotus','wine','steppe','windGrass','herd','observer','he','ferry','guest',
        'nightBell','pine','cold','market','cliff','horse','snowfall','fire','rail','commute','switchback','turnout','beiping','locust']){
        levels[id]=(await hear(id)).stats()
      }
@@ -298,11 +298,36 @@ async function main(){
      sea.recording=(await surge({},{playing:true})).stats()
      const ebb=await hear('foam',{rate:24000,change:t=>({swell:1,surf:t>.95&&t<1.7?1:0})})
      sea.ebb=[ebb.stats(1.49,1.68),ebb.stats(1.88,2.04),ebb.stats(2.9,3.18)]
-     return {levels,cycle,far,turn,distant,held,edges,reversing,rail,crossings,switchSide,eras,skim,rests,facing,sea,panorama,steppe,scenes}
+     // Look for the held first note (D5) in the rendered sound, not just
+     // a call to the sampler. At the stage drums should take its place.
+     const opera=[]
+     for(const place of ['operaSail','operaBow','operaEcho']){
+       const field=await hear(place,{actionsOnly:true,rate:24000,duration:2})
+       let u=0,v=0
+       for(let i=4800;i<9600;i++){
+         const p=2*Math.PI*587.33*i/24000
+         const sample=field.left[i]+field.right[i]
+         u+=sample*Math.cos(p);v+=sample*Math.sin(p)
+       }
+       opera.push({...field.stats(),fundamental:Math.hypot(u,v)/4800})
+     }
+     // The wheel is heard only after a scoop reaches the trough. A
+     // stopped wheel must not leave an independent loop playing.
+     const pours=await hear('noriaLip',{rate:24000,actionsOnly:true,duration:3.3,
+       change:t=>({wheel:t<.6?0:t<1.52?1:null})})
+     levels.cropQuiet=(await hear('fieldPath',{quiet:true})).stats()
+     const wheel=[pours.stats(.1,.56),pours.stats(.69,1.37),pours.stats(2.16,3.23)]
+     return {wheel,opera,levels,cycle,far,turn,distant,held,edges,reversing,rail,crossings,switchSide,eras,skim,rests,facing,sea,panorama,steppe,scenes}
    })
    if(process.env.VERBOSE)console.dir(results,{depth:null})
    const {levels,far,turn,distant,held,edges,reversing,rail,switchSide,eras,skim,rests,facing,sea,panorama,steppe}=results
+   const [dry,pour,stop]=results.wheel
+   assert(pour.rms>.00025&&pour.rms>3*Math.max(dry.rms,stop.rms)&&pour.peak<.2,
+     'Waterwheel timing '+JSON.stringify(results.wheel))
    const [before,bell]=results.cycle
+   const [depart,stage,home]=results.opera
+   assert(Math.min(depart.fundamental,home.fundamental)>Math.max(.001,stage.fundamental*4),'横笛在远处响起，近看戏台时退去')
+   assert(stage.rms>.001&&Math.max(...results.opera.map(a=>a.peak))<.23,'水上戏台音量')
    assert(bell.peak>.001&&bell.peak<.16&&bell.rms>before.rms*2,'passing bicycle bell '+JSON.stringify(results.cycle))
    for(const {name,city,ridge,life} of eras){
      for(const frame of [city,ridge,life]){
@@ -336,6 +361,8 @@ async function main(){
    for(const [name,s] of Object.entries(levels)){
      assert(s.rms>1e-5&&s.peak<.23&&s.colour>0,name+' '+JSON.stringify(s))
    }
+   assert(levels.cropQuiet.rms<levels.fieldPath.rms*.55,'soften the wind while reading')
+   assert(levels.fieldPath.colour>levels.fieldScript.colour,'dry ears sound brighter down on the bank')
    assert(far.rms>0&&far.rms<levels.caravan.rms*.42)
    assert(levels.cold.rms<levels.market.rms*.12)
    assert(held.quiet.rms<levels.caravan.rms*.52)

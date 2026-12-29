@@ -16,10 +16,13 @@ const {chromium}=require('playwright')
    await page.route('**/expanse/shan.js',async route=>{
      const source=await route.fetch()
      await route.fulfill({response:source,body:(await source.text())
-       .replace('world=ShanWorld(can)','world=window.realm=ShanWorld(can)')})
+       .replaceAll('world=ShanWorld(','world=window.realm=ShanWorld(')})
    })
-   await page.goto('http://127.0.0.1:8763/#shan/chao')
-   await page.waitForFunction(()=>window.realm?.zones.find(a=>a.name==='钱塘')?.model?.tide)
+   const base=new URL(process.env.ASTRA_URL||'http://127.0.0.1:8763/')
+   base.searchParams.set('source','1')
+   base.hash='shan/chao'
+   await page.goto(base.href)
+   await page.waitForFunction(()=>window.realm?.zones.find(a=>a.name==='钱塘')?.model?.tide&&snapshot().state.views?.length)
    assert.equal(await page.evaluate(()=>snapshot().state.views[0].chosen),'chao')
    const stat=await page.evaluate(()=>{
      const stage=realm.zones.find(a=>a.name==='钱塘'),model=stage.model

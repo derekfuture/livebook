@@ -26,6 +26,7 @@
   const ambientSync=()=>{if(typeof ambient!=='undefined')ambient?.update?.();};
   function seek(t,v){
     const goal=clamp(v,0,t.d);
+    if(t.excerpt&&(goal<t.excerpt[0]||goal>=t.excerpt[1]))t.excerpt=null;
     if(t.audio.readyState>=1){t.audio.currentTime=goal;t.pending=null;}
     else t.pending=goal;
     refresh(t);
@@ -42,10 +43,18 @@
       if(output.textContent!==label)output.textContent=label;
     }
   }
+  // An excerpt chosen on the poem ends once. Never align a line of the
+  // poem with a musical phrase, or leave an invisible loop running.
+  function endExcerpt(t){
+    if(!t.excerpt||t!==active||position(t)<t.excerpt[1])return false;
+    halt(t);
+    return true;
+  }
   function paintTick(now){
     frame=0;
     if(!playing())return;
     const t=active;
+    if(endExcerpt(t))return;
     if(t.clip&&t.loop&&position(t)>=t.clip[1]-.012)seek(t,t.clip[0]);
     if(now-last>(t.scope?30:45)){refresh(t);last=now;}
     frame=requestAnimationFrame(paintTick);
@@ -95,6 +104,7 @@
   }
   function halt(t=active){
     if(!t)return;
+    t.excerpt=null;
     t.audio.pause();refresh(t);update();ambientSync();
   }
   function close(){
@@ -191,6 +201,7 @@
         if(t===active){update();ambientSync();}
       };
       audio.ontimeupdate=()=>{
+        if(endExcerpt(t))return;
         if(t===active&&!audio.ended&&t.clip&&t.loop&&position(t)>=t.clip[1])seek(t,t.clip[0]);
         refresh(t);
       };
@@ -438,7 +449,7 @@
     const reveal='看起音';
     const panel=document.createElement('section');
     panel.className='listen-room'+(compact?' listen-compact':'');
-    panel.style.setProperty('--song-image','url(assets/'+image+'.jpg)');
+    panel.style.setProperty('--song-image','url('+new URL('assets/'+image+'.jpg',document.baseURI).href+')');
     panel.innerHTML=`
       <div class="listen-wrap">
         <div class="listen-title">
@@ -646,6 +657,18 @@
       if(play){if(active!==t||!playing())start(t);return;}
       if(active&&active!==t)halt(active);
       active=t;update();
+    },
+    excerpt(o,index){
+      const part=versions[o.track]?.[2][index];
+      if(!part)return;
+      const t=getTrack(o,{});
+      if(active===t&&t.excerpt===part&&playing()){halt(t);return;}
+      t.clip=null;t.loop=false;t.excerpt=part;
+      seek(t,part[0]);
+      start(t);
+    },
+    excerptIndex(o){
+      return active?.o===o&&active.excerpt&&playing()?versions[o.track][2].indexOf(active.excerpt):-1;
     },
     listen(o){toggle(getTrack(o,{}))}};
 })();

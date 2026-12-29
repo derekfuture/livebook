@@ -1,0 +1,60 @@
+.silk-trace button.silk-study{color:#ffe6ae}
+.shan-landscapes{
+ --row:clamp(114px,calc((92vh - 268px)/2),440px);
+ --row:clamp(114px,calc((92dvh - 268px)/2),440px);
+ width:min(95vw,1420px);max-width:none;max-height:94vh;max-height:94dvh;
+ margin:auto;padding:0 clamp(18px,2.7vw,52px);box-sizing:border-box;
+ border:1px solid #977d50;color:#233d39;font:400 15px/1.7 var(--serif);letter-spacing:.045em;
+ background:linear-gradient(98deg,#ac855814,transparent 18% 82%,#ad87541f),#f9f4e6;
+ box-shadow:0 8px 70px #0a211f70;overscroll-behavior:contain
+}
+.shan-landscapes::backdrop{background:#13211ed4}
+.shan-landscapes button{font:inherit;letter-spacing:.09em;min-height:38px;padding:0;border:0;background:none;color:#863920;cursor:pointer}
+.shan-landscapes :focus-visible{outline:2px solid #a8482a;outline-offset:-2px}
+.shan-landscapes :is(header,footer,.land-title){display:flex;align-items:center;justify-content:space-between}
+.shan-landscapes header{position:sticky;top:0;z-index:2;min-height:58px;border-bottom:1px solid #91754355;background:#f8f2e3}
+.shan-landscapes header strong{font:400 clamp(22px,2.3vw,31px)/1.2 VoyBrush,Jiang,var(--serif);letter-spacing:.1em}
+.shan-landscapes nav{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:clamp(15px,3vw,50px);white-space:nowrap}
+.shan-landscapes nav button{color:#62533e;position:relative}
+.shan-landscapes nav [aria-pressed=true]{color:#a7371c;font-weight:600}
+.shan-landscapes nav [aria-pressed=true]:after{content:"";position:absolute;bottom:0;left:16%;right:16%;height:2px;background:linear-gradient(90deg,transparent,#b43f20 20% 85%,transparent)}
+.shan-landscapes .land-title{min-height:35px}
+.shan-landscapes .land-title b{font-weight:600}
+.shan-landscapes .land-title small{font-size:13px;color:#6b583d}
+.shan-landscapes .land-view{height:var(--row);cursor:grab;background:#e7dfc7}
+.shan-landscapes :is(.land-view,.land-strip){touch-action:none;user-select:none;-webkit-user-select:none}
+.shan-landscapes .land-view:active{cursor:grabbing}
+.shan-landscapes canvas{display:block;width:100%;height:100%;pointer-events:none}
+.shan-landscapes .land-strip{padding:7px 0;cursor:ew-resize}
+.shan-landscapes .land-strip div{position:relative;width:min(100%,800px);margin:auto}
+.shan-landscapes .land-strip canvas{height:auto;opacity:.74}
+.shan-landscapes .land-strip i{position:absolute;box-shadow:0 0 0 1.5px #ae391b, inset 0 0 0 1px #fff8e6;pointer-events:none}
+.shan-landscapes .land-pending{height:var(--row);width:100%}
+.shan-landscapes footer{min-height:48px;margin-top:6px;border-top:1px solid #91754355}
+.shan-landscapes footer span{font-size:14px;color:#68583f}
+.shan-landscapes .land-note{max-width:44em;margin:0 auto;padding:8px 0 18px;line-height:1.95}
+.shan-landscapes .land-note p{margin:.5em 0}
+@media(max-width:680px){
+ .shan-landscapes{width:96vw;font-size:14px;padding:0 12px}
+ .shan-landscapes header{min-height:48px}
+ .shan-landscapes header strong{font-size:19px;letter-spacing:.04em}
+ .shan-landscapes nav{gap:12px}
+ .shan-landscapes nav{position:static;transform:none}
+ .shan-landscapes .land-title{min-height:33px;letter-spacing:0}
+ .shan-landscapes .land-title small{font-size:12px}
+ .shan-landscapes .land-strip{padding:10px 0}
+ .shan-landscapes footer span{font-size:12px}
+}
+@media(max-width:365px){
+ .shan-landscapes header strong{display:none}
+ .shan-landscapes .land-title{font-size:12px}
+ .silk-trace:has(.silk-study){gap:2.5vw}
+}
+@media(max-height:550px) and (orientation:landscape){
+ .shan-landscapes{--row:clamp(82px,calc((96dvh - 164px)/2),190px);font-size:13px;max-height:97dvh}
+ .shan-landscapes header,.shan-landscapes footer{min-height:31px;margin:0}
+ .shan-landscapes button{min-height:31px}
+ .shan-landscapes .land-title{min-height:24px}
+ .shan-landscapes .land-strip{padding:5px 0}
+ .shan-landscapes .land-strip div{max-width:375px}
+}

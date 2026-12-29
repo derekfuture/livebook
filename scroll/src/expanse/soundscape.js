@@ -14,10 +14,11 @@ window.ShanSoundscape=function(ac,out,noise){
  const samples=new Map(),rate=24000
  function sample(name){
    if(samples.has(name))return samples.get(name)
-   const length={ember:.23,fire:1.24,alloy:2.63,drip:.55,clay:.61,reed:.92,wood:.36,strap:1.32,hoof:.29,
-     blade:.76,splash:.91,lap:1.29,pour:.87,creak:.81,song:.57,hen:.38,dog:.31,
-     crow:.51,gull:.93,stone:.31,patter:1.59,snort:.76,street:1.688,footfall:.21,axle:.18,cycle:.94,
-     wing:1.88,bleat:.86,low:1.79,simmer:1.86}[name]
+   const length={ember:.23,fire:1.24,alloy:2.63,drip:.55,clay:.61,reed:.92,wood:.36,strap:1.32,hoof:.29,kernels:.26,loam:.64,
+     blade:.76,splash:.91,lap:1.29,pour:.87,droplet:.19,creak:.81,song:.57,hen:.38,dog:.31,
+     crow:.51,gull:.93,stone:.31,patter:1.59,snort:.76,street:1.688,footfall:.21,sole:.32,grit:.28,axle:.18,cycle:.94,
+     wing:1.88,bleat:.86,low:1.79,simmer:1.86,
+     bambooAir:1.54,stageGong:1.17,stageDrum:.365}[name]
    const buf=ac.createBuffer(1,Math.ceil(length*rate),rate),data=buf.getChannelData(0)
    function ring(t,f,amp,decay,rise=.002,bend=0){
      const start=floor(t*rate),n=min(data.length-start,7*decay*rate)
@@ -188,6 +189,32 @@ window.ShanSoundscape=function(ac,out,noise){
        ring(0,134,.69,.047,.002,-85);ring(.002,280,.43,.034);ring(.002,491,.31,.02)
        rub(0,.139,.91,120,1780,.035);rub(.027,.18,.27,710,3700)
        break
+     case 'bambooAir':{
+       // A breath, a small upward scoop, then a thin vibrating sustain.
+       // Original notes for the river, not an attribution to a local tune.
+       let p=0
+       for(let i=0;i<data.length;i++){
+         const t=i/rate,open=fade(0,.09,t),fall=fade(1.5,.67,t)
+         p+=tau*587.33*(1-.028*exp(-34*t)+.0048*sin(32*t)*open-.008*(1-fall))/rate
+         data[i]=open*fall*(.86+.069*sin(31.2*t))*(sin(p)+.29*sin(2*p+.51)
+           +.122*sin(3*p+.28)+.067*sin(4*p+.5)+.047*sin(6*p))
+       }
+       rub(0,.24,.31,1560,6200,.18)
+       rub(.041,1.27,.066,2200,6300,.34)
+       break
+     }
+     case 'stageDrum':
+       ring(0,185,.77,.071,.002,-99)
+       ring(.002,323,.47,.066);ring(0,465,.48,.031)
+       rub(0,.051,.74,650,4240,.03)
+       break
+     case 'stageGong':
+       for(const [f,a,d] of [[436,.59,.31],[448,.37,.23],[758,.52,.3],[1164,.38,.23],
+           [1588,.34,.215],[2216,.22,.138],[3190,.16,.102]]){
+         ring(.002,f,a,d,.008,-f*.024)
+       }
+       rub(0,.068,.67,840,6200,.041)
+       break
      case 'reed':
        rub(.002,.82,.35,210,1380,.38);rub(.33,.53,.18,870,3720,.3)
        for(let i=0;i<91;i++){
@@ -206,6 +233,17 @@ window.ShanSoundscape=function(ac,out,noise){
        ring(.001,119,.49,.034,.006,-212);ring(.017,339,.184,.027)
        ring(.005,764,.096,.018,.002,-1280);ring(.027,511,.092,.014)
        for(let i=0;i<31;i++)rub(vary(.016,.141),vary(.009,.042),vary(.026,.123),430,2640)
+       break
+     case 'droplet':
+       // A tiny impact, the rising pitch of the trapped bubble and a
+       // scattering of smaller bubbles. No sustained metal resonance.
+       rub(0,.057,.56,590,4900,.045)
+       ring(.002,1067,.27,.011,.002,2800)
+       ring(.006,2085,.37,.015,.0016,3880)
+       for(let i=0;i<9;i++){
+         const f=vary(940,3580)
+         ring(vary(.009,.082),f,vary(.036,.19),vary(.003,.009),.001,f*vary(5,22))
+       }
        break
      case 'pour':
      case 'splash':
@@ -311,6 +349,31 @@ window.ShanSoundscape=function(ac,out,noise){
        }
        for(let i=0;i<data.length;i++)data[i]*=min(1,i/5830,(data.length-i)/6740)
        break
+     case 'sole':
+       // Cloth on dry earth: heel first, then a brief scuff at the toe.
+       rub(0,.179,.86,52,380,.19);rub(.041,.209,.31,133,733,.29)
+       rub(.124,.158,.117,680,2360,.22)
+       ring(.018,117,.052,.043,.023,-89)
+       for(let i=0;i<12;i++)rub(vary(.037,.156),vary(.026,.09),vary(.025,.064),411,2014,.17)
+       break
+     case 'grit':
+       rub(0,.26,.81,78,452,.34);rub(.029,.22,.24,459,1310,.44)
+       for(let i=0;i<19;i++)rub(vary(.053,.186),.057,vary(.022,.076),282,1682)
+       break
+     case 'kernels':
+       // Dry seeds brush the inside of a hollow wooden leg.
+       rub(0,.24,.075,760,2860,.32)
+       for(let i=0;i<7;i++){
+         const t=vary(.004,.204)
+         rub(t,.011,.18,1550,4850,.13)
+         ring(t,vary(912,1450),.24,.008,.0006)
+         ring(t,vary(1720,3340),.19,.005,.0005)
+       }
+       break
+     case 'loam':
+       rub(0,.635,.6,175,971,.37)
+       for(let i=0;i<14;i++)rub(vary(.046,.55),.053,.078,464,2720)
+       break
      case 'footfall':
        rub(0,.085,.65,163,1220,.048)
        ring(.006,127,.28,.034,.004)
@@ -393,6 +456,10 @@ window.ShanSoundscape=function(ac,out,noise){
    const t=ac.currentTime,{x,z,elapsed=t,yaw=0}=pos
    // Local coordinates and phase of the wind through the seed heads.
    // Their dry rustle is closest when looking down among the grasses.
+   // Reuse the two wind bands for the dry ears at the crossing. The
+   // phase follows the crop shader, including a listener turning around.
+   const paddy=pos.span<34?fade(30,8,hypot(x-1671.875,z-303.125))*fade(34,9,pos.span):0
+   const crop=pos.span<20?fade(18,7,hypot(x+1195,z+20.2))*fade(20,10,pos.span):0
    const grass=cape*fade(11,2,hypot(x+820,z-265))*fade(14,3,pos.span)*fade(.08,-.48,pos.pitch||0)
    const phase=elapsed+.053*(x+820)+.123*(z-265)
    let i=0
@@ -406,13 +473,14 @@ window.ShanSoundscape=function(ac,out,noise){
      // the same wave of bending stems passes through the ears in reverse.
      const dx=side*1.9*cos(yaw),dz=-side*1.9*sin(yaw)
      const bending=steppe?(window.ShanMeadow?.windAt?.(x+dx,z+dz,elapsed)??.5):0
+     const ears=paddy?paddy*ShanRiceField.wind(x+dx-1671.875,z+dz-303.125,elapsed):crop?crop*(.55+.45*sin((x+dx)*1.18+(z+dz)*.66+elapsed*1.8)):0
      const dry=steppe*fade(69,7,pos.span)
      const gust=mix(mix(windward,.39+.92*stems+.23*(pos.swell||0),cape),.38+.85*bending,steppe)
      const wave=.77+.18*sin(1.17*t+side)+.12*sin(2.57*t-.79*side)
      const reach=.54+.46*near
      const level=(.31+.69*near)*(1-.56*shelter)
      const canopy=crag*fade(2,16,z+65)*(.69+.28*sin(.65*t+side*1.35))
-     const colour=(775+1020*gust+1410*canopy+570*shore+1860*grass+dry*(610+1270*bending))*reach
+     const colour=(775+1020*gust+1410*canopy+570*shore+1860*grass+1720*ears+dry*(610+1270*bending))*reach
      approach(ch.gain,level,.17)
      approach(ch.cutoff,colour,.21)
      // Wind surrounds the listener. Water is broad at the river centre
@@ -421,8 +489,8 @@ window.ShanSoundscape=function(ac,out,noise){
      approach(water.cutoff,colour,.21)
      approach(water.pan,side*(.76-.49*abs(bank))+.61*bank,.096)
      wind(low*(.83+.14*gust+.135*side)*reach,strength*gust*(.78+.22*near+.17*desert))
-     leaves((high*(.8+.3*gust-.14*side)+970*grass+911*canopy+dry*(430+810*bending))*reach,
-       (.007+.006*desert+.009*grove+.021*canopy+.036*grass*stems+.016*dry*bending)*gust*near*(1-.81*snow))
+     leaves((high*(.8+.3*gust-.14*side)+970*grass+911*canopy+1010*ears+dry*(430+810*bending))*reach,
+       (.007+.006*desert+.009*grove+.021*canopy+.036*grass*stems+.016*dry*bending+.018*ears)*gust*near*(1-.81*snow))
      wash((676+side*305)*(.63+.53*wave)*reach,(.032-.018*snow)*wave*shore)
    }
  }
@@ -555,12 +623,9 @@ window.ShanSoundscape=function(ac,out,noise){
    })
  }
 
- // Same circuit and spacing as the first and third camels in pass.js.
  function herd(a,t,index){
-   const half=55+6*PI,d=t*.716+35.4-3.71-index*4.314
-   const side=d%(2*half)<half?1:-1,p=d%half,turn=max(0,(p-55)/6)
-   a.x=-735+side*(27.5-min(55,p)-6*sin(turn))
-   a.z=-88+15.31+6*side*cos(turn)
+   const [x,z]=ShanMotion.caravan(t,index)
+   a.x=-735+x;a.z=-88+z
  }
  function release(a,decay){
    a.ch?.close(decay);a.ch=null;a.audible=false
@@ -876,14 +941,14 @@ window.ShanSoundscape=function(ac,out,noise){
    for(const wave of surf)wave.ch.close()
    surf=null
  }
- function water(pos,climate,t){
+ function water(pos,climate,t,pool){
    const w=pos.tide,wet=(climate.lake||0)*(pos.wet||0)
    const mass=w?(climate.bore||0):0,cape=climate.shore||0,rain=climate.showers||0
    const brook=fade(38,14,hypot(pos.x-809,pos.z-3))*fade(62,24,pos.span)
    // Switching folds can jump directly from a shower to the sea. Leave
    // scheduled drops behind instead of routing them through the new reef.
    const riverbank=climate.xiao||0
-   const next=riverbank>.001?'xiao':cape>.001?'cape':rain>.001?'rain':mass>.001?'bore':wet>.001?'lake':brook>.001?'brook':''
+   const next=riverbank>.001?'xiao':cape>.001?'cape':rain>.001?'rain':mass>.001?'bore':wet>.001?'lake':brook>.001?'brook':pool>.001?'pool':''
    if(next!==medium){silenceSurf();medium=next}
    if(!next)return
    if(!surf)surf=[-1,1].map(side=>{
@@ -929,6 +994,31 @@ window.ShanSoundscape=function(ac,out,noise){
        roll(118+54*swirl,swirl*(.032+.139*level))
        hiss(377+126*breath,breath*(.009+.049*wash))
        foam(1420+512*swirl,swirl*(.003+.024*wash))
+     }else if(next==='pool'){
+       // Drops at the eastern lip carry up the bamboo path. Follow the
+       // current to a second, more continuous source in the SW channel.
+       const dx=(bank?136.6:129.2)-x,dz=(bank?237.1:242.9)-z
+       const d=hypot(dx,dz,1.4,pos.span*.33)
+       const behind=fade(0,.85,(dx*sin(yaw)+dz*cos(yaw))/d)
+       const near=1/hypot(1,d/(bank?6.6:3.8))
+       approach(ch.pan,.84*(dx*cos(yaw)-dz*sin(yaw))/d,.087)
+       approach(ch.gain,pool*near*(1-.35*behind),.12)
+       approach(ch.cutoff,(1870+4490*near)*(1-.42*behind),.126)
+       roll(284+117*swirl,(bank?.009:.036)*swirl)
+       hiss(719+593*breath,(bank?.005:.024)*breath)
+       foam(1900+941*swirl,(bank?.003:.009)*breath*swirl)
+       if(t>a.last){
+         if(bank){
+           ch.hit('droplet',vary(.044,.064),.04,vary(.76,1.44))
+           for(let j=0;j<3;j++){
+             if(random()<.68)ch.hit('droplet',vary(.016,.038),.112+j*.143+vary(0,.087),vary(.78,1.53))
+           }
+           a.last=t+vary(.57,1.54)
+         }else{
+           ch.hit('pour',vary(.023,.047),0,vary(.66,1.08))
+           a.last=t+vary(.49,.92)
+         }
+       }
      }else if(next==='brook'){
        // Two rippling reaches either side of the humpback bridge. Their
        // centres follow the bend of the narrow stream in inn.js.
@@ -981,6 +1071,145 @@ window.ShanSoundscape=function(ac,out,noise){
      }
    }
  }
+ // Rowers, stage and distant transverse flute occupy different bearings.
+ // Mute and leaving the bay also close notes scheduled just ahead of time.
+ const pipes={},boards={},oars={}
+ function rivershow(pos,t,amount){
+   const dx=1543.75-pos.x,dz=153.125-pos.z,d=hypot(dx,dz),yaw=pos.yaw||0
+   const bearing=(dx*cos(yaw)-dz*sin(yaw))/max(1,d)
+   function place(a,k,pan,cutoff){
+     if(k<.002){
+       if(a.ch){release(a,.034);a.next=a.beat=undefined}
+       return
+     }
+     const c=a.ch??=channel(events)
+     approach(c.gain,k,.115);approach(c.pan,pan);approach(c.cutoff,cutoff)
+     return c
+   }
+   const across=fade(29,74,d)
+   const pipe=place(pipes,amount*across*(1-.37*fade(83,164,d)),.64*bearing,4900-1740*fade(27,157,d))
+   if(pipe&&!(t<pipes.next)){
+     const tail=(pipes.phrase||0)%2
+     const notes=tail?[[0,7,.093],[.68,4,.105],[1.46,2,.076],[2.12,0,.115]]:
+       [[0,0,.106],[.66,2,.066],[.82,4,.114],[1.86,7,.095],[2.78,4,.091]]
+     for(const [delay,n,a] of notes)pipe.hit('bambooAir',a,delay,2**(n/12))
+     pipes.phrase=tail+1;pipes.next=t+(tail?6.8:5.76)
+   }
+   const performance=place(boards,amount*fade(102,17,d),.9*bearing,5200-4060*across)
+   if(performance){
+     // Half the 6.8 s cycle of the two alternating players on stage.
+     const beat=floor(t*4/3.4)
+     if(beat!==boards.beat){
+       boards.beat=beat
+       performance.hit('stageDrum',beat%2?.055:.15,0,beat%2?1.18:.94)
+       if(beat%4===1)performance.hit('stageGong',.116,.06)
+       if(beat%4===3)performance.hit('stageDrum',.086,.184,1.11)
+     }
+   }
+   const blade=place(oars,amount*(pos.oarSpeed||0),0,2650)
+   if(blade){
+     const beat=floor(t*3.12/PI)
+     if(beat!==oars.beat){
+       oars.beat=beat
+       blade.hit('lap',.079,.014,1.08);blade.hit('creak',.026,.11,.76)
+     }
+   }
+ }
+ const seedBox={ch:null,beat:null}
+ function sowing(pos,live){
+   const d=pos.sowing
+   if(d==null||live<.001){
+     if(seedBox.ch)release(seedBox,.025)
+     seedBox.beat=null
+     return
+   }
+   const {x,z,cycles,run}=ShanSowing
+   const dx=x-pos.x+(d-.5)*run,dz=z-pos.z,yaw=pos.yaw||0
+   const ch=seedBox.ch??=channel(events),beat=floor(d*cycles*3+.5)
+   approach(ch.gain,live*fade(9,1.6,pos.span),.035)
+   approach(ch.pan,.64*(dx*cos(yaw)-dz*sin(yaw))/hypot(dx,dz,1.4))
+   approach(ch.cutoff,4400,.07)
+   if(seedBox.beat!=null&&beat===seedBox.beat+1){
+     ch.hit('loam',vary(.012,.018),0,vary(.91,1.03))
+     ch.hit('kernels',vary(.023,.039),.012,vary(.87,1.16))
+   }
+   seedBox.beat=beat
+ }
+ // One audible hoof on the near side and one on the far side. Use
+ // the travelled distance so pausing and reopening never replay a step.
+ const field={ch:null,d:null}
+ function tilling(pos,live){
+   const {x,z,span,yaw=0,tillage:d}=pos
+   const gain=d==null?0:live*fade(25,5,hypot(x+650,z-25,span*.8))
+   const last=field.d
+   if(gain<=.001){
+     if(field.ch)release(field,.032)
+     field.d=null
+     return
+   }
+   field.d=d
+   if(last==null||d<=last||d-last>.16)return
+   const dx=-650-x+(d-ShanOxPlough.length/2)*(1-ShanOxPlough.follow(pos)),dz=25-z
+   const ch=field.ch??=channel(events)
+   approach(ch.gain,gain,.031)
+   approach(ch.pan,.74*(dx*cos(yaw)-dz*sin(yaw))/hypot(dx,dz,3.1))
+   approach(ch.cutoff,1620+980*gain,.081)
+   // The paired hoof strikes are softened by soil. Air and cloth already
+   // belong to the surrounding world, not a recording of an ancient field.
+   for(const k of [.105,.334]){
+     if(floor(last/1.5*2+k*2)!==floor(d/1.5*2+k*2)){
+       ch.hit('hoof',.048,0,vary(.64,.82))
+       ch.hit('footfall',.044,.021,vary(.59,.72))
+     }
+   }
+ }
+ // One clock drives the walker and the footfall above the vault.
+ // Muffle the same shoe under the roof. No delayed footstep on arrival.
+ const terrace={ch:null,step:null,angle:null,run:0}
+ function onRoof(pos,t,live){
+   const gait=ShanLoess.walk(t)
+   const dx=1581.25+gait.x-pos.x,dz=-146.875+gait.z-pos.z
+   const gain=live*fade(16,5,hypot(dx,dz,pos.span*.74))
+   const prev=terrace.step
+   if(gain<.001){if(terrace.ch)release(terrace);terrace.step=terrace.angle=null;terrace.run=0;return}
+   const ch=terrace.ch??=channel(events)
+   const indoor=pos.z>-149.2&&pos.z<-146.875&&cos(pos.yaw)<-.82&&pos.span<5.9
+   terrace.step=gait.step
+   approach(ch.gain,gain,.04)
+   approach(ch.pan,.74*(dx*cos(pos.yaw)-dz*sin(pos.yaw))/hypot(dx,dz,3.1))
+   approach(ch.cutoff,indoor?645:1880,.063)
+   if(pos.mill!=null&&terrace.angle!=null){
+     const d=abs(pos.mill-terrace.angle)
+     if(d>.54)terrace.run=0
+     else if(d>0){
+       terrace.run+=d
+       if(terrace.run>.17){
+         ch.hit('grit',.046,0,vary(.89,1.04))
+         terrace.run%=.17
+       }
+     }
+   }
+   terrace.angle=pos.mill
+   if(prev!==null&&gait.step===prev+1)ch.hit('sole',(indoor?.101:.072)*(gait.step%2?.8:1),0,vary(.88,1.09))
+ }
+ // The pour follows the actual wheel, including a deliberate pause.
+ // Never queue missed pours on re-entry.
+ const trough={ch:null,beat:null}
+ function buckets(pos,live){
+   const {x,z,span,yaw=0,wheel}=pos
+   const dx=-75.3-x,dz=24.9-z
+   const gain=wheel==null?0:live*fade(29,6,hypot(dx,dz,span*.66))
+   if(gain<=.001){
+     if(trough.ch)release(trough,.036)
+     trough.beat=null
+     return
+   }
+   const ch=trough.ch??=channel(events)
+   approach(ch.gain,gain,.065)
+   approach(ch.pan,.75*(dx*cos(yaw)-dz*sin(yaw))/hypot(dx,dz,3.4))
+   if(trough.beat!==null&&trough.beat!==wheel)ch.hit('pour',.096,0,vary(.91,1.07))
+   trough.beat=wheel
+ }
  function pose(pos,quiet,climate={},playing=false,practice=false){
    if(dead||ac.state==='closed')return
    const {x,z,span,elapsed=ac.currentTime,river=100,riverWidth=44}=pos
@@ -990,7 +1219,11 @@ window.ShanSoundscape=function(ac,out,noise){
    const snow=at(1170,0,209,228),desert=at(-735,-88,257,129)
    const boat=at(-58,110,72,68)*detail
    const current=(pos.riverLevel??1)*fade(67,0,abs(z-river)-riverWidth),canal=at(410,0,66,103)
-   const shore=max(current,climate.xiao||0,snow,at(-638,107,56,51),canal,at(scroll.bridge,49,276,77),
+   // In the spring inlet the shore is north of the children, separate
+   // from the river axis. Leave a little water and let the willow stir.
+   const dike=at(1225,425,35,34)*fade(80,16,span)
+   const waterCourt=max(at(1303,-105,46,23),at(1284,-76,15,23))*detail
+   const shore=max(current,.49*waterCourt,.58*dike,climate.xiao||0,snow,at(-638,107,56,51),canal,at(scroll.bridge,49,276,77),
      at(59,45,28,31),.82*(climate.lake||0),.78*(climate.springMoon||0))
    // The Bian canal crosses the main current at a right angle. Its own
    // banks, rather than the far river behind the city, orient the sound.
@@ -1007,19 +1240,29 @@ window.ShanSoundscape=function(ac,out,noise){
    // again above that view on the way back to the regional roll.
    const white=at(1170,0,104,83)*fade(166,110,span)
    const fire=fade(10,3,hypot(x-stove.x,z-stove.z,span*.39))
+   const pool=at(136,239,22,16)*fade(42,11,span)
+   // From the same stone one can look down at the fish, then turn
+   // away from the stream and lift one's gaze into the shaded canopy.
+   const shade=pool*at(134.375,237.5,7,6)*fade(.22,.93,cos(yaw))*fade(-.74,-.19,pos.pitch||0)
    const still=1-max(.956*frost,.52*midnight,.3*grove,.35*cliff,.68*boat,.91*(climate.banquet||0),
-     white*(.86-.77*fire))
+     white*(.86-.77*fire),.67*shade)
    approach(main.gain,still*(practice?.061:playing?.153:quiet?.39:1),.107)
    // The same wind remains outside the windows. Let it fall away under
    // roofs, inside the city and behind the screen at the printing table.
    const shelter=fade(126,8,span)*max(.72*at(1522,-56,11,10),at(13,-83,9,5),at(382,31,7,4),.55*at(393,15,62,39),
      .68*at(803,0,19,19),.85*at(82,15,10,8),.63*at(1170,0,8,7),.49*at(-383,10,8,7),.6*at(gusuX,gusuZ+27,13,15))
    const steppe=at(-462,-135,112,61)
-   const waterSide=mix(bank,cos(yaw)*streamX/hypot(streamX,5.6,span*.42),bend)
-   breathe(pos,max(shore*(1-desert),bend*.86),near,snow,max(desert,border),grove,climate.shore||0,shelter,waterSide,steppe,climate.crag||0)
-   const live=quiet||playing||practice?0:1-max(frost,midnight,boat,climate.banquet||0)
+   const waterSide=mix(mix(bank,cos(yaw)*streamX/hypot(streamX,5.6,span*.42),bend),.78*sin(yaw),dike)
+   breathe(pos,max(shore*(1-desert),bend*.86),near,snow,max(desert,border),max(grove,dike),climate.shore||0,shelter,waterSide,steppe,climate.crag||0)
+   const opera=climate.opera||0
+   if(opera||pipes.ch||boards.ch||oars.ch)rivershow(pos,elapsed,quiet||playing||practice||pos.paper?0:opera)
+   const live=quiet||playing||practice?0:1-max(frost,midnight,boat,climate.banquet||0,opera)
    const horizon=live*fade(13,28,span)*(.16+.84*fade(824,247,span))
-   water(pos,climate,elapsed)
+   if(pos.wheel!=null||trough.ch)buckets(pos,live)
+   if(terrace.ch||abs(x-1581.25)<23&&abs(z+150.505)<18)onRoof(pos,elapsed,pos.paper?0:live)
+   if(pos.sowing!=null||seedBox.ch)sowing(pos,pos.paper?0:live)
+   if(pos.tillage!=null||field.ch)tilling(pos,pos.paper?0:live)
+   water(pos,climate,elapsed,pool)
    actions(pos,elapsed,live*detail,horizon,steppe,white)
    const highland=at(scroll.sky,-224,139,121)
    tracking(pos,elapsed,highland*live*detail)
@@ -1030,6 +1273,10 @@ window.ShanSoundscape=function(ac,out,noise){
    gusu(pos,elapsed,(climate.gusu||0)*detail,live)
  }
  function stop(){
+   release(trough);trough.beat=null
+   release(terrace);terrace.step=terrace.angle=null;terrace.run=0
+   release(seedBox);seedBox.beat=null
+   release(field);field.d=null
    approach(main.gain,0,.022)
    if(air)for(const a of air){a.ch.close();a.water.close()}
    air=null;silenceSurf()
@@ -1042,6 +1289,7 @@ window.ShanSoundscape=function(ac,out,noise){
    for(const a of steam)release(a)
    release(drive)
    release(canalBed);release(sculler);sculler.turn=null
+   for(const a of [pipes,boards,oars]){release(a);a.next=a.beat=undefined}
  }
  function dispose(){
    dead=true;stop();samples.clear()

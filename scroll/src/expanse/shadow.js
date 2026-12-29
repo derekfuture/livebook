@@ -1030,7 +1030,8 @@ function build(T,root){
  }
  // Two side halls turn into the yard. The roof, lit openings and
  // the walking boundary all use the same local frame.
- function cottage(x,z,w,d,h,turn=false){
+ let paperAt,paperPane
+ function cottage(x,z,w,d,h,turn=false,westWindow=false){
    const at=([a,b,c])=>turn?[x-c,b,z+a]:[x+a,b,z+c]
    const wall=(u,y,v,a,b,c,t,batch=stage)=>batch.box(...at([u,y,v]),turn?c:a,b,turn?a:c,t)
    const gable={
@@ -1061,6 +1062,7 @@ function build(T,root){
          wall(0,.085,v+.25*s,1.83,.17,.49,ash)
          continue
        }
+       if(westWindow&&s===-1&&i===1)paperAt=at([u,1.69,v-.14])
        wall(u,1.59,v,1.54,1.78,.15,walnut)
        wall(u,1.69,v+.09*s,1.32,1.24,.012,pick([0x975325,0xffab53,0xd67a30,0x633222]),night)
        for(let k=-2;k<=2;k++)wall(u+k*.22,1.69,v+.108*s,.043,1.29,.056,wood)
@@ -1072,7 +1074,7 @@ function build(T,root){
    [-11.7,-13.2,7.8,4.7,3.23],[-1.5,-14.3,10.68,5.18,4.3],[9.4,-12.6,7.24,4.68,3.39],
    [-10.3,-5.1,8.74,4.62,3.85,true],[13.7,-5,7.48,4.65,3.06],
    [-13.5,4.4,7.62,5.14,3.09],[10.4,2.23,7.21,4.3,3.69,true],
-   [-10.2,12.31,6.45,4.62,3.32],[13.88,9.86,6.83,4.69,3.03]
+   [-10.2,12.31,6.45,4.62,3.32,false,true],[13.88,9.86,6.83,4.69,3.03]
  ])cottage(...home)
  for(const s of both){
    for(let i=0;i<4;i++){
@@ -1263,8 +1265,15 @@ function build(T,root){
  let play,heldAt=null,offset=0,lastSeen=0
  const clock=t=>(heldAt??t)-offset
  return {
+   pickPaper:(camera,u,v)=>paperPane?.pick(camera,u,v),
    blocks,floor:(x,z)=>abs(x)<16&&abs(z)<16?0:null,
    update(t,dt,near,camera,hush,ride,view){
+     const atWindow=near&&view.span<24&&hypot(view.x-X-paperAt[0],view.z-Z-paperAt[2])<19
+     if(atWindow&&window.ShanWindowCut){
+       paperPane??=ShanWindowCut(T,root,...paperAt)
+       paperPane.update(view.cutMask??3)
+     }
+     if(paperPane)paperPane.pane.visible=atWindow
      sheen.visible=near&&view.span<45
      sheen.material.uniforms.extent.value=view.height*.67
      const close=near&&view.span<54&&hypot(view.x-X,view.z-Z)<49
@@ -1294,6 +1303,16 @@ function build(T,root){
 }
 // Keep one eye-height orbit round the open end of the screen. Reverse
 // travel traces the same side of the stage and never passes through it.
+// Follow the gap between bench, tree and lantern post. Keep the camera's
+// feet on the yard rather than swinging its aim point through the roof.
+function crossYard(world,f,a,b,enter){
+ const p=world.frame(enter?a:b),q=world.frame(enter?b:a)
+ if(max(a.span,b.span)>21||hypot(p.eyeX-X,p.eyeZ-Z-13)>2.5||hypot(q.eyeX-X+8,q.eyeZ-Z-8)>2.4)return
+ const wrap=r=>Math.atan2(sin(r),cos(r))
+ f.theatre={cross:true,p,q,enter,start:wrap((enter?a:b).yaw),end:PI+wrap((enter?b:a).yaw-PI)}
+ f.peak=max(a.span,b.span)
+ f.duration=4290
+}
 function transit(world,f,a,b){
  const p=world.frame(a),q=world.frame(b)
  if(max(a.span,b.span)>27||hypot(p.eyeX-X,p.eyeZ-Z)>30)return
@@ -1307,6 +1326,16 @@ function transit(world,f,a,b){
 }
 function travel(world,a,f,t){
  const {p,q,ang,to,arc,aisle,yaw}=f.theatre
+ if(f.theatre.cross){
+   const {enter,start,end}=f.theatre,u=enter?t:1-t,v=1-u
+   const along=(from,h,k,to)=>from*v**3+3*h*u*v*v+3*k*u*u*v+to*u**3
+   a.yaw=mix(start,end,u);a.lift=0
+   const {reach}=world.frame(a)
+   a.x=along(p.eyeX,X-4.2,X-6.8,q.eyeX)-reach*sin(a.yaw)
+   a.z=along(p.eyeZ,Z+8.7,Z+6.4,q.eyeZ)-reach*cos(a.yaw)
+   a.lift=mix(p.eyeY,q.eyeY,u)-world.frame(a).eyeY
+   return
+ }
  // On the long crossing walk down the aisle before turning the corner.
  // Round the front edge at a radius that clears the lamps and roof posts.
  const dist=r=>hypot(r.eyeX-X,r.eyeZ-Z),s=x=>x*x*(3-2*x)
@@ -1341,5 +1370,5 @@ const wash=`
    rgb=mix(rgb,mix(dusk,rgb,airD),fair*.94);
  }
 `
-return {sites,build,travel,transit,period,beats,wash,woodland,walkers,actions}
+return {sites,build,travel,transit,crossYard,period,beats,wash,woodland,walkers,actions}
 })()

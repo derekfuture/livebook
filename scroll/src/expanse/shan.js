@@ -1,7 +1,7 @@
 window.Shan=(()=>{
 'use strict'
 const {min,max,hypot,abs,cos,sin,exp,log,PI,round}=Math
-const {scroll,eras,spots,lookup,at,pose,forWork}=ShanPlaces
+const {scroll,eras,spots,lookup,at,pose,forWork,nearPaperWindow,coil,joint,benches,benchAt,nearBench}=ShanPlaces
 const limit=(v,a,b)=>Math.max(a,Math.min(b,v)),ease=k=>k*k*(3-2*k)
 const copy=s=>({...s}),between=(a,b,t)=>a+(b-a)*t
 const loop=a=>Math.atan2(sin(a),cos(a))
@@ -26,6 +26,14 @@ function openingView(w,h,crop){
 }
 function placePose(s,cue,p){
   const to=pose(s.glances?.[cue?.key]||s.view)
+  // In portrait keep the line of animals and the far end of the road
+  // in view, instead of centring the rope between two camels.
+  if(s.id==='poolFish'){
+    const narrow=max(0,min(1,(1-(p?.width||innerWidth)/(p?.height||innerHeight))/.53))
+    to.yaw+=1.06*narrow
+    to.span*=1+.24*narrow
+  }
+  if(s.id==='hexiTrail')to.yaw+=.172*max(0,min(1,(1-(p?.width||innerWidth)/(p?.height||innerHeight))/.53))
   if(s.id.startsWith('west')&&s.id!=='westLotus'){
     to.wet=cue?.id==='westWeather'?Number(cue.key.startsWith('山色')):p?.at.wet||0
   }
@@ -35,7 +43,7 @@ function placePose(s,cue,p){
   if(s.id==='stars'){to.cosmos=cue?.key==='日月之行'?.39:1;to.swell=.43}
   if(s.id==='foam')to.swell=1
   if(s.object==='nut')ShanHold.compose(to,cue,p?.goal?.piece)
-  if(s.object==='clay')window.ShanClay?.compose(to,cue,p?.goal?.piece)
+  if(s.object==='clay')window.ShanClay?.compose(to,cue,p?.goal?.piece,s.id)
   if(s.desk){to.desk=1;to.deskName=s.id}
   if(s.hand)Object.assign(to,{hand:s.hand,instrument:s.id,contact:1,detail:0})
   return to
@@ -345,6 +353,307 @@ function mount(host,initial={}){
    b.innerHTML=icon(on?'sound':'muted',20)
  }
  function wake(){if(!soundOn&&!manualSound&&!window.Listening?.isPlaying())sound(true)}
+ function paperSounds(p){
+   return beat=>{
+     if(soundOn&&views.includes(p)&&!p.flight&&p.chosen==='paperDip')ear?.drain(beat)
+   }
+ }
+ function playLantern(){
+   if(!soundOn)sound(true)
+   ear?.lampTune();touch()
+ }
+ function lampGesture(p,e){
+   if(!['lampStar','lampLeaf'].includes(p.chosen)||p.at.span>2.8||p.reading||p.flight)return
+   world.pose(p.at,p.left,p.width,p.height,DPR)
+   const lamp=world.lanternFair?.model
+   if(lamp?.pick(world.vision.camera,...localPoint(p,e))===p.chosen)
+     return lamp.hold(p.chosen,e,p.el.getBoundingClientRect().height,()=>elapsed,reduce)
+ }
+ // Each fold remembers its own key travel in mm, plus 100 when the
+ // crosspiece is on the desk. Never save a piece suspended in mid-air.
+ // Continuous one-axis studies. A pane owns its own settled state and
+ // transient gesture. Only the settled pose travels with a copied view.
+ const craftLabels={
+   hanTile:['瓦当与课本','提起筒瓦','放回筒瓦'],
+   tenon:['读《离骚》','提起方榫','试着放下'],
+   moonMold:['木模与中秋','压进木模','翻模出饼','再印一块']
+ }
+ function paintCraft(p,key){
+   const n=p.crafts[key]||0
+   const b=p.works.querySelector('[data-shan="craft:turn"]')
+   if(b)b.textContent=craftLabels[key][n+1]
+   const back=p.works.querySelector('[data-shan="craft:back"]')
+   if(back)back.hidden=!n
+ }
+ function craftPose(p,key,now){
+   if(p.lifted?.key===key)return p.lifted.t
+   const n=p.crafts[key]||0,m=p.craftMotion
+   if(!m||m.key!==key)return n
+   const u=limit((now-m.start)/m.ms,0,1)
+   if(u===1)p.craftMotion=null
+   return between(m.from,n,key==='moonMold'?u:ease(u))
+ }
+ function setCraft(p,reverse=false,held){
+   const key=benchAt(p.stamp)
+   p.lifted=null
+   if(!key||p.flight)return
+   const n=p.crafts[key]||0,top=benches[key].top
+   const from=held??craftPose(p,key,performance.now())
+   const next=held==null?(reverse?max(0,n-1):(n+1)%(top+1)):round(from)
+   p.crafts[key]=next
+   const ms=(key==='moonMold'?(max(from,next)>1?2140:1240):key==='tenon'?625:740)*abs(from-next)
+   p.craftMotion=reduce||ms<18||(key==='moonMold'&&n===2&&next===0&&!reverse)?null:{key,from,start:performance.now(),ms}
+   paintCraft(p,key);touch();changed()
+ }
+ // Compare displayed poses within a single pane. A picked-up study,
+ // a copied link or the other side of a fold never replays old contacts.
+ function drawCraft(p,key,now){
+   const t=craftPose(p,key,now),last=p.craftFrame
+   if(last?.key===key&&soundOn&&active()===p&&!p.flight){
+     const a=last.t
+     if(key==='moonMold'){
+       if(a<.68&&t>=.68)ear?.pressClay()
+       if(a<1.40&&t>=1.40)ear?.woodSlide('rest')
+     }else if(key==='tenon'){
+       if(a>.5&&t<=.5)ear?.woodSlide('stop')
+       if(a>.01&&t<=.01)ear?.woodSlide('rest')
+     }else if(key==='hanTile'&&a>.012&&t<=.012)ear?.tileContact()
+   }
+   p.craftFrame={key,t}
+   return t
+ }
+ function craftHit(p,key,u,v){
+   const owner=key==='hanTile'?world.hexi:world.beiping
+   return owner?.model?.pickBench(key,world.vision.camera,u,v,craftPose(p,key,performance.now()))
+ }
+ function millPose(p,now){
+   const turn=p.rolling
+   if(!turn)return p.millAngle||0
+   const step=limit((now-turn.start)/1020,0,1)
+   if(step===1)p.rolling=null
+   return between(turn.from,p.millAngle,ease(step))
+ }
+ function turnMill(p){
+   const now=performance.now(),from=millPose(p,now)
+   p.millAngle=from+PI/2
+   p.rolling=reduce?null:{from,start:now}
+   touch();changed()
+ }
+ function millGesture(p,e){
+   if(p.flight||!ShanLoess.roller(p.stamp)||!ShanLoess.overMill(p.at))return
+   world.pose(p.at,p.left,p.width,p.height,DPR,p.incline)
+   if(!world.loess.model?.hit(world.vision.camera,...localPoint(p,e)))return
+   const a=millPose(p,performance.now()),width=max(100,min(p.width,p.height)/DPR)
+   const above=p.at.pitch<-.8
+   const start=localPoint(p,e)
+   const angle=([u,v])=>Math.atan2((.5-v)*p.height,(u-.5)*p.width)
+   let prev=angle(start),rotation=0
+   p.rolling=null;p.millAngle=a
+   return {
+     drag:to=>{
+       if(above){
+         const r=angle(localPoint(p,to))
+         rotation+=Math.atan2(sin(r-prev),cos(r-prev));prev=r
+       }else rotation=PI*(to.clientX-e.clientX)/width
+       p.millAngle=a+rotation
+       touch()
+     },
+     release:tap=>{if(tap)turnMill(p);else changed()}
+   }
+ }
+ function craftGesture(p,e){
+   const key=benchAt(p.stamp)
+   if(p.flight||!key||!nearBench(key,p.at,1.3)||p.at.span>3)return
+   world.pose(p.at,p.left,p.width,p.height,DPR,p.incline)
+   if(!craftHit(p,key,...localPoint(p,e)))return
+   const start=craftPose(p,key,performance.now()),span=max(80,.23*min(p.width,p.height)/DPR)
+   return {
+     drag:to=>{
+       const dist=key==='moonMold'?to.clientX-e.clientX:e.clientY-to.clientY
+       p.lifted={key,t:limit(start+dist/span,0,benches[key].top)}
+     },
+     release:tap=>{if(tap||p.lifted)setCraft(p,false,tap?undefined:p.lifted.t)}
+   }
+ }
+ function woodLabels(p){
+   for(const [n,label] of [[6,(p.lock||0)%100>=joint.clear?'推回横木':'抽出横木'],[4,p.lock>=100?'放回木条':'提起木条']]){
+     const button=p.works.querySelector('[data-shan="join:'+n+'"]')
+     if(button)button.textContent=label
+   }
+ }
+ function woodPose(p,now){
+   if(p.woodHeld)return p.woodHeld
+   const lock=p.lock||0,x=lock%100,l=+(lock>=100),m=p.woodMove
+   if(!m)return [x,l]
+   const t=limit((now-m.start)/m.ms,0,1)
+   if(t>=1){
+     p.woodMove=null
+     if(soundOn&&!p.flight&&joint.at(p.stamp))ear?.woodSlide('rest')
+   }
+   const k=ease(t)
+   return [between(m.from[0],x,k),between(m.from[1],l,k)]
+ }
+ function tryWood(p,n,held){
+   p.woodHeld=null
+   if(p.flight||!joint.at(p.stamp)||p.woodMove)return
+   const key=(p.lock||0)%100,out=+(p.lock>=100)
+   if(n===4&&key<joint.clear){
+     if(soundOn)ear?.woodSlide('stop')
+     toast(out?'横木挡住了槽口':'横木还压在木条上')
+     return
+   }
+   const x=n!==6?key:held?round(held[0]):key>=joint.clear?0:joint.travel
+   const l=n!==4?out:held?round(held[1]):1-out
+   p.lock=x+100*l
+   const from=held||[key,out]
+   const ms=n===4?760*abs(from[1]-l):470*abs(x-from[0])/joint.travel
+   if(!reduce&&ms>16)p.woodMove={from,start:performance.now(),ms}
+   if(soundOn)ear?.woodSlide(p.woodMove?'rub':'rest')
+   woodLabels(p);touch();changed()
+ }
+ function woodGesture(p,e){
+   if(p.flight||!joint.at(p.chosen)||p.at.span>3||!joint.near(p.at,1)||p.woodMove)return
+   world.pose(p.at,p.left,p.width,p.height,DPR,p.incline)
+   const key=(p.lock||0)%100,out=+(p.lock>=100)
+   const n=world.beiping?.model?.pickWood(world.vision.camera,...localPoint(p,e),key,out)
+   if(n!==6&&n!==4)return
+   const travel=max(92,.30*min(p.width,p.height)/DPR)
+   return {
+     drag:to=>{
+       if(n===4&&key<joint.clear)return
+       const dx=(e.clientX-to.clientX)/travel,dy=(e.clientY-to.clientY)/travel
+       const a=n===6?[limit(key+joint.travel*dx,0,joint.travel),out]:[key,limit(out+dy-dx*.72,0,1)]
+       const before=p.woodHeld||[key,out]
+       if(soundOn&&(a[0]!==before[0]||a[1]!==before[1]))ear?.woodSlide('rub')
+       p.woodHeld=a
+     },
+     release:tap=>{if(tap||p.woodHeld)tryWood(p,n,tap?null:p.woodHeld)}
+   }
+ }
+ function coilLabels(p){
+   for(const n of [-1,1]){
+     const b=p.works.querySelector('[data-shan="coil:'+n+'"]')
+     if(b)b.disabled=n>0?p.turns===coil.limit:p.turns===0
+   }
+ }
+ function layCoil(p,value){
+   if(p.flight||!coil.at(p.stamp))return
+   const turns=limit(round(value),0,coil.limit)
+   if(turns===(p.turns??coil.start))return
+   p.turns=turns
+   wake()
+   if(soundOn)ear?.pressClay()
+   coilLabels(p);touch();changed()
+ }
+ function coilGesture(p,e){
+   if(p.flight||!coil.at(p.chosen)||p.at.span>4||!coil.near(p.at,2))return
+   world.pose(p.at,p.left,p.width,p.height,DPR,p.incline)
+   const turns=p.turns??coil.start
+   if(!world.hearth?.model?.pickCoil(world.vision.camera,...localPoint(p,e),turns))return
+   const dy=coil.limit/max(125,.43*min(p.width,p.height)/DPR)
+   return {
+     drag:to=>layCoil(p,turns+(e.clientY-to.clientY)*dy),
+     release:tap=>{if(tap)layCoil(p,turns+(turns===coil.limit?-1:1)*coil.step)}
+   }
+ }
+ function cutLabels(p){
+   for(const [n,cut,fill] of [[1,'剪出眼睛','补上眼睛'],[2,'剪出花纹','收起花纹']]){
+     const button=p.works.querySelector('[data-shan="snip:'+n+'"]')
+     if(button)button.textContent=(p.cutMask??3)&n?fill:cut
+   }
+ }
+ function snip(p,n){
+   if(p.flight||!lookup[p.stamp]?.works.includes('paperCut'))return
+   wake()
+   p.cutMask=(p.cutMask??3)^n
+   if(soundOn)ear?.paper(p.cutMask&n?'snip':'paper')
+   cutLabels(p);touch()
+ }
+ function houseMask(p){
+   return p.houseMask??((p.chosen||p.stamp)==='timberSide'?3:0)
+ }
+ function houseLabels(p){
+   for(const [n,open,close] of [[1,'揭屋顶','合屋顶'],[2,'隐去墙窗','还原墙窗']]){
+     const b=p.works.querySelector('[data-shan="house:'+n+'"]')
+     if(b)b.textContent=houseMask(p)&n?close:open
+   }
+ }
+ function turnHouse(p,n){
+   if(p.flight||!lookup[p.stamp]?.works.includes('woodFrame'))return
+   wake()
+   p.houseMask=houseMask(p)^n
+   if(soundOn)ear?.fitWood(n,!!(p.houseMask&n))
+   houseLabels(p);touch()
+ }
+ function fieldLabel(p){
+   const b=p.works.querySelector('[data-shan="fieldInk"]')
+   if(!b)return
+   b.textContent=p.fieldMask===15?'收墨':p.fieldMask?'描全字':'描田埂'
+   b.title='点田块逐块着墨，再点一次可擦去'
+ }
+ function fieldMark(p,bit){
+   p.fieldMask=bit?p.fieldMask^bit:p.fieldMask===15?0:15
+   fieldLabel(p);touch()
+ }
+ function wheelLabel(p){
+   const b=p.works.querySelector('[data-shan="holdWheel"]')
+   if(!b)return
+   const held=!!world.noria?.held()
+   b.textContent=held?'续转':'停看'
+   b.setAttribute('aria-pressed',String(held))
+   b.title=held?'继续看筒车汲水':'暂停演示，观察竹筒和水槽'
+ }
+ function glazeLabel(p){
+   const b=p.works.querySelector('[data-shan="glaze"]')
+   if(!b)return
+   const bare=world.glazeYard?.model?.bare(p.stamp)
+   b.textContent=bare?'看釉色':'看素胎'
+   b.title='切换釉色和素胎示意，观察纹样与起伏'
+ }
+ function toggleGlaze(p){
+   if(p.flight||!['stripeCamel','lozengeCamel'].includes(p.stamp))return
+   world.glazeYard?.model?.toggle(p.stamp)
+   for(const q of views)if(q.stamp===p.stamp)glazeLabel(q)
+   touch()
+ }
+ function lampLabels(p){
+   const lamp=world.lanternFair?.model
+   if(!lamp||!p.lampButtons)return
+   for(const b of p.lampButtons){
+     const label=b.dataset.shan==='hearLamp'?(ear?.lampPlaying()?'停听':'听《观灯》'):
+       b.dataset.shan==='lightLamp'?(lamp.state('lit')?'熄灯':'点亮'):
+       p.chosen==='lampStar'?(lamp.state('lampStar')?'合起来':'分开看'):
+       lamp.state('lampLeaf')?'展开':'折一折'
+     if(b.textContent!==label)b.textContent=label
+   }
+ }
+ function sieveGesture(p,e){
+   if(p.chosen!=='paperDip'||p.at.span>7||hypot(p.at.x+759.375,p.at.z-125)>4)return
+   world.pose(p.at,p.left,p.width,p.height,DPR)
+   const mill=world.paperMill?.model
+   if(mill?.hit(world.vision.camera,...localPoint(p,e)))
+     return mill.hold(e.clientY,p.height,()=>elapsed,paperSounds(p))
+ }
+ function study(p,kind){
+   if(!ShanAddress.studyAt(p.chosen,kind))return
+   const dialog=ShanStudy.open(kind,action=>{
+     wake()
+     if(!soundOn||!ear)return
+     if(kind==='jacket'||kind==='stencil')ear.paper(action)
+     else ear.shuttle({pick:0,beat:3,lift:1}[action])
+   })
+   if(kind==='stencil')dialog?.addEventListener('close',()=>{
+     for(const view of views)view.body?.refreshNote?.()
+     touch()
+   },{once:true})
+ }
+ function passShuttle(p){
+   wake()
+   world.weaving?.model?.throwShuttle(elapsed,beat=>{
+     if(soundOn&&views.includes(p)&&!p.flight&&p.chosen==='loom')ear?.shuttle(beat)
+   })
+   touch()
+ }
  function touch(){lastAction=performance.now();dirty=true}
  // A gesture updates the current address once it rests. Each tap which
  // deliberately visits another subject keeps its own browser Back stop.
@@ -394,6 +703,15 @@ function mount(host,initial={}){
    })
    paper.hidden=poem.hidden=true
    p.bookmarks={...data.bookmarks}
+   p.millAngle=data.millAngle||0
+   p.tillage=data.tillage&&{...data.tillage}
+   p.sowing=data.sowing&&{...data.sowing}
+   p.crafts={...data.crafts}
+   p.lock=data.lock
+   p.turns=data.turns
+   p.cutMask=data.cutMask
+   p.houseMask=data.houseMask
+   p.fieldMask=data.fieldMask||0
    p.choice=data.choice||null
    p.readingAnchor=data.anchor||''
    p.hush=data.hush||0
@@ -401,9 +719,12 @@ function mount(host,initial={}){
    p.weft=data.weft??null;p.inEcho=!!data.inEcho
    focusPanel(p,data)
    p.museumEntry=data.museumEntry
+   if(p.at.hand==='qin')p.five=data.five
    // On approach the boat can already be in view, but the observer
    // still has an independent position. Only attach once on board.
-   p.ride=data.at&&!data.ride?null:ShanMotion.begin(p.chosen,data.ride)
+   p.ride=data.at&&!data.ride?null:ShanMotion.begin(p.chosen,data.ride,elapsed)
+   // Keep the lights ahead while the reader opens the introductory page.
+   if(p.ride?.id==='operaSail'&&data.reading==='opera'&&!data.ride)p.ride.still=true
    if(p.ride)for(const v of [p.at,p.goal])ShanMotion.attach(p.ride,v,elapsed)
    boarding.restore(p,elapsed)
    return p
@@ -414,6 +735,16 @@ function mount(host,initial={}){
  let folded=initial.folded||null
  function keepPane(p){
    return {at:copy(p.at),period:p.period,bank:p.bank,traceEra:!!p.traceEra,weft:p.weft,inEcho:!!p.inEcho,entire:!!p.entire,chosen:p.chosen,ride:p.ride&&copy(p.ride),history:p.history.slice(-20),
+     ...(p.millAngle&&ShanLoess.near(p.at)?{millAngle:p.millAngle}:{}),
+     ...(p.sowing&&ShanSowing.near(p.at)?{sowing:{...p.sowing,moving:false}}:{}),
+     ...(p.tillage&&ShanOxPlough.near(p.at)?{tillage:{...p.tillage}}:{}),
+     ...(Object.keys(p.crafts).length?{crafts:{...p.crafts}}:{}),
+     ...(p.lock!=null?{lock:p.lock}:{}),
+     ...(p.at.hand==='qin'&&p.five?{five:p.five}:{}),
+     ...(p.turns!=null?{turns:p.turns}:{}),
+     ...(p.cutMask!=null?{cutMask:p.cutMask}:{}),
+     ...(p.houseMask!=null?{houseMask:p.houseMask}:{}),
+     ...(p.fieldMask?{fieldMask:p.fieldMask}:{}),
      leaf:p.leaf?.id,reading:p.reading||'',position:p.body?.scrollTop||0,bookmarks:{...p.bookmarks},
      mark:p.body&&ShanRead.bookmark(p.body),choice:p.choice,hush:p.hush}
  }
@@ -484,13 +815,15 @@ function mount(host,initial={}){
  const bounds=p=>{
    p.x=limit(p.x,-1700,scroll.east);p.z=limit(p.z,-300,490)
    p.span=limit(p.span,p.hand?.89:1.18,Math.max(1350,Math.min(3700+scroll.extra+scroll.coast,scroll.width*paneH/paneW)))
-   p.pitch=limit(p.pitch,-.86,1.05)
+   const overDesk=p.span<1.8&&(nearBench('tenon',p,.49)||nearBench('moonMold',p,.52))
+   p.pitch=limit(p.pitch,overDesk||ShanLoess.overMill(p)?-1.43:-.86,1.05)
    return p
  }
  // Leave the little boat under the departing eye. Each fold can keep a
  // different river instant, even if both look back from the same bank.
  function moor(p){
    if(p.ride?.id==='skiff')p.moored={...p.ride,still:true}
+   if(p.ride?.id==='operaSail'||p.ride?.id==='operaWake')p.operaMoor={...p.ride,still:true}
  }
  function commit(p){
    p.after=null;p.listenFor=null;p.entire=false;p.restoreOnArrival=null;p.weft=null;p.inEcho=false
@@ -512,11 +845,20 @@ function mount(host,initial={}){
  function save(p,includeText=false){
    const previous=p.history.at(-1),last=previous?.at
    const prior={at:copy(p.at),chosen:p.chosen,choice:p.choice,ride:p.ride&&copy(p.ride),entire:p.entire,period:p.period,bank:p.bank,traceEra:!!p.traceEra,weft:p.weft,inEcho:!!p.inEcho}
+   if(ShanLoess.near(p.at))prior.millAngle=p.millAngle
+   if(p.sowing&&ShanSowing.near(p.at))prior.sowing={...p.sowing,moving:false}
+   if(p.tillage&&ShanOxPlough.near(p.at))prior.tillage={...p.tillage}
+   const benchKey=benchAt(p.chosen)
+   if(benchKey)prior.craft=p.crafts[benchKey]||0
+   if(p.lock!=null&&joint.near(p.at))prior.lock=p.lock
+   if(p.turns!=null&&coil.near(p.at))prior.turns=p.turns
+   if(p.cutMask!=null&&nearPaperWindow(p.at))prior.cutMask=p.cutMask
+   if(p.houseMask!=null&&hypot(p.at.x-1518.72,p.at.z+49.55)<18)prior.houseMask=p.houseMask
    if(includeText&&p.body){
      prior.reading=p.reading
      prior.mark=ShanRead.bookmark(p.body)
    }
-   if(!last||prior.reading||previous.art||previous.reading||previous.chosen!==prior.chosen||!!last.highWater!==!!p.goal.highWater||
+   if(!last||previous.craft!==prior.craft||previous.lock!==prior.lock||previous.turns!==prior.turns||previous.cutMask!==prior.cutMask||previous.houseMask!==prior.houseMask||prior.reading||previous.art||previous.reading||previous.chosen!==prior.chosen||!!last.highWater!==!!p.goal.highWater||
      hypot(p.at.x-last.x,p.at.z-last.z)>.5||abs(log(p.at.span/last.span))>.04||
      abs(loop(p.at.yaw-last.yaw))>.2||abs(p.at.pitch-last.pitch)>.04||previous.choice?.key!==p.choice?.key)p.history.push(prior)
    if(p.history.length>20)p.history.shift()
@@ -532,32 +874,59 @@ function mount(host,initial={}){
    commit(p)
    if(p.at.hand&&p.at.hand!==to.hand)playing.stop(p)
    if(to.hand){
-     p.fretMode='open'
+     p.fretMode='open';p.five=''
      if(window.Listening?.isPlaying())Listening.close()
      if(p.reading)read(p,'')
    }
    const onStreet=p.at.span<9&&(p.stamp==='guLane'||p.stamp==='guBridge')
    const source=onStreet||p.stamp?.startsWith('zhao')?p.stamp:p.chosen,sourceCue=p.choice
+   // Side study looks through the gable. Save the visitor's own
+   // arrangement first so that Back can restore it unchanged.
+   if(id==='timberSide'&&source!=='timberSide')p.houseMask=3
    const path=ShanPlaces.passage(p.chosen,id)
    p.choice=choice
    p.listenFor=answer(choice)
    p.latch=null
    p.goal=bounds({...origin,...to,seat:to.seat||0});p.chosen=id
-   p.ride=ride===null?null:ShanMotion.begin(id,ride)
+   p.ride=ride===null?null:ShanMotion.begin(id,ride,elapsed)
    if(p.ride?.id==='skiff')p.moored=null
    if(p.ride)ShanMotion.attach(p.ride,p.goal,elapsed)
    const a=p.at,b=p.goal,d=hypot(a.x-b.x,a.z-b.z)
    // Lift over the ridgeline between distant settings. Only people and
    // objects within a shared scene can turn directly to face each other.
-   const away=ShanTime.apart(source||p.stamp,id)
+   const gardenLane=(source==='gusu'&&(id==='garden'||id==='gardenView'))||
+     (id==='gusu'&&(source==='garden'||source==='gardenView'))
+   const away=!gardenLane&&ShanTime.apart(source||p.stamp,id)
    const peak=min(1200,max(a.span,b.span,d*(d<100?1.25:.59),away?254:0))
    const len=abs(log(peak/a.span))+abs(log(peak/b.span))
    const same=!a.piece&&!b.piece&&d<.001&&abs(a.span-b.span)+abs(loop(a.yaw-b.yaw))+abs(a.pitch-b.pitch)<.001
    const duration=reduce||same?0:min(6100,1100+len*471+d*.39)
+   // With a manual jump give the eye time to arrive before the dart.
+   // During recitation the audio clock below takes precedence.
+   if(id==='poolFish')p.fishStart=elapsed+duration/1000-(choice?.key==='俶尔远逝，往来翕忽'?1.22:0)
    if(!duration){p.at=copy(p.goal);p.flight=null}
    else{
      const f=p.flight={start:performance.now(),duration,from:copy(a),peak,sight:id||source}
+     if(gardenLane){
+       f.alley=true
+       f.gardenLane=id==='gusu'?'out':'in'
+       f.duration=max(f.duration,3400)
+     }
      f.train=p.ride?.id==='train'?p.ride:oldTrain
+     if(source==='hexiTrail'&&id===source&&d<8){
+       f.alley=true;f.peak=max(a.span,b.span);f.duration=620+105*d
+     }
+     if(id==='operaWake'&&source==='operaBow'&&p.ride?.m===ShanOpera.back.start){
+       // A visitor can turn on the bow or walk away from it. Only a
+       // passenger takes the turn with the deck.
+       const q=ShanOpera.platform(p.ride.m,elapsed),eye=world.frame(a)
+       const dx=eye.eyeX-q.x,dz=eye.eyeZ-q.z,s=sin(q.yaw),c=cos(q.yaw)
+       const side=dx*c-dz*s,forward=dx*s+dz*c
+       if(abs(side)<.9&&forward>1.2&&forward<3.3&&a.span<7){
+         f.turnBoat={side,forward,height:eye.eyeY-q.y}
+         f.duration=3650;f.peak=max(a.span,b.span)
+       }
+     }
      // Across a pair of moored boats turn at eye level. The altitude used
      // for flying over a city would take both people out of the picture.
      const localEra=!id&&b.span>=165&&b.span<=225
@@ -579,6 +948,47 @@ function mount(host,initial={}){
      }
      // A wall has only one opening. Follow the line of the gate until
      // both jambs have passed, then turn towards the seat. Reversible.
+     // The table and the gate share one stretch of pavement. At this
+     // distance an aerial arc would jump above the roof of the model.
+     // Walk to the edge of the mat and kneel. A short orbit never needs a flyover.
+     if(coil.at(source)&&(coil.at(id)||id==='pots')||source==='pots'&&coil.at(id)){
+       f.alley=true
+       f.peak=max(a.span,b.span)
+       f.duration=source==='pots'||id==='pots'?1710:1150
+     }
+     const windowSite=name=>name==='springWindow'||name==='cutBird'
+     if(windowSite(source)&&windowSite(id)){
+       f.alley=true
+       f.peak=max(a.span,b.span)
+       f.duration=1220
+     }
+     const atTable=s=>s==='timberHouse'||s==='timberSide'||joint.at(s)||benchAt(s)==='tenon'
+     if((atTable(source)&&(id==='hutong'||atTable(id)))||(source==='hutong'&&atTable(id))){
+       f.alley=true
+       f.peak=max(a.span,b.span)
+       f.duration=source==='hutong'||id==='hutong'?2120:1460
+     }
+     if([['tileYard','tileLip','tileFace'],['cakeShop','cakeBench','cakeTop']].some(ids=>ids.includes(source)&&ids.includes(id))){
+       f.alley=true;f.peak=max(a.span,b.span);f.duration=1260
+     }
+     // Keep the same eye level as the wall slides past, even on the
+     // longer walk between the two outer windows.
+     const windows=['gardenWest','garden','gardenEast']
+     if(windows.includes(source)&&windows.includes(id)){
+       f.alley=true;f.peak=max(a.span,b.span);f.duration=810+225*d
+     }else if(source?.startsWith('garden')&&id?.startsWith('garden')){
+       const stops=[...windows,'gardenGate','gardenHall','gardenIslet','gardenBoat','gardenBridge','gardenWestBank','gardenPool']
+       if(stops.includes(source)&&stops.includes(id))window.ShanGardenWalk?.transit(world,f,a,b)
+     }
+     const courtViews=['terraceLook','canyonYard','roofPath','millRing','millStone']
+     if((source==='caveSill'&&courtViews.includes(id))||(id==='caveSill'&&courtViews.includes(source))){
+       const enter=id==='caveSill',start=enter?a:b
+       const roof=world.frame(start).eyeZ<-146.875
+       f.cave={enter,start:copy(start),outside:world.frame(start),inside:world.frame(enter?b:a),roof}
+       f.peak=max(a.span,b.span);f.duration=roof?4850:3900
+     }else if(courtViews.includes(source)&&courtViews.includes(id)){
+       f.alley=true;f.peak=max(a.span,b.span);f.duration=1650
+     }
      const yardSite=name=>['hutong','locust','morning','beiping'].includes(name)
      if(yardSite(source)&&yardSite(id)&&source!==id&&(source==='hutong'||id==='hutong'||source==='beiping'||id==='beiping')){
        const roof=source==='beiping'||id==='beiping'
@@ -618,7 +1028,9 @@ function mount(host,initial={}){
      if(a.piece&&b.piece&&held(a)===held(b))f.duration=965
      const onRiver=v=>v.span<23&&hypot(v.x+58,v.z-110)<24
      const onSkiff=v=>v.span<19&&hypot(v.x-585,v.z-107)<5
-     if(window.ShanShadow?.sites.includes(source)&&ShanShadow.sites.includes(id)){
+     if((windowSite(source)&&id==='fair')||(source==='fair'&&windowSite(id))){
+       ShanShadow.crossYard(world,f,a,b,source==='fair')
+     }else if(window.ShanShadow?.sites.includes(source)&&ShanShadow.sites.includes(id)){
        ShanShadow.transit(world,f,a,b)
      }else if(window.ShanBorder?.sites.includes(source)&&ShanBorder.sites.includes(id)){
        ShanBorder.transit(world,f,a,b)
@@ -793,6 +1205,14 @@ function mount(host,initial={}){
    if(record?.entire&&record.period!==i){record.period=i;record.bank=1;record.inEcho=false}
    if(selected||!p.flight)p.period=i
  }
+ function toggleRide(p){
+   if(!p.ride)return
+   if(p.ride.id==='hexiTrail'&&p.ride.still){
+     // The walkers kept going. Retain the visitor's gaze relative to them.
+     fly(p,copy(p.at),p.ride.id,false,null,{still:false})
+   }else if(!ShanMotion.toggle(p.ride)){go(p,p.ride.id);p.ride.still=false}
+   p.stamp=''
+ }
  function go(p,id){
    const s=lookup[id];if(!s)return
    const ride=id==='skiff'&&p.moored&&p.moored.m<ShanChannel.ride.end&&p.chosen==='tarn'?
@@ -821,6 +1241,10 @@ function mount(host,initial={}){
    if(p.ride){turn(p,dx*.41,-dz*.26);return}
    if(dx||dz){p.goal.highWater=0;p.pullback=null;boarding.release(p);p.latch=null;p.goal.rampDeck=0}
    const a=p.goal,rx=cos(a.yaw),rz=sin(a.yaw)
+   if(a.span<7){
+     const pace=1-.61*world.courtAt(a.x,a.z)*(1-ease(limit((a.span-4)/3,0,1)))
+     dx*=pace;dz*=pace
+   }
    const x=a.x+rx*dx+rz*dz,z=a.z+rx*dz-rz*dx
    if(!guided&&a.span>810){
      // Pan at the same scale. Allow a little paper past either edge even at full fit.
@@ -1086,7 +1510,7 @@ function mount(host,initial={}){
    ShanThreads.close(p)
    const hadFocus=p.paper.contains(document.activeElement)
    if(p.body)p.bookmarks[readingKey(p,p.reading)]=ShanRead.bookmark(p.body)
-   p.reading=id
+   p.reading=id;p.qinVerse=null
    // Opening a work takes effect before the next landscape frame.
    if(id)help.hidden=true
    p.el.classList.toggle('reading-verse',!!id)
@@ -1102,6 +1526,12 @@ function mount(host,initial={}){
    keys.clear()
    p.body=ShanWitness.current(id)?ShanWitness.mount(p.paper,id,mark,p.flight?p.chosen:p.stamp||nearest(p)?.id||p.chosen):ShanRead.mount(p.paper,id,cue,mark)
    recite.controls(p,id)
+   if(id==='west'){
+     const row=p.qinVerse=node('div','shan-winds shan-qin-verse')
+     row.innerHTML='<span>阳关三叠 · 古琴</span>'+
+       ['余韵','长句'].map((name,i)=>'<button type="button" data-shan="phrase:'+(i+1)+'" aria-pressed="false" title="听'+name+' · 今人古琴独奏节选">'+name+'</button>').join('')
+     p.paper.querySelector('.shan-proof').before(row)
+   }
    if(id==='fastPavilion'||id==='red'){
      const row=node('div','shan-winds')
      const pair=[['dizi','竹笛'],['dongxiao','洞箫']]
@@ -1177,6 +1607,15 @@ function mount(host,initial={}){
      p.bank=record.bank??1;p.traceEra=!!record.traceEra
      const target=record.entire?ShanCourse.whole(paneW,paneH):record.at
      fly(p,target,record.chosen,false,record.choice,record.ride||null)
+     if(record.millAngle!=null){p.millAngle=record.millAngle;p.rolling=null}
+     if(record.tillage)p.tillage={...record.tillage}
+     if(record.sowing)p.sowing={...record.sowing}
+     const key=benchAt(record.chosen)
+     if(key){p.crafts[key]=record.craft||0;p.craftMotion=p.lifted=p.craftFrame=null}
+     if(joint.near(target)){p.lock=record.lock;p.woodMove=p.woodHeld=null}
+     if(coil.near(target))p.turns=record.turns
+     if(nearPaperWindow(target))p.cutMask=record.cutMask
+     if(hypot(target.x-1518.72,target.z+49.55)<18)p.houseMask=record.houseMask
      p.entire=!!record.entire;p.weft=record.weft??null;p.inEcho=!!record.inEcho
      if(!guided&&p.entire)clearStage(p)
      if(record.reading){
@@ -1199,6 +1638,7 @@ function mount(host,initial={}){
  function back(){
    if(!links.hidden){showProfile(false);return true}
    if(window.ShanMusicRoom?.close(active()))return true
+   if(!artwork&&active().fret?.five){playing.five(active(),'off');return true}
    if(beside.active){beside.cancel();touch();return true}
    if(gather.active){gather.reset();touch();return true}
    if(artwork){
@@ -1229,15 +1669,19 @@ function mount(host,initial={}){
    }
    const start=from.span,end=b.span,rise=f&&f.peak>max(start,end)*1.015
    let u=t
-   if(rise)u=ease(limit((t-.12)/.76,0,1))
+   // Cross the tiled roofs at the wide part of the arc. Only then
+   // descend on the window side of the trees, in either direction.
+   if(f?.gardenLane)u=ease(limit(f.gardenLane==='in'?t/.61:(t-.39)/.61,0,1))
+   else if(f?.alley)u=t
+   else if(rise)u=ease(limit((t-.12)/.76,0,1))
    else if(f?.openCountry)u=ShanCourse.approachShare(start,end,t)
    else if(f&&end<start)u=1-(1-t)**2.65
    else if(f&&end>start)u=t**2.37
    const pieceDelta=a.piece&&b.piece?
-     abs(a.piece.scale-b.piece.scale)+abs(a.piece.spin-b.piece.spin)+abs(a.piece.tip-b.piece.tip)+abs((a.piece.water||0)-(b.piece.water||0)):0
+     abs(a.piece.scale-b.piece.scale)+abs(a.piece.spin-b.piece.spin)+abs(a.piece.tip-b.piece.tip)+abs((a.piece.fish??a.piece.water??0)-(b.piece.fish??b.piece.water??0)):0
    const deskDelta=b.desk?hypot((a.pressZoom||1)-(b.pressZoom||1),(a.pressX||0)-(b.pressX||0),(a.pressZ||0)-(b.pressZ||0)):0
    if(!f&&hypot(deskDelta,pieceDelta,a.x-b.x,a.z-b.z,a.span-b.span,a.pitch-b.pitch,a.yaw-b.yaw,(a.detail||0)-(b.detail||0))<.0009)t=u=1
-   if(from.piece&&b.piece&&held(from)!==held(b)){
+   if(from.piece&&b.piece&&(held(from)!==held(b)||(from.piece.fish!=null)!==(b.piece.fish!=null))){
      if(t<.5)held(from).interpolate(a,{},2*t,f,from)
      else held(b).interpolate(a,b,2*t-1,f,{})
    }else held(b.piece?b:from).interpolate(a,b,t,f,from)
@@ -1246,6 +1690,8 @@ function mount(host,initial={}){
    const level=b.highWater||0
    a.highWater=between(from.highWater||0,level,reduce?1:f?t:1-exp(-dt*1.35))
    if(abs(a.highWater-level)<.002)a.highWater=level
+   if(from.survey||b.survey)a.survey=between(from.survey||0,b.survey||0,t)
+   else if(a.survey)delete a.survey
    a.overArch=between(from.overArch||0,b.overArch||0,t)
    a.rampDeck=between(from.rampDeck||0,b.rampDeck||0,t)
    a.setting=between(from.setting||0,b.setting||0,t)
@@ -1256,11 +1702,17 @@ function mount(host,initial={}){
    if(t>=1){
      if(b.channelYaw!=null)a.channelYaw=b.channelYaw
      else delete a.channelYaw
+     if(b.trailYaw!=null)a.trailYaw=b.trailYaw
+     else delete a.trailYaw
+     if(b.operaYaw!=null)a.operaYaw=b.operaYaw
+     else delete a.operaYaw
    }
    a.desk=between(from.desk||0,b.desk||0,f?ease(limit(b.desk?(t-.54)/.46:t/.45,0,1)):t)
    a.x=between(from.x,b.x,u);a.z=between(from.z,b.z,u)
    if(b.ribbon)a.ribbon=1;else delete a.ribbon
    a.seat=between(from.seat||0,b.seat||0,t)
+   if(from.loft||b.loft)a.loft=between(from.loft||0,b.loft||0,t)
+   else if(a.loft!=null)delete a.loft
    if(b.hand||from.hand){
      a.hand=b.hand||from.hand;a.instrument=b.instrument||from.instrument
      const u=b.hand?ease(limit((t-.28)/.72,0,1)):ease(limit(t/.76,0,1))
@@ -1279,11 +1731,22 @@ function mount(host,initial={}){
      a.onDeck=between(from.onDeck||0,b.onDeck||0,f?ease(limit(t*3-(b.onDeck?2:0),0,1)):t)
      a.deckY=b.deckY??from.deckY
    }
-   a.lift=f&&b.span<16&&from.span<45?sin(PI*t)**2*min(7,hypot(b.x-from.x,b.z-from.z)*.3+abs(loop(b.yaw-from.yaw))*2.6):between(from.lift||0,0,t)
-   const yaw=from.yaw+loop(b.yaw-from.yaw)*t
-   a.yaw=t===1?b.yaw:yaw;a.pitch=between(from.pitch,b.pitch,t)
+   a.lift=f&&!f.alley&&b.span<16&&from.span<45?sin(PI*t)**2*min(7,hypot(b.x-from.x,b.z-from.z)*.3+abs(loop(b.yaw-from.yaw))*2.6):between(from.lift||0,0,t)
+   const turn=f?.gardenLane?u:t
+   const yaw=from.yaw+loop(b.yaw-from.yaw)*turn
+   a.yaw=t===1?b.yaw:yaw;a.pitch=between(from.pitch,b.pitch,turn)
    a.span=rise?exp(t<.5?between(log(start),log(f.peak),ease(t*2)):between(log(f.peak),log(end),ease(t*2-1))):exp(between(log(start),log(end),t))
-   if(f?.theatre&&t<1){
+   if(f?.turnBoat&&t<1){
+     // Cross along the port side of the awning, looking back at the
+     // stage. Match the sweep and stern clearance in water-village.js.
+     const start=f.turnBoat,q=ShanOpera.platform(p.ride.m,elapsed)
+     const side=between(start.side,-.98,ease(min(1,t/.42)))
+     const forward=between(start.forward,-1.45,t)
+     const angle=q.yaw+PI*t,s=sin(angle),c=cos(angle),reach=world.frame(a).reach
+     a.x=q.x+side*c+forward*s-reach*sin(a.yaw)
+     a.z=q.z-side*s+forward*c-reach*cos(a.yaw)-3.4*sin(PI*t)
+     a.lift=0;a.onDeck=1;a.deckY=q.y+between(start.height,1.91,t)
+   }else if(f?.theatre&&t<1){
      ShanShadow.travel(world,a,f,t)
    }else if(f?.valley&&t<1){
      ShanBorder.travel(world,a,f,t)
@@ -1369,7 +1832,10 @@ function mount(host,initial={}){
      a.lift=y-world.frame(a).eyeY
      a.pitch-=.83*arc*arc+.167*clear
    }
+   if(f?.cave&&t<1)ShanLoess.passage(a,f.cave,t,world.frame)
    if(f?.channel&&t<1)f.channel(a,t)
+   // The walker handles acceleration in seconds, before the usual ease.
+   if(f?.gardenWalk&&t<1)f.gardenWalk(a,limit((now-f.start)/f.duration,0,1))
    if(f?.train&&t<1)ShanRail.transfer?.(a,from,b,t,f.train,world.frame,p.ride?.id==='train')
    return t!==1||a.highWater!==level
  }
@@ -1550,6 +2016,8 @@ function mount(host,initial={}){
      return ['看听者','pineGreen']
    }
    if(id==='lute'){
+     if(!artwork&&(p.chosen==='passFeast'||p.chosen==='jadeCup'))return ['读“催”','passHorse','liangzhou','欲饮琵琶马上催']
+     if(!artwork&&p.chosen==='passHorse')return ['回望关口','moonPass','liangzhou','古来征战几人回']
      if(!artwork&&p.chosen==='poet')return ['听琵琶','player','pipa','轻拢慢捻']
      if(!artwork&&['salon','luteSeat'].includes(p.chosen))return ['看听者','hostSeat']
      if(!artwork&&p.chosen==='hostSeat')return ['看弹者','luteSeat']
@@ -1577,6 +2045,13 @@ function mount(host,initial={}){
    }else fly(p,placePose(lookup[id],cue,p),id,true,cue)
  }
  function showMusic(){
+   for(const p of views)if(p.qinVerse){
+     const i=Listening.excerptIndex(DB.sun)
+     if(p.qinVerse.index!==i){
+       p.qinVerse.index=i
+       for(const b of p.qinVerse.children)if(b.dataset.shan)b.setAttribute('aria-pressed',String(b.dataset.shan==='phrase:'+i))
+     }
+   }
    const note=ear?.cadenceNow()
    if(note){
      if(sounding.hidden||sounding.dataset.work!=='cadence'){
@@ -1677,8 +2152,96 @@ function mount(host,initial={}){
    p.works.classList.remove('expanded')
    p.works.innerHTML=local.map(id=>'<button data-shan="work:'+id+'">'+(homeArt[id]?'观':DB[id].kind==='音'?'听':'')+(id==='banpo'?'从半坡读史前':id==='railway'&&s.id==='commute'?'两张街景':ShanRead.title(id))+'</button>').join('')
    if(s?.paths)p.works.insertAdjacentHTML('afterbegin',s.paths.map(([to,name])=>'<button data-shan="spot:'+to+'">'+name+'</button>').join(''))
-   if(s?.paths?.length>1&&local.length){
+   if(s?.id!=='pots'&&s?.paths?.length>1&&local.length){
      p.works.insertBefore(p.works.children[s.paths.length],p.works.children[1])
+   }
+   if(ShanLoess.roller(s?.id)){
+     p.works.insertAdjacentHTML('afterbegin','<button data-shan="mill" title="也能拖动石碾">推碾</button>')
+   }
+   if(ShanSowing.at(s?.id)){
+     p.works.querySelector('[data-shan="work:seedDrill"]').textContent='读原页'
+     p.works.insertAdjacentHTML('afterbegin','<button data-shan="sow">'+ShanSowing.label(p.sowing)+'</button>'+
+       '<button data-shan="section">'+ShanSowing.cutLabel(p.sowing)+'</button>')
+   }
+   if(ShanOxPlough.at(s?.id)){
+     const b=p.works.querySelector('[data-shan="work:oxPlough"]')
+     b.textContent='看拓片'
+     const lesson=p.works.querySelector('[data-shan="work:labour"]')
+     if(lesson)lesson.textContent='工具与劳作'
+     p.works.insertAdjacentHTML('afterbegin','<button data-shan="till">'+ShanOxPlough.label(p.tillage||{paused:reduce})+'</button>')
+   }
+   const key=benchAt(s?.id)
+   if(key){
+     p.works.querySelector('[data-shan="work:'+key+'"]').textContent=craftLabels[key][0]
+     const hint=key==='moonMold'?'也可左右拖动，慢看花纹怎样翻过来':'也可以按住上下拖动'
+     p.works.insertAdjacentHTML('afterbegin','<button data-shan="craft:turn" title="'+hint+'"></button>')
+     if(key==='moonMold')p.works.insertAdjacentHTML('beforeend','<button data-shan="craft:back">退一步</button>')
+     paintCraft(p,key)
+   }
+   if(joint.at(s?.id)){
+     p.works.querySelector('[data-shan="work:luban"]').textContent='榫卯工艺'
+     p.works.insertAdjacentHTML('afterbegin','<button data-shan="join:6" title="也能左右拖动上面的浅色横木"></button><button data-shan="join:4" title="试取红褐色的木条"></button>')
+     woodLabels(p)
+   }
+   if(coil.at(s?.id)){
+     p.works.querySelector('[data-shan="work:coilPot"]').textContent='盘筑与器形'
+     p.works.insertAdjacentHTML('afterbegin','<button data-shan="coil:1" title="也能拖住泥坯向上盘">添一圈</button><button data-shan="coil:-1" title="也能向下拖，退回到罐底">退一圈</button>')
+     coilLabels(p)
+   }
+   if(s?.works?.includes('paperCut')){
+     p.works.querySelector('[data-shan="work:paperCut"]').textContent='儿歌与剪纸'
+     if(s.id==='cutBird'){
+       p.works.insertAdjacentHTML('afterbegin','<button data-shan="snip:1"></button><button data-shan="snip:2"></button>')
+       cutLabels(p)
+     }
+   }
+   if(s?.works?.includes('woodFrame')){
+     p.works.querySelector('[data-shan="work:woodFrame"]').textContent='图与文'
+     p.works.insertAdjacentHTML('afterbegin','<button data-shan="house:1"></button><button data-shan="house:2"></button>')
+     houseLabels(p)
+   }
+   if(s?.works?.includes('oracle')){
+     p.works.querySelector('[data-shan="work:oracle"]').textContent='对看字形'
+     if(s.id==='fieldScript'){
+       p.works.insertAdjacentHTML('afterbegin','<button data-shan="fieldInk"></button>')
+       fieldLabel(p)
+     }
+   }
+   if(s?.works?.includes('noria')){
+     p.works.querySelector('[data-shan="work:noria"]').textContent='图与文'
+     p.works.insertAdjacentHTML('afterbegin','<button data-shan="holdWheel"></button>')
+     wheelLabel(p)
+   }
+   if(s?.works?.includes('sancai'))p.works.querySelector('[data-shan="work:sancai"]').textContent='对照原图'
+   if(['jadeCup','passFeast','passHorse'].includes(s?.id)){
+     const sample=p.works.querySelector('[data-shan="work:lute"]')
+     sample.textContent='听琵琶'
+     sample.title='琵琶音色 · 今人演奏'
+     p.works.insertBefore(sample,p.works.children[2])
+   }
+   if(s?.id==='stripeCamel'||s?.id==='lozengeCamel'){
+     p.works.insertAdjacentHTML('afterbegin','<button data-shan="glaze"></button>')
+     glazeLabel(p)
+   }
+   p.lampButtons=null
+   if(s?.id==='lampStar'||s?.id==='lampLeaf'||s?.id==='lampFish'){
+     const actions=s.id==='lampFish'?'<button data-shan="hearLamp" title="前两小节 · 合成示范">听《观灯》</button>':
+       s.id==='lampStar'?'<button data-shan="foldLight">分开看</button><button data-shan="lightLamp">熄灯</button>':
+       '<button data-shan="foldLight">折一折</button>'
+     p.works.insertAdjacentHTML('afterbegin',actions)
+     p.lampButtons=p.works.querySelectorAll('[data-shan="foldLight"],[data-shan="lightLamp"],[data-shan="hearLamp"]')
+     lampLabels(p)
+   }
+   if(s?.id==='paperDip'){
+     p.works.insertAdjacentHTML('afterbegin','<button data-shan="dipPaper" aria-label="抄纸，轻点暂停或继续">抄纸</button>')
+   }
+   if(s?.works?.includes('indigo')){
+     p.works.querySelector('[data-shan="work:indigo"]').textContent='读蓝印花布'
+     if(s.id==='dyeBoard')p.works.insertAdjacentHTML('afterbegin','<button data-shan="stencil">试刻花版</button>')
+   }
+   if(s?.id==='loom'){
+     p.works.querySelector('[data-shan="work:weave"]').textContent='经纬与出处'
+     p.works.insertAdjacentHTML('afterbegin','<button data-shan="weft">试一梭</button><button data-shan="weftStudy">织座垫</button>')
    }
    if(s?.works?.includes('yingxi')){
      const book=p.works.querySelector('[data-shan="work:yingxi"]')
@@ -1718,8 +2281,12 @@ function mount(host,initial={}){
      p.impression=''
      return
    }
-   if(s?.object==='clay'){
-     p.works.insertAdjacentHTML('afterbegin','<button data-shan="water">盛水</button><button data-shan="clay:dance">近看舞者</button><button data-shan="clay:top">俯看全盆</button>')
+   if(s?.id==='fishPot'){
+     p.works.querySelector('[data-shan="work:fishBasin"]').textContent='陶器上的纹样'
+     p.works.insertAdjacentHTML('afterbegin','<button data-shan="fish">看鱼形</button><button data-shan="clay:side">近看纹带</button>')
+     p.works.insertAdjacentHTML('beforeend','<button data-shan="clay:top">俯看全盆</button><button data-shan="spot:bowl">看舞蹈纹</button>')
+   }else if(s?.object==='clay'){
+     p.works.insertAdjacentHTML('afterbegin','<button data-shan="water">盛水</button><button data-shan="clay:dance">近看舞者</button><button data-shan="band">画纹样</button><button data-shan="clay:top">俯看全盆</button>')
      p.works.insertAdjacentHTML('beforeend','<button data-shan="clay:side">侧看器形</button>')
    }
    if(s?.object==='nut'){
@@ -1753,9 +2320,9 @@ function mount(host,initial={}){
        '<button data-shan="breeze">风起</button>':'<button data-shan="bell">听远钟</button>')
    }
    if(p.ride&&s?.id===p.ride.id)p.works.insertAdjacentHTML('afterbegin','<button data-shan="boat">'+ShanMotion.label(p.ride)+'</button>')
-   const tie={he:'craneTower',nightBell:'bridgeMoon',cold:'blank',fisher:'scoreSnow',redBank:'cliffs',cliff:'cliffs'}[sign]
+   const tie={poolFish:'inkFish',he:'craneTower',nightBell:'bridgeMoon',cold:'blank',fisher:'scoreSnow',redBank:'cliffs',cliff:'cliffs'}[sign]
    if(tie)ShanThreads.insert(p,tie,2)
-   if(s?.object==='clay')ShanThreads.insert(p,'dancers',3)
+   if(s?.id==='bowl')ShanThreads.insert(p,'dancers',3)
    window.ShanMusicRoom?.attach(p,s)
    if(p.works.childElementCount>3){
      const more=node('button','shan-unroll','更多')
@@ -1821,6 +2388,11 @@ function mount(host,initial={}){
    }
    if(world.shop?.model)ShanImpression.sync(p,world.shop.model,!!a.desk&&p.stamp==='press'&&!f,soundOn&&isActive?ear:null)
    if(a.piece?.kind==='clay'){
+     const fish=p.works.querySelector('[data-shan=fish]')
+     if(fish){
+       const label=p.goal.piece?.fish>.5?'回到鱼纹':'看鱼形'
+       if(fish.textContent!==label)fish.textContent=label
+     }
      const pour=p.works.querySelector('[data-shan=water]')
      const label=p.goal.piece?.water>.5?'倾水':'盛水'
      if(pour&&pour.textContent!==label)pour.textContent=label
@@ -1855,15 +2427,23 @@ function mount(host,initial={}){
  }
  function pour(p){
    const s=p.goal.piece
-   if(s?.kind!=='clay')return
+   if(s?.kind!=='clay'||s.fish!=null)return
    p.goal.piece={...s,water:s.water>.5?0:1}
    if(soundOn)ear?.drop(0)
    touch()
  }
+ function fishView(p){
+   const s=p.goal.piece
+   if(s?.fish==null)return
+   p.goal.piece={...s,fish:s.fish>.5?0:1}
+   touch()
+ }
  function clayView(p,name){
-   const to=placePose(lookup.bowl)
-   to.piece=ShanClay.view(name,p.goal.piece?.water||0)
-   fly(p,to,'bowl',false)
+   const s=p.goal.piece,id=s?.fish!=null?'fishPot':'bowl'
+   const to=placePose(lookup[id])
+   to.piece=ShanClay.view(name,s?.water||0,s?.fish)
+   if(id==='fishPot')to.piece.spin=s.spin
+   fly(p,to,id,false)
  }
  function inspect(p,name){
    const to=placePose(lookup.peach)
@@ -1924,7 +2504,7 @@ function mount(host,initial={}){
    }
    if(action==='recite')return recite.toggle(artwork?silk.page:p,e.target.closest('button'),arg)
    if(action==='followVoice')return recite.follow(p)
-   if(!['look','tools','in','out','tour','link','again','driftCup'].includes(action))recite.stop()
+   if(!['look','tools','in','out','tour','link','again','driftCup','weft'].includes(action))recite.stop()
    if(action==='wind')return hearWind(e.target.closest('button'),arg)
    if(wind)stillWind()
    if(action!=='sound'&&action!=='tools'&&action!=='reference')wake()
@@ -1956,6 +2536,34 @@ function mount(host,initial={}){
     case 'release':retreat(p);break
     case 'printed':printedScene(p);break
     case 'driftCup':world.orchid?.model?.release();break
+    case 'foldLight':world.lanternFair?.model?.toggle(p.chosen,elapsed,reduce);touch();break
+    case 'lightLamp':world.lanternFair?.model?.toggle('lit',elapsed,reduce);touch();break
+    case 'mill':turnMill(p);break
+    case 'sow':case 'section':
+      ShanSowing.toggle(p,action==='section')
+      p.works.querySelector('[data-shan="sow"]').textContent=ShanSowing.label(p.sowing)
+      p.works.querySelector('[data-shan="section"]').textContent=ShanSowing.cutLabel(p.sowing)
+      touch();changed();break
+    case 'till':
+      ShanOxPlough.toggle(p)
+      p.works.querySelector('[data-shan="till"]').textContent=ShanOxPlough.label(p.tillage)
+      touch();changed();break
+    case 'craft':setCraft(p,arg==='back');break
+    case 'join':tryWood(p,Number(arg));break
+    case 'coil':layCoil(p,(p.turns??coil.start)+Number(arg)*coil.step);break
+    case 'snip':snip(p,+arg);break
+    case 'house':turnHouse(p,+arg);break
+    case 'fieldInk':
+      if(!p.at.survey||p.at.span<18||p.at.span>52||hypot(p.at.x+1195,p.at.z+20.2)>15){
+        go(p,'fieldScript')
+        if(!p.fieldMask)fieldMark(p)
+      }else fieldMark(p)
+      break
+    case 'holdWheel':world.noria?.toggle(elapsed);for(const q of views)wheelLabel(q);touch();break
+    case 'glaze':toggleGlaze(p);break
+    case 'hearLamp':playLantern();break
+    case 'dipPaper':wake();world.paperMill?.model?.dip(elapsed,paperSounds(p));touch();break
+    case 'weft':passShuttle(p);break
     case 'bone':
       if(p.chosen==='boneFlute'&&p.at.desk&&!p.flight)playBone(deskAt(p)?.press(arg,p.goal))
       break
@@ -1968,6 +2576,8 @@ function mount(host,initial={}){
         touch()
       }
       break
+    case 'five':playing.five(p,arg);changed();break
+    case 'pitch':playing.pitch(p,+arg);break
     case 'finger':playing.setMode(p,arg);break
     case 'closer':{
       p.goal.detail=p.goal.detail>.5?0:1
@@ -1985,6 +2595,11 @@ function mount(host,initial={}){
     case 'holdCrane':world.theatre?.model?.toggle(elapsed);break
     case 'raise':toastCup();break
     case 'water':pour(p);break
+    case 'fish':fishView(p);break
+    case 'stencil':study(p,'stencil');break
+    case 'jacket':study(p,'jacket');break
+    case 'weftStudy':study(p,'weft');break
+    case 'band':if(p.chosen==='bowl')ShanClayBand.open();break
     case 'clay':clayView(p,arg);break
     case 'windows':shutters(p);break
     case 'flip':inspect(p,p.at.piece?.name==='all'?'base':'all');break
@@ -1996,11 +2611,7 @@ function mount(host,initial={}){
     case 'bell':bell();break
     case 'flute':case 'knock':echo(action);break
     case 'breeze':gust();break
-    case 'boat':{
-      if(!p.ride)break
-      if(!ShanMotion.toggle(p.ride)){go(p,p.ride.id);p.ride.still=false}
-      p.stamp='';break
-    }
+    case 'boat':toggleRide(p);break
     case 'embark':{
       const deck=boarding.embark(p,arg,elapsed)
       if(deck)fly(p,deck)
@@ -2025,11 +2636,18 @@ function mount(host,initial={}){
       if(booksFor(id)[index])visit({type:'page',title:'课本原页',id,entry:+index})
       break
     }
+    case 'beside':{
+      if(!lookup[arg]||!p.reading)break
+      save(p,true)
+      read(p,'')
+      fold({id:arg})
+      break
+    }
     case 'witness':{
       const target=lookup[arg]
       // Keep evidence beside its place. When visiting a distant site,
       // leave the document at its exact line for the return journey.
-      if(target&&p.reading&&(p.at.desk||target.desk||!target.works.includes(p.reading)||arg==='commute'&&p.reading==='railway')){
+      if(target&&p.reading&&(p.at.desk||target.desk||!target.works.includes(p.reading)||arg==='hexiTrail'||arg==='commute'&&p.reading==='railway')){
         save(p,true)
         read(p,'')
         fly(p,placePose(target),arg,false)
@@ -2040,6 +2658,7 @@ function mount(host,initial={}){
     case 'seek':silk.approach(+arg);break
     case 'play':Listening.listen(DB[arg]);break
     case 'respond':listenAcross(p,e);break
+    case 'phrase':Listening.excerpt(DB.sun,+arg);break
     case 'again':Listening.again();break
     case 'end':Listening.close();break
     case 'flood':{
@@ -2071,7 +2690,7 @@ function mount(host,initial={}){
     case 'echo':encounter(p,+arg);break
    }
  }
- const stops=new Set(['centuries','embark','printed','respond','glance','echo','thread','closeLeaf','spot','work','verse','look','weather','fold','home','wide','era','detail','witness','leave','inscribed','unfold','wholeArt','release','closeText','back'])
+ const stops=new Set(['centuries','embark','printed','respond','glance','echo','thread','closeLeaf','spot','work','verse','look','weather','fold','home','wide','era','detail','witness','beside','leave','inscribed','unfold','wholeArt','release','closeText','back'])
  listen(container,'click',e=>{
    if(e.target.closest('[data-do="about"]'))toggleTools(false)
    const b=e.target.closest('[data-shan]')
@@ -2081,7 +2700,7 @@ function mount(host,initial={}){
      if(other){wake();trail.step(()=>keepBeside(other));return}
    }
    const cmd=b.dataset.shan,key=cmd.split(':')[0]
-   if(['wipe','seek','closer','boat','flip','windows','clay','water','flood','out','in'].includes(key))changed()
+   if(['wipe','seek','closer','boat','flip','windows','clay','fish','water','flood','out','in'].includes(key))changed()
    if(stops.has(key))trail.step(()=>act(e,cmd),['release','closeText','closeLeaf','back','leave'].includes(key))
    else act(e,cmd)
  })
@@ -2129,6 +2748,58 @@ function mount(host,initial={}){
  function tap(p,e){
    const [u,v]=localPoint(p,e)
    world.pose(p.at,p.left,p.width,p.height,DPR)
+   if(!p.flight&&p.at.span<8){
+     for(const key of Object.keys(benches)){
+       if(nearBench(key,p.at,5)&&craftHit(p,key,u,v)){
+         if(benchAt(p.stamp)===key)return setCraft(p)
+         return go(p,benches[key].views[0])
+       }
+     }
+   }
+   if(!p.flight&&p.stamp==='pots'&&p.at.span<8&&coil.near(p.at)&&
+       world.hearth?.model?.pickCoil(world.vision.camera,u,v,p.turns??coil.start))return go(p,'coilSide')
+   if(!p.flight&&p.at.span<8&&hypot(p.at.x-1518.72,p.at.z+49.55)<6){
+     const lock=p.lock||0
+     if(world.beiping?.model?.pickWood(world.vision.camera,u,v,lock%100,+(lock>=100))){
+       if(!joint.at(p.stamp))return go(p,'woodLock')
+       return toast('可试取浅色横木和红褐色木条')
+     }
+     if(joint.at(p.stamp))return
+     const panel=world.beiping?.model?.pickFrame(world.vision.camera,u,v,houseMask(p))
+     if(panel)return lookup[p.stamp]?.works.includes('woodFrame')?turnHouse(p,panel):go(p,'timberHouse')
+   }
+   if(!p.flight&&p.stamp==='fieldScript'&&p.at.survey>.5){
+     const bit=world.fieldInk?.pick(world.vision.camera,u,v)
+     if(bit)return fieldMark(p,bit)
+   }
+   if(!p.flight&&p.at.span<10&&hypot(p.at.x-25.18,p.at.z+81.62)<7){
+     const target=world.glazeYard?.model?.pick(world.vision.camera,u,v)
+     if(target)return p.chosen===target?toggleGlaze(p):go(p,target)
+   }
+   if(!p.flight&&p.at.span<7&&nearPaperWindow(p.at,5)){
+     const bit=world.theatre?.model?.pickPaper(world.vision.camera,u,v)
+     if(bit!=null&&p.stamp!=='cutBird')return go(p,'cutBird')
+     if(bit)return snip(p,bit)
+   }
+   if(!p.flight&&p.at.span<9&&hypot(p.at.x-1727.75,p.at.z+101.55)<6){
+     const target=world.lanternFair?.model?.pick(world.vision.camera,u,v)
+     if(target){
+       if(p.chosen!==target)return go(p,target)
+       if(target==='lampFish')playLantern()
+       return
+     }
+   }
+   if(!p.flight&&p.at.span<15&&lookup[p.chosen]?.works.includes('indigo')&&
+      world.dyeYard?.model?.hit(world.vision.camera,u,v)){
+     return p.chosen==='dyeBoard'?study(p,'stencil'):go(p,'dyeBoard')
+   }
+   if(!p.flight&&p.at.span<15&&hypot(p.at.x+759.375,p.at.z-125)<11&&world.paperMill?.model?.hit(world.vision.camera,u,v)){
+     if(p.chosen!=='paperDip')return go(p,'paperDip')
+     world.paperMill.model.dip(elapsed,paperSounds(p));touch();return
+   }
+   if(!p.flight&&p.at.span<10&&hypot(p.at.x+337.5,p.at.z+90.625)<9&&world.weaving?.model?.hit(world.vision.camera,u,v)){
+     return p.chosen==='loom'?passShuttle(p):go(p,'loom')
+   }
    if(p.at.desk){
      const shop=deskAt(p)
      if(p.chosen==='press'&&shop&&ShanImpression.recognise(shop.status())&&ShanThrough.onSheet(world,u,v))return printedScene(p)
@@ -2136,8 +2807,9 @@ function mount(host,initial={}){
      shop?.tap(world.vision.camera,u,v);touch();return
    }
    if(p.at.piece?.kind==='clay'){
-     const hit=world.hearth.model?.pick?.(world.vision.camera,u,v)
-     return hit?pour(p):clayView(p,'all')
+     const study=p.at.piece.fish!=null
+     const hit=world.hearth.model?.pick?.(world.vision.camera,u,v,study)
+     return hit?(study?fishView(p):pour(p)):clayView(p,'all')
    }
    if(p.at.piece){
      const hit=world.studio.model?.pick(world.vision.camera,u,v)
@@ -2149,7 +2821,7 @@ function mount(host,initial={}){
    const instrument=playing.reach(p,e)
    if(instrument)return go(p,instrument)
    if(music(p,u,v))return
-   if(p.ride){if(!ShanMotion.toggle(p.ride)){go(p,p.ride.id);p.ride.still=false};p.stamp='';return}
+   if(p.ride)return toggleRide(p)
    if(!p.peeling&&p.incline>.75&&p.entire&&!p.flight&&v<.477)return enterView(p)
    if(p.entire&&!p.glimpse?.pan&&ShanCourse.leafPoint(p,u,v))return enterView(p)
    if(p.at.span<80&&(abs(p.at.z-255)<60)){
@@ -2187,7 +2859,7 @@ function mount(host,initial={}){
    if(nearSea&&contact?.access==='compass')return go(p,'compass')
    if(nearHall&&contact?.access&&lookup[contact.access]?.epoch==='南唐')return go(p,contact.access)
    if(contact?.access==='train')return fly(p,placePose(lookup.train,null,p),'train',true,null,ShanRail.board?.(elapsed))
-   if(contact?.access==='bowl')return go(p,'bowl')
+   if(contact?.access==='bowl'||contact?.access==='fishPot')return go(p,contact.access)
    // Touching the photographed patch takes precedence over a nearby
    // address only when the traveller is actually standing by the rock.
    if(p.at.span<9&&hypot(p.at.x+1312.5,p.at.z+50)<9){
@@ -2299,7 +2971,7 @@ function mount(host,initial={}){
    hands.set(p,controller)
    if(!artwork&&!controller.secondary&&pointers.size===1)controller.rig=ShanMast.begin(p,e)
    if(!interrupting&&!artwork&&!controller.secondary&&pointers.size===1)
-     controller.puppet=world.theatre?.model?.begin(p,e)
+     controller.puppet=lampGesture(p,e)||millGesture(p,e)||craftGesture(p,e)||woodGesture(p,e)||coilGesture(p,e)||sieveGesture(p,e)||world.theatre?.model?.begin(p,e)
    if(padInput&&!interrupting&&pointers.size===1&&!controller.secondary&&!controller.rig&&!controller.puppet&&
        e.button===0&&onFoot(p))pad.offer(controller,e,rect)
    container.classList.add('dragging')
@@ -2569,7 +3241,7 @@ function mount(host,initial={}){
  listen(container,'lostpointercapture',e=>{if(handOf(e.pointerId))drop(e)})
  listen(canvas,'webglcontextlost',()=>{
    rendering=false;cancelAnimationFrame(raf)
-   window.ShanMusicEar?.dispose();views.forEach(p=>window.ShanMusicRoom?.close(p));interrupt();observer.abort();ro.disconnect();ear?.dispose();releaseSound();silk.destroy()
+   ShanStudy.dismiss();ShanClayBand.dismiss();window.ShanMusicEar?.dispose();views.forEach(p=>window.ShanMusicRoom?.close(p));interrupt();observer.abort();ro.disconnect();ear?.dispose();releaseSound();silk.destroy()
    openingError=Error('三维画面已中断')
    world=null
    unavailable(container,'三维画面已中断，请重新载入')
@@ -2619,7 +3291,7 @@ function mount(host,initial={}){
    for(const p of views)if(!artwork&&p.ride&&!p.ride.joining&&!p.flight&&ShanMotion.next(p.ride,dt))p.stamp=''
    for(const p of views){
      p.elapsed=elapsed
-     if(p.ride?.joining)ShanMotion.attach(p.ride,p.goal,elapsed)
+     if(p.ride?.joining||p.flight&&p.ride?.id==='hexiTrail')ShanMotion.attach(p.ride,p.goal,elapsed)
      boarding.follow(p,elapsed)
      const moving=change(p,now,dt)
      boarding.sync(p,elapsed)
@@ -2637,11 +3309,54 @@ function mount(host,initial={}){
      const loan=beside.active&&beside.draw(p,now,DPR,elapsed)
      const fromRidge=p.flight?.fromRidge
      const layered=views.length===1&&p.flight?.inlay&&ShanThrough.frame(p,world,DPR,now,elapsed)
-     const v=layered||world.pose(p.peeling?.from||(fromRidge||p.flight?.fromLife?p.flight.from:p.at),p.left,p.width,p.height,DPR,p.incline)
+     const watching=ShanOxPlough.near(p.at)&&!covered
+     const done=p.tillage?.paused
+     const sowing=p.sowing?.moving
+     if(sowing&&(!watching||!ShanSowing.at(p.chosen)))p.sowing.moving=false
+     const eye=watching?ShanOxPlough.view(p,dt,reduce):p.at
+     if(eye.piece?.kind==='clay'){
+       const notes=Number(!!p.reading&&!p.paper.hidden)
+       eye.basinNotes=reduce?notes:between(eye.basinNotes||0,notes,1-exp(-dt*9))
+     }
+     if(sowing&&!p.sowing.moving){
+       const b=p.works.querySelector('[data-shan="sow"]')
+       if(b)b.textContent=ShanSowing.label(p.sowing)
+     }
+     if(watching&&!!p.tillage?.paused!==!!done){
+       const b=p.works.querySelector('[data-shan="till"]')
+       if(b)b.textContent=ShanOxPlough.label(p.tillage)
+     }
+     const v=layered||world.pose(p.peeling?.from||(fromRidge||p.flight?.fromLife?p.flight.from:eye),p.left,p.width,p.height,DPR,p.incline)
      p.el.classList.toggle('white-river',v.frost>.62||v.bareInk>.67)
      if(views.length===1)container.classList.toggle('white-river',v.frost>.62||v.bareInk>.67)
+     if(ShanLoess.near(v))v.millAngle=millPose(p,now)
+     if(p.tillage)v.tillage=p.tillage.d
+     if(p.sowing&&watching)v.sowing=p.sowing
      v.split=views.length>1;v.bottom=p.bottom
+     const craftKey=benchAt(p.stamp)
+     if(v.span<8)for(const key of Object.keys(benches)){
+       if(nearBench(key,v,6))v[key]=key===craftKey?drawCraft(p,key,now):craftPose(p,key,now)
+     }
+     if(!craftKey||v.span>=8||p.flight||covered)p.craftFrame=null
+     if(v.span<5&&joint.near(v,4))[v.keySlide,v.crossLift]=woodPose(p,now)
+     else p.woodMove=p.woodHeld=null
+     if(p.chosen==='pitLining'||p.pitSpread){
+       const amount=p.chosen==='pitLining'?1:0
+       const next=between(p.pitSpread??0,amount,1-exp(-dt*8))
+       p.pitSpread=reduce||abs(next-amount)<.001?amount:next
+       v.pitSpread=p.pitSpread
+     }
+     if(v.span<24&&abs(v.x-134.375)<15&&abs(v.z-237.5)<15){
+       const beat=recite.offset(p,'佁然不动')
+       if(beat!=null)p.fishStart=elapsed-beat
+       if(p.fishStart!=null)v.poolTime=elapsed-p.fishStart
+     }
+     if(v.span<12&&coil.near(v,8))v.turns=p.turns??coil.start
+     if(v.span<24&&nearPaperWindow(v))v.cutMask=p.cutMask??3
+     if(v.span<20&&hypot(v.x-1518.72,v.z+49.55)<18)v.houseMask=houseMask(p)
+     if(v.survey)v.fieldMask=p.fieldMask||0
      v.sight=p.flight?.sight||p.latch?.subject?.id||p.chosen||p.pullback?.sight
+     if(p.flight?.turnBoat)v.turnBoat=ease(limit((now-p.flight.start)/p.flight.duration,0,1))
      if(loan){v.beside=loan;beside.narrow(p,v,DPR)}
      if(gather.active)v.fan=p.fan
      else if(views.length===1&&p.glimpse?.eye&&p.glimpse.opacity>0)v.second=p.glimpse
@@ -2660,8 +3375,12 @@ function mount(host,initial={}){
      // At the bridge and aboard its barge each fold sees the same
      // crew and tackle. Only a view actually on board can steer it.
      const companion=views.length===2?views[1-views.indexOf(p)].ride:null
-     const boat=companion?.id==='skiff'&&abs(v.x+112)<112&&v.z<50?companion:companion?.id==='barge'&&abs(v.x-410)<147&&abs(v.z)<127?companion:null
-     if(!covered)world.render(elapsed,dt,v,{incline:p.incline,spread:p.peeling?p.peeling.progress:fromRidge?ease(limit((now-p.flight.start)/p.flight.duration,0,1)):0,moving,ride:p.flight?.train||p.ride||p.latch?.vessel||boat||p.moored,hush:p.hush,force:dirty||views.length>1||!first})
+     // Keep the boat beneath the departing eye until the high part of
+     // the crossing. A free pullback can still look down on it.
+     if(p.operaMoor&&p.chosen&&(!p.flight||now-p.flight.start>=p.flight.duration*.5))p.operaMoor=null
+     const moored=v.opera>0&&p.operaMoor
+     const boat=ShanMotion.rides[companion?.id]?.zone==='社戏'&&v.opera>.1?companion:companion?.id==='skiff'&&abs(v.x+112)<112&&v.z<50?companion:companion?.id==='barge'&&abs(v.x-410)<147&&abs(v.z)<127?companion:null
+     if(!covered)world.render(elapsed,dt,v,{incline:p.incline,spread:p.peeling?p.peeling.progress:fromRidge?ease(limit((now-p.flight.start)/p.flight.duration,0,1)):0,moving,ride:p.flight?.train||moored||p.ride||p.latch?.vessel||boat||p.moored,hush:p.hush,force:dirty||views.length>1||!first})
      hud(p,now,nearby)
      setInk(p,now,moving)
      if(!artwork)playing.update(p,now)
@@ -2685,9 +3404,10 @@ function mount(host,initial={}){
      p.entire&&(p.traceEra)?ShanCourse.era(p.period):p.at)
    if(wind&&(!wind.button.isConnected||!wind.button.getClientRects().length||window.Listening?.isPlaying()))stillWind()
    const readingAloud=recite.tick()
-   if(soundOn)ear?.pose({...listening,wind:!!wind||readingAloud,elapsed,shadowTime:world.theatre?.model?.clock(elapsed),manualShadow:world.theatre?.model?.manual(),channelSpeed:p.ride?.id==='skiff'&&!p.ride.still?ShanChannel.cruise(p.ride.m):0,paper:artwork?.reveal===1,rail:p.ride?.id==='train'?p.ride:null,surf:world.surfSound(elapsed,listening),tide:world.waterSound(elapsed,listening),...world.land.reach(listening.x),grove:world.grove?.model?.status(),hooves:world.countryside.hooves},p.quiet)
+   if(soundOn)ear?.pose({...listening,mill:ShanLoess.overMill(listening)&&!p.flight?millPose(p,now):null,tillage:p.tillage&&ShanOxPlough.near(listening)?p.tillage.d:null,sowing:p.sowing?.moving&&!p.flight?p.sowing.d:null,wheel:world.noria?.beat(elapsed),lampFish:p.chosen==='lampFish'&&!p.flight&&p.at.span<6,wind:!!wind||readingAloud,elapsed,shadowTime:world.theatre?.model?.clock(elapsed),manualShadow:world.theatre?.model?.manual(),oarSpeed:ShanMotion.rides[p.ride?.id]?.zone==='社戏'&&!p.ride.still?ShanOpera.speed(p.ride.m,p.ride.id==='operaWake'):0,channelSpeed:p.ride?.id==='skiff'&&!p.ride.still?ShanChannel.cruise(p.ride.m):0,paper:artwork?.reveal===1,rail:p.ride?.id==='train'?p.ride:null,surf:world.surfSound(elapsed,listening),tide:world.waterSound(elapsed,listening),...world.land.reach(listening.x),grove:world.grove?.model?.status(),hooves:world.countryside.hooves},p.quiet)
    const duet=ear?.cadenceNow()
    if(duet&&!views.some(q=>hypot(q.at.x-32,q.at.z-315)<123&&q.at.span<126))ear.cadence().stop()
+   for(const q of views)if(q.lampButtons)lampLabels(q)
    for(const q of views)if(q.tuneButton){
      const title=duet?'停奏':'听鱼咬尾'
      if(q.tuneButton.textContent!==title)q.tuneButton.textContent=title
@@ -2793,12 +3513,14 @@ function mount(host,initial={}){
    // Only a deliberate visit through the book or search plays audio.
    Listening.arrive(DB[listenOnEntry],!!initial.fromSource)
  }
+ if(initial.band&&initial.focus==='bowl')ShanClayBand.open()
+ if(initial.study)study(active(),initial.study)
  if(initial.art)art(initial.art.id,initial.art)
  else if(homeArt[initial.focus])art(initial.focus)
  tick(performance.now())
  // Models are built for their own field of view, never on an idle timer.
  return {back,snapshot,go(id){go(active(),id)},fly(to){fly(active(),to)},fold,
-  destroy(){window.ShanMusicEar?.dispose();views.forEach(p=>window.ShanMusicRoom?.close(p));recite.stop();stillWind();rendering=false;vision.stopImprint();playing.stop();cancelAnimationFrame(raf);observer.abort();ro.disconnect();silk.destroy();ear?.dispose();releaseSound();container.remove()}}
+  destroy(){ShanStudy.dismiss();ShanClayBand.dismiss();window.ShanMusicEar?.dispose();views.forEach(p=>window.ShanMusicRoom?.close(p));recite.stop();stillWind();rendering=false;vision.stopImprint();playing.stop();cancelAnimationFrame(raf);observer.abort();ro.disconnect();silk.destroy();ear?.dispose();releaseSound();container.remove()}}
 }
 function authorInfo(){
  const authorCode='assets/gzh-qr.jpg'

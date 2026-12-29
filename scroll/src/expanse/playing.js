@@ -116,6 +116,7 @@ window.ShanPlaying=(()=>{
      f.reference=false
      f.kind=p.at.hand
      f.menu.innerHTML=d.modes.map(([id,text])=>'<button data-shan="finger:'+id+'" aria-pressed="'+(p.fretMode===id)+'">'+text+'</button>').join('')+
+       (f.kind==='qin'?'<button data-shan="five:qin" title="听宫、商、角、徵、羽">五声</button>':'')+
        '<button data-shan="sample" aria-pressed="false">示奏</button>'+
        '<button data-shan="reference" aria-pressed="false" title="'+(f.kind==='qin'?'《流水》古琴录音节选':'当代琵琶录音')+'">听实录</button>'+
        '<button data-shan="closer" title="改变观察距离">'+(p.at.detail>.5?'看全琴':'近弦')+'</button>'+
@@ -124,6 +125,20 @@ window.ShanPlaying=(()=>{
      f.hint.textContent=help(p)
      f.el.classList.remove('has-sound')
      f.el.dataset.kind=f.kind
+     f.five?.damp();f.five?.el.remove();f.five=null
+     if(f.kind==='qin'&&p.five)f.five=ShanFive.mount(f,p.five)
+     f.el.classList.toggle('with-five',!!f.five)
+   }
+   function five(p,mode){
+     if(p.at.hand!=='qin'||!p.fret)return
+     stop(p)
+     if(window.Listening?.isPlaying())Listening.close()
+     p.five=mode==='off'?'':mode
+     p.fretMode='open'
+     menu(p)
+   }
+   function pitch(p,i){
+     p.fret?.five?.strike(i,sound(),j=>play(p,j,.82,.85,'open'))
    }
    function setMode(p,mode){
      if(!data(p)?.modes.some(([id])=>id===mode))return
@@ -180,6 +195,7 @@ window.ShanPlaying=(()=>{
    }
    function show(p,n){
      const f=p.fret
+     if(f.five)return f.five.wire(n)
      const q=n.kind==='qin'
      const rounded=440*2**(round(12*Math.log2(n.f/440))/12)
      const name=(abs(1200*Math.log2(n.f/rounded))>5?'≈':'')+n.name
@@ -362,6 +378,7 @@ window.ShanPlaying=(()=>{
      keys.delete(e.code)
    }
    function stop(p){
+     for(const q of mounted)if(!p||q===p)q.fret.five?.damp()
      if(!p||exemplar?.p===p)endSample()
      if(!p||roll?.p===p)roll=null
      for(const [id,h] of hands)if(!p||p===h.p)finish(id)
@@ -389,6 +406,7 @@ window.ShanPlaying=(()=>{
      for(const p of mounted){
        if(views.includes(p)&&data(p)&&!away)continue
        stop(p);p.fret.el.remove();p.fret=null;mounted.delete(p)
+       if(!data(p))p.five=''
        p.el.classList.remove('at-strings')
      }
      if(exemplar){
@@ -420,7 +438,7 @@ window.ShanPlaying=(()=>{
      f.el.hidden=p.at.contact<.84||!!p.flight
      p.el.classList.toggle('at-strings',p.at.contact>.33)
      if(f.el.hidden)return
-     if(f.kind!==kind)menu(p)
+     if(f.kind!==kind||kind==='qin'&&(f.five?.el.dataset.part||'')!==(p.five||''))menu(p)
      const track=kind==='qin'?'liushui':'pipa'
      const on=window.Listening?.now()?.track===track&&Listening.isPlaying()
      if(f.reference!==on){
@@ -447,7 +465,7 @@ window.ShanPlaying=(()=>{
      const ax=d.x+d.dx*x-cx,ay=d.y+d.dy*x-cy
      const len=max(1,hypot(ax,ay)),vertical=abs(ay)>abs(ax)
      const width=p.el.clientWidth,height=p.el.clientHeight
-     const bottom=width<310?134:height<=535?77:109
+     const bottom=f.five&&height>535?(width<310?167:137):width<310?134:height<=535?77:109
      // A diagonal row of touch targets must clear its neighbours along
      // at least one axis. Move the row together when it reaches a margin.
      const extra=kind==='qin'?19:11,gap=kind==='qin'?24:25
@@ -474,7 +492,7 @@ window.ShanPlaying=(()=>{
        dot.classList.toggle('sounding',!!m&&t-m.at<640)
      }
    }
-   return {reach,begin,move,finish,play,setMode,sample,key,up,update,prepare,stop,has:id=>hands.has(id)}
+   return {reach,begin,move,finish,play,setMode,five,pitch,sample,key,up,update,prepare,stop,has:id=>hands.has(id)}
  }
  return {frame,forms,create,seat}
 })()

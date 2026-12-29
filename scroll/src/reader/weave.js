@@ -13,7 +13,7 @@ const Weave=(()=>{
   ['两宋',['qingming','qianli','banquet','tingqin','red','niannu','chibi']],
   ['元',['post','fall','fuchun','zhiyin']],
   ['明清',['xunyang','nut','snow','suzhou','sunscore','streamscore']],
-  ['近现代',['autumn','riverBridge','railway','cosmosEdge','nanStar','wenxiu','yingxi','harbourLights']],
+  ['近现代',['autumn','riverBridge','garden','railway','cosmosEdge','nanStar','wenxiu','yingxi','indigo','harbourLights']],
   ['今人演绎',['bower','lute','lake','qin','sun','stream']]
  ]
  // Additional catalogue entries use the chronology of the record.
@@ -31,6 +31,8 @@ const Weave=(()=>{
    streamscore:['stream','流水 · 谱','清 · 1876 年谱本','演奏者据《天闻阁琴谱》演奏。进入后可听按此谱本演奏的现代录音。'],
    sun:['sun','阳关三叠 · 录音','2013 年录音'],
    stream:['stream','流水 · 录音','2006 年录音'],
+   indigo:['indigo','蓝印花布','灰缬 · 双鱼纹习作','到晾布架前看白花，回案头试刻一张纸版。'],
+   garden:['garden','苏州园林','叶圣陶 · 说明文选读','从姑苏桥市入园。隔着花窗看亭子，沿着水边走上小飞虹。'],
    lake:['lake','雪夜西湖','据张岱作品演绎'],
    bower:['bower','浔阳江夜','据白居易作品演绎'],
    qin:['qin','七弦古琴','正调数字示意']

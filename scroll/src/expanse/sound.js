@@ -268,11 +268,46 @@ window.ShanEar=function(ringAt=()=>{},ac=new AudioContext()){
    }else{
      approach(out.gain,0,.008)
      out.gain.setValueAtTime(0,t+.076)
+     hushLamp()
      for(const source of voices)source.stop(t+.071)
      voices.clear()
      grain(null)
      last=-1
      crossing(null,0);cross.stop();score.stop();shadowBeat(null,0,true);stillValley();duet?.stop();chamber(null,0,true);red('end')
+   }
+ }
+ // 《观灯》opening, 1=F, 2/4. The dotted pair shares a syllable.
+ // Deliberately a pitch reference, without a sung or recorded voice.
+ let lantern=null
+ function lampPlaying(){return !!lantern&&ac.currentTime<lantern.end}
+ function hushLamp(){
+   if(!lantern)return
+   const t=ac.currentTime
+   lantern.bus.gain.setTargetAtTime(0,t,.008)
+   for(const o of lantern.sources)if(voices.has(o))o.stop(t+.052)
+   lantern=null
+ }
+ function lampTune(){
+   if(lampPlaying()){hushLamp();return}
+   if(!enabled||!alive||playingByHand)return
+   unlock();duet?.stop();shadowBeat(null,0,true)
+   const bus=ac.createGain(),start=ac.currentTime+.028,beat=60/108
+   bus.connect(out)
+   lantern={bus,sources:[],end:start+4*beat}
+   for(const bar of [0,2]){
+     for(const [i,d,pitch] of [[0,.75,523.25113],[.75,.25,440],[1,1,391.99544]]){
+       const t=start+(bar+i)*beat,end=t+d*beat
+       for(const [h,level] of [[1,.176],[2,.038],[3,.014]]){
+         const o=ac.createOscillator(),g=ac.createGain(),amp=level*(i===0?1:.82)
+         o.frequency.value=pitch*h
+         g.gain.setValueAtTime(0,t)
+         g.gain.linearRampToValueAtTime(amp,t+.015)
+         g.gain.exponentialRampToValueAtTime(amp*.77,end-.07)
+         g.gain.linearRampToValueAtTime(0,end+(i===0?.014:-.018))
+         o.connect(g).connect(bus);launch(o,t);o.stop(end+.018)
+         lantern.sources.push(o)
+       }
+     }
    }
  }
  function pose(pos,quiet){
@@ -293,7 +328,8 @@ window.ShanEar=function(ringAt=()=>{},ac=new AudioContext()){
    const veil=playingByHand?0:1-Math.max(climate.frost,climate.midnight*.95,climate.grove*.92,climate.cliff)
    const recording=window.ShanMusicEar?.active()||pos.wind||!!window.Listening?.isPlaying()
    if(duet&&(recording||playingByHand))duet.stop()
-   const playing=recording||!!duet?.status()
+   if(lantern&&(recording||playingByHand||quiet||!pos.lampFish))hushLamp()
+   const playing=recording||!!duet?.status()||lampPlaying()
    riverside(pos,(climate.gorge||0)*(playing||playingByHand||pos.paper||quiet?0:1))
    shadowBeat(pos,climate.lantern,playing||playingByHand||pos.paper||quiet)
    chamber(pos,climate.banquet,playing||playingByHand||pos.paper||quiet)
@@ -344,6 +380,62 @@ window.ShanEar=function(ringAt=()=>{},ac=new AudioContext()){
    gain.gain.setValueAtTime(0,t);gain.gain.linearRampToValueAtTime(.067,t+.001)
    gain.gain.exponentialRampToValueAtTime(.0001,t+.037)
    tap.connect(wood).connect(gain).connect(p);launch(tap,t,.3,.04)
+ }
+ // Treadle, sliding yarn, shuttle against wood, and the reed beating in.
+ // Called only on contact, so a paused traversal never queues old clicks.
+ function shuttle(beat){
+   if(!enabled||!alive)return
+   const [hz,level,length]=[[165,.049,.088],[1250,.087,.38],[468,.085,.09],[227,.108,.15]][beat]
+   woodTap(hz,level,length,beat===1)
+ }
+ // A small wooden piece lifted or seated, not a construction recording.
+ let lastSlide=-1
+ function woodSlide(contact){
+   if(!enabled||!alive||ac.currentTime-lastSlide<(contact==='rub'?.145:.052))return
+   lastSlide=ac.currentTime
+   if(contact==='rub')woodTap(930,.047,.178,true)
+   else if(contact==='stop')woodTap(327,.031,.055,false)
+   else woodTap(481,.044,.089,false)
+ }
+ let lastTile=-1
+ function tileContact(){
+   if(!enabled||!alive||ac.currentTime-lastTile<.15)return
+   lastTile=ac.currentTime
+   woodTap(684,.036,.066,false)
+   woodTap(1031,.018,.084,false)
+ }
+ function fitWood(part,opening){
+   if(enabled&&alive)woodTap(part===1?261:393,opening?.031:.053,opening?.064:.105,false)
+ }
+ // A short damp friction sound at the fingers. Limit continuous dragging
+ // in audio time, without scheduling a tail of impacts after the release.
+ let lastPress=-1
+ function pressClay(){
+   if(!enabled||!alive||ac.currentTime-lastPress<.095)return
+   const t=ac.currentTime
+   lastPress=t
+   const n=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain()
+   n.buffer=noise;f.type='bandpass';f.Q.value=.77
+   f.frequency.setValueAtTime(875,t);f.frequency.exponentialRampToValueAtTime(288,t+.12)
+   g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.113,t+.017)
+   g.gain.exponentialRampToValueAtTime(.0001,t+.149)
+   n.connect(f).connect(g).connect(out);launch(n,t,(t*.18)%.5,.15)
+ }
+ function woodTap(hz,level,length,rub){
+   const t=ac.currentTime
+   const n=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain()
+   n.buffer=noise;f.type='bandpass';f.frequency.value=rub?hz:hz*4;f.Q.value=.84
+   g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(level,t+(rub?.136:.003))
+   g.gain.exponentialRampToValueAtTime(.0001,t+length)
+   n.connect(f).connect(g).connect(out);launch(n,t,0,length)
+   if(rub)return
+   for(const k of [1,2.34,3.85]){
+     const o=ac.createOscillator(),v=ac.createGain()
+     o.frequency.value=hz*k
+     v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(level/k,t+.002)
+     v.gain.exponentialRampToValueAtTime(.0001,t+length/Math.sqrt(k))
+     o.connect(v).connect(out);launch(o,t);o.stop(t+length+.01)
+   }
  }
  function drum(){
    if(!enabled)enable(true)
@@ -532,6 +624,19 @@ window.ShanEar=function(ringAt=()=>{},ac=new AudioContext()){
  function paper(move){
    if(!alive||!enabled)return
    const now=ac.currentTime
+   if(move==='snip'){
+     // A short scrape and a closing click. This marks a change in the
+     // paper, not the number of cuts a real pattern would require.
+     for(const [delay,hz,length,gain] of [[0,4260,.104,.11],[.088,2620,.045,.13]]){
+       const t=now+delay,src=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain()
+       src.buffer=noise;f.type='bandpass';f.Q.value=1.85
+       f.frequency.setValueAtTime(hz,t);f.frequency.exponentialRampToValueAtTime(hz*.56,t+length)
+       g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(gain,t+length*.24)
+       g.gain.exponentialRampToValueAtTime(.0001,t+length)
+       src.connect(f).connect(g).connect(out);launch(src,t,.5+delay,length)
+     }
+     return
+   }
    const strikes=({ink:3,rub:4,couplet:6,swap:2})[move]||1
    const hard=['pick','couplet','swap'].includes(move)
    for(let i=0;i<strikes;i++){
@@ -549,6 +654,20 @@ window.ShanEar=function(ringAt=()=>{},ac=new AudioContext()){
      src.connect(band).connect(g).connect(p).connect(out)
      launch(src,t,Math.random()*2,duration+.006)
    }
+ }
+ // Filtered noise marks the rim slipping under the pulp and water
+ // running off the screen. No sampled performance, timers or idle loop.
+ function drain(beat){
+   if(!alive||!enabled||playingByHand)return
+   if(beat===2){drop(.09);return}
+   const t=ac.currentTime,d=beat ? .61 : .28
+   const n=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain()
+   n.buffer=noise;f.type='bandpass';f.Q.value=.78
+   f.frequency.setValueAtTime(beat?1330:860,t)
+   f.frequency.exponentialRampToValueAtTime(beat?2900:307,t+d)
+   g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(beat ? .102 : .089,t+.056)
+   g.gain.exponentialRampToValueAtTime(.0001,t+d)
+   n.connect(f).connect(g).connect(out);launch(n,t,0,d)
  }
  function drop(pan){
    if(!enabled||!alive)return
@@ -577,7 +696,7 @@ window.ShanEar=function(ringAt=()=>{},ac=new AudioContext()){
    if(!on&&playingByHand)fingers?.damp()
    playingByHand=on
  }
- return {echoValley,cadence,cadenceNow:()=>duet?.status(),strings,practice,enable,paper,grain,flute,footstep,red,pose,strike,drum,drop,toll,rustle,invite:cross.invite,dispose(){
+ return {echoValley,lampTune,lampPlaying,cadence,cadenceNow:()=>duet?.status(),strings,practice,enable,paper,grain,flute,footstep,red,pose,strike,drum,shuttle,fitWood,woodSlide,tileContact,pressClay,drain,drop,toll,rustle,invite:cross.invite,dispose(){
    alive=false;ac.removeEventListener('statechange',watch)
    duet?.dispose();practice(false);enable(false);score.dispose()
    setTimeout(()=>ac.close().catch(()=>{}),700)

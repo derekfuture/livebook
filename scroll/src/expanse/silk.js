@@ -170,6 +170,18 @@ window.ShanSilk=(()=>{
      scene.x=e.key==='Home'?1:e.key==='End'?0:scene.x+(e.key==='ArrowLeft'?-step:step)
      draw()
    }
+   const colors=ShanPaintingColors.create()
+   const landscapes=ShanLandscapes.create()
+   function compare(mode){
+     if(!img||!scene)return
+     cancelAnimationFrame(anim)
+     landscapes.open(img,scene,mode)
+   }
+   function pickColors(){
+     if(!img||scene?.id!=='qianli')return
+     cancelAnimationFrame(anim)
+     colors.open(img,bounds)
+   }
    function labels(){
      const f=folios[scene.id]
      trace.setAttribute('aria-label',f.duet?'帖中位置':'画中位置')
@@ -190,6 +202,21 @@ window.ShanSilk=(()=>{
        b.dataset.shan='detail:'+i;b.dataset.medium=action.split(':')[0]
        b.setAttribute('aria-label',tag);b.title=note
        b.innerHTML='<i></i><span>'+tag+'</span>';b.hidden=true;marks.append(b)
+     }
+     if(scene.id==='qianli'){
+       const pick=document.createElement('button')
+       pick.type='button';pick.textContent='取色';pick.className='silk-colors'
+       pick.setAttribute('aria-haspopup','dialog')
+       pick.onclick=pickColors
+       trace.append(pick)
+     }
+     if(scene.id==='fuchun'||scene.id==='qianli'){
+       const study=document.createElement('button')
+       study.type='button';study.textContent='并看';study.className='silk-study'
+       study.title='选两段山水，或与另一卷对读'
+       study.setAttribute('aria-haspopup','dialog')
+       study.onclick=()=>compare('same')
+       trace.append(study)
      }
    }
    // Copy only the two source rectangles at native resolution. A tap goes
@@ -334,6 +361,8 @@ window.ShanSilk=(()=>{
      draw()
      if(!first)return
      el.classList.add('open');stage.hidden=false
+     if(scene.tone){delete scene.tone;pickColors()}
+     if(scene.compare){const mode=scene.compare;delete scene.compare;compare(mode)}
      if(!reduce&&from){
        const {x,y}=from,{W,H}=bounds
        el.animate([{clipPath:'circle(0px at '+x+'px '+y+'px)'},{clipPath:'circle('+Math.ceil(Math.hypot(W,H))+'px at '+x+'px '+y+'px)'}],
@@ -391,6 +420,7 @@ window.ShanSilk=(()=>{
      next.src=proof?'art/preview/'+scene.id+'.jpg':'art/'+scene.id+'.jpg'
    }
    function show(state,W,H,from){
+     colors.close();landscapes.close()
      clearTimeout(expires);cancelAnimationFrame(anim)
      cancelLoad()
      for(const effect of el.getAnimations())effect.cancel()
@@ -437,6 +467,7 @@ window.ShanSilk=(()=>{
      return {tile,u:clamp(u,.06,.94),v:clamp(v,.1,.9)}
    }
    function hide(post=false){
+     colors.close();landscapes.close()
      cancelLoad()
      duet=null
      if(post)el.hidden=true

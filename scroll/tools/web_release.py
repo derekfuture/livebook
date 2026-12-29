@@ -170,7 +170,7 @@ IMAGES.update("assets/pass/" + era + "-" + view + ".jpg"
               for era in "qin han jin tang song yuan ming".split() for view in ("view", "lane", "near"))
 IMAGES.update("assets/" + name + ".jpg" for name in
               ("yuan tang shore4 shore0 song shore2 lake-view shore3 anji ming qin jin scene-guest scene-bells "
-               "scene-snowfall spring-bank fast-dish sky-antenna harbour baini lanting jiahu fangsheng fangsheng-edict han scroll night oarsman chile").split())
+               "scene-snowfall spring-bank fast-dish sky-antenna harbour garden dyeYard seedDrill stonePool baini lanting jiahu fangsheng fangsheng-edict han scroll night oarsman chile").split())
 IMAGES.update({"art/preview/suzhou.jpg", "art/preview/zhiyin.jpg"})
 IMAGES.update("art/" + name + ".jpg" for name in
               ("fuchun tingqin he-today zhiyin suzhou he-1871 qianli qingming xunyang chibi "

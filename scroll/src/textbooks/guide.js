@@ -18,13 +18,23 @@ window.BookGuide=(()=>{
  // A course may open one activity without repurposing its individual works.
  // Preserve the selected edition even in an all-books search.
  function activity(book,row){
-   const {site,music}=row.entry
+   const {site,music,five,compare,reading,study}=row.entry
    const params=new URLSearchParams(),state={focus:site,fromSource:'课本'}
-   if(music){
+   if(reading){
+     // The poem needs its opening line and reading pane as well as the inn.
+     const href=destination+(reading==='west'?names[reading][1]:'#shan/'+reading)
+     return {href,state:{...state,reading}}
+   }
+   if(compare)return {href:destination+'#shan/'+compare+'?compare=same',state:{...state,compare}}
+   if(study){
+     params.set('study',study);state.study=study
+   }else if(music){
      params.set('music',music);params.set('book',book.key)
      state.museumEntry={tab:music,book:book.key}
+   }else if(five){
+     params.set('five',five);state.five=five
    }
-   return {href:destination+'#shan/'+site+(music?'?'+params:''),state}
+   return {href:destination+'#shan/'+site+(params.size?'?'+params:''),state}
  }
  const rank=b=>b.title.includes('年级')?'一二三四五六七八九'.indexOf(b.title[0])*2+Number(b.title.includes('下')):b.title.startsWith('选择性必修')?20+'上中下'.indexOf(b.title[5]):0
  function available(sub,stage){
@@ -90,7 +100,8 @@ window.BookGuide=(()=>{
          if(r.entry)links.unshift(`<a href="${escape(activity(b,r).href)}" data-lesson-entry="${b.key}" target="_blank" rel="noopener">${escape(r.title)}<span aria-hidden="true"> ↗</span></a>`)
          const n=b.rows.indexOf(r)
          const page=r.example||r
-         const at=b===book&&!multi?`<button data-pdf="${n}" hidden>${music?'原谱 · ':''}第 ${page.page||page.pdf} 页</button>`:''
+         const location=page.page?'第 '+page.page+' 页':'PDF 第 '+page.pdf+' 页'
+         const at=b===book&&!multi?`<button data-pdf="${n}" hidden>${music?'原谱 · ':''}${location}</button>`:''
          html+=`<div class="g-row ${r.status}" data-row="${n}"><div>${links.shift()||escape(r.title)}${links.length?'<div class="g-related">'+links.join('')+'</div>':''}${r.note?'<small>'+escape(r.note)+'</small>':''}${at}</div><span><i aria-hidden="true" class="ink-mark ${r.status}"></i>${labels[r.status]}</span></div>`
        }
        return html&&((search?'<button class="g-group" data-key="'+b.key+'">'+b.stage+' · '+escape(reader.name(b))+'　›</button>':'')+html)

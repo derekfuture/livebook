@@ -42,6 +42,10 @@ export function humanitiesSite() {
   let script, temporary, exporting, media;
   async function exportSite(dir) {
     const extra = media ? ['--readings-from', path.join(media, 'scroll')] : [];
+    // 带朗读的版本先按全卷正文核齐时间表与音轨，纯源码构建仍可不带录音。
+    if (media) await run(process.execPath, [path.join(path.dirname(script), 'tests/recite.cjs'), '--text'], {
+      env: { ...process.env, ASTRA_READINGS: path.join(media, 'scroll') },
+    });
     await run('python3', ['-B', script, '--build-web', dir, ...extra]);
     if (media) {
       // 只取本次书桌已收录的书衣，绝不递归复制发布机的素材目录。

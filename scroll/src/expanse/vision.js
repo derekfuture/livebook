@@ -29,7 +29,7 @@ const hulls=Array.from({length:fleetSize},()=>new T.Vector4())
 const uniforms={
  blueHour:U(0),ferryWake:U(new T.Vector3()),
  sai:U(new T.Vector2()),seasons:U(new T.Vector4()),bian:U(0),gusu:U(0),xiao:U(0),xiaoLevel:U(0),west:U(V(-1,.134,.243).normalize()),
- beside:U(new T.Vector4()),gorge:U(new T.Vector4()),fan:U(new T.Vector4()),onFace:U(new T.Matrix3()),inlay:U(new T.Vector4()),bareInk:U(0),seaPatch:U(0),shore:U(0),cosmos:U(0),second:U(new T.Vector3()),hulls:U(hulls),survey:U(new T.Vector2()),dawn:U(new T.Vector3()),lensH:U(1),reed:U(new T.Vector3(1,0,0)),spread:U(0),ridgeWash:U(null),incline:U(0),paperInk:U(null),passing:U(-1),meet:U(new T.Vector2()),origin:U(new T.Vector2()),lake:U(0),rain:U(0),dew:U(0),springMoon:U(0),setting:U(0),macro:U(0),sunStrength:U(1),tex:U(primaryTarget.texture),depths:U(primaryTarget.depthTexture),time:U(0),aspect:U(1),delta:U(new T.Vector2()),inversePV:U(new T.Matrix4()),eye:U(V()),nearFar:U(new T.Vector2()),focus:U(V()),scale:U(50),day:U(1),air:U(0),ink:U(0),frost:U(0),grove:U(0),midnight:U(0),gust:U(40),echo:U(40),moon:U(0),snow:U(0),sunUV:U(new T.Vector2()),mirror:U(primaryMirror.texture),mirrorPV:U(new T.Matrix4())}
+ beside:U(new T.Vector4()),gorge:U(new T.Vector4()),fan:U(new T.Vector4()),onFace:U(new T.Matrix3()),inlay:U(new T.Vector4()),bareInk:U(0),seaPatch:U(0),shore:U(0),imperial:U(0),cosmos:U(0),second:U(new T.Vector3()),hulls:U(hulls),survey:U(new T.Vector2()),dawn:U(new T.Vector3()),lensH:U(1),reed:U(new T.Vector3(1,0,0)),spread:U(0),ridgeWash:U(null),incline:U(0),paperInk:U(null),passing:U(-1),meet:U(new T.Vector2()),origin:U(new T.Vector2()),lake:U(0),rain:U(0),dew:U(0),springMoon:U(0),setting:U(0),macro:U(0),sunStrength:U(1),tex:U(primaryTarget.texture),depths:U(primaryTarget.depthTexture),time:U(0),aspect:U(1),delta:U(new T.Vector2()),inversePV:U(new T.Matrix4()),eye:U(V()),nearFar:U(new T.Vector2()),focus:U(V()),scale:U(50),day:U(1),air:U(0),ink:U(0),frost:U(0),grove:U(0),midnight:U(0),gust:U(40),echo:U(40),moon:U(0),snow:U(0),sunUV:U(new T.Vector2()),mirror:U(primaryMirror.texture),mirrorPV:U(new T.Matrix4())}
 // A tile of split brush marks. Its channels carry the ink in the body
 // of a stroke, a narrow rim left dry on the lit side, and the flecks at
 // a ledge. Nothing in this tile defines a landscape or a screen position.
@@ -370,7 +370,7 @@ const sheet=new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({
  uniform vec3 west;
  uniform vec4 fan,gorge,beside;
  uniform vec3 second;
- uniform float shore,cosmos,seaPatch,bareInk,blueHour;
+ uniform float imperial,shore,cosmos,seaPatch,bareInk,blueHour;
  uniform vec2 meet,origin,survey;
  uniform vec3 dawn;
  uniform mat3 onFace;
@@ -526,6 +526,9 @@ const sheet=new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({
    float song=region(250.,741.,x);
    float wash=region(663.,1320.,x);
    float su=(1.-smoothstep(.35,1.,length((focus.xz-vec2(1336.,8.))/vec2(98.,82.))))*(1.-smoothstep(38.,192.,scale));
+   vec2 yuan=vec2(1300.5,-88.875);
+   float inGarden=(1.-smoothstep(.72,1.16,length((focus.xz-yuan)/vec2(61.,52.))))*(1.-smoothstep(78.,165.,scale));
+   su=max(su,inGarden);
    float modern=(1.-su)*smoothstep(1339.,${1545+extra}.,x);
    float y=lightness(rgb);
    vec3 pigment=mix(vec3(.23,.09,.03),vec3(1.,.77,.45),y+patina*.14-.08);
@@ -773,7 +776,12 @@ const sheet=new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({
      opacity*=1.-xiao*.59*(1.-smoothstep(41.,84.,plainDist));
    }
    if(su>.001){
+     // The pond behind the northern quay belongs to the same town.
+     // Do not wash out its far bank when looking through a window.
+     float yard=length(focus.xz-vec2(1312.5,-46.875));
      float edge=length(p.xz-vec2(1336.,8.));
+     edge=mix(edge,min(edge,length(p.xz-vec2(1312.5,-46.875))+13.),1.-smoothstep(15.,36.,yard));
+     edge=mix(edge,min(edge,length((p.xz-yuan)*vec2(.76,.89))),inGarden);
      float vapour=mist(ray.xz*2.64+vec2(time*.004,ray.y*9.1));
      float field=smoothstep(36.,88.,edge+8.*(veil-.4));
      vec3 silkSky=mix(vec3(.955,.888,.758),vec3(.46,.658,.711),smoothstep(-.067,.48,ray.y+.19*(vapour-.6)));
@@ -1508,6 +1516,15 @@ const sheet=new T.Mesh(new T.PlaneGeometry(2,2),new T.ShaderMaterial({
    rgb=mix(rgb,vec3(.02,.32,.36),smoothstep(.08,.47,air)*sat(rgb.g-rgb.r+.08)*.38);
    rgb=(rgb-vec3(.48))*1.08+vec3(.48);
    rgb=mix(vec3(lightness(rgb)),rgb,1.07);
+   // In the outer court the red walls and yellow tile give direction.
+   // Let their pigment survive the wash without warming the stone or sky.
+   if(imperial>.001){
+     float pigment=smoothstep(.035,.24,rawSea.r-rawSea.b);
+     float mineral=smoothstep(.026,.19,rawSea.g-rawSea.r);
+     float bound=imperial*(1.-smoothstep(56.,146.,d));
+     vec3 glaze=mix(vec3(lightness(rawSea)),rawSea,1.18);
+     rgb=mix(rgb,glaze,bound*(.61*pigment+.41*mineral));
+   }
    // Wuyong scroll. The river and sky share the paper ground. Only the
    // edges of real moving surfaces leave broken ripples or brush marks.
    // The wash belongs to this stretch, dissolving as the viewer boards
@@ -1953,6 +1970,7 @@ function draw(t,view,opts){
  u.seaPatch.value=view.seaPatch||0
  u.shore.value=view.shore||0
  u.bareInk.value=view.bareInk||0
+ u.imperial.value=view.imperial||0
  u.cosmos.value=view.cosmos||0
  u.gorge.value.set(view.gorge||0,view.clearStream||0,view.rise||0,view.chill||0)
  u.lake.value=view.lake||0
@@ -1978,6 +1996,18 @@ function draw(t,view,opts){
  u.sunStrength.value=Math.min(1,Math.max(0,1.59*Math.cos(azimuth)+.11))
  u.sunUV.value.y+=Math.max(0,Math.min(.15,view.pitch*.95))*Math.min(1,Math.max(0,-camera.projectionMatrix.elements[9]*2.5))
  if(u.shore.value>.001)u.sunStrength.value*=1-u.shore.value
+ // At road level the setting sun stays over the western end of the pass
+ // when the viewer turns. Keep the overview's painted sky at wider scales.
+ const pass=Math.min(1,(36-span)/22,(56-Math.abs(x+735))/12,(27-Math.abs(z+73))/9)
+ if(pass>0){
+   const d=V(-.97,.16,-.294).normalize()
+   const look=camera.getWorldDirection(V()).dot(d)
+   if(look>.45){
+     const m=d.multiplyScalar(300).add(camera.position).project(camera)
+     u.sunUV.value.lerp(new T.Vector2((1+m.x)*.5,(1+m.y)*.5),pass)
+   }
+   u.sunStrength.value+=(Math.min(1,Math.max(0,(look-.56)*3.5))-u.sunStrength.value)*pass
+ }
  if(u.lake.value>.001){
    const d=V(-.993,.161,-.12).normalize(),m=d.clone().multiplyScalar(300).add(camera.position).project(camera)
    const strength=Math.max(0,Math.min(1,3.5*(camera.getWorldDirection(V()).dot(d)-.61)))
@@ -1985,12 +2015,12 @@ function draw(t,view,opts){
    u.sunStrength.value+=(strength-u.sunStrength.value)*u.lake.value
  }
  u.sunStrength.value*=1-u.rain.value
- if(view.midnight>.01||view.cliff>.01||view.springMoon>.01){
+ if(view.midnight>.01||view.cliff>.01||view.springMoon>.01||view.opera>.01){
    // Let the moon pass behind branches when the viewer turns.
    u.sunStrength.value=1
-   const m=(view.springMoon>.01?V(-1,.144-.125*u.setting.value,-.3):view.cliff>.01?V(.344,.207,-1):V(-.236,.227,-1)).normalize().multiplyScalar(317).add(camera.position).project(camera)
+   const m=(view.opera>.01?V(.31,.323,1):view.springMoon>.01?V(-1,.144-.125*u.setting.value,-.3):view.cliff>.01?V(.344,.207,-1):V(-.236,.227,-1)).normalize().multiplyScalar(317).add(camera.position).project(camera)
    const mx=Math.min(2,Math.max(-1,(1+m.x)*.5)),my=Math.min(2,Math.max(-1,(1+m.y)*.5))
-   u.sunUV.value.lerp(new T.Vector2(mx,m.z>1?2:my),Math.max(view.midnight,view.cliff,view.springMoon))
+   u.sunUV.value.lerp(new T.Vector2(mx,m.z>1?2:my),Math.max(view.midnight,view.cliff,view.springMoon,view.opera||0))
  }
  if(opts.ridge)u.sunUV.value.y=1.-(1.-u.sunUV.value.y)*Math.sqrt(u.lensH.value)
  // Never carry a city shadow into the next valley as the view opens.
@@ -1999,6 +2029,7 @@ function draw(t,view,opts){
  const reach=Math.max(22,Math.min(260,span*.7))
  const sc=sun.shadow.camera
  const direction=V(-.92,1.08,-.77).lerp(u.west.value,sunset).lerp(V(-.81,.84,.59),u.xiao.value).lerp(V(-.48,.88,.78),view.crag||0).lerp(V(-.64,.98,.71),view.gusu||0)
+ if(view.imperial)direction.lerp(V(-.74,1.15,.86),view.imperial)
  if(view.border)direction.lerp(V(.138,.251,-1).lerp(V(-.143,.347,-1),view.passMoon),view.border)
  sun.position.copy(focus).addScaledVector(direction,reach*2)
  sun.target.position.copy(focus);sun.target.updateMatrixWorld()
@@ -2050,6 +2081,15 @@ function draw(t,view,opts){
    sun.color.lerp(colours.copper,evening)
    hemi.color.lerp(colours.dusk,evening)
    hemi.intensity*=1-.247*evening
+ }
+ if(view.imperial>0){
+   sun.color.lerp(colours.clear,view.imperial*.36)
+   hemi.intensity*=1+.29*view.imperial
+ }
+ if(view.opera>0){
+   hemi.intensity+=.47*view.opera
+   hemi.color.lerp(colours.mist,view.opera*.41)
+   rim.intensity+=.22*view.opera
  }
  if(view.gusu>0){
    sun.color.lerp(colours.clear,view.gusu*.49)

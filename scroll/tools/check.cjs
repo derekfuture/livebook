@@ -40,7 +40,8 @@ for(const [id,o] of Object.entries(DB)){
 for(const [id,pages] of Object.entries(BOOKS)){
   for(const b of pages){
     const o=work(id)
-    assert(b.pdf>0 && b.page>0 && b.title && b.subject && b.file.endsWith('.pdf'),b.title)
+    assert(Number.isInteger(b.pdf) && b.pdf>0 && b.title && b.subject && b.file.endsWith('.pdf'),b.title)
+    assert(b.unnumbered===true ? !Object.hasOwn(b,'page') : Number.isInteger(b.page) && b.page>0,b.title)
     if(b.anchor)assert((POEMS[id]||o.text).includes(b.anchor),b.title)
     if(b.target)work(b.target)
     if(b.alternate&&typeof b.alternate[1]==='string'&&b.alternate[1]!=='page')work(b.alternate[1])

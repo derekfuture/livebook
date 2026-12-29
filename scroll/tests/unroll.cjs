@@ -50,9 +50,10 @@ for(const id of ['switchback','turnout','commute','rail','train','railUnder','ra
 }
 assert.equal(lookup.railWalk.pin[0],bridge-40)
 assert.equal(lookup.train.pin[0],bridge-47)
-assert.equal(sheet.lengths[8].count,8)
+const counts=[3,3,8,4,12,9,5,6,15]
+assert.equal(sheet.lengths[8].count,counts[8])
 const old=sheet.layout(sites.filter(s=>s.id!=='commute'))
-assert.equal(old[8].count,7)
+assert.equal(old[8].count,counts[8]-1)
 assert(Math.abs(sheet.depth(scroll.street)-lookup.commute.pin[2])<6)
 assert(sheet.lengths[8].width<old[8].width)
 assert.deepEqual(sheet.lengths.slice(0,8),old.slice(0,8))
@@ -77,23 +78,55 @@ function checkSetting(ids,period,previousCount){
   for(const i of eras.keys())if(i!==period)assert.deepEqual(sheet.lengths[i],prior[i])
 }
 const crossing=['zhao','zhaoDeck','zhaoArch'],cliff=['ya','yaLook'],market=['gusu','guLane','guBridge']
-const courtyard=['beiping','hutong','locust','morning'],frontier=['border','sandRoad','longRiver','moonPass']
-checkSetting(crossing,4,7)
+const dryingMat=['hearth','pots','flame','bowl','fishPot','coilSide','coilRim']
+const courtyard=['beiping','hutong','locust','morning','timberHouse','timberSide','woodLock','woodSlots']
+const frontier=['border','sandRoad','longRiver','moonPass','passFeast','jadeCup','passHorse']
+assert.equal(env.ShanTime.epoch('woodLock'),'当代·工艺示意')
+assert.equal(env.ShanTime.epoch('timberHouse'),'当代·构造示意')
+assert.equal(env.ShanTime.epoch('timberSide'),'当代·构造示意')
+const additions=[
+  [1,'fieldScript fieldPath'],
+  [2,'paperYard paperPulp paperDip paperDry'],
+  [3,'loomHouse loom loomGate dressing twoHares'],
+  [4,'poolPath pool poolRock poolFish poolStream poolShade'],
+  [4,'noriaBank noriaScoop noriaLip noriaField'],
+  [4,'hanjia pitLining'],
+  [4,'glazeYard stripeCamel lozengeCamel'],
+  [7,'garden gardenWest gardenEast gardenView gardenGate gardenHall gardenIslet gardenBoat gardenBridge gardenWestBank gardenPool'],
+  [7,'palace southGate gateArch goldWater bridgeWay courtGate harmony threeHalls centralHall rearHall'],
+  [7,'kiteBank kiteWillow kiteFriends kiteSky kiteFace kiteBack'],
+  [8,'operaStage operaSail operaBend operaBow operaWake operaEcho'],
+  [8,'lampYard lampFish lampStar lampLeaf'],
+  [2,'ploughBank ploughTeam ploughHand'],
+  [2,'drillBank drillFoot'],
+  [2,'tileYard tileLip tileFace'],
+  [6,'grainPort carryGrain'],
+  [8,'dyeYard dyeBoard dyeCloth'],
+  [8,'riceValley ricePath riceEar'],
+  [8,'terraceLook canyonYard caveSill roofPath millStone millRing'],
+  [8,'cakeShop cakeBench cakeTop'],
+  [8,'squarePin pinTop']
+]
+const recent=additions.flatMap(([,ids])=>ids.split(' '))
+assert.deepEqual(Array.from(sheet.lengths,v=>v.count),counts)
+for(const [period,ids] of additions)checkSetting(ids.split(' '),period,counts[period]-1)
+checkSetting(crossing,4,counts[4]-1)
 checkSetting(cliff,0,2)
-checkSetting(market,7,2)
-const play=['fair','curtain','wings','shadow'],warm=['warmRiver']
+checkSetting(market,7,counts[7]-1)
+const play=['fair','curtain','wings','shadow','springWindow','cutBird'],warm=['warmRiver']
 const grain=['qinMarket','grainMeasure']
 const jiahu=['marshFlute','boneFlute'],lanting=['orchid','cupBend'],baini=['baini','fruitRoad']
 checkSetting(jiahu,0,2)
-checkSetting(lanting,3,2)
-checkSetting(baini,8,7)
-checkSetting(grain,2,3)
+checkSetting(dryingMat,0,2)
+checkSetting(lanting,3,counts[3]-1)
+checkSetting(baini,8,counts[8]-1)
+checkSetting(grain,2,counts[2]-1)
 assert.equal(sheet.depth(lookup.qinMarket.pin[0]),lookup.qinMarket.pin[2])
 assert(env.ShanTime.apart('qinMarket','caravan'))
-checkSetting(courtyard,8,7)
-checkSetting(play,8,7)
-checkSetting(coast,8,7)
-checkSetting(frontier,4,7)
+checkSetting(courtyard,8,counts[8]-1)
+checkSetting(play,8,counts[8]-1)
+checkSetting(coast,8,counts[8]-1)
+checkSetting(frontier,4,counts[4]-1)
 checkSetting(warm,5,8)
 assert(env.ShanTime.apart('hearth','ya'))
 // The Ming painting, Qing market and late Qing mountain railway share
@@ -121,7 +154,8 @@ function without(ids){
 // Otherwise new scenes silently alter the old measurements used as controls.
 const editions=[crossing,cliff,market,courtyard,frontier,play,warm,grain,baini,lanting,jiahu,coast]
 const [beforeCrossing,beforeCliff,beforeMarket,beforeCourtyard,beforeFrontier,beforePlay,beforeWarm,beforeGrain,beforeBaini,beforeLanting,beforeJiahu,beforeCoast]=
-  editions.map((_,i)=>without(editions.slice(i).flat()))
+  editions.map((_,i)=>without([...editions.slice(i).flat(),...recent]))
+const withCoast=without(recent)
 function traverse(sheet,aspect,finish=oldEnd){
   const a=sheet.view(start,aspect)
   const m=sheet.begin(a,aspect,.5)
@@ -162,7 +196,7 @@ for(const aspect of [16/9,390/844,3.6]){
   }
   assert.equal(env.ShanTime.area(sheet.view(town,aspect)),'姑苏桥市')
   if(aspect===16/9){
-    assert(Math.abs(sheet.width(bridge,aspect,without([...courtyard,...play,...baini,...coast,'commute']).lengths)-191.21043)<.0001)
+    assert(Math.abs(sheet.width(bridge,aspect,without([...courtyard,...play,...baini,...coast,'commute',...recent]).lengths)-191.21043)<.0001)
     assert(Math.abs(beforeCourtyard.width(bridge,aspect)-174.5466)<.0001)
     assert(Math.abs(beforePlay.view(bridge,aspect).span*aspect-160.55441)<.0001)
     assert(Math.abs(beforeBaini.view(bridge,aspect).span*aspect-148.63905)<.0001)
@@ -183,8 +217,10 @@ for(const aspect of [16/9,390/844,3.6]){
     assert.equal(withLanting.n/64,20.6875)
     assert.equal(withJiahu.n/64,20.78125)
     assert(Math.abs(beforeCoast.view(bridge,aspect).span*aspect-138.37008)<.0001)
-    assert.equal(n/64,23.5)
-    assert(Math.abs(atBridge.span*aspect-129.42831)<.0001)
+    assert.equal(traverse(withCoast,aspect,scroll.end).n/64,23.5)
+    assert(Math.abs(withCoast.view(bridge,aspect).span*aspect-129.42831)<.0001)
+    assert(n>23.5*64)
+    assert.equal(atBridge.span,65)
   }
   const added=(preCoastStep-oldEndStep)/64
   assert(Math.abs((n-preCoastStep)/64-scroll.coast/(atBridge.span*aspect))<1/64,'The coast is new ground at the same scale')

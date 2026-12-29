@@ -13,9 +13,11 @@ progress/thumbs/art-zhiyin-858.jpg
 progress/thumbs/assets-anji-510.jpg
 progress/thumbs/assets-baini-510.jpg
 progress/thumbs/assets-chile-510.jpg
+progress/thumbs/assets-dyeYard-510.jpg
 progress/thumbs/assets-fangsheng-510.jpg
 progress/thumbs/assets-fangsheng-edict-510.jpg
 progress/thumbs/assets-fast-dish-510.jpg
+progress/thumbs/assets-garden-510.jpg
 progress/thumbs/assets-han-510.jpg
 progress/thumbs/assets-han-760.jpg
 progress/thumbs/assets-harbour-510.jpg
@@ -31,9 +33,11 @@ progress/thumbs/assets-qin-510.jpg
 progress/thumbs/assets-scene-bells-510.jpg
 progress/thumbs/assets-scene-guest-510.jpg
 progress/thumbs/assets-scene-snowfall-510.jpg
+progress/thumbs/assets-seedDrill-510.jpg
 progress/thumbs/assets-sky-antenna-510.jpg
 progress/thumbs/assets-song-510.jpg
 progress/thumbs/assets-spring-bank-510.jpg
+progress/thumbs/assets-stonePool-510.jpg
 progress/thumbs/assets-tang-510.jpg
 progress/thumbs/assets-tang-850.jpg
 progress/thumbs/assets-yuan-510.jpg

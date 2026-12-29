@@ -10,13 +10,14 @@ window.ShanClay=(()=>{
  const smooth=x=>clamp(x)**2*(3-2*clamp(x))
  const angle=x=>atan2(sin(x),cos(x))
  const views={all:[.454,.527],top:[1.561,.527],side:[.132,.459],dance:[.643,.323]}
- function view(name='all',water=0){
+ function view(name='all',water=0,fish){
    if(!Object.hasOwn(views,name))name='all'
    const [tip,scale]=views[name]
+   if(fish!=null)return {kind:'clay',name,spin:0,tip:name==='all'?.265:tip,scale:name==='side'?.398:.553,water:0,fish:clamp(fish)}
    return {kind:'clay',name,spin:0,tip,scale,water:clamp(water)}
  }
- function compose(a,cue,previous){
-   a.piece=view('all',previous?.kind==='clay'?previous.water:0)
+ function compose(a,cue,previous,site){
+   a.piece=site==='fishPot'?view('all',0,0):view('all',previous?.kind==='clay'?previous.water:0)
    a.grasp=1
    return a
  }
@@ -39,6 +40,7 @@ window.ShanClay=(()=>{
    if(from===to||t===1){a.piece=to;return}
    const p={...to,spin:angle(from.spin+angle(to.spin-from.spin)*t)}
    for(const key of ['tip','scale','water'])p[key]=mix(from[key],to[key],t)
+   if(to.fish!=null)p.fish=mix(from.fish,to.fish,t)
    p.approach=mix(from.approach??Number(from.name==='dance'),Number(to.name==='dance'),t)
    a.piece=p
  }
@@ -61,9 +63,9 @@ window.ShanClay=(()=>{
    [.074,.062,1328,.9],[.074,0,1344,.90]
  ]
  const W=3072,H=1344,seat=[-6.48,.31,8.78],radius=.226,yaw=-.797
- function vessel(T,n){
+ function vessel(T,n,rows=profile){
    const pos=[],rgb=[],uv=[],idx=[]
-   for(const [y,r,v,k=1] of profile){
+   for(const [y,r,v,k=1] of rows){
      for(let j=0;j<=n;j++){
        const u=j/n,a=-tau*u,s=sin(a),c=cos(a)
        // The slight oval and the low spots on the lip are shared by
@@ -74,7 +76,7 @@ window.ShanClay=(()=>{
        pos.push(s*R,z,c*R);uv.push(u,1-v/H);rgb.push(k,k,k)
        if(j&&v){
          const p=i-(n+1)
-         if(v!==profile[1][2])idx.push(p-1,i-1,p)
+         if(v!==rows[1][2])idx.push(p-1,i-1,p)
          if(r)idx.push(p,i-1,i)
        }
      }
@@ -84,7 +86,7 @@ window.ShanClay=(()=>{
      geo.setAttribute(name,new T.Float32BufferAttribute(data,count))
    geo.setIndex(idx);geo.computeVertexNormals()
    const normals=geo.attributes.normal,V=i=>new T.Vector3().fromBufferAttribute(normals,i)
-   for(let j=0;j<profile.length;j++){
+   for(let j=0;j<rows.length;j++){
      const i=j*(n+1),p=V(i).add(V(i+n)).normalize()
      for(const q of [i,i+n])normals.setXYZ(q,p.x,p.y,p.z)
    }
@@ -298,6 +300,7 @@ window.ShanClay=(()=>{
    return water
  }
  function build(T,root){
+   const fish=ShanFishBasin.build(T,root,vessel)
    const item=new T.Group()
    item.name='舞蹈纹彩陶盆 · 取意';item.userData.access='bowl'
    item.position.set(...seat);item.scale.setScalar(radius)
@@ -318,7 +321,7 @@ window.ShanClay=(()=>{
      body.geometry=close?near:far
    }
    function arrange(a,time){
-     const p=a?.piece?.kind==='clay'&&a.piece,f=p?a.grasp:0
+     const p=a?.piece?.kind==='clay'&&a.piece.fish==null&&a.piece,f=p?a.grasp:0
      item.rotation.y=yaw+(p?p.spin*f:0)
      if(!water)return
      const amount=p?p.water*f:0
@@ -344,29 +347,37 @@ window.ShanClay=(()=>{
      const close=camera&&camera.position.distanceToSquared(center)<8.6**2
      detail(close)
      arrange(state,t)
+     fish.arrange(state,camera)
    }
    function lens(a,camera,width,height){
      const p=a.piece
      if(p?.kind!=='clay'||!a.grasp)return
      const k=smooth(a.grasp),ar=width/height
-     detail(true);arrange(a)
+     const study=p.fish!=null
+     if(study)fish.arrange(a,camera)
+     else {detail(true);arrange(a)}
      const pitch=clamp(p.tip,.06,1.565)
      // The pot turns about its foot. To look inside one leans over it,
      // keeping the water horizontal and the houses in their own places.
      const wide=smooth((ar-.64)/.79)
      const open=smooth((pitch-.25)/.18)*(1-smooth((pitch-.49)/.27))
-     const reach=max(.2/ar,mix(.683,.431,wide*open))
+     const reach=max(.2/ar,study?.754:mix(.683,.431,wide*open))
      const focus=(p.approach??Number(p.name==='dance'))*smooth((pitch-.24)/.34)
-     const target=center.clone().addScaledVector(dir,-focus*.157)
-     target.y+=radius*(.519+.112*sin(pitch)+.193*focus)
-     const dest=target.clone().addScaledVector(dir,reach*cos(pitch))
+     const axis=study?fish.direction:dir
+     const target=(study?fish.center:center).clone().addScaledVector(axis,-focus*.157)
+     target.y+=study?.114:radius*(.519+.112*sin(pitch)+.193*focus)
+     const dest=target.clone().addScaledVector(axis,reach*cos(pitch))
      dest.y+=reach*sin(pitch)
      const rotation=camera.quaternion.clone()
      camera.position.lerp(dest,k)
      camera.lookAt(target);camera.quaternion.slerp(rotation,(1-k)**3)
-     const size=clamp(p.scale,.30,1.56)*max(1+.185*smooth((pitch-.8)/.52),1.17/ar)
+     // Keep the motif clear of the open leaf, including portrait touch.
+     // Move the lens, not the pot. Picking uses the same projection.
+     const notes=a.basinNotes||0,below=width<=660&&height>=531
+     const size=clamp(p.scale,.30,1.56)*max(1+.185*smooth((pitch-.8)/.52),1.17/ar)*(1+notes*(below?.12:.34))
      const m=camera.projectionMatrix.elements
-     const dx=mix(m[8],0,k),dy=mix(m[9],-.039+.151*wide*open-.071*smooth((.97-ar)/.55),k)
+     const dx=mix(m[8],below?0:-.29*notes,k)
+     const dy=mix(m[9],mix(-.039+(study?0:.151*wide*open)-.071*smooth((.97-ar)/.55),-.42,below?notes:0),k)
      camera.fov=mix(camera.fov,min(115,atan2(size*.5,reach)*360/PI),k)
      camera.near=mix(camera.near,.038,k)
      camera.zoom=mix(camera.zoom,1,k)
@@ -375,14 +386,15 @@ window.ShanClay=(()=>{
      camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert()
      camera.updateMatrixWorld()
    }
-   function pick(camera,u,v){
+   function pick(camera,u,v,study){
+     if(study)return fish.pick(camera,u,v)
      const ray=new T.Raycaster()
      ray.setFromCamera({x:2*u-1,y:1-2*v},camera)
      item.updateWorldMatrix(true,true)
      const hit=ray.intersectObjects(water?.visible?[body,water]:[body],false)[0]
      if(hit)return {point:item.worldToLocal(hit.point),water:hit.object===water}
    }
-   return {item,lens,pick,update}
+   return {item,lens,pick,update,fish:fish.item}
  }
  return {view,compose,gesture,interpolate,build,seat}
 })()

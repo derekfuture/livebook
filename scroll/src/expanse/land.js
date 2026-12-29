@@ -115,6 +115,15 @@ function surface(x,z,line){
    const city=1.02+.05*f+ramp(28,62,shore)*(.74+1.78*f)+peak
    const bed=lerp(-4,city,foot)+west+east+ramp(-3,13,k)*(6+head+4*f+1.5*g)
    h=lerp(h,bed,ramp(1935,2008,x)*ramp(-550,-330,z)*ramp(524,325,z))
+   // Keep the lower bank continuous under the racks and their shadows.
+   // The creek bends towards the yard, leaving a dry walk along the edge.
+   if(z>134&&z<196&&abs(x-2056.25)<34){
+     const u=x-2056.25,b=z-165.625
+     const waterline=-16.2+1.25*sin(u*.24)+1.1*g
+     const bank=lerp(-2.3,2.15,ramp(-4.8,4.2,b-waterline))
+     const blend=ramp(33,16,abs(u))*ramp(29,13,b)*ramp(-30,-21,b)
+     h=lerp(h,bank,blend)
+   }
    // The rail portal faces west at x = bridge + 260, z = 12. Carry its
    // roof north into the ridge, then break towards the water in two ribs.
    // The land, collisions, reflection and shoreline all sample this field.
@@ -234,7 +243,12 @@ function surface(x,z,line){
  }
  // Seat the lakeside pagoda on a shoulder. Both the octagonal foot and
  // the grid triangles under its downhill rim need a level bed.
- if(abs(x-1319)<22&&abs(z+143)<22)h=lerp(h,46.1,ramp(22,9.5,hypot(x-1319,z+143)))
+ if(abs(x-1319)<22&&abs(z+143)<22){
+   // The southern toe of the cliff ends on the far side of the winter
+   // causeway. Preserve the platform at the foot of the pagoda.
+   const ledge=ramp(22,9.5,hypot(x-1319,z+143))
+   h=lerp(h,46.1,ledge*ramp(-132.92,-135.9,z))
+ }
  // The orchard and the ferry wharf lie on opposite slopes of one
  // watershed. Keep the quay open, and let the road cut across the
  // lower saddle. There is no second floor on top of these triangles.
@@ -269,6 +283,31 @@ function surface(x,z,line){
    const u=x-1724,v=z+117
    const shoulder=pow(u**6+v**6,1/6)
    h=lerp(h,21.5,ramp(35+4*n(.081*x,.094*z),21,shoulder))
+ }
+ // The exposed seam of an inhabited hillside. Heights follow the
+ // 3.125 m survey grid. The first six metres form a level earthen
+ // interior. A walkable roof bridges that opening in the village mesh.
+ if(extra&&abs(x-1581.25)<36&&abs(z+153.125)<42){
+   const u=x-1581.25,v=z+146.875
+   const wind=n(x/8,z/12),bank=n(x/21,z/24)
+   const tread=ramp(-6.25,-9.375,v)*4.7+ramp(-15.625,-18.75,v)*4.7+
+     ramp(-25,-28.125,v)*4.7
+   const edge=ramp(9.375,23,abs(u+1.8*wind))
+   const path=abs(u-7+2*sin(v*.3)+1.9*wind)
+   const down=max(0,v-6.25)
+   const slope=38+tread-.52*down+edge*(.3+2*wind+1.7*bank-.14*u)+
+     (.4*bank+.13*wind)*ramp(6.25,13,v)*ramp(2,6,path)
+   const rim=ramp(35,17,abs(u+3*wind))*ramp(-47,-28,v)*ramp(34,11,v)
+   h=lerp(h,slope,rim)
+ }
+ // The mouth of an unused valley, south of the mountain road. Keep
+ // the dividing spine and the slope back up to the river untouched.
+ if(extra&&abs(x-1671.875)<39&&abs(z-303.125)<52){
+   const u=x-1671.875,v=z-303.125
+   const wall=abs(u+.084*v+1.22*n(x*.18,z*.155))
+   const edge=ramp(33,17.4,wall)*ramp(49,26,abs(v+1.6*n(x*.1,z*.2)))
+   const step=.78*ramp(-7,-11,v+.18*u)+.37*ramp(7,12,u-.12*v)
+   h=lerp(h,12+step,edge)
  }
  // Short terrace behind the low road, with a soft shoulder into the fields.
  if(extra&&abs(x-1522)<18&&abs(z+56)<15)h=lerp(h,4.46,ramp(18,13,abs(x-1522))*ramp(15,10,abs(z+56)))
@@ -308,6 +347,76 @@ function pasture(x,z){
  const u=(x+462)/145,v=(z+135)/78
  return ramp(1,.39,u*u+v*v)
 }
+// The eastern end of the winter causeway follows the outer bank. Its
+// three arches, the snow scene and all walking surfaces use this one line.
+function causewayZ(x){
+ const lake=-113+.106*(x-1040)+12*sin((x-1040)*.021)
+ return lerp(lake,-134.8+.061*(x-1280)+3.97*ramp(1270,1314,x),ramp(1207,1262,x))
+}
+// Pool and islands, digitised against Fig. 1,《苏州拙政园历史沿革与分期考据》.
+// Local drawing coordinates are registered at Yuanxiang Hall (408,405).
+// Keep the small courtyard only on the south side of the reading threshold.
+const yuanPool=[
+ [43,281],[87,238],[124,227],[140,158],[155,139],[163,137],[165,110],[198,108],[245,84],[270,44],[410,58],[568,79],[619,84],[639,124],[638,212],[653,232],[640,254],[649,295],
+ [523,314],[451,326],[291,337],[281,373],[267,407],[256,453],[279,471],[267,497],[257,520],[266,530],[257,567],[241,575],[224,572],[220,476],[205,449],[210,404],[196,402],[173,396],[174,367],[226,354],[143,364],[113,359],[99,337],[67,329]
+]
+const yuanWest=[[248,220],[262,174],[289,139],[325,109],[359,102],[395,104],[427,124],[449,163],[438,192],[449,224],[416,253],[380,251],[345,242],[307,220],[285,247],[257,238]]
+const yuanEast=[[445,120],[482,111],[550,120],[588,157],[607,202],[587,233],[530,248],[481,239],[456,222],[467,188],[456,163]]
+// Signed distance in drawing units, including the small creek between hills.
+function contour(u,v,points){
+ let d=1e6,inside=false
+ for(let i=0,j=points.length-1;i<points.length;j=i++){
+   const [x,z]=points[j],[a,b]=points[i],dx=a-x,dz=b-z
+   if((z>v)!==(b>v)&&u<x+(v-z)*dx/dz)inside=!inside
+   const t=sat(((u-x)*dx+(v-z)*dz)/(dx*dx+dz*dz))
+   d=min(d,(u-x-t*dx)**2+(v-z-t*dz)**2)
+ }
+ return sqrt(d)*(inside?-1:1)
+}
+function gardenRelief(x,z){
+ const u=(x+7.8)/.13+408,v=(z+34.5)/.13+405
+ const ripple=.42*sin(.47*x+.09*z)+.31*cos(.52*z-.18*x)+.17*cos(1.38*x+.86*z)
+ let bank=.13*contour(u,v,yuanPool)
+ // A separate small pond lies behind the hall. The southwest reach stops
+ // at the waterside room, leaving dry ground for the return walk.
+ const south=hypot((u-405)/57,(v-503-.19*(u-406))/17)
+ bank=min(bank,(south-1)*2.18)
+ const line=ripple*.57
+ const pond=lerp(-1.96,1.29+.14*ripple,ramp(-1.04,1.08,bank+line))
+ const west=-.13*contour(u,v,yuanWest),east=-.13*contour(u,v,yuanEast)
+ const isle=max(west,east)
+ const summit=west>east?hypot((x+10)/9,(z+61.5)/6):hypot((x-6.15)/7,(z+63.5)/5)
+ const knoll=min(west>east?4.84:4.42,1.34+(west>east?3.34:2.96)*ramp(1.37,.39,summit)+ripple*.45)
+ const hill=lerp(pond,knoll,ramp(-.78,1.01,isle+line*.61))
+ const islet=1.27-3.57*ramp(2.23,4.13,hypot(x+28.08,z+52.83))
+ return max(hill,islet)
+}
+function gardenBank(worldX,z,h){
+ if(worldX>1242&&worldX<1365&&z< -49&&z> -146){
+   const x=worldX-1312.5,v=z+46.875
+   const shore=.96*sin(.37*x+.41*v)+.67*sin(.87*x-.26*v)+1.61*cos(.19*v-.11*x)
+   const corner=ramp(-27,-57,x)*ramp(-41,-13,v)
+   const edge=max((-x-58+shore+5.6*corner)/11,(x-29)/22,(-v-88)/8,
+     (v+13+ramp(-14,-31,x)*(.63*shore+3.74*corner))/10)
+   if(edge<1){
+     const bank=lerp(gardenRelief(x,v),.8,ramp(-80,-84,v))
+     h=lerp(h,bank,ramp(1,0,edge))
+     if(v< -78)h=min(h,lerp(h,.82,ramp(1244,1257,worldX)*ramp(1350,1340,worldX)*ramp(6.2,3.3,abs(z-causewayZ(worldX)))))
+   }
+ }
+
+ // Carry the bank behind the market round a sheltered pool. Remain
+ // clear of the quay and leave the route through the stone arch open.
+ if(abs(worldX-1312.5)<29&&abs(z+46.875)<26){
+   const u=worldX-1312.5,v=z+46.875
+   const bank=hypot(u/24,v/22)+.04*sin(.55*u-.2*v)+.03*sin(.48*v)
+   const shore=1.25+.43*ramp(11,18,abs(u))+.12*sin(u*.48)*sin(v*.57)
+   const pool=hypot((u+.65*sin(v*.81))/9.3,(v+.72+.62*sin(u*.54))/4.9)
+   const garden=lerp(-2.25,shore,ramp(.56,1.24,pool))
+   h=lerp(h,garden,ramp(1.13,.77,bank)*ramp(26,19,v)*ramp(-18,-11,v))
+ }
+ return h
+}
 function sample(x,z,line,seedSurface=false,worldX=x){
  const ax=abs(x-410),az=abs(z),lake=((x-1170)/185)**2+((z-30)/205)**2
  const camp=max(abs(x+1455)-48,abs(z-12)-29),inn=max(abs(x-803)-58,az-40),lotus=max(abs(x+638)-46,abs(z-107)-24)
@@ -324,7 +433,7 @@ function sample(x,z,line,seedSurface=false,worldX=x){
  if(bronze<=0)return 3
  if(pass<=0)return 4
  if(ax<108&&az<129)return -3
- if(lake<.8)return -4
+ if(lake<.8)return seedSurface?-4:gardenBank(worldX,z,-4)
  const cliff=max(abs(x-60)-53,abs(z+5)-31),valley=max(abs(x+385)-66,az-43)
  if(cliff<0)return 9
  if(valley<0)return 1.55
@@ -486,8 +595,51 @@ function sample(x,z,line,seedSurface=false,worldX=x){
    h+=ramp(52,60,u)*ramp(81,65,u)*ramp(42,20,abs(v))*(26+8*b+7*c)
    h+=ramp(-46,-55,u)*ramp(-83,-58,u)*ramp(35,18,abs(v))*(18+5*c)
  }
- // Two alluvial banks frame a north-plain crossing. Keep the old sampling
- // surface for deterministic placement of trees throughout the scroll.
+ // Leave a narrow sloping strand in front of the stage, deepening the
+ // moorings in the same mesh as the rest of the river.
+ if(!seedSurface&&abs(worldX-1543.75)<26&&abs(z-153.125)<30){
+   const u=worldX-1543.75,v=z-153.125
+   const bank=ramp(25,13,abs(u))*ramp(-29,-13,v)*ramp(16,7,v)
+   const shore=1.19+.094*sin(u*.49)-3.33*ramp(-.85,-6,v+.085*u+.3*sin(.35*u))
+   h=lerp(h,min(shore,1.36),bank)
+ }
+ // The outer court sits in the northern valley above the old lake. Drop
+ // the bed under the curved channel, leaving its five dry crossings open.
+ if(!seedSurface&&abs(worldX-1121.875)<58&&abs(z+243.75)<82){
+   const u=abs(worldX-1121.875),v=z+243.75
+   const bank=ramp(55+a*4,38,u)*ramp(-79,-61,v)*ramp(80,65,v)
+   const river=1.04*ramp(29,24,u)*ramp(12,6,abs(v-27.72+.009*u*u))
+   h=lerp(h,7.55-river,bank)
+ }
+ // A courtyard on the lower shoulder east of the steppe. Grade the
+ // shared terrain itself so the path and the floor have the same height.
+ // Grade only the inside of the low bank. Keep the waterline and
+ // procedural placement outside the clearing on the original surface.
+ // Spring bank, on the inside of the notch south of the lake. Grow the
+ // existing grassy spit into a low dike. Keep the open water to its west.
+ if(!seedSurface&&abs(worldX-1225)<36&&abs(z-425)<38){
+   const u=worldX-1225,v=z-425
+   const turn=.013*u*u+.55*sin(.34*u)
+   const shore=ramp(-16,-6.25,v+turn)
+   const fall=ramp(31,10,abs(u))*ramp(36,12,v)
+   const y=.94+.17*sin(u*.28)*ramp(10,21,abs(u))+.03*max(0,v-9)
+   h=lerp(h,y,shore*fall)
+ }
+ if(!seedSurface&&abs(worldX+759.375)<13&&abs(z-125)<12){
+   const apron=max(abs(worldX+759.375),abs(z-125))
+   h=lerp(.49,h,ramp(6.25,11.5,apron))
+ }
+ if(!seedSurface&&abs(worldX+337.5)<28&&abs(z+88)<26){
+   const u=worldX+337.5,v=z+90.625
+   const edge=hypot(u*.91,v-2.5)
+   h=lerp(h,5.38,ramp(24,12.4,edge))
+ }
+ // A level run for the team on an existing river terrace. Return to
+ // the unmodified slopes well before the bank or the neighbouring wood.
+ if(!seedSurface&&abs(worldX+650)<21&&abs(z-25)<12){
+   const u=abs(worldX+650),v=abs(z-25)
+   h=lerp(h,3.625,ramp(21,12.6,u)*ramp(12,6.3,v))
+ }
  // A shallow shelf at the foot of the Cangyuan cliff. Clear the line
  // of sight, retain the old ridge above and the forest seed elsewhere.
  if(!seedSurface&&abs(worldX+1312.5)<55&&abs(z+50)<41){
@@ -495,6 +647,22 @@ function sample(x,z,line,seedSurface=false,worldX=x){
    const terrace=5.6+(.67*c+.26*d+.06*abs(u)-max(0,v-7)*.15)*ramp(6,19,max(abs(u),abs(v)))
    h=lerp(h,terrace,ramp(55,16,abs(u))*ramp(-8,-.5,v)*ramp(37,14,v))
  }
+ // A low shoulder for the study table. Preserve the fall to the water
+ // on the south; keep the original tree seeding surface for nearby slopes.
+ if(!seedSurface&&abs(worldX-173.4375)<7&&abs(z)<6){
+   const u=(worldX-173.4375)/3.24,v=z/2.37
+   h=lerp(h,9.665,ramp(4.5,2.25,u*u+v*v))
+ }
+ // A small receiving field above the river. The basin follows the
+ // existing hillside, south of the gorge's reserved sight line.
+ if(!seedSurface&&abs(worldX+82.8125)<7.8&&z>12&&z<19.55){
+   const u=(worldX+82.8125+.17*sin(z*.75))/3.68,v=(z-14.65)/2.36
+   const d=u*u+v*v
+   const bund=6.18+.34*ramp(.34,.76,d)
+   h=lerp(h,bund,ramp(4.22,1.72,d)*ramp(12,12.5,z))
+ }
+ // Two alluvial banks frame a north-plain crossing. Keep the old sampling
+ // surface for deterministic placement of trees throughout the scroll.
  if(!seedSurface&&abs(worldX+109.375)<112&&abs(z-243.75)<105){
    const u=worldX+109.375,v=z-243.75
    const k=ramp(112,70,abs(u))*ramp(105,60,abs(v))
@@ -505,7 +673,11 @@ function sample(x,z,line,seedSurface=false,worldX=x){
    const rampart=ramp(22,26.1,abs(u))*ramp(44,32,abs(u))*ramp(22,4.6,abs(v))
    h=lerp(h,lerp(shore,grade-.13,rampart),k)
  }
- return h
+ // Leave the planting seed field alone. A finer continuous rock bed meets
+ // this mesh in the wooded rim, above the original river valley.
+ if(!seedSurface&&abs(worldX-134.375)<18&&abs(z-237.5)<18)
+   h=lerp(7.26,h,ramp(8.4,17.7,hypot(worldX-134.375,z-237.5)))
+ return seedSurface?h:gardenBank(worldX,z,h)
 }
 const clay=new T.Color(0xe2ba79),grass=new T.Color(0x8b944b),steep=new T.Color(0x294f4d),hill=new T.Color(0x436c54),jade=new T.Color(0x15716e),blue=new T.Color(0x144763),stone=new T.Color(0xb58e61),green=new T.Color(0x759c6e)
 const temp=new T.Color(),meadow=new T.Color(0x788643)
@@ -760,10 +932,37 @@ function shadeTile(p,colors,w,h,step){
      grassInk.copy(earth).lerp(shade,ramp(-.34,.62,j+.77*v+.3*f)).lerp(sandbar,ramp(1.08,.06,y+.34*j))
      temp.lerp(grassInk,.76*shore*ramp(29,46,z)*ramp(82,64,z))
    }
+   // Leave the shoulders green. Dry clay comes through along the
+   // retaining walls and the path down into the older valley.
+   if(abs(x-1581.25)<49&&abs(z+153.125)<54){
+     const u=x-1581.25,d=z+146.875,r=abs(u-7+2*sin(d*.3)+1.9*v)
+     const patch=max(ramp(4,1,r)*ramp(35,12,d)*ramp(-14,-3,d),
+       ramp(44,14,abs(u)+2*f+4*j)*ramp(51,18,abs(d+8)+4*j+2*v))
+     grassInk.copy(earth).lerp(clay,.29+.21*v).lerp(shade,.13+.1*f)
+     temp.lerp(grassInk,patch*.947)
+   }
+   if(abs(x-1671.875)<28&&abs(z-303.125)<38){
+     const u=x-1671.875,d=z-303.125
+     const patch=ramp(24,13,abs(u+.084*d)+j)*ramp(34,20,abs(d)+2*v)
+     grassInk.copy(reed).lerp(straw,.47+.16*j+.12*v+.081*sin(d*.53+u*.11))
+     temp.lerp(grassInk,patch*.87)
+   }
+   if(abs(x+650)<18&&abs(z-25)<10){
+     const edge=ramp(17,9,abs(x+650)+1.5*j)*ramp(9,3,abs(z-25)+v)
+     grassInk.copy(earth).lerp(shade,.22+.13*v+.15*j)
+     temp.lerp(grassInk,.89*edge)
+   }
    if(abs(x+109.375)<107&&abs(z-243.75)<80){
      const k=ramp(107,52,abs(x+109.375))*ramp(80,44,abs(z-243.75))
      grassInk.copy(shade).lerp(sward,sat(.43+.51*v+.3*f+.4*j))
      temp.lerp(grassInk,k*.88)
+   }
+   if(abs(x-1225)<46&&abs(z-425)<43){
+     const band=hypot(x-1225,z-425)+5*j+2*v
+     grassInk.copy(shade).lerp(sward,sat(.65+.36*v+.34*f+.32*j))
+     const trail=abs(z-426.5-1.5*sin((x-1225)*.31)+j)
+     grassInk.lerp(earth,.67*ramp(3.6,.15,trail))
+     temp.lerp(grassInk,.94*ramp(40,16,band)*ramp(-.04,.77,y))
    }
    // Carry the bamboo greens up Lanting’s slope. The higher peaks keep
    // their blue mineral wash, even before the bamboo model is in range.
@@ -771,6 +970,11 @@ function shadeTile(p,colors,w,h,step){
      const band=hypot(x+302+9.2*ramp(19,42,z-139),.76*(z-139))+5*j+2*v
      grassInk.copy(shade).lerp(sward,sat(.48+.37*v+.39*j+.16*f))
      temp.lerp(grassInk,.96*ramp(44,15,band)*ramp(27,9,y))
+   }
+   if(abs(x-1301)<61&&abs(z+93)<51){
+     const court=max(abs(x-1301)/60,abs(z+93)/50)
+     grassInk.copy(sward).lerp(shade,sat(.39+.42*v+.23*j))
+     temp.lerp(grassInk,.83*ramp(1,.77,court)*ramp(13,4,y))
    }
    if(abs(x-410)<166&&z> -170&&z<146){
      // Warm light catches the road from the west gate and the worn
@@ -798,6 +1002,19 @@ function shadeTile(p,colors,w,h,step){
      grassInk.copy(sward).lerp(straw,ramp(-.12,.65,patch)).lerp(shade,ramp(.04,-.67,patch))
      temp.lerp(grassInk,.93*plain)
    }
+   if(abs(x-1121.875)<55&&abs(z+243.75)<80){
+     const court=ramp(55,30,abs(x-1121.875)+3*j)*ramp(80,58,abs(z+243.75)+2*f)
+     grassInk.copy(earth).lerp(shade,.23+.19*j)
+     temp.lerp(grassInk,.78*court)
+   }
+   if(abs(x+337.5)<25&&abs(z+88)<22){
+     const u=x+337.5,v=z+90.625
+     const yard=hypot(u*.84,v-2.5)
+     const bank=ramp(22,11,yard+1.3*j+f)
+     grassInk.copy(straw).lerp(sward,ramp(-.48,.72,.7*j+.45*v/13+.38*f))
+     grassInk.lerp(earth,ramp(10.4,5.9,yard+.71*j+.51*f))
+     temp.lerp(grassInk,.81*bank)
+   }
    temp.toArray(colors,i)
  }
  return a
@@ -807,7 +1024,11 @@ function* tile(x0,z0,step,sw=200,sh=200){
  const p=new Float32Array(row*(h+1)),colors=new Float32Array(p.length)
  // Ratios to adjacent coarser grids, north, south, west and east.
  const edges=[1,1,1,1]
- if(step===1.5625){
+ if(x0===1200&&z0===-200){
+   // At this bank two islands are divided by a creek roughly three
+   // metres wide. Stitch only this one new high-detail tile on all sides.
+   edges.fill(2)
+ }else if(step===1.5625){
    edges[z0===-200?0:1]=2
    if(x0===-400||x0===400)edges[x0===-400?2:3]=2
  }
@@ -846,7 +1067,7 @@ function* tile(x0,z0,step,sw=200,sh=200){
 }
 const east=2200+extra
 for(let x=-2200;x<east;x+=200)for(let z=-600;z<600;z+=200){
- yield* tile(x,z,abs(x)<600&&z>=-200&&z<200?1.5625:3.125)
+ yield* tile(x,z,(abs(x)<600&&z>=-200&&z<200)||(x===1200&&z===-200)?1.5625:3.125)
  yield
 }
 // Keep the northern skyline behind the opening view sharp. The farther
@@ -890,5 +1111,5 @@ function ground(x,z,tint){
  return p+q<1?a[k]*(1-p-q)+a[k+3]*p+a[k+row]*q:
    a[k+row+3]*(p+q-1)+a[k+row]*(1-p)+a[k+3]*(1-q)
 }
-return {extra,height,ground,tiles,channel,seaward,treeSeedHeight,pasture,terrain,river,width,reach,n,random,ramp,effect}
+return {extra,height,ground,tiles,channel,seaward,treeSeedHeight,pasture,terrain,river,width,reach,n,random,ramp,effect,causewayZ}
 }

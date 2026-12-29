@@ -1,4 +1,4 @@
-// Run against serve.py. Observe the live Three scene without replacing its
+// Run against serve.py or the built reader. Observe the live Three scene without replacing its
 // camera, picking, gestures, renderer or animation clock.
 'use strict'
 const assert=require('node:assert/strict')
@@ -12,26 +12,33 @@ const url=process.env.ASTRA_URL||'http://127.0.0.1:8763/'
    page.on('pageerror',e=>errors.push(e.stack))
    page.on('console',m=>{if(m.type()==='error'||/GL_INVALID|shader error/i.test(m.text()))errors.push(m.text().slice(0,420))})
    page.setDefaultTimeout(14000)
-   await page.route('**/expanse/world.js',async route=>{
-     const source=await route.fetch()
-     await route.fulfill({response:source,body:await source.text()+`
-       ;window.ShanWorld=(create=>canvas=>{
-         const world=window.realm=create(canvas),render=world.render
-         window.plates={};window.approach=[]
-         world.render=(t,dt,view,opts)=>{
-           render(t,dt,view,opts)
-           if(view.piece?.kind!=='clay')return
-           if(view.grasp>0&&view.grasp<1)approach.push(world.project(...ShanPlaces.lookup.bowl.pin))
-           const item=world.hearth.model.item
-           const water=item.children.find(o=>o.name==='盆中水影')
-           plates[view.left?'right':'left']={name:view.piece.name,wet:!!water?.visible,angle:item.rotation.y}
-         }
-         return world
-       })(ShanWorld)`})
+   // The built reader inlines world.js. Watch the factory in either layout,
+   // preserving .steps and passing the prepared world through unchanged.
+   await page.addInitScript(()=>{
+     let factory
+     Object.defineProperty(window,'ShanWorld',{
+       configurable:true,enumerable:true,get:()=>factory,
+       set(create){
+         factory=new Proxy(create,{apply(target,receiver,args){
+           const world=window.realm=Reflect.apply(target,receiver,args),render=world.render
+           window.plates={};window.approach=[]
+           world.render=(t,dt,view,opts)=>{
+             render(t,dt,view,opts)
+             if(view.piece?.kind!=='clay')return
+             if(view.grasp>0&&view.grasp<1)approach.push(world.project(...ShanPlaces.lookup.bowl.pin))
+             const item=world.hearth.model.item
+             const water=item.children.find(o=>o.name==='盆中水影')
+             plates[view.left?'right':'left']={name:view.piece.name,wet:!!water?.visible,angle:item.rotation.y}
+           }
+           return world
+         }})
+       }
+     })
    })
    async function open(hash){
      await page.goto(url+hash)
-     await page.waitForFunction(()=>window.realm?.hearth.model?.item&&realm.canvas.width>1)
+     await page.waitForFunction(()=>window.realm?.hearth.model?.item&&realm.canvas.width>1&&typeof snapshot==="function"&&snapshot().state?.views?.[0]?.at)
+     await page.locator('.shan-loading:visible').waitFor({state:'hidden'})
    }
    const state=()=>page.evaluate(()=>snapshot().state)
    const piece=async(i=0)=>(await state()).views[i].at.piece

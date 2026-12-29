@@ -24,7 +24,349 @@ window.ShanWitness=(()=>{
  const railEnergy=['同样完成一百万换算吨公里，哪一年和 2019 年用的能源一样？点年份比一比。']
  const village=['2018 年，黄文秀请来技术员教乡亲们管果树，和大家一起修补路面，又联系果商。八年级下册历史第 117 页写到驻村干部，黄文秀的名字就在其中。']
  const writing=['写一条路，可以写雨天车轮打滑，也可以写收果的大车开进了屯子。要是想写一个人的执着，你会选哪件事？']
+ const mural=[2,[9.1,13.4,77.5,44.9],'《丝绸之路敦煌舞》 · 看宫门前的人']
+ const missions=['张骞第一次出使，想联络大月氏夹击匈奴。没能结盟，回到长安时，他带回了什么？']
+ const exchange=['张骞归途中经过的于阗，到了商路图上，还能找到吗？']
+ const govern=['从长安派人出使，和在西域设官治理，隔了几十年。']
+ const fields=['眼前是元代运粮的埠头。船上的粮从哪儿来？往前翻到宋代，先看看江南的一块田。']
+ const markets=['“市列珠玑，户盈罗绮。”柳永写的是北宋的钱塘。罗绮从市上到了人家，丝又是在哪里织成的？']
+ const shift=['北宋东京那么繁华，为什么《宋史》里又有一句“国家根本，仰给东南”？']
  const subjects={
+   coilPot:{
+     title:'泥条盘筑',era:'从泥条到器壁',label:'看盘筑',
+     editions:[[0,'美术三下'],[3,'历史选必 2']],
+     lines:[
+       ['coilSide','从侧面看','拖住泥坯，向上盘，向下退。顺着罐底往上看，一圈圈的泥条从哪里开始向里收？'],
+       [0,[6,32,45,16],'泥条怎样叠成器壁'],
+       [2,[51,43,47,37],'水罐、盆与壶 · 观察外形'],
+       ['coilRim','从上面看','手工盘起来的罐口，绕了一圈有些微起伏。再看历史书里工匠用的坯车。'],
+       [3,[11,45,53,16],'手工盘筑与坯车制坯'],
+       ['同样是盘泥条，小船到了船头，该怎样拐弯？'],
+       [1,[11,61,83,30],'美术课上盘筑红船'],
+       ['席上是新作的技法示意。保留泥条间的接缝，便于看清走向。没有演示修整、干燥和烧制。']
+     ]
+   },
+   paperCut:{
+     title:'剪窗花',era:'窗前的红纸',label:'儿歌与剪纸',
+     editions:[[0,'语文一上'],[2,'美术二上']],
+     lines:[
+       ['springWindow','窗前','两本书里都读到“剪只鸡”。下一剪，语文书里是鸭，美术书里是喜花。'],
+       [0,[40,15,41,47],'窦植《剪窗花》· 选作课文时有改动'],
+       [2,[10,10,29,17],'《窗头春意浓》开篇儿歌'],
+       ['cutBird','近看','点点鸡头和翅膀。鸡眼透出一星亮光，花瓣间细细的红纸还连着。'],
+       [4,[70,38,27,49],'小鸡剪纸步骤图'],
+       ['同样剪一只鸡，看看四件作品里的鸡冠和尾巴。'],
+       [3,[7,3,89,34],'四个地方的鸡形剪纸'],
+       [1,[0,10,96,61],'窑洞窗花 · 第四单元导入'],
+       ['窗上这只公鸡是本卷原创的图样。院落为拟景，课本照片中的窑洞另见原页。']
+     ]
+   },
+   riceField:{
+     title:'早稻田里的布条',era:'沈英甲 ·《喜看稻菽千重浪》',label:'两次系布条',
+     editions:[[0,'语文必修上'],[2,'历史八下']],
+     lines:[
+       ['ricePath','走上田埂','讲义夹放在田埂上。刚才还在教室里讲课的人，已经下田去了。'],
+       [0,[25.1,10.6,65.6,71.4],'语文第 32 页 · 从 2001 年回到 1961 年'],
+       ['riceEar','近看稻穗','稻穗都低下了头。有一蔸却高出一截，穗大，谷粒也多。袁隆平给它系上了布条。'],
+       [1,[10.4,37.5,65.4,45.2],'第 33 页 · 第二年又看见了什么'],
+       ['三年后，他又在田里系了一次布条。上一次引他注意的是稻穗，这一次他仔细看的是花里的雄蕊。'],
+       [4,[10.4,41.5,65.3,20.5],'第 35 页 · 1964 年 7 月 5 日'],
+       ['riceValley','回望早稻田','历史书把研究取得突破的时间记在 1973 年。年表上只有一行，沈英甲把这之前的许多年写进了通讯。'],
+       [2,[11.3,7.3,81.8,21.4],'历史第 39 页 · 从设想到突破'],
+       [3,[11.6,9.6,81.1,6.3],'第 147 页 · 大事年表']
+     ]
+   },
+   indigo:{
+     title:'蓝印花布',era:'灰缬 · 双鱼纹习作',label:'纸版与布样',
+     editions:[[0,'美术八下'],[4,'历史七下'],[5,'历史必修上']],
+     lines:[
+       ['dyeCloth','晾布架',()=>{
+         const ties=window.ShanIndigoStudy?.ties??4
+         if(!ties)return '双鱼怎么变成了一个白圆？回到案前，看看圈里的纸还在不在。'
+         return ties===2?'沿着白圈往上、往下看，哪两处露出了蓝底？':'两条鱼身边的白圈上，有几处蓝色的缺口？'
+       }],
+       ['dyeBoard','刮浆案','花版上透光的地方，刮浆时能漏下防染浆。染过以后，浆底下的布会是什么颜色？'],
+       [0,null,'美术八下 · 找一找花版上没刻断的地方'],
+       ['这张纸版没有网衬。把外圈刻通，圈里的纸便掉了。留几处相连，双鱼才留得住。'],
+       [1,null,'美术八下 · 蓝印花布上的冰纹'],
+       ['白花里还有些细碎的蓝纹。浆干了会裂，靛液从裂缝渗进去，便留下这样的冰纹。'],
+       ['dyeYard','水边染坊','从一块布往回找，织布和染布分别要用到什么？'],
+       [4,null,'历史七下 · 织布图旁也写到了印染业'],
+       [5,null,'历史必修上 · 《明神宗实录》节选'],
+       ['苏州的染坊停了，染工没了活。机户停了工，织工也就散了。史料写的是丝织业的分工，没说染工用的是哪种染法。']
+     ]
+   },
+   garden:{
+     title:'苏州园林',era:'叶圣陶 · 选读',label:'隔窗与游园',
+     editions:[[1,'花墙与廊子'],[2,'拙政园图']],
+     lines:[
+       ['garden','圆窗','隔着一池水，亭子落在圆窗的哪一边？'],
+       ['gardenWest','漏窗','花格之间，露出一段屋檐。'],
+       ['gardenEast','六角窗','亭子退到了窗边，池边的山石露了出来。'],
+       [1,null,'八上语文 · “隔而不隔，界而未界”'],
+       [5,null,'二上美术 · 用手比一比花窗的外形'],
+       ['叶圣陶写的是苏州多座园林的共同特点。眼前三扇窗依文想象，穿过东廊，池边的景物参照拙政园中部布置。'],
+       ['gardenView','俯看园子','池南是远香堂，水道向西南绕过去。'],
+       [0,null,'八上语文 · 东边有了一个亭子，西边呢？'],
+       [2,null,'八上美术 · 拙政园平面图'],
+       ['gardenGate','穿过东廊','走到廊子尽头，左边露出远香堂。'],
+       ['gardenHall','远香堂前','池北两座山岛之间，溪上架着一座小桥。西边是雪香云蔚亭，东边是待霜亭。'],
+       ['gardenIslet','荷风四面亭','转过曲桥，回望远香堂。刚才站过的平台就在对岸。'],
+       ['gardenBridge','小飞虹桥头','朱红的栏杆从岸边一直通到对岸。'],
+       ['gardenBoat','桥上望香洲','香洲像一艘停在水边的船。船头是亭子，船尾却有一座小楼。'],
+       ['gardenWestBank','西岸','隔着水道，香洲的船头正对着倚玉轩。'],
+       ['gardenPool','隔水看小飞虹','从小沧浪向北看，小飞虹把眼前这方水院和外面的大池隔开了。'],
+       [3,null,'八上美术 · 你想从哪里走到哪里？'],
+       [4,null,'高中美术 · 陈从周谈静观与动观'],
+       ['harmony','到太和殿前','回望广场，再想想园子里亭子和廊子的位置。']
+     ]
+   },
+   loessCourt:{
+     title:'黄土坡上的窑院',era:'读《乾坤湾》',label:'窑院与剪纸',
+     editions:[[1,'美术三上'],[3,'语文八下'],[0,'历史选必 2']],
+     lines:[
+       ['terraceLook','到坡上','高凤莲的剪纸里，远处的河湾和近处人家的院子都看得清。'],
+       [1,[8.5,44.7,86.3,49.3],'美术三上 · 《乾坤湾》'],
+       ['canyonYard','正对窑门','站在院里看，门是一孔孔的拱。石碾的盘面却显得很窄。'],
+       ['millRing','俯看石碾','从上面，能看清碾磙绕着什么转了。再找找剪纸里的窑门和碾盘，画家把哪几个方向看到的样子放到了一起？'],
+       [2,[4.6,30.3,88.6,64],'美术三上 · 牛、石碾与窑洞'],
+       ['caveSill','走到窑里','贺敬之写回到延安的时候，窑里已经挤满了人。“脑畔上”还响着脚步声，人走在哪里？'],
+       [3,[38.4,7.3,26,5.5],'《回延安》 · 读页首两行和页下注'],
+       ['roofPath','沿窑顶小路走','脚下是刚才的窑洞。历史课本拍的是山西临县李家山村，和诗中的延安不在同一处。'],
+       [0,[65.5,6.9,24.8,16.4],'历史选必 2 · 李家山村窑洞']
+     ]
+   },
+   yuanWater:{
+     title:'元代漕运',era:'通州到大都',label:'看运粮的水路',
+     editions:[[0,'运河与海运'],[1,'大都城内']],
+     lines:[
+       ['carryGrain','看挑担人','船停在埠头。粮食从船上卸下来，接下去的路靠谁走？'],
+       ['《元史·郭守敬传》记载，从前，粮船到了通州，官粮还得装车运往大都。遇上连绵的秋雨，拉车的牲畜死了很多。'],
+       ['grainPort','回到水边','1293 年，通惠河通航。粮船能进大都城，一直驶到积水潭。眼前借的是江边的货埠，进城的水路要在下面这张图里找。'],
+       [1,[11.7,33.9,54.5,49.1],'七下 · 从城南沿通惠河找积水潭'],
+       ['从大都往南看，能找到两条运粮的路。走海路的粮食到了直沽，还得转上内河。'],
+       ['grainRoutes'],
+       [0,[13.1,45,39.8,44.1],'七下 · 元朝的运河和海运航线图'],
+       ['隋朝的运河向西绕到洛阳。回到元朝这张图，找找临清和东平之间多了哪一段河。'],
+       ['canal',0,'七下 · 隋朝大运河示意图'],
+       ['同样写大运河，语文课本的资料卡上是约三千二百千米，历史课本里却是近一千八百千米。把两个数字前面的地名和年代也读一读。'],
+       [3,[11.7,52.6,75.1,34.9],'四上语文 · 资料卡把哪三部分算在一起？'],
+       [2,[37,50.4,53,19.8],'高中历史 · 元朝的京杭大运河']
+     ]
+   },
+   labour:{
+     title:'古代的生产工具与劳作',era:'高中历史 · 选必 2',
+     editions:[[0,'农具'],[5,'手工业'],[10,'劳作方式']],
+     lines:[['labourPages']]
+   },
+   seedDrill:{
+     title:'三脚耧车',era:'汉代农具 · 原理示意',label:'从耧斗到田里',
+     editions:[[0,'历史七上'],[2,'语文八下']],
+     lines:[
+       ['drillBank','看耧斗','从耧（lóu）斗往下找，通到哪几只脚？'],
+       [0,[27.8,62.1,30.4,22.9],'七上 · 耧车模型'],
+       ['drillFoot','到耧脚旁','剖开看，沿着一只耧脚走过的沟找一粒种子。播完再合上，沟里的种子还看得见吗？'],
+       [1,[6.8,87,80.4,2.7],'七上 · 开沟、播种、掩土'],
+       ['三只脚各走一行，每一行都要经过这三步。剖面放大了种粒，省去了前面牵引的牛和后面扶耧的人。'],
+       ['ploughHand','回到犁边','杏花在“传语”，桃花在“暗示”。两种花催的是同一件事吗？'],
+       [2,[12.8,52.7,79.1,8.6],'八下 · 大自然的语言']
+     ]
+   },
+   oxPlough:{
+     title:'东汉牛耕图',era:'画像石 · 从局部到全幅',label:'从田间到拓片',
+     editions:[[0,'历史七上'],[1,'历史选必 2'],[2,'语文八下']],
+     lines:[
+       ['ploughTeam','看牛肩','从两头牛中间，顺着那根长木往后看。'],
+       ['ploughHand','看犁尖','身后的土是刚翻开的。再往后看，拓片上扶犁人身后还跟着谁？'],
+       [0,[21.4,36.8,68.6,18.3],'七上 · 牛耕画像石局部'],
+       ['退远一点，在整块画像石上找到刚才的两头牛。'],
+       [1,[11.1,7,39.7,22.1],'高中 · 同一画面的全幅'],
+       ['ploughBank','回田边','《大自然的语言》里，杏花催人耕地，桃花催人种谷子。单看犁尖翻起的土，能说种子已经下地了吗？'],
+       [2,[12.8,52.7,79.1,16.9],'再读“传语”和“暗示”'],
+       ['drillBank','看邻畦下种','对面摆着另一件农具，种子藏在哪里？']
+     ]
+   },
+   hanTile:{
+     title:'汉并天下',era:'西汉 · 瓦当',label:'当面与瓦身',
+     editions:[[0,'历史七上'],[1,'美术六上'],[2,'艺术与生活']],
+     lines:[
+       ['tileLip','檐口','一边是仰着的板瓦，一边是覆着的筒瓦。提起中间那一片，哪条缝露出来了？'],
+       ['tileFace','当面','圆面和筒瓦连在一起。正对着看，从右上往下读“汉并”，再从左上往下读“天下”。'],
+       [0,[12.2,16.6,77.3,21.9],'汉并天下 · 与天久长'],
+       ['一块写已经发生的事，一块写长久的愿望。换成一条龙，身体怎样顺着圆边伸展？'],
+       [2,[10.1,39.1,80.6,26],'四象瓦当 · 看龙尾'],
+       [1,[5.2,24.5,27.9,34.3],'从瓦当到校徽 · 找一找“北大”']
+     ]
+   },
+   moonMold:{
+     title:'月饼模',era:'中秋 · 刻模工艺',label:'刻模与印饼',
+     editions:[[0,'高中工艺'],[3,'语文二下']],
+     lines:[
+       ['cakeTop','看图样','木模和月饼并排看，找找兔子的两只耳朵。'],
+       [0,[10.5,8,55.2,20.6],'刻模前 · 从纸背描一遍'],
+       [1,[52.8,28.5,36.5,16.1],'木模上刻下去的地方'],
+       ['cakeBench','印一块','面团压进花纹里。翻过来轻轻一拍，兔耳从饼上凸出来了。'],
+       [2,[10.8,26.1,54.6,18.4],'压实和脱模 · 课本举的是广式月饼'],
+       ['北京民俗博物馆藏的一件清代木模里，月宫门外一边是玉兔，一边是桂树。案上取了这两样，重新画了一幅。'],
+       [3,[21,63.2,35,10],'《传统节日》里的中秋']
+     ]
+   },
+   tenon:{
+     title:'方枘与圆凿',era:'屈原 · 《离骚》一句',label:'诗与注',
+     editions:[[0,'语文选必下'],[2,'高中工艺']],
+     lines:[
+       ['何方圜之能周兮，夫孰异道而相安？'],
+       [0,[10.4,9.05,64.6,4.94],'《离骚》节选 · 读到问号'],
+       ['squarePin','看四角','圜读 yuán，枘读 ruì。左边的圆孔和方榫一样宽，挡在外面的是哪几处？'],
+       [1,[10.4,63.2,38.7,7.3],'注⑦ · 周，合'],
+       ['pinTop','从上看','右边的孔大一些。榫头放进去了，四边贴住孔壁了吗？再读这句，诗人为什么接着写“异道”？'],
+       [2,[68.5,29.1,25.6,32.4],'凸起的榫和凹进的卯']
+     ]
+   },
+   luban:{
+     title:'六根鲁班锁',era:'巷边木案 · 工艺示意',label:'榫卯工艺',
+     editions:[[0,'高中工艺'],[3,'美术鉴赏'],[4,'历史七下']],
+     lines:[
+       ['woodLock','试一试','把最上面的浅色横木往左拖。它还压着红褐色木条时，后者能往上提吗？'],
+       [0,[6,6,27,75],'木条 1 至 6 · 看两面的槽口'],
+       [2,[9,38,59,17],'开料 · 每根长 100 毫米'],
+       ['woodSlots','看缺口','横木让开后，能单独拿起木条 4。桌上只演示这两根的取放，深色托木另设。'],
+       [1,[68,7,26,23],'三组木条怎样相互制约'],
+       ['椅子上的接头藏在哪里？有些看不见的地方，课本的文字给了线索。'],
+       [3,[38,5,57,41],'明式家具 · 部件之间的连接'],
+       ['木塔的照片能看出几层外檐。至于用什么木料、怎样连接、何时建造，还要读旁边的说明。不能把玩具里的槽口直接套在木塔上。'],
+       [4,[60,6,34,43],'应县木塔 · 始建与增修']
+     ]
+   },
+   woodFrame:{
+     title:'硬山式木构架',era:'三间房 · 构造示意',label:'梁、柱与间',
+     editions:[[0,'语文必修下'],[2,'美术鉴赏'],[4,'历史选必 2']],
+     lines:[
+       ['timberHouse','看正面','梁思成把柱子之间的墙比作帷幕。隐去墙窗，最靠近你的前檐这一排有几根柱子？'],
+       [0,[25.6,11.6,64.6,27.5],'《中国建筑的特征》第（三）段'],
+       [1,[48,39,41.4,30],'框架式木结构 · 高中美术'],
+       ['timberSide','看侧面','金柱之间横着一道五架梁。梁上的两根短柱，托住了上面较短的三架梁。'],
+       [2,[6.9,2.1,65.8,43.1],'硬山式木构架 · 高中美术'],
+       ['顺着屋脊的方向看，檩把一副副梁架连了起来。相邻两副之间是一间。四副并排，面阔几间？'],
+       [3,[36.8,40,52.6,25.2],'中国民居 · 高中历史'],
+       ['唐代有些人家造堂屋，连能造几间都有规定。在《唐会要》这段材料里，哪句话说的是普通百姓？'],
+       [4,[37,68,52.6,22.5],'学思之窗 · 《唐会要》节选'],
+       ['这座模型只示意一种木构架的关系。尺寸和门窗另设，没有按唐制复原。']
+     ]
+   },
+   oracle:{
+     title:'甲骨文里的“田”',era:'商代 · 象形字',label:'字形与图',
+     editions:[[0,'七上历史'],[2,'一上语文'],[3,'五上美术']],
+     lines:[
+       ['fieldScript','俯看田野','点一块地，墨线就顺着四周的田埂走。再点一块，哪一条边是两块地共用的？'],
+       [0,[12.5,18.7,19.8,15.8],'甲骨文举例 · 七上历史'],
+       ['fieldPath','到田埂上','脚下的路弯弯曲曲，写成一个字时，哪些线条还在？'],
+       [2,[11.4,71.8,38.3,18.1],'《日月山川》 · 一上语文'],
+       ['商朝人把占卜的事刻在龟甲、兽骨上。第 45 页是甲骨实物图。“日”和“田”取自第 46 页的举例表，不是这片甲骨的释文。'],
+       [1,[70.8,46.7,22.5,25.4],'刻有文字的商代甲骨 · 七上历史'],
+       ['再从字想回一幅画。把“田”字放到纸上，你想让哪条路通到自己家？'],
+       [3,[4.5,4.5,52.5,20.2],'甲骨文联想 · 五上美术'],
+       [4,[57.4,48.6,35,33.8],'学生作品《田野欢歌》 · 五上美术']
+     ]
+   },
+   noria:{
+     title:'筒车',era:'唐 · 灌田示意',label:'水从哪里来',
+     editions:[[0,'七下历史'],[1,'高中历史'],[3,'八下语文']],
+     lines:[
+       ['noriaBank','看整架','低处的水，怎样流到比河面高的地方？'],
+       [0,[11.8,53.6,22.7,26.5],'筒车图 · 七下历史'],
+       ['noriaScoop','到水边','水流推着叶板转动，轮边的竹筒舀起河水，随轮升高。'],
+       ['noriaLip','上到槽边','筒口向下倾斜，水落进木槽，沿槽流向田边。'],
+       [1,[41.4,57.5,43.7,21.8],'左翻车，右筒车 · 高中历史'],
+       ['noriaField','到田边','陈廷章写“升降满农夫之用”。站在田边回望，木槽哪头高？'],
+       [2,[14.1,57.7,24.6,16.5],'《水轮赋》节选 · 高中历史'],
+       ['阿来写丽江的一滴水，随水车升高，看见了什么？落下时，它又回到了玉河。'],
+       [3,[7.9,43.9,80.5,14.8],'《一滴水经过丽江》 · 八下语文'],
+       ['这里按教材图意画唐代灌溉。丽江写的是另一架水车。轮径、筒数和水流均为示意，水声合成。']
+     ]
+   },
+   sancai:{
+     title:'三彩载乐骆驼俑',era:'唐 · 两件对看',label:'陶俑图版',
+     editions:[[0,'历史七下'],[1,'美术一下'],[2,'美术六上']],
+     lines:[
+       ['三上音乐第 48 页《西安乐忆》和第 61 页《丝绸之路敦煌舞》里，骆驼都昂着头。能凭什么认出它们是两件不同的作品？'],
+       ['stripeCamel','竖纹毯','条纹从乐人脚下垂下来。高中《美术鉴赏》写一人跳舞，四人围坐奏乐。'],
+       [1,[65,37.5,26,31],'竖纹毯 · 一下美术',[0,3,6,7]],
+       ['lozengeCamel','菱格毯','这件在陕西历史博物馆。音乐第 48 页只露出一部分，美术书里能看到毯子一直垂到哪里。'],
+       [2,[8.5,50.5,40,42.5],'菱格毯 · 六上美术',[4,5]],
+       ['glazeYard','对看两件','七下历史讲到黄、绿、蓝、褐、紫等釉色。“三彩”并不限于三种颜色。'],
+       ['案上两件是按照片可见部分做的单面习作，大小不按同一比例。素胎是去掉釉色的示意。']
+     ]
+   },
+   paperLamp:{
+     title:'元宵花灯',era:'当代 · 村口灯摊',label:'灯与纸',
+     editions:[[1,'美术工艺'],[4,'语文二下'],[5,'语文八下'],[6,'音乐一下']],
+     lines:[
+       ['一面纱灯，一尾鲤鱼。案上另有一盏灯，没用一根竹篾。'],
+       ['lampLeaf','案上的纸','边长十厘米，角尖折到对角线上。五个角折好，哪一块纸只有一层？'],
+       [1,[10.7,62,54.4,29.5],'《工艺》63 页 · 折五个角'],
+       ['lampStar','五角星灯','五片纸围一圈，两圈错开，最后一片封底。点灯后，纸上哪一处最亮？'],
+       [2,[34.2,7.4,55,48.8],'《工艺》64 页 · 看接缝'],
+       ['lampFish','灯架上的鲤鱼','河南民歌《观灯》里就有鲤鱼灯。第一行的“正月里来”和第二行的“正月十五”，唱的是同一段旋律。'],
+       [6,[6,22,84,17],'《观灯》简谱 · 开头两行'],
+       [7,[6,20,84,21],'《观灯》五线谱 · 开头两行'],
+       ['歌谣里看灯的人多得像潮水。吴伯箫写到元宵夜，笔下的灯从人海一路写到床头。'],
+       [4,[21,26.4,35,10],'《传统节日》 · 元宵节'],
+       [5,[8,44.3,80,11.4],'《灯笼》 · 山城小县的元宵'],
+       ['摊上是今天的花灯。鲤鱼灯为画中设想，声音据谱合成，只取开头两小节。']
+     ]
+   },
+   paperMill:{
+     title:'纸的发明',era:'汉代 · 从麻纸到纸坊',label:'造纸材料',
+     editions:[[0,'语文三下'],[2,'历史七上'],[5,'美术工艺']],
+     lines:[
+       [2,[11.8,43.2,35.3,19.1],'西汉纸地图 · 天水放马滩汉墓出土'],
+       ['西汉已经有了纸。到东汉，蔡伦总结前人的经验，改进了造纸工艺。'],
+       ['paperPulp','捣浆','树皮、麻头、破布和旧渔网，经过切碎、浸泡和捣打，成为纸浆。'],
+       ['paperDip','抄纸','竹帘抄起纸浆，水漏下去，纤维相互搭接，留下一层湿纸。'],
+       ['paperDry','晾晒','刚抄出的纸还含着水。纸坊里靠在架上的，是已经铺开的纸。'],
+       [3,[11.6,19,81.6,40.1],'汉朝造纸工艺流程想象图 · 历史七上'],
+       ['卷中纸坊取意于这幅想象图。美术课的花草纸另用双木框夹住滤网，原料是废纸。']
+     ]
+   },
+   opera:{
+     title:'社戏',era:'鲁迅 · 小说节选',label:'小说导读',
+     editions:[[0,'去时'],[2,'船头'],[3,'归途']],
+     lines:[
+       ['operaSail','上白篷船','“那声音大概是横笛，宛转，悠扬”'],
+       ['operaBend','绕过松柏林','“船便弯进了叉港，于是赵庄便真在眼前了。”'],
+       ['operaBow','船头','“我们便都挤在船头上看打仗”'],
+       ['operaWake','回望','“回望戏台在灯火光中”'],
+       ['operaEcho','归途','“吹到耳边来的又是横笛，很悠扬”'],
+       ['课文选自《呐喊》，有删节。1922 年 10 月是写作时间。河道和戏台依文拟设，台上动作、合成笛声和锣鼓不对应具体剧目。']
+     ]
+   },
+   palace:{
+     title:'故宫博物院',era:'外朝 · 缩尺示意',
+     editions:[[1,'读课文'],[3,'参观图'],[5,'看屋顶']],
+     lines:[
+       ['宫城在北京城里，外朝在宫城的南部。沿着六年级课本里参观图的中线，可以从午门找到三大殿。'],
+       [7,[8.4,6.3,53,46.8],'历史七下 · 明清北京城'],
+       ['southGate','午门','从这里往北，先见五座桥，再见太和门。'],
+       [4,[0,67,100,28],'美术九上 · 内金水桥与太和门'],
+       ['harmony','太和殿','太和门北面是广场。明清皇帝即位时，在对面的太和殿举行大典。'],
+       ['threeHalls','侧看三殿','由南向北，太和殿用重檐庑殿顶，中和殿用单檐四角攒尖顶，保和殿用重檐歇山顶。'],
+       ['院落据现存建筑缩尺示意，略去部分配殿、门廊和装饰。教材图中的开放区域为编书时资料。']
+     ]
+   },
+   weave:{
+     title:'织机与梭子',era:'平纹示意 · 机声合成',
+     editions:[[2,'经纬图'],[0,'提花机']],
+     lines:[
+       ['梭子带着纬线从两层经线之间穿过。换一块踏板，原来压在下面的那一组经线抬起来，梭子再穿回来。'],
+       [2,[6,56.9,83.8,33.7],'美术《工艺》 · 经纬交错与分层'],
+       [3,[10.7,4.4,55.1,23.3],'用毛线针带过一根纬线'],
+       ['眼前演示的是平纹。《木兰诗》只提到“机杼”，没有说明织机的构造。'],
+       [4,[35.3,68.5,17.8,13.5],'树纹锦 · 北朝'],
+       ['这样的树纹需要更复杂的织法。历史书中还有另一种织机，年代更早。'],
+       [0,[65.6,20,24.9,43.1],'成都老官山汉墓 · 提花机模型']
+     ]
+   },
    harbourLights:{
      title:'香港，璀璨的明珠',era:'三年级上册 · 第 19 课',
      editions:[[0,'读课文'],[1,'看港湾'],[2,'读历史']],
@@ -118,12 +460,34 @@ window.ShanWitness=(()=>{
      lines:[
        ['站在屋外，能看见的是草顶。住在屋里的人，脚下还要往地下走几步。'],
        [0,[5.9,14.8,28.8,18.6],'半地穴式房屋复原图'],
-       ['距今约六千年的半坡遗址里，还留下了骨渔叉、渔网坠。'],
+       ['半坡人用什么捕鱼？看中间那件骨渔叉，尖头两侧各有一个倒刺。'],
        [0,[29.5,50.8,58.9,20.2],'在半坡遗址出土的工具'],
        ['pots','去看制陶人','低头看看盆。鱼离开了河水，又出现在哪儿？'],
        [1,[29.7,57.3,24,14],'半坡出土的人面鱼纹陶盆'],
        [3,[5.5,13.2,42.8,23.5],'半坡出土的变体鱼纹彩陶盆'],
+       ['fishPot','转看半坡鱼纹','在人面鱼纹盆里找鱼，再到这只盆外面找。'],
        ['bowl','转一转另一只陶盆','这件器物出土于青海大通。沿内壁找一找牵着手的人。']
+     ]
+   },
+   fishBasin:{
+     title:'陶器上的纹样',era:'美术 · 三年级下册',label:'纹样',
+     editions:[[0,'美术三下 · 8 页']],
+     lines:[
+       ['从两个小圆圈往两边看。假如它们是鱼眼，鱼身和鱼尾在哪里？'],
+       [0,[5,14,43,16],'半坡 · 变体鱼纹彩陶盆'],
+       ['fishPot','看盆外的鱼纹','转一转盆，点盆身，换成鱼形看看。背面的接纹和鱼形都是今天的想象。'],
+       ['bowl','看盆里的舞者','青海大通的舞蹈纹彩陶盆，纹样靠近内壁上沿。换个角度，添一点水，看看脚下的倒影。'],
+       ['paint'],
+       [1,[42,8,34,35],'河南 · 鹳鱼石斧图彩绘陶缸'],
+       ['repeat'],
+       [0,[4,57,33,26],'甘肃 · 涡纹四系彩陶罐'],
+       [2,[7,5,34,30],'秘鲁 · 尖底陶瓶'],
+       ['选一件喜欢的陶器，画下它的样子。它可能用来做什么？把你看见的和想到的分别记下来。'],
+       ['note'],
+       [2,[8,55,88,14],'同学的欣赏记录'],
+       ['盆上有鱼，能看出当时的人用什么捕鱼吗？再看半坡出土的这件东西。'],
+       ['harpoon'],
+       ['hearth','回到河畔聚落','还可以看看半坡的屋基和灶坑。']
      ]
    },
    danceBasin:{
@@ -134,6 +498,7 @@ window.ShanWitness=(()=>{
        ['实物于 1973 年在青海大通县上孙家寨出土。盛水看人影，是美术课本给出的观察方法。'],
        [0,[14.2,49,27.4,14.3],'教材中的盛水示意图'],
        ['bowl','把陶盆捧起来','沿盆口拖动，或轻触盆内观察倒影。'],
+       ['fishPot','对看半坡的鱼纹','舞者在盆里，鱼纹在盆外。侧着看，两只盆上的花纹还看得全吗？'],
        ['pots','回到制陶者身旁','卷中的人物姿态、器物尺寸与色泽经过想象。']
      ]
    },
@@ -249,38 +614,96 @@ window.ShanWitness=(()=>{
    },
    silk:{
      title:'张骞通西域',era:'西汉 · 河西走廊',
+     editions:[[0,'历史七上'],[2,'音乐三上·简谱'],[3,'音乐三上·五线谱']],
+     passages:{missions,exchange,govern},
      lines:[
-       ['一面是关城留下的土墙，一面是画里正要启程的人。'],
+       missions,
        [0,[47.7,17.7,36.8,16.4],'玉门关遗址'],
-       ['公元前 138 年，张骞从长安出发，想联络大月氏。公元前 126 年，他回到长安，带回了西域各地的见闻。'],
-       [0,[7.4,55.8,36.7,24.6],'敦煌壁画中的汉使 · 唐人所绘'],
-       ['画里的人物来自西汉，画下这个场面的却是数百年后的唐人。'],
-       ['caravan','走近驼队','使者出行与沿途商旅，目的各不相同。'],
-       [1,[8.2,57.4,78.9,18.2],'丝绸之路示意图'],
-       ['innRain','回到渭城','王维写到的阳关，也在河西。劝酒的地方却远在东边。']
+       [0,[7.4,55.8,36.7,24.6],'敦煌壁画里的汉使 · 唐人所绘'],
+       ['画里的人生活在西汉，画下这一幕的却是数百年后的唐人。音乐课本里，宫门外还多出一段。'],
+       mural,
+       ['公元前 138 年出发时，张骞对西域所知甚少。回来后，他向汉武帝讲起沿途各国的风土人情。公元前 119 年再出使，随行的有三百多人，带着牛羊和丝绸。后来，西域各国也派使者来到长安。'],
+       [4,null,'第一次出使 · 看去路和归路'],
+       ['早已有少量丝绸辗转运往西方。后来使者报出张骞的封号“博望侯”，更容易取得沿途各国的信任。《史记》把这番开拓叫作“凿空”。'],
+       [5,null,'《史记》里的博望侯'],
+       exchange,
+       ['caravan','走近驼队','关城与商旅为拟景，画的是后来路上的往来。'],
+       ['hexiTrail','随驼队走','在风里听驼铃远近，也可以驻足目送它走远。'],
+       ['silkWays'],
+       [1,null,'丝绸之路示意图 · 向西看至葱岭以外'],
+       ['丝绸一路西去，经过西亚商人转手，能到欧洲和北非。葡萄、石榴等也沿路传到中原。'],
+       [6,null,'铜马与锦袜 · 实物留下的线索'],
+       [7,null,'从西域传来的物产'],
+       ['还有人从东南沿海出海，经过马六甲海峡，抵达印度半岛南端和斯里兰卡，再转运货物。从今天的山东沿海也可渡海到朝鲜半岛和日本。'],
+       [8,null,'海上的两条去路'],
+       govern,
+       ['公元前 60 年，西汉在乌垒城设西域都护府。都护能发号施令、调遣军队、征发粮草。西域正式归属中央政权。'],
+       [9,null,'都护在哪里，管哪些事'],
+       ['西汉末年，往来一度中断。公元 73 年，班超出使西域，汉朝与西域逐渐恢复联系。123 年，东汉改设西域长史府。'],
+       [10,null,'课后活动 · 出使、通商与治理'],
+       ['innRain','回到渭城','数百年后，王维送朋友去安西。诗里的阳关远在河西，劝酒的地方还在渭城。']
+     ]
+   },
+   songTrade:{
+     title:'宋元的市与田',era:'七下 · 第十二课',
+     editions:[[0,'耕获图'],[5,'经济分布图']],
+     passages:{fields,markets,shift},
+     lines:[
+       fields,
+       [0,null,'《耕获图》 · 从插秧到入仓'],
+       ['安史之乱后，北方人口南迁，带来了劳动力和生产技术。江南水热充足，南宋时，有的田收完冬麦，接着种晚稻。一年里，同一块地收了两回。'],
+       [1,null,'麦收之后还来得及插秧吗'],
+       markets,
+       ['chao','到钱塘江边','读柳永的《望海潮》，从江潮读到街市。'],
+       ['haichao',1,'北宋东京与南宋临安'],
+       ['江浙的丝织业兴盛，西夏党项人擅长用羊毛做毡。到元代，黄道婆把从海南黎族人那里学到的棉纺织技术带回松江。'],
+       [2,null,'丝、棉和毛 · 原料与产地'],
+       [3,null,'辽、宋、金、元的瓷器 · 南北都有窑场'],
+       ['qingming','展开《清明上河图》','循着汴河找虹桥，再往城里看，铺面开在哪里？','work'],
+       ['lane','走进汴京街市','街巷据画设想。试着从行人的位置看看两旁的铺子。'],
+       ['qingming',3,'东京街市 · 画里的铺面和来客'],
+       ['东京有热闹的瓦子，辽、西夏、金也有繁盛的城市。北宋前期，四川出现纸币“交子”。课本上还有两张铜版拓片，留意它们的年代。'],
+       [4,null,'城市、瓦子与纸币'],
+       shift,
+       ['lane','并看街市与粮船','一边是北宋东京，一边是后来的元代埠头。','beside'],
+       [5,null,'宋代经济分布图 · 粮食产区、手工业与城市'],
+       [6,null,'《宋史·范祖禹传》 · “仰给”说的是谁依靠谁'],
+       ['一条街能让人看见东京的繁华。要看朝廷依靠哪里，还得看粮食和赋税。唐朝中期以来，南方经济地位不断上升，到南宋，经济重心南移完成。'],
+       ['carryGrain','跟着挑担人走','到了元代，大都所需的大量粮食从南方运来。眼前的埠头是据此设想的。'],
+       ['yuanWater',0,'元代 · 由运河和海路北上的粮船'],
+       [7,null,'回到课后两问 · 一座城与南北各地']
      ]
    },
    south:{
      title:'江南的开发',era:'三国至南朝',
      lines:[
-       ['水田从何而来？翻开山地，疏通水道，才有了可以耕作的田。'],
-       ['field','去田边','西晋末年以来，北方人口大批南迁。迁来的人与当地居民一道开垦、修筑水利，改进稻作。'],
-       [0,[24,44.6,64,25.8],'江南地区的开发'],
-       ['spring','循溪入桃源','陶渊明让村中人自述先世避秦时乱的往事。故事里的人为什么迁来，与课本记载的迁徙可以分开读。'],
+       ['southPages'],
+       ['field','到田边','眼前的牛耕取意于陶渊明笔下的田园。要了解当时怎样改进耕作，可以翻看历史书。'],
+       [0,[24,44,65,45],'从人口南迁到育秧移栽'],
+       ['spring','循溪入桃源','村里人说，先辈为了躲避秦时战乱，来到这片与世隔绝的地方。'],
        ['lotusSong','回望汉乐府中的采莲人','在这之前，歌谣里已经有一片江南水泽。']
      ]
    },
    canal:{
-     title:'隋唐大运河',era:'洛阳 · 江都 · 余杭',
+     title:'隋唐大运河',era:'从江都到洛阳',label:'看水路与粮仓',
+     editions:[[0,'运河图'],[1,'含嘉仓'],[2,'隋末']],
      lines:[
-       ['从洛阳沿水南下，在江都一带，运河与长江相遇。'],
-       [0,[13,45.9,51,35.7],'隋朝大运河示意图'],
-       ['605 年起，隋朝利用旧河道开挖新渠，北达涿郡，南至余杭。开凿这样的水道，耗费了大量人力。'],
-       ['ferry','回到长江渡口','李白送友人去的广陵，就是今天的扬州。诗中的船沿长江东去。'],
-       [1,[24.7,30.9,46.1,21.6],'洛阳 · 含嘉仓粮窖遗址'],
-       ['河道改变了粮食运往何处。含嘉仓里留下的粮窖，能让人看见水路上运的是什么。'],
-       ['barge','到北宋汴河的船上','再往后数百年，张择端笔下，船工正设法让满载的船穿过虹桥。'],
-       ['market','从桥上往下看','从岸边和船上看同一条水路，最紧要的地方会变。']
+       ['hanjia','看含嘉仓剖面','江南的粮食运到洛阳，存进地下的粮窖，怎么防潮？'],
+       ['pitLining','分层看窖底','从上往下看，谷粒下是草席、木板和拌了黑灰的碎烧土。窖底的土还要夯实、烘干。'],
+       ['从江都沿邗沟北上，到了淮水，往哪边转才能去洛阳？'],
+       ['suiWaters'],
+       [0,null,'七下 · 在洛阳附近找含嘉仓和洛口仓'],
+       ['含嘉仓 19 号窖出土的砖上刻着“苏州”和“糙米”。武周时，江南的米已经运到了洛阳。'],
+       ['160 号窖里留下的却是炭化的粟。据考古人员介绍，这批粟的年代约在北宋。课本正文提到 160 号，照片的图注没有标窖号。'],
+       [1,null,'七下 · 含嘉仓与粮窖遗址照片'],
+       ['关中缺粮时，朝廷曾从含嘉仓调粮。往前翻一页，隋末有些地方闹饥荒，百姓却没等到赈济。'],
+       [2,null,'七下 · 隋末的徭役与饥荒'],
+       ['ferry','回到长江渡口','隋代江都郡的治所、李白送友人去的广陵，都在今天的扬州。诗中的船沿长江东去。'],
+       ['barge','到北宋汴河的船上','张择端笔下，船工正设法让满载的船穿过虹桥。'],
+       ['market','从桥上往下看','从岸边和船上看同一条水路，最紧要的地方会变。'],
+       ['隋朝大运河长 2700 多千米。四上语文写的却是约 3200 千米，资料卡把哪些河段算在了一起？'],
+       ['yuanWater',3,'四上语文 · 大运河资料卡'],
+       ['grainPort','到元代货埠','再看元代漕运图，粮船北上大都还要向西绕到洛阳吗？']
      ]
    },
    post:{
@@ -327,12 +750,14 @@ window.ShanWitness=(()=>{
  }
  // The print is always fetched directly from the local book. The
  // reader can leave the detail for its original, uncropped page.
- function plate(id,index,box,note){
+ function plate(id,index,box,note,others=[]){
    const edition=booksFor(id)[index]
+   const folio=b=>b.page?'第 '+b.page+' 页':'PDF '+b.pdf
+   const openLabel=(label,b)=>label+'，翻到'+(b.page?'课本第'+b.page+'页':'PDF 第'+b.pdf+'页')
    const row=document.createElement('button')
    row.className='shan-facsimile'
    row.dataset.shan='entry:'+id+'.'+index
-   row.setAttribute('aria-label',note+'，翻到课本第'+edition.page+'页')
+   row.setAttribute('aria-label',openLabel(note,edition))
    if(window.PrivateBooks){
      const [x,y,w,h]=box
      const art=document.createElement('span')
@@ -344,12 +769,35 @@ window.ShanWitness=(()=>{
      img.alt=note
      img.onerror=()=>{art.hidden=true}
      art.hidden=true
-     img.onload=()=>{art.hidden=false;art.style.aspectRatio=w/h*img.naturalWidth/img.naturalHeight}
+     let cropRatio=w/h
+     img.onload=()=>{art.hidden=false;art.style.aspectRatio=cropRatio*img.naturalWidth/img.naturalHeight}
      art.append(img);row.append(art)
-     PrivateBooks.plate(img,edition).then(ok=>{if(!ok)img.dispatchEvent(new Event('error'))})
+     PrivateBooks.plate(img,edition).then(async ok=>{
+       // Only exact local books qualify. Keep the click, crop and
+       // caption together when a different edition supplies the image.
+       const fallback=id==='silk'&&index===2?[3]:others
+       for(const alt of fallback){
+         if(ok||!img.isConnected)break
+         const source=booksFor(id)[alt]
+         ok=await PrivateBooks.plate(img,source)
+         if(!ok)continue
+         const [a,b,c,d]=source.area
+         img.style.width=(10000/c)+'%'
+         img.style.left=(-100*a/c)+'%'
+         img.style.top=(-100*b/d)+'%'
+         cropRatio=c/d
+         art.style.aspectRatio=cropRatio*img.naturalWidth/img.naturalHeight
+         row.dataset.shan='entry:'+id+'.'+alt
+         const title=id==='sancai'?note.split(' · ')[0]+' · '+source.subject:note
+         row.setAttribute('aria-label',openLabel(title,source))
+         img.alt=title
+         caption.textContent=title+(id==='sancai'?' ':'　·　')+folio(source)
+       }
+       if(!ok)img.dispatchEvent(new Event('error'))
+     })
    }
    const caption=document.createElement('small')
-   caption.textContent=note+'　·　第 '+edition.page+' 页'
+   caption.textContent=note+'　·　'+folio(edition)
    row.append(caption)
    return row
  }
@@ -428,31 +876,133 @@ window.ShanWitness=(()=>{
    choose(entries[index]?index:0)
    return section
  }
+ // A route sketch remains readable without a local copy of the map.
+ // Three ports stand for transfers, not a single uninterrupted voyage.
+ function silkWays(){
+   const fig=document.createElement('figure')
+   fig.className='shan-record'
+   fig.innerHTML=`<svg role="img" aria-label="从长安沿河西走廊向西，北路经玉门关至疏勒、大宛，南路经阳关至鄯善、于阗。" viewBox="0 0 316 130" style="display:block;max-width:390px;margin:auto;width:100%;font-size:15px">
+     <g fill="none" stroke-linecap="round" stroke-width="2.2">
+       <path d="M295 66 Q261 61 221 66" stroke="#d9c798"/>
+       <path d="M221 66 C196 67 194 32 171 32 S109 36 84 29 Q56 21 16 32" stroke="#e9c180"/>
+       <path d="M221 66 C196 67 196 94 171 94 S129 82 105 91 Q74 104 22 95" stroke="#9ac2c6"/>
+     </g>
+     <g fill="#fbebc8" text-anchor="middle">
+       <circle cx="295" cy="66" r="4" fill="#ed915f"/><text x="295" y="89">长安</text><text x="254" y="53">河西走廊</text>
+       <circle cx="171" cy="32" r="3"/><text x="171" y="21">玉门关</text>
+       <circle cx="84" cy="29" r="3"/><text x="84" y="18">疏勒</text>
+       <circle cx="16" cy="32" r="3"/><text x="18" y="20">大宛</text>
+       <circle cx="171" cy="94" r="3"/><text x="171" y="117">阳关</text>
+       <circle cx="105" cy="91" r="3"/><text x="105" y="115">鄯善</text>
+       <circle cx="38" cy="97" r="3"/><text x="38" y="120">于阗</text>
+     </g>
+   </svg><figcaption>从长安向西看 · 陆路节选，只示沿途先后</figcaption>`
+   return fig
+ }
+ function suiWaters(){
+   const fig=document.createElement('figure')
+   fig.className='shan-record'
+   fig.innerHTML=`<svg role="img" aria-label="上北下南。永济渠连接海河与黄河，通济渠连接黄河与淮水，邗沟连接淮水与长江，江南河连接长江与钱塘江。自江都沿邗沟北上，可向西沿淮水转入通济渠，经黄河、洛水到洛阳。" viewBox="0 0 322 222" style="display:block;max-width:370px;margin:auto;width:100%;font-size:15px;letter-spacing:0">
+     <g fill="none" stroke-linecap="round">
+       <path d="M62 16 H259 M62 64 H287 M80 88 Q103 87 112 64 M62 112 H287 M62 160 H298 M62 208 H298" stroke="#9ac2c6" stroke-width="1.6"/>
+       <path d="M198 16 Q178 48 124 64 M149 64 Q158 93 184 112 M217 112 L224 160 M244 160 Q265 183 269 208" stroke="#e9c180" stroke-width="3"/>
+       <path d="M296 41 V23 M291 30 L296 23 L301 30" stroke="#fbebc8" stroke-width="1.7"/>
+     </g>
+     <g fill="#9ac2c6" text-anchor="end">
+       <text x="52" y="21">海河</text><text x="52" y="69">黄河</text><text x="52" y="117">淮水</text>
+       <text x="52" y="165">长江</text><text x="52" y="213">钱塘江</text><text x="138" y="96">洛水</text>
+     </g>
+     <g fill="#e9c180" text-anchor="middle">
+       <text x="131" y="36">永济渠</text><text x="201" y="92">通济渠</text>
+       <text x="193" y="141">邗沟</text><text x="222" y="191">江南河</text>
+     </g>
+     <g fill="#fbebc8">
+       <text x="288" y="16">北</text>
+       <circle cx="198" cy="16" r="3.6"/><text x="205" y="36">涿郡</text>
+       <circle cx="80" cy="88" r="4.5" fill="#ed915f"/><text x="40" y="93">洛阳</text>
+       <circle cx="224" cy="154" r="3.6"/><text x="236" y="150">江都</text>
+       <circle cx="269" cy="208" r="3.6"/><text x="271" y="196">余杭郡</text>
+     </g>
+   </svg><figcaption>隋代四段运河与五大水系 · 只示连接关系</figcaption>`
+   return fig
+ }
+ function grainRoutes(){
+   const fig=document.createElement('figure')
+   fig.className='shan-record'
+   fig.innerHTML=`<svg role="img" aria-label="运河一路从杭州北上，海路自刘家港至直沽转运。两路经通州，通惠河通航后，粮船可进大都积水潭。" viewBox="0 0 318 156" style="display:block;max-width:370px;margin:auto;width:100%;font-size:15px">
+     <g fill="none" stroke-linecap="round">
+       <path d="M34 32 Q93 25 124 57 T219 74" stroke="#d9c798" stroke-width="2.4"/>
+       <path d="M34 125 Q69 133 100 116 T162 106" stroke="#9ac2c6" stroke-dasharray="5 5" stroke-width="2.4"/>
+       <path d="M162 106 Q187 102 197 87 T219 74 Q242 77 258 56 T298 40" stroke="#d9c798" stroke-width="2.4"/>
+     </g>
+     <g fill="#fbebc8" text-anchor="middle">
+       <circle cx="34" cy="32" r="3.7"/><text x="34" y="21">杭州</text><text x="79" y="57" fill="#d9c798">运河</text>
+       <circle cx="34" cy="125" r="3.7"/><text x="34" y="149">刘家港</text><text x="69" y="110" fill="#9ac2c6">海路</text>
+       <circle cx="162" cy="106" r="3.7"/><text x="162" y="131">直沽</text>
+       <circle cx="219" cy="74" r="3.7"/><text x="219" y="61">通州</text>
+       <text x="269" y="88" fill="#d9c798">通惠河</text><circle cx="298" cy="40" r="4.5" fill="#ed915f"/><text x="263" y="24">大都 · 积水潭</text>
+     </g>
+   </svg><figcaption>元代南粮北运 · 只示转运次序</figcaption>`
+   return fig
+ }
  function mount(el,id,mark,site){
    const street=id==='railway'&&site==='commute'
    const s=street?streetReading:subjects[id]
+   const label=s.label||'史料'
    const editions=s.editions||[[street?2:0,street?'历史原页':id==='bells'?'历史七上 · 49 页':'课本原页']]
    el.dataset.work=id
    el.hidden=false
-   el.innerHTML='<div class="shan-byline"><b>'+s.title+'</b><small>'+s.era+'</small><button data-shan="closeText" aria-label="收起史料">'+icon('back',15)+'收起</button></div>'+
-     '<div tabindex="0" class="shan-fragments shan-evidence" role="region" aria-label="'+s.title+'史料"></div>'+
+   el.innerHTML='<div class="shan-byline"><b>'+s.title+'</b><small>'+s.era+'</small><button data-shan="closeText" aria-label="收起'+label+'">'+icon('back',15)+'收起</button></div>'+
+     '<div tabindex="0" class="shan-fragments shan-evidence" role="region" aria-label="'+s.title+label+'"></div>'+
      '<div class="shan-proof">'+editions.map(([i,label])=>'<button data-shan="entry:'+id+'.'+i+'">'+label+'</button>').join('')+
      (street?'<button data-shan="entry:railway.4">美术原页</button>':'<button data-shan="study:'+id+'">纪年与出处</button>')+'</div>'
    TextbookNotes.mount(el,id,{after:el.querySelector('.shan-byline')})
    const body=el.querySelector('.shan-fragments')
    for(const line of s.lines){
      const [first,text,note]=line
-     if(line===railEnergy)body.append(energyChart(body,mark))
-     else if(typeof first==='number'){
-       const row=plate(id,first,text,note)
-       if(street||id==='railway'&&(first===1||first>=5)||id==='anji'||id==='yingxi'||id==='nanStar'||id==='fangsheng'||id==='jiahu')row.classList.add('shan-source-color')
+     if(first==='labourPages')body.append(ShanLabour.mount(body,mark))
+     else if(first==='southPages')body.append(ShanSouth.mount(body,mark))
+     else if(id==='fishBasin'&&['paint','repeat','note'].includes(first)){
+       const item=ShanPotteryStudy.plate(first,mark?.dye)
+       item.dataset.passage=first
+       body.append(item)
+     }else if(id==='fishBasin'&&first==='harpoon'){
+       body.append(ShanPotteryStudy.plate('harpoon'))
+       const row=plate('banpo',0,[29.5,50.8,58.9,20.2],'七上历史 · 中间是骨渔叉')
+       row.classList.add('shan-source-color')
+       body.append(row)
+     }else if(line===railEnergy)body.append(energyChart(body,mark))
+     else if(first==='suiWaters')body.append(suiWaters())
+     else if(first==='grainRoutes')body.append(grainRoutes())
+     else if(first==='silkWays')body.append(silkWays())
+     else if((id==='yuanWater'&&first==='canal')||(id==='canal'&&first==='yuanWater')||(id==='songTrade'&&typeof first==='string'&&Number.isInteger(text))){
+       const row=plate(first,text,booksFor(first)[text].area,note)
+       row.classList.add('shan-source-color')
+       body.append(row)
+     }else if(typeof first==='number'){
+       const staff=line===mural&&mark?.passage==='muralStaff'
+       const row=plate(id,staff?3:first,text??booksFor(id)[first].area,note,line[3])
+       if(line===mural){
+         row.dataset.passage=staff?'muralStaff':'mural'
+         row.classList.add('shan-source-color')
+       }
+       if(id==='oracle'&&first===0){
+         const pair=document.createElement('p')
+         pair.innerHTML='<svg width="110" height="50" viewBox="0 0 110 50" role="img" aria-label="日，外框里一短横。田，四边内横竖相交。" style="display:block;margin-bottom:.4em"><path d="M10 9 Q4 11 7 30 Q8 42 19 41 L31 41 Q42 41 41 26 Q43 7 34 8 Q21 7 10 9 M18 24 L31 24 M66 5 L102 5 L100 44 L65 44 Z M82 6 L81 44 M66 25 L101 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg><small>日　　田　·　据七上历史第 46 页摹写</small>'
+         body.append(pair)
+       }
+       if(street||['silk','songTrade','fishBasin','hanTile','tenon','moonMold','oxPlough','seedDrill','canal','yuanWater','indigo','garden','loessCourt','riceField'].includes(id)||id==='luban'||id==='coilPot'||id==='paperCut'||id==='woodFrame'||id==='oracle'||id==='noria'||id==='sancai'||id==='paperLamp'||id==='paperMill'||id==='palace'||id==='railway'&&(first===1||first>=5)||id==='anji'||id==='yingxi'||id==='nanStar'||id==='fangsheng'||id==='jiahu')row.classList.add('shan-source-color')
        body.append(street&&first===2?framing(row,mark):row)
      }else{
        const item=document.createElement('p')
        if(text){
          const action=document.createElement('button')
-         action.dataset.shan='witness:'+first;action.textContent=text
-         item.append(action,'　',note)
+         action.dataset.shan=(line[3]||'witness')+':'+first;action.textContent=text
+         if(typeof note==='function'){
+           const caption=document.createTextNode(note())
+           body.refreshNote=()=>{caption.data=note()}
+           item.append(action,'　',caption)
+         }else item.append(action,'　',note)
        }else item.textContent=first
        body.append(item)
      }

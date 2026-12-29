@@ -196,6 +196,11 @@ function pageView(host,{id,entry=0,state={},home=state},compact=false){
     if(b.anchor&&target===b.id)s.anchor=b.anchor
     if(target==='lake')s.bank=b.anchor==='到亭上'?4:0
     if(focus==='full')s.trace=false
+    if(b.tone&&b.id===target)s.tone=true
+    if(b.band&&!alongside&&b.id===target)s.band=true
+    if(b.study&&!alongside&&b.id===target)s.study=b.study
+    if(b.compare&&!alongside&&b.id===target)s.compare=b.compare
+    if(b.five&&b.id===target)s.five='book'
     if(alongside){
       const page=snapshot()
       pair([{...page,home:page.state},{id:target,state:s}])
@@ -227,11 +232,13 @@ function pageView(host,{id,entry=0,state={},home=state},compact=false){
     const detail=b.detail&&ready&&!manual
     const alternate=isSong&&manual?null:b.alternate
     const main=!b.detail||detail||!alternate||alternate[1]==='page'
-    const act=b.detail&&!detail?'走进长卷':b.label||(o?.kind==='史'?'在现场对读':o?.kind==='音'?'听演奏':'读《'+o?.name+'》')
-    const image=art?'<div class="folio-art'+(o.photo?' site-photo':'')+'" style="--image:url(art/'+target+'.jpg);--x:'+((Array.isArray(b.focus)?b.focus[0]:.5)*100)+'%"></div>':''
+    const act=b.detail&&!detail?(b.id==='danceBasin'?'转看舞蹈纹盆':b.id==='fuchun'?'另看《富春山居图》':'走进长卷'):b.label||(o?.kind==='史'?'在现场对读':o?.kind==='音'?'听演奏':'读《'+o?.name+'》')
+    // A CSS variable containing a relative url() resolves against folio.css
+    // when the stylesheet is served separately in the development reader.
+    const image=art?'<div class="folio-art'+(o.photo?' site-photo':'')+'" style="--image:url('+new URL('art/'+target+'.jpg',document.baseURI).href+');--x:'+((Array.isArray(b.focus)?b.focus[0]:.5)*100)+'%"></div>':''
     const note=manual?'篇目来自参考教材。其他页码按你确认的那一页推算，遇到排版变化可重新核对。':b.caption||o?.about||''
     const credit=manual?'手动校页 · 请核对原文':b.whole?b.kind:staffView?'古曲 · 五线谱':o?.photo?o.material:art?(b.id==='banquet'?'南唐题材 · 故宫藏宋摹本':o.tag)+'　·　数字图像':
-      b.detail?(ready?'电子教材 · 原页局部':'教材索引'):b.passage==='energy'?'语文 · 图表阅读':o?.kind==='史'?'史事 · 据教材整理':
+      b.band?'衣带试样 · 自由绘制':b.study?'美术 · 当代习作':b.detail?(ready?'电子教材 · 原页局部':'教材索引'):b.passage==='energy'?'语文 · 图表阅读':o?.kind==='史'?'史事 · 据教材整理':
       o?.kind==='音'?(target==='lute'?'当代演奏 · 音色听例':'当代演奏 · 录音节选'):o?.kind==='器'?(o.id==='qin'?'数字合成 · 试奏':'据图版演绎'):
       o?.text?'文献节选':b.id==='nut'?'教材删节本':'教材选文'
     intro.innerHTML=meta+'<h1>'+b.title+'</h1><div class="folio-source">'+(b.page?(manual?'参考':'')+'教材第 '+b.page+' 页　·　':'')+page+'</div>'+image+

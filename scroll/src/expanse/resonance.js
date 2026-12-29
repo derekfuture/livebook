@@ -132,8 +132,8 @@ window.ShanResonance=(()=>{
        [7,'挑担','铺前的挑担人','清 · 徐扬','guLane','art','suzhou','挑担人']
      ]},
    sail:{
-     works:'canal qingming riverBridge railway',
-     sites:'wharf nets barge ferry arch watch wake market city gate bank wayfarer lane bazaar rail train railUnder railWalk',
+     works:'canal qingming yuanWater riverBridge railway',
+     sites:'wharf grainPort carryGrain nets barge ferry arch watch wake market city gate bank wayfarer lane bazaar rail train railUnder railWalk',
      marks:[
        [3,'晒网','武陵渔人','东晋 · 陶渊明','nets','verse','tao','武陵人捕鱼为业'],
        [4,'江上帆','江上行舟','唐 · 渡口','ferry','place'],
@@ -202,7 +202,8 @@ window.ShanResonance=(()=>{
    const s=p.stamp||p.chosen||p.mooring
    const key=p.reading||p.choice?.id
    const carry=key===p.choice?.id&&fromLine[key]?.[p.choice?.key]
-   const id=carry||byWork.get(key)||bySite.get(s)
+   // A shared location alone cannot choose a different author's verse.
+   const id=key?(carry||byWork.get(key)):bySite.get(s)
    if(!id)return
    const points=traces[id].points
    const source=p.reading||p.choice?.id||(['salon','luteSeat','hostSeat','lanterns'].includes(s)?'banquet':'')

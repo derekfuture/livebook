@@ -44,6 +44,7 @@ window.ShanImpression=(()=>{
      if(!laid)opts.push(['press:couplet',s.plate===first?'排下联':'排上联'])
    }
    if(verse&&recognise(s))opts.push(['printed','入江雪'])
+   if(!s.busy&&!s.comparing&&s.selected<0&&!laid)opts.push(['jacket','印书衣'])
    opts.push(['work:huoban','读活板'])
    p.works.innerHTML=opts.map(([cmd,t])=>'<button data-shan="'+cmd+'"'+(s.busy&&cmd.startsWith('press')?' disabled':'')+'>'+t+'</button>').join('')
  }

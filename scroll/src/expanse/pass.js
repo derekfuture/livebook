@@ -534,12 +534,6 @@ window.ShanPass=function ShanPass(T,root,land){
     }
     return {root:g,pose,nose}
   }
-  const route=t=>{
-    const L=55,R=6,d=L+PI*R,cycle=d*2,p=((t%cycle)+cycle)%cycle,l=p%d,side=p<d?1:-1
-    if(l<L)return [(L/2-l)*side,15.31+R*side,-side*PI/2]
-    const a=(l-L)/R
-    return [(-L/2-R*sin(a))*side,15.31+side*R*cos(a),-PI/2-a+(side===1?0:PI)]
-  }
   function lineMesh(col){
     const geom=new T.BufferGeometry(),arr=new Float32Array(15*3)
     geom.setAttribute('position',new T.BufferAttribute(arr,3))
@@ -563,15 +557,14 @@ window.ShanPass=function ShanPass(T,root,land){
   }
   const guide=actor(0,0,-PI/2,0x345767,'hand',{beard:true,detail:2,hat:'scarf',trim:0xe2ac6c,skirt:0x503426,hatColor:0xc39f68})
   frames.push(t=>{
-    const pos=t*.716+35.4
-    const [x,z,a]=route(pos)
+    const [x,z,a]=ShanMotion.caravan(t,-1)
     guide.root.position.set(x,ground(x,z)??0,z)
     guide.root.rotation.y=a;guide.gaze(-.51+.31*cos(t*.69),.11);guide.pose(t*.745,.852)
     const elbow=guide.mesh.skeleton.bones[13]
     elbow.rotation.x=-.87
     let prev=root.worldToLocal(guide.hands()[0])
     train.forEach(({animal,rein},i)=>{
-      const args=route(pos-3.71-i*4.314)
+      const args=ShanMotion.caravan(t,i)
       animal.pose(t,...args)
       rein(prev,animal.nose(),i ? .223 : .31)
       prev=V(args[0]-.74*sin(args[2]),1.421*animal.root.scale.x,args[1]-.74*cos(args[2]))
@@ -787,12 +780,19 @@ window.ShanPass=function ShanPass(T,root,land){
     wash.instanceMatrix.needsUpdate=true
   })
 
-  let last=-Infinity
-  function update(t,dt,near=true){
+  const tileSite=window.ShanPlaces?.benches?.hanTile
+  if(tileSite)block(tileSite.x-root.position.x,tileSite.z-root.position.z-.28,1.24,.59)
+  let last=-Infinity,eave
+  function update(t,dt,near=true,cam,hush,ride,view){
+    if(tileSite&&view&&window.ShanBenchwork){
+      const d=max(view.span,hypot(view.x-tileSite.x,view.z-tileSite.z))
+      if(d<34)eave??=ShanBenchwork.make(T,root,'hanTile')
+      eave?.update(view,d)
+    }
     if(!near&&t>=last&&t-last<.156){wash.visible=false;return}
     last=t
     for(const f of frames)f(t,dt,near)
   }
   update(0,0,true)
-  return {blocks,floor:ground,update}
+  return {blocks,floor:ground,update,pickBench:(key,...args)=>eave?.pick(...args)}
 }

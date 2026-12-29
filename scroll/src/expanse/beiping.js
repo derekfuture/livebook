@@ -282,11 +282,40 @@ window.ShanBeiping.prepare=function*(T,root){
      pos.needsUpdate=true
    }
  }
- let tick
- return {blocks,floor:(x,z)=>abs(x)<11.85&&abs(z)<9.38?0:null,
+ // A removable teaching model on a table outside the west wall.
+ // The gate at x=1.9 and the north-south passage stay clear.
+ const stand=new T.Group()
+ stand.position.set(-3.28,0,6.45)
+ root.add(stand)
+ blocks.push([-4.30,-2.26,5.804,7.096])
+ // The bakery uses the east shopfront beyond the gate. Leave the entrance clear.
+ const pastry=ShanPlaces.benches?.moonMold
+ if(pastry)blocks.push([7.38,9.70,7.10,8.14])
+ let tick,model,lock,mold,pins
+ return {blocks,pickBench:(key,...args)=>(key==='moonMold'?mold:pins)?.pick(...args),pickWood:(...args)=>lock?.pick(...args),pickFrame:(...args)=>stand.visible&&model?.pick(...args),floor:(x,z)=>abs(x)<11.85&&abs(z)<9.38?0:null,
    update(t,dt,close,cam,hush,ride,view){
      fine.visible=close&&view.span<56
      distant.visible=view.span>21
+     stand.visible=fine.visible&&view.span<20&&hypot(view.x-1518.72,view.z+49.55)<18
+     if(stand.visible&&window.ShanTimberHouse){
+       model??=ShanTimberHouse(T,stand,batch,material)
+       model.show(view.houseMask||0)
+     }
+     const nearLock=stand.visible&&view.span<5&&ShanPlaces.joint.near(view,4)
+     if(nearLock&&window.ShanJoinery){
+       lock??=ShanJoinery.make(T,root,ShanPlaces.joint)
+       lock.show(view.keySlide,view.crossLift)
+     }
+     if(lock)lock.group.visible=nearLock
+     if(pastry&&window.ShanBenchwork){
+       const d=fine.visible?Math.max(view.span,hypot(view.x-pastry.x,view.z-pastry.z)):Infinity
+       if(d<34)mold??=ShanBenchwork.make(T,root,'moonMold')
+       mold?.update(view,d)
+       const pin=ShanPlaces.benches.tenon
+       const close=stand.visible?Math.max(view.span,hypot(view.x-pin.x,view.z-pin.z)):Infinity
+       if(close<5)pins??=ShanBenchwork.make(T,root,'tenon')
+       pins?.update(view,close)
+     }
      if(!fine.visible)return
      tick??=detail()
      breeze.value=t;tick(t)
