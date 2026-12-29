@@ -55,7 +55,7 @@ const theorem = `${fr('a', 'sin A')} = ${fr('b', 'sin B')} = ${fr('c', 'sin C')}
 export default {
   id: 'guance',
   fig: '海岸观测',
-  title: '正弦定理 · 海岸观测站',
+  title: '正弦定理',
   flow: 'explore',
   ask: opening,
   need: 'A、B 是岸上的观测站，C 是船。人、船和仪器都放大了画，距离按 A、B、C 三点算，单位是 km。',

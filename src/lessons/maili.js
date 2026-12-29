@@ -27,7 +27,7 @@ const big = (v) => (v < 1e5 ? String(Math.round(v)) : v.toExponential(2).replace
 export default {
   id: 'maili',
   fig: '问题 国际象棋的麦粒',
-  title: '等比数列的前n项和',
+  title: '等比数列的前 n 项和公式',
   flow: 'explore',
   ask: opening,
   need: '先把第一排倒满，再想怎么一下子求和。',
