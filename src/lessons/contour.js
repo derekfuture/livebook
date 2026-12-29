@@ -144,7 +144,7 @@ export default {
     const onLand = (px, py, rise, lift = 0) => { const [gx, gy] = toGrid(px, py), [x, z] = gridToLocal(gx, gy); return new THREE.Vector3(x, yOf(elevAt(gx, gy), rise) + lift, z); };
 
     // ================= 云、雨 =================
-    const cloud = new THREE.Group(); cloud.position.set(WM / 2 + 0.035, 0.15, -DM / 2 + 0.02); group.add(cloud);
+    const cloud = new THREE.Group(); cloud.position.set(WM / 2 - 0.045, 0.15, -DM / 2 + 0.02); group.add(cloud);
     for (const [x, y, z, r] of [[0, 0, 0, 0.018], [0.02, -0.002, 0.004, 0.014], [-0.019, -0.003, 0.002, 0.013], [0.006, 0.011, -0.002, 0.013], [-0.008, 0.008, 0.008, 0.011]]) {
       const b = hull(new THREE.Mesh(new THREE.SphereGeometry(r, 18, 12), paint(0xf4f6f8)), 0.0009); b.position.set(x, y, z); b.scale.y = 0.8; cloud.add(b);
     }

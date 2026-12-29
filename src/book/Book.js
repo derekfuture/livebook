@@ -181,6 +181,12 @@ export class Book {
     return null;
   }
 
+  /** 书还在翻的时候，落定以后会翻到第几张纸；没在翻就是现在这张。 */
+  get restLeaf() { return this.anim ? this.anim.to : this.current; }
+
+  /** 这一页落定以后在哪一侧：翻页途中就开始放模型的（地理从旗上落下来）用这个，sideOf 那时是 null。单数页在右，双数页在左。 */
+  restSide(pageIdx) { return this.sideOf(pageIdx) || (pageIdx <= 0 || pageIdx % 2 === 1 ? 'right' : 'left'); }
+
   /** 包含某页的那张纸翻过后 current 应为多少。 */
   leafForPage(pageIdx) {
     if (pageIdx <= 0) return 0;
@@ -189,9 +195,9 @@ export class Book {
 
   /** 书页坐标（PDF 点）-> 世界坐标（页面表面上方一点点）。 */
   pageToWorld(pageIdx, px, py, lift = 0.0015, out = new THREE.Vector3()) {
-    const side = this.sideOf(pageIdx);
+    const side = this.restSide(pageIdx);
     const u = px / this.PW;
-    const nL = this.current, nR = this.leafCount - this.current;
+    const nL = this.restLeaf, nR = this.leafCount - nL;
     let x, h, du;
     if (side === 'left') { x = -this.W + u * this.W; h = nL * this.T; du = 1 - u; }
     else { x = u * this.W; h = nR * this.T; du = u; }
@@ -201,7 +207,7 @@ export class Book {
   }
 
   topHeight(side) {
-    return (side === 'left' ? this.current : this.leafCount - this.current) * this.T;
+    return (side === 'left' ? this.restLeaf : this.leafCount - this.restLeaf) * this.T;
   }
 
   /** 书只有摊开时才会在书脊处弯下去；合着的那一侧是平的。 */

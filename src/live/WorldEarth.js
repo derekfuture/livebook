@@ -13,6 +13,9 @@ import { LineSegments2 } from 'three/examples/jsm/lines/LineSegments2.js';
 import { LineSegmentsGeometry } from 'three/examples/jsm/lines/LineSegmentsGeometry.js';
 import { LineMaterial } from 'three/examples/jsm/lines/LineMaterial.js';
 
+// 书里右上角那颗地球摆在哪、多大（World.js 和地理世界 GeoWorld.js 交接时共用，两边必须一样）
+export const cornerLoc = () => (innerWidth <= 760 || innerHeight <= 500 ? { rpx: 24, right: 34, top: 60, dist: 1.35 } : { rpx: 46, right: 30, top: 84, dist: 1.35 });          // 角上那颗地球：屏幕上的半径（像素）、离右边和上边多远、离镜头多远
+
 const D2R = Math.PI / 180;
 const V = (lat, lon, r = 1) => new THREE.Vector3(...ll2v(lat, lon)).multiplyScalar(r);
 
@@ -140,6 +143,9 @@ export class WorldEarth {
         #include <opaque_fragment>`);
       };
     }
+    // 落进活页时一点点化掉（按细颗粒逐点消失，不用切成透明材质、不用重新编译）
+    this.outU = { value: 1 }; const had = this.mat.onBeforeCompile;
+    this.mat.onBeforeCompile = (sh, r) => { had.call(this.mat, sh, r); sh.uniforms.outK = this.outU; sh.fragmentShader = sh.fragmentShader.replace('void main() {', 'uniform float outK;\nvoid main() {\n  if (outK < 1.0 && fract(52.9829189 * fract(dot(gl_FragCoord.xy, vec2(0.06711056, 0.00583715)))) >= outK) discard;'); };
     this.globe = new THREE.Mesh(new THREE.SphereGeometry(1, 160, 112), this.mat);
     this.globe.castShadow = false;
     this.spin.add(this.globe);
@@ -179,7 +185,7 @@ export class WorldEarth {
     this.shadow.rotation.x = -Math.PI / 2; this.shadow.renderOrder = 3; this.shadow.raycast = () => {};
     stage.scene.add(this.shadow);
 
-    this.pins = []; this.layer = null; this.layers = new Set(); this.layerK = { sun: 0, plates: 0, belts: 0 }; this.hot = null; this.active = null; this.target = null; this.fade = 1;
+    this.pins = []; this.layer = null; this.layers = new Set(); this.layerK = { sun: 0, plates: 0, belts: 0, grid: 0 }; this.hot = null; this.active = null; this.target = null; this.fade = 1;
     this._layers();
     this.setTime();
   }
@@ -194,6 +200,16 @@ export class WorldEarth {
     this.sunM = shell(1.003, 'uniform float k; uniform vec3 s; varying vec3 vP; void main(){ float d = dot(normalize(vP), s); float night = 1.0 - smoothstep(-0.05, 0.05, d); float line = 1.0 - smoothstep(0.0, 0.035, abs(d)); gl_FragColor = vec4(mix(vec3(0.02,0.04,0.12), vec3(1.0,0.82,0.5), line * (1.0 - night * 0.5)), k * max(night * 0.66, line * 0.8)); }', { s: { value: this.sunDir.clone() } });
     // 气压带：赤道低压、30° 副热带高压、60° 副极地低压、极地高压（和气压带那张活页一样：红高蓝低）
     this.beltM = shell(1.004, 'uniform float k; varying vec3 vP; void main(){ float lat = asin(clamp(normalize(vP).y, -1.0, 1.0)); float p = cos(lat * 6.0); float band = smoothstep(0.55, 0.92, abs(p)); vec3 c = p > 0.0 ? vec3(0.34,0.52,0.86) : vec3(0.90,0.48,0.38); gl_FragColor = vec4(c, k * band * 0.55); }');
+    // 经纬网：每 10° 一条，赤道红、回归线和极圈蓝（和七上那颗泡沫地球仪一样）；线宽按屏幕像素，远近都看得清
+    this.gridM = shell(1.005, `uniform float k; uniform float onPlain; varying vec3 vP;
+      float ln(float d, float w){ float f = fwidth(d); return 1.0 - smoothstep(w * f, (w + 1.0) * f, abs(d)); }
+      void main(){ vec3 n = normalize(vP); float lat = degrees(asin(clamp(n.y, -1.0, 1.0))), c = max(length(n.xz), 1e-4);
+        vec2 e = n.xz / c; float lon = degrees(atan(-e.y, e.x)), la = abs(lat);
+        float a = lat - 10.0 * floor(lat / 10.0 + 0.5), o = lon - 10.0 * floor(lon / 10.0 + 0.5);
+        float fo = degrees(length(fwidth(n.xz)) / c), m = 1.0 - smoothstep(0.5 * fo, 1.3 * fo, abs(o)); m *= la < 80.5 ? 1.0 : 0.0;
+        float fa = fwidth(lat), thin = max(m, 1.0 - smoothstep(0.3 * fa, 1.2 * fa, abs(a))), key = max(ln(la - 23.5, 0.9), ln(la - 66.5, 0.9)), eq = ln(lat, 1.4);
+        vec3 col = mix(vec3(1.0), vec3(0.42, 0.51, 0.67), onPlain); col = mix(col, mix(vec3(0.62, 0.84, 1.0), vec3(0.25, 0.45, 0.69), onPlain), key); col = mix(col, vec3(0.86, 0.32, 0.22), eq);
+        gl_FragColor = vec4(col, k * max(max(thin * 0.42, key * 0.9), eq * 0.95)); }`, { onPlain: { value: 0 } });
     this.plateG = new THREE.Group(); this.spin.add(this.plateG); this._platesLoaded = false;
   }
 
@@ -266,11 +282,15 @@ export class WorldEarth {
   /** 点到哪面旗：只算看得见的旗（朝着镜头、没被地球挡住）。背面的旗视觉上收起了，也不能隔着地球点到 */
   hitPin(rc) {
     if (!this.root.visible) return null;
-    const g = rc.intersectObject(this.globe, false)[0], cam = rc.ray.origin;
+    const g = rc.intersectObject(this.globe, false)[0];
     const vis = this.pins.filter((p) => p.g.visible && p.bead.scale.x > 0.3);
-    const h = rc.intersectObjects(vis.map((p) => p.pick), false).find((x) => !g || x.distance <= g.distance + this.root.scale.x * 0.12);
-    void cam;
-    return h ? h.object.userData.pin : null;
+    // 挨得近的旗，拾取的范围会叠在一起：取离指针最近的那面，不取最靠前的那面
+    let best = null, bd = Infinity;
+    for (const x of rc.intersectObjects(vis.map((p) => p.pick), false)) {
+      if (g && x.distance > g.distance + this.root.scale.x * 0.12) continue;
+      const d = rc.ray.distanceSqToPoint(x.object.getWorldPosition(new THREE.Vector3())); if (d < bd) { bd = d; best = x.object.userData.pin; }
+    }
+    return best;
   }
   hitGlobe(rc) { return this.root.visible && rc.intersectObject(this.globe, false).length > 0; }
 
@@ -278,28 +298,33 @@ export class WorldEarth {
   setLook({ pins = true, fade = 1, instant = false } = {}) { this.pinsOn = pins; this.fadeTo = fade; if (instant) this.fade = fade; }
 
   /** 落到某张活页自己的地球上之前：海陆淡掉（气压带那张活页的地球是均匀的，不画大陆） */
+  /** 已经落到活页里那颗球的位置：这颗（海陆已经淡掉）用 dur 秒化开，露出活页里的那颗，不是一帧换过去 */
+  dissolve(dur = 0.3) { this.outK = 0.999; this.outDur = dur; this.pk = Math.max(this.pk || 0, this.plainK || 0); }
+  /** 又要用这颗地球了：恢复成实的 */
+  solid() { this.outK = this.outU.value = 1; this.outDur = 0; this.globe.visible = true; }
   setPlain(k, color = this.plainColor ?? 0x86b4d4) { this.plainK = k; this.plainColor = color; }
 
   update(dt, { camera, bookTop = 0, shadowK = 1 }) {
     camera.updateMatrixWorld();
     this.nowU.sunView.value.copy(this.sunLocal).applyQuaternion(this.spin.getWorldQuaternion(new THREE.Quaternion())).transformDirection(camera.matrixWorldInverse); this.nowU.nowK.value = this.nowK;          // 太阳方向换到镜头的坐标里（着色器里的法线是镜头坐标）
     if (this.cloud) { this.cloud.rotation.y += dt * 0.006; this.cloudK += ((this.layer ? 0.15 : this.cloudWant) - this.cloudK) * Math.min(1, dt * 3); this.cloudM.opacity = 0.55 * this.cloudK * this.fade; this.cloud.visible = this.cloudM.opacity > 0.01; }
+    if (this.outDur) this.outK = Math.max(0, this.outK - dt / this.outDur);
     const k = Math.min(1, dt * 5);
     this.fade += ((this.fadeTo ?? 1) - this.fade) * Math.min(1, dt * 3.5);
     if (this.target) { this.spin.quaternion.slerp(this.target, Math.min(1, dt * 3.2)); if (this.spin.quaternion.angleTo(this.target) < 0.002) this.target = null; }
-    for (const name of ['sun', 'plates', 'belts']) this.layerK[name] += ((this.layers.has(name) ? 1 : 0) - this.layerK[name]) * k;
-    this.sunM.uniforms.k.value = this.layerK.sun * this.fade; this.beltM.uniforms.k.value = this.layerK.belts * this.fade;
+    for (const name of ['sun', 'plates', 'belts', 'grid']) this.layerK[name] += ((this.layers.has(name) ? 1 : 0) - this.layerK[name]) * k;
+    this.sunM.uniforms.k.value = this.layerK.sun * this.fade; this.beltM.uniforms.k.value = this.layerK.belts * this.fade; { const o = this.outK ?? 1; this.gridM.uniforms.k.value = this.layerK.grid * o * (1 - 0.6 * (this.pk || 0)); this.gridM.uniforms.onPlain.value = this.pk || 0; }          // 经纬网落下去的路上不收：海陆淡掉，网还在
     for (const ln of this.plateG.children) { ln.material.opacity = this.layerK.plates * 0.95 * this.fade; ln.visible = ln.material.opacity > 0.01; }
     // 落到均匀地球上：盖上一层均匀的海，海陆慢慢淡掉
     this.pk = (this.pk || 0) + ((this.plainK || 0) - (this.pk || 0)) * Math.min(1, dt * 3);
     const pk = this.pk;
-    this.plainM.opacity = pk; this.plain.visible = pk > 0.01; if (this.plainColor != null) this.plainM.color.set(this.plainColor);
+    const out = this.outK ?? 1; this.plainM.opacity = pk * out; this.outU.value = out; this.globe.visible = out > 0 && (out >= 1 || pk < 0.5); this.plain.visible = pk > 0.01; if (this.plainColor != null) this.plainM.color.set(this.plainColor);
     const same = (a, b) => a && b && a.it === b.it && (!a.pn || !b.pn || a.pn === b.pn);
     for (const p of this.pins) {
       const hot = same(this.hot, p) || same(this.active, p) || (this.hot && !this.hot.pn && this.hot.it === p.it) || (this.active && !this.active.pn && this.active.it === p.it) || (this.hotBook && p.it.book?.id === this.hotBook);          // hotBook：地理世界里指着一本书，它的旗都亮
       p.hot += ((hot ? 1 : 0) - p.hot) * Math.min(1, dt * 7);
       const face = this.facing(p.n, camera);
-      p.label.userData.want = hot && face > 0.15 && !(this.hotBook && !same(this.hot, p)) ? 1 : 0;          // 指着一本书时只亮旗，不把名字都写出来
+      p.label.userData.want = hot && this.pinsOn !== false && pk < 0.5 && face > 0.15 && !(this.hotBook && !same(this.hot, p)) ? 1 : 0;          // 指着一本书时只亮旗，不把名字都写出来
       p.label.tick(dt);
       p.glow.material.opacity = (0.25 + 0.7 * p.hot) * this.fade * (1 - pk);
       const vis = Math.max(0, Math.min(1, (face - 0.2) / 0.18));          // 转到边上、背面的旗收起来（不在球边上支出一颗珠子）

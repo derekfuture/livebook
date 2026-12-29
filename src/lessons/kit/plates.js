@@ -64,10 +64,17 @@ export function sectionSides(line, reverse = false) {
   const left = reverse ? line.right : line.left, right = reverse ? line.left : line.right;
   return { left, right, subLeft: line.c === 'SUB' && line.subducting === left };
 }
-export function decodeHeight(encoded, grid) {
-  const raw = atob(encoded); if (raw.length !== grid.width * grid.height * 2) throw new Error('高程数据长度不符');
-  const out = new Int16Array(grid.width * grid.height);
-  for (let i = 0; i < out.length; i++) { const v = raw.charCodeAt(i * 2) | (raw.charCodeAt(i * 2 + 1) << 8); out[i] = v > 32767 ? v - 65536 : v; }
+/** 高程网格的解法（压法见 tools/geo/plates_pack.py）：用左、上、左上三格猜这一格，再加上记下的差；一格不差 */
+export function decodeHeight(text, grid) {
+  const w = grid.width, n = w * grid.height, out = new Int16Array(n), at = new Int16Array(128).fill(-1), M = 126;
+  let k = 0; for (let c = 32; c < 127; c++) if (c !== 34 && c !== 92 && c !== M && c !== 96) at[c] = k++;
+  let p = 0; const next = () => { const v = at[text.charCodeAt(p++)]; if (!(v >= 0)) throw new Error('高程数据不对'); return v; };
+  for (let i = 0; i < n; i++) {
+    let v; if (text.charCodeAt(p) === M) { p++; v = next(); v = v * k + next(); v = v * k + next(); } else v = next();
+    const x = i % w, up = i >= w ? out[i - w] : 0, lf = x ? out[i - 1] : 0, ul = x && i >= w ? out[i - w - 1] : 0, hi = lf > up ? lf : up, lo = lf > up ? up : lf;
+    out[i] = (v & 1 ? -(v + 1) / 2 : v / 2) + (ul >= hi ? lo : ul <= lo ? hi : lf + up - ul);
+  }
+  if (p !== text.length) throw new Error('高程数据长度不符');
   return out;
 }
 export function sampleHeight(data, grid, lat, lon) {

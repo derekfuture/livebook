@@ -1,0 +1,3 @@
+// 全球高程网格的规格和来源；高程本身在 plates_height.txt（活页打开以后才在后台取）。自动生成，请改 plates_prep.py。
+export const GRID = {"width": 1440, "height": 720, "lat0": 89.88333333333333, "lon0": -179.86666666666667, "dlat": -0.25, "dlon": 0.25, "registration": "grid/node", "encoding": "plates_pack"};
+export const SOURCE = {"downloaded": "2026-11-07", "version": "ETOPO1 Ice Surface 2009", "query": "https://coastwatch.pfeg.noaa.gov/erddap/griddap/etopo180.csv?altitude[8:15:10793][8:15:21593]", "queryNote": "按缓存坐标重建，原请求地址未保存", "sha256": {"etopo.csv": "499f517ff4362ff17178b9bddcc32cf3aa7bf8153d63bebb89b8540ac83192bb", "pb_steps.json": "528fdeb1d57eb3d4c6e730951eabc6fd7da9dbc5fc7038b9f19100c52b986c9a"}};

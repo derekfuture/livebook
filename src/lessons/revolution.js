@@ -407,6 +407,7 @@ export default {
 
     return {
       group: root,
+      globe: ball,          // 地球主探索：书上方那颗地球落下来换成这颗
       pointer,
       card: false,
       toggles: ['cards', 'steps'],
@@ -440,7 +441,7 @@ export default {
         ui.status('图 1.24：中间一盏灯泡（光源），纸上画着公转轨道；地球仪是课本第 14 页那种自己做的泡沫球，地轴和桌面约成 66.5°，小旗插在北京。可以先看<b>老师演示</b>，也可以直接动手。');
       },
       update(dt) { const k = bar.update(dt); step(Math.min(dt, 1 / 30) * k); sky.update(Math.min(dt, 1 / 30)); },
-      dispose() { applyDim(0); bar.dispose(); sky.dispose(); },
+      dispose() { const k0 = S.dim, t0 = performance.now(), undim = () => { const k = k0 * Math.max(0, 1 - (performance.now() - t0) / 350); applyDim(k); if (k > 0) requestAnimationFrame(undim); }; undim(); bar.dispose(); sky.dispose(); },
       debug: { get S() { return S; }, A, bar, picks: { lamp: lampPick, globe: globePick }, sky, reading,
         qa: qaFlow(drag, [
           { name: '打开光源', tap: lampPick, wait: 2 },

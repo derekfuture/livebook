@@ -72,7 +72,7 @@ async function bootBook(id, { stage = null, handoff = null } = {}) {
     if (open && a && content.lessons[a.spot.lesson]) { const L = content.lessons[a.spot.lesson]; rememberLast({ book: content.id, page: a.spot.page, lesson: a.spot.lesson, title: L.title, where: `${content.full} · ${L.fig} · ${L.sec}` }); bookmark.set(content.id, a.spot.page); }
   } });
   stage.updaters.add(() => updateTags(stage.camera));
-  // 高中地理：打开书，上方是这本书的地球主探索（src/live/World.js）
+  // 地理书：打开书，上方是这本书的地球主探索（src/live/World.js）
   const world = worldBook(content.id) ? new World({ stage, book, live, panel, content, manifest, textures, onBook: () => bookShot() }) : null;
 
   // ---------- 机位：合上时对准封面，翻开后对准整个跨页 ----------
@@ -183,7 +183,7 @@ async function bootBook(id, { stage = null, handoff = null } = {}) {
 
   // ---------- 顶栏“地球”：回到这本书的地球主探索（收起了就再叫出来） ----------
   const globeBtn = $('#btn-globe');
-  if (globeBtn) { globeBtn.hidden = !world; globeBtn.onclick = () => { hideHint(); drawer.hidden = true; world?.wake(); }; }
+  if (globeBtn) { globeBtn.hidden = !world; document.body.classList.toggle('has-globe', !!world); globeBtn.onclick = () => { hideHint(); drawer.hidden = true; world?.wake(); }; }
 
   // ---------- 目录 / 这本书的活页 ----------
   const drawer = $('#drawer');

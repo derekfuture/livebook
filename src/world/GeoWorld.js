@@ -3,7 +3,7 @@
 // 点下去：书圈转过来，那本书转到正前方，飞到面前，翻开到那一页（换到书里，活页从旗上长出来）。
 // 也可以直接点一本书进去，或者在侧栏按书、按章找。地球旁的“看法”（昼夜、板块、气压带）点了一直开着。
 import * as THREE from 'three';
-import { WorldEarth } from '../live/WorldEarth.js';
+import { WorldEarth, cornerLoc } from '../live/WorldEarth.js';
 import { ll2v } from '../lessons/kit/plates.js';
 import { ANCHORS } from '../lessons/kit/atlas.js';
 import { bookList, getBook, manifests, fileUrl, bookHref, shelfHref } from '../content/index.js';
@@ -271,7 +271,7 @@ export async function bootGeoWorld(stage, { focus = null, settle = 0 } = {}) {
   // ---- 看法：昼夜 / 板块 / 气压带，三枚透镜竖着排在画面右边（不贴着地球，地球四周留出空）。每一枚是一颗小地球，画着打开它以后地球的样子（一眼看得出能看什么）；
   //      可以多选（板块和气压带一起看）。打开的那枚亮起来，名字下面一行小图例；指着它浮出一张卡：说明、完整图例、“进到那张活页”。昼夜关掉：地球不按此刻的太阳照，整颗都是白天的样子 ----
   const LENS = [['sun', '昼夜', '此刻哪里是白天、哪里是黑夜'], ['plates', '板块', '全球的板块和板块边界'], ['belts', '气压带', '全球的气压带（理想模型）']]
-    .map(([id, label, tip]) => ({ id, label, tip, it: items.find((x) => x.anchor.layer === id) })).filter((v) => v.it);
+    .map(([id, label, tip]) => ({ id, label, tip, it: items.find((x) => x.anchor.layer === id && x.anchor.lens !== false) })).filter((v) => v.it);
   const LEGEND = {
     sun: '<span><i style="background:linear-gradient(90deg,#0b1430,#f3c27a)"></i>晨昏线</span><span><i class="dot" style="background:#ffd27a"></i>夜里的城市灯光</span>',
     plates: '<span><i style="background:#d8342c"></i>生长边界</span><span><i style="background:#23a04e"></i>汇聚边界</span><span><i style="background:#8a8e96"></i>转换边界</span>',          // 和板块那张活页同一套颜色、同样的叫法
@@ -355,7 +355,7 @@ export async function bootGeoWorld(stage, { focus = null, settle = 0 } = {}) {
     hovered = x; earth.setHot(x);
     if (x?.pn && TERRAIN[x.pn.place]) loadTerrain(TERRAIN[x.pn.place]);          // 指着就先下这座山的地形和影像，点下去不用等
     for (const [id, r] of rows) r.classList.toggle('on', !!x && id === x.it.id);
-    if (fromPanel && x?.it.anchor.kind === 'place') { const p = x.it.anchor.pins[0]; earth.turnTo(p.lat, p.lon, stage.camera); }
+    if (fromPanel && x?.it.anchor.pins) { const p = x.it.anchor.pins[0]; earth.turnTo(p.lat, p.lon, stage.camera); }
     earth.setLayers(x?.it.anchor.kind === 'globe' ? [...lensLayers(), layerOf(x.it)] : lensLayers());          // 指着整个地球的活页（板块、气压带）时，地球上叠出那一层看看；移开回到选着的看法
     if (!x?.pn) { card.show(false); cardFor = null; return; }
     if (cardFor !== x) {
@@ -381,7 +381,7 @@ export async function bootGeoWorld(stage, { focus = null, settle = 0 } = {}) {
     const p = pn || it.anchor.pins?.[0];
     if (p && TERRAIN[p.place]) return dive(it, p, bo);          // 有真实地形的地方：先俯冲到那座山上
     if (p) { earth.turnTo(p.lat, p.lon, stage.camera); earth.setActive({ it, pn: p }); }
-    const corner = it.anchor.kind === 'place' && /^dili-(bx|xb)/.test(it.book.id);          // 书里那颗地球：有地方的活页一进去就在右上角
+    const corner = it.anchor.kind === 'place';          // 书里那颗地球：有地方的活页一进去就在右上角
     leave(bo, `${bookHref(it.book.id)}#live=${it.id}${pn && pn !== it.anchor.pins?.[0] ? `&place=${encodeURIComponent(pn.place || pn.name)}` : ''}`, corner);          // 不是第一面旗（长白山、黄河入海口……）：带上是哪一面
   }
   function openBook(bo) { leave(bo, bookHref(bo.b.id), false); }
@@ -486,8 +486,8 @@ export async function bootGeoWorld(stage, { focus = null, settle = 0 } = {}) {
   // 一个球在屏幕上的样子（位置、离镜头多远、看上去多大），和反过来按屏幕上的样子摆回去（同 World.js 的 _scr/_blend）
   function scr(pos, r) { const cam = stage.camera; cam.updateMatrixWorld(); const fwd = cam.getWorldDirection(new THREE.Vector3()), v = pos.clone().project(cam), depth = Math.max(0.05, pos.clone().sub(cam.position).dot(fwd)); return { x: v.x, y: v.y, depth, a: r / depth }; }
   function placeScr(obj, e) { const cam = stage.camera, fwd = cam.getWorldDirection(new THREE.Vector3()), d = new THREE.Vector3(e.x, e.y, 0.5).unproject(cam).sub(cam.position).normalize(); obj.position.copy(cam.position).addScaledVector(d, e.depth / Math.max(0.05, d.dot(fwd))); obj.scale.setScalar(e.a * e.depth); }
-  function cornerScr() {          // 书里右上角那颗地球（World.js 的 LOC）
-    const LOC = { rpx: 46, right: 30, top: 84, dist: 1.35 }, cam = stage.camera; cam.updateMatrixWorld();
+  function cornerScr() {          // 书里右上角那颗地球（和 World.js 共用 cornerLoc）
+    const LOC = cornerLoc(), cam = stage.camera; cam.updateMatrixWorld();
     const x = 1 - ((LOC.right + LOC.rpx) / innerWidth) * 2, y = 1 - ((LOC.top + LOC.rpx) / innerHeight) * 2;
     const d = new THREE.Vector3(x, y, 0.5).unproject(cam).sub(cam.position).normalize(), depth = LOC.dist * d.dot(cam.getWorldDirection(new THREE.Vector3()));
     return { x, y, depth, a: Math.tan(THREE.MathUtils.degToRad(cam.fov) / 2) * ((LOC.rpx * 2) / innerHeight) };

@@ -1,4 +1,4 @@
-// 地球主探索（高中地理）：打开一本地理书，书摊在目录那一页，上方浮着一颗地球——这就是这本书的目录。
+// 地球主探索（初中、高中地理）：打开一本地理书，书摊在目录那一页，上方浮着一颗地球——这就是这本书的目录。
 // 在地球上点一面旗（或侧栏里的名字），地球转过去；书在下面翻到那一页（纸贴着书页卷过去，不碰到地球）；
 // 活页从地球上那一点长出来、落到书上，地球缩到右上角，标着你从哪里进来的。不关掉、不重开：上面的东西一直接着，下面的书跟着翻。
 //   - 活页本身就是一颗地球的（昼夜、板块、气压带）：这颗地球直接落下去，变成活页里的那颗；
@@ -7,20 +7,20 @@
 //   - 反过来也行：在地球目录下直接翻书、点课本上发光的图，上面就进到那一张活页；翻到哪一页，地球上就亮出那一页的活页在哪。
 // 书一直在（这个系列的标志），按章节上课的老师可以从侧栏、目录、“活页”抽屉直接进，不用先转地球。
 import * as THREE from 'three';
-import { WorldEarth, subsolar } from './WorldEarth.js';
-import { ANCHORS, NEXT, CHAPTER_COLORS, chapterOf } from '../lessons/kit/atlas.js';
+import { WorldEarth, subsolar, cornerLoc } from './WorldEarth.js';
+import { ANCHORS, NEXT, CHAPTER_COLORS, OTHER_COLOR, chapterOf } from '../lessons/kit/atlas.js';
+import { panelOffsetY } from './LiveLayer.js';
 import { h } from '../ui/Panel.js';
 import { tag } from '../ui/tags.js';
 import { TERRAIN, loadTerrain, terrainBlock, blockAt, bookCamera } from '../world/terrain.js';
 
-/** 哪些书用地球主探索：高中地理（初中七年级那本照旧） */
-export const worldBook = (id) => /^dili-(bx|xb)/.test(String(id));
+/** 哪些书用地球主探索：所有地理书 */
+export const worldBook = (id) => /^dili-/.test(String(id));
 
-const KIND_TEXT = { place: '地点', globe: '整个地球', idea: '原理' };
+const KIND_TEXT = { place: '地点', globe: '整个地球', idea: '原理' }, kindText = (a) => (a.method ? '方法' : KIND_TEXT[a.kind]);
 const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 const HUB_R = 0.8, HUB_Y = 0.13, HUB_BACK = 0.03;
 const LIFT_CLEAR = 1.5;          // 立起来的书页最高约 1.41（页宽）：地球的底要高过它          // 地球目录：地球半径（书高 2）；地球在书的后上方：底离桌面多高、离书的上沿多远——翻起来的纸（立起来约 1.4 高）只从它前面经过，碰不到
-const LOC = { rpx: 46, right: 30, top: 84, dist: 1.35 };          // 角上那颗地球：屏幕上的半径（像素）、离右边和上边多远、离镜头多远
 const panelOffset = () => (innerWidth > 760 ? Math.min(380, innerWidth * 0.4) / 2 + 8 : 0);
 const shortName = (pn) => pn.short || pn.name.split('：')[0];          // “厦门：台风‘莫兰蒂’登陆”在面板和角上只写“厦门”
 
@@ -66,8 +66,8 @@ export class World {
   _items() {
     const seen = new Set(), off = this.manifest.pageOffset;
     return this.content.spots.filter((s) => !seen.has(s.lesson) && seen.add(s.lesson)).map((s) => {
-      const L = this.content.lessons[s.lesson], ch = chapterOf(L.sec), chap = this.manifest.chapters.filter((c) => c.page != null && c.page <= s.page).pop();
-      return { id: s.lesson, spot: s, title: L.title, fig: L.fig, sec: L.sec, page: s.page - off, ch, chapterTitle: chap?.title || '', anchor: ANCHORS[s.lesson] || { kind: 'idea' }, color: CHAPTER_COLORS[(ch || 1) - 1] || '#b0723a' };
+      const L = this.content.lessons[s.lesson], chap = this.manifest.chapters.filter((c) => c.page != null && c.page <= s.page).pop(), ch = chapterOf(L.sec) || chapterOf(chap?.title);          // 初中活页的节名里没有写第几章：从书的目录里找
+      return { id: s.lesson, spot: s, title: L.title, fig: L.fig, sec: L.sec, page: s.page - off, ch, chapterTitle: chap?.title || '', anchor: ANCHORS[s.lesson] || { kind: 'idea' }, color: ch ? CHAPTER_COLORS[(ch - 1) % CHAPTER_COLORS.length] : OTHER_COLOR };
     }).sort((a, b) => a.spot.page - b.spot.page);
   }
 
@@ -88,7 +88,7 @@ export class World {
   _sunkPose() { return { pos: new THREE.Vector3(0, this._top() + 0.01, this.layout === 'behind' ? -this.book.H * 0.32 : 0.02), r: 0.004 }; }          // 从书页里升起来
   _locPose() {
     const cam = this.stage.camera; cam.updateMatrixWorld();
-    const nx = 1 - ((LOC.right + LOC.rpx) / innerWidth) * 2, ny = 1 - ((LOC.top + LOC.rpx) / innerHeight) * 2;
+    const LOC = cornerLoc(), nx = 1 - ((LOC.right + LOC.rpx) / innerWidth) * 2, ny = 1 - ((LOC.top + LOC.rpx) / innerHeight) * 2;
     const p = new THREE.Vector3(nx, ny, 0.5).unproject(cam), dir = p.sub(cam.position).normalize(), fwd = cam.getWorldDirection(new THREE.Vector3());
     const pos = cam.position.clone().addScaledVector(dir, LOC.dist), depth = LOC.dist * dir.dot(fwd);
     return { pos, r: depth * Math.tan(THREE.MathUtils.degToRad(cam.fov) / 2) * ((LOC.rpx * 2) / innerHeight) };
@@ -115,7 +115,7 @@ export class World {
   // ---------- 镜头 ----------
   _hubShot(instant = false) {
     this.stage.cameraOffsetX = this.panel.el && !this.panel.el.hidden ? panelOffset() : 0;
-    this.stage.cameraOffsetY = 0;
+    this.stage.cameraOffsetY = this.panel.el && !this.panel.el.hidden ? panelOffsetY(this.panel.el.classList.contains('folded')) : 0;          // 竖屏：面板在下面，地球和书让到上面
     const L = this.L, P = this._hubPose(), top = this._top();
     if (this.layout === 'lift' || this.layout === 'high') {          // 地球在书的正上方：镜头看着地球和书一起（high 从上往下看）
       const hi = this.layout === 'high', el = THREE.MathUtils.degToRad(hi ? 44 : this.reading ? 34 : 21);
@@ -146,14 +146,14 @@ export class World {
     let lastCh = -1;
     for (const it of this.items) {
       if (it.ch !== lastCh) { lastCh = it.ch; list.append(h('div', { class: 'atlas-ch' }, h('i', { style: `background:${it.color}` }), it.chapterTitle || `第 ${it.ch} 章`)); }
-      const a = it.anchor, sub = a.kind === 'place' ? a.pins.map((p) => p.name).join('、') : a.note ? a.note.replace(/^整个地球：/, '') : '';
+      const a = it.anchor, sub = a.pins ? a.pins.map((p) => p.name).join('、') : a.note ? a.note.replace(/^整个地球：/, '') : '';
       const row = h('button', { class: 'atlas-row', onclick: () => this.enter(it.id), onmouseenter: () => this._hover({ it }, true), onmouseleave: () => this._hover(null, true) },
-        h('span', { class: `atlas-kind k-${a.kind}` }, KIND_TEXT[a.kind]), h('b', {}, it.title), h('small', {}, `${it.fig} · 第 ${it.page} 页${sub ? ` · ${sub}` : ''}`));
+        h('span', { class: `atlas-kind k-${a.kind}` }, kindText(a)), h('b', {}, it.title), h('small', {}, `${it.fig} · 第 ${it.page} 页${sub ? ` · ${sub}` : ''}`));
       rows.set(it.id, row); list.append(row);
     }
     ui.controls.append(list);
     const n = (k) => this.items.filter((x) => x.anchor.kind === k).length, parts = [['place', '插旗的'], ['globe', '整个地球的'], ['idea', '原理']].filter(([k]) => n(k)).map(([k, t]) => `${t} ${n(k)} 张`);
-    ui.status(`插旗的是课本举的例子，点一面旗进去${this.chips?.el.children.length ? '；地球左边的“看法”是整个地球的事' : ''}。也可以直接翻书，点课本上发光的图。`);          // 少讲怎么用，先让人看见地球上的东西
+    ui.status(`${this.items.some((x) => x.anchor.pins) ? `插旗的是课本举的例子，点一面旗进去${this.chips?.el.children.length ? '；' : '。'}` : ''}${this.chips?.el.children.length ? '地球左边的“看法”是整个地球的事。' : ''}也可以直接翻书，点课本上发光的图。`);          // 少讲怎么用，先让人看见地球上的东西
     this.hubUI = ui;
   }
 
@@ -164,7 +164,7 @@ export class World {
     for (const [id, r] of this.rows || []) r.classList.toggle('on', !!x && id === x.it.id);
     const it = x?.it;
     this.earth.setLayer(it?.anchor.kind === 'globe' ? it.anchor.layer : this.hubLayer);
-    if (fromPanel && it?.anchor.kind === 'place') { const p = it.anchor.pins[0]; this.earth.turnTo(p.lat, p.lon, this.stage.camera); }
+    if (fromPanel && it?.anchor.pins) { const p = it.anchor.pins[0]; this.earth.turnTo(p.lat, p.lon, this.stage.camera); }
     if (fromPanel && it?.anchor.layer === 'sun') { const s = subsolar(); this.earth.turnTo(0, s.lon + 90, this.stage.camera); }          // 昼夜：把傍晚那条晨昏线转到正面，白天、黑夜各占一半
     this._card(x);
   }
@@ -197,7 +197,7 @@ export class World {
       this._hubPanel(); this._hubShot();
       this.cur = this._sunkPose(); this.earth.root.visible = true;
       this.earth.spin.quaternion.setFromAxisAngle(new THREE.Vector3(0, 1, 0), 0);
-      const first = this.items.find((x) => x.anchor.kind === 'place');
+      const first = this.items.find((x) => x.anchor.pins);
       if (first) this.earth.turnTo(first.anchor.pins[0].lat, first.anchor.pins[0].lon, this.stage.camera);
       await this.setFollow(this.hubPoseFn, 1.4, { world: true });          // 从书页正中直直升起来
     } finally { this.busy = false; }
@@ -277,7 +277,7 @@ export class World {
       this.card.show(false); this.cardFor = null;
       const wasHub = this.state === 'hub';
       if (this.live.isOpen) await this._closeTopic();
-      const mode = kind === 'place' ? 'pin' : kind === 'globe' ? (a.inplace ? 'inplace' : 'globe') : 'figure';
+      const mode = kind === 'place' ? (a.fromFigure ? 'figure' : 'pin') : kind === 'globe' ? (a.inplace ? 'inplace' : 'globe') : 'figure';
       if (this.state === 'book' || this.state === 'off') { this.earth.root.visible = true; this.cur = mode === 'pin' ? this._locPose() : this._sunkPose(); this.follow = mode === 'pin' || mode === 'figure' ? () => this._locPose() : this.hubPoseFn; this.anim = null; }          // 深链接直接进、或收起地球以后点了书上的图：地球从书里冒出来
       this.state = 'topic';
       this.topic = { id, it, pn, kind, mode };
@@ -305,7 +305,7 @@ export class World {
         await this.until(() => B.fall.t >= B.fall.dur * 0.82);          // 快放稳时就开始长（放稳那一下不停住）
       }
       // 活页：从旗上长出来 / 整颗地球落下去 / 就在这颗地球上（板块） / 从课本的图里升起来 / 从切出来的那块地形的位置长高（真实地形 → 教学示意的模型）
-      const W = { mode: mode === 'inplace' ? 'globe' : mode, inplace: mode === 'inplace', from: pn ? () => (this.block ? this._blockFoot() : this.earth.pinWorld(pn)) : null, figText: pn?.figText, reframe: mode === 'inplace' ? (A) => this._inplaceFrame(A) : null, ...this._lessonPanel(it, pn) };
+      const W = { mode: mode === 'inplace' ? 'globe' : mode, inplace: mode === 'inplace', from: pn && mode !== 'figure' ? () => (this.block ? this._blockFoot() : this.earth.pinWorld(pn)) : null, figText: pn?.figText, reframe: mode === 'inplace' ? (A) => this._inplaceFrame(A) : null, ...this._lessonPanel(it, pn) };
       if (B) Object.assign(W, { rise: true, fromWidth: B.blk.d * B.s, onGrow: (k) => { if (this.block !== B) return; B.flat = Math.min(1, k / 0.55); B.k = 1 - THREE.MathUtils.smoothstep(k, 0.2, 0.55); if (k >= 0.55) { this._dropBlock(); this.stage.calm = false; } } });          // 模型一边长高，这块地形一边压扁、淡掉
       this.live.open({ ...it.spot, page, world: W }).catch(() => {});          // 拿不到活页的代码时，下面不再干等（main.js 会刷新页面）
       await this.until(() => (this.live.active && !this.live.opening) || this.live.openError);
@@ -364,8 +364,8 @@ export class World {
   _lessonPanel(it, pn) {
     const a = it.anchor;
     const crumb = a.kind === 'place' ? `<i style="background:${it.color}"></i>从地球上的<b>${shortName(pn)}</b>进来。${a.enter || ''}`
-      : a.kind === 'globe' ? `<i style="background:${it.color}"></i>整个地球：就是刚才那颗地球。`
-      : `<i style="background:${it.color}"></i>原理：不在某一个地方，从课本的图里升起来。`;
+      : a.kind === 'globe' ? `<i style="background:${it.color}"></i>整个地球：${a.enter || '就是刚才那颗地球。'}`
+      : `<i style="background:${it.color}"></i>${kindText(a)}：不在某一个地方，从课本的图里升起来。`;
     const links = (NEXT[it.id] || []).filter((n) => this.items.some((x) => x.id === n.id)).map((n) => ({ text: `接着看：${n.text}`, when: n.when, onClick: () => { const t = this.items.find((x) => x.id === n.id); this.enter(n.id, { pn: n.pin != null ? t.anchor.pins?.[n.pin] : undefined, place: n.place }); } }));
     return { closeText: '回到地球 ↩', onClose: () => this.toHub(), crumb, links };
   }
@@ -376,15 +376,18 @@ export class World {
     if (!g) { this.live.release(); this.setFollow(() => this._locPose(), 0.8); return; }
     this.earth.target = null;
     const tgt = () => this._globePose(g);
-    this.qAnim = { q0: this.earth.spin.quaternion.clone(), q1: tgt().q };
+    this.qAnim = { q0: this.earth.spin.quaternion.clone(), q1: () => tgt().q };          // 活页里的球可能自己在转：每帧跟着它的朝向
     if (it.anchor.plain) this.earth.setPlain(1, it.anchor.plain);
     this.earth.setLook({ pins: false, fade: 0 });          // 活页里那颗地球没有旗、没有大气光：落下去的路上收掉
     await this.setFollow(tgt, 1.05, { world: true });          // 镜头先不动（LiveLayer 等 release 再取景），地球从书上方直直落到活页里那颗地球的位置
     this.qAnim = null;
     this.earth.spin.quaternion.copy(tgt().q);
+    inst.arrive?.();          // 活页里地球以外的东西（钟座、地面……）从没有到有，不在交接那一帧一起冒出来
     this.live.release();
-    await this.wait(0.05);
-    this.earth.root.visible = false;
+    // 两颗球一样大叠在一起会抢深度、闪花：上面这颗略大一点点，化开，露出活页里的那颗
+    this.follow = () => { const P = tgt(); this.earth.spin.quaternion.copy(P.q); P.r *= 1.006; return P; };
+    this.earth.dissolve(0.3); await this.wait(0.32);
+    this.earth.root.visible = false; this.earth.solid(); this.earth.layerK.grid = 0;          // 回来时网不跟着一下子冒出来
     this.follow = tgt;
   }
 
@@ -395,6 +398,7 @@ export class World {
     if (!A) { this.topic = null; return; }
     if (T && A.inst.save) this.saved[T.id] = A.inst.save();          // 回来再进：接着刚才的
     if (T?.mode === 'inplace' && A.inst.sliceOut?.()) { A.inst.sliceIn?.(); await this.wait(0.85); }          // 切片先收回切线里
+    if (T?.kind === 'globe' && A.inst.leave) await this.wait(A.inst.leave());          // 活页里的大陆挪动过（大陆漂移）：先回到现在的位置，再接着升回去
     if (T?.kind === 'globe' && A.inst.globe) {
       const P = this._globePose(A.inst.globe);
       this.earth.spin.quaternion.copy(P.q); this.earth.target = null;
@@ -424,11 +428,14 @@ export class World {
       this.earth.setPlain(0);
       this.earth.setLook({ pins: true, fade: 1 });
       this._uprightSpin();
-      if (this.book.current !== this.hubLeaf) this.book.turnTo(this.hubLeaf, { max: 3 });
+      const rising = T?.kind === 'globe', flipBack = () => { if (this.book.current !== this.hubLeaf) this.book.turnTo(this.hubLeaf, { max: 3 }); };
+      if (!rising) flipBack();
       this._hubPanel(); this._hubShot();
       this.earth.setActive(T ? (T.pn ? { it: T.it, pn: T.pn } : { it: T.it }) : null);
       this.earth.setLayer(this.hubLayer);
-      await this.setFollow(this.hubPoseFn, 1.15, { world: T?.kind === 'globe' });          // 整颗地球从书上升回来：走直线
+      const up = this.setFollow(this.hubPoseFn, 1.15, { world: rising });
+      if (rising) { await this.wait(0.6); flipBack(); }          // 地球先离开书页，纸再翻，不从地球里穿过去
+      await up;          // 整颗地球从书上升回来：走直线
     } finally { this.busy = false; }
     this.wait(2.5).then(() => { if (this.state === 'hub' && !this.hovered && this.earth.active?.it === T?.it) this.earth.setActive(null); });          // 刚看过的那面旗再亮一会儿（不挡着别的操作）
   }
@@ -464,7 +471,8 @@ export class World {
     const it = here.find((x) => x.anchor.kind === 'place') || here[0];
     if (!it) { this.earth.setActive(null); this.earth.setLayer(this.hubLayer); return; }
     this.earth.setActive({ it });
-    if (it.anchor.kind === 'place') { const p = it.anchor.pins[0]; this.earth.turnTo(p.lat, p.lon, this.stage.camera); this.earth.setLayer(this.hubLayer); }
+    if (it.anchor.pins) { const p = it.anchor.pins[0]; this.earth.turnTo(p.lat, p.lon, this.stage.camera); }
+    if (it.anchor.kind === 'place') this.earth.setLayer(this.hubLayer);
     else this.earth.setLayer(it.anchor.kind === 'globe' ? it.anchor.layer : this.hubLayer);
   }
 
@@ -537,7 +545,7 @@ export class World {
       this.anim.t += dt;
       const k = ease(Math.min(1, this.anim.t / this.anim.dur));
       P = this._blend(this.anim.from, P, k);
-      if (this.qAnim) this.earth.spin.quaternion.slerpQuaternions(this.qAnim.q0, this.qAnim.q1, k);
+      if (this.qAnim) this.earth.spin.quaternion.slerpQuaternions(this.qAnim.q0, this.qAnim.q1(), k);
       if (this.anim.t >= this.anim.dur) this.anim = null;
     }
     this.cur = { pos: P.pos.clone(), r: P.r };
@@ -548,7 +556,7 @@ export class World {
     this.earth.update(dt, { camera: this.stage.camera, bookTop: this._top(), shadowK: this.state === 'hub' || this.state === 'off' ? 1 : 0.5 });
     // “看法”按钮：在地球左边（地球目录、板块里）
     const chipsOn = this.chips.el.children.length > 0 && (this.state === 'hub' || (this.state === 'topic' && this.topic?.mode === 'inplace'));
-    this.chips.show(chipsOn);
+    this.chips.show(chipsOn && !(this.cardFor?.pn && (this.cardFor.pn.side ?? 1) > 0));          // 明信片浮在地球左边时，按钮先让开
     if (chipsOn) { const H = this._hubPose(), left = new THREE.Vector3().setFromMatrixColumn(this.stage.camera.matrixWorld, 0).multiplyScalar(-H.r * 1.38); this.chips.at(H.pos.clone().add(left)); for (const b of this.chips.el.children) b.classList.toggle('on', this.topic?.id === b.dataset.id); }
     // 活页里换了情境（准静止锋、海峡两岸、入海口）：书跟着翻到那一页（等它稳住半秒再翻）
     if (this.state === 'topic' && !this.busy && A && !A.closing && A.inst?.where && this.topic?.it.anchor.sub) {
@@ -556,9 +564,14 @@ export class World {
       if (page !== this.subFor?.page) { if (this.subWant?.page === page) this.subWant.t += dt; else this.subWant = { page, t: 0 }; if (this.subWant.t > 0.5) this._followPage(page, sub?.figText); }
       else this.subWant = null;
     }
-    const showHint = this.state === 'hub' && !this.busy && !this.touched && !this.reading && this.items.some((x) => x.anchor.kind === 'place');
+    const showHint = this.state === 'hub' && !this.busy && !this.touched && !this.reading && this.items.some((x) => x.anchor.pins);
     this.hint.show(showHint);
-    if (showHint) { const left = new THREE.Vector3().setFromMatrixColumn(this.stage.camera.matrixWorld, 0).multiplyScalar(-P.r * 1.05); this.hint.at(P.pos.clone().add(left).add(new THREE.Vector3(0, -P.r * 0.55, 0))); }
+    if (showHint) {
+      // 手机上左边有“看法”按钮：提示放到地球正下方，不和按钮叠
+      const under = chipsOn && (innerWidth <= 760 || innerHeight <= 500), cam = this.stage.camera.matrixWorld;
+      const left = new THREE.Vector3().setFromMatrixColumn(cam, 0).multiplyScalar(under ? 0 : -P.r * 1.05), down = under ? new THREE.Vector3().setFromMatrixColumn(cam, 1).multiplyScalar(-P.r * 1.42) : new THREE.Vector3(0, -P.r * 0.55, 0);
+      this.hint.at(P.pos.clone().add(left).add(down));
+    }
     // 角上那颗地球下面写着从哪里进来；指着它是“回到地球”
     const inLoc = this.state === 'topic' && !this.busy && this.topic?.kind !== 'globe';
     this.locTag.show(inLoc);
@@ -570,7 +583,7 @@ export class World {
       const toRight = (this.cardFor.pn.side ?? 1) < 0;
       const c = P.pos.clone(), edge = c.clone().addScaledVector(right, P.r * (toRight ? 1 : -1));
       const sx = (v) => (v.clone().project(cam).x + 1) / 2 * innerWidth, half = (this.card.el.offsetWidth || 214) / 2 + 18;
-      const px = sx(edge) + (toRight ? half : -half), py = ((1 - w.clone().project(cam).y) / 2) * innerHeight;
+      const px = sx(edge) + (toRight ? half : -half), py = Math.max((this.card.el.offsetHeight || 200) / 2 + 60, ((1 - w.clone().project(cam).y) / 2) * innerHeight);          // 不顶出屏幕上边
       this.card.el.style.left = '0'; this.card.at(new THREE.Vector3((px / innerWidth) * 2 - 1, 1 - (py / innerHeight) * 2, 0.5).unproject(cam));
     }
     // 接着看：只在接得上的时候出现（比如板块切到了喜马拉雅）

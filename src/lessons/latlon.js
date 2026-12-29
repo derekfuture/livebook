@@ -362,6 +362,7 @@ export default {
 
     return {
       group: root,
+      globe: ball,          // 地球主探索：书上方那颗地球落下来换成这颗
       pointer,
       card: false,
       toggles: ['cards', 'steps'],

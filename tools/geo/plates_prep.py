@@ -11,12 +11,13 @@ https://coastwatch.pfeg.noaa.gov/erddap/griddap/etopo180.csv?altitude[8:15:10793
 https://github.com/fraxen/tectonicplates/blob/master/GeoJSON/PB2002_steps.json
 极性定义：https://github.com/fraxen/tectonicplates/blob/master/original/README.md
 保留源文件全部步段（包括转换版的重复步段），不按六大板块合并或删线。
-输入 SHA256 写入生成数据 SOURCE；地形数值以 int16 小端保存，不经 Canvas 量化。
+输入 SHA256 写入生成数据 SOURCE；地形数值无损压缩（plates_pack.py），不经 Canvas 量化。
 用法：python3 tools/geo/plates_prep.py /tmp/plates/etopo.csv /tmp/plates/pb_steps.json
 """
-import sys, json, math, hashlib, base64
+import sys, json, math, hashlib
 import numpy as np
 from PIL import Image
+from plates_pack import pack
 ROOT = __import__('pathlib').Path(__file__).resolve().parent.parent.parent
 csv, steps = sys.argv[1], sys.argv[2]
 rows = np.loadtxt(csv, delimiter=',', skiprows=2)
@@ -57,18 +58,17 @@ for f in S:
                 'subducting': right if polarity == '/' else left if polarity == '\\' else None,
                 'pts': [[p['STARTLONG'], p['STARTLAT']], [p['FINALLONG'], p['FINALLAT']]]})
 grid = {'width': W, 'height': H, 'lat0': float(la[-1]), 'lon0': float(lo[0]),
-        'dlat': float(la[0] - la[1]), 'dlon': float(lo[1] - lo[0]), 'registration': 'grid/node', 'encoding': 'int16-le'}
+        'dlat': float(la[0] - la[1]), 'dlon': float(lo[1] - lo[0]), 'registration': 'grid/node', 'encoding': 'plates_pack'}
 source = {'downloaded': '2026-11-07', 'version': 'ETOPO1 Ice Surface 2009',
           'query': 'https://coastwatch.pfeg.noaa.gov/erddap/griddap/etopo180.csv?altitude[8:15:10793][8:15:21593]',
           'queryNote': '按缓存坐标重建，原请求地址未保存',
           'sha256': {__import__('pathlib').Path(p).name: hashlib.sha256(open(p, 'rb').read()).hexdigest() for p in [csv, steps]}}
-encoded = base64.b64encode(Z.astype('<i2').tobytes()).decode('ascii')
-# 两个文件：边界线（地理世界的“板块”看法也用，不该连带下载高程）、高程网格（只有“板块运动”活页用）
+# 分开放：边界线（地理世界的“板块”看法也用，不该连带下载高程）、高程网格（只有“板块运动”活页用）
 (ROOT / 'src/lessons/data/plates.js').write_text('// Bird (2003) PB2002 全部有向步段；left/right 沿 pts 方向，polarity 保留原符号。自动生成，请改 plates_prep.py。\n'
-    + '// 这里只有板块边界线（地理世界的“板块”看法也用）；全球高程网格在 plates_height.js，只有“板块运动”那张活页加载。\n'
+    + '// 这里只有板块边界线（地理世界的“板块”看法也用）；全球高程网格在 plates_height.txt，只有“板块运动”那张活页取。\n'
     + 'export default ' + json.dumps(out, separators=(',', ':')) + ';\n')
-(ROOT / 'src/lessons/data/plates_height.js').write_text('// 全球高程网格（ETOPO1，0.25°，int16 小端，base64）：只有“板块运动”那张活页用。自动生成，请改 plates_prep.py。\n'
+(ROOT / 'src/lessons/data/plates_grid.js').write_text('// 全球高程网格的规格和来源；高程本身在 plates_height.txt（活页打开以后才在后台取）。自动生成，请改 plates_prep.py。\n'
     + 'export const GRID = ' + json.dumps(grid) + ';\n'
-    + 'export const SOURCE = ' + json.dumps(source, ensure_ascii=False) + ';\n'
-    + 'export const HEIGHT = "' + encoded + '";\n')
+    + 'export const SOURCE = ' + json.dumps(source, ensure_ascii=False) + ';\n')
+(ROOT / 'src/lessons/data/plates_height.txt').write_text(pack(Z))
 print(len(out), 'steps', W, H, 'height grid')

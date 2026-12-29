@@ -108,7 +108,7 @@ export default {
       card: false,
       toggles: ['cards', 'steps'],
       size: { w: 0.3, d: 0.2, h: 0.22 },
-      view: { elev: 24, azim: 0, lookY: 0.5, frameMargin: 1.1 },
+      view: { elev: 24, azim: 0, lookY: 0.5, frameMargin: 1.24 },
       mount(ui) {
         ui.el.classList.add('xuean');
         const t2 = think({ title: '想一想', status,

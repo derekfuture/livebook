@@ -13,8 +13,15 @@ import { h } from '../ui/Panel.js';
 import { airLabel, noteBadge } from './kit/labels.js';
 import { NAMES, SIX_NAMES, CLASS, OVERVIEW, ll2v, v2ll, profile, dest, bearing, nearestBoundary, arrowFrame, sectionSides, elevationState, roundedHeight, sectionGeometry } from './kit/plates.js';
 import LINES from './data/plates.js';
-import { GRID, HEIGHT } from './data/plates_height.js';          // 高程网格 2.8 MB，和边界线分开放：地理世界的“板块”看法只要边界线
+import { GRID } from './data/plates_grid.js';
+import heightUrl from './data/plates_height.txt?url';          // 高程网格 1.4 MB：活页先打开、地球先能转，它在后台取，切开时才用得上
 import reliefUrl from './data/earth_relief.jpg';
+
+// 高程：取过一次就留着，再打开不用等；没取到隔一会儿再取一次，还不行就等下一次点
+let heightP = null;
+const get = async (url) => { if (url.startsWith('data:')) return atob(url.slice(url.indexOf(',') + 1)); const r = await fetch(url); if (!r.ok) throw new Error(`高程数据 ${r.status}`); return r.text(); };
+const once = () => get(heightUrl);          // 地址只写这一处：离线版会把数据直接填在这里，写两处就存两份
+const height = () => (heightP ||= once().catch(() => new Promise((f) => setTimeout(f, 1500)).then(once)).catch((e) => { heightP = null; throw e; }));
 
 const R = 0.085, GC = new THREE.Vector3(-0.07, R + 0.022, 0), EXAG = 0.0042 / 9000;          // 地球半径、球心；1 米抬高多少（夸大，约 40 倍）
 const SL = { w: 0.24, d: 0.1, base: 0.05, rows: 21 };          // 切开以后的切片：宽（2400 千米）、厚（沿边界方向 1000 千米）、海平面在多高；rows：沿边界方向采几条剖面
@@ -53,16 +60,21 @@ export default {
     tex.wrapS = THREE.RepeatWrapping; tex.offset.set((-180 - GRID.lon0 + GRID.dlon / 2) / (GRID.width * GRID.dlon), (-90 - GRID.lat0 - (GRID.height - 0.5) * GRID.dlat) / (-GRID.height * GRID.dlat));          // 贴图像元中心与真实采样节点对齐，接缝经度周期重复
     const geo = new THREE.SphereGeometry(R, 360, 180);
     const globe = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ map: tex, roughness: 0.92, metalness: 0 })); earthRot.add(globe);
+    let rise = null, dead = false;          // rise：高程到了，山和海沟从光球面上慢慢鼓起来、凹下去（一秒），不猛地一跳
     const loadElevation = async (promise) => {
       terrain.status = 'loading'; terrain.data = null;
-      if (S.pick) pending = { lat: S.pick.lat, lon: S.pick.lon, preset: S.pick.preset }; S.pick = null;
-      await Promise.resolve(); clearSlice(); drawChart(); W?.ui.status('ETOPO1 地形数据加载中，暂不提供高程结论。');
+      if (S.pick) { pending = { lat: S.pick.lat, lon: S.pick.lon, preset: S.pick.preset }; S.pick = null; clearSlice(); waitAt(pending); }
       try { terrain.load(await promise); } catch { terrain.status = 'failed'; }
-      if (terrain.status !== 'ready') { drawChart(); W?.ui.status('ETOPO1 地形数据不可用，暂不提供高程结论。'); return; }
-      const p = geo.attributes.position, uv = geo.attributes.uv, v = new THREE.Vector3();
+      if (dead) return;
+      if (terrain.status !== 'ready') { aWait.setOn(false); if (pending) { pending = null; clearSlice(); W?.ui.status(FAILED); } drawChart(); return; }
+      const p = geo.attributes.position, uv = geo.attributes.uv, v = new THREE.Vector3(), P0 = p.array.slice(), N0 = geo.attributes.normal.array.slice();
       for (let i = 0; i < p.count; i++) { const u = uv.getX(i), w = uv.getY(i), e = hgt(w * 180 - 90, u * 360 - 180); v.fromBufferAttribute(p, i).normalize().multiplyScalar(R + e * EXAG * (e < 0 ? 0.55 : 1)); p.setXYZ(i, v.x, v.y, v.z); }
-      p.needsUpdate = true; geo.computeVertexNormals(); geo.computeBoundingSphere();
-      if (pending) { const q = pending; pending = null; choose(q.lat, q.lon, q.preset); } else { drawChart(); W?.ui.status(START); }
+      geo.computeVertexNormals(); geo.computeBoundingSphere(); rise = { t: 0, P0, N0, P1: p.array.slice(), N1: geo.attributes.normal.array.slice() }; stepRise(0);
+      aWait.setOn(false); if (pending) { const q = pending; pending = null; if (q.st) reopen(q.st); else choose(q.lat, q.lon, q.preset); } else drawChart();
+    };
+    const stepRise = (dt) => {
+      if (!rise) return; rise.t = Math.min(1, rise.t + dt); const k = rise.t * rise.t * (3 - 2 * rise.t), p = geo.attributes.position, n = geo.attributes.normal, { P0, P1, N0, N1 } = rise;
+      for (let i = 0; i < P0.length; i++) { p.array[i] = P0[i] + (P1[i] - P0[i]) * k; n.array[i] = N0[i] + (N1[i] - N0[i]) * k; } p.needsUpdate = n.needsUpdate = true; if (rise.t === 1) rise = null;
     };
     const atm = new THREE.Mesh(new THREE.SphereGeometry(R * 1.035, 64, 32), new THREE.MeshBasicMaterial({ color: 0x9cc6ef, transparent: true, opacity: 0.12, side: THREE.BackSide, depthWrite: false })); atm.raycast = () => {}; pivot.add(atm);          // 一圈淡淡的大气
     { const stand = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.036, 0.008, 48), new THREE.MeshStandardMaterial({ color: 0x8a6a40, metalness: 0.5, roughness: 0.4 })); stand.position.set(GC.x, 0.004, 0); globeG.add(stand); const ring = new THREE.Mesh(new THREE.TorusGeometry(R * 0.36, 0.0018, 8, 48), stand.material); ring.rotation.x = Math.PI / 2; ring.position.set(GC.x, 0.009, 0); globeG.add(ring); const post = new THREE.Mesh(new THREE.CylinderGeometry(0.004, 0.005, 0.016, 16), stand.material); post.position.set(GC.x, 0.014, 0); globeG.add(post); if (WM) stand.visible = ring.visible = post.visible = false; }          // 一个铜座托着（地球主探索里地球浮在书的后上方，不要座）
@@ -113,18 +125,28 @@ export default {
     const aBlank = airLabel(slice, '', { x: 0, y: SL.base + 0.012, z: 0, h: 0.0068, color: '#5a5040' }); blank.visible = false; aBlank.setOn(false);          // 旧的空白切片不再用：没切开时画面里只有地球
     const aForm = [0, 1].map(() => airLabel(slice, '', { h: 0.0072, color: '#a8341f', dim: 0 }));
     const aPlates = [0, 1].map(() => airLabel(slice, '', { h: 0.0068, color: '#1c2a44', dim: 0 }));
+    const aWait = airLabel(earthRot, '正在取这里的地形…', { h: 0.0125, color: '#7a4a10', dim: 0 });
+    aWait.userData.on = aWait.userData.want = 0; aWait.material.opacity = 0; aWait.visible = false;
     const aSlice = airLabel(slice, '', { h: 0.0078, color: '#2c3245', dim: 0 });
 
     const nearest = (lat, lon) => nearestBoundary(LINES, lat, lon);
-    const choose = (lat, lon, preset = null) => {
-      if (terrain.status !== 'ready') { pending = { lat, lon, preset }; W?.ui.status(terrain.status === 'failed' ? 'ETOPO1 地形数据不可用，暂不提供高程结论。' : 'ETOPO1 地形数据加载中，暂不提供高程结论。'); return; }
-      const nb = nearest(lat, lon); if (!nb || nb.dist > 600) { W?.ui.status('这里离板块边界较远。在红线、绿线或灰线上点一下。'); return; }
-      const C = CLASS[nb.l.c], pr = profile(hgt, nb.lat, nb.lon, nb.strike, 1200, 121);
-      S.pick = { lat: nb.lat, lon: nb.lon, strike: nb.strike, c: nb.l.c, pair: nb.l.p, line: nb.l, preset, pr }; if (KINDS[nb.l.c]) S.seen.add(nb.l.c);
+    const drawCut = (nb) => {
       mark.position.set(...onR(nb.lat, nb.lon, 1.04)); mark.visible = true;
       const cl = [];          // 切线：沿剖面方向画一道黄线
  for (let i = 0; i <= 40; i++) { const s = -1200 + 60 * i, [la2, lo2] = (() => { const D = 6371, d2 = s / D, la = nb.lat * Math.PI / 180, th = (nb.strike + 90) * Math.PI / 180, l2 = Math.asin(Math.sin(la) * Math.cos(d2) + Math.cos(la) * Math.sin(d2) * Math.cos(th)), o2 = nb.lon * Math.PI / 180 + Math.atan2(Math.sin(th) * Math.sin(d2) * Math.cos(la), Math.cos(d2) - Math.sin(la) * Math.sin(l2)); return [l2 * 180 / Math.PI, o2 * 180 / Math.PI]; })(); cl.push(new THREE.Vector3(...onR(la2, lo2, 1.038))); }
       cutLine.geometry.dispose(); cutLine.geometry = new THREE.BufferGeometry().setFromPoints(cl); cutLine.visible = true;
+    };
+    // 高程还没到就点了：切线先画出来，点和线一闪一闪，写明在等什么；到了自动切开
+    const waitAt = ({ lat, lon }) => {
+      const nb = nearest(lat, lon); drawCut(nb); showHover(null); turnTo(nb.lat, nb.lon); aWait.position.set(...onR(nb.lat + (nb.lat > 65 ? -17 : 17), nb.lon, 1.12)); aWait.setOn(true); drawChart();          // 字写在切线北边一点，不压住线和点
+      W?.ui.status('切线画好了，正在取这里的地形，取到就<b>自动切开</b>。地球可以接着转。');
+    };
+    const choose = (lat, lon, preset = null) => {
+      const nb = nearest(lat, lon); if (!nb || nb.dist > 600) { W?.ui.status('这里离板块边界较远。在红线、绿线或灰线上点一下。'); return; }
+      if (terrain.status !== 'ready') { pending = { lat, lon, preset }; waitAt(pending); if (terrain.status === 'failed') loadElevation(height()); return; }
+      const C = CLASS[nb.l.c], pr = profile(hgt, nb.lat, nb.lon, nb.strike, 1200, 121);
+      S.pick = { lat: nb.lat, lon: nb.lon, strike: nb.strike, c: nb.l.c, pair: nb.l.p, line: nb.l, preset, pr }; if (KINDS[nb.l.c]) S.seen.add(nb.l.c);
+      drawCut(nb);
       buildSlice(); if (WM) { turnToCut(nb.lat, nb.lon, nb.strike); S.preview = 1.0; const [A, B] = sideNames(), P = cutLine.geometry.attributes.position; aEnds[0].position.fromBufferAttribute(P, 0).multiplyScalar(1.12); aEnds[1].position.fromBufferAttribute(P, P.count - 1).multiplyScalar(1.12); aEnds[0].setText(A).setOn(true); aEnds[1].setText(B).setOn(true); showHover(null); } else turnTo(nb.lat, nb.lon); S.e = 0; S.kTo = 1; S.framed = false; W?.backBtn && (W.backBtn.style.display = ''); drawChart(); drawLog(); W?.ui.status(`${preset ? `<b>${preset[0]}</b>：${preset[3]}。<br>` : ''}<b>${C.name}</b>（${pairName(nb.l.p)}）：${C.how}。${nb.l.c === 'SUB' ? `下插板块：${NAMES[nb.l.subducting]}。` : ''}地表为 ETOPO1 地形模型采样值，地下为所选边界附近的机制示意。`);          // 轮到切片当主角
     };
     const pairName = (p) => (p.slice(0, 2) === p.slice(2) ? `${NAMES[p.slice(0, 2)]}内部的张裂` : `${NAMES[p.slice(0, 2)]}和${NAMES[p.slice(2)]}`);
@@ -210,13 +232,13 @@ export default {
     };
     const tHint = tag('<span>拖着地球转一转</span><small>在红线、绿线或灰线上点一下，切开看</small>', 'hint');
     noteBadge(tag, '地表：ETOPO1 地形模型采样值（0.25°，赤道约28千米，可能漏掉狭窄峰谷）；分层设色不表示冰盖。竖向夸大，地下机制和尺寸为示意。大字为课本六大板块，线为 PB2002 详细边界。').loc(block, GC.x - R, 0.004, 0.06);
-    const labels = [...plateL, ...aForm, ...aPlates, aSlice, aBlank, aHover, ...aEnds];
+    const labels = [...plateL, ...aForm, ...aPlates, aSlice, aBlank, aHover, aWait, ...aEnds];
 
     // ---- 侧栏：剖面（ETOPO1 模型采样）；看过的几种边界 ----
     const drawChart = () => {
       if (!W) return; const c = W.chart, g = c.getContext('2d'), w = c.width, hh = c.height, pk = S.pick;
       g.fillStyle = '#fbf8f0'; g.fillRect(0, 0, w, hh); g.textBaseline = 'middle'; g.font = '600 12px "PingFang SC", sans-serif'; g.fillStyle = '#3a3226'; g.textAlign = 'left';
-      if (!pk) { g.fillText(terrain.status === 'loading' ? '地形数据加载中，暂无高程结论' : terrain.status === 'failed' ? '地形数据不可用' : '在边界上点一下，查看 ETOPO1 剖面', 8, hh / 2); return; }
+      if (!pk) { g.fillText(pending ? '正在取这里的地形…' : '在边界上点一下，查看 ETOPO1 剖面', 8, hh / 2); return; }
       const L = 40, Rr = w - 8, T = 22, B = hh - 24, X = (s) => L + ((s + 1200) / 2400) * (Rr - L), Y = (m) => T + ((9000 - m) / 20000) * (B - T);
       g.fillText(`${CLASS[pk.c].name}（${pairName(pk.pair)}）`, 6, 10);
       g.font = '11px "PingFang SC", sans-serif'; g.fillStyle = '#7a705e'; g.textAlign = 'right'; for (const m of [-10000, -5000, 0, 5000]) { g.fillText(`${m / 1000}`, L - 4, Y(m)); g.strokeStyle = m === 0 ? 'rgba(42,90,154,0.5)' : 'rgba(60,50,40,0.08)'; g.beginPath(); g.moveTo(L, Y(m)); g.lineTo(Rr, Y(m)); g.stroke(); }
@@ -259,7 +281,7 @@ export default {
       down(rc, e) { if (!rc.intersectObject(globe, false).length) return false; down = { x: e?.clientX ?? 0, y: e?.clientY ?? 0, moved: false, rc }; q0.copy(earthRot.quaternion); S.target = null; showHover(null); document.getElementById('c').style.cursor = 'grabbing'; return true; },
       move(rc, e) {
         const c = document.getElementById('c');
-        if (!down) { const ht = rc.intersectObject(globe, false)[0]; if (c) c.style.cursor = ht ? 'pointer' : ''; if (ht && terrain.status === 'ready') { const l = earthRot.worldToLocal(ht.point.clone()).normalize(), [la, lo] = v2ll([l.x, l.y, l.z]), nb = nearest(la, lo); showHover(nb && nb.dist <= 600 ? nb : null, new THREE.Vector3(...ll2v(nb?.lat ?? la, nb?.lon ?? lo)).multiplyScalar(R)); } else showHover(null); return !!ht; }
+        if (!down) { const ht = rc.intersectObject(globe, false)[0]; if (c) c.style.cursor = ht ? 'pointer' : ''; if (ht) { const l = earthRot.worldToLocal(ht.point.clone()).normalize(), [la, lo] = v2ll([l.x, l.y, l.z]), nb = nearest(la, lo); showHover(nb && nb.dist <= 600 ? nb : null, new THREE.Vector3(...ll2v(nb?.lat ?? la, nb?.lon ?? lo)).multiplyScalar(R)); } else showHover(null); return !!ht; }
         const dx = (e?.clientX ?? 0) - down.x, dy = (e?.clientY ?? 0) - down.y; if (Math.hypot(dx, dy) > 4) down.moved = true;
         const qy = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), dx * 0.008), qx = new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), dy * 0.006); earthRot.quaternion.copy(qy.multiply(qx).multiply(q0)); S.moved = true; return true;
       },
@@ -271,8 +293,9 @@ export default {
     };
     earthRot.quaternion.setFromAxisAngle(new THREE.Vector3(0, 1, 0), -1.5);          // 一开始亚洲朝着镜头
 
-    let home = null;
-    loadElevation(Promise.resolve(HEIGHT));
+    let home = null, waitT = 0;
+    const reopen = (st) => { const pr = PRESETS.find((p) => p[0] === st.pick.preset) || null; choose(st.pick.lat, st.pick.lon, pr); S.preview = 0; if (st.k) { S.k = S.e = 1; } else { S.kTo = 0; S.k = S.e = 0; if (W) W.backBtn.style.display = 'none'; } };
+    loadElevation(height());
     return {
       group,
       globe,
@@ -282,25 +305,26 @@ export default {
       sliceIn: () => backToGlobe(),
       slice,
       // 回到地球再进来：切开的地方、看过的边界、地球的朝向都还在
-      save: () => ({ pick: S.pick ? { lat: S.pick.lat, lon: S.pick.lon, preset: S.pick.preset?.[0] ?? null } : null, k: S.kTo, rot: earthRot.quaternion.toArray(), seen: [...S.seen] }),
+      save: () => { const q = S.pick || pending; return { pick: q ? { lat: q.lat, lon: q.lon, preset: q.preset?.[0] ?? null } : null, k: S.pick ? S.kTo : 1, rot: earthRot.quaternion.toArray(), seen: [...S.seen] }; },
       restore: (st) => {
         if (!st) return; S.seen = new Set(st.seen || []); S.moved = true;
-        if (st.pick) { const pr = PRESETS.find((p) => p[0] === st.pick.preset) || null; choose(st.pick.lat, st.pick.lon, pr); S.preview = 0; if (st.k) { S.k = S.e = 1; } else { S.kTo = 0; S.k = S.e = 0; if (W) W.backBtn.style.display = 'none'; } }
+        if (st.pick) { if (terrain.status === 'ready') reopen(st); else pending = { lat: st.pick.lat, lon: st.pick.lon, preset: PRESETS.find((p) => p[0] === st.pick.preset) || null, st }; }
         earthRot.quaternion.fromArray(st.rot); S.target = null; drawLog(); stepView(0);
       },
       // 地球主探索：从别的活页带着地方进来（如垂直地带性的喜马拉雅）；where：现在切开的是哪个案例
       goPlace: (name) => { const pr = PRESETS.find((p) => p[0] === name); if (pr) { S.moved = true; choose(pr[1], pr[2], pr); } },
-      where: () => S.pick?.preset?.[0] ?? null,
+      where: () => (S.pick || pending)?.preset?.[0] ?? null,
       card: false,
       emerge: 'flat',          // 课本的图平放在书页上，模型从它上面长出来、它慢慢淡掉
       place: 'spread',          // 放在两页正中、按整个对开页放大（切片落在两页中间）
       size: { w: 0.34, d: 0.2, h: 0.2 },
       view: { elev: 16, azim: 8, lookY: 0.5, frameMargin: 1.06 },
       pointer,
-      debug: { S, pick: (lat, lon) => choose(lat, lon), snapshot: () => ({ status: terrain.status, pick: S.pick, pending }), reloadHeight: (promise = Promise.resolve(HEIGHT)) => loadElevation(promise) },
+      debug: { S, pick: (lat, lon) => choose(lat, lon), snapshot: () => ({ status: terrain.status, pick: S.pick, pending }), reloadHeight: (promise = height()) => loadElevation(promise) },
+      dispose() { dead = true; },
       mount(ui) {
         const pre = buttons(PRESETS.map((preset) => ({ text: preset[0], ghost: true, onClick: () => { S.moved = true; choose(preset[1], preset[2], preset); } })));
-        const acts = buttons([{ text: '收起切片', onClick: backToGlobe }, { text: '重来', ghost: true, onClick: () => { ui.relock?.(); S.pick = null; pending = null; S.seen.clear(); S.moved = false; clearSlice(); S.e = 0; slice.visible = false; earthRot.quaternion.setFromAxisAngle(new THREE.Vector3(0, 1, 0), -1.5); drawChart(); drawLog(); ui.status(terrain.status === 'ready' ? START : terrain.status === 'failed' ? 'ETOPO1 地形数据不可用，暂无高程结论。' : 'ETOPO1 地形数据加载中，暂无高程结论。'); } }]);
+        const acts = buttons([{ text: '收起切片', onClick: backToGlobe }, { text: '重来', ghost: true, onClick: () => { ui.relock?.(); S.pick = null; pending = null; aWait.setOn(false); S.seen.clear(); S.moved = false; clearSlice(); S.e = 0; slice.visible = false; earthRot.quaternion.setFromAxisAngle(new THREE.Vector3(0, 1, 0), -1.5); drawChart(); drawLog(); ui.status(START); } }]);
         const chart = h('canvas', { class: 'wx-map', width: 320, height: 190 }), log = h('div', { class: 'timeline' });
         const sw = (c, t) => `<span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:${c};vertical-align:-1px;margin:0 3px 0 8px"></span>${t}`;
         const legend = h('div', { class: 'note', html: `切片顶面的颜色只表示高程（米）：${sw('#3d6f95', '<−3000')}${sw('#5d8fae', '<0')}${sw('#7fa25c', '<800')}${sw('#a59a6a', '<2000')}${sw('#9a8064', '<4500')}${sw('#e9e7e2', '>4500')}` });          // 色标：白色只表示海拔高，不表示冰雪
@@ -308,10 +332,11 @@ export default {
         ui.controls.append(h('a', { href: 'https://coastwatch.pfeg.noaa.gov/erddap/info/etopo180/index.html', target: '_blank', rel: 'noopener' }, 'ETOPO1 数据来源'), h('br'), h('a', { href: 'https://github.com/fraxen/tectonicplates/blob/master/original/README.md', target: '_blank', rel: 'noopener' }, 'PB2002 分类与极性说明'));
         ui.data.append(h('div', { class: 'bar-title' }, '你看到了什么'), log);
         W = { ui, chart, log, backBtn: acts.btns[0] }; acts.btns[0].style.display = 'none';          // “收起切片”只在切开以后出现
-        ui.status(terrain.status === 'ready' ? START : 'ETOPO1 地形数据加载中，暂无高程结论。'); drawChart(); drawLog();
+        ui.status(START); drawChart(); drawLog();
       },
       update(dt) {
-        labels.forEach((l) => l.tick(dt));
+        labels.forEach((l) => l.tick(dt)); stepRise(dt);
+        if (pending && terrain.status === 'loading') { waitT += dt; const b = 0.5 + 0.5 * Math.sin(waitT * 6); mark.scale.setScalar(1.4 + 1.2 * b); cutLine.material.color.setHex(b > 0.5 ? 0xffffff : 0xffd23a); } else if (waitT) { waitT = 0; mark.scale.setScalar(1); cutLine.material.color.setHex(0xffd23a); }
         if (S.target) { earthRot.quaternion.slerp(S.target, Math.min(1, dt * 3)); if (earthRot.quaternion.angleTo(S.target) < 0.002) S.target = null; }
         const cd = camDirLocal(); for (const l of plateL) { const n = l.userData.n.clone().applyQuaternion(earthRot.quaternion); l.userData.want = n.dot(cd) > 0.25 ? 1 : 0; }          // 转到背面的板块名字藏起来
         if (home) tHint.loc(block, home.pos.x, home.pos.y - home.r * 1.18, home.pos.z + home.r).show(!S.moved); else tHint.loc(block, GC.x - R * 1.25, GC.y + R * 0.5, 0).show(!S.moved); stepView(dt);          // 地球主探索：提示写在地球下面（左边是“看法”按钮）
@@ -320,4 +345,5 @@ export default {
     };
   },
 };
+const FAILED = '这里的地形没取到，可能是网络不太好。<b>再点一次</b>边界就会重新取；地球照样能转。';
 const START = '课本图 2.20 立了起来：一颗展示 ETOPO1 地形模型的地球，红、绿、灰线为 PB2002 详细边界。<b>拖着地球转一转</b>，看看最高的山、最深的海沟在哪；再在边界上点一下，切开看。';

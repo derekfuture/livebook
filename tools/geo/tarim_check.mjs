@@ -1,0 +1,10 @@
+import * as Q from '../../src/lessons/kit/tarim.js';
+let bad = 0; const ok = (n, c, x = '') => { console.log(c ? '✓' : '✗', n, x); if (!c) bad++; };
+for (const t of Q.TOWNS) if (['图木舒克', '阿拉尔'].includes(t.n)) { const d = Q.edgeD(t.x, t.z); ok(`${t.n}：在盆地里面的大河边，也长得出绿洲`, d < -0.03 && Q.settle(t.x, t.z) === 'oasis' && Q.settle(...Q.bank(t.x, t.z)) === 'oasis', `离山脚 ${(d * 1000).toFixed(0)}`); } else { const d = Q.edgeD(t.x, t.z), w = Q.water(t.x, t.z, d); ok(`${t.n}：在盆地边缘的山麓、河边`, d < 0.004 && d > -0.03 && w.g >= 0.6, `离山脚 ${(d * 1000).toFixed(0)}，水 ${w.g.toFixed(2)}，${Q.settle(t.x, t.z)}`); }
+ok('沙漠中间没有水，安不了家', Q.settle(0.04, -0.01) === 'dry' && Q.settle(0.09, 0.0) === 'dry' && Q.settle(0.02, 0.01) === 'dry'); ok('山上不合适', Q.settle(0.0, -0.115) === 'high' && Q.settle(-0.19, 0.0) === 'high');
+{ let n = 0, k = { dry: 0, oasis: 0, river: 0 }; for (let x = -0.18; x < 0.19; x += 0.006) for (let z = -0.1; z < 0.09; z += 0.006) if (Q.edgeD(x, z) < 0) { n++; k[Q.settle(x, z)]++; } ok('盆地里大半是沙漠戈壁，绿洲只占一小部分', k.dry / n > 0.5 && k.oasis / n < 0.35, Object.entries(k).map(([a, b]) => `${a} ${(b / n * 100).toFixed(0)}%`).join(' ')); }
+ok('夏天河水最多，冬天几乎断流', Q.flow(7) > 0.9 && Q.flow(1) < 0.1); ok('方位：天山在北（远处）、昆仑山在南（近处）；喀什在西、若羌在东', Q.TOWNS[0].x < Q.TOWNS[4].x && Q.TOWNS[2].z < Q.TOWNS[7].z);
+for (const r of Q.RIVERS) if (!['塔里木河'].includes(r.k)) { const p = r.pts[0]; ok(`${r.k}从山上流下来`, Q.edgeD(p.x, p.z) > 0.008 && Q.height(p.x, p.z) > Q.height(r.pts[30].x, r.pts[30].z), (Q.edgeD(p.x, p.z) * 1000).toFixed(0)); }
+{ const q = Q.TOWNS.filter((t) => Q.settle(...Q.bank(t.x, t.z)) !== 'oasis'); ok('把家放在真有城镇的地方，都住得下', !q.length, q.map((t) => t.n).join(' ')); }
+{ let n = 0, m = []; for (const r of Q.RIVERS) for (let i = 1; i < 44; i++) { const p = r.pts[i]; if (Q.edgeD(p.x, p.z) > -0.004) continue; n++; if (Q.settle(...Q.bank(p.x, p.z)) === 'dry') m.push(r.k + i); } ok('把家放在河上，挪到岸边以后不会说“没有水”', !m.length, `${n} 处 ${m.join(' ')}`); }
+console.log(bad ? `${bad} 处不对` : '全部对'); process.exit(bad ? 1 : 0);

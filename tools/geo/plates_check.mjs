@@ -1,10 +1,12 @@
 // 回归核对：保留源步段、极性、实际箭头尖端、球面点击、高程配准和浏览器加载状态。
 import * as THREE from 'three';
-import L, { GRID, HEIGHT, SOURCE } from '../../src/lessons/data/plates.js';
+import L from '../../src/lessons/data/plates.js';
+import { GRID, SOURCE } from '../../src/lessons/data/plates_grid.js';
 import { NAMES, CLASS, ll2v, dest, bearing, nearestBoundary, sectionSides, elevationState, sampleHeight, profile, sectionGeometry } from '../../src/lessons/kit/plates.js';
 import { readFileSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { createRequire } from 'node:module';
+const HEIGHT = readFileSync(new URL('../../src/lessons/data/plates_height.txt', import.meta.url), 'utf8');
 let bad = 0; const ok = (c, m) => { console.log(`${c ? '✓' : '✗'} ${m}`); if (!c) bad++; };
 const raw = JSON.parse(readFileSync('/tmp/plates/pb_steps.json', 'utf8')).features;
 ok(L.length === raw.length && L.length === 5824, '全部 5824 个输入步段均保留（不冒称原始模型的 5819 步段）');
@@ -47,7 +49,7 @@ try {
   await page.addInitScript(() => { window.WebSocket = class { addEventListener() {} removeEventListener() {} send() {} close() {} }; });
   await page.goto(`http://127.0.0.1:${process.env.LB_PORT || 5189}/?book=dili-xb1#live=plates`);
   await page.waitForFunction(() => window.__lb?.live?.active?.inst?.debug?.snapshot?.().status === 'ready');
-  await page.evaluate(() => [...document.querySelectorAll('button')].find((b) => b.textContent.includes('不猜了'))?.click());
+  await page.evaluate(() => [...document.querySelectorAll('button')].find((b) => b.textContent.includes('开始动手'))?.click());
   const arrowResult = await page.evaluate(async () => {
     const { default: lines } = await import('/src/lessons/data/plates.js'); const THREE = await import('/node_modules/three/build/three.module.js');
     const { ll2v } = await import('/src/lessons/kit/plates.js'); const inst = window.__lb.live.active.inst, meshes = []; inst.group.traverse((o) => { if (o.isInstancedMesh) meshes.push(o); }); let checked = 0, correct = true;
@@ -70,12 +72,12 @@ try {
   }
   await page.evaluate(() => { window.plateCanvasText = []; const fill = CanvasRenderingContext2D.prototype.fillText; CanvasRenderingContext2D.prototype.fillText = function (text, ...args) { window.plateCanvasText.push({ text, chart: this.canvas.classList.contains('wx-map') }); return fill.call(this, text, ...args); }; });
   await page.evaluate(() => { const d = window.__lb.live.active.inst.debug; window.heightWait = d.reloadHeight(new Promise((resolve) => { window.heightResolve = resolve; })); d.pick(39.91, -124.16); });
-  const loading = await page.evaluate(() => ({ s: window.__lb.live.active.inst.debug.snapshot(), text: document.body.innerText })); ok(loading.s.status === 'loading' && loading.s.pick === null && loading.text.includes('暂无') || loading.s.status === 'loading' && loading.s.pick === null && loading.text.includes('暂不提供高程'), '加载中点击不创建伪零米剖面，状态明确');
-  await page.evaluate(async () => { const { HEIGHT } = await import('/src/lessons/data/plates.js'); window.heightResolve(HEIGHT); await window.heightWait; });
+  const loading = await page.evaluate(() => ({ s: window.__lb.live.active.inst.debug.snapshot(), text: document.body.innerText })); ok(loading.s.status === 'loading' && loading.s.pick === null && loading.text.includes('正在取这里的地形'), '加载中点击不创建伪零米剖面，状态明确');
+  await page.evaluate(async () => { window.heightResolve(await (await fetch('/src/lessons/data/plates_height.txt')).text()); await window.heightWait; });
   const loaded = await page.evaluate(() => ({ s: window.__lb.live.active.inst.debug.snapshot(), text: document.body.innerText, chart: window.plateCanvasText.filter((r) => r.chart).map((r) => r.text) })); const pk = loaded.s.pick;
   ok(loaded.s.status === 'ready' && pk.c === 'CTF' && pk.preset === null && loaded.text.includes('大陆转换边界') && loaded.chart.some((t) => t.includes('大陆转换边界')) && loaded.chart.some((t) => t.includes('最高约')) && pk.pr.every((p, i) => p.h === profile((a, b) => sampleHeight(state.data, GRID, a, b), pk.lat, pk.lon, pk.strike)[i].h), '加载后切片、图表数据、侧栏统一更新到实际点击的 CTF');
   await page.evaluate(async () => { await window.__lb.live.active.inst.debug.reloadHeight(Promise.resolve('bad')); });
-  const failed = await page.evaluate(() => ({ s: window.__lb.live.active.inst.debug.snapshot(), text: document.body.innerText })); ok(failed.s.status === 'failed' && failed.s.pick === null && failed.text.includes('不可用'), '加载失败清空切片并显示不可用');
+  const failed = await page.evaluate(() => ({ s: window.__lb.live.active.inst.debug.snapshot(), text: document.body.innerText })); ok(failed.s.status === 'failed' && failed.s.pick === null && failed.s.pending === null && failed.text.includes('没取到'), '加载失败清空切片并显示不可用');
   await page.evaluate(async () => { await window.__lb.live.active.inst.debug.reloadHeight(); });
   const ocb = L.find((l) => l.c === 'OCB'), middle = new THREE.Vector3(...ll2v(ocb.pts[0][1], ocb.pts[0][0])).add(new THREE.Vector3(...ll2v(ocb.pts[1][1], ocb.pts[1][0]))).normalize(); await page.evaluate(([x, y, z]) => { window.plateCanvasText = []; window.__lb.live.active.inst.debug.pick(Math.asin(y) * 180 / Math.PI, Math.atan2(-z, x) * 180 / Math.PI); }, middle.toArray());
   const actualOCB = await page.evaluate(() => window.__lb.live.active.inst.debug.snapshot().pick); const ocbText = await page.evaluate(() => window.plateCanvasText.map((r) => r.text)); ok(actualOCB.c === 'OCB' && ocbText.includes('汇聚挤压（不自动推断俯冲）') && !ocbText.includes('下插板片') && !ocbText.includes('局部部分熔融'), 'OCB 实际选中且只画挤压，无下插板片或部分熔融');

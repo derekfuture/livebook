@@ -132,6 +132,7 @@ export default {
     const reset = () => { W?.ui.relock?.(); S = fresh(); bar.undo('walk', 'why'); W?.questions.forEach((q) => q.close()); if (W) W.next.hidden = true; layout(); status('从春分开始，按逆时针方向拖地球，走过一个刻点，就标上一个节气。'); };
     layout();
     return {
+      globe: ball,          // 地球主探索：书上方那颗地球落下来换成这颗
       group: root, pointer: wrapPointer(drag, bar), card: false, toggles: ['cards', 'steps'],
       size: { w: 0.85, d: 0.85, h: 0.16 }, view: { elev: 52, azim: 0, lookY: 0.12, frameMargin: 1.12 },
       mount(ui) {
