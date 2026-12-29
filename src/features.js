@@ -16,5 +16,7 @@ export const FEATURES = {
     'surfacetension', 'brownianmotion',
     // 英语：八下 Unit 4 登峰那一课的旧版（现行的是 u4peak5）；u4peak 另有会话在重做，做完再放
     'u4peak',
+    // 地理：冬季风和夏季风。图面是东亚局部地形，对外放之前要先定地图的事
+    'monsoonland',
   ],
 };

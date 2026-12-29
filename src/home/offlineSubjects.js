@@ -1,13 +1,13 @@
 export const OFFLINE_SUBJECTS = [
   { slug: 'physics', label: '物理', htmlMB: 15, zipMB: 8 },
   { slug: 'chemistry', label: '化学', htmlMB: 15, zipMB: 8 },
-  { slug: 'geography', label: '地理', htmlMB: 21, zipMB: 13 },
+  { slug: 'geography', label: '地理', htmlMB: 24, zipMB: 14 },
   { slug: 'math', label: '数学', htmlMB: 16, zipMB: 9 },
-  { slug: 'english-7-1', bookId: 'yingyu-7s', label: '英语七上', htmlMB: 19, zipMB: 11 },
-  { slug: 'english-7-2', bookId: 'yingyu-7x', label: '英语七下', htmlMB: 21, zipMB: 13 },
-  { slug: 'english-8-1', bookId: 'yingyu-8s', label: '英语八上', htmlMB: 24, zipMB: 15 },
-  { slug: 'english-8-2', bookId: 'yingyu-8x', label: '英语八下', htmlMB: 26, zipMB: 16 },
-  { slug: 'english-9-1', bookId: 'yingyu-9s', label: '英语九上', htmlMB: 32, zipMB: 20 },
+  { slug: 'english-7-1', bookId: 'yingyu-7s', label: '英语七上', htmlMB: 24, zipMB: 15 },
+  { slug: 'english-7-2', bookId: 'yingyu-7x', label: '英语七下', htmlMB: 29, zipMB: 18 },
+  { slug: 'english-8-1', bookId: 'yingyu-8s', label: '英语八上', htmlMB: 34, zipMB: 21 },
+  { slug: 'english-8-2', bookId: 'yingyu-8x', label: '英语八下', htmlMB: 37, zipMB: 24 },
+  { slug: 'english-9-1', bookId: 'yingyu-9s', label: '英语九上', htmlMB: 40, zipMB: 26 },
 ];
 
 export function includesBook(pack, book) {
