@@ -4620,6 +4620,16 @@
   "title": "数学 八年级上册",
   "base": "/books/shuxue-8s/",
   "lessons": {
+   "anglesum": {
+    "title": "三角形的内角",
+    "fig": "图13.3-1",
+    "sec": "三角形的内角"
+   },
+   "quandeng": {
+    "title": "三角形全等的判定",
+    "fig": "图14.2-1",
+    "sec": "三角形全等的判定"
+   },
    "riverhorse": {
     "title": "牧民饮马",
     "fig": "图2",
@@ -4627,6 +4637,28 @@
    }
   },
   "spots": [
+   {
+    "lesson": "anglesum",
+    "page": 17,
+    "bbox": [
+     112,
+     440,
+     438,
+     556
+    ],
+    "label": "图13.3-1 · 翻开活页"
+   },
+   {
+    "lesson": "quandeng",
+    "page": 38,
+    "bbox": [
+     308,
+     341,
+     456,
+     418
+    ],
+    "label": "图14.2-1 · 翻开活页"
+   },
    {
     "lesson": "riverhorse",
     "page": 100,
@@ -4645,6 +4677,16 @@
   "title": "数学 八年级下册",
   "base": "/books/shuxue-8x/",
   "lessons": {
+   "zhongwei": {
+    "title": "三角形的中位线",
+    "fig": "图21.2-17",
+    "sec": "三角形的中位线"
+   },
+   "walkgraph": {
+    "title": "函数的图象",
+    "fig": "图22.2-6",
+    "sec": "函数的表示"
+   },
    "gougu": {
     "title": "勾股定理的猜想",
     "fig": "图20.1-3",
@@ -4662,6 +4704,28 @@
    }
   },
   "spots": [
+   {
+    "lesson": "zhongwei",
+    "page": 69,
+    "bbox": [
+     376,
+     522,
+     480,
+     604
+    ],
+    "label": "图21.2-17 · 翻开活页"
+   },
+   {
+    "lesson": "walkgraph",
+    "page": 109,
+    "bbox": [
+     176,
+     552,
+     366,
+     676
+    ],
+    "label": "图22.2-6 · 翻开活页"
+   },
    {
     "lesson": "gougu",
     "page": 30,
@@ -4702,6 +4766,21 @@
   "title": "数学 九年级上册",
   "base": "/books/shuxue-9s/",
   "lessons": {
+   "qiexian": {
+    "title": "圆的切线",
+    "fig": "图30.1-11",
+    "sec": "圆的切线"
+   },
+   "chuijing": {
+    "title": "垂径定理",
+    "fig": "图29.2-2",
+    "sec": "垂直于弦的直径"
+   },
+   "chelun": {
+    "title": "圆心角",
+    "fig": "图29.2-3",
+    "sec": "圆心角"
+   },
    "inscribed": {
     "title": "圆周角",
     "fig": "图29.2-5",
@@ -4726,9 +4805,47 @@
     "title": "圆锥的侧面展开图",
     "fig": "图29.3-6",
     "sec": "弧长和扇形面积"
+   },
+   "geyuan": {
+    "title": "正六边形",
+    "fig": "图30.3-8",
+    "sec": "正多边形与圆"
    }
   },
   "spots": [
+   {
+    "lesson": "qiexian",
+    "page": 157,
+    "bbox": [
+     330,
+     514,
+     436,
+     626
+    ],
+    "label": "图30.1-11 · 翻开活页"
+   },
+   {
+    "lesson": "chuijing",
+    "page": 130,
+    "bbox": [
+     341,
+     393,
+     459,
+     498
+    ],
+    "label": "图29.2-2 · 翻开活页"
+   },
+   {
+    "lesson": "chelun",
+    "page": 132,
+    "bbox": [
+     354,
+     48,
+     435,
+     141
+    ],
+    "label": "图29.2-3 · 翻开活页"
+   },
    {
     "lesson": "inscribed",
     "page": 133,
@@ -4783,6 +4900,17 @@
      245
     ],
     "label": "图29.3-6 · 翻开活页"
+   },
+   {
+    "lesson": "geyuan",
+    "page": 170,
+    "bbox": [
+     116,
+     160,
+     192,
+     246
+    ],
+    "label": "图30.3-8 · 翻开活页"
    }
   ]
  },
@@ -4808,6 +4936,339 @@
      364
     ],
     "label": "问题 · 翻开活页"
+   }
+  ]
+ },
+ "shuxue-hs1": {
+  "id": "shuxue-hs1",
+  "title": "数学 必修第一册",
+  "base": "/books/shuxue-hs1/",
+  "lessons": {
+   "zhengxian": {
+    "title": "单位圆画正弦曲线",
+    "fig": "图5.4-1",
+    "sec": "正弦函数、余弦函数的图象"
+   },
+   "tongche": {
+    "title": "起点改变时的图象",
+    "fig": "图5.6-4",
+    "sec": "函数 y=Asin(ωx+φ)"
+   },
+   "junzhi": {
+    "title": "基本不等式的几何解释",
+    "fig": "图2.2-1",
+    "sec": "基本不等式"
+   }
+  },
+  "spots": [
+   {
+    "lesson": "zhengxian",
+    "page": 202,
+    "bbox": [
+     104,
+     634,
+     480,
+     772
+    ],
+    "label": "图5.4-1 · 翻开活页"
+   },
+   {
+    "lesson": "tongche",
+    "page": 238,
+    "bbox": [
+     152,
+     638,
+     452,
+     756
+    ],
+    "label": "图5.6-4 · 翻开活页"
+   },
+   {
+    "lesson": "junzhi",
+    "page": 51,
+    "bbox": [
+     432,
+     126,
+     522,
+     232
+    ],
+    "label": "图2.2-1 · 翻开活页"
+   }
+  ]
+ },
+ "shuxue-hs2": {
+  "id": "shuxue-hs2",
+  "title": "数学 必修第二册",
+  "base": "/books/shuxue-hs2/",
+  "lessons": {
+   "xianmian": {
+    "title": "旗杆与地面",
+    "fig": "图8.6-7",
+    "sec": "直线与平面垂直"
+   },
+   "mianmian": {
+    "title": "开门",
+    "fig": "图8.6-22",
+    "sec": "平面与平面垂直"
+   },
+   "mianxing": {
+    "title": "性质定理",
+    "fig": "图8.6-30",
+    "sec": "平面与平面垂直的性质"
+   },
+   "yuxian": {
+    "title": "余弦定理",
+    "fig": "图6.4-8",
+    "sec": "余弦定理、正弦定理"
+   },
+   "guance": {
+    "title": "向量法证正弦定理",
+    "fig": "图6.4-10",
+    "sec": "余弦定理、正弦定理"
+   },
+   "qiuti": {
+    "title": "球分成小锥体",
+    "fig": "图8.3-5",
+    "sec": "圆柱、圆锥、圆台、球的表面积和体积"
+   },
+   "zugeng": {
+    "title": "三棱柱分成三个三棱锥",
+    "fig": "图5",
+    "sec": "祖暅原理与柱体、锥体的体积"
+   }
+  },
+  "spots": [
+   {
+    "lesson": "xianmian",
+    "page": 155,
+    "bbox": [
+     346,
+     56,
+     543,
+     222
+    ],
+    "label": "图8.6-7 · 翻开活页"
+   },
+   {
+    "lesson": "mianmian",
+    "page": 162,
+    "bbox": [
+     384,
+     304,
+     498,
+     456
+    ],
+    "label": "图8.6-22 · 翻开活页"
+   },
+   {
+    "lesson": "mianxing",
+    "page": 166,
+    "bbox": [
+     224,
+     53,
+     362,
+     158
+    ],
+    "label": "图8.6-30 · 翻开活页"
+   },
+   {
+    "lesson": "yuxian",
+    "page": 48,
+    "bbox": [
+     398,
+     452,
+     512,
+     570
+    ],
+    "label": "图6.4-8 · 翻开活页"
+   },
+   {
+    "lesson": "guance",
+    "page": 52,
+    "bbox": [
+     404,
+     78,
+     530,
+     174
+    ],
+    "label": "图6.4-10 · 翻开活页"
+   },
+   {
+    "lesson": "qiuti",
+    "page": 124,
+    "bbox": [
+     190,
+     380,
+     385,
+     532
+    ],
+    "label": "图8.3-5 · 翻开活页"
+   },
+   {
+    "lesson": "zugeng",
+    "page": 128,
+    "bbox": [
+     300,
+     600,
+     510,
+     740
+    ],
+    "label": "图5 · 翻开活页"
+   }
+  ]
+ },
+ "shuxue-hsx1": {
+  "id": "shuxue-hsx1",
+  "title": "数学 选择性必修第一册",
+  "base": "/books/shuxue-hsx1/",
+  "lessons": {
+   "tuoyuan": {
+    "title": "用细绳画椭圆",
+    "fig": "图3.1-1",
+    "sec": "椭圆及其标准方程"
+   },
+   "shuangquxian": {
+    "title": "两圈水波画双曲线",
+    "fig": "图3.2-2",
+    "sec": "双曲线及其标准方程"
+   },
+   "paowuxian": {
+    "title": "拖动点 H 的作图",
+    "fig": "图3.3-1",
+    "sec": "抛物线及其标准方程"
+   }
+  },
+  "spots": [
+   {
+    "lesson": "tuoyuan",
+    "page": 109,
+    "bbox": [
+     378,
+     328,
+     522,
+     466
+    ],
+    "label": "图3.1-1 · 翻开活页"
+   },
+   {
+    "lesson": "shuangquxian",
+    "page": 122,
+    "bbox": [
+     302,
+     464,
+     512,
+     594
+    ],
+    "label": "图3.2-2 · 翻开活页"
+   },
+   {
+    "lesson": "paowuxian",
+    "page": 134,
+    "bbox": [
+     360,
+     355,
+     516,
+     490
+    ],
+    "label": "图3.3-1 · 翻开活页"
+   }
+  ]
+ },
+ "shuxue-hsx2": {
+  "id": "shuxue-hsx2",
+  "title": "数学 选择性必修第二册",
+  "base": "/books/shuxue-hsx2/",
+  "lessons": {
+   "daoshu": {
+    "title": "曲线的切线",
+    "fig": "图5.1-4",
+    "sec": "导数的概念及其几何意义"
+   },
+   "maili": {
+    "title": "问题 国际象棋的麦粒",
+    "fig": "问题",
+    "sec": "等比数列的前n项和公式"
+   },
+   "dengcha": {
+    "title": "问题 高斯的算法",
+    "fig": "问题",
+    "sec": "等差数列的前n项和公式"
+   }
+  },
+  "spots": [
+   {
+    "lesson": "daoshu",
+    "page": 71,
+    "bbox": [
+     150,
+     456,
+     318,
+     686
+    ],
+    "label": "图5.1-4 · 翻开活页"
+   },
+   {
+    "lesson": "maili",
+    "page": 38,
+    "bbox": [
+     340,
+     404,
+     530,
+     524
+    ],
+    "label": "问题 · 翻开活页"
+   },
+   {
+    "lesson": "dengcha",
+    "page": 22,
+    "bbox": [
+     398,
+     284,
+     502,
+     432
+    ],
+    "label": "问题 · 翻开活页"
+   }
+  ]
+ },
+ "shuxue-hsx3": {
+  "id": "shuxue-hsx3",
+  "title": "数学 选择性必修第三册",
+  "base": "/books/shuxue-hsx3/",
+  "lessons": {
+   "gaoerdun": {
+    "title": "高尔顿板",
+    "fig": "图7.4-2",
+    "sec": "二项分布"
+   },
+   "zhengtai": {
+    "title": "食盐误差的频率分布直方图",
+    "fig": "图7.5-1",
+    "sec": "正态分布"
+   }
+  },
+  "spots": [
+   {
+    "lesson": "gaoerdun",
+    "page": 78,
+    "bbox": [
+     338,
+     414,
+     508,
+     608
+    ],
+    "label": "图7.4-2 · 翻开活页"
+   },
+   {
+    "lesson": "zhengtai",
+    "page": 87,
+    "bbox": [
+     372,
+     630,
+     540,
+     770
+    ],
+    "label": "图7.5-1 · 翻开活页"
    }
   ]
  },

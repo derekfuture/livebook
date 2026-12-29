@@ -173,7 +173,7 @@ export function mathActionCue(camera, pointer, dragApi, select) {
       if (label.getAttribute('aria-hidden') !== 'false') label.setAttribute('aria-hidden', 'false');
       const half = label.offsetWidth / 2 + 8;
       let x = (1 + point.x) * innerWidth / 2;
-      if (focus.cueTarget?.isSprite && !focus.obj.isGroup) {
+      if (focus.cueSide || (focus.cueTarget?.isSprite && !focus.obj.isGroup)) {
         // Offset a standalone point label. A multipart prop keeps its label above its pick bounds.
         x += x + 2 * half < innerWidth ? half + 4 : -half - 4;
       }

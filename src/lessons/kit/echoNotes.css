@@ -1,0 +1,68 @@
+.ec-lesson .ac-board .ec-prefix {
+  display: none;
+}
+.ec-lesson .ac-board {
+  display: grid;
+  grid-template-columns: 2.5em minmax(0, 1fr);
+  gap: 5px 0;
+}
+.ec-lesson .ac-board h4 {
+  grid-column: 1;
+  margin: 5px 0 0;
+  color: #1a5468;
+  font-size: 14px;
+  line-height: 1.38;
+  letter-spacing: 0.12em;
+}
+.ec-lesson .ac-row {
+  grid-column: 2;
+  padding: 2px 0 2px 7px;
+  font-size: 16px;
+  line-height: 1.48;
+}
+.ec-lesson .now {
+  padding: 5px 0 3px;
+  top: -11px;
+  margin: 0 0 7px;
+  box-shadow: 0 5px 6px #f7f1e2;
+}
+.ec-lesson .now .status {
+  font:
+    600 16px/1.5 'Kaiti SC',
+    'STKaiti',
+    'Songti SC',
+    serif;
+  color: #733a21;
+}
+.ec-lesson .ac-fr {
+  font-family: Georgia, 'Times New Roman', serif;
+  line-height: 1.1;
+  font-size: 0.92em;
+}
+.ec-lesson .ec-g {
+  color: #98530d;
+  white-space: nowrap;
+}
+.ec-lesson .ec-b {
+  color: #007688;
+  white-space: nowrap;
+}
+.ec-lesson .ec-eq {
+  white-space: nowrap;
+  line-height: 2.35;
+}
+.ec-lesson .ac-board.complete button:hover {
+  background: #dac9a844;
+}
+.ec-answer .src {
+  padding-right: 68px;
+}
+
+@media (max-width: 970px) {
+  .ec-lesson .ac-board {
+    display: block;
+  }
+  .ec-lesson .ec-eq {
+    display: inline-block;
+  }
+}

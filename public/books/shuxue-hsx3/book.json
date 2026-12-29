@@ -1,0 +1,196 @@
+{
+  "id": "shuxue-hsx3",
+  "title": "数学 选择性必修第三册",
+  "publisher": "人民教育出版社",
+  "pageCount": 154,
+  "pageSize": [
+    595.275,
+    841.89
+  ],
+  "pageOffset": 4,
+  "chapters": [
+    {
+      "title": "第六章 计数原理",
+      "page": 5,
+      "sections": [
+        {
+          "title": "6.1 分类加法计数原理与分步乘法计数原理",
+          "page": 6
+        },
+        {
+          "title": "6.2 排列与组合",
+          "page": 18
+        },
+        {
+          "title": "6.3 二项式定理",
+          "page": 33
+        },
+        {
+          "title": "小结",
+          "page": null
+        }
+      ]
+    },
+    {
+      "title": "数学探究 杨辉三角的性质与应用",
+      "page": 43,
+      "sections": []
+    },
+    {
+      "title": "第七章 随机变量及其分布",
+      "page": 47,
+      "sections": [
+        {
+          "title": "7.1 条件概率与全概率公式",
+          "page": 48
+        },
+        {
+          "title": "7.2 离散型随机变量及其分布列",
+          "page": 60
+        },
+        {
+          "title": "7.3 离散型随机变量的数字特征",
+          "page": 66
+        },
+        {
+          "title": "7.4 二项分布与超几何分布",
+          "page": 76
+        },
+        {
+          "title": "7.5 正态分布",
+          "page": 87
+        },
+        {
+          "title": "小结",
+          "page": null
+        },
+        {
+          "title": "复习参考题七",
+          "page": null
+        }
+      ]
+    },
+    {
+      "title": "第八章 成对数据的统计分析",
+      "page": 96,
+      "sections": [
+        {
+          "title": "8.1 成对数据的统计相关性",
+          "page": 97
+        },
+        {
+          "title": "8.2 一元线性回归模型及其应用",
+          "page": 109
+        },
+        {
+          "title": "8.3 列联表与独立性检验",
+          "page": 128
+        },
+        {
+          "title": "小结",
+          "page": null
+        }
+      ]
+    },
+    {
+      "title": "复习参考题八",
+      "page": null,
+      "sections": []
+    },
+    {
+      "title": "数学建模 建立统计模型进行预测",
+      "page": 145,
+      "sections": []
+    },
+    {
+      "title": "高考复习",
+      "page": null,
+      "sections": [
+        {
+          "title": "选填基础题的解题策略",
+          "page": null
+        },
+        {
+          "title": "选填综合题的解题方法",
+          "page": null
+        },
+        {
+          "title": "基础大题的风险归零",
+          "page": null
+        },
+        {
+          "title": "导数综合问题的解决的策略",
+          "page": null
+        },
+        {
+          "title": "解析几何问题的解决策略",
+          "page": null
+        },
+        {
+          "title": "高考数学复习（一）",
+          "page": null
+        },
+        {
+          "title": "高考数学复习（二）",
+          "page": null
+        },
+        {
+          "title": "高考数学复习（三）",
+          "page": null
+        },
+        {
+          "title": "高考数学复习（四）",
+          "page": null
+        },
+        {
+          "title": "高考数学复习（五）",
+          "page": null
+        },
+        {
+          "title": "高考数学复习（六）",
+          "page": null
+        },
+        {
+          "title": "合理设元与解三角形",
+          "page": null
+        },
+        {
+          "title": "高考数学复习（七）",
+          "page": null
+        },
+        {
+          "title": "适应性练习一",
+          "page": null
+        },
+        {
+          "title": "适应性练习二",
+          "page": null
+        },
+        {
+          "title": "适应性练习（三）",
+          "page": null
+        },
+        {
+          "title": "适应性练习（四）",
+          "page": null
+        },
+        {
+          "title": "高考数学适应性练习（五）",
+          "page": null
+        },
+        {
+          "title": "高考数学适应性练习（六）",
+          "page": null
+        },
+        {
+          "title": "高考数学适应性练习",
+          "page": null
+        },
+        {
+          "title": "高考数学备考方法谈",
+          "page": null
+        }
+      ]
+    }
+  ]
+}

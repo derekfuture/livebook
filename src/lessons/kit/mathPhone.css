@@ -1,0 +1,91 @@
+/* Pages with their own board: the sentence of the moment stays at the top while the board scrolls. */
+body.math-own .p-body .now {
+  position: sticky;
+  top: -14px;
+  z-index: 1;
+  background: #f7f1e2;
+  padding: 5px 0 3px;
+}
+/* On a phone the view buttons lie in one row under the figure, clear of what he drags. */
+@media (max-width: 760px) and (orientation: portrait) {
+  body.math-own.lesson-on #viewctl {
+    flex-direction: row;
+    align-items: center;
+  }
+  /* The panel is folded away: the row drops to the bottom, off the drawing. */
+  body.math-own.math-folded.lesson-on #viewctl {
+    bottom: 56px;
+  }
+  body.math-own #viewctl .lesson-community {
+    padding: 0;
+    margin: 0;
+    border: 0;
+  }
+}
+
+/* The scene already says what to do next, so the idle label only adds clutter; the light on the thing itself stays. */
+body.math-own .math-action-cue {
+  display: none;
+}
+/* Finished: the strip lights up and says what is behind it. */
+body.math-done #panel.board.folded .p-spine { color: #fffaf0; background: #a3492a; animation: math-done 1.8s ease-in-out 3; }
+body.math-done #panel.board.folded .p-spine::after { content: ' · 对照课本'; }
+body.math-done #panel.board.folded .p-spine:hover { background: #8c3d22; }
+@keyframes math-done { 50% { background: #cf6a41; } }
+
+/* The panel is the same on every maths page: the question at the top, 动手看 with the prompt under it,
+   then the board, where the row just found is lit (as on 圆周角 and 二次函数的图象). */
+body.math-own .ac-board .ac-q {
+  display: none;
+}
+body.math-own .ac-board {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 4px 0 6px;
+  font: 15px/1.7 "Kaiti SC", "STKaiti", "Songti SC", serif;
+  color: #2b2722;
+  counter-reset: found;
+}
+body.math-own .ac-board h4 {
+  margin: 6px 0 -4px;
+  font: 600 12px/1.3 "PingFang SC", "Hiragino Sans GB", sans-serif;
+  color: #a07a45;
+  letter-spacing: 0.3em;
+}
+body.math-own .ac-board .ac-row {
+  padding: 3px 8px 3px 6px;
+  font-size: 15px;
+  line-height: 1.7;
+  border-left: 3px solid transparent;
+  border-radius: 5px;
+  transition: background-color 2.4s;
+  animation: math-row 0.5s ease-out;
+}
+@keyframes math-row {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+}
+/* What has been found is numbered, one after another; the question and the answer are not. */
+body.math-own .ac-board .ac-row:not(.ac-q):not(.ac-plain)::before {
+  counter-increment: found;
+  content: counter(found);
+  display: inline-block;
+  min-width: 1.25em;
+  color: #b0532a;
+  font-weight: 700;
+}
+body.math-own .ac-board .ac-row:last-child,
+body.math-own .ac-board .ac-row.selected {
+  background: rgba(255, 206, 110, 0.34);
+  border-left-color: #d98a2b;
+}
+body.math-own .ac-board.complete .ac-row:not(.selected):last-child {
+  background: transparent;
+  border-left-color: transparent;
+}
+body.math-own .ac-board.complete .ac-row:hover {
+  background: rgba(255, 206, 110, 0.16);
+}

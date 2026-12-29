@@ -35,10 +35,14 @@ export function hitAny(ray, objs) {
  * opts.taps = [{ obj, hint, onTap(ray) }]：只能点的实物（开关、灯、小桌……），点一下就做一个动作
  * opts.tip：ctx.tag('', 'pill') 做的标签——鼠标移到能动的东西上时，在它旁边说一句“拖到挂钩上”之类的提示，并给它一圈光
  * dropzones: [{ name, position: Vector3 | () => Vector3, radius, enabled?, onDrop? }]
+ * taps 里的一项写 release: true：松手才算点中（按住划走不算），用在“点一下看答案”这种一碰就露底的地方。
+ * hold: true：按在此刻不能动的那件东西上，接住这一下，不让整张活页跟着转歪。
  * 落点圈和拖动平面一致；dropOffset 是从 onDrag 坐标到工作端的局部偏移。onEnd(moved, zone) 只在放稳时收到 zone。
  */
-export function draggable(root, drags, { onClick, taps = [], tip, highlight = false } = {}) {
+export function draggable(root, drags, { onClick, taps = [], tip, highlight = false, hold = false } = {}) {
   let active = null;
+  // 手指按下去总会滑一点：用了上面两样的活页里，滑得不远还算点一下；别的活页照旧。
+  const slack = (e) => (e?.pointerType === 'touch' && (hold || taps.some((x) => x.release)) ? 10 : 5);
   const canvas = () => document.getElementById('c');
   const drops = drags.some((item) => item.dropzones?.length) ? dropzones(root, tip) : null;
   const withDrops = new Map();
@@ -89,9 +93,15 @@ export function draggable(root, drags, { onClick, taps = [], tip, highlight = fa
     hovered: () => hovered,      // 给测试脚本用：鼠标现在停在哪件东西上
     down(ray, e) {
       const hit = hitAny(ray, all().filter((d) => d.enabled?.() !== false).map((d) => d.obj));
+      if (!hit && hold && hitAny(ray, all().map((d) => d.obj))) { active = { d: {}, tapOnly: true, moved: false, screen: null, direction: ray.ray.direction.clone() }; return true; }
       if (!hit) { return onClick ? onClick(ray, e) : false; }
       const tap = taps.find((x) => x.obj === hit);
-      if (tap) { showHint(null); tap.onTap?.(ray, e); return true; }
+      if (tap) {
+        showHint(null);
+        if (tap.release) active = { d: { onTap: (up) => tap.enabled?.() !== false && tap.onTap?.(up || ray, e) }, tapOnly: true, moved: false, screen: e ? { x: e.clientX, y: e.clientY } : null, direction: ray.ray.direction.clone() };
+        else tap.onTap?.(ray, e);
+        return true;
+      }
       const item = drags.find((x) => x.obj === hit);
       const d = withDrops.get(item) || item;
       const p = rayToLocal(ray, root, d.plane || 'xy', d.offset || 0);
@@ -115,11 +125,11 @@ export function draggable(root, drags, { onClick, taps = [], tip, highlight = fa
         showHint(item && item.enabled?.() !== false ? item : null);
         return false;
       }
-      canvas().style.cursor = 'grabbing';
+      if (!active.tapOnly) canvas().style.cursor = 'grabbing';
       // 兼有点击和拖动的器材，轻微抖动不能吞掉点击，也不能提前触发拖动副作用。
       if (active.d.onTap && !active.moved) {
         const moved = active.screen && e
-          ? Math.hypot(e.clientX - active.screen.x, e.clientY - active.screen.y) > 5
+          ? Math.hypot(e.clientX - active.screen.x, e.clientY - active.screen.y) > slack(e)
           : ray.ray.direction.angleTo(active.direction) > 0.005;
         if (!moved) return true;
         active.moved = true;
@@ -131,14 +141,15 @@ export function draggable(root, drags, { onClick, taps = [], tip, highlight = fa
     up(ray, e) {
       if (!active) return false;
       const d = active.d, cancelled = e?.type === 'pointercancel';
-      const moved = active.moved || cancelled || !!(active.screen && e && Math.hypot(e.clientX - active.screen.x, e.clientY - active.screen.y) > 5);
+      const moved = active.moved || cancelled || !!(active.screen && e && Math.hypot(e.clientX - active.screen.x, e.clientY - active.screen.y) > slack(e));
       const drop = d.dropzones?.length;
       const p = drop && moved && !cancelled && ray ? dragPoint(ray, active) : undefined;
+      const { tapOnly } = active;
       active = null;
       canvas().style.cursor = '';
       if (drop) d.onEnd(moved, cancelled, p);
       else d.onEnd?.(moved);
-      if (!moved) d.onTap?.();
+      if (!moved) tapOnly ? d.onTap?.(ray) : d.onTap?.();
       return true;
     },
   };

@@ -138,7 +138,7 @@ export class Stage {
   // ---- 用户自己调的视角（叠加在当前机位上；换机位时自动复位） ----
   // yaw/pitch：绕目标点转（弧度）；zoom：距离倍数；pan：目标点平移
   get user() { return (this._user ||= { yaw: 0, pitch: 0, zoom: 1, pan: new THREE.Vector3(), cur: { yaw: 0, pitch: 0, zoom: 1, pan: new THREE.Vector3() } }); }
-  orbit(dx, dy) { const u = this.user; u.yaw -= dx * 0.006; u.pitch += dy * 0.005; u.pitch = Math.max(-1.2, Math.min(1.2, u.pitch)); }
+  orbit(dx, dy) { const u = this.user; u.yaw -= dx * 0.006; u.pitch += dy * 0.005; u.pitch = Math.max(-1.2, Math.min(1.2, u.pitch)); const k = this.leash; if (k) { u.yaw = Math.max(-k, Math.min(k, u.yaw)); u.pitch = Math.max(-k / 2, Math.min(k / 2, u.pitch)); } }          // leash：活页可以只许转一点点，免得手滑就把画面转没了
   zoomBy(f, ndc) {
     const u = this.user, before = u.zoom;
     u.zoom = Math.max(this.zoomMin ?? 0.12, Math.min(2.6, u.zoom * f));          // zoomMin：凑近看某处时（比如钻进溶洞口）不让再往里拉，免得穿过岩壁
@@ -229,6 +229,7 @@ export class Stage {
 
       // 用户视角（平滑跟随）
       const u = this.user, uk = 1 - Math.exp(-dt * 10);
+      if (this.leash && !this._interacting) { const b = Math.exp(-dt * 3.5); u.yaw *= b; u.pitch *= b; }          // 松手就慢慢转正
       u.cur.yaw += (u.yaw - u.cur.yaw) * uk; u.cur.pitch += (u.pitch - u.cur.pitch) * uk;
       u.cur.zoom += (u.zoom - u.cur.zoom) * uk; u.cur.pan.lerp(u.pan, uk);
       tmp.copy(r.cur.dir);

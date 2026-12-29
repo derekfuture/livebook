@@ -1,0 +1,522 @@
+[
+  {
+    "id": "b35492dc-3850-34af-aa3e-14ad45718cfe",
+    "title": "第四章 数列",
+    "rich_title": "第四章 数列",
+    "description": null,
+    "chapter_type": null,
+    "language": "zh-CN",
+    "custom_properties": {
+      "tree_type": "teachingmaterials"
+    },
+    "node_path": "b35492dc-3850-34af-aa3e-14ad45718cfe",
+    "tree_id": "fa45aaae-30d3-4132-a041-0ea0c59fa4b3",
+    "create_time": "2023-06-18T23:12:52.969+0800",
+    "update_time": "2023-06-18T23:12:52.969+0800",
+    "child_nodes": [
+      {
+        "id": "20a17ea6-1911-375b-940d-3d996bb2c6d4",
+        "title": "4.1 数列的概念",
+        "rich_title": "4.1 数列的概念",
+        "description": null,
+        "chapter_type": null,
+        "language": "zh-CN",
+        "custom_properties": {
+          "tree_type": "teachingmaterials",
+          "hidden": false
+        },
+        "node_path": "b35492dc-3850-34af-aa3e-14ad45718cfe/20a17ea6-1911-375b-940d-3d996bb2c6d4",
+        "tree_id": "fa45aaae-30d3-4132-a041-0ea0c59fa4b3",
+        "create_time": "2023-06-18T23:12:53.173+0800",
+        "update_time": "2023-06-18T23:12:53.173+0800",
+        "child_nodes": null
+      },
+      {
+        "id": "05bf6fec-ab27-3118-bd00-f53ce77e6727",
+        "title": "阅读与思考 斐波那契数列",
+        "rich_title": "阅读与思考 斐波那契数列",
+        "description": null,
+        "chapter_type": null,
+        "language": "zh-CN",
+        "custom_properties": {
+          "tree_type": "teachingmaterials"
+        },
+        "node_path": "b35492dc-3850-34af-aa3e-14ad45718cfe/05bf6fec-ab27-3118-bd00-f53ce77e6727",
+        "tree_id": "fa45aaae-30d3-4132-a041-0ea0c59fa4b3",
+        "create_time": "2023-06-18T23:12:53.390+0800",
+        "update_time": "2023-08-08T23:58:33.954+0800",
+        "child_nodes": null
+      },
+      {
+        "id": "631a6488-fd96-38f7-b07b-56a9fb6d3bf4",
+        "title": "4.2 等差数列",
+        "rich_title": "4.2 等差数列",
+        "description": null,
+        "chapter_type": null,
+        "language": "zh-CN",
+        "custom_properties": {
+          "tree_type": "teachingmaterials"
+        },
+        "node_path": "b35492dc-3850-34af-aa3e-14ad45718cfe/631a6488-fd96-38f7-b07b-56a9fb6d3bf4",
+        "tree_id": "fa45aaae-30d3-4132-a041-0ea0c59fa4b3",
+        "create_time": "2023-06-18T23:12:53.590+0800",
+        "update_time": "2023-06-18T23:12:53.590+0800",
+        "child_nodes": [
+          {
+            "id": "91eeb7b4-37b9-3f83-a923-d0e4790cee2c",
+            "title": "4.2.1等差数列的概念",
+            "rich_title": "4.2.1等差数列的概念",
+            "description": null,
+            "chapter_type": null,
+            "language": "zh-CN",
+            "custom_properties": {
+              "tree_type": "teachingmaterials",
+              "hidden": false
+            },
+            "node_path": "b35492dc-3850-34af-aa3e-14ad45718cfe/631a6488-fd96-38f7-b07b-56a9fb6d3bf4/91eeb7b4-37b9-3f83-a923-d0e4790cee2c",
+            "tree_id": "fa45aaae-30d3-4132-a041-0ea0c59fa4b3",
+            "create_time": "2023-06-18T23:12:53.776+0800",
+            "update_time": "2023-06-18T23:12:53.776+0800",
+            "child_nodes": null
+          },
+          {
+            "id": "f00ef412-6b59-37fe-a5dd-248324e7f126",
+            "title": "4.2.2等差数列的前n项和公式",
+            "rich_title": "4.2.2等差数列的前n项和公式",
+            "description": null,
+            "chapter_type": null,
+            "language": "zh-CN",
+            "custom_properties": {
+              "tree_type": "teachingmaterials",
+              "hidden": false
+            },
+            "node_path": "b35492dc-3850-34af-aa3e-14ad45718cfe/631a6488-fd96-38f7-b07b-56a9fb6d3bf4/f00ef412-6b59-37fe-a5dd-248324e7f126",
+            "tree_id": "fa45aaae-30d3-4132-a041-0ea0c59fa4b3",
+            "create_time": "2023-06-18T23:12:53.987+0800",
+            "update_time": "2023-06-18T23:12:53.987+0800",
+            "child_nodes": null
+          }
+        ]
+      },
+      {
+        "id": "a0f6618c-4099-3434-9273-5caaa369a124",
+        "title": "4.3 等比数列",
+        "rich_title": "4.3 等比数列",
+        "description": null,
+        "chapter_type": null,
+        "language": "zh-CN",
+        "custom_properties": {
+          "tree_type": "teachingmaterials"
+        },
+        "node_path": "b35492dc-3850-34af-aa3e-14ad45718cfe/a0f6618c-4099-3434-9273-5caaa369a124",
+        "tree_id": "fa45aaae-30d3-4132-a041-0ea0c59fa4b3",
+        "create_time": "2023-06-18T23:12:54.177+0800",
+        "update_time": "2023-06-18T23:12:54.177+0800",
+        "child_nodes": [
+          {
+            "id": "80c0d4c6-4d04-3f1f-9ea4-880356b8ca79",
+            "title": "4.3.1等比数列的概念",
+            "rich_title": "4.3.1等比数列的概念",
+            "description": null,
+            "chapter_type": null,
+            "language": "zh-CN",
+            "custom_properties": {
+              "tree_type": "teachingmaterials",
+              "hidden": false
+            },
+            "node_path": "b35492dc-3850-34af-aa3e-14ad45718cfe/a0f6618c-4099-3434-9273-5caaa369a124/80c0d4c6-4d04-3f1f-9ea4-880356b8ca79",
+            "tree_id": "fa45aaae-30d3-4132-a041-0ea0c59fa4b3",
+            "create_time": "2023-06-18T23:12:54.371+0800",
+            "update_time": "2023-06-18T23:12:54.371+0800",
+            "child_nodes": null
+          },
+          {
+            "id": "4c29f694-706e-3564-bc5d-99ffa32dddfa",
+            "title": "4.3.2等比数列的前n项和公式",
+            "rich_title": "4.3.2等比数列的前n项和公式",
+            "description": null,
+            "chapter_type": null,
+            "language": "zh-CN",
+            "custom_properties": {
+              "tree_type": "teachingmaterials",
+              "hidden": false
+            },
+            "node_path": "b35492dc-3850-34af-aa3e-14ad45718cfe/a0f6618c-4099-3434-9273-5caaa369a124/4c29f694-706e-3564-bc5d-99ffa32dddfa",
+            "tree_id": "fa45aaae-30d3-4132-a041-0ea0c59fa4b3",
+            "create_time": "2023-06-18T23:12:54.562+0800",
+            "update_time": "2023-06-18T23:12:54.562+0800",
+            "child_nodes": null
+          }
+        ]
+      },
+      {
+        "id": "4359a0f5-7718-3e6e-ad4f-695f98387dee",
+        "title": "阅读与思考 中国古代数学家求数列和的方法",
+        "rich_title": "阅读与思考 中国古代数学家求数列和的方法",
+        "description": null,
+        "chapter_type": null,
+        "language": "zh-CN",
+        "custom_properties": {
+          "tree_type": "teachingmaterials"
+        },
+        "node_path": "b35492dc-3850-34af-aa3e-14ad45718cfe/4359a0f5-7718-3e6e-ad4f-695f98387dee",
+        "tree_id": "fa45aaae-30d3-4132-a041-0ea0c59fa4b3",
+        "create_time": "2023-06-18T23:12:54.760+0800",
+        "update_time": "2023-08-08T23:58:35.384+0800",
+        "child_nodes": null
+      },
+      {
+        "id": "99460c71-47e9-3876-87c2-8d7211ffd52b",
+        "title": "合情推理和演绎推理",
+        "rich_title": "合情推理和演绎推理",
+        "description": null,
+        "chapter_type": null,
+        "language": "zh-CN",
+        "custom_properties": {
+          "tree_type": "teachingmaterials",
+          "hidden": false
+        },
+        "node_path": "b35492dc-3850-34af-aa3e-14ad45718cfe/99460c71-47e9-3876-87c2-8d7211ffd52b",
+        "tree_id": "fa45aaae-30d3-4132-a041-0ea0c59fa4b3",
+        "create_time": "2023-06-18T23:12:54.968+0800",
+        "update_time": "2023-06-18T23:12:54.968+0800",
+        "child_nodes": null
+      },
+      {
+        "id": "072f4c2a-121b-3a54-a547-93ecbadcaca8",
+        "title": "直接证明与间接证明",
+        "rich_title": "直接证明与间接证明",
+        "description": null,
+        "chapter_type": null,
+        "language": "zh-CN",
+        "custom_properties": {
+          "tree_type": "teachingmaterials",
+          "hidden": false
+        },
+        "node_path": "b35492dc-3850-34af-aa3e-14ad45718cfe/072f4c2a-121b-3a54-a547-93ecbadcaca8",
+        "tree_id": "fa45aaae-30d3-4132-a041-0ea0c59fa4b3",
+        "create_time": "2023-06-18T23:12:55.157+0800",
+        "update_time": "2023-06-18T23:12:55.157+0800",
+        "child_nodes": null
+      },
+      {
+        "id": "14183e57-ed04-32b6-b04f-d7b498a2ee5f",
+        "title": "4.4*数学归纳法",
+        "rich_title": "4.4*数学归纳法",
+        "description": null,
+        "chapter_type": null,
+        "language": "zh-CN",
+        "custom_properties": {
+          "tree_type": "teachingmaterials",
+          "hidden": false
+        },
+        "node_path": "b35492dc-3850-34af-aa3e-14ad45718cfe/14183e57-ed04-32b6-b04f-d7b498a2ee5f",
+        "tree_id": "fa45aaae-30d3-4132-a041-0ea0c59fa4b3",
+        "create_time": "2023-06-18T23:12:55.367+0800",
+        "update_time": "2023-06-18T23:12:55.367+0800",
+        "child_nodes": null
+      },
+      {
+        "id": "c5a42301-3c75-3648-a385-c23e760acae3",
+        "title": "小结",
+        "rich_title": "小结",
+        "description": null,
+        "chapter_type": null,
+        "language": "zh-CN",
+        "custom_properties": {
+          "tree_type": "teachingmaterials",
+          "hidden": false
+        },
+        "node_path": "b35492dc-3850-34af-aa3e-14ad45718cfe/c5a42301-3c75-3648-a385-c23e760acae3",
+        "tree_id": "fa45aaae-30d3-4132-a041-0ea0c59fa4b3",
+        "create_time": "2023-06-18T23:12:55.568+0800",
+        "update_time": "2023-06-18T23:12:55.568+0800",
+        "child_nodes": null
+      },
+      {
+        "id": "f84b581f-c67d-3d5f-9752-8b78dd9d3fc7",
+        "title": "复习参考题4",
+        "rich_title": "复习参考题4",
+        "description": null,
+        "chapter_type": null,
+        "language": "zh-CN",
+        "custom_properties": {
+          "tree_type": "teachingmaterials"
+        },
+        "node_path": "b35492dc-3850-34af-aa3e-14ad45718cfe/f84b581f-c67d-3d5f-9752-8b78dd9d3fc7",
+        "tree_id": "fa45aaae-30d3-4132-a041-0ea0c59fa4b3",
+        "create_time": "2023-06-18T23:12:55.772+0800",
+        "update_time": "2023-08-08T23:58:36.430+0800",
+        "child_nodes": null
+      }
+    ]
+  },
+  {
+    "id": "c2c7161d-82f8-3f1a-917c-c7c784f14035",
+    "title": "第五章 一元函数的导数及其应用",
+    "rich_title": "第五章 一元函数的导数及其应用",
+    "description": null,
+    "chapter_type": null,
+    "language": "zh-CN",
+    "custom_properties": {
+      "tree_type": "teachingmaterials"
+    },
+    "node_path": "c2c7161d-82f8-3f1a-917c-c7c784f14035",
+    "tree_id": "fa45aaae-30d3-4132-a041-0ea0c59fa4b3",
+    "create_time": "2023-06-18T23:12:55.980+0800",
+    "update_time": "2023-06-18T23:12:55.980+0800",
+    "child_nodes": [
+      {
+        "id": "4e121954-bc6c-382a-9ed2-c0b11beb2d87",
+        "title": "5.1 导数的概念及其意义",
+        "rich_title": "5.1 导数的概念及其意义",
+        "description": null,
+        "chapter_type": null,
+        "language": "zh-CN",
+        "custom_properties": {
+          "tree_type": "teachingmaterials"
+        },
+        "node_path": "c2c7161d-82f8-3f1a-917c-c7c784f14035/4e121954-bc6c-382a-9ed2-c0b11beb2d87",
+        "tree_id": "fa45aaae-30d3-4132-a041-0ea0c59fa4b3",
+        "create_time": "2023-06-18T23:12:56.180+0800",
+        "update_time": "2023-06-18T23:12:56.180+0800",
+        "child_nodes": [
+          {
+            "id": "9fcae222-94a7-3f35-b3d6-5cd7755d1080",
+            "title": "5.1.1变化率问题",
+            "rich_title": "5.1.1变化率问题",
+            "description": null,
+            "chapter_type": null,
+            "language": "zh-CN",
+            "custom_properties": {
+              "tree_type": "teachingmaterials",
+              "hidden": false
+            },
+            "node_path": "c2c7161d-82f8-3f1a-917c-c7c784f14035/4e121954-bc6c-382a-9ed2-c0b11beb2d87/9fcae222-94a7-3f35-b3d6-5cd7755d1080",
+            "tree_id": "fa45aaae-30d3-4132-a041-0ea0c59fa4b3",
+            "create_time": "2023-06-18T23:12:56.369+0800",
+            "update_time": "2023-06-18T23:12:56.369+0800",
+            "child_nodes": null
+          },
+          {
+            "id": "b6d83ce5-4f30-3793-8a21-1abebdff2eb7",
+            "title": "5.1.2导数的概念及其几何意义",
+            "rich_title": "5.1.2导数的概念及其几何意义",
+            "description": null,
+            "chapter_type": null,
+            "language": "zh-CN",
+            "custom_properties": {
+              "tree_type": "teachingmaterials",
+              "hidden": false
+            },
+            "node_path": "c2c7161d-82f8-3f1a-917c-c7c784f14035/4e121954-bc6c-382a-9ed2-c0b11beb2d87/b6d83ce5-4f30-3793-8a21-1abebdff2eb7",
+            "tree_id": "fa45aaae-30d3-4132-a041-0ea0c59fa4b3",
+            "create_time": "2023-06-18T23:12:56.565+0800",
+            "update_time": "2023-06-18T23:12:56.565+0800",
+            "child_nodes": null
+          }
+        ]
+      },
+      {
+        "id": "24539ba9-c030-3f80-b474-3acae0424b21",
+        "title": "5.2 导数的运算",
+        "rich_title": "5.2 导数的运算",
+        "description": null,
+        "chapter_type": null,
+        "language": "zh-CN",
+        "custom_properties": {
+          "tree_type": "teachingmaterials"
+        },
+        "node_path": "c2c7161d-82f8-3f1a-917c-c7c784f14035/24539ba9-c030-3f80-b474-3acae0424b21",
+        "tree_id": "fa45aaae-30d3-4132-a041-0ea0c59fa4b3",
+        "create_time": "2023-06-18T23:12:56.763+0800",
+        "update_time": "2023-06-18T23:12:56.763+0800",
+        "child_nodes": [
+          {
+            "id": "0ca0c43c-8391-3f36-896f-f915d5c4cd66",
+            "title": "5.2.1基本初等函数的导数",
+            "rich_title": "5.2.1基本初等函数的导数",
+            "description": null,
+            "chapter_type": null,
+            "language": "zh-CN",
+            "custom_properties": {
+              "tree_type": "teachingmaterials",
+              "hidden": false
+            },
+            "node_path": "c2c7161d-82f8-3f1a-917c-c7c784f14035/24539ba9-c030-3f80-b474-3acae0424b21/0ca0c43c-8391-3f36-896f-f915d5c4cd66",
+            "tree_id": "fa45aaae-30d3-4132-a041-0ea0c59fa4b3",
+            "create_time": "2023-06-18T23:12:56.950+0800",
+            "update_time": "2023-06-18T23:12:56.950+0800",
+            "child_nodes": null
+          },
+          {
+            "id": "082390ad-e68b-307e-92bb-8c2227e86715",
+            "title": "5.2.2导数的四则运算法则",
+            "rich_title": "5.2.2导数的四则运算法则",
+            "description": null,
+            "chapter_type": null,
+            "language": "zh-CN",
+            "custom_properties": {
+              "tree_type": "teachingmaterials",
+              "hidden": false
+            },
+            "node_path": "c2c7161d-82f8-3f1a-917c-c7c784f14035/24539ba9-c030-3f80-b474-3acae0424b21/082390ad-e68b-307e-92bb-8c2227e86715",
+            "tree_id": "fa45aaae-30d3-4132-a041-0ea0c59fa4b3",
+            "create_time": "2023-06-18T23:12:57.147+0800",
+            "update_time": "2023-06-18T23:12:57.147+0800",
+            "child_nodes": null
+          },
+          {
+            "id": "af573254-c54c-3e8b-8235-e0df613952da",
+            "title": "5.2.3简单复合函数的导数",
+            "rich_title": "5.2.3简单复合函数的导数",
+            "description": null,
+            "chapter_type": null,
+            "language": "zh-CN",
+            "custom_properties": {
+              "tree_type": "teachingmaterials",
+              "hidden": false
+            },
+            "node_path": "c2c7161d-82f8-3f1a-917c-c7c784f14035/24539ba9-c030-3f80-b474-3acae0424b21/af573254-c54c-3e8b-8235-e0df613952da",
+            "tree_id": "fa45aaae-30d3-4132-a041-0ea0c59fa4b3",
+            "create_time": "2023-06-18T23:12:57.332+0800",
+            "update_time": "2023-06-18T23:12:57.332+0800",
+            "child_nodes": null
+          }
+        ]
+      },
+      {
+        "id": "4b2123a8-4b5c-300e-872a-d73dee27894f",
+        "title": "探究与发现 牛顿法——用导数方法求方程的近似解",
+        "rich_title": "探究与发现 牛顿法——用导数方法求方程的近似解",
+        "description": null,
+        "chapter_type": null,
+        "language": "zh-CN",
+        "custom_properties": {
+          "tree_type": "teachingmaterials"
+        },
+        "node_path": "c2c7161d-82f8-3f1a-917c-c7c784f14035/4b2123a8-4b5c-300e-872a-d73dee27894f",
+        "tree_id": "fa45aaae-30d3-4132-a041-0ea0c59fa4b3",
+        "create_time": "2023-06-18T23:12:57.538+0800",
+        "update_time": "2023-08-08T23:58:38.214+0800",
+        "child_nodes": null
+      },
+      {
+        "id": "3962672d-1d3c-3736-95e1-c7deb8c7992a",
+        "title": "5.3 导数在研究函数中的应用",
+        "rich_title": "5.3 导数在研究函数中的应用",
+        "description": null,
+        "chapter_type": null,
+        "language": "zh-CN",
+        "custom_properties": {
+          "tree_type": "teachingmaterials"
+        },
+        "node_path": "c2c7161d-82f8-3f1a-917c-c7c784f14035/3962672d-1d3c-3736-95e1-c7deb8c7992a",
+        "tree_id": "fa45aaae-30d3-4132-a041-0ea0c59fa4b3",
+        "create_time": "2023-06-18T23:12:57.747+0800",
+        "update_time": "2023-06-18T23:12:57.747+0800",
+        "child_nodes": [
+          {
+            "id": "8ec3ab3a-11aa-32f6-9b14-8ac185bbb4e2",
+            "title": "5.3.1函数的单调性",
+            "rich_title": "5.3.1函数的单调性",
+            "description": null,
+            "chapter_type": null,
+            "language": "zh-CN",
+            "custom_properties": {
+              "tree_type": "teachingmaterials",
+              "hidden": false
+            },
+            "node_path": "c2c7161d-82f8-3f1a-917c-c7c784f14035/3962672d-1d3c-3736-95e1-c7deb8c7992a/8ec3ab3a-11aa-32f6-9b14-8ac185bbb4e2",
+            "tree_id": "fa45aaae-30d3-4132-a041-0ea0c59fa4b3",
+            "create_time": "2023-06-18T23:12:57.943+0800",
+            "update_time": "2023-06-18T23:12:57.943+0800",
+            "child_nodes": null
+          },
+          {
+            "id": "923130bd-197d-358d-a00c-76685f16f7b6",
+            "title": "5.3.2函数的极值与最大（小）值",
+            "rich_title": "5.3.2函数的极值与最大（小）值",
+            "description": null,
+            "chapter_type": null,
+            "language": "zh-CN",
+            "custom_properties": {
+              "tree_type": "teachingmaterials",
+              "hidden": false
+            },
+            "node_path": "c2c7161d-82f8-3f1a-917c-c7c784f14035/3962672d-1d3c-3736-95e1-c7deb8c7992a/923130bd-197d-358d-a00c-76685f16f7b6",
+            "tree_id": "fa45aaae-30d3-4132-a041-0ea0c59fa4b3",
+            "create_time": "2023-06-18T23:12:58.135+0800",
+            "update_time": "2023-06-18T23:12:58.135+0800",
+            "child_nodes": null
+          }
+        ]
+      },
+      {
+        "id": "a918ec2f-377a-3ea2-a627-349057433203",
+        "title": "信息技术应用 图形技术与函数性质",
+        "rich_title": "信息技术应用 图形技术与函数性质",
+        "description": null,
+        "chapter_type": null,
+        "language": "zh-CN",
+        "custom_properties": {
+          "tree_type": "teachingmaterials"
+        },
+        "node_path": "c2c7161d-82f8-3f1a-917c-c7c784f14035/a918ec2f-377a-3ea2-a627-349057433203",
+        "tree_id": "fa45aaae-30d3-4132-a041-0ea0c59fa4b3",
+        "create_time": "2023-06-18T23:12:58.323+0800",
+        "update_time": "2023-08-08T23:58:39.104+0800",
+        "child_nodes": null
+      },
+      {
+        "id": "06fc1c00-7dd1-3471-bb78-a6c248a7452b",
+        "title": "文献阅读与数学写作* 微积分的创立与发展",
+        "rich_title": "文献阅读与数学写作* 微积分的创立与发展",
+        "description": null,
+        "chapter_type": null,
+        "language": "zh-CN",
+        "custom_properties": {
+          "tree_type": "teachingmaterials"
+        },
+        "node_path": "c2c7161d-82f8-3f1a-917c-c7c784f14035/06fc1c00-7dd1-3471-bb78-a6c248a7452b",
+        "tree_id": "fa45aaae-30d3-4132-a041-0ea0c59fa4b3",
+        "create_time": "2023-06-18T23:12:58.517+0800",
+        "update_time": "2023-08-08T23:58:39.454+0800",
+        "child_nodes": null
+      },
+      {
+        "id": "08766624-fddb-3cd0-a87d-5877c0faf2b3",
+        "title": "小结",
+        "rich_title": "小结",
+        "description": null,
+        "chapter_type": null,
+        "language": "zh-CN",
+        "custom_properties": {
+          "tree_type": "teachingmaterials",
+          "hidden": false
+        },
+        "node_path": "c2c7161d-82f8-3f1a-917c-c7c784f14035/08766624-fddb-3cd0-a87d-5877c0faf2b3",
+        "tree_id": "fa45aaae-30d3-4132-a041-0ea0c59fa4b3",
+        "create_time": "2023-06-18T23:12:58.716+0800",
+        "update_time": "2023-06-18T23:12:58.716+0800",
+        "child_nodes": null
+      },
+      {
+        "id": "2813a974-0eeb-3fa8-801e-3859de4da8d3",
+        "title": "复习参考题5",
+        "rich_title": "复习参考题5",
+        "description": null,
+        "chapter_type": null,
+        "language": "zh-CN",
+        "custom_properties": {
+          "tree_type": "teachingmaterials"
+        },
+        "node_path": "c2c7161d-82f8-3f1a-917c-c7c784f14035/2813a974-0eeb-3fa8-801e-3859de4da8d3",
+        "tree_id": "fa45aaae-30d3-4132-a041-0ea0c59fa4b3",
+        "create_time": "2023-06-18T23:12:58.908+0800",
+        "update_time": "2023-08-08T23:58:39.945+0800",
+        "child_nodes": null
+      }
+    ]
+  }
+]

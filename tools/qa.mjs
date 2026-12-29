@@ -58,6 +58,7 @@ const inPage = () => {
       const pt = c.getPointAt(i / 50).clone().applyMatrix4(t.matrixWorld);
       for (const s of solids) {
         if (s.parent === t || t.parent === s) continue;
+        if (s.userData.qaHollow) continue;          // 中间挖空的池沿：扶手从空的地方伸进水里，包围盒看不出来
         if (!s.geometry.boundingBox) s.geometry.computeBoundingBox();
         const l = s.worldToLocal(pt.clone()), bb = s.geometry.boundingBox, k = 0.0006;
         if (l.x > bb.min.x + k && l.x < bb.max.x - k && l.y > bb.min.y + k && l.y < bb.max.y - k && l.z > bb.min.z + k && l.z < bb.max.z - k) {
@@ -164,7 +165,7 @@ async function check(browser, id) {
   const phone = Math.min(SIZE[0], SIZE[1]) < 600;
   const p = await browser.newPage({ viewport: { width: SIZE[0], height: SIZE[1] }, ...(phone && { screen: { width: SIZE[0], height: SIZE[1] }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 }) });
   // 关掉 Vite 的热更新连接：别人（并行的子任务）改了文件，不会把这个测试页面刷掉
-  await p.addInitScript(() => { window.WebSocket = class { constructor() { this.readyState = 0; } addEventListener() {} removeEventListener() {} send() {} close() {} }; });
+  await p.addInitScript(() => { window.__lbFast = true; window.WebSocket = class { constructor() { this.readyState = 0; } addEventListener() {} removeEventListener() {} send() {} close() {} }; });
   const errs = [];
   p.on('pageerror', (e) => errs.push(e.message));
   p.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resource|WebGL: INVALID/.test(m.text())) errs.push(m.text()); });

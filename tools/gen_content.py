@@ -20,6 +20,7 @@ TITLES = {"wuli-8s": "物理 八年级上册", "wuli-8x": "物理 八年级下�
           "wuli-hs1": "物理 必修第一册", "wuli-hs2": "物理 必修第二册", "wuli-hs3": "物理 必修第三册", "wuli-hsx1": "物理 选择性必修第一册", "wuli-hsx2": "物理 选择性必修第二册", "wuli-hsx3": "物理 选择性必修第三册",
           "huaxue-hs1": "化学 必修第一册", "huaxue-hs2": "化学 必修第二册", "huaxue-hsx1": "化学 选择性必修1", "huaxue-hsx2": "化学 选择性必修2", "huaxue-hsx3": "化学 选择性必修3",
           "shuxue-7s": "数学 七年级上册", "shuxue-8s": "数学 八年级上册", "shuxue-8x": "数学 八年级下册", "shuxue-9s": "数学 九年级上册", "shuxue-7x": "数学 七年级下册",
+          "shuxue-hs1": "数学 必修第一册", "shuxue-hs2": "数学 必修第二册", "shuxue-hsx1": "数学 选择性必修第一册", "shuxue-hsx2": "数学 选择性必修第二册", "shuxue-hsx3": "数学 选择性必修第三册",
           "yingyu-9s": "英语 九年级上册"}
 
 

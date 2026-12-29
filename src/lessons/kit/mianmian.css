@@ -1,0 +1,23 @@
+.mm-lesson .ac-row {
+  font-size: 15px;
+  line-height: 1.36;
+  padding: 1px 4px 1px 8px;
+}
+.mm-lesson .ac-board h4 {
+  margin: 5px 0 0;
+}
+.mm-lesson i {
+  font-family: Georgia, 'Times New Roman', serif;
+}
+.mm-lesson .mm-a {
+  color: #1b7690;
+}
+.mm-lesson .mm-b {
+  color: #98630d;
+}
+.mm-lesson .mm-g {
+  color: #1c7d63;
+}
+.mm-lesson .mm-n {
+  white-space: nowrap;
+}

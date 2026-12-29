@@ -1,3 +1,4 @@
+import { reading } from './pace.js';
 // 实验面板：① 预测 → ② 实验 → ③ 结论（掀开纸片看答案，盖章）。
 // 面板只管流程和样式，具体的控件、数据表由各个实验自己往里填。
 
@@ -74,7 +75,7 @@ export class Panel {
       el.append(h('div', { class: 'p-head' }, h('div', { class: 'p-fig' }, def.fig), h('h2', { class: 'p-title' }, def.title), h('div', { class: 'p-acts' }, h('button', { class: 'p-close', onclick: () => onClose() }, closeText))),
         h('div', { class: 'p-body' }, h('div', { class: 'p-step' }, h('p', { class: 'q ask', html: def.ask }), this.nowEl, this.controlsEl, this.dataEl)));
       const noop = () => {};
-      return { controls: this.controlsEl, data: this.dataEl, status: (msg) => { this.statusEl.innerHTML = msg || ''; }, need: noop, unlock: noop, relock: noop, prediction: () => null, now: this.nowEl, el: this.el, go: noop };
+      return { controls: this.controlsEl, data: this.dataEl, status: (msg) => { this.statusEl.innerHTML = msg || ''; reading(this.statusEl.textContent); }, need: noop, unlock: noop, relock: noop, prediction: () => null, now: this.nowEl, el: this.el, go: noop };
     }
     // 探索模式（高中地理）：和别的活页一样分三步、一样的纸卡和页签——只是第一步是一个生活里的问题（不选答案），第二步动手看，第三步对照课本原文
     const explore = this.explore = def.flow === 'explore';
@@ -177,7 +178,7 @@ export class Panel {
       controls: this.controlsEl,
       notes: this.notesEl,
       data: this.dataEl,
-      status: (msg) => { this.statusEl.innerHTML = msg || ''; },
+      status: (msg) => { this.statusEl.innerHTML = msg || ''; reading(this.statusEl.textContent); },
       ask: (html) => { if (this.askP) this.askP.innerHTML = html; if (this.askMini) this.askMini.innerHTML = html; },          // 换了情境（从地球上别的地方进来）：开头的问题跟着换
       need: (msg) => this.need(msg),
       unlock: () => this.unlock(),

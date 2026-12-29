@@ -218,8 +218,8 @@ export function piece(parent, pts, { color = '#ffffff', back = '#f4f1e8', edge =
 
 // ---------- 字：印在纸上、躺在纸面上的字 ----------
 const texCache = new Map();
-function textTexture(text, { color, font, weight, px, italic, lineH = 1.25 }) {
-  const key = [text, color, font, weight, px, italic].join('|');
+function textTexture(text, { color, font, weight, px, italic, halo, lineH = 1.25 }) {
+  const key = [text, color, font, weight, px, italic, halo].join('|');
   if (texCache.has(key)) return texCache.get(key);
   const lines = String(text).split('\n');
   const c = document.createElement('canvas'), g = c.getContext('2d');
@@ -228,6 +228,7 @@ function textTexture(text, { color, font, weight, px, italic, lineH = 1.25 }) {
   const w = Math.ceil(Math.max(...lines.map((l) => g.measureText(l).width))) + px * 0.5, h = Math.ceil(px * lineH * lines.length + px * 0.3);
   c.width = w; c.height = h;
   g.font = f; g.fillStyle = color; g.textBaseline = 'middle'; g.textAlign = 'center';
+  if (halo) { g.strokeStyle = halo; g.lineWidth = px * 0.3; g.lineJoin = 'round'; lines.forEach((l, i) => g.strokeText(l, w / 2, px * 0.15 + px * lineH * (i + 0.5))); }          // 压在线上的字：垫一圈纸色
   lines.forEach((l, i) => g.fillText(l, w / 2, px * 0.15 + px * lineH * (i + 0.5)));
   const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
   const r = { tex, w, h, px }; texCache.set(key, r); return r;
@@ -236,8 +237,8 @@ function textTexture(text, { color, font, weight, px, italic, lineH = 1.25 }) {
  * 躺在纸面上的字。h：一行字的高度（米）。math: true 用课本里字母的斜体；hand: true 用手写体（铅笔写的批注）。
  * 返回的网格有 at(u, v)、say(text)、fade(o)、turn(a)。
  */
-export function text(parent, str, { h = 0.006, color = INK, math = false, hand = false, weight = 500, y = 0.0004, opacity = 1, order = 8, font = null } = {}) {
-  const opt = { color, font: font || (math ? SERIF : hand ? HAND : KAI), weight: hand ? 400 : weight, px: 96, italic: math };
+export function text(parent, str, { h = 0.006, color = INK, math = false, hand = false, weight = 500, y = 0.0004, opacity = 1, order = 8, font = null, halo = null } = {}) {
+  const opt = { color, halo, font: font || (math ? SERIF : hand ? HAND : KAI), weight: hand ? 400 : weight, px: 96, italic: math };
   const mat = new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, opacity, polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 });
   const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), mat);
   m.rotation.x = -Math.PI / 2; m.renderOrder = order; m.raycast = () => {}; m.userData.noFrame = true;
@@ -295,6 +296,7 @@ export function tweens() {
     to(dur, fn, done) { const t = { dur, fn, done, t: 0 }; list.push(t); fn(0); return t; },
     get busy() { return list.length > 0; },
     clear() { list.length = 0; },
+    drop(t) { const i = list.indexOf(t); if (i >= 0) list.splice(i, 1); },          // 只停这一个
     update(dt) { for (let i = list.length - 1; i >= 0; i--) { const t = list[i]; t.t += dt; const k = Math.min(1, t.t / t.dur); t.fn(k); if (k >= 1) { list.splice(i, 1); t.done?.(); } } },
   };
 }

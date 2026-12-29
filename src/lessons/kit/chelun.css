@@ -1,0 +1,114 @@
+.chelun-page .progress-need:empty {
+  display: none;
+}
+.chelun-board h3 {
+  font: 700 15px/1.5 var(--song);
+  color: #375370;
+  letter-spacing: 0.15em;
+  margin: 15px 0 2px;
+}
+.chelun-board .chelun-line {
+  display: block;
+  width: 100%;
+  padding: 5px 4px 5px 10px;
+  border: 0;
+  border-left: 2px solid #ccab72;
+  background: transparent;
+  text-align: left;
+  font: 15px/1.65 var(--song);
+  color: #46382a;
+  cursor: pointer;
+}
+.chelun-line:hover,
+.chelun-line.selected {
+  background: #eee4d3;
+}
+.chelun-resume {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background: #fbf6ea;
+  color: #24527e;
+  border: 1px solid #b9a688;
+  padding: 6px 12px;
+  margin-bottom: 10px;
+  cursor: pointer;
+}
+.chelun-board {
+  max-height: clamp(125px, 54vh, 530px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #c8b69a transparent;
+}
+.chelun-line .angle {
+  color: #9b5c0b;
+}
+.chelun-line .length {
+  color: #235e9d;
+}
+
+.chelun-line small {
+  display: block;
+  margin-top: 3px;
+  color: #705f4d;
+  font: 13px/1.55 var(--song);
+}
+
+/* The textbook distinguishes an arc from its chord with a cap over both endpoints. */
+.chelun-arc {
+  display: inline-block;
+  position: relative;
+  line-height: 1;
+}
+.chelun-arc::before {
+  content: '';
+  position: absolute;
+  inset: -0.16em 0 auto;
+  height: 0.3em;
+  border-top: 1px solid currentColor;
+  border-radius: 50%;
+}
+
+.chelun-line {
+  animation: chelun-write 360ms ease-out;
+}
+@keyframes chelun-write {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .chelun-line {
+    animation: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .chelun-board {
+    max-height: none;
+    overflow: visible;
+  }
+}
+
+/* The sentence of the moment stays on top while the board scrolls under it. */
+.chelun-page .now {
+  position: sticky;
+  top: -14px;
+  z-index: 2;
+  background: #f7f1e2;
+  padding: 5px 0 3px;
+}
+
+/* The board looks as on every maths page of the series. */
+.chelun-page .chelun-board { display: flex; flex-direction: column; gap: 8px; margin: 4px 0 6px; font: 15px/1.7 "Kaiti SC", "STKaiti", "Songti SC", serif; color: #2b2722; counter-reset: found; max-height: none; overflow: visible; }
+.chelun-page .chelun-board h3 { margin: 6px 0 -4px; padding: 0; border: 0; font: 600 12px/1.3 "PingFang SC", "Hiragino Sans GB", sans-serif; color: #a07a45; letter-spacing: 0.3em; }
+.chelun-page .chelun-board .chelun-line { padding: 3px 8px 3px 6px; font: 15px/1.7 "Kaiti SC", "STKaiti", "Songti SC", serif; color: #2b2722; border: 0; border-left: 3px solid transparent; border-radius: 5px; background: transparent; }
+.chelun-page .chelun-board .chelun-line::before { counter-increment: found; content: counter(found); display: inline-block; min-width: 1.25em; color: #b0532a; font-weight: 700; }
+.chelun-page .chelun-board .chelun-line:last-child,
+.chelun-page .chelun-board .chelun-line.selected { background: rgba(255, 206, 110, 0.34); border-left-color: #d98a2b; }

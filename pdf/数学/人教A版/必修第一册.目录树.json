@@ -1,0 +1,1552 @@
+[
+  {
+    "id": "ce2862c6-d34c-30bf-9c69-c8d0e88d4120",
+    "title": "第一章 集合与常用逻辑用语",
+    "rich_title": "第一章 集合与常用逻辑用语",
+    "description": null,
+    "chapter_type": null,
+    "language": "zh-CN",
+    "custom_properties": {
+      "tree_type": "teachingmaterials"
+    },
+    "node_path": "ce2862c6-d34c-30bf-9c69-c8d0e88d4120",
+    "tree_id": "85c19ef2-23a4-43b6-94dd-8c7898639b5d",
+    "create_time": "2023-06-15T18:59:51.053+0800",
+    "update_time": "2023-06-15T18:59:51.053+0800",
+    "child_nodes": [
+      {
+        "id": "da061f45-ecd3-32c8-95c1-c6712eca4b36",
+        "title": "1.1 集合的概念",
+        "rich_title": "1.1 集合的概念",
+        "description": null,
+        "chapter_type": null,
+        "language": "zh-CN",
+        "custom_properties": {
+          "tree_type": "teachingmaterials",
+          "hidden": false
+        },
+        "node_path": "ce2862c6-d34c-30bf-9c69-c8d0e88d4120/da061f45-ecd3-32c8-95c1-c6712eca4b36",
+        "tree_id": "85c19ef2-23a4-43b6-94dd-8c7898639b5d",
+        "create_time": "2023-06-15T18:59:51.254+0800",
+        "update_time": "2023-06-15T18:59:51.254+0800",
+        "child_nodes": null
+      },
+      {
+        "id": "f639c35b-d263-33eb-95ca-290d327cae5d",
+        "title": "1.2 集合间的基本关系",
+        "rich_title": "1.2 集合间的基本关系",
+        "description": null,
+        "chapter_type": null,
+        "language": "zh-CN",
+        "custom_properties": {
+          "tree_type": "teachingmaterials",
+          "hidden": false
+        },
+        "node_path": "ce2862c6-d34c-30bf-9c69-c8d0e88d4120/f639c35b-d263-33eb-95ca-290d327cae5d",
+        "tree_id": "85c19ef2-23a4-43b6-94dd-8c7898639b5d",
+        "create_time": "2023-06-15T18:59:51.440+0800",
+        "update_time": "2023-06-15T18:59:51.440+0800",
+        "child_nodes": null
+      },
+      {
+        "id": "6c44f44b-6777-3815-906f-fe5e32cb6c28",
+        "title": "1.3 集合的基本运算",
+        "rich_title": "1.3 集合的基本运算",
+        "description": null,
+        "chapter_type": null,
+        "language": "zh-CN",
+        "custom_properties": {
+          "tree_type": "teachingmaterials",
+          "hidden": false
+        },
+        "node_path": "ce2862c6-d34c-30bf-9c69-c8d0e88d4120/6c44f44b-6777-3815-906f-fe5e32cb6c28",
+        "tree_id": "85c19ef2-23a4-43b6-94dd-8c7898639b5d",
+        "create_time": "2023-06-15T18:59:51.629+0800",
+        "update_time": "2023-06-15T18:59:51.629+0800",
+        "child_nodes": [
+          {
+            "id": "6de75609-9faf-3739-90ca-448606aea552",
+            "title": "阅读与思考 集合中元素的个数",
+            "rich_title": "阅读与思考 集合中元素的个数",
+            "description": null,
+            "chapter_type": null,
+            "language": "zh-CN",
+            "custom_properties": {
+              "tree_type": "teachingmaterials"
+            },
+            "node_path": "ce2862c6-d34c-30bf-9c69-c8d0e88d4120/6c44f44b-6777-3815-906f-fe5e32cb6c28/6de75609-9faf-3739-90ca-448606aea552",
+            "tree_id": "85c19ef2-23a4-43b6-94dd-8c7898639b5d",
+            "create_time": "2023-06-15T18:59:51.825+0800",
+            "update_time": "2023-08-08T23:57:47.614+0800",
+            "child_nodes": null
+          }
+        ]
+      },
+      {
+        "id": "2fd760c1-f7b3-387f-8460-34e693fdc94b",
+        "title": "1.4 充分条件与必要条件",
+        "rich_title": "1.4 充分条件与必要条件",
+        "description": null,
+        "chapter_type": null,
+        "language": "zh-CN",
+        "custom_properties": {
+          "tree_type": "teachingmaterials",
+          "hidden": false
+        },
+        "node_path": "ce2862c6-d34c-30bf-9c69-c8d0e88d4120/2fd760c1-f7b3-387f-8460-34e693fdc94b",
+        "tree_id": "85c19ef2-23a4-43b6-94dd-8c7898639b5d",
+        "create_time": "2023-06-15T18:59:52.010+0800",
+        "update_time": "2023-06-15T18:59:52.010+0800",
+        "child_nodes": [
+          {
+            "id": "e85d9b61-4bcc-4210-9cb0-8a23dda288d1",
+            "title": "1.4.1充分条件与必要条件",
+            "rich_title": "1.4.1充分条件与必要条件",
+            "description": null,
+            "chapter_type": null,
+            "language": "zh-CN",
+            "custom_properties": {
+              "tree_type": "teachingmaterials",
+              "hidden": false
+            },
+            "node_path": "ce2862c6-d34c-30bf-9c69-c8d0e88d4120/2fd760c1-f7b3-387f-8460-34e693fdc94b/e85d9b61-4bcc-4210-9cb0-8a23dda288d1",
+            "tree_id": "85c19ef2-23a4-43b6-94dd-8c7898639b5d",
+            "create_time": "2024-07-12T11:15:54.624+0800",
+            "update_time": "2024-07-12T11:15:54.624+0800",
+            "child_nodes": null
+          },
+          {
+            "id": "221dec63-fab7-4126-b9f0-4d0b40e17ccf",
+            "title": "1.4.2 充要条件",
+            "rich_title": "1.4.2 充要条件",
+            "description": null,
+            "chapter_type": null,
+            "language": "zh-CN",
+            "custom_properties": {
+              "tree_type": "teachingmaterials",
+              "hidden": false
+            },
+            "node_path": "ce2862c6-d34c-30bf-9c69-c8d0e88d4120/2fd760c1-f7b3-387f-8460-34e693fdc94b/221dec63-fab7-4126-b9f0-4d0b40e17ccf",
+            "tree_id": "85c19ef2-23a4-43b6-94dd-8c7898639b5d",
+            "create_time": "2024-07-12T11:16:27.471+0800",
+            "update_time": "2024-07-12T11:16:27.471+0800",
+            "child_nodes": null
+          },
+          {
+            "id": "afa08eeb-7355-3e2a-92ac-48125b4d173a",
+            "title": "阅读与思考 几何命题与充分条件、必要条件",
+            "rich_title": "阅读与思考 几何命题与充分条件、必要条件",
+            "description": null,
+            "chapter_type": null,
+            "language": "zh-CN",
+            "custom_properties": {
+              "tree_type": "teachingmaterials"
+            },
+            "node_path": "ce2862c6-d34c-30bf-9c69-c8d0e88d4120/2fd760c1-f7b3-387f-8460-34e693fdc94b/afa08eeb-7355-3e2a-92ac-48125b4d173a",
+            "tree_id": "85c19ef2-23a4-43b6-94dd-8c7898639b5d",
+            "create_time": "2023-06-15T18:59:52.201+0800",
+            "update_time": "2023-08-08T23:57:48.083+0800",
+            "child_nodes": null
+          }
+        ]
+      },
+      {
+        "id": "e0dfdc43-9b4b-35d4-aebd-6a31400f88cc",
+        "title": "1.5 全称量词与存在量词",
+        "rich_title": "1.5 全称量词与存在量词",
+        "description": null,
+        "chapter_type": null,
+        "language": "zh-CN",
+        "custom_properties": {
+          "tree_type": "teachingmaterials",
+          "hidden": false
+        },
+        "node_path": "ce2862c6-d34c-30bf-9c69-c8d0e88d4120/e0dfdc43-9b4b-35d4-aebd-6a31400f88cc",
+        "tree_id": "85c19ef2-23a4-43b6-94dd-8c7898639b5d",
+        "create_time": "2023-06-15T18:59:52.397+0800",
+        "update_time": "2023-06-15T18:59:52.397+0800",
+        "child_nodes": [
+          {
+            "id": "bcb1d7ac-5b77-4870-8bb9-75b9b309123f",
+            "title": "1.5.1全称量词与存在量词",
+            "rich_title": "1.5.1全称量词与存在量词",
+            "description": null,
+            "chapter_type": null,
+            "language": "zh-CN",
+            "custom_properties": {
+              "tree_type": "teachingmaterials",
+              "hidden": false
+            },
+            "node_path": "ce2862c6-d34c-30bf-9c69-c8d0e88d4120/e0dfdc43-9b4b-35d4-aebd-6a31400f88cc/bcb1d7ac-5b77-4870-8bb9-75b9b309123f",
+            "tree_id": "85c19ef2-23a4-43b6-94dd-8c7898639b5d",
+            "create_time": "2024-07-12T11:16:43.712+0800",
+            "update_time": "2024-07-12T11:16:43.712+0800",
+            "child_nodes": null
+          },
+          {
+            "id": "a8b0f1e6-6c83-4f93-8661-fda5fdb5e45a",
+            "title": "1.5.2全称量词命题和存在量词命题的否定",
+            "rich_title": "1.5.2全称量词命题和存在量词命题的否定",
+            "description": null,
+            "chapter_type": null,
+            "language": "zh-CN",
+            "custom_properties": {
+              "tree_type": "teachingmaterials",
+              "hidden": false
+            },
+            "node_path": "ce2862c6-d34c-30bf-9c69-c8d0e88d4120/e0dfdc43-9b4b-35d4-aebd-6a31400f88cc/a8b0f1e6-6c83-4f93-8661-fda5fdb5e45a",
+            "tree_id": "85c19ef2-23a4-43b6-94dd-8c7898639b5d",
+            "create_time": "2024-07-12T11:16:58.119+0800",
+            "update_time": "2025-11-25T15:36:38.262+0800",
+            "child_nodes": null
+          }
+        ]
+      },
+      {
+        "id": "316b954a-4563-3955-9b55-f429bfe22bc2",
+        "title": "小结",
+        "rich_title": "小结",
+        "description": null,
+        "chapter_type": null,
+        "language": "zh-CN",
+        "custom_properties": {
+          "tree_type": "teachingmaterials",
+          "hidden": false
+        },
+        "node_path": "ce2862c6-d34c-30bf-9c69-c8d0e88d4120/316b954a-4563-3955-9b55-f429bfe22bc2",
+        "tree_id": "85c19ef2-23a4-43b6-94dd-8c7898639b5d",
+        "create_time": "2023-06-15T18:59:52.590+0800",
+        "update_time": "2023-06-15T18:59:52.590+0800",
+        "child_nodes": null
+      },
+      {
+        "id": "8e33013a-4827-3ddd-afa2-0d0f5abb9e4b",
+        "title": "复习参考题1",
+        "rich_title": "复习参考题1",
+        "description": null,
+        "chapter_type": null,
+        "language": "zh-CN",
+        "custom_properties": {
+          "tree_type": "teachingmaterials"
+        },
+        "node_path": "ce2862c6-d34c-30bf-9c69-c8d0e88d4120/8e33013a-4827-3ddd-afa2-0d0f5abb9e4b",
+        "tree_id": "85c19ef2-23a4-43b6-94dd-8c7898639b5d",
+        "create_time": "2023-06-15T18:59:52.789+0800",
+        "update_time": "2023-08-08T23:57:48.854+0800",
+        "child_nodes": null
+      }
+    ]
+  },
+  {
+    "id": "30dca018-a2da-3453-9ce8-52ff7ab11358",
+    "title": "第二章 一元二次函数、方程和不等式",
+    "rich_title": "第二章 一元二次函数、方程和不等式",
+    "description": null,
+    "chapter_type": null,
+    "language": "zh-CN",
+    "custom_properties": {
+      "tree_type": "teachingmaterials"
+    },
+    "node_path": "30dca018-a2da-3453-9ce8-52ff7ab11358",
+    "tree_id": "85c19ef2-23a4-43b6-94dd-8c7898639b5d",
+    "create_time": "2023-06-15T18:59:52.982+0800",
+    "update_time": "2023-06-15T18:59:52.982+0800",
+    "child_nodes": [
+      {
+        "id": "b65da993-575b-32bf-bb4e-b072f6ac5b7e",
+        "title": "2.1 等式性质与不等式性质",
+        "rich_title": "2.1 等式性质与不等式性质",
+        "description": null,
+        "chapter_type": null,
+        "language": "zh-CN",
+        "custom_properties": {
+          "tree_type": "teachingmaterials",
+          "hidden": false
+        },
+        "node_path": "30dca018-a2da-3453-9ce8-52ff7ab11358/b65da993-575b-32bf-bb4e-b072f6ac5b7e",
+        "tree_id": "85c19ef2-23a4-43b6-94dd-8c7898639b5d",
+        "create_time": "2023-06-15T18:59:53.172+0800",
+        "update_time": "2023-06-15T18:59:53.172+0800",
+        "child_nodes": null
+      },
+      {
+        "id": "1da397dc-a160-38d3-8ede-e5730ae605fe",
+        "title": "2.2 基本不等式",
+        "rich_title": "2.2 基本不等式",
+        "description": null,
+        "chapter_type": null,
+        "language": "zh-CN",
+        "custom_properties": {
+          "tree_type": "teachingmaterials",
+          "hidden": false
+        },
+        "node_path": "30dca018-a2da-3453-9ce8-52ff7ab11358/1da397dc-a160-38d3-8ede-e5730ae605fe",
+        "tree_id": "85c19ef2-23a4-43b6-94dd-8c7898639b5d",
+        "create_time": "2023-06-15T18:59:53.365+0800",
+        "update_time": "2023-06-15T18:59:53.365+0800",
+        "child_nodes": null
+      },
+      {
+        "id": "f3377f57-bb4f-3932-84d4-9fa2b6c167fc",
+        "title": "2.3 二次函数与一元二次方程、不等式",
+        "rich_title": "2.3 二次函数与一元二次方程、不等式",
+        "description": null,
+        "chapter_type": null,
+        "language": "zh-CN",
+        "custom_properties": {
+          "tree_type": "teachingmaterials",
+          "hidden": false
+        },
+        "node_path": "30dca018-a2da-3453-9ce8-52ff7ab11358/f3377f57-bb4f-3932-84d4-9fa2b6c167fc",
+        "tree_id": "85c19ef2-23a4-43b6-94dd-8c7898639b5d",
+        "create_time": "2023-06-15T18:59:53.552+0800",
+        "update_time": "2023-06-15T18:59:53.552+0800",
+        "child_nodes": null
+      },
+      {
+        "id": "a028c561-6a3e-3946-ba34-a88a43987c53",
+        "title": "小结",
+        "rich_title": "小结",
+        "description": null,
+        "chapter_type": null,
+        "language": "zh-CN",
+        "custom_properties": {
+          "tree_type": "teachingmaterials"
+        },
+        "node_path": "30dca018-a2da-3453-9ce8-52ff7ab11358/a028c561-6a3e-3946-ba34-a88a43987c53",
+        "tree_id": "85c19ef2-23a4-43b6-94dd-8c7898639b5d",
+        "create_time": "2023-06-15T18:59:53.749+0800",
+        "update_time": "2023-08-08T23:57:50.501+0800",
+        "child_nodes": null
+      },
+      {
+        "id": "7ddc95fa-6fae-3eaf-a9eb-52b48de54ae1",
+        "title": "复习参考题2",
+        "rich_title": "复习参考题2",
+        "description": null,
+        "chapter_type": null,
+        "language": "zh-CN",
+        "custom_properties": {
+          "tree_type": "teachingmaterials"
+        },
+        "node_path": "30dca018-a2da-3453-9ce8-52ff7ab11358/7ddc95fa-6fae-3eaf-a9eb-52b48de54ae1",
+        "tree_id": "85c19ef2-23a4-43b6-94dd-8c7898639b5d",
+        "create_time": "2023-06-15T18:59:53.940+0800",
+        "update_time": "2023-08-08T23:57:50.836+0800",
+        "child_nodes": null
+      }
+    ]
+  },
+  {
+    "id": "84e8d6fb-2902-3f32-aa70-4036eadc47b2",
+    "title": "第三章 函数的概念与性质",
+    "rich_title": "第三章 函数的概念与性质",
+    "description": null,
+    "chapter_type": null,
+    "language": "zh-CN",
+    "custom_properties": {
+      "tree_type": "teachingmaterials"
+    },
+    "node_path": "84e8d6fb-2902-3f32-aa70-4036eadc47b2",
+    "tree_id": "85c19ef2-23a4-43b6-94dd-8c7898639b5d",
+    "create_time": "2023-06-15T18:59:54.138+0800",
+    "update_time": "2023-06-15T18:59:54.138+0800",
+    "child_nodes": [
+      {
+        "id": "49c2f7d9-8692-3543-b4f4-57f5828084ec",
+        "title": "3.1 函数的概念及其表示",
+        "rich_title": "3.1 函数的概念及其表示",
+        "description": null,
+        "chapter_type": null,
+        "language": "zh-CN",
+        "custom_properties": {
+          "tree_type": "teachingmaterials"
+        },
+        "node_path": "84e8d6fb-2902-3f32-aa70-4036eadc47b2/49c2f7d9-8692-3543-b4f4-57f5828084ec",
+        "tree_id": "85c19ef2-23a4-43b6-94dd-8c7898639b5d",
+        "create_time": "2023-06-15T18:59:54.331+0800",
+        "update_time": "2023-06-15T18:59:54.331+0800",
+        "child_nodes": [
+          {
+            "id": "8c7be107-dbae-3c6e-ad1f-3ffbb320c341",
+            "title": "3.1.1函数的概念",
+            "rich_title": "3.1.1函数的概念",
+            "description": null,
+            "chapter_type": null,
+            "language": "zh-CN",
+            "custom_properties": {
+              "tree_type": "teachingmaterials",
+              "hidden": false
+            },
+            "node_path": "84e8d6fb-2902-3f32-aa70-4036eadc47b2/49c2f7d9-8692-3543-b4f4-57f5828084ec/8c7be107-dbae-3c6e-ad1f-3ffbb320c341",
+            "tree_id": "85c19ef2-23a4-43b6-94dd-8c7898639b5d",
+            "create_time": "2023-06-15T18:59:54.516+0800",
+            "update_time": "2023-06-15T18:59:54.516+0800",
+            "child_nodes": null
+          },
+          {
+            "id": "910a92a8-9ac1-3ff4-9e48-2e54808640a5",
+            "title": "3.1.2函数的表示法",
+            "rich_title": "3.1.2函数的表示法",
+            "description": null,
+            "chapter_type": null,
+            "language": "zh-CN",
+            "custom_properties": {
+              "tree_type": "teachingmaterials",
+              "hidden": false
+            },
+            "node_path": "84e8d6fb-2902-3f32-aa70-4036eadc47b2/49c2f7d9-8692-3543-b4f4-57f5828084ec/910a92a8-9ac1-3ff4-9e48-2e54808640a5",
+            "tree_id": "85c19ef2-23a4-43b6-94dd-8c7898639b5d",
+            "create_time": "2023-06-15T18:59:54.695+0800",
+            "update_time": "2023-06-15T18:59:54.695+0800",
+            "child_nodes": null
+          },
+          {
+            "id": "a1c5947a-4c18-3b2e-aa8e-8e910bcee09b",
+            "title": "阅读与思考 函数概念的发展历程",
+            "rich_title": "阅读与思考 函数概念的发展历程",
+            "description": null,
+            "chapter_type": null,
+            "language": "zh-CN",
+            "custom_properties": {
+              "tree_type": "teachingmaterials"
+            },
+            "node_path": "84e8d6fb-2902-3f32-aa70-4036eadc47b2/49c2f7d9-8692-3543-b4f4-57f5828084ec/a1c5947a-4c18-3b2e-aa8e-8e910bcee09b",
+            "tree_id": "85c19ef2-23a4-43b6-94dd-8c7898639b5d",
+            "create_time": "2023-06-15T18:59:54.897+0800",
+            "update_time": "2023-08-08T23:57:51.874+0800",
+            "child_nodes": null
+          }
+        ]
+      },
+      {
+        "id": "752c841d-1e91-3084-af62-bba440d228ec",
+        "title": "3.2 函数的基本性质",
+        "rich_title": "3.2 函数的基本性质",
+        "description": null,
+        "chapter_type": null,
+        "language": "zh-CN",
+        "custom_properties": {
+          "tree_type": "teachingmaterials"
+        },
+        "node_path": "84e8d6fb-2902-3f32-aa70-4036eadc47b2/752c841d-1e91-3084-af62-bba440d228ec",
+        "tree_id": "85c19ef2-23a4-43b6-94dd-8c7898639b5d",
+        "create_time": "2023-06-15T18:59:55.094+0800",
+        "update_time": "2023-06-15T18:59:55.094+0800",
+        "child_nodes": [
+          {
+            "id": "cc37b094-edf9-461f-880d-eb6c5b314b14",
+            "title": "3.2.1单调性与最大（小）值",
+            "rich_title": "3.2.1单调性与最大（小）值",
+            "description": null,
+            "chapter_type": null,
+            "language": "zh-CN",
+            "custom_properties": {
+              "tree_type": "teachingmaterials",
+              "hidden": false
+            },
+            "node_path": "84e8d6fb-2902-3f32-aa70-4036eadc47b2/752c841d-1e91-3084-af62-bba440d228ec/cc37b094-edf9-461f-880d-eb6c5b314b14",
+            "tree_id": "85c19ef2-23a4-43b6-94dd-8c7898639b5d",
+            "create_time": "2024-07-12T13:53:10.000+0800",
+            "update_time": "2024-07-12T13:53:10.000+0800",
+            "child_nodes": [
+              {
+                "id": "6fc2603e-00be-37ef-90cb-8e83c5de3e7e",
+                "title": "函数的单调性",
+                "rich_title": "函数的单调性",
+                "description": null,
+                "chapter_type": null,
+                "language": "zh-CN",
+                "custom_properties": {
+                  "tree_type": "teachingmaterials",
+                  "hidden": false
+                },
+                "node_path": "84e8d6fb-2902-3f32-aa70-4036eadc47b2/752c841d-1e91-3084-af62-bba440d228ec/cc37b094-edf9-461f-880d-eb6c5b314b14/6fc2603e-00be-37ef-90cb-8e83c5de3e7e",
+                "tree_id": "85c19ef2-23a4-43b6-94dd-8c7898639b5d",
+                "create_time": "2023-06-15T18:59:55.298+0800",
+                "update_time": "2023-07-07T13:44:41.813+0800",
+                "child_nodes": null
+              },
+              {
+                "id": "988c1dbc-a04b-3d3e-b2a6-f49d8916e2f5",
+                "title": "函数的最大（小）值",
+                "rich_title": "函数的最大（小）值",
+                "description": null,
+                "chapter_type": null,
+                "language": "zh-CN",
+                "custom_properties": {
+                  "tree_type": "teachingmaterials",
+                  "hidden": false
+                },
+                "node_path": "84e8d6fb-2902-3f32-aa70-4036eadc47b2/752c841d-1e91-3084-af62-bba440d228ec/cc37b094-edf9-461f-880d-eb6c5b314b14/988c1dbc-a04b-3d3e-b2a6-f49d8916e2f5",
+                "tree_id": "85c19ef2-23a4-43b6-94dd-8c7898639b5d",
+                "create_time": "2023-06-15T18:59:55.489+0800",
+                "update_time": "2023-07-07T13:44:46.938+0800",
+                "child_nodes": null
+              }
+            ]
+          },
+          {
+            "id": "f04f913c-2a9e-3ac7-b87e-c15e100fd6ed",
+            "title": "3.2.2函数的奇偶性",
+            "rich_title": "3.2.2函数的奇偶性",
+            "description": null,
+            "chapter_type": null,
+            "language": "zh-CN",
+            "custom_properties": {
+              "tree_type": "teachingmaterials",
+              "hidden": false
+            },
+            "node_path": "84e8d6fb-2902-3f32-aa70-4036eadc47b2/752c841d-1e91-3084-af62-bba440d228ec/f04f913c-2a9e-3ac7-b87e-c15e100fd6ed",
+            "tree_id": "85c19ef2-23a4-43b6-94dd-8c7898639b5d",
+            "create_time": "2023-06-15T18:59:55.670+0800",
+            "update_time": "2024-07-12T13:55:22.879+0800",
+            "child_nodes": null
+          },
+          {
+            "id": "f680c6d9-a474-3e9b-9994-a052a63759e0",
+            "title": "函数的基本性质习题课",
+            "rich_title": "函数的基本性质习题课",
+            "description": null,
+            "chapter_type": null,
+            "language": "zh-CN",
+            "custom_properties": {
+              "tree_type": "teachingmaterials",
+              "hidden": false
+            },
+            "node_path": "84e8d6fb-2902-3f32-aa70-4036eadc47b2/752c841d-1e91-3084-af62-bba440d228ec/f680c6d9-a474-3e9b-9994-a052a63759e0",
+            "tree_id": "85c19ef2-23a4-43b6-94dd-8c7898639b5d",
+            "create_time": "2023-06-15T18:59:55.854+0800",
+            "update_time": "2023-07-07T13:44:57.486+0800",
+            "child_nodes": null
+          },
+          {
+            "id": "58bfb1c0-60f2-3fe4-9fb1-984cc7bdc338",
+            "title": "信息技术应用 用计算机绘制函数图象",
+            "rich_title": "信息技术应用 用计算机绘制函数图象",
+            "description": null,
+            "chapter_type": null,
+            "language": "zh-CN",
+            "custom_properties": {
+              "tree_type": "teachingmaterials"
+            },
+            "node_path": "84e8d6fb-2902-3f32-aa70-4036eadc47b2/752c841d-1e91-3084-af62-bba440d228ec/58bfb1c0-60f2-3fe4-9fb1-984cc7bdc338",
+            "tree_id": "85c19ef2-23a4-43b6-94dd-8c7898639b5d",
+            "create_time": "2023-06-15T18:59:56.048+0800",
+            "update_time": "2023-08-08T23:57:53.129+0800",
+            "child_nodes": null
+          }
+        ]
+      },
+      {
+        "id": "53fc2597-c937-3ff6-9b7e-458c1e2b074b",
+        "title": "3.3 幂函数",
+        "rich_title": "3.3 幂函数",
+        "description": null,
+        "chapter_type": null,
+        "language": "zh-CN",
+        "custom_properties": {
+          "tree_type": "teachingmaterials",
+          "hidden": false
+        },
+        "node_path": "84e8d6fb-2902-3f32-aa70-4036eadc47b2/53fc2597-c937-3ff6-9b7e-458c1e2b074b",
+        "tree_id": "85c19ef2-23a4-43b6-94dd-8c7898639b5d",
+        "create_time": "2023-06-15T18:59:56.235+0800",
+        "update_time": "2023-06-15T18:59:56.235+0800",
+        "child_nodes": [
+          {
+            "id": "3cd46df7-a85f-310c-9ac4-fc80a9f989a2",
+            "title": "探究与发现 探究函数y=x+x分之一的图象与性质",
+            "rich_title": "探究与发现 探究函数y=x+x分之一的图象与性质",
+            "description": null,
+            "chapter_type": null,
+            "language": "zh-CN",
+            "custom_properties": {
+              "tree_type": "teachingmaterials"
+            },
+            "node_path": "84e8d6fb-2902-3f32-aa70-4036eadc47b2/53fc2597-c937-3ff6-9b7e-458c1e2b074b/3cd46df7-a85f-310c-9ac4-fc80a9f989a2",
+            "tree_id": "85c19ef2-23a4-43b6-94dd-8c7898639b5d",
+            "create_time": "2023-06-15T18:59:56.420+0800",
+            "update_time": "2023-08-08T23:57:53.634+0800",
+            "child_nodes": null
+          }
+        ]
+      },
+      {
+        "id": "f9263d10-cf70-30ec-8167-9ea29654992e",
+        "title": "3.4 函数的应用（一）",
+        "rich_title": "3.4 函数的应用（一）",
+        "description": null,
+        "chapter_type": null,
+        "language": "zh-CN",
+        "custom_properties": {
+          "tree_type": "teachingmaterials",
+          "hidden": false
+        },
+        "node_path": "84e8d6fb-2902-3f32-aa70-4036eadc47b2/f9263d10-cf70-30ec-8167-9ea29654992e",
+        "tree_id": "85c19ef2-23a4-43b6-94dd-8c7898639b5d",
+        "create_time": "2023-06-15T18:59:56.617+0800",
+        "update_time": "2023-06-15T18:59:56.617+0800",
+        "child_nodes": [
+          {
+            "id": "3d0331fd-3770-3cf8-92ad-e9aa807a6943",
+            "title": "文献阅读与数学写作* 函数的形成与发展",
+            "rich_title": "文献阅读与数学写作* 函数的形成与发展",
+            "description": null,
+            "chapter_type": null,
+            "language": "zh-CN",
+            "custom_properties": {
+              "tree_type": "teachingmaterials"
+            },
+            "node_path": "84e8d6fb-2902-3f32-aa70-4036eadc47b2/f9263d10-cf70-30ec-8167-9ea29654992e/3d0331fd-3770-3cf8-92ad-e9aa807a6943",
+            "tree_id": "85c19ef2-23a4-43b6-94dd-8c7898639b5d",
+            "create_time": "2023-06-15T18:59:56.819+0800",
+            "update_time": "2023-08-08T23:57:54.129+0800",
+            "child_nodes": null
+          }
+        ]
+      },
+      {
+        "id": "ac30d9a0-f619-3ef6-b079-4bc52ea63288",
+        "title": "小结",
+        "rich_title": "小结",
+        "description": null,
+        "chapter_type": null,
+        "language": "zh-CN",
+        "custom_properties": {
+          "tree_type": "teachingmaterials"
+        },
+        "node_path": "84e8d6fb-2902-3f32-aa70-4036eadc47b2/ac30d9a0-f619-3ef6-b079-4bc52ea63288",
+        "tree_id": "85c19ef2-23a4-43b6-94dd-8c7898639b5d",
+        "create_time": "2023-06-15T18:59:57.027+0800",
+        "update_time": "2023-08-08T23:57:54.463+0800",
+        "child_nodes": null
+      },
+      {
+        "id": "e7b4026e-7be2-3884-a305-95c825644799",
+        "title": "复习参考题3",
+        "rich_title": "复习参考题3",
+        "description": null,
+        "chapter_type": null,
+        "language": "zh-CN",
+        "custom_properties": {
+          "tree_type": "teachingmaterials"
+        },
+        "node_path": "84e8d6fb-2902-3f32-aa70-4036eadc47b2/e7b4026e-7be2-3884-a305-95c825644799",
+        "tree_id": "85c19ef2-23a4-43b6-94dd-8c7898639b5d",
+        "create_time": "2023-06-15T18:59:57.220+0800",
+        "update_time": "2023-08-08T23:57:54.814+0800",
+        "child_nodes": null
+      }
+    ]
+  },
+  {
+    "id": "9362491e-4e46-3b0e-9d8f-9b779691fe98",
+    "title": "第四章 指数函数与对数函数",
+    "rich_title": "第四章 指数函数与对数函数",
+    "description": null,
+    "chapter_type": null,
+    "language": "zh-CN",
+    "custom_properties": {
+      "tree_type": "teachingmaterials"
+    },
+    "node_path": "9362491e-4e46-3b0e-9d8f-9b779691fe98",
+    "tree_id": "85c19ef2-23a4-43b6-94dd-8c7898639b5d",
+    "create_time": "2023-06-15T18:59:57.426+0800",
+    "update_time": "2023-06-15T18:59:57.426+0800",
+    "child_nodes": [
+      {
+        "id": "74588d60-06d0-3ea8-8475-5f1eb6d4f8d0",
+        "title": "4.1 指数",
+        "rich_title": "4.1 指数",
+        "description": null,
+        "chapter_type": null,
+        "language": "zh-CN",
+        "custom_properties": {
+          "tree_type": "teachingmaterials",
+          "hidden": false
+        },
+        "node_path": "9362491e-4e46-3b0e-9d8f-9b779691fe98/74588d60-06d0-3ea8-8475-5f1eb6d4f8d0",
+        "tree_id": "85c19ef2-23a4-43b6-94dd-8c7898639b5d",
+        "create_time": "2023-06-15T18:59:57.630+0800",
+        "update_time": "2023-06-15T18:59:57.630+0800",
+        "child_nodes": [
+          {
+            "id": "84d137f5-c369-4e4c-9dbb-0d5617125807",
+            "title": "4.1.1 n次方根与分数指数幂",
+            "rich_title": "4.1.1 n次方根与分数指数幂",
+            "description": null,
+            "chapter_type": null,
+            "language": "zh-CN",
+            "custom_properties": {
+              "tree_type": "teachingmaterials",
+              "hidden": false
+            },
+            "node_path": "9362491e-4e46-3b0e-9d8f-9b779691fe98/74588d60-06d0-3ea8-8475-5f1eb6d4f8d0/84d137f5-c369-4e4c-9dbb-0d5617125807",
+            "tree_id": "85c19ef2-23a4-43b6-94dd-8c7898639b5d",
+            "create_time": "2024-07-12T13:55:52.810+0800",
+            "update_time": "2024-07-12T13:55:52.810+0800",
+            "child_nodes": null
+          },
+          {
+            "id": "fb079a9e-307f-486e-a5fd-86f9c700a749",
+            "title": "4.1.2 无理指数幂及其运算性质",
+            "rich_title": "4.1.2 无理指数幂及其运算性质",
+            "description": null,
+            "chapter_type": null,
+            "language": "zh-CN",
+            "custom_properties": {
+              "tree_type": "teachingmaterials",
+              "hidden": false
+            },
+            "node_path": "9362491e-4e46-3b0e-9d8f-9b779691fe98/74588d60-06d0-3ea8-8475-5f1eb6d4f8d0/fb079a9e-307f-486e-a5fd-86f9c700a749",
+            "tree_id": "85c19ef2-23a4-43b6-94dd-8c7898639b5d",
+            "create_time": "2024-07-12T13:56:06.540+0800",
+            "update_time": "2024-07-12T13:56:06.540+0800",
+            "child_nodes": null
+          }
+        ]
+      },
+      {
+        "id": "ea9cdd42-511b-3b24-bbad-b8d838b9bd9c",
+        "title": "4.2 指数函数",
+        "rich_title": "4.2 指数函数",
+        "description": null,
+        "chapter_type": null,
+        "language": "zh-CN",
+        "custom_properties": {
+          "tree_type": "teachingmaterials",
+          "hidden": false
+        },
+        "node_path": "9362491e-4e46-3b0e-9d8f-9b779691fe98/ea9cdd42-511b-3b24-bbad-b8d838b9bd9c",
+        "tree_id": "85c19ef2-23a4-43b6-94dd-8c7898639b5d",
+        "create_time": "2023-06-15T18:59:57.847+0800",
+        "update_time": "2023-06-15T18:59:57.847+0800",
+        "child_nodes": [
+          {
+            "id": "0944288e-d887-47d3-98b2-927e8846c7e4",
+            "title": "4.2.1 指数函数的概念",
+            "rich_title": "4.2.1 指数函数的概念",
+            "description": null,
+            "chapter_type": null,
+            "language": "zh-CN",
+            "custom_properties": {
+              "tree_type": "teachingmaterials",
+              "hidden": false
+            },
+            "node_path": "9362491e-4e46-3b0e-9d8f-9b779691fe98/ea9cdd42-511b-3b24-bbad-b8d838b9bd9c/0944288e-d887-47d3-98b2-927e8846c7e4",
+            "tree_id": "85c19ef2-23a4-43b6-94dd-8c7898639b5d",
+            "create_time": "2024-07-12T13:56:25.324+0800",
+            "update_time": "2024-07-12T13:56:25.324+0800",
+            "child_nodes": null
+          },
+          {
+            "id": "4db53622-ee0f-3730-adf7-94f29967275b",
+            "title": "阅读与思考 放射性物质的衰减",
+            "rich_title": "阅读与思考 放射性物质的衰减",
+            "description": null,
+            "chapter_type": null,
+            "language": "zh-CN",
+            "custom_properties": {
+              "tree_type": "teachingmaterials"
+            },
+            "node_path": "9362491e-4e46-3b0e-9d8f-9b779691fe98/ea9cdd42-511b-3b24-bbad-b8d838b9bd9c/4db53622-ee0f-3730-adf7-94f29967275b",
+            "tree_id": "85c19ef2-23a4-43b6-94dd-8c7898639b5d",
+            "create_time": "2023-06-15T18:59:58.024+0800",
+            "update_time": "2023-08-08T23:57:55.770+0800",
+            "child_nodes": null
+          },
+          {
+            "id": "f95d1c35-b684-4020-a5e6-27e540d77a4f",
+            "title": "4.2.2 指数函数的图象和性质",
+            "rich_title": "4.2.2 指数函数的图象和性质",
+            "description": null,
+            "chapter_type": null,
+            "language": "zh-CN",
+            "custom_properties": {
+              "tree_type": "teachingmaterials",
+              "hidden": false
+            },
+            "node_path": "9362491e-4e46-3b0e-9d8f-9b779691fe98/ea9cdd42-511b-3b24-bbad-b8d838b9bd9c/f95d1c35-b684-4020-a5e6-27e540d77a4f",
+            "tree_id": "85c19ef2-23a4-43b6-94dd-8c7898639b5d",
+            "create_time": "2024-07-12T13:56:38.046+0800",
+            "update_time": "2024-07-12T13:56:38.046+0800",
+            "child_nodes": null
+          },
+          {
+            "id": "c37e9c0d-ee13-32d7-8419-56035a2bff5f",
+            "title": "信息技术应用 探究指数函数的性质",
+            "rich_title": "信息技术应用 探究指数函数的性质",
+            "description": null,
+            "chapter_type": null,
+            "language": "zh-CN",
+            "custom_properties": {
+              "tree_type": "teachingmaterials"
+            },
+            "node_path": "9362491e-4e46-3b0e-9d8f-9b779691fe98/ea9cdd42-511b-3b24-bbad-b8d838b9bd9c/c37e9c0d-ee13-32d7-8419-56035a2bff5f",
+            "tree_id": "85c19ef2-23a4-43b6-94dd-8c7898639b5d",
+            "create_time": "2023-06-15T18:59:58.220+0800",
+            "update_time": "2023-08-08T23:57:56.130+0800",
+            "child_nodes": null
+          }
+        ]
+      },
+      {
+        "id": "a50a3ac8-81ac-3f59-991f-28f8412736ac",
+        "title": "4.3 对数",
+        "rich_title": "4.3 对数",
+        "description": null,
+        "chapter_type": null,
+        "language": "zh-CN",
+        "custom_properties": {
+          "tree_type": "teachingmaterials",
+          "hidden": false
+        },
+        "node_path": "9362491e-4e46-3b0e-9d8f-9b779691fe98/a50a3ac8-81ac-3f59-991f-28f8412736ac",
+        "tree_id": "85c19ef2-23a4-43b6-94dd-8c7898639b5d",
+        "create_time": "2023-06-15T18:59:58.407+0800",
+        "update_time": "2023-06-15T18:59:58.407+0800",
+        "child_nodes": [
+          {
+            "id": "2fa236a7-3251-4cf9-95bd-5bf2cb3600c3",
+            "title": "4.3.1 对数的概念",
+            "rich_title": "4.3.1 对数的概念",
+            "description": null,
+            "chapter_type": null,
+            "language": "zh-CN",
+            "custom_properties": {
+              "tree_type": "teachingmaterials",
+              "hidden": false
+            },
+            "node_path": "9362491e-4e46-3b0e-9d8f-9b779691fe98/a50a3ac8-81ac-3f59-991f-28f8412736ac/2fa236a7-3251-4cf9-95bd-5bf2cb3600c3",
+            "tree_id": "85c19ef2-23a4-43b6-94dd-8c7898639b5d",
+            "create_time": "2024-07-12T13:57:01.768+0800",
+            "update_time": "2024-07-12T13:57:01.768+0800",
+            "child_nodes": null
+          },
+          {
+            "id": "6eeda44a-2872-40d4-88cd-ca3276050e51",
+            "title": "4.3.2 对数的运算",
+            "rich_title": "4.3.2 对数的运算",
+            "description": null,
+            "chapter_type": null,
+            "language": "zh-CN",
+            "custom_properties": {
+              "tree_type": "teachingmaterials",
+              "hidden": false
+            },
+            "node_path": "9362491e-4e46-3b0e-9d8f-9b779691fe98/a50a3ac8-81ac-3f59-991f-28f8412736ac/6eeda44a-2872-40d4-88cd-ca3276050e51",
+            "tree_id": "85c19ef2-23a4-43b6-94dd-8c7898639b5d",
+            "create_time": "2024-07-12T13:58:41.005+0800",
+            "update_time": "2024-07-12T13:58:41.005+0800",
+            "child_nodes": null
+          },
+          {
+            "id": "e9048813-00c2-3fdc-9a06-8032cf67b975",
+            "title": "阅读与思考 对数的发明",
+            "rich_title": "阅读与思考 对数的发明",
+            "description": null,
+            "chapter_type": null,
+            "language": "zh-CN",
+            "custom_properties": {
+              "tree_type": "teachingmaterials"
+            },
+            "node_path": "9362491e-4e46-3b0e-9d8f-9b779691fe98/a50a3ac8-81ac-3f59-991f-28f8412736ac/e9048813-00c2-3fdc-9a06-8032cf67b975",
+            "tree_id": "85c19ef2-23a4-43b6-94dd-8c7898639b5d",
+            "create_time": "2023-06-15T18:59:58.601+0800",
+            "update_time": "2023-08-08T23:57:56.639+0800",
+            "child_nodes": null
+          }
+        ]
+      },
+      {
+        "id": "5b2421d2-ce86-3a28-9345-cc5476cad28e",
+        "title": "4.4 对数函数",
+        "rich_title": "4.4 对数函数",
+        "description": null,
+        "chapter_type": null,
+        "language": "zh-CN",
+        "custom_properties": {
+          "tree_type": "teachingmaterials"
+        },
+        "node_path": "9362491e-4e46-3b0e-9d8f-9b779691fe98/5b2421d2-ce86-3a28-9345-cc5476cad28e",
+        "tree_id": "85c19ef2-23a4-43b6-94dd-8c7898639b5d",
+        "create_time": "2023-06-15T18:59:58.801+0800",
+        "update_time": "2023-06-15T18:59:58.801+0800",
+        "child_nodes": [
+          {
+            "id": "a2faa661-1ff4-3285-a9bd-5157284852f2",
+            "title": "4.4.1 对数函数的概念",
+            "rich_title": "4.4.1 对数函数的概念",
+            "description": null,
+            "chapter_type": null,
+            "language": "zh-CN",
+            "custom_properties": {
+              "tree_type": "teachingmaterials",
+              "hidden": false
+            },
+            "node_path": "9362491e-4e46-3b0e-9d8f-9b779691fe98/5b2421d2-ce86-3a28-9345-cc5476cad28e/a2faa661-1ff4-3285-a9bd-5157284852f2",
+            "tree_id": "85c19ef2-23a4-43b6-94dd-8c7898639b5d",
+            "create_time": "2023-06-15T18:59:58.999+0800",
+            "update_time": "2024-07-12T13:59:36.510+0800",
+            "child_nodes": null
+          },
+          {
+            "id": "0976e99e-0864-3ac1-a5e3-64556ca3a132",
+            "title": "4.4.2 对数函数的图象和性质",
+            "rich_title": "4.4.2 对数函数的图象和性质",
+            "description": null,
+            "chapter_type": null,
+            "language": "zh-CN",
+            "custom_properties": {
+              "tree_type": "teachingmaterials",
+              "hidden": false
+            },
+            "node_path": "9362491e-4e46-3b0e-9d8f-9b779691fe98/5b2421d2-ce86-3a28-9345-cc5476cad28e/0976e99e-0864-3ac1-a5e3-64556ca3a132",
+            "tree_id": "85c19ef2-23a4-43b6-94dd-8c7898639b5d",
+            "create_time": "2023-06-15T18:59:59.201+0800",
+            "update_time": "2024-07-12T13:59:53.162+0800",
+            "child_nodes": null
+          },
+          {
+            "id": "fe7907dd-44bc-3c68-a8b2-35ad7b6fc58a",
+            "title": "习题课",
+            "rich_title": "习题课",
+            "description": null,
+            "chapter_type": null,
+            "language": "zh-CN",
+            "custom_properties": {
+              "tree_type": "teachingmaterials"
+            },
+            "node_path": "9362491e-4e46-3b0e-9d8f-9b779691fe98/5b2421d2-ce86-3a28-9345-cc5476cad28e/fe7907dd-44bc-3c68-a8b2-35ad7b6fc58a",
+            "tree_id": "85c19ef2-23a4-43b6-94dd-8c7898639b5d",
+            "create_time": "2023-06-15T18:59:59.396+0800",
+            "update_time": "2023-08-08T23:57:57.560+0800",
+            "child_nodes": null
+          },
+          {
+            "id": "1a5cb2e0-c77d-3ff5-85df-f59e1e80e502",
+            "title": "探究与发现 互为反函数的两个函数图象间的关系",
+            "rich_title": "探究与发现 互为反函数的两个函数图象间的关系",
+            "description": null,
+            "chapter_type": null,
+            "language": "zh-CN",
+            "custom_properties": {
+              "tree_type": "teachingmaterials"
+            },
+            "node_path": "9362491e-4e46-3b0e-9d8f-9b779691fe98/5b2421d2-ce86-3a28-9345-cc5476cad28e/1a5cb2e0-c77d-3ff5-85df-f59e1e80e502",
+            "tree_id": "85c19ef2-23a4-43b6-94dd-8c7898639b5d",
+            "create_time": "2023-06-15T18:59:59.792+0800",
+            "update_time": "2023-08-08T23:57:58.105+0800",
+            "child_nodes": null
+          },
+          {
+            "id": "1c0a4cc3-3e5e-3121-8b80-e2faf3082e9f",
+            "title": "4.4.3 不同函数增长的差异",
+            "rich_title": "4.4.3 不同函数增长的差异",
+            "description": null,
+            "chapter_type": null,
+            "language": "zh-CN",
+            "custom_properties": {
+              "tree_type": "teachingmaterials",
+              "hidden": false
+            },
+            "node_path": "9362491e-4e46-3b0e-9d8f-9b779691fe98/5b2421d2-ce86-3a28-9345-cc5476cad28e/1c0a4cc3-3e5e-3121-8b80-e2faf3082e9f",
+            "tree_id": "85c19ef2-23a4-43b6-94dd-8c7898639b5d",
+            "create_time": "2023-06-15T18:59:59.587+0800",
+            "update_time": "2024-07-12T14:00:09.477+0800",
+            "child_nodes": null
+          }
+        ]
+      },
+      {
+        "id": "f829a2c2-659b-3955-88b5-83db50e63f9b",
+        "title": "4.5 函数的应用（二）",
+        "rich_title": "4.5 函数的应用（二）",
+        "description": null,
+        "chapter_type": null,
+        "language": "zh-CN",
+        "custom_properties": {
+          "tree_type": "teachingmaterials"
+        },
+        "node_path": "9362491e-4e46-3b0e-9d8f-9b779691fe98/f829a2c2-659b-3955-88b5-83db50e63f9b",
+        "tree_id": "85c19ef2-23a4-43b6-94dd-8c7898639b5d",
+        "create_time": "2023-06-15T19:00:00.008+0800",
+        "update_time": "2023-06-15T19:00:00.008+0800",
+        "child_nodes": [
+          {
+            "id": "4002958e-7039-3aaa-860f-1a9719bd9320",
+            "title": "4.5.1函数的零点与方程的解",
+            "rich_title": "4.5.1函数的零点与方程的解",
+            "description": null,
+            "chapter_type": null,
+            "language": "zh-CN",
+            "custom_properties": {
+              "tree_type": "teachingmaterials",
+              "hidden": false
+            },
+            "node_path": "9362491e-4e46-3b0e-9d8f-9b779691fe98/f829a2c2-659b-3955-88b5-83db50e63f9b/4002958e-7039-3aaa-860f-1a9719bd9320",
+            "tree_id": "85c19ef2-23a4-43b6-94dd-8c7898639b5d",
+            "create_time": "2023-06-15T19:00:00.189+0800",
+            "update_time": "2023-06-15T19:00:00.189+0800",
+            "child_nodes": null
+          },
+          {
+            "id": "fcd64d02-ec08-3a19-a702-c34ece01c2e1",
+            "title": "4.5.2用二分法求方程的近似解",
+            "rich_title": "4.5.2用二分法求方程的近似解",
+            "description": null,
+            "chapter_type": null,
+            "language": "zh-CN",
+            "custom_properties": {
+              "tree_type": "teachingmaterials",
+              "hidden": false
+            },
+            "node_path": "9362491e-4e46-3b0e-9d8f-9b779691fe98/f829a2c2-659b-3955-88b5-83db50e63f9b/fcd64d02-ec08-3a19-a702-c34ece01c2e1",
+            "tree_id": "85c19ef2-23a4-43b6-94dd-8c7898639b5d",
+            "create_time": "2023-06-15T19:00:00.401+0800",
+            "update_time": "2023-06-15T19:00:00.401+0800",
+            "child_nodes": null
+          },
+          {
+            "id": "6f3af1f6-f30e-39b5-935f-3a9b709edd5e",
+            "title": "阅读与思考 中外历史上的方程求解",
+            "rich_title": "阅读与思考 中外历史上的方程求解",
+            "description": null,
+            "chapter_type": null,
+            "language": "zh-CN",
+            "custom_properties": {
+              "tree_type": "teachingmaterials"
+            },
+            "node_path": "9362491e-4e46-3b0e-9d8f-9b779691fe98/f829a2c2-659b-3955-88b5-83db50e63f9b/6f3af1f6-f30e-39b5-935f-3a9b709edd5e",
+            "tree_id": "85c19ef2-23a4-43b6-94dd-8c7898639b5d",
+            "create_time": "2023-06-15T19:00:00.596+0800",
+            "update_time": "2023-08-08T23:57:58.980+0800",
+            "child_nodes": null
+          },
+          {
+            "id": "52f6c252-f663-369e-8ede-4c5df45fcc76",
+            "title": "4.5.3函数模型的应用",
+            "rich_title": "4.5.3函数模型的应用",
+            "description": null,
+            "chapter_type": null,
+            "language": "zh-CN",
+            "custom_properties": {
+              "tree_type": "teachingmaterials",
+              "hidden": false
+            },
+            "node_path": "9362491e-4e46-3b0e-9d8f-9b779691fe98/f829a2c2-659b-3955-88b5-83db50e63f9b/52f6c252-f663-369e-8ede-4c5df45fcc76",
+            "tree_id": "85c19ef2-23a4-43b6-94dd-8c7898639b5d",
+            "create_time": "2023-06-15T19:00:00.796+0800",
+            "update_time": "2023-06-15T19:00:00.796+0800",
+            "child_nodes": null
+          },
+          {
+            "id": "4fccff09-87e7-39bd-bec2-79b9b068711a",
+            "title": "文献阅读与数学写作* 对数概念的形成与发展",
+            "rich_title": "文献阅读与数学写作* 对数概念的形成与发展",
+            "description": null,
+            "chapter_type": null,
+            "language": "zh-CN",
+            "custom_properties": {
+              "tree_type": "teachingmaterials"
+            },
+            "node_path": "9362491e-4e46-3b0e-9d8f-9b779691fe98/f829a2c2-659b-3955-88b5-83db50e63f9b/4fccff09-87e7-39bd-bec2-79b9b068711a",
+            "tree_id": "85c19ef2-23a4-43b6-94dd-8c7898639b5d",
+            "create_time": "2023-06-15T19:00:00.990+0800",
+            "update_time": "2023-08-08T23:57:59.454+0800",
+            "child_nodes": null
+          }
+        ]
+      },
+      {
+        "id": "25a123a2-0bf2-3d87-b785-2b9b10b7e813",
+        "title": "小结",
+        "rich_title": "小结",
+        "description": null,
+        "chapter_type": null,
+        "language": "zh-CN",
+        "custom_properties": {
+          "tree_type": "teachingmaterials"
+        },
+        "node_path": "9362491e-4e46-3b0e-9d8f-9b779691fe98/25a123a2-0bf2-3d87-b785-2b9b10b7e813",
+        "tree_id": "85c19ef2-23a4-43b6-94dd-8c7898639b5d",
+        "create_time": "2023-06-15T19:00:01.171+0800",
+        "update_time": "2023-08-08T23:57:59.802+0800",
+        "child_nodes": null
+      },
+      {
+        "id": "21a38ad2-be65-3e0e-80ee-eeca7e0111f2",
+        "title": "复习参考题4",
+        "rich_title": "复习参考题4",
+        "description": null,
+        "chapter_type": null,
+        "language": "zh-CN",
+        "custom_properties": {
+          "tree_type": "teachingmaterials"
+        },
+        "node_path": "9362491e-4e46-3b0e-9d8f-9b779691fe98/21a38ad2-be65-3e0e-80ee-eeca7e0111f2",
+        "tree_id": "85c19ef2-23a4-43b6-94dd-8c7898639b5d",
+        "create_time": "2023-06-15T19:00:01.366+0800",
+        "update_time": "2023-08-08T23:58:00.169+0800",
+        "child_nodes": null
+      }
+    ]
+  },
+  {
+    "id": "bddeeada-4844-306b-aeff-8f7cd914331f",
+    "title": "数学建模 建立函数模型解决实际问题",
+    "rich_title": "数学建模 建立函数模型解决实际问题",
+    "description": null,
+    "chapter_type": null,
+    "language": "zh-CN",
+    "custom_properties": {
+      "tree_type": "teachingmaterials",
+      "hidden": false
+    },
+    "node_path": "bddeeada-4844-306b-aeff-8f7cd914331f",
+    "tree_id": "85c19ef2-23a4-43b6-94dd-8c7898639b5d",
+    "create_time": "2023-06-15T19:00:01.565+0800",
+    "update_time": "2023-06-15T19:00:01.565+0800",
+    "child_nodes": null
+  },
+  {
+    "id": "0329d729-d84b-3252-8013-0962376c94fd",
+    "title": "第五章 三角函数",
+    "rich_title": "第五章 三角函数",
+    "description": null,
+    "chapter_type": null,
+    "language": "zh-CN",
+    "custom_properties": {
+      "tree_type": "teachingmaterials"
+    },
+    "node_path": "0329d729-d84b-3252-8013-0962376c94fd",
+    "tree_id": "85c19ef2-23a4-43b6-94dd-8c7898639b5d",
+    "create_time": "2023-06-15T19:00:01.810+0800",
+    "update_time": "2023-06-15T19:00:01.810+0800",
+    "child_nodes": [
+      {
+        "id": "93dc5355-1010-3840-99be-fdecc66a2d95",
+        "title": "5.1 任意角和弧度制",
+        "rich_title": "5.1 任意角和弧度制",
+        "description": null,
+        "chapter_type": null,
+        "language": "zh-CN",
+        "custom_properties": {
+          "tree_type": "teachingmaterials",
+          "hidden": false
+        },
+        "node_path": "0329d729-d84b-3252-8013-0962376c94fd/93dc5355-1010-3840-99be-fdecc66a2d95",
+        "tree_id": "85c19ef2-23a4-43b6-94dd-8c7898639b5d",
+        "create_time": "2023-06-15T19:00:02.007+0800",
+        "update_time": "2023-06-15T19:00:02.007+0800",
+        "child_nodes": [
+          {
+            "id": "fd220eec-d3f0-410f-b0aa-7b752dd1e850",
+            "title": "5.1.1 任意角",
+            "rich_title": "5.1.1 任意角",
+            "description": null,
+            "chapter_type": null,
+            "language": "zh-CN",
+            "custom_properties": {
+              "tree_type": "teachingmaterials",
+              "hidden": false
+            },
+            "node_path": "0329d729-d84b-3252-8013-0962376c94fd/93dc5355-1010-3840-99be-fdecc66a2d95/fd220eec-d3f0-410f-b0aa-7b752dd1e850",
+            "tree_id": "85c19ef2-23a4-43b6-94dd-8c7898639b5d",
+            "create_time": "2024-07-12T14:00:40.859+0800",
+            "update_time": "2024-07-12T14:00:40.859+0800",
+            "child_nodes": null
+          },
+          {
+            "id": "e94024aa-50d6-4446-a3ff-510a540e1b47",
+            "title": "5.1.2 弧度制",
+            "rich_title": "5.1.2 弧度制",
+            "description": null,
+            "chapter_type": null,
+            "language": "zh-CN",
+            "custom_properties": {
+              "tree_type": "teachingmaterials",
+              "hidden": false
+            },
+            "node_path": "0329d729-d84b-3252-8013-0962376c94fd/93dc5355-1010-3840-99be-fdecc66a2d95/e94024aa-50d6-4446-a3ff-510a540e1b47",
+            "tree_id": "85c19ef2-23a4-43b6-94dd-8c7898639b5d",
+            "create_time": "2024-07-12T14:00:57.205+0800",
+            "update_time": "2024-07-12T14:00:57.205+0800",
+            "child_nodes": null
+          }
+        ]
+      },
+      {
+        "id": "c8b99291-f747-372a-b98c-1c1868559454",
+        "title": "5.2 三角函数的概念",
+        "rich_title": "5.2 三角函数的概念",
+        "description": null,
+        "chapter_type": null,
+        "language": "zh-CN",
+        "custom_properties": {
+          "tree_type": "teachingmaterials",
+          "hidden": false
+        },
+        "node_path": "0329d729-d84b-3252-8013-0962376c94fd/c8b99291-f747-372a-b98c-1c1868559454",
+        "tree_id": "85c19ef2-23a4-43b6-94dd-8c7898639b5d",
+        "create_time": "2023-06-15T19:00:02.186+0800",
+        "update_time": "2023-06-15T19:00:02.186+0800",
+        "child_nodes": [
+          {
+            "id": "4e7c3fea-0076-48d8-b79b-5f06c31ce918",
+            "title": "5.2.1 三角函数的概念",
+            "rich_title": "5.2.1 三角函数的概念",
+            "description": null,
+            "chapter_type": null,
+            "language": "zh-CN",
+            "custom_properties": {
+              "tree_type": "teachingmaterials",
+              "hidden": false
+            },
+            "node_path": "0329d729-d84b-3252-8013-0962376c94fd/c8b99291-f747-372a-b98c-1c1868559454/4e7c3fea-0076-48d8-b79b-5f06c31ce918",
+            "tree_id": "85c19ef2-23a4-43b6-94dd-8c7898639b5d",
+            "create_time": "2024-07-12T14:01:15.543+0800",
+            "update_time": "2024-07-12T14:01:15.543+0800",
+            "child_nodes": null
+          },
+          {
+            "id": "008ad6a2-4816-42f7-8f5c-4239f15d23ad",
+            "title": "5.2.2 同角三角函数的基本关系",
+            "rich_title": "5.2.2 同角三角函数的基本关系",
+            "description": null,
+            "chapter_type": null,
+            "language": "zh-CN",
+            "custom_properties": {
+              "tree_type": "teachingmaterials",
+              "hidden": false
+            },
+            "node_path": "0329d729-d84b-3252-8013-0962376c94fd/c8b99291-f747-372a-b98c-1c1868559454/008ad6a2-4816-42f7-8f5c-4239f15d23ad",
+            "tree_id": "85c19ef2-23a4-43b6-94dd-8c7898639b5d",
+            "create_time": "2024-07-12T14:01:28.980+0800",
+            "update_time": "2025-10-27T16:39:01.446+0800",
+            "child_nodes": null
+          },
+          {
+            "id": "8679de13-f5e3-3cb0-b172-063ca1e0ada1",
+            "title": "阅读与思考 三角学与天文学",
+            "rich_title": "阅读与思考 三角学与天文学",
+            "description": null,
+            "chapter_type": null,
+            "language": "zh-CN",
+            "custom_properties": {
+              "tree_type": "teachingmaterials"
+            },
+            "node_path": "0329d729-d84b-3252-8013-0962376c94fd/c8b99291-f747-372a-b98c-1c1868559454/8679de13-f5e3-3cb0-b172-063ca1e0ada1",
+            "tree_id": "85c19ef2-23a4-43b6-94dd-8c7898639b5d",
+            "create_time": "2023-06-15T19:00:02.366+0800",
+            "update_time": "2023-08-08T23:58:01.243+0800",
+            "child_nodes": null
+          }
+        ]
+      },
+      {
+        "id": "8ac1eeb1-2ac0-34ef-8390-b9d534330851",
+        "title": "5.3 诱导公式",
+        "rich_title": "5.3 诱导公式",
+        "description": null,
+        "chapter_type": null,
+        "language": "zh-CN",
+        "custom_properties": {
+          "tree_type": "teachingmaterials",
+          "hidden": false
+        },
+        "node_path": "0329d729-d84b-3252-8013-0962376c94fd/8ac1eeb1-2ac0-34ef-8390-b9d534330851",
+        "tree_id": "85c19ef2-23a4-43b6-94dd-8c7898639b5d",
+        "create_time": "2023-06-15T19:00:02.555+0800",
+        "update_time": "2023-06-15T19:00:02.555+0800",
+        "child_nodes": null
+      },
+      {
+        "id": "e943ea89-cdf6-3a52-8eed-b37666978276",
+        "title": "5.4 三角函数的图象和性质",
+        "rich_title": "5.4 三角函数的图象和性质",
+        "description": null,
+        "chapter_type": null,
+        "language": "zh-CN",
+        "custom_properties": {
+          "tree_type": "teachingmaterials"
+        },
+        "node_path": "0329d729-d84b-3252-8013-0962376c94fd/e943ea89-cdf6-3a52-8eed-b37666978276",
+        "tree_id": "85c19ef2-23a4-43b6-94dd-8c7898639b5d",
+        "create_time": "2023-06-15T19:00:02.752+0800",
+        "update_time": "2023-06-15T19:00:02.752+0800",
+        "child_nodes": [
+          {
+            "id": "d835409c-353b-30d4-b9ef-12cd1f6d87a5",
+            "title": "5.4.1正弦、余弦函数的图象",
+            "rich_title": "5.4.1正弦、余弦函数的图象",
+            "description": null,
+            "chapter_type": null,
+            "language": "zh-CN",
+            "custom_properties": {
+              "tree_type": "teachingmaterials",
+              "hidden": false
+            },
+            "node_path": "0329d729-d84b-3252-8013-0962376c94fd/e943ea89-cdf6-3a52-8eed-b37666978276/d835409c-353b-30d4-b9ef-12cd1f6d87a5",
+            "tree_id": "85c19ef2-23a4-43b6-94dd-8c7898639b5d",
+            "create_time": "2023-06-15T19:00:02.940+0800",
+            "update_time": "2023-06-15T19:00:02.940+0800",
+            "child_nodes": null
+          },
+          {
+            "id": "8af0d507-dfaf-38f8-a321-f413d3c98bee",
+            "title": "5.4.2正弦、余弦函数的性质",
+            "rich_title": "5.4.2正弦、余弦函数的性质",
+            "description": null,
+            "chapter_type": null,
+            "language": "zh-CN",
+            "custom_properties": {
+              "tree_type": "teachingmaterials",
+              "hidden": false
+            },
+            "node_path": "0329d729-d84b-3252-8013-0962376c94fd/e943ea89-cdf6-3a52-8eed-b37666978276/8af0d507-dfaf-38f8-a321-f413d3c98bee",
+            "tree_id": "85c19ef2-23a4-43b6-94dd-8c7898639b5d",
+            "create_time": "2023-06-15T19:00:03.132+0800",
+            "update_time": "2023-06-15T19:00:03.132+0800",
+            "child_nodes": null
+          },
+          {
+            "id": "2a480fb1-dc23-39cd-98ad-97dede66a9b3",
+            "title": "探究与发现 函数y=Asin(ωx+φ)及函数y=Acos(ωx+φ)的周期",
+            "rich_title": "探究与发现 函数y=Asin(ωx+φ)及函数y=Acos(ωx+φ)的周期",
+            "description": null,
+            "chapter_type": null,
+            "language": "zh-CN",
+            "custom_properties": {
+              "tree_type": "teachingmaterials"
+            },
+            "node_path": "0329d729-d84b-3252-8013-0962376c94fd/e943ea89-cdf6-3a52-8eed-b37666978276/2a480fb1-dc23-39cd-98ad-97dede66a9b3",
+            "tree_id": "85c19ef2-23a4-43b6-94dd-8c7898639b5d",
+            "create_time": "2023-06-15T19:00:03.522+0800",
+            "update_time": "2023-08-08T23:58:02.472+0800",
+            "child_nodes": null
+          },
+          {
+            "id": "4fe87731-643c-389d-af1c-29ed6c0ffd01",
+            "title": "探究与发现 利用单位圆的性质研究正弦函数、余弦函数的性质",
+            "rich_title": "探究与发现 利用单位圆的性质研究正弦函数、余弦函数的性质",
+            "description": null,
+            "chapter_type": null,
+            "language": "zh-CN",
+            "custom_properties": {
+              "tree_type": "teachingmaterials"
+            },
+            "node_path": "0329d729-d84b-3252-8013-0962376c94fd/e943ea89-cdf6-3a52-8eed-b37666978276/4fe87731-643c-389d-af1c-29ed6c0ffd01",
+            "tree_id": "85c19ef2-23a4-43b6-94dd-8c7898639b5d",
+            "create_time": "2023-06-15T19:00:03.712+0800",
+            "update_time": "2023-08-08T23:58:02.820+0800",
+            "child_nodes": null
+          },
+          {
+            "id": "1533c69d-2371-36b6-859e-f36b2524ca27",
+            "title": "5.4.3正切函数的性质与图象",
+            "rich_title": "5.4.3正切函数的性质与图象",
+            "description": null,
+            "chapter_type": null,
+            "language": "zh-CN",
+            "custom_properties": {
+              "tree_type": "teachingmaterials",
+              "hidden": false
+            },
+            "node_path": "0329d729-d84b-3252-8013-0962376c94fd/e943ea89-cdf6-3a52-8eed-b37666978276/1533c69d-2371-36b6-859e-f36b2524ca27",
+            "tree_id": "85c19ef2-23a4-43b6-94dd-8c7898639b5d",
+            "create_time": "2023-06-15T19:00:03.330+0800",
+            "update_time": "2023-06-15T19:00:03.330+0800",
+            "child_nodes": null
+          }
+        ]
+      },
+      {
+        "id": "f78745b8-c06f-3097-ac3c-80cb28efe0b0",
+        "title": "5.5 三角恒等变换",
+        "rich_title": "5.5 三角恒等变换",
+        "description": null,
+        "chapter_type": null,
+        "language": "zh-CN",
+        "custom_properties": {
+          "tree_type": "teachingmaterials"
+        },
+        "node_path": "0329d729-d84b-3252-8013-0962376c94fd/f78745b8-c06f-3097-ac3c-80cb28efe0b0",
+        "tree_id": "85c19ef2-23a4-43b6-94dd-8c7898639b5d",
+        "create_time": "2023-06-15T19:00:03.945+0800",
+        "update_time": "2023-06-15T19:00:03.945+0800",
+        "child_nodes": [
+          {
+            "id": "2e84b08d-c92a-327c-8171-cb5b47a85296",
+            "title": "5.5.1两角和与差的正弦、余弦和正切公式",
+            "rich_title": "5.5.1两角和与差的正弦、余弦和正切公式",
+            "description": null,
+            "chapter_type": null,
+            "language": "zh-CN",
+            "custom_properties": {
+              "tree_type": "teachingmaterials",
+              "hidden": false
+            },
+            "node_path": "0329d729-d84b-3252-8013-0962376c94fd/f78745b8-c06f-3097-ac3c-80cb28efe0b0/2e84b08d-c92a-327c-8171-cb5b47a85296",
+            "tree_id": "85c19ef2-23a4-43b6-94dd-8c7898639b5d",
+            "create_time": "2023-06-15T19:00:04.135+0800",
+            "update_time": "2023-06-15T19:00:04.135+0800",
+            "child_nodes": null
+          },
+          {
+            "id": "84a29a8e-5d2d-38d8-a476-72a49004a517",
+            "title": "信息技术应用 利用信息技术制作三角函数表",
+            "rich_title": "信息技术应用 利用信息技术制作三角函数表",
+            "description": null,
+            "chapter_type": null,
+            "language": "zh-CN",
+            "custom_properties": {
+              "tree_type": "teachingmaterials"
+            },
+            "node_path": "0329d729-d84b-3252-8013-0962376c94fd/f78745b8-c06f-3097-ac3c-80cb28efe0b0/84a29a8e-5d2d-38d8-a476-72a49004a517",
+            "tree_id": "85c19ef2-23a4-43b6-94dd-8c7898639b5d",
+            "create_time": "2023-06-15T19:00:04.542+0800",
+            "update_time": "2023-08-08T23:58:03.729+0800",
+            "child_nodes": null
+          },
+          {
+            "id": "cdf5282d-ad25-33fa-adc0-59699794fcce",
+            "title": "5.5.2简单的三角恒等变换",
+            "rich_title": "5.5.2简单的三角恒等变换",
+            "description": null,
+            "chapter_type": null,
+            "language": "zh-CN",
+            "custom_properties": {
+              "tree_type": "teachingmaterials",
+              "hidden": false
+            },
+            "node_path": "0329d729-d84b-3252-8013-0962376c94fd/f78745b8-c06f-3097-ac3c-80cb28efe0b0/cdf5282d-ad25-33fa-adc0-59699794fcce",
+            "tree_id": "85c19ef2-23a4-43b6-94dd-8c7898639b5d",
+            "create_time": "2023-06-15T19:00:04.345+0800",
+            "update_time": "2023-06-15T19:00:04.345+0800",
+            "child_nodes": null
+          }
+        ]
+      },
+      {
+        "id": "dc855afb-f4a9-3895-a7ce-d620f5768713",
+        "title": "5.6 函数y=Asin(ωx+φ)",
+        "rich_title": "5.6 函数y=Asin(ωx+φ)",
+        "description": null,
+        "chapter_type": null,
+        "language": "zh-CN",
+        "custom_properties": {
+          "tree_type": "teachingmaterials",
+          "hidden": false
+        },
+        "node_path": "0329d729-d84b-3252-8013-0962376c94fd/dc855afb-f4a9-3895-a7ce-d620f5768713",
+        "tree_id": "85c19ef2-23a4-43b6-94dd-8c7898639b5d",
+        "create_time": "2023-06-15T19:00:04.749+0800",
+        "update_time": "2023-06-15T19:00:04.749+0800",
+        "child_nodes": [
+          {
+            "id": "a19456b3-a927-42fb-b484-1a2b2428ccb8",
+            "title": "5.6.1 匀速圆周运动的数学模型",
+            "rich_title": "5.6.1 匀速圆周运动的数学模型",
+            "description": null,
+            "chapter_type": null,
+            "language": "zh-CN",
+            "custom_properties": {
+              "tree_type": "teachingmaterials",
+              "hidden": false
+            },
+            "node_path": "0329d729-d84b-3252-8013-0962376c94fd/dc855afb-f4a9-3895-a7ce-d620f5768713/a19456b3-a927-42fb-b484-1a2b2428ccb8",
+            "tree_id": "85c19ef2-23a4-43b6-94dd-8c7898639b5d",
+            "create_time": "2024-07-12T14:01:54.487+0800",
+            "update_time": "2024-07-12T14:01:54.487+0800",
+            "child_nodes": null
+          },
+          {
+            "id": "a09f7788-de96-449f-9dbe-870439e80e61",
+            "title": "5.6.2 函数y=Asin(ωx+φ)的图象",
+            "rich_title": "5.6.2 函数y=Asin(ωx+φ)的图象",
+            "description": null,
+            "chapter_type": null,
+            "language": "zh-CN",
+            "custom_properties": {
+              "tree_type": "teachingmaterials",
+              "hidden": false
+            },
+            "node_path": "0329d729-d84b-3252-8013-0962376c94fd/dc855afb-f4a9-3895-a7ce-d620f5768713/a09f7788-de96-449f-9dbe-870439e80e61",
+            "tree_id": "85c19ef2-23a4-43b6-94dd-8c7898639b5d",
+            "create_time": "2024-07-12T14:02:08.456+0800",
+            "update_time": "2024-07-12T14:02:08.456+0800",
+            "child_nodes": null
+          }
+        ]
+      },
+      {
+        "id": "6cef88bb-8a29-3979-9f7a-715c67658248",
+        "title": "5.7 三角函数的应用",
+        "rich_title": "5.7 三角函数的应用",
+        "description": null,
+        "chapter_type": null,
+        "language": "zh-CN",
+        "custom_properties": {
+          "tree_type": "teachingmaterials",
+          "hidden": false
+        },
+        "node_path": "0329d729-d84b-3252-8013-0962376c94fd/6cef88bb-8a29-3979-9f7a-715c67658248",
+        "tree_id": "85c19ef2-23a4-43b6-94dd-8c7898639b5d",
+        "create_time": "2023-06-15T19:00:04.937+0800",
+        "update_time": "2023-06-15T19:00:04.937+0800",
+        "child_nodes": [
+          {
+            "id": "0afb75a7-2a71-3125-8cf0-3666d5cb30a3",
+            "title": "阅读与思考 振幅、周期、频率、相位",
+            "rich_title": "阅读与思考 振幅、周期、频率、相位",
+            "description": null,
+            "chapter_type": null,
+            "language": "zh-CN",
+            "custom_properties": {
+              "tree_type": "teachingmaterials"
+            },
+            "node_path": "0329d729-d84b-3252-8013-0962376c94fd/6cef88bb-8a29-3979-9f7a-715c67658248/0afb75a7-2a71-3125-8cf0-3666d5cb30a3",
+            "tree_id": "85c19ef2-23a4-43b6-94dd-8c7898639b5d",
+            "create_time": "2023-06-15T19:00:05.126+0800",
+            "update_time": "2023-08-08T23:58:04.425+0800",
+            "child_nodes": null
+          }
+        ]
+      },
+      {
+        "id": "eec8199a-52bf-3cb9-a71b-36842d9e2294",
+        "title": "小结",
+        "rich_title": "小结",
+        "description": null,
+        "chapter_type": null,
+        "language": "zh-CN",
+        "custom_properties": {
+          "tree_type": "teachingmaterials"
+        },
+        "node_path": "0329d729-d84b-3252-8013-0962376c94fd/eec8199a-52bf-3cb9-a71b-36842d9e2294",
+        "tree_id": "85c19ef2-23a4-43b6-94dd-8c7898639b5d",
+        "create_time": "2023-06-15T19:00:05.325+0800",
+        "update_time": "2023-08-08T23:58:04.797+0800",
+        "child_nodes": null
+      },
+      {
+        "id": "12f3a194-a6f5-3153-b8dc-0cf10a55f821",
+        "title": "复习参考题5",
+        "rich_title": "复习参考题5",
+        "description": null,
+        "chapter_type": null,
+        "language": "zh-CN",
+        "custom_properties": {
+          "tree_type": "teachingmaterials"
+        },
+        "node_path": "0329d729-d84b-3252-8013-0962376c94fd/12f3a194-a6f5-3153-b8dc-0cf10a55f821",
+        "tree_id": "85c19ef2-23a4-43b6-94dd-8c7898639b5d",
+        "create_time": "2023-06-15T19:00:05.520+0800",
+        "update_time": "2023-08-08T23:58:05.151+0800",
+        "child_nodes": null
+      }
+    ]
+  }
+]

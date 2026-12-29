@@ -1,0 +1,28 @@
+.qd-board { font: 16px/1.55 'Kaiti SC','STKaiti','Songti SC',serif; color: #343a32; }
+.qd-board p { margin: .52em 0; }
+.qd-ledger h4 { margin: 8px 0 2px; padding-bottom: 3px; font-size: 16px; border-bottom: 1px solid #c6a18c; color: #98523b; }
+.qd-three h4 { color: #267866; border-color: #a8b9a7; }
+.qd-board button { font: inherit; text-align: left; border: 0; }
+.qd-row { display: block; width: 100%; padding: 3px 0; color: inherit; background: transparent; }
+.qd-row.current { color: #765520; background: #dcb96c37; }
+.qd-board.complete .qd-row { cursor: pointer; }
+.qd-detail { padding: 4px 0; color: #345e54; }
+.qd-detail:empty { display: none; }
+.qd-answer { color: #324c41; padding: .3em 0; font-weight: 600; }
+.qd-board .qd-again { padding: 5px 14px; border: 1px solid #b99b6c; border-radius: 4px; background: #efe2c4; cursor: pointer; }
+.qd-board [hidden] { display: none; }
+.qd-now { position: sticky; top: -12px; background: #f8f2e4; z-index: 1; }
+.qd-guiding .math-action-cue { margin-top: -28px; }
+@media (min-width: 760px) {
+  .qd-guiding .math-action-cue.qd-hint-right { transform: translate(44px,-70%); margin-top: 0; }
+  .qd-guiding .math-action-cue.qd-hint-left { transform: translate(calc(-100% - 44px),-70%); margin-top: 0; }
+}
+.qd-guiding .math-action-cue[aria-hidden="true"] { transition: none; }
+
+/* The board looks as on every maths page of the series. */
+.qd-board .qd-ledger { margin: 4px 0 6px; font: 15px/1.7 "Kaiti SC", "STKaiti", "Songti SC", serif; color: #2b2722; counter-reset: found;  }
+.qd-board .qd-ledger h4 { margin: 6px 0 -4px; padding: 0; border: 0; font: 600 12px/1.3 "PingFang SC", "Hiragino Sans GB", sans-serif; color: #a07a45; letter-spacing: 0.3em; }
+.qd-board .qd-ledger .qd-row { padding: 3px 8px 3px 6px; font: 15px/1.7 "Kaiti SC", "STKaiti", "Songti SC", serif; color: #2b2722; border: 0; border-left: 3px solid transparent; border-radius: 5px; background: transparent; }
+.qd-board .qd-ledger .qd-row::before { counter-increment: found; content: counter(found); display: inline-block; min-width: 1.25em; color: #b0532a; font-weight: 700; }
+.qd-board .qd-ledger .qd-row.current { background: rgba(255, 206, 110, 0.34); border-left-color: #d98a2b; }
+.qd-board .qd-ledger section { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }

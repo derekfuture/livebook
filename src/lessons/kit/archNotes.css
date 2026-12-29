@@ -1,0 +1,22 @@
+.ac-board { font: 16px/1.65 "Kaiti SC","STKaiti","Songti SC",serif; color:#352b21; }
+.ac-board h4 { margin:12px 0 3px; font:600 12px/1.5 "PingFang SC",sans-serif; letter-spacing:.18em; color:#856c4a; }
+.ac-row { display:block; text-align:left; width:100%; background:transparent; border:0; border-left:2px solid #c7b899; padding:3px 8px; color:inherit; font:inherit; cursor:default; }
+.ac-row:last-child,.ac-row.selected { background:#e9d9b677; border-color:#b0803b; }
+.ac-board.complete button,.ac-choices button { cursor:pointer; }
+.ac-g {color:#c98600;} .ac-b {color:#2589b0;}
+.ac-fr {display:inline-flex;flex-direction:column;align-items:stretch;vertical-align:middle;text-align:center;font:inherit;font-size:.83em;line-height:1.1;margin:0 .12em;}
+.ac-fr span:first-child {border-bottom:1px solid currentColor;}
+.ac-choices {margin:14px 0;display:flex;flex-wrap:wrap;gap:6px;}
+.ac-choices[hidden]{display:none;}
+.ac-choices button {border:1px solid #c9b792;background:transparent;border-radius:3px;color:#625039;font:inherit;padding:3px 6px;}
+.ac-lesson .now {position:sticky;top:-14px;z-index:1;background:#f7f1e2;padding:5px 0 3px;}
+
+.ac-root {display:inline-flex;align-items:stretch;vertical-align:middle;white-space:nowrap;line-height:1.2;}
+.ac-root svg {width:.55em;height:auto;flex:none;overflow:visible;fill:none;stroke:currentColor;stroke-width:1.2;}
+.ac-root svg path {vector-effect:non-scaling-stroke;}
+.ac-root .ac-rt {border-top:1.2px solid currentColor;padding:2px 2px 0 1px;}
+
+/* On a phone the 反馈 button keeps its icon only, so that it never covers the sentence under the figure. */
+@media (max-width: 760px) {
+  body.math-page #viewctl .feedback-entry { width: 38px; min-width: 38px; padding: 0; font-size: 0; gap: 0; }
+}

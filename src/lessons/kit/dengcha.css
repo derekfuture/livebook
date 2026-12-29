@@ -1,0 +1,35 @@
+.dc-lesson .ac-row {
+  font-size: 15.5px;
+  line-height: 1.42;
+}
+.dc-lesson .ac-row sub,
+.dc-lesson .status sub {
+  font-size: 0.68em;
+  line-height: 0;
+}
+.dc-lesson .ac-row i {
+  font-family: Georgia, 'Times New Roman', serif;
+}
+.dc-lesson .ac-fr {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 0.92em;
+  line-height: 1.1;
+}
+.dc-lesson .dc-eq {
+  white-space: nowrap;
+}
+.dc-lesson .dc-g {
+  color: #98630d;
+}
+.dc-lesson .dc-b {
+  color: #1b7690;
+}
+.dc-lesson .dc-t {
+  color: #1a7a62;
+}
+.dc-lesson .ac-fr > span:first-child {
+  padding-bottom: 3px;
+}
+.dc-lesson .ac-board h4 {
+  margin-top: 7px;
+}

@@ -1,0 +1,97 @@
+{
+  "id": "shuxue-hsx2",
+  "title": "数学 选择性必修第二册",
+  "publisher": "人民教育出版社",
+  "pageCount": 114,
+  "pageSize": [
+    595.275,
+    841.89
+  ],
+  "pageOffset": 4,
+  "chapters": [
+    {
+      "title": "第四章 数列",
+      "page": 5,
+      "sections": [
+        {
+          "title": "4.1 数列的概念",
+          "page": 6
+        },
+        {
+          "title": "阅读与思考 斐波那契数列",
+          "page": 14
+        },
+        {
+          "title": "4.2 等差数列",
+          "page": 16
+        },
+        {
+          "title": "4.3 等比数列",
+          "page": 31
+        },
+        {
+          "title": "阅读与思考 中国古代数学家求数列和的方法",
+          "page": 46
+        },
+        {
+          "title": "合情推理和演绎推理",
+          "page": null
+        },
+        {
+          "title": "直接证明与间接证明",
+          "page": null
+        },
+        {
+          "title": "4.4*数学归纳法",
+          "page": null
+        },
+        {
+          "title": "小结",
+          "page": null
+        },
+        {
+          "title": "复习参考题4",
+          "page": null
+        }
+      ]
+    },
+    {
+      "title": "第五章 一元函数的导数及其应用",
+      "page": 62,
+      "sections": [
+        {
+          "title": "5.1 导数的概念及其意义",
+          "page": 63
+        },
+        {
+          "title": "5.2 导数的运算",
+          "page": 76
+        },
+        {
+          "title": "探究与发现 牛顿法——用导数方法求方程的近似解",
+          "page": null
+        },
+        {
+          "title": "5.3 导数在研究函数中的应用",
+          "page": 88
+        },
+        {
+          "title": "信息技术应用 图形技术与函数性质",
+          "page": 104
+        },
+        {
+          "title": "文献阅读与数学写作* 微积分的创立与发展",
+          "page": 105
+        },
+        {
+          "title": "小结",
+          "page": null
+        },
+        {
+          "title": "复习参考题5",
+          "page": null
+        }
+      ]
+    }
+  ]
+}
