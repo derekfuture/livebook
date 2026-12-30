@@ -56,6 +56,9 @@ try {
     assert.ok(await contact.isVisible());
     assert.equal(await contact.evaluate(el => getComputedStyle(el).textDecorationLine), 'none');
     assert.equal(await contact.evaluate(el => getComputedStyle(el).fontWeight), await footer.evaluate(el => getComputedStyle(el).fontWeight));
+    const club = footer.getByRole('link', { name: '我想做一个社群' });
+    assert.ok(await club.isVisible());
+    assert.equal(await club.getAttribute('href'), 'https://derekfuture.club/community/');
     assert.ok(await footer.locator('.feedback-entry svg').isVisible());
     if (FEATURES.offline) assert.ok(await footer.locator('button.home-offline svg').isVisible());
     console.log(`${width}×${height}：${subjects.join('、')}，${ids.length} 册封面就绪`);

@@ -1248,6 +1248,14 @@ body:not(.mood) .home-link:hover, body:not(.mood) .home-line .feedback-entry:hov
 .home-line .author-chip small { display: none; }
 .home-line .author-chip:hover b { color: #fff3d6; text-decoration: underline; text-underline-offset: 4px; }
 .home-line .author-qr { text-shadow: none; left: -6px; bottom: calc(100% + 12px); }
+/* 社群：和旁边的字一样大，只亮一点，下面一道红笔 */
+.home-club { position: relative; color: #f7ead0; }
+.home-line .home-club:hover { text-decoration: none; }
+.home-club svg { position: absolute; left: -3px; bottom: -4px; width: calc(100% + 6px); height: 8px; overflow: visible; fill: none; stroke: #e0714f; stroke-width: 1.9; stroke-linecap: round; pointer-events: none; }
+.home-club path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: club-draw .8s 1.2s cubic-bezier(.5,.05,.3,1) forwards; }
+.home-club.drawn path { animation: none; stroke-dashoffset: 0; }
+@keyframes club-draw { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .home-club path { animation: none; stroke-dashoffset: 0; } }
 /* 交流群：书桌上的一张便条，和“从这里开始”那几张同一种纸、同一种楷体。正面写话，翻过来是二维码。
    在入口正上方；手机上入口在右半边，便条右对齐免得出屏。底下的 ::after 接住便条和入口之间的空，鼠标移上去点按钮时不会收起 */
 .home-group .author-qr { width: 258px; padding: 0; background: none; box-shadow: none; perspective: 1100px; text-align: left; filter: drop-shadow(0 6px 10px rgba(20,12,4,.32)); }
@@ -1295,6 +1303,9 @@ body.mood .home-overview { color: #f1e6cc; text-shadow: 0 1px 8px rgba(0,0,0,.4)
   .home-foot { right: 12px; bottom: max(56px, env(safe-area-inset-bottom)); }
 }
 
+/* 窄手机：第二行有四项，收起两个小图标 */
+@media (max-width: 389px) { .home-line .feedback-entry, .home-line .home-offline { gap: 0; } .home-line .feedback-entry svg, .home-line .home-offline svg { display: none; } }
+
 /* 手机首页（作者 2026-11-10：上下的界面太大，书桌只剩中间一小块）：标题、标语、活页总览排一行，搜索框矮一点；
    便签缩成两张小条（一行标题、一行出处）；底部联系方式与常用操作分两行 */
 @media (max-width: 760px) {
@@ -1325,6 +1336,7 @@ body.mood .home-overview { color: #f1e6cc; text-shadow: 0 1px 8px rgba(0,0,0,.4)
   .home-line .home-sep { margin: 0 6px; }
   .home-foot { bottom: calc(150px + env(safe-area-inset-bottom)); }
 }
+@media (max-width: 345px) { .home-line { font-size: 11px; } .home-sep { margin: 0 5px; } }          /* 最窄的老手机：字和间隔都小一点，四项排得下 */
 
 /* 轻量引导（src/ui/tips.js）：贴在右下角按钮左边的小纸条；“?”点开的操作说明卡 */
 .tip-slip { position: fixed; z-index: 40; max-width: min(330px, calc(100vw - 96px)); padding: 9px 13px 10px; box-sizing: border-box; background: #fdf3c4; color: #3a3f4e; border-radius: 2px;
