@@ -155,8 +155,9 @@ export default {
       },
       invert(v = 1) {
         ensureSound();
+        // 顺序和实际一致：先熄灯，再塞瓶塞（灯亮着时瓶塞也塞不上）
+        if (v && S.lamp) return status('先<b>熄灭酒精灯</b>（点一下酒精灯），等水不沸腾了，塞上瓶塞，才能把烧瓶倒过来。');
         if (v && S.plug !== 'in') return status('不塞上瓶塞就倒过来，水会全流出来。先把<b>瓶塞</b>拖到瓶口。');
-        if (v && S.lamp) return status('先熄灭酒精灯。');
         S.uTo = v;
       },
       pour(on) {
@@ -189,7 +190,8 @@ export default {
         // 靠近瓶口就轻轻吸过去对准，松手就塞上；离得远松手，瓶塞回到桌上
         dropzones: [{ name: '瓶口', position: mouthSeen, radius: 0.03, enabled: () => S.u < 0.02, onDrop: () => A.plugIn() }],
         onEnd: () => { if (S.plug !== 'in') { S.plug = 'table'; plug.position.copy(PLUG_HOME); } } },
-      { obj: pick, plane: 'xy', offset: 0, hint: () => (S.u < 0.5 ? '按住往右拖：把烧瓶倒过来' : '往左拖：正过来'),
+      // 还倒不了的时候，提示说先做什么（以前一直写“往右拖”，拖了却不动，反馈 137）
+      { obj: pick, plane: 'xy', offset: 0, hint: () => (S.u >= 0.5 ? '往左拖：正过来' : S.lamp ? '先熄灭酒精灯、塞上瓶塞，才能倒过来' : S.plug !== 'in' ? '先塞上瓶塞，才能倒过来' : '按住往右拖：把烧瓶倒过来'),
         onStart: (p) => { S.drag0 = p ? { x: p.x, u: S.u } : null; S.dragging = false; },
         onDrag: (p) => {
           if (!S.drag0) return;
@@ -359,7 +361,7 @@ export default {
         const tb = tBoil(S.P);
         W.out.set('T', S.T, 1); W.out.set('b', tb, 1); W.out.set('p', S.P, 0);
         // 进度
-        if (!S.lamp && S.b < 0.03 && S.u < 0.02 && !S.seen.has('stop')) { S.quietT += dt; if (S.quietT > 1) { S.seen.add('stop'); W.goal.done('stop'); S.T0 = S.T; status('拿开热源，水<b>停止沸腾</b>了（水温略低于 100 ℃）。现在<b>迅速塞上瓶塞</b>：把桌上的瓶塞拖到瓶口。'); } }
+        if (!S.lamp && S.b < 0.03 && S.u < 0.02 && !S.seen.has('stop')) { S.quietT += dt; if (S.quietT > 1) { S.seen.add('stop'); W.goal.done('stop'); S.T0 = S.T; status(S.plug === 'in' ? '拿开热源，水<b>停止沸腾</b>了（水温略低于 100 ℃）。瓶塞已经塞上了：<b>按住烧瓶往右拖</b>，把它倒过来。' : '拿开热源，水<b>停止沸腾</b>了（水温略低于 100 ℃）。现在<b>迅速塞上瓶塞</b>：把桌上的瓶塞拖到瓶口。'); } }
         if (S.u > 0.99 && S.plug === 'in' && !S.seen.has('cork')) { S.seen.add('cork'); W.goal.done('cork'); status('烧瓶倒过来了，瓶底朝上。现在<b>按住右边那杯冷水</b>，向瓶底浇冷水，盯着瓶里的水。'); }
         if (S.seen.has('cork') && S.u > 0.99 && S.b > 0.35 && S.pourT > 0.2 && !S.seen.has('pour')) {
           S.seen.add('pour'); W.goal.done('pour'); S.Tre = S.T;
