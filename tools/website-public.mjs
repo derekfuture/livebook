@@ -9,6 +9,30 @@ export function groupQr(base = 'public/group') {
   return fs.existsSync(base) ? fs.readdirSync(base).filter(f => /^\d{4}-\d\d-\d\d\.png$/.test(f)).sort().pop() || '' : '';
 }
 
+// 本地适配：本机 Node 22 的 fs.cpSync(recursive, dereference) 在沙箱下以退出码 127 异常终止，
+// 改用等价的手动递归复制（含符号链接解引用），行为与原调用一致。
+function copyDir(src, dest) {
+  if (fs.statSync(src).isFile()) {
+    fs.mkdirSync(path.dirname(dest), { recursive: true });
+    fs.copyFileSync(src, dest);
+    return;
+  }
+  fs.mkdirSync(dest, { recursive: true });
+  for (const entry of fs.readdirSync(src, { withFileTypes: true })) {
+    const from = path.join(src, entry.name);
+    const to = path.join(dest, entry.name);
+    if (entry.isSymbolicLink()) {
+      const real = fs.realpathSync(from);
+      if (fs.statSync(real).isDirectory()) copyDir(real, to);
+      else fs.copyFileSync(real, to);
+    } else if (entry.isDirectory()) {
+      copyDir(from, to);
+    } else {
+      fs.copyFileSync(from, to);
+    }
+  }
+}
+
 export function websitePublic(builtAt) {
   let config;
   return {
@@ -29,7 +53,7 @@ export function websitePublic(builtAt) {
       const pub = config.publicDir;
       for (const name of fs.readdirSync(pub)) {
         if (name === 'mock' || name === 'books') continue;
-        fs.cpSync(path.join(pub, name), path.join(dir, name), { recursive: true, dereference: true });
+        copyDir(path.join(pub, name), path.join(dir, name));
       }
       for (const id of fs.readdirSync(path.join(pub, 'books'))) {
         for (const rel of ['book.json', ...coverSizes.map(size => size + '/000.jpg')]) {
@@ -42,7 +66,13 @@ export function websitePublic(builtAt) {
       }
       // 各学科工作目录不一定有别科的封面，自测打包不能因此失败；发布时 tools/deploy.sh 会在打包前后各查一次，缺了就停。
       try { checkCovers(dir); } catch (e) { console.warn(`提醒（只影响发布）：${e.message}`); }
-      const commit = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: config.root, encoding: 'utf8' }).trim();
+      // 本地适配：源码通过接口逐文件拉取，不含 .git 元数据；此时记为 local-source，不伪造提交号
+      let commit = 'local-source';
+      try {
+        commit = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: config.root, encoding: 'utf8' }).trim();
+      } catch (e) {
+        console.warn('无 git 元数据，release.json 的 commit 记为 local-source');
+      }
       fs.writeFileSync(path.join(dir, 'release.json'), JSON.stringify({ commit, builtAt }) + '\n');
     },
   };
