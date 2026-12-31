@@ -215,9 +215,9 @@ export async function bootHome(stage, { enterBook = null, enterWorld = null } = 
     homeLine([
       authorCard(),
       h('a', { class: 'home-link home-wechat', href: 'https://derekfuture.club/', target: '_blank', rel: 'noopener', title: '打开个人微信好友二维码' }, '联系我'),
-      deskFiles?.group === false ? null : groupCard(),
+      clubLink(),
     ], [
-      clubLink(), githubButton(), feedbackButton(),
+      githubButton(), feedbackButton(),
       OFFLINE ? h('a', { class: 'home-link', href: 'https://livebook.derekfuture.club/', target: '_blank', rel: 'noopener' }, '联网下载新版')
         : (FEATURES.offline || import.meta.env.DEV) ? offlineButton({ link: true }) : null,
     ]));
@@ -1259,15 +1259,14 @@ function homeLine(contacts, tools) {
   return h('nav', { class: 'home-line', 'aria-label': '作者与项目' }, row(contacts), sep(), row(tools));
 }
 
-// 社群的介绍页（derekfuture.club/community/）：跟在交流群后面的一行字，打开主页后红笔在下面划一道，划完就停。
-// 作者 2026-12-31：要看得见，但不能让人觉得是为了赚钱。所以同一次打开网站只划一回，从书里回来时线已经在那儿
+// 社群介绍页的入口：打开主页后红笔在下面划一道，划完就停；同一次打开网站只划一回
 function clubLink() {
   let seen = null; try { seen = sessionStorage.getItem('livebook.club'); sessionStorage.setItem('livebook.club', '1'); } catch { /* 不让存就每次都划 */ }
   return h('a', { class: 'home-link home-club' + (seen ? ' drawn' : ''), href: 'https://derekfuture.club/community/', target: '_blank', rel: 'noopener' }, '我想做一个社群',
     h('i', { 'aria-hidden': 'true', html: '<svg viewBox="0 0 100 8" preserveAspectRatio="none"><path pathLength="1" d="M1 5.2C14 3 30 2.6 46 3.9S78 6.6 99 2.4"/></svg>' }));
 }
 
-// 交流群：和公众号小签一样，电脑上悬停、手机上点一下弹出。书桌上的一张便条，直接放群二维码（public/group/，7 天过期，每周换），扫了由德里克通过。
+// 交流群（暂时没放出来）：和公众号小签一样，电脑上悬停、手机上点一下弹出。书桌上的一张便条，直接放群二维码（public/group/，7 天过期，每周换），扫了由德里克通过。
 // 群二维码没有、过期或加载不出来，以及离线版：换成个人微信。这时要说清怎么备注，所以正面写话，翻过来才是二维码。
 // 两种二维码都不进仓库，只在发布目录；个人微信那张也没有（其他学科的工作目录）就不显示入口
 function groupCard() {
